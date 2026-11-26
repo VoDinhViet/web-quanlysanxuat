@@ -278,6 +278,7 @@ export function DateTimePicker({
             <Calendar
               mode="single"
               captionLayout="dropdown"
+              defaultMonth={selectedDate}
               selected={selectedDate}
               onSelect={handleDateSelect}
             />

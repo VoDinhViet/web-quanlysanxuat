@@ -93,6 +93,7 @@ export function DateRangePicker({
         <Calendar
           mode="range"
           captionLayout="dropdown"
+          defaultMonth={range.from}
           selected={range}
           onSelect={handleSelect}
           numberOfMonths={2}

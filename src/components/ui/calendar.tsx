@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cn } from "cn"
+import { addYears, endOfYear } from "date-fns"
 import { vi } from "date-fns/locale"
 import {
   DayPicker,
@@ -11,11 +12,18 @@ import {
 } from "react-day-picker"
 
 import { Button, buttonVariants } from "@/components/ui/button"
+import { vnZone } from "@/lib/time"
 import {
   IconChevronLeft,
   IconChevronRight,
   IconChevronDown,
 } from "@tabler/icons-react"
+
+// react-day-picker's dropdown stops at the end of the current year when `endMonth` is unset, so a
+// 2027 delivery date could not be picked in 2026 (PH-225). Every date picker goes through this
+// Calendar, so the range is opened here once: current year + 10. Computed at module load (render
+// must stay pure); the 10-year margin covers a tab left open across New Year.
+const defaultEndMonth = endOfYear(addYears(vnZone(Date.now()), 10))
 
 function Calendar({
   className,
@@ -24,6 +32,7 @@ function Calendar({
   captionLayout = "label",
   buttonVariant = "ghost",
   locale = vi,
+  endMonth = defaultEndMonth,
   formatters,
   components,
   ...props
@@ -42,6 +51,7 @@ function Calendar({
         className
       )}
       captionLayout={captionLayout}
+      endMonth={endMonth}
       locale={locale}
       formatters={{
         formatMonthDropdown: (date) =>

@@ -63,6 +63,7 @@ export function DatePicker({
         <Calendar
           mode="single"
           captionLayout="dropdown"
+          defaultMonth={selectedDate}
           selected={selectedDate}
           onSelect={(date) => {
             if (!date) return
