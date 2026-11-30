@@ -13,6 +13,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
+import { PurchaseOrderLinks } from "@/features/inventory-receipts/components/primitives/InventoryReceiptTableCells"
 import type {
   InventoryReceiptDetail,
   InventoryReceiptItemDetail,
@@ -67,6 +68,18 @@ function buildInventoryReceiptDetailItemColumns({
           </div>
         )
       },
+    }),
+
+    col.display({
+      id: "purchaseOrder",
+      header: "PO",
+      meta: { headerClassName: "min-w-28" },
+      cell: ({ row }) =>
+        row.original.purchaseOrder ? (
+          <PurchaseOrderLinks purchaseOrders={[row.original.purchaseOrder]} />
+        ) : (
+          <span className="text-xs text-muted-foreground">—</span>
+        ),
     }),
 
     col.display({

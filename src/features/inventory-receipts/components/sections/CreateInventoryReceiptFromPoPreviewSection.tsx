@@ -1,6 +1,3 @@
-import { useField } from "@tanstack/react-form"
-import { useQuery } from "@tanstack/react-query"
-
 import {
   Table,
   TableBody,
@@ -12,27 +9,28 @@ import {
 import { ItemImageCell } from "@/components/shared/primitives/ItemImageCell"
 import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
 import { createInventoryReceiptFromPoFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-from-po.schema"
-import { purchaseOrderQueryOptions } from "@/features/purchase-orders/api"
 import { withForm } from "@/hooks/use-app-form"
 import { cn } from "@/lib/utils"
+import type { PurchaseOrderDetail } from "@/lib/types/purchase-order.type"
 
 const quantityFormatter = new Intl.NumberFormat("vi-VN")
-
-// Bước ② — xem trước đọc-only các dòng của PO đã chọn ở bước ① (việc seed `items` cho bước ③
-// được thực hiện ở cấp form cha trong CreateInventoryReceiptFromPoForm.tsx).
+// Bước ② — xem trước đọc-only các dòng của các PO đã chọn ở bước ① (việc seed `items` cho bước ③
+// được thực hiện ở cấp form cha trong CreateInventoryReceiptFromPoForm.tsx, nơi cũng fetch các PO).
 export const CreateInventoryReceiptFromPoPreviewSection = withForm({
   defaultValues: createInventoryReceiptFromPoFormDefaultValues,
-  props: { disabled: false },
-  render: function Render({ form }) {
-    const purchaseOrderId = useField({ form, name: "purchaseOrderId" }).state
-      .value
-
-    const { data: purchaseOrder, isFetching } = useQuery({
-      ...purchaseOrderQueryOptions(purchaseOrderId),
-      enabled: Boolean(purchaseOrderId),
-    })
-
-    const lines = purchaseOrder?.items ?? []
+  props: {
+    disabled: false,
+    purchaseOrders: [] as PurchaseOrderDetail[],
+    isPoFetching: false,
+  },
+  render: function Render({ purchaseOrders, isPoFetching }) {
+    const lines = purchaseOrders.flatMap((purchaseOrder) =>
+      purchaseOrder.items.map((line) => ({
+        line,
+        purchaseOrderCode: purchaseOrder.code,
+      }))
+    )
+    const supplierName = purchaseOrders.at(0)?.supplier.name
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -40,16 +38,18 @@ export const CreateInventoryReceiptFromPoPreviewSection = withForm({
           <h2 className="font-heading text-base font-medium text-foreground">
             ② Xem trước nội dung đơn mua
           </h2>
-          {purchaseOrder ? (
+          {supplierName ? (
             <p className="text-sm text-muted-foreground">
               <span className="font-mono font-medium text-primary">
-                {purchaseOrder.code}
+                {purchaseOrders
+                  .map((purchaseOrder) => purchaseOrder.code)
+                  .join(", ")}
               </span>{" "}
-              — {purchaseOrder.supplier.name}
+              — {supplierName}
             </p>
           ) : (
             <p className="text-sm text-muted-foreground">
-              Xem trước chi tiết vật tư của PO đã chọn.
+              Xem trước chi tiết vật tư của các PO đã chọn.
             </p>
           )}
         </div>
@@ -60,6 +60,9 @@ export const CreateInventoryReceiptFromPoPreviewSection = withForm({
               <TableRow>
                 <TableHead id="index" className="w-14 text-center">
                   STT
+                </TableHead>
+                <TableHead id="purchaseOrder" className="min-w-28">
+                  PO
                 </TableHead>
                 <TableHead id="image" className="w-16 text-center">
                   Ảnh
@@ -90,11 +93,11 @@ export const CreateInventoryReceiptFromPoPreviewSection = withForm({
             <TableBody>
               {lines.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={9}>
+                  <TableCell colSpan={10}>
                     <TableEmpty
-                      colSpan={9}
+                      colSpan={10}
                       title={
-                        isFetching
+                        isPoFetching
                           ? "Đang tải dòng đơn mua hàng..."
                           : "Đơn mua hàng không có dòng nào"
                       }
@@ -102,7 +105,7 @@ export const CreateInventoryReceiptFromPoPreviewSection = withForm({
                   </TableCell>
                 </TableRow>
               ) : (
-                lines.map((line, index) => {
+                lines.map(({ line, purchaseOrderCode }, index) => {
                   const received = line.receivedQuantity
                   const remaining = Math.max(line.quantity - received, 0)
                   return (
@@ -113,6 +116,9 @@ export const CreateInventoryReceiptFromPoPreviewSection = withForm({
                     >
                       <TableCell className="text-center text-muted-foreground">
                         {index + 1}
+                      </TableCell>
+                      <TableCell className="font-mono text-xs font-medium text-primary">
+                        {purchaseOrderCode}
                       </TableCell>
                       <TableCell>
                         <ItemImageCell

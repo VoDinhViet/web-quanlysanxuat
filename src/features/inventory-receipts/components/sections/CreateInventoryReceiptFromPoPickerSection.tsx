@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import { useField } from "@tanstack/react-form"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { flexRender, useTable } from "@tanstack/react-table"
@@ -9,7 +9,6 @@ import { RotateCw } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { RadioGroup } from "@/components/ui/radio-group"
 import { Pagination } from "@/components/shared/composites/Pagination"
 import {
   Table,
@@ -22,21 +21,24 @@ import {
 import { Label } from "@/components/ui/label"
 import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
 import { CreateInventoryReceiptFromPoItemsDialog } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptFromPoItemsDialog"
-import { buildCreateInventoryReceiptFromPoPickerColumns } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptFromPoPickerColumns"
+import {
+  buildCreateInventoryReceiptFromPoPickerColumns,
+  isOtherSupplierPurchaseOrder,
+} from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptFromPoPickerColumns"
 import { createInventoryReceiptFromPoFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-from-po.schema"
 import { purchaseOrdersQueryOptions } from "@/features/purchase-orders/api"
 import { withForm } from "@/hooks/use-app-form"
+import { cn } from "@/lib/utils"
 import type { PageSize } from "@/components/shared/composites/Pagination"
 
-const columns = buildCreateInventoryReceiptFromPoPickerColumns()
-
-// Bước ① của wizard — chọn đúng 1 PO đã ORDERED và còn hàng chưa nhận đủ
+// Bước ① của wizard — tick chọn một hay nhiều PO cùng NCC, đã ORDERED và còn hàng chưa nhận đủ
 // (`hasRemainingReceipt: true`, xem purchase-orders-search.schema.ts). Hỗ trợ tìm theo mã PO
-// hoặc theo tên/mã vật tư trong PO (`directKeyword`), radio chọn 1 PO.
+// hoặc theo tên/mã vật tư trong PO (`directKeyword`). Sau khi chọn PO đầu tiên, PO của NCC khác bị
+// khóa; `lockedSupplierId` lấy từ PO đã fetch ở form cha vì PO đã chọn có thể nằm ở trang khác.
 export const CreateInventoryReceiptFromPoPickerSection = withForm({
   defaultValues: createInventoryReceiptFromPoFormDefaultValues,
-  props: { disabled: false },
-  render: function Render({ form, disabled }) {
+  props: { disabled: false, lockedSupplierId: "" },
+  render: function Render({ form, disabled, lockedSupplierId }) {
     const [page, setPage] = useState(1)
     const [pageSize, setPageSize] = useState<PageSize>(10)
     const [q, setQ] = useState("")
@@ -48,7 +50,32 @@ export const CreateInventoryReceiptFromPoPickerSection = withForm({
       string | null
     >(null)
 
-    const purchaseOrderIdField = useField({ form, name: "purchaseOrderId" })
+    const purchaseOrderIdsField = useField({ form, name: "purchaseOrderIds" })
+    const selectedPurchaseOrderIds = purchaseOrderIdsField.state.value
+    const { handleChange: setPurchaseOrderIds } = purchaseOrderIdsField
+
+    const columns = useMemo(
+      () =>
+        buildCreateInventoryReceiptFromPoPickerColumns({
+          selectedPurchaseOrderIds,
+          lockedSupplierId,
+          disabled,
+          onToggle: (purchaseOrderId, checked) =>
+            setPurchaseOrderIds(
+              checked
+                ? [...selectedPurchaseOrderIds, purchaseOrderId]
+                : selectedPurchaseOrderIds.filter(
+                    (selectedId) => selectedId !== purchaseOrderId
+                  )
+            ),
+        }),
+      [
+        selectedPurchaseOrderIds,
+        lockedSupplierId,
+        disabled,
+        setPurchaseOrderIds,
+      ]
+    )
 
     const poQuery = useQuery({
       ...purchaseOrdersQueryOptions({
@@ -71,11 +98,11 @@ export const CreateInventoryReceiptFromPoPickerSection = withForm({
       setPage(1)
     }
 
-    const rows = poQuery.data?.data ?? []
+    const purchaseOrdersPage = poQuery.data?.data ?? []
     const pagination = poQuery.data?.pagination
 
     const reactTable = useTable({
-      data: rows,
+      data: purchaseOrdersPage,
       columns,
       features: appTableFeatures,
     })
@@ -87,8 +114,8 @@ export const CreateInventoryReceiptFromPoPickerSection = withForm({
             ① Chọn PO cần nhập
           </h2>
           <p className="text-sm text-muted-foreground">
-            Chỉ hiện các PO đã đặt hàng và còn vật tư chưa nhập kho. Có thể tìm
-            theo mã PO hoặc theo tên/mã vật tư.
+            Chỉ hiện các PO đã đặt hàng và còn vật tư chưa nhập kho. Có thể chọn
+            nhiều PO của cùng một nhà cung cấp để gộp vào một phiếu nhập.
           </p>
         </div>
 
@@ -154,11 +181,7 @@ export const CreateInventoryReceiptFromPoPickerSection = withForm({
           )}
         </div>
 
-        <RadioGroup
-          value={purchaseOrderIdField.state.value}
-          onValueChange={(value) => purchaseOrderIdField.handleChange(value)}
-          className="mt-4 block gap-0 overflow-hidden rounded-md border border-dashed border-border/50 bg-card"
-        >
+        <div className="mt-4 overflow-hidden rounded-md border border-dashed border-border/50 bg-card">
           <Table aria-label="Danh sách PO cần nhập">
             <TableHeader className="[&>tr]:h-12 [&>tr]:hover:bg-muted/45">
               <TableRow>
@@ -201,15 +224,21 @@ export const CreateInventoryReceiptFromPoPickerSection = withForm({
                 reactTable.getRowModel().rows.map((row) => (
                   <TableRow
                     key={row.id}
-                    className="h-14 cursor-pointer bg-card hover:bg-muted/25"
+                    className={cn(
+                      "h-14 cursor-pointer bg-card hover:bg-muted/25",
+                      isOtherSupplierPurchaseOrder(row.original, {
+                        selectedPurchaseOrderIds,
+                        lockedSupplierId,
+                      }) && "opacity-50"
+                    )}
                     onClick={() => setPeekPurchaseOrderId(row.original.id)}
                   >
                     {row.getVisibleCells().map((cell) => (
                       <TableCell
                         key={cell.id}
                         className={cell.column.columnDef.meta?.cellClassName}
-                        // Ô radio là nút chọn PO, không phải vùng mở xem nhanh — chặn bubble
-                        // để click radio không bật dialog cùng lúc.
+                        // Ô checkbox là nút chọn PO, không phải vùng mở xem nhanh — chặn bubble
+                        // để click checkbox không bật dialog cùng lúc.
                         onClick={
                           cell.column.id === "select"
                             ? (event) => event.stopPropagation()
@@ -227,7 +256,7 @@ export const CreateInventoryReceiptFromPoPickerSection = withForm({
               )}
             </TableBody>
           </Table>
-        </RadioGroup>
+        </div>
 
         {pagination && (
           <Pagination

@@ -3,7 +3,7 @@ import { format, parseISO } from "date-fns"
 import type { appTableFeatures } from "@/lib/table-features"
 
 import { Badge } from "@/components/ui/badge"
-import { RadioGroupItem } from "@/components/ui/radio-group"
+import { Checkbox } from "@/components/ui/checkbox"
 import { vndFormatter } from "@/lib/currency"
 import { vnZone } from "@/lib/time"
 import {
@@ -65,20 +65,63 @@ const purchaseOrderPickerColumnHelper = createColumnHelper<
   PurchaseOrder
 >()
 
-// Own useReactTable columns for bước ① — chọn đúng 1 PO (radio, không phải checkbox nhiều dòng
-// như CreateQuotationItemsPickerColumns.tsx), rút gọn từ PurchaseOrdersTableColumns.tsx (bỏ RFQ
-// nguồn/PR nguồn/người phụ trách/thao tác — không cần thiết ở bước chọn PO của wizard này).
-export function buildCreateInventoryReceiptFromPoPickerColumns() {
+type PickerSupplierLock = {
+  selectedPurchaseOrderIds: string[]
+  // NCC của các PO đã chọn; rỗng khi chưa chọn PO nào hoặc PO đã chọn chưa tải xong.
+  lockedSupplierId: string
+}
+
+// Một phiếu chỉ gộp PO cùng NCC. Khi đã có PO được chọn mà NCC chưa biết (đang tải), khóa luôn mọi
+// PO chưa chọn để không lọt PO khác NCC trong lúc chờ.
+export function isOtherSupplierPurchaseOrder(
+  purchaseOrder: PurchaseOrder,
+  { selectedPurchaseOrderIds, lockedSupplierId }: PickerSupplierLock
+) {
+  if (selectedPurchaseOrderIds.length === 0) return false
+  if (lockedSupplierId === "") {
+    return !selectedPurchaseOrderIds.includes(purchaseOrder.id)
+  }
+  return purchaseOrder.supplier.id !== lockedSupplierId
+}
+
+type PickerColumnsOptions = PickerSupplierLock & {
+  disabled: boolean
+  onToggle: (purchaseOrderId: string, checked: boolean) => void
+}
+
+// Own useReactTable columns for bước ① — tick chọn nhiều PO cùng NCC, rút gọn từ
+// PurchaseOrdersTableColumns.tsx (bỏ RFQ nguồn/PR nguồn/người phụ trách/thao tác — không cần
+// thiết ở bước chọn PO của wizard này).
+export function buildCreateInventoryReceiptFromPoPickerColumns({
+  selectedPurchaseOrderIds,
+  lockedSupplierId,
+  disabled,
+  onToggle,
+}: PickerColumnsOptions) {
   return purchaseOrderPickerColumnHelper.columns([
     purchaseOrderPickerColumnHelper.display({
       id: "select",
+      header: () => <span className="sr-only">Chọn PO</span>,
       meta: { headerClassName: "w-10" },
-      cell: ({ row }) => (
-        <RadioGroupItem
-          value={row.original.id}
-          aria-label={`Chọn PO ${row.original.code}`}
-        />
-      ),
+      cell: ({ row }) => {
+        const isOtherSupplier = isOtherSupplierPurchaseOrder(row.original, {
+          selectedPurchaseOrderIds,
+          lockedSupplierId,
+        })
+        return (
+          <Checkbox
+            checked={selectedPurchaseOrderIds.includes(row.original.id)}
+            disabled={disabled || isOtherSupplier}
+            onCheckedChange={(checked) => onToggle(row.original.id, checked)}
+            aria-label={`Chọn PO ${row.original.code}`}
+            title={
+              isOtherSupplier
+                ? "Một phiếu chỉ gộp các PO cùng nhà cung cấp"
+                : undefined
+            }
+          />
+        )
+      },
     }),
     purchaseOrderPickerColumnHelper.accessor("code", {
       header: "Mã PO",

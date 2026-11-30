@@ -9,7 +9,7 @@ import {
 } from "@/features/inventory-receipts/components/primitives/InventoryReceiptBadges"
 import {
   InventoryReceiptActionsCell,
-  PurchaseOrderLink,
+  PurchaseOrderLinks,
   SupplierLink,
 } from "@/features/inventory-receipts/components/primitives/InventoryReceiptTableCells"
 import { vnZone } from "@/lib/time"
@@ -55,8 +55,8 @@ export const inventoryReceiptsColumns = col.columns([
     header: "Mã đơn mua",
     meta: { headerClassName: "min-w-32" },
     cell: ({ row }) =>
-      row.original.purchaseOrder ? (
-        <PurchaseOrderLink purchaseOrder={row.original.purchaseOrder} />
+      row.original.purchaseOrders.length > 0 ? (
+        <PurchaseOrderLinks purchaseOrders={row.original.purchaseOrders} />
       ) : (
         <span className="text-xs text-muted-foreground">—</span>
       ),

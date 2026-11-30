@@ -13,7 +13,7 @@ const helpSteps: HelpStep[] = [
     tips: [
       "Chỉ hiện các PO chưa nhập kho.",
       "Có thể tìm theo mã PO hoặc tên/mã vật tư cần nhập.",
-      "Chọn 01 PO cho mỗi phiếu nhập.",
+      "Có thể chọn nhiều PO của cùng một nhà cung cấp cho một phiếu nhập.",
     ],
   },
   {
@@ -32,7 +32,7 @@ const helpSteps: HelpStep[] = [
 ]
 
 const processingLogic = [
-  "Mỗi lần nhập chỉ chọn được 1 PO.",
+  "Các PO trong một phiếu phải cùng nhà cung cấp.",
   "Số lượng nhận lần này không được lớn hơn số lượng đặt.",
   "Không chọn yêu cầu QC → trạng thái sau khi xác nhận là Chờ nhập kho.",
   "Chọn yêu cầu QC → trạng thái sau khi xác nhận là Chờ IQC và tự động tạo phiếu IQC.",
@@ -54,7 +54,7 @@ export function CreateInventoryReceiptFromPoHelpPanel() {
         <div className="flex items-center gap-2 text-xs font-medium text-foreground">
           <Info className="size-3.5 text-primary" />
           <span>Hướng dẫn & Quy tắc nghiệp vụ nhập kho từ PO</span>
-          <span className="text-muted-foreground font-normal">
+          <span className="font-normal text-muted-foreground">
             ({isOpen ? "Bấm để thu gọn" : "Bấm để xem"})
           </span>
         </div>

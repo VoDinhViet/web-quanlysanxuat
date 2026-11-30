@@ -4,7 +4,6 @@ import { format } from "date-fns"
 
 import { InventoryReceiptStatusBadge } from "@/features/inventory-receipts/components/primitives/InventoryReceiptBadges"
 import { createInventoryReceiptFromPoFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-from-po.schema"
-import { purchaseOrderQueryOptions } from "@/features/purchase-orders/api"
 import { supplierQueryOptions } from "@/features/suppliers/api"
 import { withForm } from "@/hooks/use-app-form"
 import { vnZone } from "@/lib/time"
@@ -14,6 +13,7 @@ import {
   inventoryReceiptStatusDescriptions,
 } from "@/lib/types/inventory-receipt.type"
 import { getPrimaryRepresentative } from "@/lib/types/supplier.type"
+import type { PurchaseOrderDetail } from "@/lib/types/purchase-order.type"
 
 const previewStatuses = [
   InventoryReceiptStatus.DRAFT,
@@ -36,28 +36,22 @@ function PreviewField({ label, value }: PreviewFieldProps) {
 }
 
 // Phần dưới của bước ③ — xem lại thông tin phiếu sẽ tạo trước khi Lưu nháp/Xác nhận. Mọi field ở đây tự suy ra
-// từ PO đã chọn (không có ô nhập tay nào trong 3 bước, xem plan's Context) — kho nhận/NCC/PO từ
-// purchaseOrderQueryOptions (đã fetch ở bước ②, React Query dedupe nên không tốn round-trip
-// thêm), liên hệ/điện thoại từ supplierQueryOptions (đại diện chính, hoặc đại diện đầu tiên nếu
+// từ các PO đã chọn (không có ô nhập tay nào trong 3 bước, xem plan's Context) — NCC/PO nhận từ
+// props `purchaseOrders` (form cha đã fetch), liên hệ/điện thoại từ supplierQueryOptions (đại diện chính, hoặc đại diện đầu tiên nếu
 // không có ai được đánh dấu chính; số điện thoại fallback về số của chính NCC nếu đại diện không
 // có số riêng). Ngày nhập luôn là hôm nay — wizard không có bước chọn ngày chứng từ.
 export const CreateInventoryReceiptFromPoConfirmSection = withForm({
   defaultValues: createInventoryReceiptFromPoFormDefaultValues,
-  props: { disabled: false },
-  render: function Render({ form }) {
-    const purchaseOrderId = useField({ form, name: "purchaseOrderId" }).state
-      .value
+  props: { disabled: false, purchaseOrders: [] as PurchaseOrderDetail[] },
+  render: function Render({ form, purchaseOrders }) {
     const requiresIqc =
       useField({ form, name: "requiresIqc" }).state.value === "yes"
     const assetType = useField({ form, name: "assetType" }).state.value
 
-    const { data: purchaseOrder } = useQuery({
-      ...purchaseOrderQueryOptions(purchaseOrderId),
-      enabled: Boolean(purchaseOrderId),
-    })
+    const purchaseOrderSupplier = purchaseOrders.at(0)?.supplier
     const { data: supplier } = useQuery({
-      ...supplierQueryOptions(purchaseOrder?.supplier.id ?? ""),
-      enabled: Boolean(purchaseOrder),
+      ...supplierQueryOptions(purchaseOrderSupplier?.id ?? ""),
+      enabled: Boolean(purchaseOrderSupplier),
     })
 
     const representative = supplier
@@ -87,14 +81,16 @@ export const CreateInventoryReceiptFromPoConfirmSection = withForm({
           <PreviewField
             label="PO / Lý do"
             value={
-              purchaseOrder
-                ? `${purchaseOrder.code} — ${purchaseOrder.supplier.name}`
+              purchaseOrderSupplier
+                ? `${purchaseOrders
+                    .map((purchaseOrder) => purchaseOrder.code)
+                    .join(", ")} — ${purchaseOrderSupplier.name}`
                 : "—"
             }
           />
           <PreviewField
             label="Nhà cung cấp"
-            value={purchaseOrder?.supplier.name ?? "—"}
+            value={purchaseOrderSupplier?.name ?? "—"}
           />
           <PreviewField label="Liên hệ" value={representative?.name ?? "—"} />
           <PreviewField

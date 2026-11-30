@@ -29,8 +29,8 @@ function resolveUpdateInventoryReceiptErrorMessage(error: unknown): string {
       return "Đơn mua hàng chưa ở trạng thái đã đặt hàng (ORDERED)."
     case "purchase_order_item.error.not_found":
       return "Dòng đơn mua hàng không tồn tại."
-    case "purchase_order.error.receipt_item_mismatch":
-      return "Dòng đơn mua hàng không thuộc đơn mua đã chọn."
+    case "inventory_receipt.error.purchase_orders_supplier_mismatch":
+      return "Các PO trong một phiếu phải cùng nhà cung cấp."
     case "purchase_order_item.error.received_quantity_exceeded":
       return "SL nhận vượt quá SL còn lại của dòng đơn mua hàng. Vui lòng tải lại trang và kiểm tra lại số lượng."
     case "inventory_receipt.error.other_reason_required":

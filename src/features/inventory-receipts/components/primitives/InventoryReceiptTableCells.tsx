@@ -47,24 +47,29 @@ export function SupplierLink({ supplier }: { supplier: SupplierRef }) {
   )
 }
 
-export function PurchaseOrderLink({
-  purchaseOrder,
+export function PurchaseOrderLinks({
+  purchaseOrders,
 }: {
-  purchaseOrder: InventoryReceiptPurchaseOrderRef
+  purchaseOrders: InventoryReceiptPurchaseOrderRef[]
 }) {
   return (
-    <Link
-      to="/manage/purchase-orders/$purchaseOrderId"
-      params={{ purchaseOrderId: purchaseOrder.id }}
-      className="font-mono text-xs font-medium text-primary hover:underline"
-    >
-      {purchaseOrder.code}
-    </Link>
+    <span className="flex flex-col gap-0.5">
+      {purchaseOrders.map((purchaseOrder) => (
+        <Link
+          key={purchaseOrder.id}
+          to="/manage/purchase-orders/$purchaseOrderId"
+          params={{ purchaseOrderId: purchaseOrder.id }}
+          className="font-mono text-xs font-medium text-primary hover:underline"
+        >
+          {purchaseOrder.code}
+        </Link>
+      ))}
+    </span>
   )
 }
 
 type InventoryReceiptSourceCellProps = {
-  purchaseOrder: InventoryReceiptPurchaseOrderRef | null
+  purchaseOrders: InventoryReceiptPurchaseOrderRef[]
   supplier: SupplierRef | null
   client: ClientRef | null
   purchaseRequest: InventoryReceiptPurchaseRequestRef | null
@@ -76,13 +81,13 @@ type InventoryReceiptSourceCellProps = {
 // LSX hiếm khi cũng gắn NCC/PO) nhưng vẫn nhận qua props để chữ ký khớp đủ 5 nguồn gốc có thể có
 // trên một phiếu — tránh gọi nhầm thiếu tham số khi thêm cột khác sau này.
 export function InventoryReceiptSourceCell({
-  purchaseOrder,
+  purchaseOrders,
   supplier,
   client,
   purchaseRequest,
 }: InventoryReceiptSourceCellProps) {
-  if (purchaseOrder) {
-    return <PurchaseOrderLink purchaseOrder={purchaseOrder} />
+  if (purchaseOrders.length > 0) {
+    return <PurchaseOrderLinks purchaseOrders={purchaseOrders} />
   }
 
   if (supplier) {

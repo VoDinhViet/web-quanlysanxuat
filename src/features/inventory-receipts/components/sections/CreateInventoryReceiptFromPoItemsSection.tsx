@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react"
 import { useField } from "@tanstack/react-form"
-import { useQuery } from "@tanstack/react-query"
 import { flexRender, useTable } from "@tanstack/react-table"
 import { appTableFeatures } from "@/lib/table-features"
 import { Magnifer } from "@solar-icons/react"
@@ -17,7 +16,6 @@ import {
 import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
 import { buildCreateInventoryReceiptFromPoItemColumns } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptFromPoItemsColumns"
 import { createInventoryReceiptFromPoFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-from-po.schema"
-import { purchaseOrderQueryOptions } from "@/features/purchase-orders/api"
 import { withForm } from "@/hooks/use-app-form"
 import { inventoryReceiptAssetTypeLabels } from "@/lib/types/inventory-receipt.type"
 import { buildOptionsFromLabels } from "@/lib/utils"
@@ -29,15 +27,11 @@ const assetTypeOptions = buildOptionsFromLabels(inventoryReceiptAssetTypeLabels)
 // dòng đã seed từ bước ②. Footer + 2 khối ghi chú nghiệp vụ theo đúng ảnh mẫu.
 export const CreateInventoryReceiptFromPoItemsSection = withForm({
   defaultValues: createInventoryReceiptFromPoFormDefaultValues,
-  props: { disabled: false },
-  render: function Render({ form, disabled }) {
+  props: { disabled: false, isPoFetching: false },
+  render: function Render({ form, disabled, isPoFetching }) {
     const [itemSearch, setItemSearch] = useState("")
-    const purchaseOrderId = useField({ form, name: "purchaseOrderId" }).state
-      .value
-    const { isFetching: isPoFetching } = useQuery({
-      ...purchaseOrderQueryOptions(purchaseOrderId),
-      enabled: Boolean(purchaseOrderId),
-    })
+    const hasPurchaseOrder =
+      useField({ form, name: "purchaseOrderIds" }).state.value.length > 0
 
     const itemsField = useField({ form, name: "items" })
     const items = itemsField.state.value
@@ -167,8 +161,8 @@ export const CreateInventoryReceiptFromPoItemsSection = withForm({
                           ? "Vui lòng chờ trong giây lát"
                           : searchTerm
                             ? "Thử tìm kiếm với tên hoặc mã vật tư khác."
-                            : purchaseOrderId
-                              ? "Đơn mua hàng này không còn vật tư nào cần nhập (đã nhận đủ)."
+                            : hasPurchaseOrder
+                              ? "Các đơn mua hàng đã chọn không còn vật tư nào cần nhập (đã nhận đủ)."
                               : "Quay lại bước ① để chọn PO."
                       }
                     />

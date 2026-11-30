@@ -57,6 +57,13 @@ export function buildCreateInventoryReceiptFromPoItemColumns({
         <span className="text-muted-foreground">{row.index + 1}</span>
       ),
     }),
+    inventoryReceiptFromPoItemColumnHelper.accessor("purchaseOrderCode", {
+      header: "PO",
+      meta: {
+        headerClassName: "min-w-28",
+        cellClassName: "font-mono text-xs font-medium text-primary",
+      },
+    }),
     inventoryReceiptFromPoItemColumnHelper.display({
       id: "image",
       header: "Ảnh",
@@ -165,7 +172,7 @@ export function buildCreateInventoryReceiptFromPoItemColumns({
     inventoryReceiptFromPoItemColumnHelper.display({
       id: "quotationQuantity",
       header: "Qty BG",
-      meta: { headerClassName: "w-32 text-right" },
+      meta: { headerClassName: "min-w-40 text-right" },
       cell: ({ row }) => {
         const item = row.original
         if (!item.quotationUnit?.trim()) {

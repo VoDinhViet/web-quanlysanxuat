@@ -31,7 +31,6 @@ function getInventoryReceiptDefaultValues(
     purchaseRequestId: inventoryReceipt.purchaseRequest?.id ?? "",
     productionOrderId: inventoryReceipt.productionOrder?.id ?? "",
     productionJobId: inventoryReceipt.productionJob?.id ?? "",
-    purchaseOrderId: inventoryReceipt.purchaseOrder?.id ?? "",
     note: inventoryReceipt.note ?? "",
     reason: inventoryReceipt.reason ?? "",
     items: inventoryReceipt.items.map((item) => ({
@@ -110,6 +109,7 @@ export function UpdateInventoryReceiptForm({
           form={form}
           disabled={isPending}
           receiptCode={inventoryReceipt.code}
+          purchaseOrders={inventoryReceipt.purchaseOrders}
           initialSupplier={
             inventoryReceipt.supplier
               ? {
@@ -123,14 +123,6 @@ export function UpdateInventoryReceiptForm({
               ? {
                   value: inventoryReceipt.client.id,
                   label: inventoryReceipt.client.name,
-                }
-              : undefined
-          }
-          initialPurchaseOrder={
-            inventoryReceipt.purchaseOrder
-              ? {
-                  value: inventoryReceipt.purchaseOrder.id,
-                  label: inventoryReceipt.purchaseOrder.code,
                 }
               : undefined
           }
@@ -148,6 +140,7 @@ export function UpdateInventoryReceiptForm({
           <UpdateInventoryReceiptItemsSection
             form={form}
             disabled={isPending}
+            purchaseOrders={inventoryReceipt.purchaseOrders}
           />
         </div>
       </div>

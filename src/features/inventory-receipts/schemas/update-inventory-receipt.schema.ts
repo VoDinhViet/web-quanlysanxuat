@@ -22,7 +22,6 @@ export const updateInventoryReceiptSchema = z.object({
   purchaseRequestId: z.string().trim().transform(emptyToNull),
   productionOrderId: z.string().trim().transform(emptyToNull),
   productionJobId: z.string().trim().transform(emptyToNull),
-  purchaseOrderId: z.string().trim().transform(emptyToNull),
   note: z
     .string()
     .trim()
@@ -52,7 +51,6 @@ export const updateInventoryReceiptFormDefaultValues: UpdateInventoryReceiptSche
     purchaseRequestId: "",
     productionOrderId: "",
     productionJobId: "",
-    purchaseOrderId: "",
     note: "",
     reason: "",
     items: [],

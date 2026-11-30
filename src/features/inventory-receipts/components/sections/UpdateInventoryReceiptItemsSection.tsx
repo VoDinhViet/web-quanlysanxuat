@@ -1,22 +1,22 @@
-import { useField } from "@tanstack/react-form"
-
 import { withForm } from "@/hooks/use-app-form"
 import { UpdateInventoryReceiptGenericItemsSection } from "@/features/inventory-receipts/components/sections/UpdateInventoryReceiptGenericItemsSection"
 import { UpdateInventoryReceiptPurchaseOrderItemsSection } from "@/features/inventory-receipts/components/sections/UpdateInventoryReceiptPurchaseOrderItemsSection"
 import { updateInventoryReceiptFormDefaultValues } from "@/features/inventory-receipts/schemas/update-inventory-receipt.schema"
+import type { InventoryReceiptPurchaseOrderRef } from "@/lib/types/inventory-receipt.type"
 
-// Bản update của InventoryReceiptItemsSection.tsx (dispatcher theo có/không `purchaseOrderId`).
+// Bản update của InventoryReceiptItemsSection.tsx (dispatcher theo phiếu có/không có PO).
 export const UpdateInventoryReceiptItemsSection = withForm({
   defaultValues: updateInventoryReceiptFormDefaultValues,
-  props: { disabled: false },
-  render: function Render({ form, disabled }) {
-    const purchaseOrderId = useField({ form, name: "purchaseOrderId" }).state
-      .value
-
-    return purchaseOrderId ? (
+  props: {
+    disabled: false,
+    purchaseOrders: [] as InventoryReceiptPurchaseOrderRef[],
+  },
+  render: function Render({ form, disabled, purchaseOrders }) {
+    return purchaseOrders.length > 0 ? (
       <UpdateInventoryReceiptPurchaseOrderItemsSection
         form={form}
         disabled={disabled}
+        purchaseOrders={purchaseOrders}
       />
     ) : (
       <UpdateInventoryReceiptGenericItemsSection

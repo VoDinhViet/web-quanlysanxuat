@@ -60,7 +60,7 @@ export function InventoryReceiptDetailHeader({
               label="PO / Lý do"
               value={
                 <InventoryReceiptSourceCell
-                  purchaseOrder={inventoryReceipt.purchaseOrder}
+                  purchaseOrders={inventoryReceipt.purchaseOrders}
                   supplier={inventoryReceipt.supplier}
                   client={inventoryReceipt.client}
                   purchaseRequest={inventoryReceipt.purchaseRequest}

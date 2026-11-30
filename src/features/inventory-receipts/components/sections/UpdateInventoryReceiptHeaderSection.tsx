@@ -6,13 +6,14 @@ import type { ComboboxOption } from "@/components/shared/composites/ComboboxFiel
 import { withForm } from "@/hooks/use-app-form"
 import { useGetClientOptions } from "@/features/clients/api"
 import { useGetSupplierOptions } from "@/features/suppliers/api"
-import { useGetPurchaseOrderOptions } from "@/features/inventory-receipts/hooks/use-get-purchase-order-options"
+import { PurchaseOrderLinks } from "@/features/inventory-receipts/components/primitives/InventoryReceiptTableCells"
 import { useGetProductionJobOptions } from "@/features/production-jobs/api"
 import { updateInventoryReceiptFormDefaultValues } from "@/features/inventory-receipts/schemas/update-inventory-receipt.schema"
 import {
   InventoryReceiptType,
   inventoryReceiptTypeLabels,
 } from "@/lib/types/inventory-receipt.type"
+import type { InventoryReceiptPurchaseOrderRef } from "@/lib/types/inventory-receipt.type"
 import { buildOptionsFromLabels } from "@/lib/utils"
 
 const receiptTypeOptions = buildOptionsFromLabels(inventoryReceiptTypeLabels)
@@ -25,7 +26,7 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
     receiptCode: "",
     initialSupplier: undefined as ComboboxOption | undefined,
     initialClient: undefined as ComboboxOption | undefined,
-    initialPurchaseOrder: undefined as ComboboxOption | undefined,
+    purchaseOrders: [] as InventoryReceiptPurchaseOrderRef[],
     initialProductionJob: undefined as ComboboxOption | undefined,
   },
   render: function Render({
@@ -34,12 +35,11 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
     receiptCode,
     initialSupplier,
     initialClient,
-    initialPurchaseOrder,
+    purchaseOrders,
     initialProductionJob,
   }) {
     const supplier = useGetSupplierOptions()
     const client = useGetClientOptions()
-    const purchaseOrder = useGetPurchaseOrderOptions()
     // `null` — mọi trạng thái Job: sửa phiếu nháp cũ vẫn cần thấy Job dù đã COMPLETED.
     const productionJob = useGetProductionJobOptions(null)
     const receiptType = useField({ form, name: "receiptType" }).state.value
@@ -50,7 +50,6 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
     useEffect(() => {
       if (receiptType !== InventoryReceiptType.PURCHASE) {
         form.setFieldValue("supplierId", "")
-        form.setFieldValue("purchaseOrderId", "")
       }
       if (!isReturn) {
         form.setFieldValue("clientId", "")
@@ -120,25 +119,13 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
             </form.Field>
           )}
 
-          {isPurchase && (
-            <form.Field name="purchaseOrderId">
-              {(field) => (
-                <ComboboxField
-                  id={field.name}
-                  label="Đơn mua hàng (PO)"
-                  placeholder="Chọn PO đã đặt hàng"
-                  value={field.state.value || undefined}
-                  onValueChange={(next) => field.handleChange(next ?? "")}
-                  onBlur={field.handleBlur}
-                  options={purchaseOrder.options}
-                  onSearchChange={purchaseOrder.onSearchChange}
-                  isPending={purchaseOrder.isFetching}
-                  initialOption={initialPurchaseOrder}
-                  emptyMessage="Không tìm thấy PO đang ở trạng thái đã đặt hàng"
-                  disabled={disabled}
-                />
-              )}
-            </form.Field>
+          {isPurchase && purchaseOrders.length > 0 && (
+            <div className="space-y-1.5">
+              <p className="text-xs font-medium text-muted-foreground">
+                Đơn mua hàng (PO)
+              </p>
+              <PurchaseOrderLinks purchaseOrders={purchaseOrders} />
+            </div>
           )}
 
           {isReturn && (

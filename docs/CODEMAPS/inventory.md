@@ -122,7 +122,7 @@ Stock screens are read-only (no actions).
 - GET /inventory/balances and /inventory/transactions (2): no FE caller. FE stock screens use /inventory-products and /inventory-directs instead.
 Other quirks:
 - `getProductInventory` (list) and `getItemInventory` (detail) hit the same `GET /inventory-products`; they differ only in filters and query key (`["inventory-products","list"|"detail"]`).
-- Receipt create route is only `create-receipt?lane=po|return|other` (default `po`); there is no `/create`. The PO is picked inside the PO-lane wizard, not from the PO detail page.
+- Receipt create route is only `create-receipt?lane=po|return|other` (default `po`); there is no `/create`. POs are picked inside the PO-lane wizard (not from the PO detail page): step 1 ticks one or more POs of one supplier (other suppliers' rows are disabled), steps 2 and 3 list the lines of all of them with a PO column. A receipt has no header PO: the list and detail read `purchaseOrders[]` (`PurchaseOrderLinks`) and each detail line carries its own `purchaseOrder`; the update form shows the PO codes read-only and edits lines within them. Draft key `create-inventory-receipt-from-po-v5`.
 - `ui-flow.md` stale items: `/manage/inventory-issues/$issueId` exists; stock-materials URL is `/manage/inventory-directs` ("Tồn kho vật tư"); requisition create is deep-linked from the Job BOM tab ("Lãnh vật tư cho Job").
 - Print: receipt export works; issue, requisition and supplier-return have no print button (the disabled placeholders were removed).
 - Supplier return reason edit has no PermissionGate in `SupplierReturnReasonField.tsx`; the BE enforces inventory:update. Unverified: whether the field is read-only after POSTED.

@@ -34,7 +34,6 @@ export const createInventoryReceiptSchema = z.object({
   purchaseRequestId: z.string().trim().transform(emptyToUndefined),
   productionOrderId: z.string().trim().transform(emptyToUndefined),
   productionJobId: z.string().trim().transform(emptyToUndefined),
-  purchaseOrderId: z.string().trim().transform(emptyToUndefined),
   // Plain optional boolean, not a ""→undefined string transform like its neighbors — only
   // CreateInventoryReceiptFromPoForm.tsx sets it (already a real boolean by submit time);
   // CreateInventoryReceiptForm.tsx has no UI for it and omits the key entirely.
@@ -69,7 +68,6 @@ export const createInventoryReceiptFormDefaultValues: CreateInventoryReceiptSche
     purchaseRequestId: "",
     productionOrderId: "",
     productionJobId: "",
-    purchaseOrderId: "",
     note: "",
     reason: "",
     items: [],

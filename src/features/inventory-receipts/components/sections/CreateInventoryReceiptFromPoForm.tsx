@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react"
 import { revalidateLogic, useField } from "@tanstack/react-form"
 import { useNavigate } from "@tanstack/react-router"
 import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { useMutation, useQueries, useQueryClient } from "@tanstack/react-query"
+import type { UseQueryResult } from "@tanstack/react-query"
 import {
   AltArrowLeft,
   AltArrowRight,
@@ -44,32 +45,36 @@ import type {
 } from "@/features/inventory-receipts/schemas/create-inventory-receipt-from-po.schema"
 import type { PurchaseOrderDetail } from "@/lib/types/purchase-order.type"
 
-// Ghép giá trị wizard-local (UI-only field) + PO đã fetch thành đúng payload
+// Ghép giá trị wizard-local (UI-only field) + các PO đã fetch thành đúng payload
 // CreateInventoryReceiptSchema mà createInventoryReceipt server function cần — không có ô nhập
-// tay nào cho supplierId/receiptDate/unitPrice trong 3 bước, tất cả tự suy ra từ PO.
+// tay nào cho supplierId/receiptDate/unitPrice trong 3 bước, tất cả tự suy ra từ các PO.
 function buildCreateInventoryReceiptPayload(
   value: CreateInventoryReceiptFromPoFormSchema,
-  purchaseOrder: PurchaseOrderDetail,
+  purchaseOrders: PurchaseOrderDetail[],
+  supplierId: string,
   receiptDate: string
 ): CreateInventoryReceiptSchema {
+  const purchaseOrderLineById = new Map(
+    purchaseOrders.flatMap((purchaseOrder) =>
+      purchaseOrder.items.map((line) => [line.id, line] as const)
+    )
+  )
+
   return {
     code: "",
     receiptType: InventoryReceiptType.PURCHASE,
     assetType: value.assetType,
     receiptDate,
-    supplierId: purchaseOrder.supplier.id,
+    supplierId,
     clientId: "",
     purchaseRequestId: "",
     productionOrderId: "",
     productionJobId: "",
-    purchaseOrderId: value.purchaseOrderId,
     requiresIqc: value.requiresIqc === "yes",
     note: "",
     reason: "",
     items: value.items.map((item) => {
-      const poLine = purchaseOrder.items.find(
-        (line) => line.id === item.purchaseOrderItemId
-      )
+      const poLine = purchaseOrderLineById.get(item.purchaseOrderItemId)
 
       const hasQuotationUnit =
         Boolean(poLine?.quotationUnit?.trim()) &&
@@ -104,6 +109,17 @@ function buildCreateInventoryReceiptPayload(
   }
 }
 
+function combinePurchaseOrderQueries(
+  queryResults: UseQueryResult<PurchaseOrderDetail>[]
+) {
+  return {
+    purchaseOrders: queryResults.flatMap((queryResult) =>
+      queryResult.data ? [queryResult.data] : []
+    ),
+    isPoFetching: queryResults.some((queryResult) => queryResult.isFetching),
+  }
+}
+
 // Vỏ wizard "Nhập kho từ PO" — rập khuôn CreateQuotationForm.tsx, 3 bước thay vì 2. Khác với RFQ:
 // "Lưu nháp" và "Xác nhận" ở đây đều là hành động server thật (backend luôn tạo DRAFT ở POST
 // /inventory-receipts, "Xác nhận" gọi thêm confirm để chuyển DRAFT → PENDING_RECEIPT/PENDING_IQC)
@@ -119,7 +135,7 @@ export function CreateInventoryReceiptFromPoForm() {
 
   const { draft, saveDraft, clearDraft } =
     useFormDraft<CreateInventoryReceiptFromPoFormSchema>(
-      "qlsx:draft:create-inventory-receipt-from-po-v4"
+      "qlsx:draft:create-inventory-receipt-from-po-v5"
     )
   const draftRestoredRef = useRef(false)
   // "Lưu nháp" và "Xác nhận" đều đi qua form.handleSubmit() (cùng cần validate) — ref giữ hành
@@ -130,14 +146,19 @@ export function CreateInventoryReceiptFromPoForm() {
 
   const { mutate: createReceipt, isPending } = useMutation({
     mutationFn: async (value: CreateInventoryReceiptFromPoFormSchema) => {
-      if (!purchaseOrder) {
-        throw new Error("Chưa chọn đơn mua hàng — vui lòng chọn PO khác.")
+      const supplierId = purchaseOrders.at(0)?.supplier.id
+      if (
+        !supplierId ||
+        purchaseOrders.length !== value.purchaseOrderIds.length
+      ) {
+        throw new Error("Chưa tải xong đơn mua hàng — vui lòng thử lại.")
       }
 
       const receiptDate = format(new Date(), "yyyy-MM-dd", { in: vnZone })
       const payload = buildCreateInventoryReceiptPayload(
         value,
-        purchaseOrder,
+        purchaseOrders,
+        supplierId,
         receiptDate
       )
       const { id, stockKind } = await createReceiptFn({ data: payload })
@@ -186,83 +207,105 @@ export function CreateInventoryReceiptFromPoForm() {
     }
   }, [draft, form])
 
-  const purchaseOrderId = useField({ form, name: "purchaseOrderId" }).state
+  const purchaseOrderIds = useField({ form, name: "purchaseOrderIds" }).state
     .value
 
-  const { data: purchaseOrder, isFetching: isPoFetching } = useQuery({
-    ...purchaseOrderQueryOptions(purchaseOrderId),
-    enabled: Boolean(purchaseOrderId),
+  const { purchaseOrders, isPoFetching } = useQueries({
+    queries: purchaseOrderIds.map((purchaseOrderId) =>
+      purchaseOrderQueryOptions(purchaseOrderId)
+    ),
+    combine: combinePurchaseOrderQueries,
   })
+  const supplierId = purchaseOrders.at(0)?.supplier.id ?? ""
 
-  // Tự động seed items ở cấp form ngay khi PO được fetch, không phụ thuộc vào việc tab nào đang mount.
+  const hasAllPurchaseOrders =
+    purchaseOrders.length > 0 &&
+    purchaseOrders.length === purchaseOrderIds.length
+
+  // Tự động seed items ở cấp form ngay khi các PO được fetch, không phụ thuộc vào việc tab nào đang mount.
   // Tránh race condition khi người dùng chuyển bước nhanh dẫn đến items bị rỗng ("không có vật tư").
-  const seededForPoRef = useRef<string | null>(null)
+  // Đổi tập PO chỉ thêm dòng của PO mới tick và bỏ dòng của PO vừa bỏ tick; dòng của PO đã seed giữ
+  // nguyên số lượng/ghi chú người dùng đã nhập (kể cả dòng đã xóa) — chỉ đối chiếu lại số còn lại.
+  const seededPurchaseOrderIdsRef = useRef<Set<string>>(new Set())
   useEffect(() => {
-    if (!purchaseOrder) return
-    if (seededForPoRef.current === purchaseOrder.id) return
+    if (!hasAllPurchaseOrders) return
 
-    const remainingByLineId = new Map(
-      purchaseOrder.items.map((line) => [
-        line.id,
-        Math.max(line.quantity - line.receivedQuantity, 0),
+    const seededPurchaseOrderIds = seededPurchaseOrderIdsRef.current
+    const hasNewPurchaseOrder = purchaseOrders.some(
+      (purchaseOrder) => !seededPurchaseOrderIds.has(purchaseOrder.id)
+    )
+    if (
+      !hasNewPurchaseOrder &&
+      seededPurchaseOrderIds.size === purchaseOrders.length
+    )
+      return
+
+    const purchaseOrderLines = purchaseOrders.flatMap((purchaseOrder) =>
+      purchaseOrder.items.map((line) => ({
+        line,
+        purchaseOrderId: purchaseOrder.id,
+        purchaseOrderCode: purchaseOrder.code,
+        remaining: Math.max(line.quantity - line.receivedQuantity, 0),
+      }))
+    )
+    const purchaseOrderLineById = new Map(
+      purchaseOrderLines.map((purchaseOrderLine) => [
+        purchaseOrderLine.line.id,
+        purchaseOrderLine,
       ])
     )
 
-    // Nếu vừa khôi phục draft thành công cho chính PO này và đã có items, giữ lại quantity/note
-    // người dùng đã nhập — nhưng vẫn phải đối chiếu lại remainingQuantity với PO mới nhất: nháp có
-    // thể đã lỗi thời nếu một phiếu nhập khác lỡ được xác nhận cho cùng PO sau khi nháp được lưu,
-    // nếu không bước 3 hiện "còn lại" sai (số cũ, lớn hơn thực tế).
-    if (
+    // Một nháp khôi phục (hoặc dòng đã seed) có thể lỗi thời nếu một phiếu nhập khác lỡ được xác
+    // nhận cho cùng PO sau đó — luôn đối chiếu lại remainingQuantity với PO mới nhất, nếu không
+    // bước 3 hiện "còn lại" sai (số cũ, lớn hơn thực tế).
+    const keptItems = form.state.values.items.flatMap((item) => {
+      const purchaseOrderLine = purchaseOrderLineById.get(
+        item.purchaseOrderItemId
+      )
+      if (!purchaseOrderLine || purchaseOrderLine.remaining <= 0) return []
+      const { line: poLine, remaining } = purchaseOrderLine
+      const hasQuotationUnit =
+        Boolean(poLine.quotationUnit?.trim()) &&
+        poLine.quotationQuantity !== null
+      const currentQty =
+        item.quantity === undefined
+          ? remaining
+          : Math.min(item.quantity, remaining)
+
+      const quotationQty =
+        item.quotationQuantity ??
+        (hasQuotationUnit && poLine.quantity > 0
+          ? Math.round(
+              ((poLine.quotationQuantity! * currentQty) / poLine.quantity) *
+                1000
+            ) / 1000
+          : undefined)
+
+      return [
+        {
+          ...item,
+          quotationUnit: poLine.quotationUnit ?? null,
+          orderedQuotationQuantity: poLine.quotationQuantity ?? null,
+          quotationQuantity: quotationQty,
+          remainingQuantity: remaining,
+          quantity: currentQty,
+        },
+      ]
+    })
+
+    // Nháp vừa khôi phục đã mang sẵn dòng của các PO đã chọn — không seed lại chúng.
+    const isRestoredDraft =
       draftRestoredRef.current &&
-      form.state.values.purchaseOrderId === purchaseOrder.id &&
+      seededPurchaseOrderIds.size === 0 &&
       form.state.values.items.length > 0
-    ) {
-      seededForPoRef.current = purchaseOrder.id
-
-      const reconciledItems = form.state.values.items
-        .map((item) => {
-          const poLine = purchaseOrder.items.find(
-            (line) => line.id === item.purchaseOrderItemId
-          )
-          const remaining = remainingByLineId.get(item.purchaseOrderItemId) ?? 0
-          const hasQuotationUnit =
-            Boolean(poLine?.quotationUnit?.trim()) &&
-            poLine?.quotationQuantity !== null &&
-            poLine?.quotationQuantity !== undefined
-          const currentQty =
-            item.quantity === undefined
-              ? remaining
-              : Math.min(item.quantity, remaining)
-
-          const quotationQty =
-            item.quotationQuantity ??
-            (hasQuotationUnit && poLine.quantity > 0
-              ? Math.round(
-                  ((poLine.quotationQuantity! * currentQty) / poLine.quantity) *
-                    1000
-                ) / 1000
-              : undefined)
-
-          return {
-            ...item,
-            quotationUnit: poLine?.quotationUnit ?? null,
-            orderedQuotationQuantity: poLine?.quotationQuantity ?? null,
-            quotationQuantity: quotationQty,
-            remainingQuantity: remaining,
-            quantity: currentQty,
-          }
-        })
-        .filter((item) => item.remainingQuantity > 0)
-
-      form.setFieldValue("items", reconciledItems)
-      return
-    }
-
-    seededForPoRef.current = purchaseOrder.id
-
-    const items: InventoryReceiptFromPoItemValue[] = purchaseOrder.items
-      .map((line) => {
-        const remaining = remainingByLineId.get(line.id) ?? 0
+    const newItems: InventoryReceiptFromPoItemValue[] = purchaseOrderLines
+      .filter(
+        ({ purchaseOrderId, remaining }) =>
+          remaining > 0 &&
+          !isRestoredDraft &&
+          !seededPurchaseOrderIds.has(purchaseOrderId)
+      )
+      .map(({ line, purchaseOrderCode, remaining }) => {
         const hasQuotationUnit =
           Boolean(line.quotationUnit?.trim()) && line.quotationQuantity !== null
         const initialQuotationQty =
@@ -274,6 +317,7 @@ export function CreateInventoryReceiptFromPoForm() {
 
         return {
           purchaseOrderItemId: line.id,
+          purchaseOrderCode,
           itemId: line.purchaseRequestItem.item.id,
           itemLabel: `${line.purchaseRequestItem.item.code} — ${line.purchaseRequestItem.item.name}`,
           itemUnit: line.purchaseRequestItem.item.unit.name,
@@ -288,10 +332,12 @@ export function CreateInventoryReceiptFromPoForm() {
           note: line.purchaseRequestItem.note ?? "",
         }
       })
-      .filter((item) => item.remainingQuantity > 0)
 
-    form.setFieldValue("items", items)
-  }, [purchaseOrder, form])
+    seededPurchaseOrderIdsRef.current = new Set(
+      purchaseOrders.map((purchaseOrder) => purchaseOrder.id)
+    )
+    form.setFieldValue("items", [...keptItems, ...newItems])
+  }, [purchaseOrders, hasAllPurchaseOrders, form])
 
   function handleStepChange(nextStep: InventoryReceiptFromPoWizardStep) {
     setStep(nextStep)
@@ -332,7 +378,7 @@ export function CreateInventoryReceiptFromPoForm() {
         >
           <form.Subscribe
             selector={(state) => ({
-              hasPurchaseOrder: Boolean(state.values.purchaseOrderId),
+              hasPurchaseOrder: state.values.purchaseOrderIds.length > 0,
               hasItems: state.values.items.length > 0,
             })}
           >
@@ -348,22 +394,27 @@ export function CreateInventoryReceiptFromPoForm() {
             <CreateInventoryReceiptFromPoPickerSection
               form={form}
               disabled={isPending}
+              lockedSupplierId={supplierId}
             />
           </TabsContent>
           <TabsContent value="preview" keepMounted className="m-0 outline-none">
             <CreateInventoryReceiptFromPoPreviewSection
               form={form}
               disabled={isPending}
+              purchaseOrders={purchaseOrders}
+              isPoFetching={isPoFetching}
             />
           </TabsContent>
           <TabsContent value="items" keepMounted className="m-0 outline-none">
             <CreateInventoryReceiptFromPoItemsSection
               form={form}
               disabled={isPending}
+              isPoFetching={isPoFetching}
             />
             <CreateInventoryReceiptFromPoConfirmSection
               form={form}
               disabled={isPending}
+              purchaseOrders={purchaseOrders}
             />
           </TabsContent>
         </Tabs>
@@ -400,7 +451,7 @@ export function CreateInventoryReceiptFromPoForm() {
           {nextStep ? (
             <form.Subscribe
               selector={(state) => ({
-                hasPurchaseOrder: Boolean(state.values.purchaseOrderId),
+                hasPurchaseOrder: state.values.purchaseOrderIds.length > 0,
                 hasItems: state.values.items.length > 0,
               })}
             >

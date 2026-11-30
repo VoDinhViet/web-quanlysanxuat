@@ -194,6 +194,7 @@ export type InventoryReceiptItem = {
  *  read time (`item-stock.query.ts` on the backend), not stored columns. */
 export type InventoryReceiptItemDetail = InventoryReceiptItem & {
   purchaseOrderItem: InventoryReceiptPurchaseOrderItemRef | null
+  purchaseOrder: InventoryReceiptPurchaseOrderRef | null
   onHand: number
   bomDemand: number
   available: number
@@ -218,7 +219,8 @@ export type InventoryReceipt = {
   purchaseRequest: InventoryReceiptPurchaseRequestRef | null
   productionOrder: InventoryReceiptProductionOrderRef | null
   productionJob: InventoryReceiptProductionJobRef | null
-  purchaseOrder: InventoryReceiptPurchaseOrderRef | null
+  // PO của các dòng phiếu — một phiếu có thể gộp nhiều PO cùng NCC.
+  purchaseOrders: InventoryReceiptPurchaseOrderRef[]
   note: string | null
   // PO / Lý do nhập — chỉ có khi receiptType = OTHER hoặc RETURN (nhập từ khách hàng).
   reason: string | null

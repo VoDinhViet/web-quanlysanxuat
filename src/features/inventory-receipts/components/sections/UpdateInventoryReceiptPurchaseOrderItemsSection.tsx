@@ -1,5 +1,5 @@
-import { useField } from "@tanstack/react-form"
-import { useQuery } from "@tanstack/react-query"
+import { useQueries } from "@tanstack/react-query"
+import type { UseQueryResult } from "@tanstack/react-query"
 import { NumericFormat } from "react-number-format"
 
 import { Checkbox } from "@/components/ui/checkbox"
@@ -18,20 +18,48 @@ import { purchaseOrderQueryOptions } from "@/features/purchase-orders/api"
 import { updateInventoryReceiptFormDefaultValues } from "@/features/inventory-receipts/schemas/update-inventory-receipt.schema"
 import type { InventoryReceiptItemFormValue } from "@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema"
 import { vndFormatter } from "@/lib/currency"
+import type { InventoryReceiptPurchaseOrderRef } from "@/lib/types/inventory-receipt.type"
+import type { PurchaseOrderDetail } from "@/lib/types/purchase-order.type"
+
+type PurchaseOrderLine = PurchaseOrderDetail["items"][number]
+type PurchaseOrderLineRow = {
+  line: PurchaseOrderLine
+  purchaseOrderCode: string
+}
+
+function combinePurchaseOrderLines(
+  queryResults: UseQueryResult<PurchaseOrderDetail>[]
+) {
+  return {
+    purchaseOrderLines: queryResults.flatMap(
+      (queryResult): PurchaseOrderLineRow[] => {
+        const purchaseOrder = queryResult.data
+        if (!purchaseOrder) return []
+        return purchaseOrder.items.map((line) => ({
+          line,
+          purchaseOrderCode: purchaseOrder.code,
+        }))
+      }
+    ),
+    isFetching: queryResults.some((queryResult) => queryResult.isFetching),
+  }
+}
 
 // Bản update của InventoryReceiptPurchaseOrderItemsSection.tsx — cùng lý do tách file như
 // UpdateInventoryReceiptGenericItemsSection.tsx. Vẫn cố ý không hiển thị SL đã nhận trước đó/
 // còn lại của từng dòng PO (giới hạn dữ liệu backend, xem file gốc).
 export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
   defaultValues: updateInventoryReceiptFormDefaultValues,
-  props: { disabled: false },
-  render: function Render({ form, disabled }) {
-    const purchaseOrderId = useField({ form, name: "purchaseOrderId" }).state
-      .value
-
-    const { data: purchaseOrder, isFetching } = useQuery({
-      ...purchaseOrderQueryOptions(purchaseOrderId),
-      enabled: Boolean(purchaseOrderId),
+  props: {
+    disabled: false,
+    purchaseOrders: [] as InventoryReceiptPurchaseOrderRef[],
+  },
+  render: function Render({ form, disabled, purchaseOrders }) {
+    const { purchaseOrderLines, isFetching } = useQueries({
+      queries: purchaseOrders.map((purchaseOrder) =>
+        purchaseOrderQueryOptions(purchaseOrder.id)
+      ),
+      combine: combinePurchaseOrderLines,
     })
 
     return (
@@ -44,9 +72,7 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
               (row) => row.purchaseOrderItemId === purchaseOrderItemId
             )
 
-          const toggle = (
-            line: NonNullable<typeof purchaseOrder>["items"][number]
-          ) => {
+          const toggle = (line: PurchaseOrderLine) => {
             const index = findIndex(line.id)
             if (index >= 0) {
               itemsField.removeValue(index)
@@ -93,6 +119,7 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
                   <TableHeader className="[&>tr]:h-12 [&>tr]:hover:bg-muted/45">
                     <TableRow>
                       <TableHead className="w-10" />
+                      <TableHead>PO</TableHead>
                       <TableHead>Vật tư</TableHead>
                       <TableHead className="text-right">SL đặt</TableHead>
                       <TableHead className="text-right">SL thực nhận</TableHead>
@@ -100,11 +127,11 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {(purchaseOrder?.items ?? []).length === 0 ? (
+                    {purchaseOrderLines.length === 0 ? (
                       <TableRow>
-                        <TableCell colSpan={5}>
+                        <TableCell colSpan={6}>
                           <TableEmpty
-                            colSpan={5}
+                            colSpan={6}
                             title={
                               isFetching
                                 ? "Đang tải dòng đơn mua hàng..."
@@ -114,7 +141,7 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
                         </TableCell>
                       </TableRow>
                     ) : (
-                      (purchaseOrder?.items ?? []).map((line) => {
+                      purchaseOrderLines.map(({ line, purchaseOrderCode }) => {
                         const index = findIndex(line.id)
                         const isSelected = index >= 0
                         const row = isSelected ? items[index] : null
@@ -131,8 +158,11 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
                                 checked={isSelected}
                                 disabled={disabled}
                                 onCheckedChange={() => toggle(line)}
-                                aria-label={`Chọn dòng ${item.code}`}
+                                aria-label={`Chọn dòng ${item.code} của ${purchaseOrderCode}`}
                               />
+                            </TableCell>
+                            <TableCell className="font-mono text-xs font-medium text-primary">
+                              {purchaseOrderCode}
                             </TableCell>
                             <TableCell>
                               {item.code} — {item.name}
