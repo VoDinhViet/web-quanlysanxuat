@@ -1,8 +1,10 @@
 import { useState } from "react"
 import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useSuspenseQuery } from "@tanstack/react-query"
+import { useServerFn } from "@tanstack/react-start"
+import { useMutation, useSuspenseQuery } from "@tanstack/react-query"
 import { useDebounceCallback } from "usehooks-ts"
-import { RotateCw, Search, X } from "lucide-react"
+import { Download, RotateCw, Search, X } from "lucide-react"
+import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -17,11 +19,13 @@ import { Label } from "@/components/ui/label"
 import { DatePicker } from "@/components/shared/composites/DatePicker"
 import { FilterLabel } from "@/components/shared/primitives/FilterLabel"
 import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
+import { exportInventoryDirects } from "@/features/inventory-directs/api/server-functions/export-inventory-directs.api"
 import { InventoryImportDialog } from "@/features/inventory-directs/components/composites/InventoryImportDialog"
 import { itemCategoryOptionsQueryOptions } from "@/features/item-categories/api"
 import { supplierOptionsQueryOptions } from "@/features/suppliers/api"
 import type { InventoryStatus } from "@/lib/types/inventory-direct.type"
 import { inventoryStatusLabels } from "@/lib/types/inventory-direct.type"
+import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
 import { buildOptionsFromLabels, buildSelectOptions } from "@/lib/utils"
 import type { SelectOption } from "@/lib/utils"
 
@@ -85,6 +89,24 @@ export function InventoryDirectsTableFilter() {
     void navigate({
       search: (prev) => ({ ...prev, asOfDate: value || undefined, page: 1 }),
     })
+  }
+
+  const exportInventoryDirectsFn = useServerFn(exportInventoryDirects)
+  const { mutateAsync: exportExcel, isPending: isExporting } = useMutation({
+    mutationFn: () => exportInventoryDirectsFn({ data: search }),
+  })
+
+  const handleExport = () => {
+    toast.promise(
+      exportExcel().then(({ base64, filename }) => {
+        downloadBase64File(base64, filename, XLSX_MIME_TYPE)
+      }),
+      {
+        loading: "Đang xuất file Excel tồn kho vật tư...",
+        success: "Đã xuất file Excel tồn kho vật tư",
+        error: (error) => error.message || "Xuất file thất bại",
+      }
+    )
   }
 
   const resetFilters = () => {
@@ -268,6 +290,16 @@ export function InventoryDirectsTableFilter() {
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            className="gap-1.5 text-xs"
+            disabled={isExporting}
+            onClick={handleExport}
+          >
+            <Download className="size-3.5" />
+            {isExporting ? "Đang xuất..." : "Xuất Excel"}
+          </Button>
           <Button
             id="inventory-reset-filters"
             type="button"

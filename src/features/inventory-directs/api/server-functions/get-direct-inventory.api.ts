@@ -28,7 +28,7 @@ function resolveGetDirectInventoryErrorMessage(error: unknown): string {
 // that end-of-day offset itself — unlike getInventoryTransactions's `endDate`, which does. A bare
 // "yyyy-MM-dd" would parse as UTC midnight and drop same-(Vietnam-)day transactions, so the
 // end-of-day instant has to be built here, in Asia/Ho_Chi_Minh, before it goes on the wire.
-function toEndOfDayUtcIso(value: string): string {
+export function toEndOfDayUtcIso(value: string): string {
   const endOfVnDay = endOfDay(parseISO(value, { in: vnZone }))
 
   if (!isValid(endOfVnDay)) {

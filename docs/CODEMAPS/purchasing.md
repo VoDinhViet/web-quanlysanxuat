@@ -123,6 +123,7 @@ Server fn: `src/features/<feature>/api/server-functions/<name>.api.ts`. BE: `src
 | Stat cards | get-supplier-stats | GET /suppliers/stats | read | getSupplierStats (suppliers:51) |
 | Detail / update loader | get-supplier | GET /suppliers/:supplierId | read | getSupplier (suppliers:61) |
 | List, supplier pickers | get-suppliers | GET /suppliers | read | getSuppliers (suppliers:39) |
+| List "Xuất Excel" (button in `SuppliersTableFilter`) | export-suppliers | GET /suppliers/export | read | exportSuppliers (suppliers.controller.ts); `E336` over 10.000 rows |
 | Update form | update-supplier | PATCH /suppliers/:supplierId | update | updateSupplier (suppliers:87) |
 
 ## 4. UI state flow

@@ -49,12 +49,15 @@ type InventoryReceiptsTableFilterProps = {
   ) => void
   // The "create receipt" link differs per page (material vs finished goods), so each page passes its own.
   createAction: ReactNode
+  // Chỉ danh sách vật tư có nút xuất Excel; trang thành phẩm không truyền.
+  exportAction?: ReactNode
 }
 
 export function InventoryReceiptsTableFilter({
   search,
   onSearchChange,
   createAction,
+  exportAction,
 }: InventoryReceiptsTableFilterProps) {
   const [q, setQ] = useState(search.q ?? "")
 
@@ -197,6 +200,8 @@ export function InventoryReceiptsTableFilter({
         </div>
 
         <div className="flex w-full shrink-0 flex-wrap items-center justify-end gap-2 lg:ml-auto lg:w-auto lg:self-end">
+          {exportAction}
+
           <Button
             type="button"
             variant="outline"

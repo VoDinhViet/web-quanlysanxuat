@@ -54,11 +54,13 @@ Server functions take `stockKind` and call `/api/inventory-receipts` (MATERIAL, 
 | Detail "Xác nhận nhập kho" (the only place stock is posted from the UI) | postInventoryReceipt | POST /inventory-receipts/:receiptId/post | inventory:update | postInventoryReceipt (:131) |
 | Detail "Hủy phiếu" | cancelInventoryReceipt | POST /inventory-receipts/:receiptId/cancel | inventory:update | cancelInventoryReceipt (:148) |
 | Detail "Xuất" menu "Phiếu nhập kho" / "File tài liệu PDF" (FE gate inventory:read) | exportInventoryReceiptPdf | GET /inventory-receipts/:receiptId/export-pdf | inventory:read | exportInventoryReceiptPdf (:160) |
+| List "Xuất Excel" (`ExportInventoryReceiptsButton`, material list only; the finished-goods receipt list has no export) | exportInventoryReceipts | GET /inventory-receipts/export | inventory:read | exportInventoryReceipts (src/api/inventory-receipts/inventory-receipts.controller.ts). Over 10.000 rows BE returns `E336`, shown as "thu hẹp bộ lọc" |
 ### inventory-issues (BE codemap "State flows" issue)
 | Action / trigger | Server fn | Endpoint | Permission | BE Controller.method (file:line) |
 |---|---|---|---|---|
 | List (loader) | getInventoryIssues | GET /inventory-issues | inventory:read | getInventoryIssues (src/api/inventory-issues/inventory-issues.controller.ts:45) |
 | Detail (loader) | getInventoryIssue | GET /inventory-issues/:issueId | inventory:read | getInventoryIssue (:57) |
+| List "Xuất Excel" (`ExportInventoryIssuesButton`; one server fn for both the material and the finished-goods issue list, each page pins `excludeIssueType` or `issueType` = SALES) | exportInventoryIssues | GET /inventory-issues/export | inventory:read | exportInventoryIssues (src/api/inventory-issues/inventory-issues.controller.ts); `E336` over 10.000 rows |
 | Detail "In" / "Xuất" > PDF (`PdfExportActions`) | exportInventoryIssuePdf | GET /inventory-issues/:issueId/export-pdf | inventory:read | exportInventoryIssuePdf (:69) |
 | Detail "Xuất kho" (DRAFT; FE gate inventory:update; `PostInventoryIssueDialog`: optional note + photos/files, camera on phone, photos >2MB downscaled) | postInventoryIssue | POST /inventory-issues/:issueId/post | inventory:update | postInventoryIssue (:123) |
 | Detail "Hủy phiếu" (DRAFT; FE gate also `outbound:update` when the issue has `outboundOrder`, the DO is cancelled too) | cancelInventoryIssue | POST /inventory-issues/:issueId/cancel | inventory:update (+ outbound:update for DO-linked) | cancelInventoryIssue (:142) |
@@ -90,6 +92,7 @@ Server functions take `stockKind` and call `/api/inventory-receipts` (MATERIAL, 
 | FG detail stat tiles (loader) | getItemInventory | GET /inventory-products | inventory:read | getInventoryProducts (:28), same route as above, filtered by item |
 | Detail "ledger" tab | getProductLedger | GET /inventory-products/:itemId/ledger | inventory:read | getProductLedger (:42) |
 | Material stock list (loader) | getDirectInventory | GET /inventory-directs | inventory:read | getInventoryDirects (src/api/inventory-directs/inventory-directs.controller.ts:39) |
+| Material stock list "Xuất Excel" (button in `InventoryDirectsTableFilter`; same `asOfDate` end-of-day transform as the list) | exportInventoryDirects | GET /inventory-directs/export | inventory:read | exportInventoryDirects (src/api/inventory-directs/inventory-directs.controller.ts); `E336` over 10.000 rows |
 | Material list > eye button or "Đã giữ X" link opens `HeldRequisitionsDialog` ("Chi tiết số lượng đã giữ"; filters and paging are local state, item numbers come from the list row) | getHeldRequisitions | GET /inventory-directs/:itemId/held-requisitions | inventory:read | getHeldRequisitions (:55) |
 | "Nhập tồn" dialog > template card "Tải về" (`InventoryImportDialog`, gate inventory:import) | downloadInventoryImportTemplate | GET /inventory-directs/import-template | inventory:import | downloadImportTemplate (:51) |
 | Same dialog > "Nhập tồn kho" (drop / pick / Ctrl+V a .xlsx; file parsed in the server fn, blank "Tồn thực tế" rows skipped) | importInventoryFile | POST /inventory-directs/import | inventory:import | importStock (:62); invalidates inventory-directs + inventory-requisitions |

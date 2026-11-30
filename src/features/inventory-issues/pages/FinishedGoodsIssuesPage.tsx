@@ -5,6 +5,7 @@ import { Surface } from "@/components/shared/layouts/Surface"
 import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
 import { TableQueryLoading } from "@/components/shared/primitives/TableQueryLoading"
 import { inventoryIssuesQueryOptions } from "@/features/inventory-issues/api/options"
+import { ExportInventoryIssuesButton } from "@/features/inventory-issues/components/composites/ExportInventoryIssuesButton"
 import { InventoryIssuesTable } from "@/features/inventory-issues/components/sections/InventoryIssuesTable"
 import { InventoryIssuesTableFilter } from "@/features/inventory-issues/components/sections/InventoryIssuesTableFilter"
 import { InventoryIssuesLegend } from "@/features/inventory-issues/components/primitives/InventoryIssuesLegend"
@@ -31,6 +32,12 @@ export function FinishedGoodsIssuesPage() {
       <Surface contentClassName="min-h-[calc(100svh-13rem)]">
         <InventoryIssuesTableFilter
           search={search}
+          exportAction={
+            <ExportInventoryIssuesButton
+              params={{ ...search, issueType: InventoryIssueType.SALES }}
+              documentName="phiếu xuất kho thành phẩm"
+            />
+          }
           showIssueType={false}
           onSearchChange={(filters, replace) =>
             void navigate({

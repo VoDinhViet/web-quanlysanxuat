@@ -1,4 +1,5 @@
 import { useState } from "react"
+import type { ReactNode } from "react"
 import { useDebounceCallback } from "usehooks-ts"
 import { RotateCw, Search } from "lucide-react"
 
@@ -50,12 +51,15 @@ type InventoryIssuesTableFilterProps = {
   ) => void
   // Finished-goods issues are always SALES, so that page hides the type filter.
   showIssueType?: boolean
+  // Nút xuất Excel mang bộ lọc và loại phiếu mà từng trang ghim, nên trang tự truyền vào.
+  exportAction: ReactNode
 }
 
 export function InventoryIssuesTableFilter({
   search,
   onSearchChange,
   showIssueType = true,
+  exportAction,
 }: InventoryIssuesTableFilterProps) {
   const [q, setQ] = useState(search.q ?? "")
 
@@ -204,6 +208,8 @@ export function InventoryIssuesTableFilter({
         </div>
 
         <div className="flex w-full shrink-0 flex-wrap items-center justify-end gap-2 lg:ml-auto lg:w-auto lg:self-end">
+          {exportAction}
+
           <Button
             type="button"
             variant="outline"

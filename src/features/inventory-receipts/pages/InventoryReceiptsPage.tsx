@@ -8,6 +8,7 @@ import { Surface } from "@/components/shared/layouts/Surface"
 import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
 import { TableQueryLoading } from "@/components/shared/primitives/TableQueryLoading"
 import { inventoryReceiptsQueryOptions } from "@/features/inventory-receipts/api/options"
+import { ExportInventoryReceiptsButton } from "@/features/inventory-receipts/components/composites/ExportInventoryReceiptsButton"
 import { InventoryReceiptsTable } from "@/features/inventory-receipts/components/sections/InventoryReceiptsTable"
 import { InventoryReceiptsTableFilter } from "@/features/inventory-receipts/components/sections/InventoryReceiptsTableFilter"
 import { InventoryReceiptLegend } from "@/features/inventory-receipts/components/primitives/InventoryReceiptLegend"
@@ -27,6 +28,7 @@ export function InventoryReceiptsPage() {
       <Surface contentClassName="min-h-[calc(100svh-13rem)]">
         <InventoryReceiptsTableFilter
           search={search}
+          exportAction={<ExportInventoryReceiptsButton search={search} />}
           createAction={
             <RoutePermissionGate route="/manage/inventory-receipts/create-receipt">
               <LinkButton
