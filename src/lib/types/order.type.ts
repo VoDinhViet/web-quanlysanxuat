@@ -337,25 +337,3 @@ export function resolveDeliveryTone(order: Order): DeliveryTone {
 
   return daysLeft <= nearDueDays ? "near-due" : "normal"
 }
-
-// ---- UI-only mock scaffolding ----
-// The 2 types below describe placeholder data built by
-// src/features/orders/mock/order-detail.mock.ts for the one concept the backend still has no
-// table for: order-level delivery/DO history. Delete these alongside that file once DO
-// tracking exists.
-
-export type OrderMockDeliveryProgress = {
-  deliveredPercent: number
-  deliveredQuantity: number
-  remainingQuantity: number
-  deliveredVnd: number
-  remainingVnd: number
-}
-
-export type OrderMockDeliveryRow = {
-  code: string
-  deliveredAt: string
-  quantity: number
-  valueVnd: number
-  vehicle: string
-}

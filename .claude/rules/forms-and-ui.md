@@ -30,14 +30,9 @@ schema>`, error styling gated on `field.state.meta.isTouched` (see
   form-level state (`canSubmit`, `isSubmitting`) or one render needing several fields — and
   return an **object** from its selector, not a tuple (a tuple unifies element types and forces
   a cast).
-- **react-hook-form trial:** the `orders` feature (`CreateOrderForm`/`UpdateOrderForm`, 4-step
-  wizards with `useFieldArray` line items, a localStorage draft on Create) and `users` use
-  react-hook-form + `Field` (`src/components/ui/field.tsx`); it is not yet the pattern for a new
-  form — the rest of the repo stays on TanStack Form. Fields bind with a plain inline
-  `<Controller>`, no shared RHF field kit. `Create*`/`Update*` Section and Step trees stay
-  separate per flow, same reasoning as their schemas. A wizard validating per-step with
-  `form.trigger()` must set `useForm({mode: "onChange"})`, or a field fixed on an earlier step
-  keeps its old error until "Tiếp theo" is hit again.
+- `Create*`/`Update*` Section and Step trees stay separate per flow, same reasoning as their
+  schemas. TanStack Form has no `form.trigger()`, so a wizard gates a step with a plain boolean
+  (see `canGoToSelectItems` in `CreateOrderForm`).
 - Select options come from label maps via `buildOptionsFromLabels` or `{id, name}` reference
   rows from the route loader (see `src/routes/(authed)/manage_/users_/create.tsx`).
 - Shareable state — filters, pagination, active tab — lives in Zod-validated URL search params

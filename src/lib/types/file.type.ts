@@ -140,13 +140,6 @@ export const ACCEPTED_DOCUMENT_TYPES = {
   "application/x-bzip2": [".bz2"],
 }
 
-// BOM_ITEM_DRAWING shares the backend's DOCUMENT policy (pdf/docx/xlsx allowed server-side), but
-// a bản vẽ is narrowed to PDF-only client-side — same pattern as ProductImageField narrowing the
-// shared IMAGE policy.
-export const ACCEPTED_DRAWING_TYPES = {
-  "application/pdf": [],
-}
-
 // IQC/OQC evidence — union of IMAGE and DOCUMENT, matching the backend's FileKind.EVIDENCE.
 export const ACCEPTED_EVIDENCE_TYPES = {
   ...ACCEPTED_IMAGE_TYPES,

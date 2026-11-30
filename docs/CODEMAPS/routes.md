@@ -1,4 +1,4 @@
-<!-- Generated: 2026-11-04 | Files scanned: 125 | Token estimate: ~5000 -->
+<!-- Generated: 2026-11-30 | Files scanned: 125 | Token estimate: ~5000 -->
 # Routes codemap (web)
 
 All 125 files under `src/routes/`. Tree shape and guard flow: `architecture.md`. Screen/button maps: `docs/ui-flow.md`. Gate model: `identity-access.md`.
@@ -18,7 +18,6 @@ All 125 files under `src/routes/`. Tree shape and guard flow: `architecture.md`.
 | (root) | `src/routes/__root.tsx` | `RootDocument` shell | - | - | none |
 | `/login` | `src/routes/(auth)/login.tsx` | LoginPage in `(auth)/route.tsx` AuthLayout | auth | - | public |
 | (all authed) | `src/routes/(authed)/route.tsx` | AuthedLayout: sidebar shell, session watchdog, shared errorComponent | auth | currentPermissions, currentUser, currentSession (beforeLoad, static) | session required |
-| `/ui-gallery` | `src/routes/(authed)/ui-gallery.tsx` | UiGalleryPage | ui-gallery | - | any (not in sidebar) |
 | `/manage` (sidebar group "Tổng quan") | `src/routes/(authed)/manage.tsx` (not under `manage_/`) | ManagePage | manage | upcomingDeliveries(bg), jobDueDate(bg), outsourcingOrderDueDate(bg), productionProgress(bg), qcPassRate(bg), reportAlerts(bg), reportStats(bg) | `null` in map; beforeLoad `reports:read` else first readable list |
 
 ### Quản lý bán hàng

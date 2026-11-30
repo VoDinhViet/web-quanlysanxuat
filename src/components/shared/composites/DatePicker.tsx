@@ -13,10 +13,7 @@ import { cn } from "@/lib/utils"
 
 // Bare Popover+Calendar+Button date widget — no Field/label/error wrapper, that stays at each
 // call site. Used as a plain controlled input (table filters/cells, no validation), wrapped by
-// the shared `DateField` (`AppFormFields.tsx`) for most TanStack Form fields, and bound directly
-// to react-hook-form's <Controller> fields in the `orders` feature's Create/Update sections
-// (which pass onBlur/disabled — validation state stays on the surrounding `Field`/`FieldError`,
-// same as the RadioGroup fields next to it). Parse/format is date-fns (Calendar wraps
+// the shared `DateField` (`AppFormFields.tsx`) for most TanStack Form fields. Parse/format is date-fns (Calendar wraps
 // react-day-picker, which works in plain `Date`) — value stays an ISO
 // `yyyy-MM-dd` string at the public boundary so call sites don't move.
 type DatePickerProps = {
