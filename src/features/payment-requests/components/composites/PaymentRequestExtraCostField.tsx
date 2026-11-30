@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { PaymentRequestFormSection } from "@/features/payment-requests/components/composites/PaymentRequestFormSection"
-import { currencyFormatter } from "@/lib/currency"
+import { formatSignedAmount } from "@/lib/currency"
 
 type ExtraCost = {
   extraCost: number
@@ -14,26 +14,28 @@ type ExtraCost = {
 }
 
 type PaymentRequestExtraCostFieldProps = {
-  extraCost?: number
+  extraCost: number
   extraCostNote?: string | null
   currentExtraCost: number
   currentExtraCostNote: string
   editable: boolean
   hasUnsavedChanges?: boolean
   isSaving?: boolean
+  errorMessage?: string | null
   onExtraCostChange: (value: ExtraCost) => void
   onSave?: () => void
   onRevert?: () => void
 }
 
 export function PaymentRequestExtraCostField({
-  extraCost = 0,
+  extraCost,
   extraCostNote = "",
   currentExtraCost,
   currentExtraCostNote,
   editable,
   hasUnsavedChanges = false,
   isSaving = false,
+  errorMessage = null,
   onExtraCostChange,
   onSave,
   onRevert,
@@ -47,7 +49,7 @@ export function PaymentRequestExtraCostField({
           <HandMoney className="size-4 text-muted-foreground" />
           Chi phí phát sinh:
           <span className="font-semibold text-primary tabular-nums">
-            + {currencyFormatter.format(extraCost)} VND
+            {formatSignedAmount(extraCost)} VND
           </span>
         </span>
         {extraCostNote && (
@@ -76,7 +78,7 @@ export function PaymentRequestExtraCostField({
             </label>
             {!!currentExtraCost && (
               <span className="text-[11px] font-medium text-primary">
-                + {currencyFormatter.format(currentExtraCost)} ₫
+                {formatSignedAmount(currentExtraCost)} ₫
               </span>
             )}
           </div>
@@ -86,10 +88,11 @@ export function PaymentRequestExtraCostField({
             thousandSeparator="."
             decimalSeparator=","
             suffix=" ₫"
-            allowNegative={false}
+            allowNegative
             decimalScale={0}
             placeholder="0 ₫"
             className="h-8 bg-card font-mono text-xs text-foreground tabular-nums placeholder:font-sans placeholder:text-muted-foreground/75"
+            aria-invalid={Boolean(errorMessage)}
             value={currentExtraCost || ""}
             onValueChange={({ floatValue }) =>
               onExtraCostChange({
@@ -124,12 +127,18 @@ export function PaymentRequestExtraCostField({
         </div>
       </div>
 
+      {errorMessage && (
+        <p role="alert" className="text-xs text-destructive">
+          {errorMessage}
+        </p>
+      )}
+
       {hasUnsavedChanges && (
         <div className="flex items-center gap-2">
           <Button
             type="button"
             size="sm"
-            disabled={isSaving}
+            disabled={isSaving || Boolean(errorMessage)}
             onClick={onSave}
             className="h-8 gap-1.5 text-xs"
           >

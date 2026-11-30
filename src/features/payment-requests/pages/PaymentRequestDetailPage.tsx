@@ -52,7 +52,7 @@ export function PaymentRequestDetailPage() {
     paymentRequestQueryOptions(paymentRequestId)
   )
 
-  const savedExtraCost = paymentRequest.extraCost ?? 0
+  const savedExtraCost = paymentRequest.extraCost
   const [extraCost, setExtraCost] = useState<number>(savedExtraCost)
   const [extraCostNote, setExtraCostNote] = useState<string | null>(
     paymentRequest.extraCostNote ?? null
@@ -99,7 +99,7 @@ export function PaymentRequestDetailPage() {
   })
 
   const handleRevert = () => {
-    setExtraCost(paymentRequest.extraCost ?? 0)
+    setExtraCost(paymentRequest.extraCost)
     setExtraCostNote(paymentRequest.extraCostNote ?? null)
   }
 

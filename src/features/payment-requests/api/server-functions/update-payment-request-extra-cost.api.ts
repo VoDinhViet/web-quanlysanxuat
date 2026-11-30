@@ -17,6 +17,8 @@ function resolveUpdateExtraCostErrorMessage(error: unknown): string {
       return "Không tìm thấy yêu cầu thanh toán."
     case "payment_request.error.invalid_status_transition":
       return "Chỉ sửa được chi phí phát sinh khi yêu cầu thanh toán ở trạng thái nháp hoặc bị từ chối."
+    case "payment_request.error.requested_amount_negative":
+      return "Số đề nghị thanh toán không được âm. Giảm số tiền giảm trừ."
     case "auth.error.forbidden":
       return "Bạn không có quyền sửa chi phí phát sinh."
     default:
@@ -30,7 +32,7 @@ export const updatePaymentRequestExtraCost = createServerFn({
   .validator(
     z.object({
       paymentRequestId: z.uuid(),
-      extraCost: z.number().min(0),
+      extraCost: z.number().min(-1_000_000_000_000).max(1_000_000_000_000),
       extraCostNote: z.string().trim().max(1000).nullable(),
     })
   )

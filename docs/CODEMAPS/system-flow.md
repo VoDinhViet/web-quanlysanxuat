@@ -1,4 +1,4 @@
-<!-- Generated: 2026-11-04 | Files scanned: ~77 (BE codemaps x7, ui-flow, FE input JSON x5, BE services/controllers, FE action components) | Token estimate: ~8500 -->
+<!-- Generated: 2026-11-30 | Files scanned: ~77 (BE codemaps x7, ui-flow, FE input JSON x5, BE services/controllers, FE action components) | Token estimate: ~8500 -->
 # System flow codemap (cross-stack)
 
 Trace one business chain UI -> FE server fn -> BE endpoint -> service -> tables -> status. Per-domain detail: FE `docs/CODEMAPS/{sales,purchasing,inventory,production,quality}.md`, BE `be-quanlysanxuat/docs/CODEMAPS/{sales,purchasing,inventory,production,quality}.md`, screens `docs/ui-flow.md`.
@@ -137,7 +137,8 @@ receipt POSTED + DMH fully received --(auto)--> YCTT DRAFT --"Đề nghị thanh
 | 4.12 | `/manage/payment-requests/$paymentRequestId` "Đề nghị thanh toán" ("Đề nghị lại" when REJECTED) | sendPaymentRequest | POST .../:id/send | purchasing:update | ctrl:102 -> svc:422 | payment_requests, payment_request_logs | DRAFT\|REJECTED -> PENDING | E158 |
 | 4.13 | same "Xác nhận thanh toán" (dialog "Xác nhận đã thanh toán") | markPaymentRequestPaid | POST .../:id/mark-paid | purchasing:approve | ctrl:86 -> svc:377 | payment_requests, payment_request_logs | PENDING -> PAID | E158 |
 | 4.14 | same "Từ chối thanh toán" / "Hủy yêu cầu" | rejectPaymentRequest / cancelPaymentRequest | POST .../reject, /cancel | purchasing:approve | ctrl:119 -> svc:454; ctrl:208 -> svc:406 | payment_requests, payment_request_logs | PENDING -> REJECTED; DRAFT\|PENDING\|REJECTED -> CANCELLED | E158 E284 |
-| 4.15 | PO detail advance payment dialog (label unverified) | updatePurchaseOrderAdvancePayment | PATCH .../:id/advance-payment | purchasing:update | ctrl:87 -> svc:603 | purchase_orders; X-DOMAIN payment_requests(+logs) via applyAdvancePayment (:650) | amount only | E312 E313 E317 E284 E316 |
+| 4.15 | PO detail advance payment dialog (label unverified) | updatePurchaseOrderAdvancePayment | PATCH .../:id/advance-payment | purchasing:update | ctrl:87 -> svc:603 | purchase_orders; X-DOMAIN payment_requests(+logs) via applyAdvancePayment (:650) | amount only | E312 E313 E317 E284 E316 E328 |
+| 4.16 | `/manage/payment-requests/$paymentRequestId` (CANCELLED) "Tạo lại phiếu" | recreatePaymentRequest | POST .../:id/recreate | purchasing:approve | ctrl:254 -> svc:746 | payment_requests, payment_request_logs | CANCELLED -> DRAFT (same code, extraCost reset) | E157 E158 E329 |
 
 Read-only chain views: purchase notes = `PurchaseNotesService` (no controller), exposed as GET `.../related-notes` on purchase-requests (ctrl:264 -> notes svc:37), purchase-quotations (ctrl:215 -> :60), purchase-orders (ctrl:179 -> :83), inventory-receipts (ctrl:173 -> :103); FE fns `get-*-related-notes.api.ts`. Purchase ledger = GET /purchase-ledger (ctrl:26 -> `getPurchaseLedgers` svc:63, + /export ctrl:39 -> :196): derived per request line, no FK to payment requests; status derived (`buildLedgerStatus` svc:343). No create route exists for DMH or YCTT. Source: BE purchasing.md sections 3-4.
 

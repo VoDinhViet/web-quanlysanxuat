@@ -15,7 +15,7 @@ import { PaymentRequestInvoiceField } from "@/features/payment-requests/componen
 import { PaymentRequestFormSection } from "@/features/payment-requests/components/composites/PaymentRequestFormSection"
 import { PaymentRequestNoteField } from "@/features/payment-requests/components/composites/PaymentRequestNoteField"
 import { PaymentRequestExtraCostField } from "@/features/payment-requests/components/composites/PaymentRequestExtraCostField"
-import { currencyFormatter } from "@/lib/currency"
+import { currencyFormatter, formatSignedAmount } from "@/lib/currency"
 import { appTableFeatures } from "@/lib/table-features"
 import { cn } from "@/lib/utils"
 import { PaymentRequestStatus } from "@/lib/types/payment-request.type"
@@ -261,7 +261,7 @@ function ExtraCostRow({ extraCost, extraCostNote }: ExtraCostRowProps) {
         )}
       </dt>
       <dd className="font-semibold whitespace-nowrap text-primary tabular-nums">
-        + {currencyFormatter.format(extraCost)} VND
+        {formatSignedAmount(extraCost)} VND
       </dd>
     </div>
   )
@@ -399,6 +399,11 @@ export function PaymentRequestItemsSection({
                 }
                 hasUnsavedChanges={hasUnsavedChanges}
                 isSaving={isSaving}
+                errorMessage={
+                  paymentRequest.requestedAmount < 0
+                    ? "Số đề nghị thanh toán không được âm. Giảm số tiền giảm trừ."
+                    : null
+                }
                 onExtraCostChange={onExtraCostChange ?? (() => {})}
                 onSave={onSave}
                 onRevert={onRevert}
@@ -464,9 +469,9 @@ export function PaymentRequestItemsSection({
                   value={-paymentRequest.advancePaymentAmount}
                 />
               )}
-              {(paymentRequest.extraCost ?? 0) > 0 && (
+              {paymentRequest.extraCost !== 0 && (
                 <ExtraCostRow
-                  extraCost={paymentRequest.extraCost!}
+                  extraCost={paymentRequest.extraCost}
                   extraCostNote={paymentRequest.extraCostNote}
                 />
               )}

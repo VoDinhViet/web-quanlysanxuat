@@ -64,7 +64,7 @@ export type PaymentRequest = {
   advancePaymentAmount: number
   requestedAmount: number
   /** Chi phí phát sinh thêm sau khi đặt hàng (nếu có). */
-  extraCost?: number
+  extraCost: number
   extraCostNote?: string | null
   /** Số hóa đơn NCC do người dùng nhập. */
   supplierInvoiceNo: string | null
@@ -102,7 +102,7 @@ export type PaymentRequestDetail = {
   purchaseOrderTotalAmount: number
   requestedAmount: number
   /** Chi phí phát sinh thêm sau khi đặt hàng + diễn giải (nếu có). */
-  extraCost?: number
+  extraCost: number
   extraCostNote?: string | null
   /** Tiền đã tạm ứng cho NCC + diễn giải; `requestedAmount` = tổng tiền PO − tạm ứng. */
   advancePaymentAmount: number

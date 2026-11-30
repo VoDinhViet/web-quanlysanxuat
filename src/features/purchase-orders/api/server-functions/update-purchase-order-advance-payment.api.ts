@@ -23,6 +23,8 @@ function resolveUpdateAdvancePaymentErrorMessage(error: unknown): string {
       return "Yêu cầu thanh toán của đơn này đã chi, không thể sửa tiền tạm ứng."
     case "payment_request.error.pending_approval":
       return "Yêu cầu thanh toán đã gửi kế toán, không thể sửa tiền tạm ứng. Hãy chờ kế toán xử lý hoặc từ chối."
+    case "payment_request.error.requested_amount_negative":
+      return "Tiền tạm ứng làm số đề nghị thanh toán âm do chi phí giảm trừ của yêu cầu thanh toán. Giảm khoản giảm trừ trước."
     default:
       return GENERIC_ERROR_MESSAGE
   }

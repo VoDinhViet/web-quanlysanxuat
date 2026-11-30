@@ -2,7 +2,7 @@ import { format, parseISO } from "date-fns"
 
 import { vnZone } from "@/lib/time"
 import { toVietnameseCurrencyWords } from "@/lib/vietnamese-number-words"
-import { vndFormatter } from "@/lib/currency"
+import { formatSignedAmount, vndFormatter } from "@/lib/currency"
 import { cn } from "@/lib/utils"
 import type { PaymentRequestDetail } from "@/lib/types/payment-request.type"
 
@@ -185,7 +185,7 @@ export function PaymentRequestPrintSheet({
             </tbody>
             <tfoot>
               {paymentRequest.advancePaymentAmount > 0 ||
-              (paymentRequest.extraCost ?? 0) > 0 ? (
+              paymentRequest.extraCost !== 0 ? (
                 <>
                   <tr>
                     <td
@@ -221,7 +221,7 @@ export function PaymentRequestPrintSheet({
                       </td>
                     </tr>
                   )}
-                  {(paymentRequest.extraCost ?? 0) > 0 && (
+                  {paymentRequest.extraCost !== 0 && (
                     <tr>
                       <td
                         colSpan={colSpanCount}
@@ -233,7 +233,7 @@ export function PaymentRequestPrintSheet({
                           : ""}
                       </td>
                       <td className="border border-black px-2 py-1 text-right">
-                        + {vndFormatter.format(paymentRequest.extraCost!)} đ
+                        {formatSignedAmount(paymentRequest.extraCost)} đ
                       </td>
                     </tr>
                   )}

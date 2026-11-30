@@ -11,7 +11,7 @@ import {
   PaymentRequestActionsCell,
   PaymentRequestAmountCell,
 } from "@/features/payment-requests/components/primitives/PaymentRequestTableCells"
-import { currencyFormatter } from "@/lib/currency"
+import { formatSignedAmount } from "@/lib/currency"
 import { vnZone } from "@/lib/time"
 import type { PaymentRequest } from "@/lib/types/payment-request.type"
 
@@ -83,13 +83,13 @@ export const paymentRequestsColumns = col.columns([
       cellClassName: "text-right",
     },
     cell: ({ row, getValue }) => {
-      const extraCost = row.original.extraCost ?? 0
+      const extraCost = row.original.extraCost
       return (
         <div className="space-y-0.5">
           <PaymentRequestAmountCell value={getValue()} />
-          {extraCost > 0 && (
+          {extraCost !== 0 && (
             <p className="text-[11px] font-medium text-primary">
-              (+{currencyFormatter.format(extraCost)} ₫)
+              {formatSignedAmount(extraCost)} ₫
             </p>
           )}
         </div>

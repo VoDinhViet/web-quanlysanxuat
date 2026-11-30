@@ -4,7 +4,7 @@ import {
   formatPaymentRequestDueDateNote,
   resolvePaymentRequestDueDateTone,
 } from "@/features/payment-requests/constants/payment-request-due-date"
-import { vndFormatter } from "@/lib/currency"
+import { formatSignedAmount, vndFormatter } from "@/lib/currency"
 import { vnZone } from "@/lib/time"
 import { cn } from "@/lib/utils"
 import type { PaymentRequestDetail } from "@/lib/types/payment-request.type"
@@ -24,7 +24,7 @@ function formatAmountStripSubtitle(
   paymentRequest: PaymentRequestDetail
 ): string | null {
   const hasAdvance = paymentRequest.advancePaymentAmount > 0
-  const hasExtra = (paymentRequest.extraCost ?? 0) > 0
+  const hasExtra = paymentRequest.extraCost !== 0
 
   if (!hasAdvance && !hasExtra) {
     return null
@@ -41,7 +41,7 @@ function formatAmountStripSubtitle(
   }
 
   if (hasExtra) {
-    parts.push(`phát sinh +${vndFormatter.format(paymentRequest.extraCost!)} ₫`)
+    parts.push(`phát sinh ${formatSignedAmount(paymentRequest.extraCost)} ₫`)
   }
 
   return parts.join(" · ")

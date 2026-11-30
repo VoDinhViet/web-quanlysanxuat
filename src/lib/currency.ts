@@ -16,3 +16,11 @@ export const currencyFormatter = new Intl.NumberFormat("vi-VN", {
 export const vndFormatter = new Intl.NumberFormat("vi-VN", {
   maximumFractionDigits: 0,
 })
+
+// A signed VND amount such as an order's extra cost: "+ 1.000" for a surcharge, "− 3.000 (Giảm trừ)"
+// for a deduction. The caller appends the unit.
+export function formatSignedAmount(amount: number): string {
+  return amount < 0
+    ? `− ${vndFormatter.format(-amount)} (Giảm trừ)`
+    : `+ ${vndFormatter.format(amount)}`
+}
