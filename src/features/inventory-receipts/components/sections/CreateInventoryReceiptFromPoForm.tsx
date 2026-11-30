@@ -78,9 +78,8 @@ function buildCreateInventoryReceiptPayload(
 
       let finalQuotationQty = item.quotationQuantity
       if (
-        (finalQuotationQty === undefined || finalQuotationQty === null) &&
+        finalQuotationQty === undefined &&
         hasQuotationUnit &&
-        poLine &&
         poLine.quantity > 0 &&
         item.quantity !== undefined
       ) {
@@ -237,7 +236,7 @@ export function CreateInventoryReceiptFromPoForm() {
 
           const quotationQty =
             item.quotationQuantity ??
-            (hasQuotationUnit && poLine && poLine.quantity > 0
+            (hasQuotationUnit && poLine.quantity > 0
               ? Math.round(
                   ((poLine.quotationQuantity! * currentQty) / poLine.quantity) *
                     1000
@@ -265,9 +264,7 @@ export function CreateInventoryReceiptFromPoForm() {
       .map((line) => {
         const remaining = remainingByLineId.get(line.id) ?? 0
         const hasQuotationUnit =
-          Boolean(line.quotationUnit?.trim()) &&
-          line.quotationQuantity !== null &&
-          line.quotationQuantity !== undefined
+          Boolean(line.quotationUnit?.trim()) && line.quotationQuantity !== null
         const initialQuotationQty =
           hasQuotationUnit && line.quantity > 0
             ? Math.round(
