@@ -169,13 +169,10 @@ export function buildCreateInventoryReceiptFromPoItemColumns({
       cell: ({ row }) => {
         const item = row.original
         if (!item.quotationUnit?.trim()) {
-          return (
-            <div className="text-right text-muted-foreground">—</div>
-          )
+          return <div className="text-right text-muted-foreground">—</div>
         }
 
         const hasQuote =
-          Boolean(item.quotationUnit?.trim()) &&
           item.orderedQuotationQuantity !== null &&
           item.orderedQuotationQuantity !== undefined &&
           item.requestedQuantity > 0
@@ -206,9 +203,9 @@ export function buildCreateInventoryReceiptFromPoItemColumns({
               placeholder="0"
               className={cn(
                 isShortage &&
-                  "border-amber-500/80 text-amber-600 dark:text-amber-400 focus-visible:ring-amber-500/40 font-semibold",
+                  "border-amber-500/80 font-semibold text-amber-600 focus-visible:ring-amber-500/40 dark:text-amber-400",
                 isExcess &&
-                  "border-blue-500/80 text-blue-600 dark:text-blue-400 focus-visible:ring-blue-500/40"
+                  "border-blue-500/80 text-blue-600 focus-visible:ring-blue-500/40 dark:text-blue-400"
               )}
               onValueChange={(value) => {
                 const index = findItemIndex(
@@ -225,13 +222,19 @@ export function buildCreateInventoryReceiptFromPoItemColumns({
             />
             {isShortage && (
               <p className="mt-1 text-right text-[11px] font-medium text-amber-600 dark:text-amber-400">
-                Hụt {quantityFormatter.format(expectedQty - item.quotationQuantity!)}{" "}
+                Hụt{" "}
+                {quantityFormatter.format(
+                  expectedQty - item.quotationQuantity!
+                )}{" "}
                 {item.quotationUnit}
               </p>
             )}
             {isExcess && (
               <p className="mt-1 text-right text-[11px] font-medium text-blue-600 dark:text-blue-400">
-                Vượt +{quantityFormatter.format(item.quotationQuantity! - expectedQty)}{" "}
+                Vượt +
+                {quantityFormatter.format(
+                  item.quotationQuantity! - expectedQty
+                )}{" "}
                 {item.quotationUnit}
               </p>
             )}
