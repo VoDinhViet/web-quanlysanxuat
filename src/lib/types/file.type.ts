@@ -70,8 +70,10 @@ export type FileResource = {
 // Mirrors UPLOAD_POLICIES on the backend. These only save a round trip — the
 // server re-checks by magic bytes, which the browser cannot replicate, so a
 // rejection can still come back from the API.
-export const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024
-export const MAX_DOCUMENT_SIZE_BYTES = 10 * 1024 * 1024
+// Every file type, images included, shares one cap. 95 rather than Cloudflare's 100MB request cap,
+// which also counts the multipart overhead.
+export const MAX_DOCUMENT_SIZE_MB = 95
+export const MAX_DOCUMENT_SIZE_BYTES = MAX_DOCUMENT_SIZE_MB * 1024 * 1024
 
 export const ACCEPTED_IMAGE_TYPES = {
   "image/jpeg": [],

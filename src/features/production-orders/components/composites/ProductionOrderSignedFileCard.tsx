@@ -27,7 +27,11 @@ import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
 import { updateProductionOrderSignedFile } from "@/features/production-orders/api/server-functions/update-production-order-signed-file.api"
 import { resolveFileUrl } from "@/lib/file-url"
 import { vnZone } from "@/lib/time"
-import { UploadType } from "@/lib/types/file.type"
+import {
+  MAX_DOCUMENT_SIZE_BYTES,
+  MAX_DOCUMENT_SIZE_MB,
+  UploadType,
+} from "@/lib/types/file.type"
 import { uploadFile } from "@/lib/upload-file"
 import { cn } from "@/lib/utils"
 import type { ProductionOrderDetail } from "@/lib/types/production-order.type"
@@ -42,15 +46,13 @@ const ACCEPTED_SIGNED_FILE_TYPES = {
 
 const SIGNED_FILE_FORMAT_LABELS = ["PDF", "PNG", "JPG", "WEBP"]
 
-const MAX_SIGNED_FILE_SIZE_BYTES = 10 * 1024 * 1024 // 10MB
-
 function resolveDropRejectionMessage(rejections: FileRejection[]): string {
   const firstError = rejections.at(0)?.errors.at(0)
   switch (firstError?.code) {
     case ErrorCode.FileInvalidType:
       return "Định dạng tệp không được hỗ trợ. Vui lòng chọn file PDF hoặc ảnh (PNG, JPG, WEBP)."
     case ErrorCode.FileTooLarge:
-      return "Kích thước tệp vượt quá giới hạn cho phép (tối đa 10MB)."
+      return `Kích thước tệp vượt quá giới hạn cho phép (tối đa ${MAX_DOCUMENT_SIZE_MB}MB).`
     case ErrorCode.TooManyFiles:
       return "Chỉ được tải lên 1 tệp LSX đã ký."
     default:
@@ -117,7 +119,7 @@ export function ProductionOrderSignedFileCard({
 
   const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
     accept: ACCEPTED_SIGNED_FILE_TYPES,
-    maxSize: MAX_SIGNED_FILE_SIZE_BYTES,
+    maxSize: MAX_DOCUMENT_SIZE_BYTES,
     multiple: false,
     disabled: isBusy,
     noClick: Boolean(production.signedFile), // If file exists, click on dropzone doesn't trigger; user uses buttons
@@ -351,7 +353,7 @@ export function ProductionOrderSignedFileCard({
                       {format}
                     </span>
                   ))}
-                  <span>· Tối đa 10MB</span>
+                  <span>· Tối đa {MAX_DOCUMENT_SIZE_MB}MB</span>
                 </div>
               </div>
 

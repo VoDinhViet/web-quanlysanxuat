@@ -23,6 +23,7 @@ import { usePasteToDropzone } from "@/hooks/use-paste-to-dropzone"
 import {
   ACCEPTED_EVIDENCE_TYPES,
   MAX_DOCUMENT_SIZE_BYTES,
+  MAX_DOCUMENT_SIZE_MB,
   UploadType,
 } from "@/lib/types/file.type"
 import { uploadFile } from "@/lib/upload-file"
@@ -172,7 +173,8 @@ export function QuotationSupplierAttachmentCell({
                     <span className="font-medium text-primary">chọn file</span>
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    Hỗ trợ: PDF, Ảnh, Word, Excel (tối đa 10MB)
+                    Hỗ trợ: PDF, Ảnh, Word, Excel (tối đa {MAX_DOCUMENT_SIZE_MB}
+                    MB)
                   </p>
                 </div>
 

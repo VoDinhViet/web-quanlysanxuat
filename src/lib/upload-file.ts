@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start"
 import axios from "axios"
 
+import { UPLOAD_TIMEOUT_MS } from "@/lib/constants"
 import { http, logHttpError } from "@/lib/http"
 import { UploadType } from "@/lib/types/file.type"
 import type { ApiErrorResponse } from "@/lib/http"
@@ -76,6 +77,7 @@ export const uploadFile = createServerFn({ method: "POST" })
       const response = await http.post<FileResource>("/api/files", body, {
         params: { type: data.type },
         headers: { "Content-Type": "multipart/form-data" },
+        timeout: UPLOAD_TIMEOUT_MS,
       })
 
       return response.data

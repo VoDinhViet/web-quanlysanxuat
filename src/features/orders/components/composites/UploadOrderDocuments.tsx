@@ -16,6 +16,7 @@ import { resolveFileUrl } from "@/lib/file-url"
 import {
   ACCEPTED_EVIDENCE_TYPES,
   MAX_DOCUMENT_SIZE_BYTES,
+  MAX_DOCUMENT_SIZE_MB,
   UploadType,
 } from "@/lib/types/file.type"
 import { uploadFile } from "@/lib/upload-file"
@@ -31,7 +32,7 @@ function resolveDropRejectionMessage(
     case ErrorCode.FileInvalidType:
       return "Định dạng tệp không được hỗ trợ."
     case ErrorCode.FileTooLarge:
-      return "Kích thước tệp vượt quá 10MB."
+      return `Kích thước tệp vượt quá ${MAX_DOCUMENT_SIZE_MB}MB.`
     case ErrorCode.TooManyFiles:
       return "Số lượng tệp vượt giới hạn."
     default:
@@ -181,7 +182,8 @@ export function UploadOrderDocuments({
             </span>
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground/70">
-            Hình ảnh, CAD, PDF, Word, Excel, ZIP (tối đa 10MB)
+            Hình ảnh, CAD, PDF, Word, Excel, ZIP (tối đa {MAX_DOCUMENT_SIZE_MB}
+            MB)
           </p>
         </div>
 

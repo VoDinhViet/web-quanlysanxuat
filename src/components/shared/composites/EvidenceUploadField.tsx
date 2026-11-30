@@ -14,6 +14,7 @@ import { compressImageIfLarge, isCompressibleImage } from "@/lib/compress-image"
 import {
   ACCEPTED_EVIDENCE_TYPES,
   MAX_DOCUMENT_SIZE_BYTES,
+  MAX_DOCUMENT_SIZE_MB,
 } from "@/lib/types/file.type"
 import type { UploadType } from "@/lib/types/file.type"
 import { uploadFile } from "@/lib/upload-file"
@@ -32,10 +33,6 @@ type EvidenceUploadFieldProps = {
   // Lets the parent block submit/close while a photo is still uploading.
   onUploadingChange?: (isUploading: boolean) => void
 }
-
-// Photos are downscaled before upload, so the picker accepts bigger originals than the backend cap;
-// other files must already fit it.
-const MAX_PHOTO_PICK_BYTES = 30 * 1024 * 1024
 
 // Optional evidence attached when a warehouse document is confirmed (supplier return, stock issue):
 // images and documents, same shape as JobOperationReportEvidenceField. "Chụp ảnh" opens the rear
@@ -88,7 +85,7 @@ export function EvidenceUploadField({
       const failedCount = results.length - uploaded.length + oversizedCount
       if (failedCount > 0) {
         setClientError(
-          `${failedCount} file tải lên thất bại (file tài liệu tối đa 10MB). Vui lòng thử lại.`
+          `${failedCount} file tải lên thất bại (file tài liệu tối đa ${MAX_DOCUMENT_SIZE_MB}MB). Vui lòng thử lại.`
         )
       }
     } finally {
@@ -99,7 +96,7 @@ export function EvidenceUploadField({
   const { getRootProps, getInputProps, isDragActive, rootRef, inputRef } =
     useDropzone({
       accept: ACCEPTED_EVIDENCE_TYPES,
-      maxSize: MAX_PHOTO_PICK_BYTES,
+      maxSize: MAX_DOCUMENT_SIZE_BYTES,
       multiple: true,
       disabled,
       onDropAccepted: uploadFiles,
@@ -174,8 +171,8 @@ export function EvidenceUploadField({
               <span className="font-medium text-primary">chọn file</span>
             </p>
             <p className="text-xs text-muted-foreground">
-              Hỗ trợ: Ảnh, PDF, Word, Excel, PowerPoint, File nén... (tối đa
-              10MB)
+              Hỗ trợ: Ảnh, PDF, Word, Excel, PowerPoint, File nén... (tối đa{" "}
+              {MAX_DOCUMENT_SIZE_MB}MB)
             </p>
           </div>
 

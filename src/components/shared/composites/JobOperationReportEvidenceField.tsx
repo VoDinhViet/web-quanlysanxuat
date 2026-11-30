@@ -10,7 +10,8 @@ import {
 } from "@/components/shared/composites/QcEvidenceThumbnail"
 import {
   ACCEPTED_IMAGE_TYPES,
-  MAX_IMAGE_SIZE_BYTES,
+  MAX_DOCUMENT_SIZE_MB,
+  MAX_DOCUMENT_SIZE_BYTES,
   UploadType,
 } from "@/lib/types/file.type"
 import { uploadFile } from "@/lib/upload-file"
@@ -54,7 +55,7 @@ export function JobOperationReportEvidenceField({
   const { getRootProps, getInputProps, isDragActive, rootRef, inputRef } =
     useDropzone({
       accept: ACCEPTED_IMAGE_TYPES,
-      maxSize: MAX_IMAGE_SIZE_BYTES,
+      maxSize: MAX_DOCUMENT_SIZE_BYTES,
       multiple: true,
       disabled,
       onDropAccepted: async (files) => {
@@ -118,7 +119,7 @@ export function JobOperationReportEvidenceField({
               <span className="font-medium text-primary">chọn file</span>
             </p>
             <p className="text-xs text-muted-foreground">
-              Hỗ trợ: JPG, PNG, WEBP, GIF (tối đa 5MB)
+              Hỗ trợ: JPG, PNG, WEBP, GIF (tối đa {MAX_DOCUMENT_SIZE_MB}MB)
             </p>
           </div>
 

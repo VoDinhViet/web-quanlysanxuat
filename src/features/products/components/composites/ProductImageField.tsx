@@ -8,7 +8,8 @@ import { ErrorCode, useDropzone } from "react-dropzone"
 import { resolveFileUrl } from "@/lib/file-url"
 import {
   ACCEPTED_IMAGE_TYPES,
-  MAX_IMAGE_SIZE_BYTES,
+  MAX_DOCUMENT_SIZE_MB,
+  MAX_DOCUMENT_SIZE_BYTES,
   UploadType,
 } from "@/lib/types/file.type"
 import { uploadFile } from "@/lib/upload-file"
@@ -24,7 +25,7 @@ function resolveDropRejectionMessage(
     case ErrorCode.FileInvalidType:
       return "Chỉ chấp nhận định dạng JPG, PNG, WEBP, GIF."
     case ErrorCode.FileTooLarge:
-      return "Kích thước ảnh tối đa 5MB."
+      return `Kích thước ảnh tối đa ${MAX_DOCUMENT_SIZE_MB}MB.`
     case ErrorCode.TooManyFiles:
       return "Chỉ được chọn 1 ảnh."
     default:
@@ -78,7 +79,7 @@ export function ProductImageField({
   const { getRootProps, getInputProps, isDragActive, rootRef, inputRef } =
     useDropzone({
       accept: ACCEPTED_IMAGE_TYPES,
-      maxSize: MAX_IMAGE_SIZE_BYTES,
+      maxSize: MAX_DOCUMENT_SIZE_BYTES,
       multiple: false,
       disabled,
       onDropAccepted: ([file]) => {
@@ -164,7 +165,7 @@ export function ProductImageField({
       </div>
 
       <p className="text-xs text-muted-foreground">
-        Định dạng: JPG, PNG, WEBP, GIF (tối đa 5MB)
+        Định dạng: JPG, PNG, WEBP, GIF (tối đa {MAX_DOCUMENT_SIZE_MB}MB)
       </p>
 
       {errorMessage ? (

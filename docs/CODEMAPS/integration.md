@@ -67,7 +67,7 @@ Widgets (each does its own `useQuery`, skeleton + error state, none blocks the p
 ### Upload path (UI -> BE -> entity)
 
 ```
-dropzone (react-dropzone, client check: MAX_IMAGE 5MB / MAX_DOCUMENT 10MB, accepted MIME map)
+dropzone (react-dropzone, client check: MAX_IMAGE / MAX_DOCUMENT 95MB (`file.type.ts`), accepted MIME map; axios `UPLOAD_TIMEOUT_MS` 5 min)
   -> useMutation -> uploadFile({data: FormData{file, type}})        [server fn, validateUploadFormData]
   -> http.post("/api/files", body, {params:{type}, multipart})      [Bearer attached]
   <- FileResource {id, url, originalName, mimetype, size, type, kind, createdAt}

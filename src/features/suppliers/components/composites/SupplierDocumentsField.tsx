@@ -14,6 +14,7 @@ import { resolveFileUrl } from "@/lib/file-url"
 import {
   ACCEPTED_DOCUMENT_TYPES,
   MAX_DOCUMENT_SIZE_BYTES,
+  MAX_DOCUMENT_SIZE_MB,
   UploadType,
 } from "@/lib/types/file.type"
 import { uploadFile } from "@/lib/upload-file"
@@ -147,8 +148,8 @@ export function SupplierDocumentsField({
               <span className="font-medium text-primary">chọn file</span>
             </p>
             <p className="text-xs text-muted-foreground">
-              Hỗ trợ: PDF, Word, Excel, PowerPoint, Bản vẽ, File nén... (tối đa
-              10MB)
+              Hỗ trợ: PDF, Word, Excel, PowerPoint, Bản vẽ, File nén... (tối đa{" "}
+              {MAX_DOCUMENT_SIZE_MB}MB)
             </p>
           </div>
 
