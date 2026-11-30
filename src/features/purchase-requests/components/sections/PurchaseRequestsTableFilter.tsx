@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
 import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
+import { UserCombobox } from "@/components/shared/composites/UserCombobox"
 import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
 import { departmentQueryOptions } from "@/features/departments/api"
 import { purchaseRequestStatusLabels } from "@/lib/types/purchase-request.type"
@@ -78,6 +79,10 @@ export function PurchaseRequestsTableFilter() {
     void navigate({ search: (prev) => ({ ...prev, departmentId, page: 1 }) })
   }
 
+  const handleRequesterChange = (requesterId?: string) => {
+    void navigate({ search: (prev) => ({ ...prev, requesterId, page: 1 }) })
+  }
+
   const resetFilters = () => {
     // Cancel first: a debounced call still in flight would re-apply the term the
     // user just cleared, ~300ms after the box goes blank.
@@ -89,6 +94,7 @@ export function PurchaseRequestsTableFilter() {
           q: _q,
           status: _status,
           departmentId: _departmentId,
+          requesterId: _requesterId,
           createdStartDate: _createdStartDate,
           createdEndDate: _createdEndDate,
           ...rest
@@ -101,7 +107,7 @@ export function PurchaseRequestsTableFilter() {
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
       <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
-        <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(9rem,1fr)_minmax(16rem,1.6fr)_minmax(10rem,1fr)_minmax(14rem,1.4fr)]">
+        <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(9rem,1fr)_minmax(16rem,1.6fr)_minmax(10rem,1fr)_minmax(12rem,1.2fr)_minmax(14rem,1.4fr)]">
           <div className="flex flex-col gap-1.5">
             <Label
               htmlFor="purchase-requests-status"
@@ -177,6 +183,20 @@ export function PurchaseRequestsTableFilter() {
             </Select>
           </div>
 
+          <div className="flex flex-col gap-1.5">
+            <Label
+              htmlFor="purchase-requests-requester"
+              className="text-xs font-medium text-muted-foreground"
+            >
+              Người đề xuất
+            </Label>
+            <UserCombobox
+              id="purchase-requests-requester"
+              selectedUserId={search.requesterId}
+              onSelectUser={handleRequesterChange}
+            />
+          </div>
+
           <div className="space-y-1.5 sm:col-span-2 xl:col-span-1">
             <Label
               htmlFor="purchase-requests-search"
@@ -188,7 +208,7 @@ export function PurchaseRequestsTableFilter() {
               <Input
                 id="purchase-requests-search"
                 className="pr-9 text-xs placeholder:text-muted-foreground/75"
-                placeholder="Tìm kiếm: Mã PR, PO, Job, Vật tư..."
+                placeholder="Tìm kiếm: Mã PR, PO, Job, Vật tư, Người đề xuất..."
                 value={q}
                 onChange={(event) => {
                   setQ(event.target.value)

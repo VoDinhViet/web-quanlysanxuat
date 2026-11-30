@@ -12,12 +12,14 @@ import { useGetUserOptions } from "@/features/users/api"
 import type { UserRef } from "@/lib/types/user.type"
 
 type UserComboboxProps = {
+  id?: string
   selectedUserId?: string
   onSelectUser: (userId?: string) => void
   disabled?: boolean
 }
 
 export function UserCombobox({
+  id = "user-combobox",
   selectedUserId,
   onSelectUser,
   disabled,
@@ -45,7 +47,7 @@ export function UserCombobox({
         isItemEqualToValue={(user, current) => user.id === current.id}
       >
         <ComboboxInput
-          id="user-combobox"
+          id={id}
           placeholder="Tìm nhân viên..."
           disabled={disabled}
           showClear={Boolean(selectedUserId) && !disabled}

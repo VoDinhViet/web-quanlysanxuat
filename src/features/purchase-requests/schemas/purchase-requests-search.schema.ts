@@ -8,6 +8,7 @@ export const purchaseRequestsSearchSchema = z.object({
   q: z.string().trim().min(1).optional().catch(undefined),
   status: z.enum(PurchaseRequestStatus).optional().catch(undefined),
   departmentId: z.string().trim().min(1).optional().catch(undefined),
+  requesterId: z.string().trim().min(1).optional().catch(undefined),
   createdStartDate: z.iso.date().optional().catch(undefined),
   createdEndDate: z.iso.date().optional().catch(undefined),
 })
