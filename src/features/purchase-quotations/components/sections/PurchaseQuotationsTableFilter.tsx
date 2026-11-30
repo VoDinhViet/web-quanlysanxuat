@@ -143,7 +143,7 @@ export function PurchaseQuotationsTableFilter() {
               <Input
                 id="purchase-quotations-search"
                 className="pr-9 text-xs placeholder:text-muted-foreground/75"
-                placeholder="Tìm theo mã RFQ..."
+                placeholder="Tìm theo mã RFQ, mã PR, vật tư..."
                 value={q}
                 onChange={(event) => {
                   setQ(event.target.value)

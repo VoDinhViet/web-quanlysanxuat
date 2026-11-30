@@ -36,14 +36,14 @@ export const purchaseQuotationsColumns = purchaseQuotationColumnHelper.columns([
     {
       id: "creator",
       header: "Người tạo",
-      meta: { headerClassName: "min-w-32" },
+      meta: { headerClassName: "min-w-24" },
     }
   ),
 
   purchaseQuotationColumnHelper.accessor("itemCount", {
     header: "Số vật tư",
     meta: {
-      headerClassName: "min-w-20 text-center",
+      headerClassName: "min-w-16 text-center",
       cellClassName: "text-center",
     },
   }),
@@ -62,7 +62,7 @@ export const purchaseQuotationsColumns = purchaseQuotationColumnHelper.columns([
   purchaseQuotationColumnHelper.accessor("sentAt", {
     header: "Ngày gửi",
     meta: {
-      headerClassName: "min-w-28 text-center",
+      headerClassName: "min-w-24 text-center",
       cellClassName: "text-center",
     },
     cell: ({ getValue }) => {
@@ -76,7 +76,7 @@ export const purchaseQuotationsColumns = purchaseQuotationColumnHelper.columns([
   purchaseQuotationColumnHelper.accessor("approvedAt", {
     header: "Ngày duyệt",
     meta: {
-      headerClassName: "min-w-28 text-center",
+      headerClassName: "min-w-24 text-center",
       cellClassName: "text-center",
     },
     cell: ({ getValue }) => {
@@ -90,9 +90,9 @@ export const purchaseQuotationsColumns = purchaseQuotationColumnHelper.columns([
   purchaseQuotationColumnHelper.accessor((row) => row.note ?? "—", {
     id: "note",
     header: "Ghi chú",
-    meta: { headerClassName: "min-w-40 max-w-56" },
+    meta: { headerClassName: "min-w-64" },
     cell: ({ getValue }) => (
-      <span className="line-clamp-2 max-w-56 text-xs text-muted-foreground">
+      <span className="line-clamp-2 max-w-96 text-xs text-wrap text-muted-foreground">
         {getValue()}
       </span>
     ),
