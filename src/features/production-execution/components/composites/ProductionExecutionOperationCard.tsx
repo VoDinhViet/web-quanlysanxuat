@@ -14,6 +14,7 @@ type OperationCardShellProps = {
   remainingJobCount: number
   overdueJobCount: number
   notDoneJobCount: number
+  waitingPartCount: number
 }
 
 // Thẻ chọn công đoạn: tên + số liệu, dấu check khi được chọn. Cả thẻ
@@ -26,6 +27,7 @@ function OperationCardShell({
   remainingJobCount,
   overdueJobCount,
   notDoneJobCount,
+  waitingPartCount,
 }: OperationCardShellProps) {
   return (
     <Radio.Root
@@ -56,6 +58,11 @@ function OperationCardShell({
         <span className="truncate text-xs text-muted-foreground tabular-nums">
           {remainingJobCount} job
           {notDoneJobCount > 0 && ` · ${notDoneJobCount} chưa thực hiện`}
+          {waitingPartCount > 0 && (
+            <span className="font-medium text-primary">
+              {` · ${waitingPartCount} chi tiết chờ làm`}
+            </span>
+          )}
           {overdueJobCount > 0 && (
             <span className="font-medium text-destructive">
               {` · ${overdueJobCount} quá hạn`}
@@ -89,6 +96,7 @@ export function OperationCard({ operation, isChecked }: OperationCardProps) {
       remainingJobCount={operation.remainingJobCount}
       notDoneJobCount={operation.notDoneJobCount}
       overdueJobCount={operation.overdueJobCount}
+      waitingPartCount={operation.waitingPartCount}
     />
   )
 }
@@ -115,6 +123,7 @@ export function AllOperationsCard({
       remainingJobCount={sumBy(operations, "remainingJobCount")}
       notDoneJobCount={sumBy(operations, "notDoneJobCount")}
       overdueJobCount={sumBy(operations, "overdueJobCount")}
+      waitingPartCount={sumBy(operations, "waitingPartCount")}
     />
   )
 }

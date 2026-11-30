@@ -1,6 +1,7 @@
 import { ClipboardCheck, SendSquare } from "@solar-icons/react"
 import { ClipboardList } from "lucide-react"
 
+import { Badge } from "@/components/ui/badge"
 import { Button, LinkButton } from "@/components/ui/button"
 import {
   Table,
@@ -168,6 +169,11 @@ function PartTableRow({
       <TableCell className="font-mono">{bomItem.code}</TableCell>
       <TableCell className="font-medium text-foreground">
         {bomItem.name}
+        {operation.isReady && (
+          <Badge variant="info" className="ml-2">
+            Sẵn sàng
+          </Badge>
+        )}
       </TableCell>
       <TableCell className="text-center tabular-nums">
         {quantityFormatter.format(operation.plannedQuantity)}

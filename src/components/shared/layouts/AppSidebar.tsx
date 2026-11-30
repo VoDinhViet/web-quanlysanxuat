@@ -118,6 +118,8 @@ const menuGroups: MenuGroup[] = [
         label: "Thực hiện sản xuất",
         icon: Cog,
         href: "/manage/production-execution",
+        todoBadgeKey: "productionOperationsWaiting",
+        todoBadgeLabel: "chi tiết chờ làm",
       },
       {
         label: "Phiếu lãnh vật tư",
