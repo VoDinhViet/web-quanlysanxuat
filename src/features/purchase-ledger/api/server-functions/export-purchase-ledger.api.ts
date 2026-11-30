@@ -24,6 +24,8 @@ function resolveExportPurchaseLedgerErrorMessage(error: unknown): string {
 const exportPurchaseLedgerParamsSchema = purchaseLedgerSearchSchema.pick({
   q: true,
   status: true,
+  requesterId: true,
+  hasRemainingQuotation: true,
   createdStartDate: true,
   createdEndDate: true,
   neededStartDate: true,

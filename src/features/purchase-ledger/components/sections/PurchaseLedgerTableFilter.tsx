@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
 import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
+import { UserCombobox } from "@/components/shared/composites/UserCombobox"
 import { exportPurchaseLedger } from "@/features/purchase-ledger/api/server-functions/export-purchase-ledger.api"
 import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
 import { purchaseLedgerStatusLabels } from "@/lib/types/purchase-ledger.type"
@@ -70,6 +71,10 @@ export function PurchaseLedgerTableFilter() {
     void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) })
   }
 
+  const handleRequesterChange = (requesterId?: string) => {
+    void navigate({ search: (prev) => ({ ...prev, requesterId, page: 1 }) })
+  }
+
   const handleCreatedDateRangeChange = (
     createdStartDate: string | undefined,
     createdEndDate: string | undefined
@@ -108,6 +113,7 @@ export function PurchaseLedgerTableFilter() {
         const {
           q: _q,
           status: _status,
+          requesterId: _requesterId,
           createdStartDate: _createdStartDate,
           createdEndDate: _createdEndDate,
           neededStartDate: _neededStartDate,
@@ -122,7 +128,7 @@ export function PurchaseLedgerTableFilter() {
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
       <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
-        <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(9rem,1fr)_minmax(14rem,1.3fr)_minmax(14rem,1.3fr)_minmax(14rem,1.4fr)]">
+        <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(8rem,1fr)_minmax(12rem,1.2fr)_minmax(12rem,1.2fr)_minmax(10rem,1fr)_minmax(12rem,1.3fr)]">
           <div className="flex flex-col gap-1.5">
             <Label
               htmlFor="purchase-ledger-status"
@@ -180,6 +186,20 @@ export function PurchaseLedgerTableFilter() {
               from={search.neededStartDate}
               to={search.neededEndDate}
               onChange={handleNeededDateRangeChange}
+            />
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <Label
+              htmlFor="purchase-ledger-requester"
+              className="text-xs font-medium text-muted-foreground"
+            >
+              Người đề xuất
+            </Label>
+            <UserCombobox
+              id="purchase-ledger-requester"
+              selectedUserId={search.requesterId}
+              onSelectUser={handleRequesterChange}
             />
           </div>
 
