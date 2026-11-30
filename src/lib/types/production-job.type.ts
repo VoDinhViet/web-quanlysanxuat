@@ -301,7 +301,7 @@ export type ProductionExecutionOperation = {
   type: OperationType
   /** Số Job còn công đoạn này chưa xong (`operationStatus` khác DONE) — về 0 khi mọi Job đã xong công đoạn. */
   remainingJobCount: number
-  /** Số Job có công đoạn này chưa thực hiện (`operationStatus` NOT_DONE) — không tính Job đã xong công đoạn. */
+  /** Số Job có công đoạn này đang thực hiện (`operationStatus` NOT_DONE) — không tính Job đã xong công đoạn. */
   notDoneJobCount: number
   /** Số Job có công đoạn này quá hạn chưa xong (`operationStatus` OVERDUE). */
   overdueJobCount: number
@@ -330,7 +330,7 @@ export const productionOperationProgressStatusLabels: Record<
 > = {
   OVERDUE: "Quá hạn",
   NOT_STARTED: "Chưa bắt đầu",
-  NOT_DONE: "Chưa thực hiện",
+  NOT_DONE: "Đang thực hiện",
   DONE: "Hoàn thành",
 }
 

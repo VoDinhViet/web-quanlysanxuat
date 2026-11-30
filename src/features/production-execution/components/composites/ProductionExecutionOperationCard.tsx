@@ -57,7 +57,7 @@ function OperationCardShell({
         </span>
         <span className="truncate text-xs text-muted-foreground tabular-nums">
           {remainingJobCount} job
-          {notDoneJobCount > 0 && ` · ${notDoneJobCount} chưa thực hiện`}
+          {notDoneJobCount > 0 && ` · ${notDoneJobCount} đang thực hiện`}
           {waitingPartCount > 0 && (
             <span className="font-medium text-primary">
               {` · ${waitingPartCount} chi tiết chờ làm`}
