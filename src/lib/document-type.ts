@@ -7,6 +7,7 @@ import {
   FileSpreadsheet,
   FileText,
   FileType,
+  FileVideo,
 } from "lucide-react"
 
 export type DocumentTypeInfo = {
@@ -128,6 +129,20 @@ export function getDocumentTypeInfo(
       icon: FileImage,
       label: "IMG",
       typeName: "Hình ảnh",
+    }
+  }
+
+  // 8. Video
+  if (
+    ext === "mp4" ||
+    ext === "mov" ||
+    ext === "webm" ||
+    mimetype.startsWith("video/")
+  ) {
+    return {
+      icon: FileVideo,
+      label: "VID",
+      typeName: "Video",
     }
   }
 

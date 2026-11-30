@@ -138,6 +138,11 @@ export const ACCEPTED_DOCUMENT_TYPES = {
   "application/x-tar": [".tar"],
   "application/gzip": [".gz"],
   "application/x-bzip2": [".bz2"],
+
+  // Video — trình duyệt phát trực tiếp từ link tệp (khớp backend FilesService.DOCUMENT_MIME_TYPES).
+  "video/mp4": [".mp4"],
+  "video/quicktime": [".mov"],
+  "video/webm": [".webm"],
 }
 
 // IQC/OQC evidence — union of IMAGE and DOCUMENT, matching the backend's FileKind.EVIDENCE.

@@ -172,7 +172,8 @@ export function UploadProductDocuments({
             </span>
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground/70">
-            CAD, PDF, Word, Excel, ZIP (tối đa {MAX_DOCUMENT_SIZE_MB}MB)
+            CAD, PDF, Word, Excel, video, ZIP (tối đa {MAX_DOCUMENT_SIZE_MB}MB).
+            Thư mục: nén ZIP trước khi tải
           </p>
         </div>
 
