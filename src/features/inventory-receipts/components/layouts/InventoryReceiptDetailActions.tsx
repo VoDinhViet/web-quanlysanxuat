@@ -34,6 +34,7 @@ import { cancelInventoryReceipt } from "@/features/inventory-receipts/api/server
 import { confirmInventoryReceipt } from "@/features/inventory-receipts/api/server-functions/confirm-inventory-receipt.api"
 import { exportInventoryReceiptPdf } from "@/features/inventory-receipts/api/server-functions/export-inventory-receipt-pdf.api"
 import { postInventoryReceipt } from "@/features/inventory-receipts/api/server-functions/post-inventory-receipt.api"
+import { ConfirmGoodsReceiptDialog } from "@/features/inventory-receipts/components/sections/ConfirmGoodsReceiptDialog"
 import {
   downloadBase64File,
   PDF_MIME_TYPE,
@@ -41,6 +42,7 @@ import {
 } from "@/lib/download-file"
 import {
   InventoryReceiptStatus,
+  InventoryReceiptType,
   ReceiptStockKind,
 } from "@/lib/types/inventory-receipt.type"
 import type { InventoryReceiptDetail } from "@/lib/types/inventory-receipt.type"
@@ -64,6 +66,11 @@ export function InventoryReceiptDetailActions({
 
   const { id: receiptId, stockKind } = inventoryReceipt
   const isFinishedGoods = stockKind === ReceiptStockKind.FINISHED_GOODS
+  // Phiếu thành phẩm từ OQC: kho nhập SL thực đếm khi ghi sổ (xem ConfirmGoodsReceiptDialog).
+  const needsCounting =
+    isFinishedGoods &&
+    inventoryReceipt.receiptType === InventoryReceiptType.PRODUCTION
+  const isCountingPost = confirmAction === "post" && needsCounting
   const readPermission = isFinishedGoods
     ? "finished-goods-receipts:read"
     : "inventory:read"
@@ -109,6 +116,7 @@ export function InventoryReceiptDetailActions({
       queryClient.invalidateQueries({ queryKey: ["inventory-receipts"] }),
       queryClient.invalidateQueries({ queryKey: ["inventory-products"] }),
       queryClient.invalidateQueries({ queryKey: ["iqc"] }),
+      queryClient.invalidateQueries({ queryKey: ["ncrs"] }),
       queryClient.invalidateQueries({ queryKey: ["production-orders"] }),
       queryClient.invalidateQueries({ queryKey: ["production-jobs"] }),
       queryClient.invalidateQueries({ queryKey: ["purchase-orders"] }),
@@ -271,7 +279,15 @@ export function InventoryReceiptDetailActions({
         </p>
       )}
 
-      {confirmAction && (
+      {isCountingPost && (
+        <ConfirmGoodsReceiptDialog
+          inventoryReceipt={inventoryReceipt}
+          onClose={() => setConfirmAction(null)}
+          onPosted={invalidate}
+        />
+      )}
+
+      {confirmAction && !isCountingPost && (
         <Dialog open onOpenChange={closeConfirm}>
           <DialogContent>
             <DialogHeader>

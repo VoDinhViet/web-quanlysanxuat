@@ -27,6 +27,7 @@ export const ncrTypeDescriptions: Record<NcrType, string> = {
 
 export const NcrOriginType = {
   OQC: "OQC",
+  RECEIPT: "RECEIPT",
   MANUAL: "MANUAL",
 } as const
 
@@ -34,6 +35,7 @@ export type NcrOriginType = (typeof NcrOriginType)[keyof typeof NcrOriginType]
 
 export const ncrOriginTypeLabels: Record<NcrOriginType, string> = {
   [NcrOriginType.OQC]: "Từ OQC sàng lọc",
+  [NcrOriginType.RECEIPT]: "Từ phiếu nhập kho đếm thiếu",
   [NcrOriginType.MANUAL]: "Tạo tay",
 }
 

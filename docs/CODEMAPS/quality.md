@@ -1,4 +1,4 @@
-<!-- Generated: 2026-11-04 | Files scanned: ~75 | Token estimate: ~4500 -->
+<!-- Generated: 2026-11-30 | Files scanned: ~75 | Token estimate: ~4500 -->
 # Quality codemap (web)
 
 IQC (incoming), OQC (outgoing) and NCR (non-conformance), including the OQC Fail -> Sort -> NCR -> secondary LSX -> re-OQC flow seen from the UI. BE twin: `be-quanlysanxuat/docs/CODEMAPS/quality.md` (sections 1 Modules, 2 Routes, 3 State flows incl. "PH-136 flow", 4 Key rules, 5 Cross-domain links). Screen and button map: `docs/ui-flow.md`. Job and LSX screens: `docs/CODEMAPS/production.md`.
@@ -103,7 +103,7 @@ IN_PROGRESS --secondary LSX COMPLETED (BE closeNcrIfProductionOrdersDone)--> CLO
 PENDING_QC --"Yêu cầu OQC lại" (requestNcrOqc; needs ncr.productionJob)--> new OQC DRAFT linked by ncrId, NCR stays PENDING_QC
 PENDING_QC --re-OQC confirmed COMPLETED (BE closeNcrAfterOqc)--> CLOSED
 ```
-- `NcrAnalysisForm`: `ngQty` locked when originType = OQC; `reworkQty`/`remakeQty`/`reworkOperationIds` editable; cost lines locked only when CLOSED.
+- `NcrAnalysisForm`: `ngQty` locked when originType is not MANUAL (OQC, RECEIPT); `reworkQty`/`remakeQty`/`reworkOperationIds` editable; cost lines locked only when CLOSED.
 - "Yêu cầu OQC lại" dialog: field "SL kiểm lại" (default and max = reworkQty + remakeQty), submit "Tạo phiếu OQC".
 - Each NCR action invalidates ncrs, production-orders, production-jobs, oqc.
 

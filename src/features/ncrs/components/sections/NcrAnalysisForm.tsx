@@ -164,7 +164,7 @@ export function NcrAnalysisForm({ ncr }: NcrAnalysisFormProps) {
             <NcrQuantitySplit
               form={form}
               disabled={disabled}
-              isNgQtyLocked={ncr.originType === NcrOriginType.OQC}
+              isNgQtyLocked={ncr.originType !== NcrOriginType.MANUAL}
               unitName={ncr.item.unit?.name}
             />
           </NcrFormSection>
