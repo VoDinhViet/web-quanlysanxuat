@@ -39,13 +39,13 @@ without asking first.**
 | ------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `layouts/`    | `PageShell`                | `title`, `breadcrumbs: PageTitleBreadcrumb[]` (only the crumbs after "Bảng điều khiển", which is added automatically), `children`                               |
 | `layouts/`    | `PageBody`                 | `className?`, `children` — `flex flex-col gap-4` always on                                                                                                      |
-| `layouts/`    | `DetailColumns`            | `main`, `sidebar`, `className?` — sidebar fixed at 320px (matches `inventory-requisitions`; add a `sidebarWidth` prop when a second domain needs another width) |
 | `layouts/`    | `WizardStepsTabs`          | `steps: {value, label, icon, disabled?}[]` — draws only `TabsList`/`TabsTrigger`; the `Tabs` root and `TabsContent` stay in the form                            |
 | `sections/`   | `TableQueryBoundary`       | `query`, `loadingRows`, `children: (data) => ReactNode` (render-prop so `data` narrows inside the component)                                                    |
 | `composites/` | `TimelineCard`             | `icon`, `title`, `steps: TimelineStep[]`, `variant?: "circle"\|"dot"`, `noteToneClassName?`                                                                     |
 | `composites/` | `Pagination`               | `page`, `pageSize`, `total`, `onPageChange`, `onPageSizeChange?`, `disabled?`, `className?`, `container?` — purely presentational, always shown                 |
 | `composites/` | `StatusLegend`             | `icon`, `title`, `items: {key, badge: ReactNode, description}[]`                                                                                                |
 | `composites/` | `StatusNotice`             | `title`, `reason`, `actorName?`, `timestamp?` (formatted `dd/MM/yyyy HH:mm` internally), `extra?`                                                               |
+| `composites/` | `PdfExportActions`         | `fetchPdf`, `permission`, `documentName`, `formCode?` — nút "In" + menu "Xuất" PDF; 8 màn chi tiết dùng chung, `OrderExportActions` giữ riêng |
 | `composites/` | `JobOperationReportDialog` | `row: JobOperationReportRow`, `disabledReason: string \| null` (null = can enter), `trigger`; ships with `resolveJobOperationReportDisabledReason(...)`         |
 | `primitives/` | `RowActions`               | `children`, `className?` — only wraps `flex items-center justify-center gap-1.5`                                                                                |
 

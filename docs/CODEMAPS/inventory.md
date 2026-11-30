@@ -54,7 +54,7 @@ All paths prefixed `/api`. Permission = BE `@Permissions`. "FE gate" in the trig
 |---|---|---|---|---|
 | List (loader) | getInventoryIssues | GET /inventory-issues | inventory:read | getInventoryIssues (src/api/inventory-issues/inventory-issues.controller.ts:45) |
 | Detail (loader) | getInventoryIssue | GET /inventory-issues/:issueId | inventory:read | getInventoryIssue (:57) |
-| Detail "In" / "Xuất" > PDF (`InventoryIssueExportActions`) | exportInventoryIssuePdf | GET /inventory-issues/:issueId/export-pdf | inventory:read | exportInventoryIssuePdf (:69) |
+| Detail "In" / "Xuất" > PDF (`PdfExportActions`) | exportInventoryIssuePdf | GET /inventory-issues/:issueId/export-pdf | inventory:read | exportInventoryIssuePdf (:69) |
 | Detail "Xuất kho" (DRAFT; FE gate inventory:update; `PostInventoryIssueDialog`: optional note + photos/files, camera on phone, photos >2MB downscaled) | postInventoryIssue | POST /inventory-issues/:issueId/post | inventory:update | postInventoryIssue (:123) |
 | Detail "Hủy phiếu" (DRAFT; FE gate also `outbound:update` when the issue has `outboundOrder`, the DO is cancelled too) | cancelInventoryIssue | POST /inventory-issues/:issueId/cancel | inventory:update (+ outbound:update for DO-linked) | cancelInventoryIssue (:142) |
 ### inventory-requisitions (BE codemap "State flows" requisition)
@@ -69,13 +69,13 @@ All paths prefixed `/api`. Permission = BE `@Permissions`. "FE gate" in the trig
 | Detail "Gửi duyệt" / "Gửi duyệt lại" | sendInventoryRequisition | POST /inventory-requisitions/:requisitionId/send | inventory-requisitions:update | sendInventoryRequisition (:152) |
 | Detail "Duyệt" | approveInventoryRequisition | POST /inventory-requisitions/:requisitionId/approve | inventory-requisitions:approve | approveInventoryRequisition (:170) |
 | Detail "Từ chối" (reason dialog) | rejectInventoryRequisition | POST /inventory-requisitions/:requisitionId/reject | inventory-requisitions:approve | rejectInventoryRequisition (:186) |
-| Detail "In" / "Xuất" > PDF (`InventoryRequisitionExportActions`) | exportInventoryRequisitionPdf | GET /inventory-requisitions/:requisitionId/export-pdf | inventory-requisitions:read | exportInventoryRequisitionPdf (:91) |
+| Detail "In" / "Xuất" > PDF (`PdfExportActions`) | exportInventoryRequisitionPdf | GET /inventory-requisitions/:requisitionId/export-pdf | inventory-requisitions:read | exportInventoryRequisitionPdf (:91) |
 ### supplier-returns (BE codemap "State flows" supplier return)
 | Action / trigger | Server fn | Endpoint | Permission | BE Controller.method (file:line) |
 |---|---|---|---|---|
 | List (loader) | getSupplierReturns | GET /supplier-returns | inventory:read | getSupplierReturns (src/api/supplier-returns/supplier-returns.controller.ts:39) |
 | Detail (loader) | getSupplierReturn | GET /supplier-returns/:supplierReturnId | inventory:read | getSupplierReturn (:51) |
-| Detail "In" / "Xuất" > PDF (`SupplierReturnExportActions`) | export-supplier-return-pdf | GET /supplier-returns/:supplierReturnId/export-pdf | inventory:read | exportSupplierReturnPdf |
+| Detail "In" / "Xuất" > PDF (`PdfExportActions`) | export-supplier-return-pdf | GET /supplier-returns/:supplierReturnId/export-pdf | inventory:read | exportSupplierReturnPdf |
 | Detail return-reason field (toast "Đã cập nhật lý do trả hàng") | updateSupplierReturn | PATCH /supplier-returns/:supplierReturnId | inventory:update | updateSupplierReturn (:64) |
 | Detail "Xác nhận xuất" (DRAFT; FE gate inventory:update; optional note + attachments) | postSupplierReturn | POST /supplier-returns/:supplierReturnId/post | inventory:update | postSupplierReturn (:82) |
 ### inventory-products and inventory-directs

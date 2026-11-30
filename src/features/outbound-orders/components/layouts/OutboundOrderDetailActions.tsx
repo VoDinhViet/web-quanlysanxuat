@@ -5,11 +5,13 @@ import {
   SendSquare,
 } from "@solar-icons/react"
 
+import { useServerFn } from "@tanstack/react-start"
 import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
 import { Button, LinkButton } from "@/components/ui/button"
 import { OutboundOrderApproveDialog } from "@/features/outbound-orders/components/composites/OutboundOrderApproveDialog"
 import { OutboundOrderCancelDialog } from "@/features/outbound-orders/components/composites/OutboundOrderCancelDialog"
-import { OutboundOrderExportActions } from "@/features/outbound-orders/components/layouts/OutboundOrderExportActions"
+import { PdfExportActions } from "@/components/shared/composites/PdfExportActions"
+import { exportOutboundOrderPdf } from "@/features/outbound-orders/api/server-functions/export-outbound-order-pdf.api"
 import { OutboundOrderRejectDialog } from "@/features/outbound-orders/components/composites/OutboundOrderRejectDialog"
 import { OutboundOrderSendDialog } from "@/features/outbound-orders/components/composites/OutboundOrderSendDialog"
 import {
@@ -32,6 +34,7 @@ type OutboundOrderDetailActionsProps = {
 export function OutboundOrderDetailActions({
   order,
 }: OutboundOrderDetailActionsProps) {
+  const exportOutboundOrderPdfFn = useServerFn(exportOutboundOrderPdf)
   const { status } = order
 
   return (
@@ -104,7 +107,13 @@ export function OutboundOrderDetailActions({
         </PermissionGate>
       )}
 
-      <OutboundOrderExportActions outboundOrderId={order.id} />
+      <PdfExportActions
+        fetchPdf={() =>
+          exportOutboundOrderPdfFn({ data: { outboundOrderId: order.id } })
+        }
+        permission="outbound:read"
+        documentName="phiếu giao hàng"
+      />
     </div>
   )
 }

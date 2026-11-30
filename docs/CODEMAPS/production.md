@@ -1,4 +1,4 @@
-<!-- Generated: 2026-11-09 | Files scanned: ~120 | Token estimate: ~5000 -->
+<!-- Generated: 2026-11-30 | Files scanned: ~120 | Token estimate: ~5000 -->
 # Production codemap (web)
 
 Production orders (LSX), production jobs (JOB), shop-floor execution, outsourcing OS-OUT and OS-IN. BE twin: `be-quanlysanxuat/docs/CODEMAPS/production.md` (sections 1 Modules, 2 Routes, 3 State flows, 4 Key rules, 5 Cross-domain links). Screen and button map: `docs/ui-flow.md`. Quality-side screens (OQC request, NCR): `docs/CODEMAPS/quality.md`.
@@ -55,7 +55,7 @@ Server fn file = kebab-case of the fn name + `.api.ts`. BE column is the handler
 | Pickers (OS-OUT create, inventory-receipts header, inventory-requisitions source); default status IN_PROGRESS | `getProductionJobOptions` | GET /api/production-jobs | production:read | :60 (same handler as above) |
 | List "Xuất" -> "Biểu mẫu kế hoạch sản xuất (N Job)" (selected jobs, same client; `jobIds=a,b`) | `exportProductionJobsPlanPdf` | GET /api/production-jobs/export-plan-pdf | production:read | :73 (`exportProductionPlanPdf`) |
 | JOB detail load | `getProductionJob` | GET /api/production-jobs/:jobId | production:read | :85 |
-| JOB detail header "In" / "Xuất" -> "Lệnh sản xuất" (`ProductionJobExportActions`) | `exportProductionJobPdf` | GET /api/production-jobs/:jobId/export-pdf | production:read | `exportProductionJobPdf` |
+| JOB detail header "In" / "Xuất" -> "Lệnh sản xuất" (`PdfExportActions`) | `exportProductionJobPdf` | GET /api/production-jobs/:jobId/export-pdf | production:read | `exportProductionJobPdf` |
 | BOM tab list | `getProductionJobBom` | GET /api/production-jobs/:jobId/bom | production:read | :98 |
 | Operations tab list | `getProductionJobOperations` | GET /api/production-jobs/:jobId/operations | production:read | :116 |
 | Notes section list | `getProductionJobNotes` | GET /api/production-jobs/:jobId/notes | production:read | :139 |
@@ -106,7 +106,7 @@ Server fn file = kebab-case of the fn name + `.api.ts`. BE column is the handler
 | Create wizard picker of open OS-OUT lines | `getPendingOrderItems` | GET /api/outsourcing-receipts/pending-order-items | outsourcing:read | :47 |
 | Detail header | `getOutsourcingReceipt` | GET /api/outsourcing-receipts/:outsourcingReceiptId | outsourcing:read | :59 |
 | Detail lines | `getOutsourcingReceiptItems` | GET /api/outsourcing-receipts/:outsourcingReceiptId/items | outsourcing:read | :74 (`getReceiptItems`) |
-| Detail "In" / "Xuất" > PDF (`OutsourcingReceiptExportActions`) | `exportOutsourcingReceiptPdf` | GET /api/outsourcing-receipts/:outsourcingReceiptId/export-pdf | outsourcing:read | `exportOutsourcingReceiptPdf` |
+| Detail "In" / "Xuất" > PDF (`PdfExportActions`) | `exportOutsourcingReceiptPdf` | GET /api/outsourcing-receipts/:outsourcingReceiptId/export-pdf | outsourcing:read | `exportOutsourcingReceiptPdf` |
 | Create wizard "Xác nhận nhập" (step 2 switch "Yêu cầu QC" = `requiresIqc`), then back to list | `createOutsourcingReceipt` | POST /api/outsourcing-receipts | outsourcing:create | :89 |
 | Detail "Hủy phiếu" | `cancelOutsourcingReceipt` | POST /api/outsourcing-receipts/:outsourcingReceiptId/cancel | outsourcing:update | :105 |
 

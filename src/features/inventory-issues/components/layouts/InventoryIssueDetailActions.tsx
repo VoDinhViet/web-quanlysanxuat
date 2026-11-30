@@ -19,7 +19,8 @@ import { Button } from "@/components/ui/button"
 import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
 import { cancelInventoryIssue } from "@/features/inventory-issues/api/server-functions/cancel-inventory-issue.api"
 import { PostInventoryIssueDialog } from "@/features/inventory-issues/components/composites/PostInventoryIssueDialog"
-import { InventoryIssueExportActions } from "@/features/inventory-issues/components/layouts/InventoryIssueExportActions"
+import { PdfExportActions } from "@/components/shared/composites/PdfExportActions"
+import { exportInventoryIssuePdf } from "@/features/inventory-issues/api/server-functions/export-inventory-issue-pdf.api"
 import {
   InventoryIssueStatus,
   InventoryIssueType,
@@ -36,6 +37,7 @@ type InventoryIssueDetailActionsProps = {
 export function InventoryIssueDetailActions({
   inventoryIssue,
 }: InventoryIssueDetailActionsProps) {
+  const exportInventoryIssuePdfFn = useServerFn(exportInventoryIssuePdf)
   const [isCancelOpen, setIsCancelOpen] = useState(false)
   const queryClient = useQueryClient()
   const cancelInventoryIssueFn = useServerFn(cancelInventoryIssue)
@@ -95,7 +97,14 @@ export function InventoryIssueDetailActions({
         </PermissionGate>
       )}
 
-      <InventoryIssueExportActions issueId={inventoryIssue.id} />
+      <PdfExportActions
+        fetchPdf={() =>
+          exportInventoryIssuePdfFn({ data: { issueId: inventoryIssue.id } })
+        }
+        permission="inventory:read"
+        documentName="phiếu xuất kho"
+        formCode="BM 09-02"
+      />
 
       <AlertDialog
         open={isCancelOpen}

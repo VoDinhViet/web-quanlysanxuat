@@ -1,11 +1,13 @@
 import { CheckCircle, CloseCircle, Lock } from "@solar-icons/react"
 
+import { useServerFn } from "@tanstack/react-start"
 import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
 import { Button } from "@/components/ui/button"
 import { PurchaseOrderCancelDialog } from "@/features/purchase-orders/components/composites/PurchaseOrderCancelDialog"
 import { PurchaseOrderCloseDialog } from "@/features/purchase-orders/components/composites/PurchaseOrderCloseDialog"
 import { PurchaseOrderConfirmDialog } from "@/features/purchase-orders/components/composites/PurchaseOrderConfirmDialog"
-import { PurchaseOrderExportActions } from "@/features/purchase-orders/components/layouts/PurchaseOrderExportActions"
+import { PdfExportActions } from "@/components/shared/composites/PdfExportActions"
+import { exportPurchaseOrderPdf } from "@/features/purchase-orders/api/server-functions/export-purchase-order-pdf.api"
 import {
   PurchaseOrderProgress,
   PurchaseOrderStatus,
@@ -22,6 +24,7 @@ type PurchaseOrderDetailActionsProps = {
 export function PurchaseOrderDetailActions({
   purchaseOrder,
 }: PurchaseOrderDetailActionsProps) {
+  const exportPurchaseOrderPdfFn = useServerFn(exportPurchaseOrderPdf)
   const isConfirmable =
     purchaseOrder.status === PurchaseOrderStatus.PENDING_CONFIRMATION &&
     purchaseOrder.expectedDate !== null &&
@@ -30,7 +33,16 @@ export function PurchaseOrderDetailActions({
   return (
     <div className="flex shrink-0 flex-col items-end gap-1.5">
       <div className="flex items-center gap-2">
-        <PurchaseOrderExportActions purchaseOrderId={purchaseOrder.id} />
+        <PdfExportActions
+          fetchPdf={() =>
+            exportPurchaseOrderPdfFn({
+              data: { purchaseOrderId: purchaseOrder.id },
+            })
+          }
+          permission="purchasing:read"
+          documentName="đơn đặt hàng"
+          formCode="BM 07-02"
+        />
 
         {purchaseOrder.status === PurchaseOrderStatus.PENDING_CONFIRMATION && (
           <PermissionGate permission="purchasing:update">

@@ -5,7 +5,6 @@ import {
   Printer,
 } from "@solar-icons/react"
 import { useMutation } from "@tanstack/react-query"
-import { useServerFn } from "@tanstack/react-start"
 import { Loader2 } from "lucide-react"
 import { toast } from "sonner"
 
@@ -19,34 +18,40 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { exportPurchaseOrderPdf } from "@/features/purchase-orders/api/server-functions/export-purchase-order-pdf.api"
 import {
   downloadBase64File,
   PDF_MIME_TYPE,
   printBase64Pdf,
 } from "@/lib/download-file"
+import type { PermissionCode } from "@/lib/types/permission.type"
 
-type PurchaseOrderExportActionsProps = {
-  purchaseOrderId: string
+type PdfExportActionsProps = {
+  fetchPdf: () => Promise<{ base64: string; filename: string }>
+  permission: PermissionCode
+  /** Tên tài liệu viết thường, vd "phiếu xuất kho"; dùng cho thông báo và nhãn menu. */
+  documentName: string
+  /** Mã biểu mẫu, vd "BM 09-02"; chỉ hiện trong thông báo xuất file. */
+  formCode?: string
 }
 
-export function PurchaseOrderExportActions({
-  purchaseOrderId,
-}: PurchaseOrderExportActionsProps) {
-  const exportPurchaseOrderPdfFn = useServerFn(exportPurchaseOrderPdf)
-
-  const { mutateAsync: fetchPdf, isPending: isFetchingPdf } = useMutation({
-    mutationFn: () => exportPurchaseOrderPdfFn({ data: { purchaseOrderId } }),
+export function PdfExportActions({
+  fetchPdf,
+  permission,
+  documentName,
+  formCode,
+}: PdfExportActionsProps) {
+  const { mutateAsync: requestPdf, isPending: isFetchingPdf } = useMutation({
+    mutationFn: fetchPdf,
   })
 
   const handlePrint = () => {
     toast.promise(
-      fetchPdf().then(({ base64 }) => {
+      requestPdf().then(({ base64 }) => {
         printBase64Pdf(base64)
       }),
       {
         loading: "Đang tải dữ liệu in...",
-        success: "Đã mở bản in đơn đặt hàng",
+        success: `Đã mở bản in ${documentName}`,
         error: (error) => error.message || "In thất bại",
       }
     )
@@ -54,19 +59,19 @@ export function PurchaseOrderExportActions({
 
   const handleExportPdf = () => {
     toast.promise(
-      fetchPdf().then(({ base64, filename }) => {
+      requestPdf().then(({ base64, filename }) => {
         downloadBase64File(base64, filename, PDF_MIME_TYPE)
       }),
       {
-        loading: "Đang tạo đơn đặt hàng...",
-        success: "Đã xuất đơn đặt hàng (BM 07-02)",
+        loading: `Đang tạo ${documentName}...`,
+        success: `Đã xuất ${documentName}${formCode ? ` (${formCode})` : ""}`,
         error: (error) => error.message || "Xuất file thất bại",
       }
     )
   }
 
   return (
-    <PermissionGate permission="purchasing:read">
+    <PermissionGate permission={permission}>
       <Button
         type="button"
         variant="outline"
@@ -102,8 +107,8 @@ export function PurchaseOrderExportActions({
           >
             <DocumentText className="mt-0.5 size-4 shrink-0 text-destructive" />
             <div className="flex flex-col">
-              <span className="text-xs font-medium text-foreground">
-                Đơn đặt hàng
+              <span className="text-xs font-medium text-foreground first-letter:uppercase">
+                {documentName}
               </span>
               <span className="text-xs text-muted-foreground">
                 File tài liệu PDF

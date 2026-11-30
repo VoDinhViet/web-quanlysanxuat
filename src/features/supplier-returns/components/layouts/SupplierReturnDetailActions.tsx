@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { revalidateLogic } from "@tanstack/react-form"
 
+import { useServerFn } from "@tanstack/react-start"
 import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
 import { Button } from "@/components/ui/button"
 import {
@@ -12,7 +13,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { EvidenceUploadField } from "@/components/shared/composites/EvidenceUploadField"
-import { SupplierReturnExportActions } from "@/features/supplier-returns/components/layouts/SupplierReturnExportActions"
+import { PdfExportActions } from "@/components/shared/composites/PdfExportActions"
+import { exportSupplierReturnPdf } from "@/features/supplier-returns/api/server-functions/export-supplier-return-pdf.api"
 import { usePostSupplierReturn } from "@/features/supplier-returns/hooks/use-post-supplier-return"
 import { postSupplierReturnSchema } from "@/features/supplier-returns/schemas/post-supplier-return.schema"
 import { useAppForm } from "@/hooks/use-app-form"
@@ -33,6 +35,7 @@ type SupplierReturnDetailActionsProps = {
 export function SupplierReturnDetailActions({
   supplierReturn,
 }: SupplierReturnDetailActionsProps) {
+  const exportSupplierReturnPdfFn = useServerFn(exportSupplierReturnPdf)
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [isUploading, setIsUploading] = useState(false)
 
@@ -72,7 +75,15 @@ export function SupplierReturnDetailActions({
         </PermissionGate>
       )}
 
-      <SupplierReturnExportActions supplierReturnId={supplierReturn.id} />
+      <PdfExportActions
+        fetchPdf={() =>
+          exportSupplierReturnPdfFn({
+            data: { supplierReturnId: supplierReturn.id },
+          })
+        }
+        permission="inventory:read"
+        documentName="phiếu xuất trả nhà cung cấp"
+      />
 
       <Dialog open={confirmOpen} onOpenChange={closeConfirm}>
         <DialogContent>

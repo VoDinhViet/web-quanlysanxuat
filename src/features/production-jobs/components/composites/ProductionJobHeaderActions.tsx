@@ -1,6 +1,7 @@
 import { Diskette, Refresh } from "@solar-icons/react"
 import { Calendar, ClipboardCheck } from "lucide-react"
 
+import { useServerFn } from "@tanstack/react-start"
 import { Button } from "@/components/ui/button"
 import {
   Tooltip,
@@ -9,7 +10,8 @@ import {
 } from "@/components/ui/tooltip"
 import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
 import { PlanProductionJobDialog } from "@/features/production-jobs/components/composites/PlanProductionJobDialog"
-import { ProductionJobExportActions } from "@/features/production-jobs/components/composites/ProductionJobExportActions"
+import { PdfExportActions } from "@/components/shared/composites/PdfExportActions"
+import { exportProductionJobPdf } from "@/features/production-jobs/api/server-functions/export-production-job-pdf.api"
 import { ReloadProductionJobSnapshotDialog } from "@/features/production-jobs/components/composites/ReloadProductionJobSnapshotDialog"
 import { RequestProductionJobQcDialog } from "@/features/production-jobs/components/composites/RequestProductionJobQcDialog"
 import { StartProductionJobDialog } from "@/features/production-jobs/components/composites/StartProductionJobDialog"
@@ -28,6 +30,7 @@ type ProductionJobHeaderActionsProps = {
 export function ProductionJobHeaderActions({
   job,
 }: ProductionJobHeaderActionsProps) {
+  const exportProductionJobPdfFn = useServerFn(exportProductionJobPdf)
   return (
     <div className="flex flex-wrap items-center gap-2">
       <PermissionGate permission="production:update">
@@ -36,7 +39,14 @@ export function ProductionJobHeaderActions({
         <PlanJobButton job={job} />
       </PermissionGate>
 
-      <ProductionJobExportActions productionJobId={job.id} />
+      <PdfExportActions
+        fetchPdf={() =>
+          exportProductionJobPdfFn({ data: { productionJobId: job.id } })
+        }
+        permission="production:read"
+        documentName="lệnh sản xuất theo Job"
+        formCode="BM 08-05"
+      />
 
       <PermissionGate permission="oqc:create">
         <RequestOqcButton job={job} />

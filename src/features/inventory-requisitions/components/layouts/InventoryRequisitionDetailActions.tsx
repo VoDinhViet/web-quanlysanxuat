@@ -8,13 +8,15 @@ import {
   Trash2,
 } from "lucide-react"
 
+import { useServerFn } from "@tanstack/react-start"
 import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
 import { Button, LinkButton } from "@/components/ui/button"
 import { ApproveRequisitionDialog } from "@/features/inventory-requisitions/components/composites/ApproveRequisitionDialog"
 import { DeleteRequisitionDialog } from "@/features/inventory-requisitions/components/composites/DeleteRequisitionDialog"
 import { RejectRequisitionDialog } from "@/features/inventory-requisitions/components/composites/RejectRequisitionDialog"
 import { SendRequisitionDialog } from "@/features/inventory-requisitions/components/composites/SendRequisitionDialog"
-import { InventoryRequisitionExportActions } from "@/features/inventory-requisitions/components/layouts/InventoryRequisitionExportActions"
+import { PdfExportActions } from "@/components/shared/composites/PdfExportActions"
+import { exportInventoryRequisitionPdf } from "@/features/inventory-requisitions/api/server-functions/export-inventory-requisition-pdf.api"
 import { InventoryRequisitionStatus } from "@/lib/types/inventory-requisition.type"
 import type { InventoryRequisitionDetail } from "@/lib/types/inventory-requisition.type"
 
@@ -31,6 +33,9 @@ type InventoryRequisitionDetailActionsProps = {
 export function InventoryRequisitionDetailActions({
   detail,
 }: InventoryRequisitionDetailActionsProps) {
+  const exportInventoryRequisitionPdfFn = useServerFn(
+    exportInventoryRequisitionPdf
+  )
   const navigate = useNavigate()
   const isDraft = detail.status === InventoryRequisitionStatus.DRAFT
   const isRejected = detail.status === InventoryRequisitionStatus.REJECTED
@@ -121,7 +126,16 @@ export function InventoryRequisitionDetailActions({
         </LinkButton>
       )}
 
-      <InventoryRequisitionExportActions requisitionId={detail.id} />
+      <PdfExportActions
+        fetchPdf={() =>
+          exportInventoryRequisitionPdfFn({
+            data: { requisitionId: detail.id },
+          })
+        }
+        permission="inventory-requisitions:read"
+        documentName="phiếu lãnh vật tư"
+        formCode="BM 09-03"
+      />
     </div>
   )
 }

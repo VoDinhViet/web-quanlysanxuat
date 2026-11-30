@@ -14,7 +14,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { cancelOutsourcingReceipt } from "@/features/outsourcing-receipts/api/server-functions/cancel-outsourcing-receipt.api"
-import { OutsourcingReceiptExportActions } from "@/features/outsourcing-receipts/components/layouts/OutsourcingReceiptExportActions"
+import { PdfExportActions } from "@/components/shared/composites/PdfExportActions"
+import { exportOutsourcingReceiptPdf } from "@/features/outsourcing-receipts/api/server-functions/export-outsourcing-receipt-pdf.api"
 import { InventoryDocumentStatus } from "@/lib/types/outsourcing-receipt.type"
 import type { OutsourcingReceiptDetail } from "@/lib/types/outsourcing-receipt.type"
 
@@ -31,6 +32,7 @@ type ConfirmAction = "cancel" | null
 export function OutsourcingReceiptDetailActions({
   receipt,
 }: OutsourcingReceiptDetailActionsProps) {
+  const exportOutsourcingReceiptPdfFn = useServerFn(exportOutsourcingReceiptPdf)
   const [confirmAction, setConfirmAction] = useState<ConfirmAction>(null)
   const queryClient = useQueryClient()
   const cancelOutsourcingReceiptFn = useServerFn(cancelOutsourcingReceipt)
@@ -74,7 +76,15 @@ export function OutsourcingReceiptDetailActions({
         </PermissionGate>
       )}
 
-      <OutsourcingReceiptExportActions outsourcingReceiptId={receipt.id} />
+      <PdfExportActions
+        fetchPdf={() =>
+          exportOutsourcingReceiptPdfFn({
+            data: { outsourcingReceiptId: receipt.id },
+          })
+        }
+        permission="outsourcing:read"
+        documentName="phiếu nhập gia công ngoài"
+      />
 
       {confirmAction && (
         <Dialog open onOpenChange={closeConfirm}>

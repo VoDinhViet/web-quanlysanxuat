@@ -2,11 +2,13 @@ import { useState } from "react"
 import { CloseCircle } from "@solar-icons/react"
 import { CheckCheck, Pencil, Send, Truck, Undo2 } from "lucide-react"
 
+import { useServerFn } from "@tanstack/react-start"
 import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
 import { Button, LinkButton } from "@/components/ui/button"
 import { OutsourcingOrderActionConfirmDialog } from "@/features/outsourcing-orders/components/composites/OutsourcingOrderActionConfirmDialog"
 import type { OutsourcingOrderConfirmAction } from "@/features/outsourcing-orders/components/composites/OutsourcingOrderActionConfirmDialog"
-import { OutsourcingOrderExportActions } from "@/features/outsourcing-orders/components/layouts/OutsourcingOrderExportActions"
+import { PdfExportActions } from "@/components/shared/composites/PdfExportActions"
+import { exportOutsourcingOrderPdf } from "@/features/outsourcing-orders/api/server-functions/export-outsourcing-order-pdf.api"
 import { RejectOutsourcingOrderDialog } from "@/features/outsourcing-orders/components/composites/RejectOutsourcingOrderDialog"
 import {
   canUpdateOutsourcingOrder,
@@ -24,6 +26,7 @@ type OutsourcingOrderDetailActionsProps = {
 export function OutsourcingOrderDetailActions({
   order,
 }: OutsourcingOrderDetailActionsProps) {
+  const exportOutsourcingOrderPdfFn = useServerFn(exportOutsourcingOrderPdf)
   const [confirmAction, setConfirmAction] =
     useState<OutsourcingOrderConfirmAction | null>(null)
 
@@ -102,7 +105,15 @@ export function OutsourcingOrderDetailActions({
         </PermissionGate>
       )}
 
-      <OutsourcingOrderExportActions outsourcingOrderId={order.id} />
+      <PdfExportActions
+        fetchPdf={() =>
+          exportOutsourcingOrderPdfFn({
+            data: { outsourcingOrderId: order.id },
+          })
+        }
+        permission="outsourcing:read"
+        documentName="phiếu xuất gia công ngoài"
+      />
 
       {confirmAction && (
         <OutsourcingOrderActionConfirmDialog
