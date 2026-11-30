@@ -116,7 +116,7 @@ LSX (`ProductionOrderStatus`: PENDING "Chờ duyệt", APPROVED "Đã duyệt", 
 - APPROVED -> COMPLETED has no button: BE closes it when all sibling JOBs complete. No "Hủy LSX" button or endpoint.
 - Approve invalidates production-orders, orders, production-jobs, reports.
 
-JOB (`ProductionJobStatus`: PENDING "Chưa SX", IN_PROGRESS "Đang SX", WAITING_QC "Chờ QC", WAITING_DELIVERY "Chờ giao hàng", COMPLETED "Hoàn thành")
+JOB (`ProductionJobStatus`: PENDING "Chưa SX", IN_PROGRESS "Đang SX", WAITING_QC "Yêu cầu QC", WAITING_DELIVERY "Chờ giao hàng", COMPLETED "Hoàn thành")
 ```
 PENDING --"Xác nhận kế hoạch" (startProductionJob, one-way)--> IN_PROGRESS
 PENDING only: "Tải lại" (reload snapshot), BOM tab "Thêm vật tư" / qty cell / "Xoá vật tư"

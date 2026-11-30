@@ -37,7 +37,7 @@ export const productionJobWarningLabels: Record<ProductionJobWarning, string> =
 export const productionJobStatusLabels: Record<ProductionJobStatus, string> = {
   [ProductionJobStatus.PENDING]: "Chưa SX",
   [ProductionJobStatus.IN_PROGRESS]: "Đang SX",
-  [ProductionJobStatus.WAITING_QC]: "Chờ QC",
+  [ProductionJobStatus.WAITING_QC]: "Yêu cầu QC",
   [ProductionJobStatus.WAITING_DELIVERY]: "Chờ giao hàng",
   [ProductionJobStatus.COMPLETED]: "Hoàn thành",
 }
@@ -264,7 +264,7 @@ export const productionJobLogActionLabels: Record<
 > = {
   [ProductionJobLogAction.CREATED]: "Tạo Job",
   [ProductionJobLogAction.STARTED]: "Bắt đầu SX",
-  [ProductionJobLogAction.WAITING_QC]: "Chuyển chờ QC",
+  [ProductionJobLogAction.WAITING_QC]: "Yêu cầu QC",
   [ProductionJobLogAction.WAITING_DELIVERY]: "Chuyển chờ giao hàng",
   [ProductionJobLogAction.COMPLETED]: "Hoàn thành Job",
   [ProductionJobLogAction.ITEMS_EDITED]: "Sửa vật tư",

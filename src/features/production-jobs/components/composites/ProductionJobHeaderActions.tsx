@@ -112,7 +112,7 @@ function RequestOqcButton({ job }: { job: ProductionJobDetail }) {
     job.status === ProductionJobStatus.IN_PROGRESS ||
     job.status === ProductionJobStatus.WAITING_QC
   const disabledReason = !canRequest
-    ? "Chỉ yêu cầu OQC được khi Job đang sản xuất hoặc chờ QC."
+    ? "Chỉ yêu cầu OQC được khi Job đang sản xuất hoặc đã yêu cầu QC."
     : job.oqcRequestableQuantity <= 0
       ? "Chưa có SL hoàn thành mới ở công đoạn cuối để kiểm."
       : null

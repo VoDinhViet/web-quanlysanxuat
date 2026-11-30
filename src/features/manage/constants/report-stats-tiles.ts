@@ -98,7 +98,7 @@ export function buildReportStatsTiles(stats: ReportStats): StatCard[] {
       trend: formatTrend(stats.runningJobsTrendCount, "hôm qua", formatCount),
     },
     {
-      label: "Chờ QC",
+      label: "Yêu cầu QC",
       value: stats.jobsWaitingQc,
       unit: "job",
       icon: Magnifer,
