@@ -13,7 +13,6 @@ import { toast } from "sonner"
 
 import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
 import { useAppForm } from "@/hooks/use-app-form"
-import { orderQueryOptions } from "@/features/orders/api"
 import { ProductionOrderDetailSummaryCard } from "@/features/production-orders/components/composites/ProductionOrderDetailSummaryCard"
 import { ProductionOrderItemsCard } from "@/features/production-orders/components/composites/ProductionOrderItemsCard"
 import { ProductionOrderLogsCard } from "@/features/production-orders/components/composites/ProductionOrderLogsCard"
@@ -40,11 +39,6 @@ function getProductionOrderDefaultValues(
   }
 }
 
-// The route param is the production order's own id, not the order's id (the backend detail
-// lookup key) — `production.order.id` drives the order fetch below, so that query can't run in
-// parallel with the production fetch (the loader awaits it first). Logs only need the route
-// param, so they load alongside the order fetch instead of chaining after it too — see the
-// route's loader.
 export function ProductionOrderDetailPage() {
   const { productionOrderId } = useParams({
     from: "/(authed)/manage_/production-orders_/$productionOrderId",
@@ -52,9 +46,6 @@ export function ProductionOrderDetailPage() {
 
   const { data: production } = useSuspenseQuery(
     productionOrderQueryOptions(productionOrderId)
-  )
-  const { data: order } = useSuspenseQuery(
-    orderQueryOptions(production.order.id)
   )
 
   // Client-driven, not loader-prefetched beyond page 1 — this is a secondary section on a page
@@ -99,7 +90,7 @@ export function ProductionOrderDetailPage() {
         breadcrumbs={[
           { label: "Bảng điều khiển", href: "/manage" },
           { label: "Lệnh sản xuất (LSX)", href: "/manage/production-orders" },
-          { label: order.code },
+          { label: production.order.code },
         ]}
       />
 
