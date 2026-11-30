@@ -45,6 +45,8 @@ const routePermissions: Record<ManageRoutePath, PermissionCode | null> = {
   "/manage/finished-goods-issues": "inventory:read",
 
   "/manage/finished-goods-receipts": "finished-goods-receipts:read",
+  "/manage/finished-goods-receipts/create-receipt":
+    "finished-goods-receipts:create",
   "/manage/finished-goods-receipts/$inventoryReceiptId":
     "finished-goods-receipts:read",
   "/manage/inventory-issues": "inventory:read",

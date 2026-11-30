@@ -26,10 +26,12 @@ import { ItemStatus } from "@/lib/types/item.type"
 import { inventoryReceiptItemDefaultValue } from "@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema"
 import { cn } from "@/lib/utils"
 import type { InventoryReceiptItemFormValue } from "@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema"
-import type { Direct } from "@/lib/types/direct.type"
+import type { InventoryReceiptPickerItem } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptReturnPickerColumns"
 import type { PageSize } from "@/components/shared/composites/Pagination"
 
-function buildPickedReturnItem(direct: Direct): InventoryReceiptItemFormValue {
+function buildPickedReturnItem(
+  direct: InventoryReceiptPickerItem
+): InventoryReceiptItemFormValue {
   return {
     ...inventoryReceiptItemDefaultValue,
     itemId: direct.id,
@@ -69,7 +71,7 @@ export const CreateInventoryReceiptReturnPickerSection = withForm({
     })
 
     const toggleRow = useCallback(
-      (direct: Direct) => {
+      (direct: InventoryReceiptPickerItem) => {
         const index = items.findIndex((item) => item.itemId === direct.id)
         if (index >= 0) {
           itemsField.removeValue(index)

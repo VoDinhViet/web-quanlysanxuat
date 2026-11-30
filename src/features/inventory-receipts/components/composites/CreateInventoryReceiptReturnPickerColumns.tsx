@@ -4,19 +4,27 @@ import type { appTableFeatures } from "@/lib/table-features"
 import { Checkbox } from "@/components/ui/checkbox"
 import { ItemImageCell } from "@/components/shared/primitives/ItemImageCell"
 import type { Direct } from "@/lib/types/direct.type"
+import type { FileResource } from "@/lib/types/file.type"
 
 const quantityFormatter = new Intl.NumberFormat("vi-VN")
 
+// Dòng của bảng chọn: vật tư (`Direct`) hoặc thành phẩm (`ProductInventoryItem`) đều đủ các field này.
+export type InventoryReceiptPickerItem = Pick<
+  Direct,
+  "id" | "code" | "name" | "unit" | "onHand"
+> & { image: Pick<FileResource, "url"> | null }
+
 const inventoryReceiptReturnPickerColumnHelper = createColumnHelper<
   typeof appTableFeatures,
-  Direct
+  InventoryReceiptPickerItem
 >()
 
 export type BuildCreateInventoryReceiptReturnPickerColumnsArgs = {
   pickedIds: Set<string>
   disabled: boolean
   allChecked: boolean
-  onToggleRow: (row: Direct) => void
+  itemHeader?: string
+  onToggleRow: (row: InventoryReceiptPickerItem) => void
   onToggleAll: (checked: boolean) => void
 }
 
@@ -27,6 +35,7 @@ export function buildCreateInventoryReceiptReturnPickerColumns({
   pickedIds,
   disabled,
   allChecked,
+  itemHeader = "Vật tư",
   onToggleRow,
   onToggleAll,
 }: BuildCreateInventoryReceiptReturnPickerColumnsArgs) {
@@ -66,7 +75,7 @@ export function buildCreateInventoryReceiptReturnPickerColumns({
     }),
     inventoryReceiptReturnPickerColumnHelper.display({
       id: "direct",
-      header: "Vật tư",
+      header: itemHeader,
       meta: { headerClassName: "min-w-56" },
       cell: ({ row }) => (
         <div>

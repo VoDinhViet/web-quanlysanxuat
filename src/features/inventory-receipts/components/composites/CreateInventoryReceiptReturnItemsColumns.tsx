@@ -21,6 +21,7 @@ const inventoryReceiptReturnItemColumnHelper = createColumnHelper<
 export type BuildCreateInventoryReceiptReturnItemColumnsArgs = {
   itemsField: AnyFieldApi
   disabled?: boolean
+  itemHeader?: string
 }
 
 // Own useReactTable columns cho bước ③, cùng khuôn CreateInventoryReceiptFromPoItemsColumns.tsx —
@@ -28,6 +29,7 @@ export type BuildCreateInventoryReceiptReturnItemColumnsArgs = {
 export function buildCreateInventoryReceiptReturnItemColumns({
   itemsField,
   disabled,
+  itemHeader = "Vật tư",
 }: BuildCreateInventoryReceiptReturnItemColumnsArgs) {
   return inventoryReceiptReturnItemColumnHelper.columns([
     inventoryReceiptReturnItemColumnHelper.display({
@@ -39,7 +41,7 @@ export function buildCreateInventoryReceiptReturnItemColumns({
       ),
     }),
     inventoryReceiptReturnItemColumnHelper.accessor("itemLabel", {
-      header: "Vật tư",
+      header: itemHeader,
       meta: { cellClassName: "font-medium text-foreground" },
     }),
     inventoryReceiptReturnItemColumnHelper.accessor("itemUnit", {

@@ -29,6 +29,10 @@ const productLedgerMovementTypeStyles: Record<
     badge: "bg-success/10 text-success",
     dot: "bg-success",
   },
+  [ProductLedgerMovementType.OTHER_RECEIPT]: {
+    badge: "bg-success/10 text-success",
+    dot: "bg-success",
+  },
   [ProductLedgerMovementType.DELIVERY]: {
     badge: "bg-warning-soft text-warning-ink",
     dot: "bg-amber-500 dark:bg-amber-400",

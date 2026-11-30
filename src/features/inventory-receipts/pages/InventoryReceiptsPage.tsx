@@ -1,6 +1,9 @@
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { Plus } from "lucide-react"
 
+import { LinkButton } from "@/components/ui/button"
+import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
 import { Surface } from "@/components/shared/layouts/Surface"
 import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
 import { TableQueryLoading } from "@/components/shared/primitives/TableQueryLoading"
@@ -24,6 +27,18 @@ export function InventoryReceiptsPage() {
       <Surface contentClassName="min-h-[calc(100svh-13rem)]">
         <InventoryReceiptsTableFilter
           search={search}
+          createAction={
+            <RoutePermissionGate route="/manage/inventory-receipts/create-receipt">
+              <LinkButton
+                to="/manage/inventory-receipts/create-receipt"
+                search={{ lane: "po" }}
+                className="text-xs"
+              >
+                <Plus className="size-3.5" />
+                Tạo phiếu nhập
+              </LinkButton>
+            </RoutePermissionGate>
+          }
           onSearchChange={(filters, replace) =>
             void navigate({
               search: (prev) => ({ ...prev, ...filters, page: 1 }),

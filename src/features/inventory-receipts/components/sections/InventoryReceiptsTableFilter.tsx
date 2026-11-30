@@ -1,8 +1,9 @@
 import { useState } from "react"
+import type { ReactNode } from "react"
 import { useDebounceCallback } from "usehooks-ts"
-import { Plus, RotateCw, Search } from "lucide-react"
+import { RotateCw, Search } from "lucide-react"
 
-import { Button, LinkButton } from "@/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -13,7 +14,6 @@ import {
 } from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
 import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
 import type {
   InventoryReceiptStatus,
   InventoryReceiptType,
@@ -47,14 +47,14 @@ type InventoryReceiptsTableFilterProps = {
     patch: Partial<InventoryReceiptsFilters>,
     replace?: boolean
   ) => void
-  // Finished-goods receipts have no create screen yet, so that page hides the button.
-  showCreateButton?: boolean
+  // The "create receipt" link differs per page (material vs finished goods), so each page passes its own.
+  createAction: ReactNode
 }
 
 export function InventoryReceiptsTableFilter({
   search,
   onSearchChange,
-  showCreateButton = true,
+  createAction,
 }: InventoryReceiptsTableFilterProps) {
   const [q, setQ] = useState(search.q ?? "")
 
@@ -207,18 +207,7 @@ export function InventoryReceiptsTableFilter({
             Xóa bộ lọc
           </Button>
 
-          {showCreateButton && (
-            <RoutePermissionGate route="/manage/inventory-receipts/create-receipt">
-              <LinkButton
-                to="/manage/inventory-receipts/create-receipt"
-                search={{ lane: "po" }}
-                className="text-xs"
-              >
-                <Plus className="size-3.5" />
-                Tạo phiếu nhập
-              </LinkButton>
-            </RoutePermissionGate>
-          )}
+          {createAction}
         </div>
       </div>
     </div>

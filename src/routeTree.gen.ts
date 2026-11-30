@@ -57,6 +57,7 @@ import { Route as authedManageDirectsImportRouteRouteImport } from './routes/(au
 import { Route as authedManageFinishedGoodsIssuesIndexRouteImport } from './routes/(authed)/manage_/finished-goods-issues/index'
 import { Route as authedManageFinishedGoodsReceiptsIndexRouteImport } from './routes/(authed)/manage_/finished-goods-receipts/index'
 import { Route as authedManageFinishedGoodsReceiptsInventoryReceiptIdRouteImport } from './routes/(authed)/manage_/finished-goods-receipts_/$inventoryReceiptId'
+import { Route as authedManageFinishedGoodsReceiptsCreateReceiptRouteImport } from './routes/(authed)/manage_/finished-goods-receipts_/create-receipt'
 import { Route as authedManageInventoryDirectsIndexRouteImport } from './routes/(authed)/manage_/inventory-directs/index'
 import { Route as authedManageInventoryIssuesIndexRouteImport } from './routes/(authed)/manage_/inventory-issues/index'
 import { Route as authedManageInventoryIssuesIssueIdRouteImport } from './routes/(authed)/manage_/inventory-issues_/$issueId'
@@ -413,6 +414,12 @@ const authedManageFinishedGoodsReceiptsInventoryReceiptIdRoute =
   authedManageFinishedGoodsReceiptsInventoryReceiptIdRouteImport.update({
     id: '/manage_/finished-goods-receipts_/$inventoryReceiptId',
     path: '/manage/finished-goods-receipts/$inventoryReceiptId',
+    getParentRoute: () => authedRouteRoute,
+  } as any)
+const authedManageFinishedGoodsReceiptsCreateReceiptRoute =
+  authedManageFinishedGoodsReceiptsCreateReceiptRouteImport.update({
+    id: '/manage_/finished-goods-receipts_/create-receipt',
+    path: '/manage/finished-goods-receipts/create-receipt',
     getParentRoute: () => authedRouteRoute,
   } as any)
 const authedManageInventoryDirectsIndexRoute =
@@ -947,6 +954,7 @@ export interface FileRoutesByFullPath {
   '/manage/users/create': typeof authedManageUsersCreateRouteRouteWithChildren
   '/manage/departments/$departmentId': typeof authedManageDepartmentsDepartmentIdRoute
   '/manage/finished-goods-receipts/$inventoryReceiptId': typeof authedManageFinishedGoodsReceiptsInventoryReceiptIdRoute
+  '/manage/finished-goods-receipts/create-receipt': typeof authedManageFinishedGoodsReceiptsCreateReceiptRoute
   '/manage/inventory-issues/$issueId': typeof authedManageInventoryIssuesIssueIdRoute
   '/manage/inventory-products/$itemId': typeof authedManageInventoryProductsItemIdRoute
   '/manage/inventory-receipts/$inventoryReceiptId': typeof authedManageInventoryReceiptsInventoryReceiptIdRoute
@@ -1039,6 +1047,7 @@ export interface FileRoutesByTo {
   '/manage': typeof authedManageRoute
   '/manage/departments/$departmentId': typeof authedManageDepartmentsDepartmentIdRoute
   '/manage/finished-goods-receipts/$inventoryReceiptId': typeof authedManageFinishedGoodsReceiptsInventoryReceiptIdRoute
+  '/manage/finished-goods-receipts/create-receipt': typeof authedManageFinishedGoodsReceiptsCreateReceiptRoute
   '/manage/inventory-issues/$issueId': typeof authedManageInventoryIssuesIssueIdRoute
   '/manage/inventory-products/$itemId': typeof authedManageInventoryProductsItemIdRoute
   '/manage/inventory-receipts/$inventoryReceiptId': typeof authedManageInventoryReceiptsInventoryReceiptIdRoute
@@ -1173,6 +1182,7 @@ export interface FileRoutesById {
   '/(authed)/manage_/users_/create': typeof authedManageUsersCreateRouteRouteWithChildren
   '/(authed)/manage_/departments_/$departmentId': typeof authedManageDepartmentsDepartmentIdRoute
   '/(authed)/manage_/finished-goods-receipts_/$inventoryReceiptId': typeof authedManageFinishedGoodsReceiptsInventoryReceiptIdRoute
+  '/(authed)/manage_/finished-goods-receipts_/create-receipt': typeof authedManageFinishedGoodsReceiptsCreateReceiptRoute
   '/(authed)/manage_/inventory-issues_/$issueId': typeof authedManageInventoryIssuesIssueIdRoute
   '/(authed)/manage_/inventory-products_/$itemId': typeof authedManageInventoryProductsItemIdRoute
   '/(authed)/manage_/inventory-receipts_/$inventoryReceiptId': typeof authedManageInventoryReceiptsInventoryReceiptIdRoute
@@ -1306,6 +1316,7 @@ export interface FileRouteTypes {
     | '/manage/users/create'
     | '/manage/departments/$departmentId'
     | '/manage/finished-goods-receipts/$inventoryReceiptId'
+    | '/manage/finished-goods-receipts/create-receipt'
     | '/manage/inventory-issues/$issueId'
     | '/manage/inventory-products/$itemId'
     | '/manage/inventory-receipts/$inventoryReceiptId'
@@ -1398,6 +1409,7 @@ export interface FileRouteTypes {
     | '/manage'
     | '/manage/departments/$departmentId'
     | '/manage/finished-goods-receipts/$inventoryReceiptId'
+    | '/manage/finished-goods-receipts/create-receipt'
     | '/manage/inventory-issues/$issueId'
     | '/manage/inventory-products/$itemId'
     | '/manage/inventory-receipts/$inventoryReceiptId'
@@ -1531,6 +1543,7 @@ export interface FileRouteTypes {
     | '/(authed)/manage_/users_/create'
     | '/(authed)/manage_/departments_/$departmentId'
     | '/(authed)/manage_/finished-goods-receipts_/$inventoryReceiptId'
+    | '/(authed)/manage_/finished-goods-receipts_/create-receipt'
     | '/(authed)/manage_/inventory-issues_/$issueId'
     | '/(authed)/manage_/inventory-products_/$itemId'
     | '/(authed)/manage_/inventory-receipts_/$inventoryReceiptId'
@@ -1960,6 +1973,13 @@ declare module '@tanstack/react-router' {
       path: '/manage/finished-goods-receipts/$inventoryReceiptId'
       fullPath: '/manage/finished-goods-receipts/$inventoryReceiptId'
       preLoaderRoute: typeof authedManageFinishedGoodsReceiptsInventoryReceiptIdRouteImport
+      parentRoute: typeof authedRouteRoute
+    }
+    '/(authed)/manage_/finished-goods-receipts_/create-receipt': {
+      id: '/(authed)/manage_/finished-goods-receipts_/create-receipt'
+      path: '/manage/finished-goods-receipts/create-receipt'
+      fullPath: '/manage/finished-goods-receipts/create-receipt'
+      preLoaderRoute: typeof authedManageFinishedGoodsReceiptsCreateReceiptRouteImport
       parentRoute: typeof authedRouteRoute
     }
     '/(authed)/manage_/inventory-directs/': {
@@ -3178,6 +3198,7 @@ interface authedRouteRouteChildren {
   authedManageUsersCreateRouteRoute: typeof authedManageUsersCreateRouteRouteWithChildren
   authedManageDepartmentsDepartmentIdRoute: typeof authedManageDepartmentsDepartmentIdRoute
   authedManageFinishedGoodsReceiptsInventoryReceiptIdRoute: typeof authedManageFinishedGoodsReceiptsInventoryReceiptIdRoute
+  authedManageFinishedGoodsReceiptsCreateReceiptRoute: typeof authedManageFinishedGoodsReceiptsCreateReceiptRoute
   authedManageInventoryIssuesIssueIdRoute: typeof authedManageInventoryIssuesIssueIdRoute
   authedManageInventoryProductsItemIdRoute: typeof authedManageInventoryProductsItemIdRoute
   authedManageInventoryReceiptsInventoryReceiptIdRoute: typeof authedManageInventoryReceiptsInventoryReceiptIdRoute
@@ -3294,6 +3315,8 @@ const authedRouteRouteChildren: authedRouteRouteChildren = {
     authedManageDepartmentsDepartmentIdRoute,
   authedManageFinishedGoodsReceiptsInventoryReceiptIdRoute:
     authedManageFinishedGoodsReceiptsInventoryReceiptIdRoute,
+  authedManageFinishedGoodsReceiptsCreateReceiptRoute:
+    authedManageFinishedGoodsReceiptsCreateReceiptRoute,
   authedManageInventoryIssuesIssueIdRoute:
     authedManageInventoryIssuesIssueIdRoute,
   authedManageInventoryProductsItemIdRoute:

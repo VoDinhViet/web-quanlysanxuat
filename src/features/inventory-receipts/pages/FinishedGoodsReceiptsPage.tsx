@@ -1,6 +1,9 @@
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { Plus } from "lucide-react"
 
+import { LinkButton } from "@/components/ui/button"
+import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
 import { Surface } from "@/components/shared/layouts/Surface"
 import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
 import { TableQueryLoading } from "@/components/shared/primitives/TableQueryLoading"
@@ -10,7 +13,7 @@ import { InventoryReceiptsTableFilter } from "@/features/inventory-receipts/comp
 import { InventoryReceiptLegend } from "@/features/inventory-receipts/components/primitives/InventoryReceiptLegend"
 import { ReceiptStockKind } from "@/lib/types/inventory-receipt.type"
 
-// Same list as the receipts page, pinned to finished-goods receipts (from OQC or other sources).
+// Same list as the receipts page, pinned to finished-goods receipts (from OQC or manual receipts).
 export function FinishedGoodsReceiptsPage() {
   const search = useSearch({
     from: "/(authed)/manage_/finished-goods-receipts/",
@@ -27,7 +30,17 @@ export function FinishedGoodsReceiptsPage() {
       <Surface contentClassName="min-h-[calc(100svh-13rem)]">
         <InventoryReceiptsTableFilter
           search={search}
-          showCreateButton={false}
+          createAction={
+            <RoutePermissionGate route="/manage/finished-goods-receipts/create-receipt">
+              <LinkButton
+                to="/manage/finished-goods-receipts/create-receipt"
+                className="text-xs"
+              >
+                <Plus className="size-3.5" />
+                Tạo phiếu nhập
+              </LinkButton>
+            </RoutePermissionGate>
+          }
           onSearchChange={(filters, replace) =>
             void navigate({
               search: (prev) => ({ ...prev, ...filters, page: 1 }),

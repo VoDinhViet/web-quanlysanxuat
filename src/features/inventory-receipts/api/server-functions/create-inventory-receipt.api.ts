@@ -45,7 +45,7 @@ function resolveCreateInventoryReceiptErrorMessage(error: unknown): string {
 
 // Luôn tạo ở DRAFT, chưa đụng tồn kho — xem CreateInventoryReceiptForm.tsx. Trả về id và loại kho
 // vừa tạo: các form cần cả hai để gọi confirmInventoryReceipt ngay sau đó khi người dùng chọn
-// "Xác nhận" thay vì "Lưu nháp" (BE tự suy ra loại kho từ các dòng vật tư).
+// "Xác nhận" thay vì "Lưu nháp" (luôn MATERIAL).
 export const createInventoryReceipt = createServerFn({ method: "POST" })
   .validator(createInventoryReceiptSchema)
   .handler(

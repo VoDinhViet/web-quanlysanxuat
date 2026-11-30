@@ -299,8 +299,9 @@ export function InventoryReceiptDetailActions({
                     <span className="font-mono font-medium text-foreground">
                       {inventoryReceipt.code}
                     </span>{" "}
-                    sẽ cộng tồn kho theo các dòng vật tư đã khai báo. Sau khi
-                    xác nhận, phiếu không thể sửa được nữa.
+                    sẽ cộng tồn kho theo các dòng{" "}
+                    {isFinishedGoods ? "thành phẩm" : "vật tư"} đã khai báo. Sau
+                    khi xác nhận, phiếu không thể sửa được nữa.
                   </>
                 ) : (
                   <>
