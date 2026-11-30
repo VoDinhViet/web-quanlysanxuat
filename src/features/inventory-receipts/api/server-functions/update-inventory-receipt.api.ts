@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start"
 import axios from "axios"
 
+import { RECEIPT_DATE_OUT_OF_RANGE_MESSAGE } from "@/features/inventory-receipts/constants/receipt-date"
 import { updateInventoryReceiptSchema } from "@/features/inventory-receipts/schemas/update-inventory-receipt.schema"
 import { http, logHttpError } from "@/lib/http"
 import type { ApiErrorResponse } from "@/lib/http"
@@ -31,6 +32,8 @@ function resolveUpdateInventoryReceiptErrorMessage(error: unknown): string {
       return "Dòng đơn mua hàng không tồn tại."
     case "inventory_receipt.error.purchase_orders_supplier_mismatch":
       return "Các PO trong một phiếu phải cùng nhà cung cấp."
+    case "inventory_receipt.error.receipt_date_out_of_range":
+      return `${RECEIPT_DATE_OUT_OF_RANGE_MESSAGE}.`
     case "purchase_order_item.error.received_quantity_exceeded":
       return "SL nhận vượt quá SL còn lại của dòng đơn mua hàng. Vui lòng tải lại trang và kiểm tra lại số lượng."
     case "inventory_receipt.error.other_reason_required":

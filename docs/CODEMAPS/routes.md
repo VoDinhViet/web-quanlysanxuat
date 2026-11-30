@@ -71,7 +71,7 @@ All 125 files under `src/routes/`. Tree shape and guard flow: `architecture.md`.
 | `/manage/finished-goods-receipts` | `finished-goods-receipts/index.tsx` | FinishedGoodsReceiptsPage | inventory-receipts | inventoryReceipts (FINISHED_GOODS) | finished-goods-receipts:read |
 | `/manage/finished-goods-receipts/create-receipt` | `finished-goods-receipts_/create-receipt.tsx` | CreateFinishedGoodsReceiptPage | inventory-receipts | - | finished-goods-receipts:create |
 | `/manage/finished-goods-receipts/$inventoryReceiptId` | `finished-goods-receipts_/$inventoryReceiptId.tsx` | FinishedGoodsReceiptDetailPage | inventory-receipts | inventoryReceipt | finished-goods-receipts:read |
-| `/manage/inventory-receipts/create-receipt` | `inventory-receipts_/create-receipt.tsx` | CreateInventoryReceiptReceiptPage | inventory-receipts | - | inventory:create |
+| `/manage/inventory-receipts/create-receipt` | `inventory-receipts_/create-receipt.tsx` | CreateInventoryReceiptPage | inventory-receipts | - | inventory:create |
 | `/manage/finished-goods-issues` | `finished-goods-issues/index.tsx` | FinishedGoodsIssuesPage | inventory-issues | inventoryIssues (SALES) | inventory:read |
 | `/manage/inventory-issues` | `inventory-issues/index.tsx` | InventoryIssuesPage | inventory-issues | inventoryIssues | inventory:read |
 | `/manage/inventory-issues/$issueId` | `inventory-issues_/$issueId.tsx` | InventoryIssueDetailPage | inventory-issues | inventoryIssue | inventory:read |

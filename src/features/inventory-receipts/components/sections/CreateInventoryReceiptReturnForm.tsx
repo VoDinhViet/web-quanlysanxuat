@@ -15,6 +15,7 @@ import {
   CreateInventoryReceiptReturnStepsTabs,
   stepItems,
 } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptReturnStepsTabs"
+import { getReceiptDateRange } from "@/features/inventory-receipts/constants/receipt-date"
 import {
   createInventoryReceiptReturnFormDefaultValues,
   createInventoryReceiptReturnSchema,
@@ -35,7 +36,10 @@ export function CreateInventoryReceiptReturnForm() {
   const { submit, isPending, shouldConfirmRef } = useCreateInventoryReceipt()
 
   const form = useAppForm({
-    defaultValues: createInventoryReceiptReturnFormDefaultValues,
+    defaultValues: {
+      ...createInventoryReceiptReturnFormDefaultValues,
+      receiptDate: getReceiptDateRange().max,
+    },
     validationLogic: revalidateLogic(),
     validators: {
       onDynamic: createInventoryReceiptReturnSchema,

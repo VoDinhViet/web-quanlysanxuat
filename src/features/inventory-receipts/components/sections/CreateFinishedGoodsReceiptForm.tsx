@@ -16,6 +16,7 @@ import {
   CreateFinishedGoodsReceiptStepsTabs,
   finishedGoodsReceiptStepItems,
 } from "@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptStepsTabs"
+import { getReceiptDateRange } from "@/features/inventory-receipts/constants/receipt-date"
 import {
   createFinishedGoodsReceiptFormDefaultValues,
   createFinishedGoodsReceiptSchema,
@@ -36,7 +37,10 @@ export function CreateFinishedGoodsReceiptForm() {
     useCreateFinishedGoodsReceipt()
 
   const form = useAppForm({
-    defaultValues: createFinishedGoodsReceiptFormDefaultValues,
+    defaultValues: {
+      ...createFinishedGoodsReceiptFormDefaultValues,
+      receiptDate: getReceiptDateRange().max,
+    },
     validationLogic: revalidateLogic(),
     validators: {
       onDynamic: createFinishedGoodsReceiptSchema,

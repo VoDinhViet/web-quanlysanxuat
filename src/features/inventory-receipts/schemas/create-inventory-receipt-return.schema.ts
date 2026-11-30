@@ -14,8 +14,8 @@ import {
 // hàng đã mua — xem CreateInventoryReceiptReturnHeaderSection.tsx) và `reason` ("PO / Lý do" Kho
 // ghi để biết lô hàng nhập làm gì, hiện ở cột "PO / Lý do" của danh sách phiếu nhập; BE không
 // ép). `note` để tuỳ chọn. `refine` (không `.extend()`) giữ nguyên z.input y hệt
-// CreateInventoryReceiptSchema — cần thiết để CreateInventoryReceiptGenericItemsSection (withForm
-// khoá cứng theo type đó) tái dùng được thẳng, không phải ép kiểu ở call site.
+// CreateInventoryReceiptSchema — cần thiết để các section withForm khoá cứng theo type đó
+// tái dùng được thẳng, không phải ép kiểu ở call site.
 export const createInventoryReceiptReturnSchema = createInventoryReceiptSchema
   .refine((value) => Boolean(value.clientId), {
     message: "Vui lòng chọn khách hàng",

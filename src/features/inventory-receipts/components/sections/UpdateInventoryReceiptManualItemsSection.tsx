@@ -11,26 +11,25 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
 import { withForm } from "@/hooks/use-app-form"
 import { InventoryReceiptItemDialog } from "@/features/inventory-receipts/components/composites/InventoryReceiptItemDialog"
-import { createInventoryReceiptFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt.schema"
+import { updateInventoryReceiptFormDefaultValues } from "@/features/inventory-receipts/schemas/update-inventory-receipt.schema"
 import type { InventoryReceiptItemFormValue } from "@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema"
 import { resolveInventoryReceiptItemType } from "@/lib/types/inventory-receipt.type"
 import { vndFormatter } from "@/lib/currency"
 
-// Chế độ chọn vật tư/thành phẩm chung — mặc định khi phiếu chưa gắn `purchaseOrderId`. Loại vật
-// phẩm (`itemType`) suy từ `receiptType` đang chọn qua `resolveInventoryReceiptItemType`:
-// PURCHASE/RETURN tìm vật tư (RETURN = khách hàng cung cấp vật tư gia công), PRODUCTION tìm
-// thành phẩm. Không có cột ĐVT: itemOptionsQueryOptions (qua useGetInventoryReceiptItemOptions)
-// chỉ trả {id,code,name}, không có unit.
-export const CreateInventoryReceiptGenericItemsSection = withForm({
-  defaultValues: createInventoryReceiptFormDefaultValues,
+// Dòng vật tư/thành phẩm chọn tay (không theo PO) của form sửa phiếu. `withForm` bind theo shape
+// riêng của form update (cùng cách orders tách CreateOrderQuantitiesStep.tsx/
+// UpdateOrderQuantitiesStep.tsx). InventoryReceiptItemDialog tự quản lý form riêng nên không bind
+// theo shape của form cha.
+export const UpdateInventoryReceiptManualItemsSection = withForm({
+  defaultValues: updateInventoryReceiptFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
     const [dialogOpen, setDialogOpen] = useState(false)

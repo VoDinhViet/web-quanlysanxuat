@@ -325,9 +325,17 @@ type DateFieldProps = {
   label: string
   required?: boolean
   disabled?: boolean
+  minDate?: string
+  maxDate?: string
 }
 
-export function DateField({ label, required, disabled }: DateFieldProps) {
+export function DateField({
+  label,
+  required,
+  disabled,
+  minDate,
+  maxDate,
+}: DateFieldProps) {
   const field = useFieldContext<string>()
   const isInvalid =
     field.state.meta.isTouched && field.state.meta.errors.length > 0
@@ -342,6 +350,8 @@ export function DateField({ label, required, disabled }: DateFieldProps) {
         onChange={field.handleChange}
         onBlur={field.handleBlur}
         disabled={disabled}
+        minDate={minDate}
+        maxDate={maxDate}
       />
       <FieldError errors={field.state.meta.errors} />
     </Field>

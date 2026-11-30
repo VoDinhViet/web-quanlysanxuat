@@ -1,5 +1,10 @@
 import { z } from "zod"
 
+import {
+  getReceiptDateRange,
+  RECEIPT_DATE_OUT_OF_RANGE_MESSAGE,
+} from "@/features/inventory-receipts/constants/receipt-date"
+
 import { inventoryReceiptItemFormSchema } from "@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema"
 import { emptyToUndefined, toIsoDate } from "@/lib/zod-transforms"
 
@@ -10,6 +15,10 @@ export const createFinishedGoodsReceiptSchema = z.object({
   receiptDate: z
     .string()
     .min(1, "Vui lòng chọn ngày chứng từ")
+    .refine((value) => {
+      const { min, max } = getReceiptDateRange()
+      return value >= min && value <= max
+    }, RECEIPT_DATE_OUT_OF_RANGE_MESSAGE)
     .transform(toIsoDate),
   reason: z
     .string()

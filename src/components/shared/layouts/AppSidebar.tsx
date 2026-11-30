@@ -181,7 +181,7 @@ const menuGroups: MenuGroup[] = [
     label: "Quản lý kho",
     items: [
       {
-        label: "Nhập kho",
+        label: "Nhập kho vật tư",
         icon: PackagePlus,
         href: "/manage/inventory-receipts",
         todoBadgeKey: "inventoryReceiptsToPost",

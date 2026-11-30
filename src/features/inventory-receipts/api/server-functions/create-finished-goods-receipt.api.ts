@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start"
 import axios from "axios"
 
+import { RECEIPT_DATE_OUT_OF_RANGE_MESSAGE } from "@/features/inventory-receipts/constants/receipt-date"
 import { createFinishedGoodsReceiptSchema } from "@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema"
 import { http, logHttpError } from "@/lib/http"
 import type { ApiErrorResponse } from "@/lib/http"
@@ -20,6 +21,8 @@ function resolveCreateFinishedGoodsReceiptErrorMessage(error: unknown): string {
       return "Phiếu nhập thành phẩm chỉ được chứa thành phẩm, không trộn vật tư."
     case "inventory_receipt.error.other_reason_required":
       return "Vui lòng nhập lý do nhập kho."
+    case "inventory_receipt.error.receipt_date_out_of_range":
+      return `${RECEIPT_DATE_OUT_OF_RANGE_MESSAGE}.`
     case "auth.error.forbidden":
       return "Bạn không có quyền tạo phiếu nhập kho thành phẩm."
     default:

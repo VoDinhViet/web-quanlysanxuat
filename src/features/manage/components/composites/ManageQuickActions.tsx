@@ -44,7 +44,7 @@ const quickActions: QuickAction[] = [
     to: "/manage/outsourcing-receipts/create",
   },
   {
-    label: "Nhập kho",
+    label: "Nhập kho vật tư",
     icon: Box,
     to: "/manage/inventory-receipts/create-receipt",
   },

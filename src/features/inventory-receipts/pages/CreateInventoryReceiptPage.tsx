@@ -2,7 +2,7 @@ import { useNavigate, useSearch } from "@tanstack/react-router"
 
 import { Tabs, TabsContent } from "@/components/ui/tabs"
 import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { CreateInventoryReceiptReceiptTabs } from "@/features/inventory-receipts/components/layouts/CreateInventoryReceiptReceiptTabs"
+import { CreateInventoryReceiptLaneTabs } from "@/features/inventory-receipts/components/layouts/CreateInventoryReceiptLaneTabs"
 import { CreateInventoryReceiptFromPoForm } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptFromPoForm"
 import { CreateInventoryReceiptOtherForm } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptOtherForm"
 import { CreateInventoryReceiptReturnForm } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptReturnForm"
@@ -12,7 +12,7 @@ import { createInventoryReceiptLaneSchema } from "@/features/inventory-receipts/
 // làn bằng `?lane=`, thay vì route riêng. Mỗi TabsContent render nguyên 1 form tự chứa (bg-card +
 // help panel riêng) — dải tab không bọc card, không gộp "one continuous panel" như
 // ProductDetailPage.tsx, tránh card lồng card.
-export function CreateInventoryReceiptReceiptPage() {
+export function CreateInventoryReceiptPage() {
   const { lane } = useSearch({
     from: "/(authed)/manage_/inventory-receipts_/create-receipt",
   })
@@ -36,14 +36,14 @@ export function CreateInventoryReceiptReceiptPage() {
         breadcrumbs={[
           { label: "Bảng điều khiển", href: "/manage" },
           { label: "Quản lý kho" },
-          { label: "Nhập kho", href: "/manage/inventory-receipts" },
+          { label: "Nhập kho vật tư", href: "/manage/inventory-receipts" },
           { label: "Tạo phiếu nhập kho" },
         ]}
       />
 
       <div className="w-full p-4 sm:p-5 lg:p-6">
         <Tabs value={lane} onValueChange={handleLaneChange} className="gap-4">
-          <CreateInventoryReceiptReceiptTabs />
+          <CreateInventoryReceiptLaneTabs />
 
           <TabsContent value="po">
             <CreateInventoryReceiptFromPoForm />

@@ -21,6 +21,9 @@ type DatePickerProps = {
   onChange: (value: string) => void
   onBlur?: () => void
   disabled?: boolean
+  // `yyyy-MM-dd`; ngày ngoài khoảng bị khóa trong lịch.
+  minDate?: string
+  maxDate?: string
 }
 
 export function DatePicker({
@@ -28,6 +31,8 @@ export function DatePicker({
   onChange,
   onBlur,
   disabled,
+  minDate,
+  maxDate,
 }: DatePickerProps) {
   const [open, setOpen] = useState(false)
   const selectedDate = value.length > 0 ? parseISO(value) : undefined
@@ -62,6 +67,10 @@ export function DatePicker({
           captionLayout="dropdown"
           defaultMonth={selectedDate}
           selected={selectedDate}
+          disabled={[
+            ...(minDate ? [{ before: parseISO(minDate) }] : []),
+            ...(maxDate ? [{ after: parseISO(maxDate) }] : []),
+          ]}
           onSelect={(date) => {
             if (!date) return
             onChange(format(date, "yyyy-MM-dd"))

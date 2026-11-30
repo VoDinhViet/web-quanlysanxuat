@@ -28,11 +28,11 @@ const laneItems: LaneItem[] = [
 ]
 
 // Chỉ vẽ dải trigger — Tabs root (value/onValueChange) + TabsContent panel sống ở
-// CreateInventoryReceiptReceiptPage.tsx, cùng cách ProductDetailTabs.tsx tách ("Only the
+// CreateInventoryReceiptPage.tsx, cùng cách ProductDetailTabs.tsx tách ("Only the
 // triggers — the panels live in the page"). Không có prop khoá/disable như
 // CreateInventoryReceiptFromPoStepsTabs.tsx — 3 làn không phụ thuộc dữ liệu lẫn nhau, luôn tự
 // do chuyển qua lại.
-export function CreateInventoryReceiptReceiptTabs() {
+export function CreateInventoryReceiptLaneTabs() {
   return (
     <div className="border-b border-border">
       <TabsList

@@ -28,7 +28,7 @@ export function InventoryReceiptDetailPage() {
           { label: "Bảng điều khiển", href: "/manage" },
           { label: "Quản lý kho" },
           {
-            label: "Nhập kho",
+            label: "Nhập kho vật tư",
             href: "/manage/inventory-receipts",
           },
           { label: inventoryReceipt.code },

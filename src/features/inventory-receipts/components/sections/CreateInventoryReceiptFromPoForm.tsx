@@ -1,4 +1,3 @@
-import { format } from "date-fns"
 import { useEffect, useRef, useState } from "react"
 import { revalidateLogic, useField } from "@tanstack/react-form"
 import { useNavigate } from "@tanstack/react-router"
@@ -27,6 +26,7 @@ import {
 } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptFromPoStepsTabs"
 import { confirmInventoryReceipt } from "@/features/inventory-receipts/api/server-functions/confirm-inventory-receipt.api"
 import { createInventoryReceipt } from "@/features/inventory-receipts/api/server-functions/create-inventory-receipt.api"
+import { getReceiptDateRange } from "@/features/inventory-receipts/constants/receipt-date"
 import {
   createInventoryReceiptFromPoFormDefaultValues,
   createInventoryReceiptFromPoFormSchema,
@@ -34,7 +34,6 @@ import {
 import { purchaseOrderQueryOptions } from "@/features/purchase-orders/api"
 import { useAppForm } from "@/hooks/use-app-form"
 import { restoreFormDraft, useFormDraft } from "@/hooks/use-form-draft"
-import { vnZone } from "@/lib/time"
 import { InventoryReceiptType } from "@/lib/types/inventory-receipt.type"
 import { getStepNav } from "@/lib/wizard-steps"
 import type { InventoryReceiptFromPoWizardStep } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptFromPoStepsTabs"
@@ -47,12 +46,11 @@ import type { PurchaseOrderDetail } from "@/lib/types/purchase-order.type"
 
 // Ghép giá trị wizard-local (UI-only field) + các PO đã fetch thành đúng payload
 // CreateInventoryReceiptSchema mà createInventoryReceipt server function cần — không có ô nhập
-// tay nào cho supplierId/receiptDate/unitPrice trong 3 bước, tất cả tự suy ra từ các PO.
+// tay nào cho supplierId/unitPrice trong 3 bước, tất cả tự suy ra từ các PO.
 function buildCreateInventoryReceiptPayload(
   value: CreateInventoryReceiptFromPoFormSchema,
   purchaseOrders: PurchaseOrderDetail[],
-  supplierId: string,
-  receiptDate: string
+  supplierId: string
 ): CreateInventoryReceiptSchema {
   const purchaseOrderLineById = new Map(
     purchaseOrders.flatMap((purchaseOrder) =>
@@ -64,7 +62,7 @@ function buildCreateInventoryReceiptPayload(
     code: "",
     receiptType: InventoryReceiptType.PURCHASE,
     assetType: value.assetType,
-    receiptDate,
+    receiptDate: value.receiptDate,
     supplierId,
     clientId: "",
     purchaseRequestId: "",
@@ -154,12 +152,10 @@ export function CreateInventoryReceiptFromPoForm() {
         throw new Error("Chưa tải xong đơn mua hàng — vui lòng thử lại.")
       }
 
-      const receiptDate = format(new Date(), "yyyy-MM-dd", { in: vnZone })
       const payload = buildCreateInventoryReceiptPayload(
         value,
         purchaseOrders,
-        supplierId,
-        receiptDate
+        supplierId
       )
       const { id, stockKind } = await createReceiptFn({ data: payload })
 
@@ -190,7 +186,10 @@ export function CreateInventoryReceiptFromPoForm() {
   })
 
   const form = useAppForm({
-    defaultValues: createInventoryReceiptFromPoFormDefaultValues,
+    defaultValues: {
+      ...createInventoryReceiptFromPoFormDefaultValues,
+      receiptDate: getReceiptDateRange().max,
+    },
     validationLogic: revalidateLogic(),
     validators: {
       onDynamic: createInventoryReceiptFromPoFormSchema,
@@ -203,7 +202,10 @@ export function CreateInventoryReceiptFromPoForm() {
   useEffect(() => {
     if (!draftRestoredRef.current && draft) {
       draftRestoredRef.current = true
-      restoreFormDraft(form, draft)
+      restoreFormDraft(form, {
+        ...draft,
+        receiptDate: getReceiptDateRange().max,
+      })
     }
   }, [draft, form])
 

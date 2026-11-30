@@ -15,6 +15,7 @@ import {
   CreateInventoryReceiptOtherStepsTabs,
   stepItems,
 } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptOtherStepsTabs"
+import { getReceiptDateRange } from "@/features/inventory-receipts/constants/receipt-date"
 import {
   createInventoryReceiptOtherFormDefaultValues,
   createInventoryReceiptOtherSchema,
@@ -34,7 +35,10 @@ export function CreateInventoryReceiptOtherForm() {
   const { submit, isPending, shouldConfirmRef } = useCreateInventoryReceipt()
 
   const form = useAppForm({
-    defaultValues: createInventoryReceiptOtherFormDefaultValues,
+    defaultValues: {
+      ...createInventoryReceiptOtherFormDefaultValues,
+      receiptDate: getReceiptDateRange().max,
+    },
     validationLogic: revalidateLogic(),
     validators: {
       onDynamic: createInventoryReceiptOtherSchema,

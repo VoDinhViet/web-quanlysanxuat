@@ -1,5 +1,5 @@
 import { withForm } from "@/hooks/use-app-form"
-import { UpdateInventoryReceiptGenericItemsSection } from "@/features/inventory-receipts/components/sections/UpdateInventoryReceiptGenericItemsSection"
+import { UpdateInventoryReceiptManualItemsSection } from "@/features/inventory-receipts/components/sections/UpdateInventoryReceiptManualItemsSection"
 import { UpdateInventoryReceiptPurchaseOrderItemsSection } from "@/features/inventory-receipts/components/sections/UpdateInventoryReceiptPurchaseOrderItemsSection"
 import { updateInventoryReceiptFormDefaultValues } from "@/features/inventory-receipts/schemas/update-inventory-receipt.schema"
 import type { InventoryReceiptPurchaseOrderRef } from "@/lib/types/inventory-receipt.type"
@@ -19,7 +19,7 @@ export const UpdateInventoryReceiptItemsSection = withForm({
         purchaseOrders={purchaseOrders}
       />
     ) : (
-      <UpdateInventoryReceiptGenericItemsSection
+      <UpdateInventoryReceiptManualItemsSection
         form={form}
         disabled={disabled}
       />

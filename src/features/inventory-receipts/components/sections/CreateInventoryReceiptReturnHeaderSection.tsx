@@ -4,6 +4,7 @@ import { RadioGroup } from "@/components/ui/radio-group"
 import { ComboboxField } from "@/components/shared/composites/ComboboxField"
 import { withForm } from "@/hooks/use-app-form"
 import { useGetClientOptions } from "@/features/clients/api"
+import { getReceiptDateRange } from "@/features/inventory-receipts/constants/receipt-date"
 import { createInventoryReceiptReturnFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-return.schema"
 
 // Bước ① của wizard "Khách hàng" — tính năng nhận vật tư DO khách hàng cung cấp (không phải
@@ -15,6 +16,7 @@ export const CreateInventoryReceiptReturnHeaderSection = withForm({
   defaultValues: createInventoryReceiptReturnFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
+    const { min, max } = getReceiptDateRange()
     const client = useGetClientOptions()
 
     return (
@@ -31,7 +33,13 @@ export const CreateInventoryReceiptReturnHeaderSection = withForm({
         <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
           <form.AppField name="receiptDate">
             {(field) => (
-              <field.DateField label="Ngày nhập" required disabled={disabled} />
+              <field.DateField
+                label="Ngày nhập"
+                required
+                disabled={disabled}
+                minDate={min}
+                maxDate={max}
+              />
             )}
           </form.AppField>
 
@@ -84,8 +92,7 @@ export const CreateInventoryReceiptReturnHeaderSection = withForm({
 
           {/* `requiresIqc` là boolean trong form state (không đổi sang chuỗi "no"/"yes" như
               CreateInventoryReceiptFromPoItemsSection.tsx's field.RadioPillField) — đổi type sẽ làm
-              form mất khả năng tái dùng CreateInventoryReceiptGenericItemsSection bên dưới, vốn
-              khoá cứng theo CreateInventoryReceiptSchema. */}
+              form lệch khỏi CreateInventoryReceiptSchema mà các section bên dưới đang khoá cứng. */}
           <form.Field name="requiresIqc">
             {(field) => (
               <div className="space-y-1.5 sm:col-span-2 lg:col-span-4">

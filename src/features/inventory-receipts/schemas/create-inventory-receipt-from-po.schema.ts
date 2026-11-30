@@ -1,5 +1,10 @@
 import { z } from "zod"
 
+import {
+  getReceiptDateRange,
+  RECEIPT_DATE_OUT_OF_RANGE_MESSAGE,
+} from "@/features/inventory-receipts/constants/receipt-date"
+
 import { InventoryReceiptAssetType } from "@/lib/types/inventory-receipt.type"
 
 // Bước ③ của wizard "Nhập kho từ PO" — một dòng cho mỗi dòng PO đã chọn ở bước ②. purchaseOrderCode/
@@ -56,12 +61,19 @@ export type InventoryReceiptFromPoItemValue = z.input<
   typeof inventoryReceiptFromPoItemSchema
 >
 
-// Toàn bộ form 3 bước — `purchaseOrderIds` (bước ①, các PO cùng một NCC), `requiresIqc` (bước ③, dạng "no"/"yes" để
-// khớp RadioPillField<TValue extends string>, đổi sang boolean thật khi build payload thật gửi
-// server function), `items` (bước ③). Cố ý không có supplierId/receiptDate/receiptType — wizard
-// tự suy ra từ các PO đã chọn lúc submit (NCC chung của các PO, ngày = hôm nay, loại phiếu luôn PURCHASE),
-// không có ô nhập tay nào cho chúng trong 3 bước.
+// Toàn bộ form 3 bước — `purchaseOrderIds` (bước ①, các PO cùng một NCC), `receiptDate` và
+// `requiresIqc` (bước ③, dạng "no"/"yes" để khớp RadioPillField<TValue extends string>, đổi sang
+// boolean thật khi build payload), `items` (bước ③). Cố ý không có supplierId/receiptType — wizard
+// tự suy ra từ các PO đã chọn lúc submit (NCC chung của các PO, loại phiếu luôn PURCHASE). Ngày
+// mặc định hôm nay do form đặt lúc dựng, không ghi ở đây vì module sống lâu hơn một ngày.
 export const createInventoryReceiptFromPoFormSchema = z.object({
+  receiptDate: z
+    .string()
+    .min(1, "Vui lòng chọn ngày nhập")
+    .refine((value) => {
+      const { min, max } = getReceiptDateRange()
+      return value >= min && value <= max
+    }, RECEIPT_DATE_OUT_OF_RANGE_MESSAGE),
   purchaseOrderIds: z
     .array(z.string().trim().min(1))
     .min(1, "Vui lòng chọn ít nhất một PO cần nhập"),
@@ -78,6 +90,7 @@ export type CreateInventoryReceiptFromPoFormSchema = z.input<
 
 export const createInventoryReceiptFromPoFormDefaultValues: CreateInventoryReceiptFromPoFormSchema =
   {
+    receiptDate: "",
     purchaseOrderIds: [],
     requiresIqc: "no",
     assetType: InventoryReceiptAssetType.COMPANY,

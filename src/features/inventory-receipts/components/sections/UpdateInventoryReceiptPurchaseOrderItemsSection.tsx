@@ -46,7 +46,7 @@ function combinePurchaseOrderLines(
 }
 
 // Bản update của InventoryReceiptPurchaseOrderItemsSection.tsx — cùng lý do tách file như
-// UpdateInventoryReceiptGenericItemsSection.tsx. Vẫn cố ý không hiển thị SL đã nhận trước đó/
+// UpdateInventoryReceiptManualItemsSection.tsx. Vẫn cố ý không hiển thị SL đã nhận trước đó/
 // còn lại của từng dòng PO (giới hạn dữ liệu backend, xem file gốc).
 export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
   defaultValues: updateInventoryReceiptFormDefaultValues,

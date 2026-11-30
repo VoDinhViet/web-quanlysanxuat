@@ -8,6 +8,7 @@ import { useGetClientOptions } from "@/features/clients/api"
 import { useGetSupplierOptions } from "@/features/suppliers/api"
 import { PurchaseOrderLinks } from "@/features/inventory-receipts/components/primitives/InventoryReceiptTableCells"
 import { useGetProductionJobOptions } from "@/features/production-jobs/api"
+import { getReceiptDateRange } from "@/features/inventory-receipts/constants/receipt-date"
 import { updateInventoryReceiptFormDefaultValues } from "@/features/inventory-receipts/schemas/update-inventory-receipt.schema"
 import {
   InventoryReceiptType,
@@ -38,6 +39,7 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
     purchaseOrders,
     initialProductionJob,
   }) {
+    const { min, max } = getReceiptDateRange()
     const supplier = useGetSupplierOptions()
     const client = useGetClientOptions()
     // `null` — mọi trạng thái Job: sửa phiếu nháp cũ vẫn cần thấy Job dù đã COMPLETED.
@@ -94,6 +96,8 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
                 label="Ngày chứng từ"
                 required
                 disabled={disabled}
+                minDate={min}
+                maxDate={max}
               />
             )}
           </form.AppField>

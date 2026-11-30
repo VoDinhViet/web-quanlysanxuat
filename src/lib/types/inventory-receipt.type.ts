@@ -104,7 +104,7 @@ export const inventoryReceiptItemTypeLabels: Record<
 // vật tư DO khách hàng cung cấp cho gia công (DIRECT, không phải khách trả lại hàng đã mua — xem
 // CreateInventoryReceiptReturnHeaderSection.tsx); chỉ PRODUCTION là thành phẩm (hàng ra từ Job sản
 // xuất). Không receiptType nào trộn cả hai loại trên cùng 1 phiếu. Dùng bởi
-// CreateInventoryReceiptGenericItemsSection.tsx/UpdateInventoryReceiptGenericItemsSection.tsx để
+// UpdateInventoryReceiptManualItemsSection.tsx để
 // truyền đúng `type` xuống GET /items/options — không dùng `ItemType` (chỉ FG, item.type.ts)
 // vì DIRECT không nằm trong union đó.
 export function resolveInventoryReceiptItemType(

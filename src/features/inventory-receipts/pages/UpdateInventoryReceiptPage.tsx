@@ -21,7 +21,7 @@ export function UpdateInventoryReceiptPage() {
         breadcrumbs={[
           { label: "Bảng điều khiển", href: "/manage" },
           { label: "Quản lý kho" },
-          { label: "Nhập kho", href: "/manage/inventory-receipts" },
+          { label: "Nhập kho vật tư", href: "/manage/inventory-receipts" },
           { label: inventoryReceipt.code },
           { label: "Cập nhật" },
         ]}

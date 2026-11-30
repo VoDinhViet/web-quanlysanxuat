@@ -1,12 +1,11 @@
 import { useField } from "@tanstack/react-form"
 import { useQuery } from "@tanstack/react-query"
-import { format } from "date-fns"
 
+import { getReceiptDateRange } from "@/features/inventory-receipts/constants/receipt-date"
 import { InventoryReceiptStatusBadge } from "@/features/inventory-receipts/components/primitives/InventoryReceiptBadges"
 import { createInventoryReceiptFromPoFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-from-po.schema"
 import { supplierQueryOptions } from "@/features/suppliers/api"
 import { withForm } from "@/hooks/use-app-form"
-import { vnZone } from "@/lib/time"
 import {
   InventoryReceiptStatus,
   inventoryReceiptAssetTypeLabels,
@@ -39,7 +38,7 @@ function PreviewField({ label, value }: PreviewFieldProps) {
 // từ các PO đã chọn (không có ô nhập tay nào trong 3 bước, xem plan's Context) — NCC/PO nhận từ
 // props `purchaseOrders` (form cha đã fetch), liên hệ/điện thoại từ supplierQueryOptions (đại diện chính, hoặc đại diện đầu tiên nếu
 // không có ai được đánh dấu chính; số điện thoại fallback về số của chính NCC nếu đại diện không
-// có số riêng). Ngày nhập luôn là hôm nay — wizard không có bước chọn ngày chứng từ.
+// có số riêng). Ngày nhập mặc định hôm nay, giới hạn theo `getReceiptDateRange`.
 export const CreateInventoryReceiptFromPoConfirmSection = withForm({
   defaultValues: createInventoryReceiptFromPoFormDefaultValues,
   props: { disabled: false, purchaseOrders: [] as PurchaseOrderDetail[] },
@@ -58,7 +57,7 @@ export const CreateInventoryReceiptFromPoConfirmSection = withForm({
       ? getPrimaryRepresentative(supplier.representatives)
       : undefined
 
-    const today = format(new Date(), "dd/MM/yyyy HH:mm", { in: vnZone })
+    const { min, max } = getReceiptDateRange()
 
     return (
       <div className="border-t border-border px-4 py-5 sm:px-5">
@@ -77,7 +76,16 @@ export const CreateInventoryReceiptFromPoConfirmSection = withForm({
             label="Loại tài sản"
             value={inventoryReceiptAssetTypeLabels[assetType]}
           />
-          <PreviewField label="Ngày nhập (dự kiến)" value={today} />
+          <form.AppField name="receiptDate">
+            {(field) => (
+              <field.DateField
+                label="Ngày nhập"
+                required
+                minDate={min}
+                maxDate={max}
+              />
+            )}
+          </form.AppField>
           <PreviewField
             label="PO / Lý do"
             value={
