@@ -235,7 +235,7 @@ export function QuotationSupplierQuoteDialog({
               Ghi chú báo giá của NCC
             </Label>
             <Textarea
-              value={supplier.note ?? ""}
+              value={supplier.note}
               placeholder="Điều khoản thanh toán, bảo hành, chính sách giao hàng..."
               disabled={disabled}
               className="min-h-24 resize-none text-xs"

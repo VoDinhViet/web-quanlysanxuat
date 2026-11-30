@@ -10,7 +10,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { PurchaseRequestItemImageCell } from "@/features/purchase-requests/components/primitives/PurchaseRequestItemCells"
+import { PurchaseRequestItemImageCell } from "@/components/shared/primitives/PurchaseRequestItemImageCell"
 import type { PurchaseRequestItemFormValue } from "@/features/purchase-requests/schemas/purchase-request-item-form.schema"
 
 const quantityFormatter = new Intl.NumberFormat("vi-VN")

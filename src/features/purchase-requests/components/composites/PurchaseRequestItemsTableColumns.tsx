@@ -1,9 +1,9 @@
 import { createColumnHelper } from "@tanstack/react-table"
 import type { appTableFeatures } from "@/lib/table-features"
 
+import { PurchaseRequestItemImageCell } from "@/components/shared/primitives/PurchaseRequestItemImageCell"
 import {
   PurchaseRequestItemActionsCell,
-  PurchaseRequestItemImageCell,
   PurchaseRequestItemNoteCell,
   PurchaseRequestItemQuantityCell,
 } from "@/features/purchase-requests/components/primitives/PurchaseRequestItemCells"

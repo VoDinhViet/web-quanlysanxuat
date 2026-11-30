@@ -1,59 +1,21 @@
 import { Clock, TriangleAlert } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import {
-  purchaseLedgerStatusLabels,
   purchaseLedgerWarningDescriptions,
   purchaseLedgerWarningLabels,
-  PurchaseLedgerStatus,
   PurchaseLedgerWarning,
 } from "@/lib/types/purchase-ledger.type"
 import { cn } from "@/lib/utils"
 
-type BadgeStyle = {
-  badge: string
-  dot: string
-}
-
-// 5 statuses need more distinct tones than the 3 semantic ones (success/warning/destructive)
-// can tell apart, so this mirrors OrderBadges' palette (not InventoryDirectStatusBadge's,
-// which only has 3 tones to cover). PurchaseLedgerLegend also reads this map, to render the dot
-// on its own without a badge.
-export const purchaseLedgerStatusStyles: Record<
-  PurchaseLedgerStatus,
-  BadgeStyle
-> = {
-  [PurchaseLedgerStatus.WAITING_TO_PURCHASE]: {
-    badge: "border-dashed bg-transparent text-muted-foreground",
-    dot: "bg-muted-foreground/60",
-  },
-  [PurchaseLedgerStatus.QUOTING]: {
-    badge: "bg-warning-soft text-warning-ink",
-    dot: "bg-amber-500 dark:bg-amber-400",
-  },
-  [PurchaseLedgerStatus.ORDERED]: {
-    badge: "bg-info-soft text-info-ink",
-    dot: "bg-blue-500 dark:bg-blue-400",
-  },
-  [PurchaseLedgerStatus.RECEIVING]: {
-    badge: "bg-violet-soft text-violet-ink",
-    dot: "bg-violet-500 dark:bg-violet-400",
-  },
-  [PurchaseLedgerStatus.COMPLETED]: {
-    badge: "bg-success/10 text-success",
-    dot: "bg-success",
-  },
-}
-
 // Only 2 warnings — refined capsule styling with rich semantic colors
 export const purchaseLedgerWarningStyles: Record<
   PurchaseLedgerWarning,
-  BadgeStyle
+  { badge: string; dot: string }
 > = {
   [PurchaseLedgerWarning.NO_PO]: {
     badge:
@@ -65,25 +27,6 @@ export const purchaseLedgerWarningStyles: Record<
       "border-rose-300/80 bg-rose-50/90 text-rose-800 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300 dark:hover:bg-rose-500/20",
     dot: "bg-rose-500",
   },
-}
-
-type PurchaseLedgerStatusBadgeProps = {
-  status: PurchaseLedgerStatus
-  className?: string
-}
-
-export function PurchaseLedgerStatusBadge({
-  status,
-  className,
-}: PurchaseLedgerStatusBadgeProps) {
-  const { badge, dot } = purchaseLedgerStatusStyles[status]
-
-  return (
-    <Badge variant="outline" className={cn(badge, className)}>
-      <span className={cn("size-1.5 rounded-full", dot)} />
-      {purchaseLedgerStatusLabels[status]}
-    </Badge>
-  )
 }
 
 type PurchaseLedgerWarningBadgeProps = {

@@ -36,10 +36,8 @@ import { getStepNav } from "@/lib/wizard-steps"
 import type { CreateOrderWizardStep } from "@/features/orders/components/sections/CreateOrderStepsTabs"
 import type { CreateOrderSchema } from "@/features/orders/schemas/create-order.schema"
 
-// Vỏ wizard "Tạo đơn hàng" — 3 bước (CreateOrderStepsTabs.tsx). TanStack Form thay
-// react-hook-form (đã chuyển hết orders sang TanStack Form, không còn feature RHF thử nghiệm
-// nào trong repo, xem forms-and-ui.md). Không có form.trigger() ở TanStack Form → chỉ 1 gate
-// đơn giản (canGoToSelectItems) thay cho stepFields/onInvalid của bản RHF cũ.
+// Vỏ wizard "Tạo đơn hàng" — 3 bước (CreateOrderStepsTabs.tsx). TanStack Form không có
+// form.trigger() → chỉ 1 gate đơn giản (canGoToSelectItems) để qua bước chọn hàng.
 export function CreateOrderForm() {
   const navigate = useNavigate({ from: "/manage/orders/create" })
   const queryClient = useQueryClient()

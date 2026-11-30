@@ -43,7 +43,7 @@ const statusFilterOptions: {
 ]
 
 function buildAllocation(row: PurchaseLedgerRow): QuotationItemAllocationValue {
-  const remaining = Math.max(0, row.quantity - (row.quotedQuantity ?? 0))
+  const remaining = Math.max(0, row.quantity - row.quotedQuantity)
 
   return {
     purchaseRequestItemId: row.id,
@@ -128,7 +128,7 @@ export const CreateQuotationItemsPickerSection = withForm({
           return
         }
 
-        const remaining = Math.max(0, row.quantity - (row.quotedQuantity ?? 0))
+        const remaining = Math.max(0, row.quantity - row.quotedQuantity)
         if (row.status === PurchaseLedgerStatus.COMPLETED || remaining <= 0) {
           return
         }
@@ -155,7 +155,7 @@ export const CreateQuotationItemsPickerSection = withForm({
         rawRows.filter(
           (row) =>
             row.status !== PurchaseLedgerStatus.COMPLETED &&
-            row.quantity - (row.quotedQuantity ?? 0) > 0
+            row.quantity - row.quotedQuantity > 0
         ),
       [rawRows]
     )

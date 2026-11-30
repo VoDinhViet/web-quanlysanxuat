@@ -52,14 +52,14 @@ export function ClientPickerOption({
         {/* Dòng phụ tinh gọn, dùng dấu chấm ngăn cách thay vì icon dày đặc */}
         <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
           {primaryContact?.name && <span>{primaryContact.name}</span>}
-          {primaryContact?.name && (phone || client.group?.name) && (
+          {primaryContact?.name && (phone || client.group.name) && (
             <span className="text-muted-foreground/40">•</span>
           )}
           {phone && <span className="font-mono">{phone}</span>}
-          {phone && client.group?.name && (
+          {phone && client.group.name && (
             <span className="text-muted-foreground/40">•</span>
           )}
-          {client.group?.name && (
+          {client.group.name && (
             <span className="py-0.2 rounded bg-muted/60 px-1.5 text-xs text-muted-foreground">
               {client.group.name}
             </span>

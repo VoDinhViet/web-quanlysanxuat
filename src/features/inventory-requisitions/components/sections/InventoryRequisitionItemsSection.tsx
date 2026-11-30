@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useServerFn } from "@tanstack/react-start"
 import { createColumnHelper, flexRender, useTable } from "@tanstack/react-table"
@@ -358,11 +358,9 @@ function InventoryRequisitionQuantityCell({
 }) {
   const queryClient = useQueryClient()
   const updateRequisitionFn = useServerFn(updateInventoryRequisition)
-  const [value, setValue] = useState(item.quantity)
-
-  useEffect(() => {
-    setValue(item.quantity)
-  }, [item.quantity])
+  // Số đang gõ; null nghĩa là ô hiển thị số lượng đã lưu trên server.
+  const [draftQuantity, setDraftQuantity] = useState<number | null>(null)
+  const value = draftQuantity ?? item.quantity
 
   const { mutate: save, isPending } = useMutation({
     mutationFn: (nextQuantity: number) => {
@@ -382,11 +380,12 @@ function InventoryRequisitionQuantityCell({
       await queryClient.invalidateQueries({
         queryKey: ["inventory-requisitions"],
       })
+      setDraftQuantity(null)
       toast.success(`Đã cập nhật số lượng lãnh của ${item.item.code}`)
     },
     onError: (error) => {
       toast.error(error.message)
-      setValue(item.quantity)
+      setDraftQuantity(null)
     },
   })
 
@@ -399,19 +398,22 @@ function InventoryRequisitionQuantityCell({
   }
 
   const handleCommit = () => {
-    if (value === item.quantity) return
-
-    if (!(value > 0)) {
-      toast.error("Số lượng lãnh phải lớn hơn 0.")
-      setValue(item.quantity)
+    if (value === item.quantity) {
+      setDraftQuantity(null)
       return
     }
 
-    if (item.issuableQuantity !== null && value > item.issuableQuantity) {
+    if (!(value > 0)) {
+      toast.error("Số lượng lãnh phải lớn hơn 0.")
+      setDraftQuantity(null)
+      return
+    }
+
+    if (value > item.issuableQuantity) {
       toast.error(
         `Số lượng lãnh không được vượt quá số lượng có thể lãnh (${numberFmt.format(item.issuableQuantity)}).`
       )
-      setValue(item.quantity)
+      setDraftQuantity(null)
       return
     }
 
@@ -428,7 +430,11 @@ function InventoryRequisitionQuantityCell({
         decimalSeparator=","
         allowNegative={false}
         disabled={isPending}
-        onValueChange={(values) => setValue(values.floatValue ?? 0)}
+        onValueChange={(values, sourceInfo) => {
+          if (sourceInfo.source === "event") {
+            setDraftQuantity(values.floatValue ?? 0)
+          }
+        }}
         onKeyDown={(event) => {
           if (event.key === "Enter") {
             event.currentTarget.blur()

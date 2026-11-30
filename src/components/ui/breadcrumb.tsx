@@ -41,13 +41,15 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
 const BreadcrumbLinkBase = React.forwardRef<
   HTMLAnchorElement,
   React.ComponentProps<"a">
->(({ className, ...props }, ref) => {
+>(({ className, children, ...props }, ref) => {
   return (
     <a
       ref={ref}
       className={cn("transition-colors hover:text-foreground", className)}
       {...props}
-    />
+    >
+      {children}
+    </a>
   )
 })
 BreadcrumbLinkBase.displayName = "BreadcrumbLink"

@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { useAppForm } from "@/hooks/use-app-form"
+import { useAutoFocusFirstField } from "@/hooks/use-autofocus-first-field"
 import { loginWithEmailPassword } from "@/features/auth/api/server-functions/login-with-email-password.api"
 import { loginSchema } from "@/features/auth/schemas/login.schema"
 import { resolveInternalRedirect } from "@/lib/redirect"
@@ -27,6 +28,7 @@ export function LoginForm() {
   const router = useRouter()
   const queryClient = useQueryClient()
   const [showPassword, setShowPassword] = useState(false)
+  const formRef = useAutoFocusFirstField<HTMLFormElement>()
 
   const loginWithEmailPasswordFn = useServerFn(loginWithEmailPassword)
 
@@ -72,6 +74,7 @@ export function LoginForm() {
       </div>
 
       <form
+        ref={formRef}
         onSubmit={(event) => {
           event.preventDefault()
           event.stopPropagation()
@@ -101,7 +104,6 @@ export function LoginForm() {
                     type="text"
                     placeholder="Nhập email hoặc tên đăng nhập"
                     autoComplete="username"
-                    autoFocus
                     className="h-12"
                     value={field.state.value}
                     onBlur={field.handleBlur}

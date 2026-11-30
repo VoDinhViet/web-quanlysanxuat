@@ -115,7 +115,7 @@ export const CreateQuotationSuppliersSection = withForm({
 
     const updateAdjustmentReason = (itemIndex: number, reason: string) => {
       const targetItem = items[itemIndex]
-      const allocation = targetItem.allocations[0]
+      const allocation = targetItem.allocations.at(0)
       if (!allocation) return
       itemsField.replaceValue(itemIndex, {
         ...targetItem,

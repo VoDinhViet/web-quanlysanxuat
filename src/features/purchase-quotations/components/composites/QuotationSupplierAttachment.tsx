@@ -92,9 +92,8 @@ export function QuotationSupplierAttachment({
             role: "button",
             "aria-label": "Tải tệp báo giá",
             className: cn(
-              "relative flex flex-col items-center justify-center rounded-md border border-dashed border-input bg-muted/20 px-3 py-2.5 text-center transition-colors hover:border-primary/60 hover:bg-muted/40 cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              isDragActive && "border-primary bg-primary/5",
-              disabled && "pointer-events-none opacity-50"
+              "relative flex cursor-pointer flex-col items-center justify-center rounded-md border border-dashed border-input bg-muted/20 px-3 py-2.5 text-center transition-colors outline-none hover:border-primary/60 hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring",
+              isDragActive && "border-primary bg-primary/5"
             ),
           })}
         >

@@ -62,7 +62,7 @@ export function buildPurchaseOrderItemColumns(_editable?: boolean) {
           <div className="space-y-1">
             {/* Tầng 1: Số lượng đặt (theo ĐVT gốc và ĐVT NCC nếu có) */}
             <div className="flex items-baseline justify-end gap-1.5 tabular-nums">
-              <span className="font-semibold text-foreground text-xs">
+              <span className="text-xs font-semibold text-foreground">
                 {quantityFormatter.format(ordered)} {itemUnit}
               </span>
               {hasQuotation && (
@@ -104,7 +104,8 @@ export function buildPurchaseOrderItemColumns(_editable?: boolean) {
 
               {requested !== ordered && (
                 <span className="text-muted-foreground/75">
-                  (Yêu cầu gốc: {quantityFormatter.format(requested)} {itemUnit})
+                  (Yêu cầu gốc: {quantityFormatter.format(requested)} {itemUnit}
+                  )
                 </span>
               )}
             </div>
@@ -127,17 +128,18 @@ export function buildPurchaseOrderItemColumns(_editable?: boolean) {
         const itemUnit = item.purchaseRequestItem.item.unit.name
         const isSupplierUnit =
           Boolean(item.quotationUnit?.trim()) &&
-          item.quotationUnit?.trim().toLowerCase() !== itemUnit.trim().toLowerCase()
+          item.quotationUnit?.trim().toLowerCase() !==
+            itemUnit.trim().toLowerCase()
         const quoteUnit = item.quotationUnit || itemUnit
 
         return (
           <div className="space-y-0.5">
             {/* Tầng 1: Đơn giá kèm ĐVT áp dụng */}
-            <p className="font-semibold text-foreground tabular-nums text-xs">
-              {unitPrice !== null && unitPrice !== undefined ? (
+            <p className="text-xs font-semibold text-foreground tabular-nums">
+              {unitPrice !== null ? (
                 <>
                   <span>{priceFormatter.format(unitPrice)} ₫</span>
-                  <span className="text-[11px] font-normal text-muted-foreground ml-1">
+                  <span className="ml-1 text-[11px] font-normal text-muted-foreground">
                     / {quoteUnit}
                   </span>
                 </>
@@ -178,14 +180,15 @@ export function buildPurchaseOrderItemColumns(_editable?: boolean) {
       },
       cell: ({ row }) => {
         const item = row.original
-        if (item.unitPrice === null || item.unitPrice === undefined) {
-          return <span className="text-muted-foreground text-xs">—</span>
+        if (item.unitPrice === null) {
+          return <span className="text-xs text-muted-foreground">—</span>
         }
 
         const itemUnit = item.purchaseRequestItem.item.unit.name
         const isSupplierUnit =
           Boolean(item.quotationUnit?.trim()) &&
-          item.quotationUnit?.trim().toLowerCase() !== itemUnit.trim().toLowerCase()
+          item.quotationUnit?.trim().toLowerCase() !==
+            itemUnit.trim().toLowerCase()
 
         const effectiveQty = item.quotationQuantity ?? item.quantity
         const total = item.unitPrice * effectiveQty
@@ -194,13 +197,13 @@ export function buildPurchaseOrderItemColumns(_editable?: boolean) {
         return (
           <div className="space-y-0.5">
             {/* Tầng 1: Tổng tiền nổi bật */}
-            <p className="font-bold text-primary tabular-nums text-xs">
+            <p className="text-xs font-bold text-primary tabular-nums">
               {priceFormatter.format(total)} ₫
             </p>
 
             {/* Tầng 2: Diễn giải quy đổi chi tiết */}
             {isSupplierUnit ? (
-              <div className="text-[10.5px] tabular-nums space-y-0.2">
+              <div className="space-y-0.2 text-[10.5px] tabular-nums">
                 <p className="text-muted-foreground">
                   = {priceFormatter.format(item.unitPrice)} ×{" "}
                   {quantityFormatter.format(effectiveQty)} {quoteUnit}

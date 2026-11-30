@@ -45,8 +45,10 @@ export function buildOrderColumns(options?: BuildOrderColumnsOptions) {
           },
           cell: ({ row }) => (
             <div
+              role="presentation"
               className="flex items-center justify-center"
               onClick={(e) => e.stopPropagation()}
+              onKeyDown={(e) => e.stopPropagation()}
             >
               <Checkbox
                 checked={options.selectedOrderIds.has(row.original.id)}
@@ -149,5 +151,3 @@ export function buildOrderColumns(options?: BuildOrderColumnsOptions) {
     }),
   ])
 }
-
-export const orderColumns = buildOrderColumns()

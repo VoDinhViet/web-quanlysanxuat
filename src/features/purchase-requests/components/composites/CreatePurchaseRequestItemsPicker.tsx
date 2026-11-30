@@ -16,7 +16,7 @@ import {
 import { Pagination } from "@/components/shared/composites/Pagination"
 import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
 import { directsQueryOptions } from "@/features/directs/api"
-import { PurchaseRequestItemImageCell } from "@/features/purchase-requests/components/primitives/PurchaseRequestItemCells"
+import { PurchaseRequestItemImageCell } from "@/components/shared/primitives/PurchaseRequestItemImageCell"
 import { ItemStatus } from "@/lib/types/item.type"
 import { cn } from "@/lib/utils"
 import type { Direct } from "@/lib/types/direct.type"

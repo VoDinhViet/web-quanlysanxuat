@@ -40,7 +40,10 @@ export function PurchaseQuotationAllocationsTable({
                 )}
               >
                 {!header.isPlaceholder &&
-                  flexRender(header.column.columnDef.header, header.getContext())}
+                  flexRender(
+                    header.column.columnDef.header,
+                    header.getContext()
+                  )}
               </TableHead>
             ))}
           </TableRow>

@@ -18,6 +18,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
 } from "@/components/ui/dialog"
 import {
   Table,
@@ -55,12 +56,7 @@ export function QuotationAllocationsDialog({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <span
-        onClick={() => setOpen(true)}
-        className="inline-flex w-full cursor-pointer"
-      >
-        {trigger}
-      </span>
+      <DialogTrigger render={trigger} />
       <DialogContent className="shadow-lg ring-0 sm:max-w-2xl">
         {open && (
           <QuotationAllocationsDialogForm
@@ -163,7 +159,7 @@ function QuotationAllocationsDialogForm({
                 const diff =
                   (allocation.quantity ?? 0) - allocation.requestedQuantity
                 const needsReason =
-                  isOver && !allocation.quantityAdjustmentReason?.trim()
+                  isOver && !allocation.quantityAdjustmentReason.trim()
 
                 return (
                   <TableRow
@@ -241,7 +237,7 @@ function QuotationAllocationsDialogForm({
                             ? "Nhập lý do SL vượt đề xuất *"
                             : "Nếu SL báo giá khác SL đề xuất"
                         }
-                        value={allocation.quantityAdjustmentReason ?? ""}
+                        value={allocation.quantityAdjustmentReason}
                         onChange={(event) =>
                           updateAllocation(index, {
                             quantityAdjustmentReason: event.target.value,

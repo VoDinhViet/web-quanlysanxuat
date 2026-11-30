@@ -88,7 +88,6 @@ export function buildPurchaseQuotationSupplierCompareColumns({
         const isLowestPrice =
           minPrice !== undefined &&
           supplier.unitPrice !== null &&
-          supplier.unitPrice !== undefined &&
           supplier.unitPrice === minPrice
 
         return (
@@ -159,7 +158,7 @@ export function buildPurchaseQuotationSupplierCompareColumns({
           <div className="space-y-0.5">
             {/* Tầng 1: Đơn giá báo kèm ĐVT áp dụng */}
             <p className="text-xs font-semibold text-foreground tabular-nums">
-              {unitPrice !== null && unitPrice !== undefined ? (
+              {unitPrice !== null ? (
                 <>
                   <span>{priceFormatter.format(unitPrice)} ₫</span>
                   <span className="ml-1 text-[11px] font-normal text-muted-foreground">
@@ -203,7 +202,7 @@ export function buildPurchaseQuotationSupplierCompareColumns({
       },
       cell: ({ row }) => {
         const supplier = row.original
-        if (supplier.unitPrice === null || supplier.unitPrice === undefined) {
+        if (supplier.unitPrice === null) {
           return <span className="text-xs text-muted-foreground">—</span>
         }
 
@@ -264,7 +263,6 @@ export function buildPurchaseQuotationSupplierCompareColumns({
         const isShortestLeadTime =
           minLeadTime !== undefined &&
           leadTime !== null &&
-          leadTime !== undefined &&
           leadTime === minLeadTime
 
         return (
@@ -273,7 +271,7 @@ export function buildPurchaseQuotationSupplierCompareColumns({
             <div className="flex flex-wrap items-center gap-1.5 text-xs text-foreground">
               <IconClock className="size-3.5 shrink-0 text-muted-foreground" />
               <span className="font-medium tabular-nums">
-                {leadTime !== null && leadTime !== undefined
+                {leadTime !== null
                   ? `Giao: ${leadTime} ngày`
                   : "Chưa rõ tiến độ"}
               </span>

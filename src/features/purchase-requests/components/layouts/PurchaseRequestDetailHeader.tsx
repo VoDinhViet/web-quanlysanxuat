@@ -122,7 +122,7 @@ export function PurchaseRequestDetailHeader({
   const noteDraft = usePurchaseRequestNote(purchaseRequest.id, poOrReason)
 
   const totalQuantity = purchaseRequest.items.reduce(
-    (sum, item) => sum + (item.quantity ?? 0),
+    (sum, item) => sum + item.quantity,
     0
   )
   const formattedTotalQuantity = new Intl.NumberFormat("vi-VN").format(
@@ -191,7 +191,7 @@ export function PurchaseRequestDetailHeader({
                 search={{ tab: "info" }}
                 className="font-mono text-primary hover:underline"
               >
-                {purchaseRequest.productionJob.code ?? "—"}
+                {purchaseRequest.productionJob.code}
               </Link>
             ) : (
               "—"

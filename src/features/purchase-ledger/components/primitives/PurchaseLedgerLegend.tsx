@@ -1,9 +1,7 @@
 import { Info } from "lucide-react"
 
-import {
-  purchaseLedgerStatusStyles,
-  purchaseLedgerWarningStyles,
-} from "@/features/purchase-ledger/components/primitives/PurchaseLedgerBadges"
+import { purchaseLedgerStatusStyles } from "@/components/shared/primitives/PurchaseLedgerStatusBadge"
+import { purchaseLedgerWarningStyles } from "@/features/purchase-ledger/components/primitives/PurchaseLedgerBadges"
 import {
   purchaseLedgerStatusDescriptions,
   purchaseLedgerStatusLabels,

@@ -1,6 +1,7 @@
 import { z } from "zod"
 
 import { fileFieldSchema } from "@/lib/file-field.schema"
+import type { PurchaseQuotationDetail } from "@/lib/types/purchase-quotation.type"
 
 // Real backend constraint: one purchase_quotations row can carry any number of vật tư, and each
 // vật tư line can carry any number of NCC (`suppliers`) — quantity lives once per item,
@@ -20,7 +21,11 @@ const quotationItemSupplierFields = {
     .min(0, "Giá báo không được âm")
     .optional()
     .pipe(z.number("Vui lòng nhập giá báo")),
-  quotationUnit: z.string().trim().max(50, "Đơn vị báo giá tối đa 50 ký tự").optional(),
+  quotationUnit: z
+    .string()
+    .trim()
+    .max(50, "Đơn vị báo giá tối đa 50 ký tự")
+    .optional(),
   quotationQuantity: z
     .number()
     .positive("Số lượng báo giá phải lớn hơn 0")
@@ -35,8 +40,7 @@ export const quotationItemSupplierSchema = z
   .refine(
     (val) => {
       const hasUnit = Boolean(val.quotationUnit?.trim())
-      const hasQuantity =
-        val.quotationQuantity !== undefined && val.quotationQuantity !== null
+      const hasQuantity = val.quotationQuantity !== undefined
       return (hasUnit && hasQuantity) || (!hasUnit && !hasQuantity)
     },
     {
@@ -120,8 +124,6 @@ export const createQuotationFormSchema = z
     message: "Thêm ít nhất 1 NCC cho một vật tư bất kỳ",
     path: ["items"],
   })
-
-import type { PurchaseQuotationDetail } from "@/lib/types/purchase-quotation.type"
 
 export type CreateQuotationFormSchema = z.input<
   typeof createQuotationFormSchema

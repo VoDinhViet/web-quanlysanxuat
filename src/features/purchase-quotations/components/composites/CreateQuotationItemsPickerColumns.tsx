@@ -5,7 +5,7 @@ import { format, parseISO } from "date-fns"
 
 import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
 import { Checkbox } from "@/components/ui/checkbox"
-import { PurchaseLedgerStatusBadge } from "@/features/purchase-ledger/components/primitives/PurchaseLedgerBadges"
+import { PurchaseLedgerStatusBadge } from "@/components/shared/primitives/PurchaseLedgerStatusBadge"
 import { resolveFileUrl } from "@/lib/file-url"
 import { vnZone } from "@/lib/time"
 import { PurchaseLedgerStatus } from "@/lib/types/purchase-ledger.type"
@@ -45,7 +45,7 @@ export function buildQuotationItemsPickerColumns({
       cell: ({ row }) => {
         const remaining = Math.max(
           0,
-          row.original.quantity - (row.original.quotedQuantity ?? 0)
+          row.original.quantity - row.original.quotedQuantity
         )
         const isCompleted =
           row.original.status === PurchaseLedgerStatus.COMPLETED ||
@@ -130,7 +130,7 @@ export function buildQuotationItemsPickerColumns({
         cellClassName: "text-right",
       },
       cell: ({ getValue }) => {
-        const val = getValue() ?? 0
+        const val = getValue()
         return (
           <span
             className={cn(
@@ -155,7 +155,7 @@ export function buildQuotationItemsPickerColumns({
       cell: ({ row }) => {
         const remaining = Math.max(
           0,
-          row.original.quantity - (row.original.quotedQuantity ?? 0)
+          row.original.quantity - row.original.quotedQuantity
         )
         return (
           <span

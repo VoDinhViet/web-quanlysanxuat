@@ -34,11 +34,11 @@ export function PurchaseQuotationSupplierCompareTable({
   const { minPrice, minLeadTime } = useMemo(() => {
     const validPrices = item.suppliers
       .map((s) => s.unitPrice)
-      .filter((p): p is number => p !== null && p !== undefined)
+      .filter((p): p is number => p !== null)
 
     const validLeadTimes = item.suppliers
       .map((s) => s.leadTimeDays)
-      .filter((d): d is number => d !== null && d !== undefined)
+      .filter((d): d is number => d !== null)
 
     return {
       minPrice: validPrices.length > 1 ? Math.min(...validPrices) : undefined,
@@ -53,7 +53,7 @@ export function PurchaseQuotationSupplierCompareTable({
         selectable,
         isApproved,
         itemQuantity: item.quantity,
-        itemUnit: item.item?.unit?.name,
+        itemUnit: item.item.unit.name,
         minPrice,
         minLeadTime,
       }),
@@ -61,7 +61,7 @@ export function PurchaseQuotationSupplierCompareTable({
       selectable,
       isApproved,
       item.quantity,
-      item.item?.unit?.name,
+      item.item.unit.name,
       minPrice,
       minLeadTime,
     ]

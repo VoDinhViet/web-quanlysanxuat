@@ -4,7 +4,7 @@ import { hasPermission } from "@/lib/permissions"
 
 export const Route = createFileRoute("/(authed)/manage_/settings/")({
   beforeLoad: ({ context }) => {
-    const permissions = context.permissions ?? []
+    const { permissions } = context
     if (
       !hasPermission(permissions, "items:read") &&
       hasPermission(permissions, "operations:read")

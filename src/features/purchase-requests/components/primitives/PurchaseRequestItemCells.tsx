@@ -1,8 +1,6 @@
 import { useParams } from "@tanstack/react-router"
 import { useServerFn } from "@tanstack/react-start"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { Gallery } from "@solar-icons/react"
 import { Ban, Loader2, Pencil, ShoppingCart, Trash2 } from "lucide-react"
 import { useState } from "react"
 import { NumericFormat } from "react-number-format"
@@ -15,8 +13,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { resolveFileUrl } from "@/lib/file-url"
-import type { FileResource } from "@/lib/types/file.type"
 import { updatePurchaseRequestItem } from "@/features/purchase-requests/api/server-functions/update-purchase-request-item.api"
 import { DeletePurchaseRequestItemDialog } from "@/features/purchase-requests/components/composites/DeletePurchaseRequestItemDialog"
 import { PurchaseRequestItemNoteDialog } from "@/features/purchase-requests/components/composites/PurchaseRequestItemNoteDialog"
@@ -30,26 +26,6 @@ import {
 import { cn } from "@/lib/utils"
 import { updatePurchaseRequestItemPurchasable } from "@/features/purchase-requests/api/server-functions/update-purchase-request-item-purchasable.api"
 import { PurchaseRequestStatus } from "@/lib/types/purchase-request.type"
-
-export function PurchaseRequestItemImageCell({
-  image,
-  name,
-}: {
-  image?: FileResource | { url: string } | null
-  name?: string
-}) {
-  const imageUrl = image ? resolveFileUrl(image.url) : null
-
-  return (
-    <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/60 bg-muted/40">
-      {imageUrl ? (
-        <ZoomableImage src={imageUrl} alt={name ?? "Vật tư"} />
-      ) : (
-        <Gallery className="size-4 text-muted-foreground/50" />
-      )}
-    </div>
-  )
-}
 
 const quantityFormatter = new Intl.NumberFormat("vi-VN")
 

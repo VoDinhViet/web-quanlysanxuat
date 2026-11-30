@@ -3,7 +3,7 @@ import { Gallery } from "@solar-icons/react"
 import { format, parseISO } from "date-fns"
 import type { appTableFeatures } from "@/lib/table-features"
 
-import { PurchaseLedgerStatusBadge } from "@/features/purchase-ledger/components/primitives/PurchaseLedgerBadges"
+import { PurchaseLedgerStatusBadge } from "@/components/shared/primitives/PurchaseLedgerStatusBadge"
 import {
   PurchaseLedgerQuantityCell,
   PurchaseLedgerSourceCell,

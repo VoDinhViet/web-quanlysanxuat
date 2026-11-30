@@ -81,23 +81,23 @@ export function PurchaseOrderAssignee({
     return null
   }, [assignedUser, profile])
 
-  const [selected, setSelected] = useState<UserOption | null>(defaultOption)
-
-  // Đồng bộ lại selected khi assignedUser hoặc profile thay đổi
-  useEffect(() => {
-    if (defaultOption) {
-      setSelected(defaultOption)
-    }
-  }, [defaultOption])
+  // Người vừa chọn trong combobox, chỉ giữ tới khi server trả kết quả; undefined là dùng `defaultOption`.
+  const [pickedAssignee, setPickedAssignee] = useState<
+    UserOption | null | undefined
+  >(undefined)
+  const selected = pickedAssignee === undefined ? defaultOption : pickedAssignee
 
   const { mutate: save } = useMutation({
     mutationFn: (assignedUserId: string | null) =>
       updatePurchaseOrderFn({ data: { purchaseOrderId, assignedUserId } }),
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ["purchase-orders"] }),
+    // Xoá người phụ trách thì giữ ô trống; trả về `defaultOption` sẽ hiện lại user đăng nhập dù server chưa lưu.
+    onSuccess: async (_, assignedUserId) => {
+      await queryClient.invalidateQueries({ queryKey: ["purchase-orders"] })
+      if (assignedUserId !== null) setPickedAssignee(undefined)
+    },
     onError: (error) => {
       toast.error(error.message)
-      setSelected(defaultOption)
+      setPickedAssignee(undefined)
     },
   })
 
@@ -141,11 +141,11 @@ export function PurchaseOrderAssignee({
         items={items}
         value={selected}
         onValueChange={(next) => {
-          setSelected(next)
+          setPickedAssignee(next)
           save(next ? next.value : null)
         }}
         isItemEqualToValue={(itemValue, current) =>
-          itemValue?.value === current?.value
+          itemValue.value === current.value
         }
         onInputValueChange={(query) => {
           setQ(query)

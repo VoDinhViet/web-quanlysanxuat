@@ -152,8 +152,7 @@ export function QuotationSupplierAttachmentCell({
                 role: "button",
                 "aria-label": "Tải file lên",
                 className: cn(
-                  "relative w-full cursor-pointer rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  disabled && "pointer-events-none opacity-50"
+                  "relative w-full cursor-pointer rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 ),
               })}
             >

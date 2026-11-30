@@ -197,10 +197,9 @@ function PlanJobProgressHeader({
 
   const isLate =
     orderDueDate && finalPlannedDueDate && finalPlannedDueDate > orderDueDate
-  const daysDiff =
-    isLate && orderDueDate && finalPlannedDueDate
-      ? differenceInCalendarDays(finalPlannedDueDate, orderDueDate)
-      : 0
+  const daysDiff = isLate
+    ? differenceInCalendarDays(finalPlannedDueDate, orderDueDate)
+    : 0
 
   const totalLeadtime = schedule.reduce((sum, r) => sum + r.leadtime, 0)
 

@@ -138,7 +138,7 @@ export function buildProductionJobBomColumns({
         cellClassName: "py-3 text-right tabular-nums",
       },
       cell: ({ row, getValue }) => {
-        const issued = getValue() ?? 0
+        const issued = getValue()
         const required = row.original.requiredQty
         const isFullyIssued = issued >= required && required > 0
 
@@ -165,7 +165,7 @@ export function buildProductionJobBomColumns({
         cellClassName: "py-3 text-right tabular-nums",
       },
       cell: ({ getValue }) => {
-        const remaining = getValue() ?? 0
+        const remaining = getValue()
 
         return (
           <span
@@ -189,7 +189,7 @@ export function buildProductionJobBomColumns({
         cellClassName: "py-3 text-center",
       },
       cell: ({ row }) => {
-        const issued = row.original.issuedQuantity ?? 0
+        const issued = row.original.issuedQuantity
         const required = row.original.requiredQty
 
         if (issued >= required && required > 0) {

@@ -193,6 +193,25 @@ export default [
   ...featureBoundaries,
   ...layerBoundaries,
   {
-    ignores: ["eslint.config.js", ".prettierrc"],
+    // Bấm vào addon chỉ là lối tắt cho chuột để focus ô nhập; bàn phím vẫn tab thẳng vào ô nhập.
+    files: ["src/components/ui/input-group.tsx"],
+    rules: {
+      "jsx-a11y/click-events-have-key-events": "off",
+      "jsx-a11y/no-noninteractive-element-interactions": "off",
+    },
+  },
+  {
+    // File shadcn sinh ra viết `?.` theo kiểu của thư viện nguồn; sửa tay sẽ mất khi cập nhật shadcn.
+    files: [
+      "src/components/ui/calendar.tsx",
+      "src/components/ui/chart.tsx",
+      "src/components/ui/field.tsx",
+    ],
+    rules: {
+      "@typescript-eslint/no-unnecessary-condition": "off",
+    },
+  },
+  {
+    ignores: ["eslint.config.js", ".prettierrc", ".claude/**"],
   },
 ]

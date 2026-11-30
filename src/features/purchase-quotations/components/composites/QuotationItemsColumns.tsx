@@ -147,7 +147,10 @@ export function buildQuotationItemsColumns({
     quotationItemColumnHelper.display({
       id: "actions",
       header: "Thao tác",
-      meta: { headerClassName: "w-28 text-center", cellClassName: "text-center" },
+      meta: {
+        headerClassName: "w-28 text-center",
+        cellClassName: "text-center",
+      },
       cell: ({ row }) => (
         <Button
           type="button"

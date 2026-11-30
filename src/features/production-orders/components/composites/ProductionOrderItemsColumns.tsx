@@ -93,17 +93,14 @@ export function buildProductionOrderItemsColumns({
         cellClassName: "text-center font-mono",
       },
     }),
-    productionOrderItemsColumnHelper.accessor(
-      (item) => item.item.unit?.name ?? "—",
-      {
-        id: "unit",
-        header: "ĐVT",
-        meta: {
-          headerClassName: "w-20 text-center",
-          cellClassName: "text-center text-muted-foreground",
-        },
-      }
-    ),
+    productionOrderItemsColumnHelper.accessor((item) => item.item.unit.name, {
+      id: "unit",
+      header: "ĐVT",
+      meta: {
+        headerClassName: "w-20 text-center",
+        cellClassName: "text-center text-muted-foreground",
+      },
+    }),
     productionOrderItemsColumnHelper.display({
       id: "drawings",
       header: "Bản vẽ",

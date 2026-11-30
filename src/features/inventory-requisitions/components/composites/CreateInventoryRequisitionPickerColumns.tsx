@@ -70,7 +70,11 @@ export function buildCreateInventoryRequisitionPickerColumns({
     inventoryRequisitionPickerColumnHelper.display({
       id: "select",
       header: () => (
-        <div onClick={(e) => e.stopPropagation()}>
+        <div
+          role="presentation"
+          onClick={(e) => e.stopPropagation()}
+          onKeyDown={(e) => e.stopPropagation()}
+        >
           <Checkbox
             checked={allChecked}
             disabled={disabled || !hasPickableRows}
@@ -89,7 +93,11 @@ export function buildCreateInventoryRequisitionPickerColumns({
         const isUnpickable =
           row.original.isFullyIssued || row.original.issuableQuantity <= 0
         return (
-          <div onClick={(e) => e.stopPropagation()}>
+          <div
+            role="presentation"
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={(e) => e.stopPropagation()}
+          >
             <Checkbox
               checked={pickedIds.has(row.original.item.id)}
               disabled={disabled || isUnpickable}

@@ -116,8 +116,7 @@ type UpdateOrderFormProps = {
   items: OrderItem[]
 }
 
-// Vỏ wizard "Cập nhật đơn hàng" — 4 bước, TanStack Form thay react-hook-form (đồng bộ với
-// CreateOrderForm.tsx, không còn feature RHF thử nghiệm nào trong repo, xem forms-and-ui.md).
+// Vỏ wizard "Cập nhật đơn hàng" — 4 bước, cùng khuôn với CreateOrderForm.tsx.
 // Khác Tạo: không furthestStep/canGoToSelectItems (đơn đã tồn tại và hợp lệ từ server, mọi tab
 // mở sẵn — UpdateOrderStepsTabs.tsx), không draft, không "Đặt lại"/"Lưu nháp", submit xong ở lại
 // trang (không điều hướng đi). "Tiếp theo" không còn form.trigger() để validate trước khi qua

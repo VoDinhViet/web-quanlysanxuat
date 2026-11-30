@@ -6,10 +6,11 @@ import { addYears, endOfYear } from "date-fns"
 import { vi } from "date-fns/locale"
 import {
   DayPicker,
-  getDefaultClassNames,
-  type DayButton,
-  type Locale,
+  getDefaultClassNames
+  
+  
 } from "react-day-picker"
+import type {DayButton, Locale} from "react-day-picker";
 
 import { Button, buttonVariants } from "@/components/ui/button"
 import { vnZone } from "@/lib/time"

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { Buildings2, Magnifer } from "@solar-icons/react"
 import { Plus, X } from "lucide-react"
@@ -40,6 +40,7 @@ export function ClientPickerDialog({
   const [page, setPage] = useState(1)
   const [q, setQ] = useState("")
   const [debouncedQ] = useDebounceValue(q, 300)
+  const searchInputRef = useRef<HTMLInputElement>(null)
 
   const clientsQuery = useQuery({
     ...clientsQueryOptions({
@@ -56,7 +57,10 @@ export function ClientPickerDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex max-h-[90vh] flex-col sm:max-w-2xl">
+      <DialogContent
+        initialFocus={searchInputRef}
+        className="flex max-h-[90vh] flex-col sm:max-w-2xl"
+      >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-base font-medium">
             <Buildings2 className="size-4.5 text-primary" />
@@ -78,7 +82,7 @@ export function ClientPickerDialog({
                 setQ(event.target.value)
                 setPage(1)
               }}
-              autoFocus
+              ref={searchInputRef}
             />
             <Magnifer className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
             {q && (

@@ -20,7 +20,7 @@ function resolveDeleteInventoryRequisitionErrorMessage(error: unknown): string {
     case "auth.error.forbidden":
       return "Bạn không có quyền xoá phiếu lãnh vật tư này."
     default:
-      return error.response?.data?.message ?? GENERIC_ERROR_MESSAGE
+      return error.response?.data.message ?? GENERIC_ERROR_MESSAGE
   }
 }
 

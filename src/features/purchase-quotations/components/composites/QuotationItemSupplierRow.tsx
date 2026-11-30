@@ -56,11 +56,10 @@ export function QuotationItemSupplierRow({
 
   const hasCustomSpec =
     Boolean(supplier.quotationUnit?.trim()) ||
-    (supplier.quotationQuantity !== undefined &&
-      supplier.quotationQuantity !== null)
+    supplier.quotationQuantity !== undefined
 
   const fileCount = supplier.files?.length ?? 0
-  const hasNote = Boolean(supplier.note?.trim())
+  const hasNote = Boolean(supplier.note.trim())
 
   const lastPurchaseDate =
     lastPurchase && parseISO(lastPurchase.orderDate, { in: vnZone })
@@ -157,8 +156,7 @@ export function QuotationItemSupplierRow({
 
       {/* Cột 8: Leadtime (ngày) */}
       <TableCell className="text-center text-xs text-foreground tabular-nums">
-        {supplier.leadTimeDays !== undefined &&
-        supplier.leadTimeDays !== null ? (
+        {supplier.leadTimeDays !== undefined ? (
           <span>{supplier.leadTimeDays} ngày</span>
         ) : (
           <span className="text-muted-foreground">—</span>
