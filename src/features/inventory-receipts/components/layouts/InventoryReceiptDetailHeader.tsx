@@ -13,6 +13,7 @@ import { vnZone } from "@/lib/time"
 import {
   inventoryReceiptAssetTypeLabels,
   inventoryReceiptTypeLabels,
+  ReceiptStockKind,
 } from "@/lib/types/inventory-receipt.type"
 import type { InventoryReceiptDetail } from "@/lib/types/inventory-receipt.type"
 
@@ -29,7 +30,11 @@ export function InventoryReceiptDetailHeader({
         {/* Back + Code + Badges */}
         <div className="flex flex-wrap items-center gap-3">
           <LinkButton
-            to="/manage/inventory-receipts"
+            to={
+              inventoryReceipt.stockKind === ReceiptStockKind.FINISHED_GOODS
+                ? "/manage/finished-goods-receipts"
+                : "/manage/inventory-receipts"
+            }
             search={{
               page: 1,
               limit: 10,
@@ -69,7 +74,7 @@ export function InventoryReceiptDetailHeader({
                 <span className="inline-flex items-center gap-2">
                   {inventoryReceiptTypeLabels[inventoryReceipt.receiptType]}
                   <InventoryReceiptItemTypeBadge
-                    receiptType={inventoryReceipt.receiptType}
+                    stockKind={inventoryReceipt.stockKind}
                   />
                 </span>
               }

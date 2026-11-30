@@ -4,6 +4,7 @@ import axios from "axios"
 import { createInventoryReceiptSchema } from "@/features/inventory-receipts/schemas/create-inventory-receipt.schema"
 import { http, logHttpError } from "@/lib/http"
 import type { ApiErrorResponse } from "@/lib/http"
+import type { ReceiptStockKind } from "@/lib/types/inventory-receipt.type"
 
 const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
 
@@ -42,23 +43,24 @@ function resolveCreateInventoryReceiptErrorMessage(error: unknown): string {
   }
 }
 
-// Luôn tạo ở DRAFT, chưa đụng tồn kho — xem CreateInventoryReceiptForm.tsx. Trả về id vừa tạo:
-// form chung tự invalidate rồi điều hướng, không đọc id, nhưng
-// CreateInventoryReceiptFromPoForm.tsx cần id để gọi confirmInventoryReceipt ngay sau đó khi
-// người dùng chọn "Xác nhận" thay vì "Lưu nháp".
+// Luôn tạo ở DRAFT, chưa đụng tồn kho — xem CreateInventoryReceiptForm.tsx. Trả về id và loại kho
+// vừa tạo: các form cần cả hai để gọi confirmInventoryReceipt ngay sau đó khi người dùng chọn
+// "Xác nhận" thay vì "Lưu nháp" (BE tự suy ra loại kho từ các dòng vật tư).
 export const createInventoryReceipt = createServerFn({ method: "POST" })
   .validator(createInventoryReceiptSchema)
-  .handler(async ({ data }): Promise<{ id: string }> => {
-    try {
-      const response = await http.post<{ id: string }>(
-        "/api/inventory-receipts",
-        data
-      )
+  .handler(
+    async ({ data }): Promise<{ id: string; stockKind: ReceiptStockKind }> => {
+      try {
+        const response = await http.post<{
+          id: string
+          stockKind: ReceiptStockKind
+        }>("/api/inventory-receipts", data)
 
-      return { id: response.data.id }
-    } catch (error) {
-      logHttpError(error, "createInventoryReceipt")
+        return { id: response.data.id, stockKind: response.data.stockKind }
+      } catch (error) {
+        logHttpError(error, "createInventoryReceipt")
 
-      throw new Error(resolveCreateInventoryReceiptErrorMessage(error))
+        throw new Error(resolveCreateInventoryReceiptErrorMessage(error))
+      }
     }
-  })
+  )

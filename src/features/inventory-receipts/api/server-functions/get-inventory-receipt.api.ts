@@ -2,8 +2,10 @@ import { createServerFn } from "@tanstack/react-start"
 import axios from "axios"
 import { z } from "zod"
 
+import { receiptApiBasePaths } from "@/features/inventory-receipts/constants/receipt-api-base-paths"
 import { http, logHttpError } from "@/lib/http"
 import type { ApiErrorResponse } from "@/lib/http"
+import { ReceiptStockKind } from "@/lib/types/inventory-receipt.type"
 import type { InventoryReceiptDetail } from "@/lib/types/inventory-receipt.type"
 
 const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
@@ -24,11 +26,16 @@ function resolveGetInventoryReceiptErrorMessage(error: unknown): string {
 }
 
 export const getInventoryReceipt = createServerFn({ method: "GET" })
-  .validator(z.object({ receiptId: z.uuid() }))
+  .validator(
+    z.object({
+      receiptId: z.uuid(),
+      stockKind: z.enum(ReceiptStockKind),
+    })
+  )
   .handler(async ({ data }): Promise<InventoryReceiptDetail> => {
     try {
       const response = await http.get<InventoryReceiptDetail>(
-        `/api/inventory-receipts/${data.receiptId}`
+        `${receiptApiBasePaths[data.stockKind]}/${data.receiptId}`
       )
 
       return response.data

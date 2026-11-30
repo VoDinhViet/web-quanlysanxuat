@@ -13,20 +13,22 @@ import {
 } from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
 import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
-import type {
-  InventoryIssueStatus,
-  InventoryIssueType,
-} from "@/lib/types/inventory-issue.type"
+import type { InventoryIssueStatus } from "@/lib/types/inventory-issue.type"
 import {
+  InventoryIssueType,
   inventoryIssueStatusLabels,
   inventoryIssueTypeLabels,
 } from "@/lib/types/inventory-issue.type"
 import type { InventoryIssuesSearchSchema } from "@/features/inventory-issues/schemas/inventory-issues-search.schema"
 import { buildOptionsFromLabels, cn } from "@/lib/utils"
 
+// SALES issues are listed on the finished-goods issues page, which pins the type and hides this
+// filter, so the filter never offers SALES.
 const issueTypeOptions = [
   { value: "all", label: "Tất cả" },
-  ...buildOptionsFromLabels(inventoryIssueTypeLabels),
+  ...buildOptionsFromLabels(inventoryIssueTypeLabels).filter(
+    (option) => option.value !== InventoryIssueType.SALES
+  ),
 ]
 
 const statusOptions = [

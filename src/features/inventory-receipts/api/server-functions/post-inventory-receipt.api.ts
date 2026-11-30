@@ -2,8 +2,10 @@ import { createServerFn } from "@tanstack/react-start"
 import axios from "axios"
 import { z } from "zod"
 
+import { receiptApiBasePaths } from "@/features/inventory-receipts/constants/receipt-api-base-paths"
 import { http, logHttpError } from "@/lib/http"
 import type { ApiErrorResponse } from "@/lib/http"
+import { ReceiptStockKind } from "@/lib/types/inventory-receipt.type"
 
 const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
 
@@ -38,10 +40,18 @@ function resolvePostInventoryReceiptErrorMessage(error: unknown): string {
 // PENDING_IQC chỉ post được khi mọi phiếu IQC đã COMPLETED (E153 nếu chưa). Xem
 // InventoryReceiptDetailActions.tsx.
 export const postInventoryReceipt = createServerFn({ method: "POST" })
-  .validator(z.object({ receiptId: z.uuid() }))
+  .validator(
+    z.object({
+      receiptId: z.uuid(),
+      stockKind: z.enum(ReceiptStockKind),
+    })
+  )
   .handler(async ({ data }): Promise<void> => {
     try {
-      await http.post(`/api/inventory-receipts/${data.receiptId}/post`, {})
+      await http.post(
+        `${receiptApiBasePaths[data.stockKind]}/${data.receiptId}/post`,
+        {}
+      )
     } catch (error) {
       logHttpError(error, "postInventoryReceipt")
 

@@ -2,11 +2,13 @@ import { queryOptions } from "@tanstack/react-query"
 
 import { getInventoryReceipts } from "@/features/inventory-receipts/api/server-functions/get-inventory-receipts.api"
 import type { InventoryReceiptsSearchSchema } from "@/features/inventory-receipts/schemas/inventory-receipts-search.schema"
+import type { ReceiptStockKind } from "@/lib/types/inventory-receipt.type"
 
 export const inventoryReceiptsQueryOptions = (
-  search: InventoryReceiptsSearchSchema
+  search: InventoryReceiptsSearchSchema,
+  stockKind: ReceiptStockKind
 ) =>
   queryOptions({
-    queryKey: ["inventory-receipts", "list", search],
-    queryFn: () => getInventoryReceipts({ data: search }),
+    queryKey: ["inventory-receipts", "list", stockKind, search],
+    queryFn: () => getInventoryReceipts({ data: { ...search, stockKind } }),
   })

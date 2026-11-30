@@ -61,7 +61,7 @@ export type QcPassRatePoint = {
  *  (đề xuất Nháp/Bị từ chối của chính họ, cần quyền create); `ncrsToProcess` cần quyền `ncr:update`;
  *  `outsourcingOrdersPending` cần quyền `outsourcing:approve`, `outsourcingOrdersToProcess` cần quyền
  *  `outsourcing:update`;
- *  riêng các "việc chờ" của kho/IQC/thanh toán (`inventoryReceiptsToPost`, `paymentRequestsToSubmit`,
+ *  riêng các "việc chờ" của kho/IQC/thanh toán (`inventoryReceiptsToPost`, `finishedGoodsReceiptsToPost`, `paymentRequestsToSubmit`,
  *  `paymentRequestsPending`, `supplierReturnsToPost`, `inventoryIssuesToPost`, `salesIssuesToPost`,
  *  `iqcToInspect`, `oqcToInspect`) thì ai cũng thấy. */
 export type PendingApprovals = {
@@ -75,6 +75,7 @@ export type PendingApprovals = {
   inventoryRequisitions: number
   outboundOrders: number
   inventoryReceiptsToPost: number
+  finishedGoodsReceiptsToPost: number
   paymentRequestsToSubmit: number
   paymentRequestsPending: number
   ncrsPending: number

@@ -141,10 +141,12 @@ export function CreateInventoryReceiptFromPoForm() {
         purchaseOrder,
         receiptDate
       )
-      const { id } = await createReceiptFn({ data: payload })
+      const { id, stockKind } = await createReceiptFn({ data: payload })
 
       if (shouldConfirmRef.current) {
-        await confirmReceiptFn({ data: { receiptId: id } })
+        await confirmReceiptFn({
+          data: { receiptId: id, stockKind },
+        })
       }
     },
     onSuccess: async () => {

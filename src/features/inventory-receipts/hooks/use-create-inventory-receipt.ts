@@ -42,7 +42,12 @@ export function useCreateInventoryReceipt() {
       createdReceiptIdRef.current = receipt.id
 
       if (shouldConfirmRef.current) {
-        await confirmReceiptFn({ data: { receiptId: receipt.id } })
+        await confirmReceiptFn({
+          data: {
+            receiptId: receipt.id,
+            stockKind: receipt.stockKind,
+          },
+        })
       }
     },
     onSuccess: async () => {

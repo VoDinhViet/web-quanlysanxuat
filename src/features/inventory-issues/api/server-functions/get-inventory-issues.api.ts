@@ -1,9 +1,11 @@
 import { createServerFn } from "@tanstack/react-start"
 import axios from "axios"
+import { z } from "zod"
 
 import { inventoryIssuesSearchSchema } from "@/features/inventory-issues/schemas/inventory-issues-search.schema"
 import { http, logHttpError } from "@/lib/http"
 import type { ApiErrorResponse } from "@/lib/http"
+import { InventoryIssueType } from "@/lib/types/inventory-issue.type"
 import type { InventoryIssue } from "@/lib/types/inventory-issue.type"
 import type { PaginatedResponse } from "@/lib/types/pagination.type"
 
@@ -23,7 +25,11 @@ function resolveGetInventoryIssuesErrorMessage(error: unknown): string {
 }
 
 export const getInventoryIssues = createServerFn({ method: "GET" })
-  .validator(inventoryIssuesSearchSchema)
+  .validator(
+    inventoryIssuesSearchSchema.extend({
+      excludeIssueType: z.enum(InventoryIssueType).optional(),
+    })
+  )
   .handler(async ({ data }): Promise<PaginatedResponse<InventoryIssue>> => {
     try {
       const response = await http.get<PaginatedResponse<InventoryIssue>>(

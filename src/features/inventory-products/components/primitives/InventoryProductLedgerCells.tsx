@@ -10,7 +10,8 @@ import { cn } from "@/lib/utils"
 
 const quantityFormatter = new Intl.NumberFormat("vi-VN")
 
-// Một dòng thẻ kho luôn trỏ đúng 1 trong 2: phiếu nhập (có detail route) hoặc phiếu xuất
+// Thẻ kho này là của thành phẩm nên phiếu nhập luôn là phiếu nhập thành phẩm. Một dòng thẻ kho
+// luôn trỏ đúng 1 trong 2: phiếu nhập (có detail route) hoặc phiếu xuất
 // (inventory-issues chưa có detail route, cùng idiom "không link" của PurchaseLedgerSourceCell).
 export function InventoryProductLedgerReferenceCell({
   entry,
@@ -22,13 +23,13 @@ export function InventoryProductLedgerReferenceCell({
   if (entry.inventoryReceipt) {
     return (
       <RoutePermissionGate
-        route="/manage/inventory-receipts/$inventoryReceiptId"
+        route="/manage/finished-goods-receipts/$inventoryReceiptId"
         fallback={
           <span className={codeClassName}>{entry.inventoryReceipt.code}</span>
         }
       >
         <Link
-          to="/manage/inventory-receipts/$inventoryReceiptId"
+          to="/manage/finished-goods-receipts/$inventoryReceiptId"
           params={{ inventoryReceiptId: entry.inventoryReceipt.id }}
           className={cn(codeClassName, "hover:underline")}
         >

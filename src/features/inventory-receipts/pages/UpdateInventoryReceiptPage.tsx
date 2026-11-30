@@ -4,13 +4,14 @@ import { useSuspenseQuery } from "@tanstack/react-query"
 import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
 import { UpdateInventoryReceiptForm } from "@/features/inventory-receipts/components/sections/UpdateInventoryReceiptForm"
 import { inventoryReceiptQueryOptions } from "@/features/inventory-receipts/api/options"
+import { ReceiptStockKind } from "@/lib/types/inventory-receipt.type"
 
 export function UpdateInventoryReceiptPage() {
   const { inventoryReceiptId } = useParams({
     from: "/(authed)/manage_/inventory-receipts_/$inventoryReceiptId_/update",
   })
   const { data: inventoryReceipt } = useSuspenseQuery(
-    inventoryReceiptQueryOptions(inventoryReceiptId)
+    inventoryReceiptQueryOptions(inventoryReceiptId, ReceiptStockKind.MATERIAL)
   )
 
   return (

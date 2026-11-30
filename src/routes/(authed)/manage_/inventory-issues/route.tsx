@@ -15,11 +15,11 @@ function InventoryIssuesLayout() {
   return (
     <main className="min-h-svh bg-background text-foreground">
       <PageTitleBar
-        title="Xuất kho"
+        title="Xuất kho vật tư"
         breadcrumbs={[
           { label: "Bảng điều khiển", href: "/manage" },
           { label: "Quản lý kho" },
-          { label: "Xuất kho" },
+          { label: "Xuất kho vật tư" },
         ]}
       />
 

@@ -59,6 +59,11 @@ export const PERMISSION_CODES = [
   "inventory:delete",
   "inventory:import",
 
+  "finished-goods-receipts:read",
+  "finished-goods-receipts:create",
+  "finished-goods-receipts:update",
+  "finished-goods-receipts:delete",
+
   "inventory-requisitions:read",
   "inventory-requisitions:create",
   "inventory-requisitions:update",

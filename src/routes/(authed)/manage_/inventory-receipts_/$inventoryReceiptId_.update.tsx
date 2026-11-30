@@ -3,7 +3,10 @@ import { createFileRoute, redirect } from "@tanstack/react-router"
 import { LayoutPagePending } from "@/components/shared/layouts/LayoutPagePending"
 import { UpdateInventoryReceiptPage } from "@/features/inventory-receipts/pages/UpdateInventoryReceiptPage"
 import { inventoryReceiptQueryOptions } from "@/features/inventory-receipts/api/options"
-import { canUpdateInventoryReceipt } from "@/lib/types/inventory-receipt.type"
+import {
+  canUpdateInventoryReceipt,
+  ReceiptStockKind,
+} from "@/lib/types/inventory-receipt.type"
 
 // Dấu gạch dưới cuối `$inventoryReceiptId_` đưa route này ra khỏi việc lồng dưới
 // `inventory-receipts_/$inventoryReceiptId.tsx` (trang chi tiết, không render <Outlet/>) —
@@ -13,7 +16,10 @@ export const Route = createFileRoute(
 )({
   loader: async ({ context, params }) => {
     const detail = await context.queryClient.query({
-      ...inventoryReceiptQueryOptions(params.inventoryReceiptId),
+      ...inventoryReceiptQueryOptions(
+        params.inventoryReceiptId,
+        ReceiptStockKind.MATERIAL
+      ),
       staleTime: "static",
     })
 

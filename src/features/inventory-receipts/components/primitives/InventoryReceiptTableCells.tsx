@@ -22,7 +22,10 @@ import {
 import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
 import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
 import { deleteInventoryReceipt } from "@/features/inventory-receipts/api/server-functions/delete-inventory-receipt.api"
-import { InventoryReceiptStatus } from "@/lib/types/inventory-receipt.type"
+import {
+  InventoryReceiptStatus,
+  ReceiptStockKind,
+} from "@/lib/types/inventory-receipt.type"
 import type {
   InventoryReceipt,
   InventoryReceiptProductionOrderRef,
@@ -114,7 +117,9 @@ export function InventoryReceiptActionsCell({
 
   const deleteMutation = useMutation({
     mutationFn: () =>
-      deleteInventoryReceiptFn({ data: { receiptId: receipt.id } }),
+      deleteInventoryReceiptFn({
+        data: { receiptId: receipt.id, stockKind: receipt.stockKind },
+      }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["inventory-receipts"] })
       setDeleteOpen(false)
@@ -122,16 +127,20 @@ export function InventoryReceiptActionsCell({
   })
 
   const isDraft = receipt.status === InventoryReceiptStatus.DRAFT
+  const isFinishedGoods = receipt.stockKind === ReceiptStockKind.FINISHED_GOODS
+  const detailRoute = isFinishedGoods
+    ? "/manage/finished-goods-receipts/$inventoryReceiptId"
+    : "/manage/inventory-receipts/$inventoryReceiptId"
 
   return (
     <>
       <div className="flex items-center justify-center gap-1.5">
-        <RoutePermissionGate route="/manage/inventory-receipts/$inventoryReceiptId">
+        <RoutePermissionGate route={detailRoute}>
           <Tooltip>
             <TooltipTrigger
               render={
                 <LinkButton
-                  to="/manage/inventory-receipts/$inventoryReceiptId"
+                  to={detailRoute}
                   params={{ inventoryReceiptId: receipt.id }}
                   variant="outline"
                   size="icon-sm"
@@ -146,37 +155,44 @@ export function InventoryReceiptActionsCell({
           </Tooltip>
         </RoutePermissionGate>
 
-        {isDraft ? (
-          <RoutePermissionGate route="/manage/inventory-receipts/$inventoryReceiptId/update">
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <LinkButton
-                    to="/manage/inventory-receipts/$inventoryReceiptId/update"
-                    params={{ inventoryReceiptId: receipt.id }}
-                    variant="outline"
-                    size="icon-sm"
-                    aria-label="Chỉnh sửa phiếu"
-                    className="text-muted-foreground hover:border-border hover:text-primary"
-                  >
-                    <Pencil className="size-3.5" />
-                  </LinkButton>
-                }
-              />
-              <TooltipContent>Chỉnh sửa</TooltipContent>
-            </Tooltip>
-          </RoutePermissionGate>
-        ) : (
-          <DisabledAction
-            label="Chỉnh sửa"
-            hint="chỉ sửa được khi phiếu ở trạng thái Nháp"
-          >
-            <Pencil className="size-3.5" />
-          </DisabledAction>
-        )}
+        {!isFinishedGoods &&
+          (isDraft ? (
+            <RoutePermissionGate route="/manage/inventory-receipts/$inventoryReceiptId/update">
+              <Tooltip>
+                <TooltipTrigger
+                  render={
+                    <LinkButton
+                      to="/manage/inventory-receipts/$inventoryReceiptId/update"
+                      params={{ inventoryReceiptId: receipt.id }}
+                      variant="outline"
+                      size="icon-sm"
+                      aria-label="Chỉnh sửa phiếu"
+                      className="text-muted-foreground hover:border-border hover:text-primary"
+                    >
+                      <Pencil className="size-3.5" />
+                    </LinkButton>
+                  }
+                />
+                <TooltipContent>Chỉnh sửa</TooltipContent>
+              </Tooltip>
+            </RoutePermissionGate>
+          ) : (
+            <DisabledAction
+              label="Chỉnh sửa"
+              hint="chỉ sửa được khi phiếu ở trạng thái Nháp"
+            >
+              <Pencil className="size-3.5" />
+            </DisabledAction>
+          ))}
 
         {isDraft ? (
-          <PermissionGate permission="inventory:delete">
+          <PermissionGate
+            permission={
+              receipt.stockKind === ReceiptStockKind.FINISHED_GOODS
+                ? "finished-goods-receipts:delete"
+                : "inventory:delete"
+            }
+          >
             <Tooltip>
               <TooltipTrigger
                 render={

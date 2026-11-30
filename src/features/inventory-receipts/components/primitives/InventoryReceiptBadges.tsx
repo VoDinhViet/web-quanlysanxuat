@@ -6,12 +6,11 @@ import { Badge } from "@/components/ui/badge"
 import type {
   InventoryReceiptItemType,
   InventoryReceiptStatus,
-  InventoryReceiptType,
 } from "@/lib/types/inventory-receipt.type"
 import {
   inventoryReceiptItemTypeLabels,
   inventoryReceiptStatusLabels,
-  resolveInventoryReceiptItemType,
+  ReceiptStockKind,
 } from "@/lib/types/inventory-receipt.type"
 import { cn } from "@/lib/utils"
 
@@ -85,17 +84,18 @@ export const inventoryReceiptItemTypeStyles: Record<
 }
 
 type InventoryReceiptItemTypeBadgeProps = {
-  receiptType: InventoryReceiptType
+  stockKind: ReceiptStockKind
   className?: string
 }
 
-// Phân biệt phiếu nhập vật tư (DIRECT) hay thành phẩm (FG) — trục khác với `assetType`
+// Phân biệt phiếu nhập vật tư (DIRECT) hay thành phẩm (FG) theo `stockKind` — trục khác với `assetType`
 // ("Vật tư công ty"/"Vật tư khách hàng" = ai sở hữu, không phải loại hàng gì).
 export function InventoryReceiptItemTypeBadge({
-  receiptType,
+  stockKind,
   className,
 }: InventoryReceiptItemTypeBadgeProps) {
-  const itemType = resolveInventoryReceiptItemType(receiptType)
+  const itemType =
+    stockKind === ReceiptStockKind.FINISHED_GOODS ? "FG" : "DIRECT"
   const { badge, icon: Icon } = inventoryReceiptItemTypeStyles[itemType]
 
   return (

@@ -2,8 +2,10 @@ import { createServerFn } from "@tanstack/react-start"
 import axios from "axios"
 import { z } from "zod"
 
+import { receiptApiBasePaths } from "@/features/inventory-receipts/constants/receipt-api-base-paths"
 import { http, logHttpError } from "@/lib/http"
 import type { ApiErrorResponse } from "@/lib/http"
+import { ReceiptStockKind } from "@/lib/types/inventory-receipt.type"
 
 const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
 
@@ -33,10 +35,18 @@ function resolveCancelInventoryReceiptErrorMessage(error: unknown): string {
 // Chỉ hủy được phiếu chưa ghi sổ; kéo theo hủy các phiếu IQC của phiếu. Xem
 // InventoryReceiptDetailActions.tsx.
 export const cancelInventoryReceipt = createServerFn({ method: "POST" })
-  .validator(z.object({ receiptId: z.uuid() }))
+  .validator(
+    z.object({
+      receiptId: z.uuid(),
+      stockKind: z.enum(ReceiptStockKind),
+    })
+  )
   .handler(async ({ data }): Promise<void> => {
     try {
-      await http.post(`/api/inventory-receipts/${data.receiptId}/cancel`, {})
+      await http.post(
+        `${receiptApiBasePaths[data.stockKind]}/${data.receiptId}/cancel`,
+        {}
+      )
     } catch (error) {
       logHttpError(error, "cancelInventoryReceipt")
 

@@ -1,9 +1,12 @@
 import { createServerFn } from "@tanstack/react-start"
 import axios from "axios"
+import { z } from "zod"
 
 import { inventoryReceiptsSearchSchema } from "@/features/inventory-receipts/schemas/inventory-receipts-search.schema"
+import { receiptApiBasePaths } from "@/features/inventory-receipts/constants/receipt-api-base-paths"
 import { http, logHttpError } from "@/lib/http"
 import type { ApiErrorResponse } from "@/lib/http"
+import { ReceiptStockKind } from "@/lib/types/inventory-receipt.type"
 import type { InventoryReceipt } from "@/lib/types/inventory-receipt.type"
 import type { PaginatedResponse } from "@/lib/types/pagination.type"
 
@@ -23,12 +26,18 @@ function resolveGetInventoryReceiptsErrorMessage(error: unknown): string {
 }
 
 export const getInventoryReceipts = createServerFn({ method: "GET" })
-  .validator(inventoryReceiptsSearchSchema)
+  .validator(
+    inventoryReceiptsSearchSchema.extend({
+      stockKind: z.enum(ReceiptStockKind),
+    })
+  )
   .handler(async ({ data }): Promise<PaginatedResponse<InventoryReceipt>> => {
+    const { stockKind, ...params } = data
+
     try {
       const response = await http.get<PaginatedResponse<InventoryReceipt>>(
-        "/api/inventory-receipts",
-        { params: data }
+        receiptApiBasePaths[stockKind],
+        { params }
       )
 
       return response.data

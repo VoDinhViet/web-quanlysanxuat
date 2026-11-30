@@ -1,5 +1,4 @@
 import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
 import { useDebounceCallback } from "usehooks-ts"
 import { Plus, RotateCw, Search } from "lucide-react"
 
@@ -23,6 +22,7 @@ import {
   inventoryReceiptStatusLabels,
   inventoryReceiptTypeLabels,
 } from "@/lib/types/inventory-receipt.type"
+import type { InventoryReceiptsSearchSchema } from "@/features/inventory-receipts/schemas/inventory-receipts-search.schema"
 import { buildOptionsFromLabels } from "@/lib/utils"
 
 const receiptTypeOptions = [
@@ -35,64 +35,63 @@ const statusOptions = [
   ...buildOptionsFromLabels(inventoryReceiptStatusLabels),
 ]
 
-export function InventoryReceiptsTableFilter() {
-  const search = useSearch({ from: "/(authed)/manage_/inventory-receipts/" })
-  const navigate = useNavigate({ from: "/manage/inventory-receipts/" })
+type InventoryReceiptsFilters = Pick<
+  InventoryReceiptsSearchSchema,
+  "q" | "receiptType" | "status" | "startDate" | "endDate"
+>
+
+type InventoryReceiptsTableFilterProps = {
+  search: InventoryReceiptsFilters
+  // The page owns the route, so it applies the patch to its own search params (and resets `page`).
+  onSearchChange: (
+    patch: Partial<InventoryReceiptsFilters>,
+    replace?: boolean
+  ) => void
+  // Finished-goods receipts have no create screen yet, so that page hides the button.
+  showCreateButton?: boolean
+}
+
+export function InventoryReceiptsTableFilter({
+  search,
+  onSearchChange,
+  showCreateButton = true,
+}: InventoryReceiptsTableFilterProps) {
   const [q, setQ] = useState(search.q ?? "")
 
   const handleSearch = useDebounceCallback((term: string) => {
     const trimmed = term.trim()
-    void navigate({
-      search: (prev) => ({
-        ...prev,
-        q: trimmed.length > 0 ? trimmed : undefined,
-        page: 1,
-      }),
-      replace: true,
-    })
+    onSearchChange({ q: trimmed.length > 0 ? trimmed : undefined }, true)
   }, 300)
 
   const handleReceiptTypeChange = (value: string) => {
-    const receiptType =
-      value === "all" ? undefined : (value as InventoryReceiptType)
-    void navigate({ search: (prev) => ({ ...prev, receiptType, page: 1 }) })
+    onSearchChange({
+      receiptType:
+        value === "all" ? undefined : (value as InventoryReceiptType),
+    })
   }
 
   const handleStatusChange = (value: string) => {
-    const status =
-      value === "all" ? undefined : (value as InventoryReceiptStatus)
-    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) })
+    onSearchChange({
+      status: value === "all" ? undefined : (value as InventoryReceiptStatus),
+    })
   }
 
   const handleDateRangeChange = (
     startDate: string | undefined,
     endDate: string | undefined
   ) => {
-    void navigate({
-      search: (prev) => ({
-        ...prev,
-        startDate,
-        endDate,
-        page: 1,
-      }),
-    })
+    onSearchChange({ startDate, endDate })
   }
 
   const resetFilters = () => {
     handleSearch.cancel()
     setQ("")
-    void navigate({
-      search: (prev) => {
-        const {
-          q: _q,
-          receiptType: _receiptType,
-          status: _status,
-          startDate: _startDate,
-          endDate: _endDate,
-          ...rest
-        } = prev
-        return { ...rest, page: 1 }
-      },
+    onSearchChange({
+      q: undefined,
+      receiptType: undefined,
+      status: undefined,
+      startDate: undefined,
+      endDate: undefined,
     })
   }
 
@@ -208,16 +207,18 @@ export function InventoryReceiptsTableFilter() {
             Xóa bộ lọc
           </Button>
 
-          <RoutePermissionGate route="/manage/inventory-receipts/create-receipt">
-            <LinkButton
-              to="/manage/inventory-receipts/create-receipt"
-              search={{ lane: "po" }}
-              className="text-xs"
-            >
-              <Plus className="size-3.5" />
-              Tạo phiếu nhập
-            </LinkButton>
-          </RoutePermissionGate>
+          {showCreateButton && (
+            <RoutePermissionGate route="/manage/inventory-receipts/create-receipt">
+              <LinkButton
+                to="/manage/inventory-receipts/create-receipt"
+                search={{ lane: "po" }}
+                className="text-xs"
+              >
+                <Plus className="size-3.5" />
+                Tạo phiếu nhập
+              </LinkButton>
+            </RoutePermissionGate>
+          )}
         </div>
       </div>
     </div>

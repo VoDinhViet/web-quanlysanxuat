@@ -2,8 +2,10 @@ import { createServerFn } from "@tanstack/react-start"
 import axios from "axios"
 import { z } from "zod"
 
+import { receiptApiBasePaths } from "@/features/inventory-receipts/constants/receipt-api-base-paths"
 import { http, logHttpError } from "@/lib/http"
 import type { ApiErrorResponse } from "@/lib/http"
+import { ReceiptStockKind } from "@/lib/types/inventory-receipt.type"
 import {
   arrayBufferToBase64,
   getFilenameFromContentDisposition,
@@ -33,11 +35,16 @@ export type ExportInventoryReceiptPdfResult = {
 }
 
 export const exportInventoryReceiptPdf = createServerFn({ method: "GET" })
-  .validator(z.object({ receiptId: z.uuid() }))
+  .validator(
+    z.object({
+      receiptId: z.uuid(),
+      stockKind: z.enum(ReceiptStockKind),
+    })
+  )
   .handler(async ({ data }): Promise<ExportInventoryReceiptPdfResult> => {
     try {
       const response = await http.get<ArrayBuffer>(
-        `/api/inventory-receipts/${data.receiptId}/export-pdf`,
+        `${receiptApiBasePaths[data.stockKind]}/${data.receiptId}/export-pdf`,
         { responseType: "arraybuffer" }
       )
 

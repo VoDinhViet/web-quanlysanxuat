@@ -59,6 +59,17 @@ export function canUpdateInventoryReceipt(
   return status === InventoryReceiptStatus.DRAFT
 }
 
+// Mirrors the backend's `ReceiptStockKind`: decides which menu a receipt belongs to ("Nhập kho" for
+// vật tư, "Nhập kho thành phẩm") and which permission set (`inventory:*` or
+// `finished-goods-receipts:*`) reads and changes it.
+export const ReceiptStockKind = {
+  MATERIAL: "MATERIAL",
+  FINISHED_GOODS: "FINISHED_GOODS",
+} as const
+
+export type ReceiptStockKind =
+  (typeof ReceiptStockKind)[keyof typeof ReceiptStockKind]
+
 export const InventoryReceiptType = {
   PURCHASE: "PURCHASE",
   PRODUCTION: "PRODUCTION",
@@ -198,6 +209,7 @@ export type InventoryReceipt = {
   id: string
   code: string
   receiptType: InventoryReceiptType
+  stockKind: ReceiptStockKind
   assetType: InventoryReceiptAssetType
   status: InventoryReceiptStatus
   receiptDate: string

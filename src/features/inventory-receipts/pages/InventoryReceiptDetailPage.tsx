@@ -9,6 +9,7 @@ import { InventoryReceiptDetailItemsSection } from "@/features/inventory-receipt
 import { InventoryReceiptDetailInfoCard } from "@/features/inventory-receipts/components/composites/InventoryReceiptDetailInfoCard"
 import { InventoryReceiptFilesCard } from "@/features/inventory-receipts/components/composites/InventoryReceiptFilesCard"
 import { InventoryReceiptRelatedNotesCard } from "@/features/inventory-receipts/components/composites/InventoryReceiptRelatedNotesCard"
+import { ReceiptStockKind } from "@/lib/types/inventory-receipt.type"
 
 export function InventoryReceiptDetailPage() {
   const { inventoryReceiptId } = useParams({
@@ -16,7 +17,7 @@ export function InventoryReceiptDetailPage() {
   })
 
   const { data: inventoryReceipt } = useSuspenseQuery(
-    inventoryReceiptQueryOptions(inventoryReceiptId)
+    inventoryReceiptQueryOptions(inventoryReceiptId, ReceiptStockKind.MATERIAL)
   )
 
   return (

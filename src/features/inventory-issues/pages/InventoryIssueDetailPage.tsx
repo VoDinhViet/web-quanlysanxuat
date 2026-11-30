@@ -23,7 +23,7 @@ export function InventoryIssueDetailPage() {
       title="Chi tiết phiếu xuất kho"
       breadcrumbs={[
         { label: "Quản lý kho" },
-        { label: "Xuất kho", href: "/manage/inventory-issues" },
+        { label: "Xuất kho vật tư", href: "/manage/inventory-issues" },
         { label: inventoryIssue.code },
       ]}
     >

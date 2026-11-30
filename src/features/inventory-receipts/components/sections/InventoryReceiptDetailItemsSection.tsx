@@ -17,7 +17,7 @@ import type {
   InventoryReceiptDetail,
   InventoryReceiptItemDetail,
 } from "@/lib/types/inventory-receipt.type"
-import { resolveInventoryReceiptItemType } from "@/lib/types/inventory-receipt.type"
+import { ReceiptStockKind } from "@/lib/types/inventory-receipt.type"
 import { vndFormatter } from "@/lib/currency"
 import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
 import { resolveFileUrl } from "@/lib/file-url"
@@ -29,8 +29,7 @@ const col = createColumnHelper<
 >()
 const numberFmt = new Intl.NumberFormat("vi-VN")
 
-// itemNoun: "vật tư" (PURCHASE/RETURN) hay "thành phẩm" (PRODUCTION) — theo
-// resolveInventoryReceiptItemType(receiptType), cùng khuôn CreateInventoryReceiptGenericItemsSection.tsx.
+// itemNoun: "vật tư" (stockKind MATERIAL) hay "thành phẩm" (FINISHED_GOODS).
 function buildInventoryReceiptDetailItemColumns({
   itemNoun,
   hasQuotation,
@@ -153,7 +152,7 @@ function buildInventoryReceiptDetailItemColumns({
             {hasDifference && (
               <div className="flex flex-col items-end gap-0.5 text-[11px]">
                 {returned > 0 && (
-                  <span className="text-destructive font-medium">
+                  <span className="font-medium text-destructive">
                     Trả NCC: {numberFmt.format(returned)} {item.unit.name}
                   </span>
                 )}
@@ -190,13 +189,9 @@ function buildInventoryReceiptDetailItemColumns({
               }
 
               const isShortage =
-                expected !== null &&
-                expected !== undefined &&
-                actual < expected
+                expected !== null && expected !== undefined && actual < expected
               const isExcess =
-                expected !== null &&
-                expected !== undefined &&
-                actual > expected
+                expected !== null && expected !== undefined && actual > expected
 
               return (
                 <div className="space-y-0.5">
@@ -287,7 +282,7 @@ export function InventoryReceiptDetailItemsSection({
   inventoryReceipt,
 }: InventoryReceiptDetailItemsSectionProps) {
   const itemNoun =
-    resolveInventoryReceiptItemType(inventoryReceipt.receiptType) === "FG"
+    inventoryReceipt.stockKind === ReceiptStockKind.FINISHED_GOODS
       ? "thành phẩm"
       : "vật tư"
 

@@ -8,13 +8,18 @@ import { inventoryIssuesQueryOptions } from "@/features/inventory-issues/api/opt
 import { InventoryIssuesTable } from "@/features/inventory-issues/components/sections/InventoryIssuesTable"
 import { InventoryIssuesTableFilter } from "@/features/inventory-issues/components/sections/InventoryIssuesTableFilter"
 import { InventoryIssuesLegend } from "@/features/inventory-issues/components/primitives/InventoryIssuesLegend"
+import { InventoryIssueType } from "@/lib/types/inventory-issue.type"
 
+// Material issues only: SALES issues (delivery orders) live on the finished-goods issues page.
 export function InventoryIssuesPage() {
   const search = useSearch({ from: "/(authed)/manage_/inventory-issues/" })
   const navigate = useNavigate({ from: "/manage/inventory-issues/" })
 
   const inventoryIssuesQuery = useQuery({
-    ...inventoryIssuesQueryOptions(search),
+    ...inventoryIssuesQueryOptions({
+      ...search,
+      excludeIssueType: InventoryIssueType.SALES,
+    }),
     placeholderData: keepPreviousData,
   })
 

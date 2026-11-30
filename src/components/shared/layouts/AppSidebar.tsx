@@ -188,7 +188,14 @@ const menuGroups: MenuGroup[] = [
         todoBadgeLabel: "phiếu chờ ghi sổ",
       },
       {
-        label: "Xuất kho",
+        label: "Nhập kho thành phẩm",
+        icon: PackageCheck,
+        href: "/manage/finished-goods-receipts",
+        todoBadgeKey: "finishedGoodsReceiptsToPost",
+        todoBadgeLabel: "phiếu thành phẩm chờ ghi sổ",
+      },
+      {
+        label: "Xuất kho vật tư",
         icon: PackageMinus,
         href: "/manage/inventory-issues",
         todoBadgeKey: "inventoryIssuesToPost",

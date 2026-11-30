@@ -1,4 +1,4 @@
-import { useSearch } from "@tanstack/react-router"
+import { useNavigate, useSearch } from "@tanstack/react-router"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 
 import { Surface } from "@/components/shared/layouts/Surface"
@@ -8,19 +8,29 @@ import { inventoryReceiptsQueryOptions } from "@/features/inventory-receipts/api
 import { InventoryReceiptsTable } from "@/features/inventory-receipts/components/sections/InventoryReceiptsTable"
 import { InventoryReceiptsTableFilter } from "@/features/inventory-receipts/components/sections/InventoryReceiptsTableFilter"
 import { InventoryReceiptLegend } from "@/features/inventory-receipts/components/primitives/InventoryReceiptLegend"
+import { ReceiptStockKind } from "@/lib/types/inventory-receipt.type"
 
 export function InventoryReceiptsPage() {
   const search = useSearch({ from: "/(authed)/manage_/inventory-receipts/" })
+  const navigate = useNavigate({ from: "/manage/inventory-receipts/" })
 
   const inventoryReceiptsQuery = useQuery({
-    ...inventoryReceiptsQueryOptions(search),
+    ...inventoryReceiptsQueryOptions(search, ReceiptStockKind.MATERIAL),
     placeholderData: keepPreviousData,
   })
 
   return (
     <div className="flex w-full flex-col gap-4 p-4 sm:p-5 lg:p-6">
       <Surface contentClassName="min-h-[calc(100svh-13rem)]">
-        <InventoryReceiptsTableFilter />
+        <InventoryReceiptsTableFilter
+          search={search}
+          onSearchChange={(filters, replace) =>
+            void navigate({
+              search: (prev) => ({ ...prev, ...filters, page: 1 }),
+              replace,
+            })
+          }
+        />
 
         {inventoryReceiptsQuery.isPending ? (
           <TableQueryLoading rows={search.limit} />

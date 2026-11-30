@@ -39,7 +39,10 @@ import {
   PDF_MIME_TYPE,
   printBase64Pdf,
 } from "@/lib/download-file"
-import { InventoryReceiptStatus } from "@/lib/types/inventory-receipt.type"
+import {
+  InventoryReceiptStatus,
+  ReceiptStockKind,
+} from "@/lib/types/inventory-receipt.type"
 import type { InventoryReceiptDetail } from "@/lib/types/inventory-receipt.type"
 
 type InventoryReceiptDetailActionsProps = {
@@ -59,9 +62,18 @@ export function InventoryReceiptDetailActions({
 
   const exportInventoryReceiptPdfFn = useServerFn(exportInventoryReceiptPdf)
 
+  const { id: receiptId, stockKind } = inventoryReceipt
+  const isFinishedGoods = stockKind === ReceiptStockKind.FINISHED_GOODS
+  const readPermission = isFinishedGoods
+    ? "finished-goods-receipts:read"
+    : "inventory:read"
+  const updatePermission = isFinishedGoods
+    ? "finished-goods-receipts:update"
+    : "inventory:update"
+
   const { mutateAsync: fetchPdf, isPending: isFetchingPdf } = useMutation({
     mutationFn: () =>
-      exportInventoryReceiptPdfFn({ data: { receiptId: inventoryReceipt.id } }),
+      exportInventoryReceiptPdfFn({ data: { receiptId, stockKind } }),
   })
 
   const handlePrint = () => {
@@ -107,7 +119,7 @@ export function InventoryReceiptDetailActions({
 
   const confirmMutation = useMutation({
     mutationFn: () =>
-      confirmInventoryReceiptFn({ data: { receiptId: inventoryReceipt.id } }),
+      confirmInventoryReceiptFn({ data: { receiptId, stockKind } }),
     onSuccess: async () => {
       await invalidate()
       setConfirmAction(null)
@@ -116,7 +128,7 @@ export function InventoryReceiptDetailActions({
 
   const postMutation = useMutation({
     mutationFn: () =>
-      postInventoryReceiptFn({ data: { receiptId: inventoryReceipt.id } }),
+      postInventoryReceiptFn({ data: { receiptId, stockKind } }),
     onSuccess: async () => {
       await invalidate()
       setConfirmAction(null)
@@ -125,7 +137,7 @@ export function InventoryReceiptDetailActions({
 
   const cancelMutation = useMutation({
     mutationFn: () =>
-      cancelInventoryReceiptFn({ data: { receiptId: inventoryReceipt.id } }),
+      cancelInventoryReceiptFn({ data: { receiptId, stockKind } }),
     onSuccess: async () => {
       await invalidate()
       setConfirmAction(null)
@@ -165,7 +177,7 @@ export function InventoryReceiptDetailActions({
   return (
     <div className="flex shrink-0 flex-col items-end gap-2">
       <div className="flex flex-wrap items-center gap-2">
-        <PermissionGate permission="inventory:read">
+        <PermissionGate permission={readPermission}>
           <Button
             type="button"
             variant="outline"
@@ -181,7 +193,7 @@ export function InventoryReceiptDetailActions({
           </Button>
         </PermissionGate>
 
-        <PermissionGate permission="inventory:read">
+        <PermissionGate permission={readPermission}>
           <DropdownMenu>
             <DropdownMenuTrigger
               render={
@@ -221,7 +233,7 @@ export function InventoryReceiptDetailActions({
         </PermissionGate>
 
         {isDraft && (
-          <PermissionGate permission="inventory:update">
+          <PermissionGate permission={updatePermission}>
             <Button type="button" onClick={() => setConfirmAction("confirm")}>
               <CheckCircle className="size-4" />
               Xác nhận
@@ -230,7 +242,7 @@ export function InventoryReceiptDetailActions({
         )}
 
         {canPost && (
-          <PermissionGate permission="inventory:update">
+          <PermissionGate permission={updatePermission}>
             <Button type="button" onClick={() => setConfirmAction("post")}>
               <CheckCircle className="size-4" />
               Xác nhận nhập kho
@@ -239,7 +251,7 @@ export function InventoryReceiptDetailActions({
         )}
 
         {!isCancelled && !isPosted && (
-          <PermissionGate permission="inventory:update">
+          <PermissionGate permission={updatePermission}>
             <Button
               type="button"
               variant="outline"

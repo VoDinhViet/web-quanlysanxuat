@@ -14,7 +14,10 @@ import {
 } from "@/features/inventory-receipts/components/primitives/InventoryReceiptTableCells"
 import { vnZone } from "@/lib/time"
 import type { InventoryReceipt } from "@/lib/types/inventory-receipt.type"
-import { inventoryReceiptTypeLabels } from "@/lib/types/inventory-receipt.type"
+import {
+  inventoryReceiptTypeLabels,
+  ReceiptStockKind,
+} from "@/lib/types/inventory-receipt.type"
 
 const col = createColumnHelper<typeof appTableFeatures, InventoryReceipt>()
 
@@ -34,7 +37,11 @@ export const inventoryReceiptsColumns = col.columns([
     meta: { headerClassName: "min-w-32" },
     cell: ({ getValue, row }) => (
       <Link
-        to="/manage/inventory-receipts/$inventoryReceiptId"
+        to={
+          row.original.stockKind === ReceiptStockKind.FINISHED_GOODS
+            ? "/manage/finished-goods-receipts/$inventoryReceiptId"
+            : "/manage/inventory-receipts/$inventoryReceiptId"
+        }
         params={{ inventoryReceiptId: row.original.id }}
         className="font-mono text-xs font-medium text-primary hover:underline"
       >
@@ -91,12 +98,12 @@ export const inventoryReceiptsColumns = col.columns([
     cell: ({ getValue }) => inventoryReceiptTypeLabels[getValue()],
   }),
 
-  col.accessor("receiptType", {
+  col.accessor("stockKind", {
     id: "itemType",
     header: "Loại hàng",
     meta: { headerClassName: "min-w-28" },
     cell: ({ getValue }) => (
-      <InventoryReceiptItemTypeBadge receiptType={getValue()} />
+      <InventoryReceiptItemTypeBadge stockKind={getValue()} />
     ),
   }),
 

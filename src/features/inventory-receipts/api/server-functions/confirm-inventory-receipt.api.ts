@@ -2,8 +2,10 @@ import { createServerFn } from "@tanstack/react-start"
 import axios from "axios"
 import { z } from "zod"
 
+import { receiptApiBasePaths } from "@/features/inventory-receipts/constants/receipt-api-base-paths"
 import { http, logHttpError } from "@/lib/http"
 import type { ApiErrorResponse } from "@/lib/http"
+import { ReceiptStockKind } from "@/lib/types/inventory-receipt.type"
 
 const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
 
@@ -47,10 +49,18 @@ function resolveConfirmInventoryReceiptErrorMessage(error: unknown): string {
 // CreateInventoryReceiptFromPoForm.tsx (ngay sau createInventoryReceipt khi chọn "Xác nhận" thay
 // vì "Lưu nháp") và từ InventoryReceiptDetailActions.tsx (nút "Xác nhận" trên phiếu DRAFT có sẵn).
 export const confirmInventoryReceipt = createServerFn({ method: "POST" })
-  .validator(z.object({ receiptId: z.uuid() }))
+  .validator(
+    z.object({
+      receiptId: z.uuid(),
+      stockKind: z.enum(ReceiptStockKind),
+    })
+  )
   .handler(async ({ data }): Promise<void> => {
     try {
-      await http.post(`/api/inventory-receipts/${data.receiptId}/confirm`, {})
+      await http.post(
+        `${receiptApiBasePaths[data.stockKind]}/${data.receiptId}/confirm`,
+        {}
+      )
     } catch (error) {
       logHttpError(error, "confirmInventoryReceipt")
 
