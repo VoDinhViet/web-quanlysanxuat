@@ -1,7 +1,7 @@
 import type { OrderItemFormValue } from "@/features/orders/schemas/order-item-form.schema"
 import { currencyFormatter } from "@/lib/currency"
 import { OrderDiscountType, OrderItemStatus } from "@/lib/types/order.type"
-import { roundMoney } from "@/lib/utils"
+import { roundLineAmount, roundMoney } from "@/lib/utils"
 
 export type OrderTotals = {
   subtotal: number
@@ -22,17 +22,11 @@ export function computeOrderTotals(
   shippingFee: number,
   exchangeRate: number
 ): OrderTotals {
-  const subtotal = items
-    .filter((item) => item.status !== OrderItemStatus.CANCELLED)
-    .reduce((sum, item) => {
-      const quantity = item.quantity ?? 0
-      const unitPrice = item.unitPrice ?? 0
-      const discountPercent = item.discountPercent ?? 0
-
-      return (
-        sum + roundMoney(quantity * unitPrice * (1 - discountPercent / 100))
-      )
-    }, 0)
+  const subtotal = roundMoney(
+    items
+      .filter((item) => item.status !== OrderItemStatus.CANCELLED)
+      .reduce((sum, item) => sum + estimateLineTotal(item), 0)
+  )
 
   const discountAmount =
     discountType === OrderDiscountType.PERCENT
@@ -55,12 +49,12 @@ export function formatSignedAmount(amount: number, sign: "+" | "−"): string {
 }
 
 // Client-side estimate only, mirroring the backend's `recalculateTotals`
-// formula (round(quantity * unitPrice * (1 - discountPercent/100), 2)) — the
+// formula (round(quantity * unitPrice * (1 - discountPercent/100), 4)) — the
 // authoritative lineTotal comes back from the server after save.
 export function estimateLineTotal(item: OrderItemFormValue): number {
   const quantity = item.quantity ?? 0
   const unitPrice = item.unitPrice ?? 0
   const discountPercent = item.discountPercent ?? 0
 
-  return roundMoney(quantity * unitPrice * (1 - discountPercent / 100))
+  return roundLineAmount(quantity * unitPrice * (1 - discountPercent / 100))
 }

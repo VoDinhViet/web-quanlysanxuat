@@ -14,6 +14,8 @@ type NumericCellInputProps = {
   min?: number
   // Ceiling enforced while typing and on blur
   max?: number
+  // Most decimals the user can type (e.g. 4 for an order unit price) — omit for no limit.
+  decimalScale?: number
   // Override the default h-8/text-xs sizing for a caller whose row has more room (e.g. a
   // 2-input picker step) — omit to keep every other caller's compact grid-cell sizing unchanged.
   className?: string
@@ -38,6 +40,7 @@ export function NumericCellInput({
   placeholder,
   min,
   max,
+  decimalScale,
   className,
   "aria-label": ariaLabel,
 }: NumericCellInputProps) {
@@ -69,6 +72,7 @@ export function NumericCellInput({
       value={localValue ?? ""}
       thousandSeparator="."
       decimalSeparator=","
+      decimalScale={decimalScale}
       allowNegative={false}
       isAllowed={(values) => {
         const { floatValue } = values

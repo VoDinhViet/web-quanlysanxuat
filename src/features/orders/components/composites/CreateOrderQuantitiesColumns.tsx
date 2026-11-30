@@ -14,7 +14,7 @@ import { TableTextCellInput } from "@/components/shared/primitives/TableTextCell
 import { OrderItemProductCell } from "@/features/orders/components/primitives/OrderItemProductCell"
 import { estimateLineTotal } from "@/features/orders/constants/order-totals"
 import type { OrderItemFormValue } from "@/features/orders/schemas/order-item-form.schema"
-import { currencyFormatter } from "@/lib/currency"
+import { lineAmountFormatter } from "@/lib/currency"
 import { cn } from "@/lib/utils"
 
 const createOrderQuantitiesColumnHelper = createColumnHelper<
@@ -95,6 +95,7 @@ export function buildCreateOrderQuantitiesColumns({
           <NumericCellInput
             value={item.unitPrice}
             min={0}
+            decimalScale={4}
             placeholder="0"
             disabled={disabled}
             onValueChange={(value) =>
@@ -153,7 +154,7 @@ export function buildCreateOrderQuantitiesColumns({
       meta: { headerClassName: "text-right", cellClassName: "text-right" },
       cell: ({ row }) => (
         <span className="font-medium tabular-nums">
-          {currencyFormatter.format(estimateLineTotal(row.original))}
+          {lineAmountFormatter.format(estimateLineTotal(row.original))}
         </span>
       ),
     }),

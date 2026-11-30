@@ -5,7 +5,7 @@ import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
 import { Gallery } from "@solar-icons/react"
 
 import { Badge } from "@/components/ui/badge"
-import { currencyFormatter } from "@/lib/currency"
+import { lineAmountFormatter } from "@/lib/currency"
 import { resolveFileUrl } from "@/lib/file-url"
 import { orderItemStatusLabels, OrderItemStatus } from "@/lib/types/order.type"
 import type { OrderItem } from "@/lib/types/order.type"
@@ -106,7 +106,7 @@ export const orderDetailItemColumns = col.columns([
       headerClassName: "text-right",
       cellClassName: "text-right tabular-nums",
     },
-    cell: ({ getValue }) => currencyFormatter.format(getValue()),
+    cell: ({ getValue }) => lineAmountFormatter.format(getValue()),
   }),
 
   col.accessor("discountPercent", {
@@ -143,10 +143,10 @@ export const orderDetailItemColumns = col.columns([
 
       return (
         <div>
-          {currencyFormatter.format(lineTotal)}
+          {lineAmountFormatter.format(lineTotal)}
           {productionLineTotal !== null && (
             <p className="mt-0.5 text-xs font-normal text-muted-foreground">
-              LSX: {currencyFormatter.format(productionLineTotal)}
+              LSX: {lineAmountFormatter.format(productionLineTotal)}
             </p>
           )}
         </div>
