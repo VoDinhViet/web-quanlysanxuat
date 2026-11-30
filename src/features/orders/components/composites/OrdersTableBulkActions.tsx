@@ -21,9 +21,12 @@ type OrdersTableBulkActionsProps = {
   selectedCount: number
   allPageChecked: boolean
   currentPageCount: number
+  totalMatching: number
+  isAllMatchingSelected: boolean
   isExportingForm?: boolean
   isExportingExcel?: boolean
   onSelectAllPage: () => void
+  onSelectAllMatching: () => void
   onClearSelection: () => void
   onExportForm: () => void
   onExportExcel: () => void
@@ -33,9 +36,12 @@ export function OrdersTableBulkActions({
   selectedCount,
   allPageChecked,
   currentPageCount,
+  totalMatching,
+  isAllMatchingSelected,
   isExportingForm = false,
   isExportingExcel = false,
   onSelectAllPage,
+  onSelectAllMatching,
   onClearSelection,
   onExportForm,
   onExportExcel,
@@ -52,6 +58,7 @@ export function OrdersTableBulkActions({
           <strong className="font-medium text-foreground">
             {selectedCount}
           </strong>
+          {isAllMatchingSelected && " (theo bộ lọc)"}
         </span>
 
         {!allPageChecked && currentPageCount > 0 && (
@@ -63,6 +70,18 @@ export function OrdersTableBulkActions({
             onClick={onSelectAllPage}
           >
             Chọn cả trang
+          </Button>
+        )}
+
+        {!isAllMatchingSelected && totalMatching > currentPageCount && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="h-7 rounded-full px-2 text-xs text-muted-foreground hover:text-foreground"
+            onClick={onSelectAllMatching}
+          >
+            Chọn tất cả {totalMatching} đơn theo bộ lọc
           </Button>
         )}
 

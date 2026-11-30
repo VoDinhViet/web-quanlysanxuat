@@ -1,4 +1,4 @@
-<!-- Generated: 2026-11-09 | Files scanned: 214 | Token estimate: ~3600 -->
+<!-- Generated: 2026-11-30 | Files scanned: 214 | Token estimate: ~3600 -->
 # Sales codemap (web)
 
 Scope: FE features `orders`, `outbound-orders`, `clients` (+ client-groups call), `countries`. BE twin: `be-quanlysanxuat/docs/CODEMAPS/sales.md`; screens and button labels: `docs/ui-flow.md`. Permission gate source: `src/lib/route-permissions.ts`, enforced once in `src/routes/(authed)/route.tsx` (redirect to `/manage`); in-page `PermissionGate` / `RoutePermissionGate` only hide buttons, BE is the real check.
@@ -54,8 +54,8 @@ Server fn files are `src/features/<feature>/api/server-functions/<name>.api.ts`.
 | "Tạo đơn hàng" submit | create-order | POST /orders | orders:create | createOrder (orders:141) |
 | "Xoá" (DeleteOrderDialog) | delete-order | DELETE /orders/:orderId | orders:delete | deleteOrder (orders:211) |
 | "In" / "Biểu mẫu đơn hàng (BM 10-03)" | export-order-pdf | GET /orders/:orderId/export-pdf | orders:read | exportOrderPdf (orders:115) |
-| Bulk "Danh sách đơn hàng" (Excel) | export-orders-excel | GET /orders/export-excel | orders:read | exportOrdersExcel (orders:69) |
-| Bulk "Biểu mẫu đơn hàng (BM-03/KD)" | export-orders-summary-pdf | GET /orders/export-summary-pdf | orders:read | exportOrdersSummaryPdf (orders:92) |
+| Bulk "Danh sách đơn hàng" (Excel; ticked ids, or "Chọn tất cả N đơn theo bộ lọc" sends the list filters) | export-orders-excel | GET /orders/export-excel | orders:read | exportOrdersExcel (orders:69) |
+| Bulk "Biểu mẫu đơn hàng (BM-03/KD)" (same ticked ids or filters) | export-orders-summary-pdf | GET /orders/export-summary-pdf | orders:read | exportOrdersSummaryPdf (orders:92) |
 | Detail lines | get-order-items | GET /orders/:orderId/items | orders:read | getOrderItems (orders:128) |
 | List stat cards | get-order-stats | GET /orders/stats | orders:read | getOrderStats (orders:59) |
 | Detail / update loader | get-order | GET /orders/:orderId | orders:read | getOrder (orders:105) |

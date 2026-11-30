@@ -38,9 +38,32 @@ export function OrdersPage() {
     () => new Set()
   )
 
+  // The filters (not the ids) the "select all matching" choice was made under; changing any filter
+  // makes it stop matching `filterKey`, which drops the choice without an effect.
+  const [allMatchingFilterKey, setAllMatchingFilterKey] = useState<
+    string | null
+  >(null)
+
   const orders = ordersQuery.data?.data ?? []
+  const totalMatching = ordersQuery.data?.pagination.totalRecords ?? 0
+  const exportFilters = {
+    q: search.q,
+    status: search.status,
+    assignedUserId: search.assignedUserId,
+    startDate: search.orderDateFrom,
+    endDate: search.orderDateTo,
+  }
+  const filterKey = JSON.stringify(exportFilters)
+  const isAllMatchingSelected = allMatchingFilterKey === filterKey
+  const selectedCount = isAllMatchingSelected
+    ? totalMatching
+    : selectedOrderIds.size
+  const exportParams = isAllMatchingSelected
+    ? exportFilters
+    : { orderIds: Array.from(selectedOrderIds) }
 
   const handleToggleOrder = useCallback((orderId: string) => {
+    setAllMatchingFilterKey(null)
     setSelectedOrderIds((prev) => {
       const next = new Set(prev)
       if (next.has(orderId)) {
@@ -54,6 +77,7 @@ export function OrdersPage() {
 
   const handleToggleAll = useCallback(
     (checked: boolean) => {
+      setAllMatchingFilterKey(null)
       setSelectedOrderIds((prev) => {
         const next = new Set(prev)
         for (const order of orders) {
@@ -75,7 +99,14 @@ export function OrdersPage() {
     )
   }, [orders])
 
+  // The current page is ticked too, so the rows on screen look selected.
+  const handleSelectAllMatching = () => {
+    handleSelectAllPage()
+    setAllMatchingFilterKey(filterKey)
+  }
+
   const handleClearSelection = useCallback(() => {
+    setAllMatchingFilterKey(null)
     setSelectedOrderIds(new Set())
   }, [])
 
@@ -84,16 +115,12 @@ export function OrdersPage() {
 
   const { mutateAsync: exportPdf, isPending: isExportingForm } = useMutation({
     mutationFn: () => {
-      if (selectedOrderIds.size === 0) {
+      if (selectedCount === 0) {
         throw new Error(
           "Vui lòng tích chọn ít nhất 1 đơn hàng để xuất biểu mẫu."
         )
       }
-      return exportOrdersSummaryPdfFn({
-        data: {
-          orderIds: Array.from(selectedOrderIds),
-        },
-      })
+      return exportOrdersSummaryPdfFn({ data: exportParams })
     },
   })
 
@@ -113,16 +140,12 @@ export function OrdersPage() {
   const { mutateAsync: exportExcel, isPending: isExportingExcel } = useMutation(
     {
       mutationFn: () => {
-        if (selectedOrderIds.size === 0) {
+        if (selectedCount === 0) {
           throw new Error(
             "Vui lòng tích chọn ít nhất 1 đơn hàng để xuất Excel."
           )
         }
-        return exportOrdersExcelFn({
-          data: {
-            orderIds: Array.from(selectedOrderIds),
-          },
-        })
+        return exportOrdersExcelFn({ data: exportParams })
       },
     }
   )
@@ -149,7 +172,7 @@ export function OrdersPage() {
 
       <Surface contentClassName="min-h-[calc(100svh-25rem)]">
         <OrdersTableFilter
-          selectedOrderCount={selectedOrderIds.size}
+          selectedOrderCount={selectedCount}
           onExportOrdersForm={handleExportOrdersForm}
           onExportOrdersExcel={handleExportOrdersExcel}
           onClearSelection={handleClearSelection}
@@ -179,12 +202,15 @@ export function OrdersPage() {
       <OrderStatusLegend />
 
       <OrdersTableBulkActions
-        selectedCount={selectedOrderIds.size}
+        selectedCount={selectedCount}
         allPageChecked={allPageChecked}
         currentPageCount={orders.length}
+        totalMatching={totalMatching}
+        isAllMatchingSelected={isAllMatchingSelected}
         isExportingForm={isExportingForm}
         isExportingExcel={isExportingExcel}
         onSelectAllPage={handleSelectAllPage}
+        onSelectAllMatching={handleSelectAllMatching}
         onClearSelection={handleClearSelection}
         onExportForm={handleExportOrdersForm}
         onExportExcel={handleExportOrdersExcel}
