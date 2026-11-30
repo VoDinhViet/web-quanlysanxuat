@@ -12,8 +12,8 @@ export type ApiErrorDetail = {
 }
 
 // Backend error contract. errorCode is namespaced as "<domain>.error.<reason>"
-// (e.g. "user.error.username_or_email_exists"); details is only present on
-// field-level validation errors.
+// (e.g. "user.error.username_or_email_exists"); details is present on field-level
+// validation errors and on errors that list blocking documents (e.g. "item.error.in_use").
 export type ApiErrorResponse = {
   timestamp: string
   statusCode: number

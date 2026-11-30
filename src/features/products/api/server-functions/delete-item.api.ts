@@ -7,6 +7,13 @@ import type { ApiErrorResponse } from "@/lib/http"
 
 const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
 
+// `property` of each `details` entry of `item.error.in_use`; its `message` lists the document codes.
+const blockingDocumentLabels: Partial<Record<string, string>> = {
+  orders: "đơn hàng",
+  productionOrders: "LSX",
+  productionJobs: "Job",
+}
+
 function resolveDeleteItemErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
     return GENERIC_ERROR_MESSAGE
@@ -15,8 +22,16 @@ function resolveDeleteItemErrorMessage(error: unknown): string {
   switch (error.response?.data.errorCode) {
     case "item.error.not_found":
       return "Không tìm thấy sản phẩm/vật tư."
-    case "item.error.in_use":
-      return "Sản phẩm/vật tư đã gắn Đơn hàng hoặc Lệnh sản xuất, không thể xoá."
+    case "item.error.in_use": {
+      const blockingDocuments = (error.response.data.details ?? [])
+        .map(
+          (detail) =>
+            `${blockingDocumentLabels[detail.property] ?? "chứng từ"} ${detail.message}`
+        )
+        .join("; ")
+
+      return `Sản phẩm/vật tư đang dùng trong ${blockingDocuments}, không thể xoá.`
+    }
     case "auth.error.forbidden":
       return "Bạn không có quyền xoá sản phẩm/vật tư."
     default:
