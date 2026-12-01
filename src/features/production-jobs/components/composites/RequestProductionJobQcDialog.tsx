@@ -58,7 +58,7 @@ export function RequestProductionJobQcDialog({
         }),
       ])
       toast.success(
-        `Đã yêu cầu OQC cho Job ${job.code}: lô ${quantity} đang chờ QC kiểm tra`
+        `Đã yêu cầu OQC cho Job ${job.code}: lô ${quantity} đã gửi QC kiểm tra`
       )
     },
   })

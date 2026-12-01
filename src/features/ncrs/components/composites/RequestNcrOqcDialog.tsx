@@ -68,7 +68,7 @@ function RequestNcrOqcForm({ ncr, onClose }: RequestNcrOqcFormProps) {
         }),
       ])
       toast.success(
-        `Đã yêu cầu OQC lại cho ${ncr.code}: phiếu OQC đang chờ QC kiểm tra`
+        `Đã yêu cầu OQC lại cho ${ncr.code}: phiếu OQC đã gửi QC kiểm tra`
       )
     },
   })
