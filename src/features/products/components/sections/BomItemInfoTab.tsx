@@ -8,7 +8,6 @@ import { itemBomQueryOptions } from "@/features/products/api/options"
 import { updateBomItemFormDefaultValues } from "@/features/products/schemas/update-bom-item.schema"
 import { unitOptionsQueryOptions } from "@/features/units/api"
 import { UploadType } from "@/lib/types/file.type"
-import { buildSelectOptions } from "@/lib/utils"
 
 // The form instance is owned by BomItemDetailPage, because the header's "Lưu"
 // button sits outside this panel and submits the same form — same split as
@@ -32,8 +31,11 @@ export const BomItemInfoTab = withForm({
     const bomItemType = nodes.find((node) => node.id === bomItemId)?.type
 
     // Route loader (`$bomItemId.tsx`) đã prefetch danh sách này.
-    const { data: unitOptions } = useSuspenseQuery(unitOptionsQueryOptions())
-    const unitSelectOptions = buildSelectOptions(unitOptions)
+    const { data: unitSelectOptions } = useSuspenseQuery({
+      ...unitOptionsQueryOptions(),
+      select: (unitOptions) =>
+        unitOptions.map((unit) => ({ value: unit.id, label: unit.name })),
+    })
 
     return (
       <div>

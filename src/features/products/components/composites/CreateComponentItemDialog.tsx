@@ -28,7 +28,7 @@ import {
 import { unitOptionsQueryOptions } from "@/features/units/api"
 import type { BomCreateTarget } from "@/features/products/utils/bom-tree"
 import { UploadType } from "@/lib/types/file.type"
-import { buildSelectOptions, cn } from "@/lib/utils"
+import { cn } from "@/lib/utils"
 import type { CreateComponentItemSchema } from "@/features/products/schemas/create-bom-item.schema"
 
 type CreateComponentItemDialogProps = {
@@ -117,8 +117,11 @@ function CreatePartItemForm({
   ]
 
   // Route loader (`$productId.tsx`) đã prefetch danh sách này.
-  const { data: unitOptions } = useSuspenseQuery(unitOptionsQueryOptions())
-  const unitSelectOptions = buildSelectOptions(unitOptions)
+  const { data: unitSelectOptions } = useSuspenseQuery({
+    ...unitOptionsQueryOptions(),
+    select: (unitOptions) =>
+      unitOptions.map((unit) => ({ value: unit.id, label: unit.name })),
+  })
 
   const form = useAppForm({
     defaultValues: createComponentItemDefaultValues,

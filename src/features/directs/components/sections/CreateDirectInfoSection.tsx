@@ -8,7 +8,7 @@ import { useGetClientOptions } from "@/features/clients/api"
 import { itemCategoryOptionsQueryOptions } from "@/features/item-categories/api"
 import { unitOptionsQueryOptions } from "@/features/units/api"
 import { itemStatusLabels } from "@/lib/types/item.type"
-import { buildOptionsFromLabels, buildSelectOptions } from "@/lib/utils"
+import { buildOptionsFromLabels } from "@/lib/utils"
 import type { ComboboxOption } from "@/components/shared/composites/ComboboxField"
 
 const statusOptions = buildOptionsFromLabels(itemStatusLabels)
@@ -22,17 +22,22 @@ export const CreateDirectInfoSection = withForm({
   render: function Render({ form, disabled, selectedClient }) {
     const client = useGetClientOptions()
     // The route loader already prefetches this — resolves synchronously off cache.
-    const { data: unitOptions } = useSuspenseQuery(unitOptionsQueryOptions())
+    const { data: unitSelectOptions } = useSuspenseQuery({
+      ...unitOptionsQueryOptions(),
+      select: (unitOptions) =>
+        unitOptions.map((unit) => ({ value: unit.id, label: unit.name })),
+    })
 
     const { data: itemCategoryOptions } = useSuspenseQuery(
       itemCategoryOptionsQueryOptions()
     )
-
-    const unitSelectOptions = buildSelectOptions(unitOptions)
     // The empty value lets the user clear the optional group again.
     const itemCategorySelectOptions = [
       { value: "", label: "Không có nhóm" },
-      ...buildSelectOptions(itemCategoryOptions),
+      ...itemCategoryOptions.map((category) => ({
+        value: category.id,
+        label: category.name,
+      })),
     ]
 
     return (

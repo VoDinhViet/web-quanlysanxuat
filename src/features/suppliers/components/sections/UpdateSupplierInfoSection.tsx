@@ -6,7 +6,7 @@ import { supplierGroupOptionsQueryOptions } from "@/features/suppliers/api/optio
 import { updateSupplierFormDefaultValues } from "@/features/suppliers/schemas/update-supplier.schema"
 import { countryOptionsQueryOptions } from "@/features/countries/api"
 import { supplierTypeLabels } from "@/lib/types/supplier.type"
-import { buildOptionsFromLabels, buildSelectOptions } from "@/lib/utils"
+import { buildOptionsFromLabels } from "@/lib/utils"
 
 const supplierTypeOptions = buildOptionsFromLabels(supplierTypeLabels)
 
@@ -17,14 +17,22 @@ export const UpdateSupplierInfoSection = withForm({
   },
   render: function Render({ form, disabled }) {
     // The route loader already prefetches both — resolves synchronously off cache.
-    const { data: supplierGroupOptions } = useSuspenseQuery(
-      supplierGroupOptionsQueryOptions()
-    )
-    const { data: countryOptions } = useSuspenseQuery(
-      countryOptionsQueryOptions()
-    )
-    const supplierGroupSelectOptions = buildSelectOptions(supplierGroupOptions)
-    const countrySelectOptions = buildSelectOptions(countryOptions)
+    const { data: supplierGroupSelectOptions } = useSuspenseQuery({
+      ...supplierGroupOptionsQueryOptions(),
+      select: (supplierGroupOptions) =>
+        supplierGroupOptions.map((group) => ({
+          value: group.id,
+          label: group.name,
+        })),
+    })
+    const { data: countrySelectOptions } = useSuspenseQuery({
+      ...countryOptionsQueryOptions(),
+      select: (countryOptions) =>
+        countryOptions.map((country) => ({
+          value: country.id,
+          label: country.name,
+        })),
+    })
 
     return (
       <div>

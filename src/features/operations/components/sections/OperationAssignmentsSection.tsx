@@ -33,7 +33,7 @@ import { operationAssignmentsQueryOptions } from "@/features/operations/api/opti
 import { positionOptionsQueryOptions } from "@/features/positions/api"
 import { OperationAssignmentsDialog } from "@/features/operations/components/composites/OperationAssignmentsDialog"
 import { buildOperationAssignmentColumns } from "@/features/operations/components/composites/OperationAssignmentsTableColumns"
-import { buildSelectOptions, cn } from "@/lib/utils"
+import { cn } from "@/lib/utils"
 import type { SelectOption } from "@/lib/utils"
 import type { PageSize } from "@/components/shared/composites/Pagination"
 
@@ -68,11 +68,17 @@ export function OperationAssignmentsSection({
   })
   const departmentOptions: SelectOption[] = [
     { value: "all", label: "Tất cả phòng ban" },
-    ...buildSelectOptions(departmentsQuery.data ?? []),
+    ...(departmentsQuery.data ?? []).map((department) => ({
+      value: department.id,
+      label: department.name,
+    })),
   ]
   const positionOptions: SelectOption[] = [
     { value: "all", label: "Tất cả chức vụ" },
-    ...buildSelectOptions(positionsQuery.data ?? []),
+    ...(positionsQuery.data ?? []).map((position) => ({
+      value: position.id,
+      label: position.name,
+    })),
   ]
 
   const assignmentsQuery = useQuery({

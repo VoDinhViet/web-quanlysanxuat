@@ -15,7 +15,7 @@ import { departmentOptionsQueryOptions } from "@/features/departments/api"
 import { positionOptionsQueryOptions } from "@/features/positions/api"
 import { createUserFormDefaultValues } from "@/features/users/schemas/create-user.schema"
 import { employeeStatusLabels } from "@/lib/types/user.type"
-import { buildOptionsFromLabels, buildSelectOptions } from "@/lib/utils"
+import { buildOptionsFromLabels } from "@/lib/utils"
 
 const employeeStatusOptions = buildOptionsFromLabels(employeeStatusLabels)
 
@@ -44,7 +44,10 @@ export const CreateUserJobInfoSection = withForm({
       () => positionsQuery.data ?? [],
       [positionsQuery.data]
     )
-    const positionOptions = buildSelectOptions(positions)
+    const positionOptions = positions.map((position) => ({
+      value: position.id,
+      label: position.name,
+    }))
 
     // Đổi phòng ban thì chức vụ đang chọn không còn hợp lệ — xoá để không gửi lên cặp lệch
     // (BE ném `position.error.department_mismatch`).
@@ -86,7 +89,10 @@ export const CreateUserJobInfoSection = withForm({
                       Phòng ban <span className="text-destructive">*</span>
                     </FieldLabel>
                     <Select
-                      items={buildSelectOptions(departments)}
+                      items={departments.map((department) => ({
+                        value: department.id,
+                        label: department.name,
+                      }))}
                       value={
                         departmentsQuery.isPending ? "" : field.state.value
                       }
@@ -113,13 +119,13 @@ export const CreateUserJobInfoSection = withForm({
                             Không có dữ liệu
                           </div>
                         ) : (
-                          buildSelectOptions(departments).map((option) => (
+                          departments.map((department) => (
                             <SelectItem
-                              key={option.value}
-                              value={option.value}
+                              key={department.id}
+                              value={department.id}
                               className="text-xs"
                             >
-                              {option.label}
+                              {department.name}
                             </SelectItem>
                           ))
                         )}

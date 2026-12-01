@@ -19,7 +19,7 @@ import type {
   HeldRequisitionType,
   HeldRequisitionsSearch,
 } from "@/lib/types/held-requisition.type"
-import { buildOptionsFromLabels, buildSelectOptions } from "@/lib/utils"
+import { buildOptionsFromLabels } from "@/lib/utils"
 
 const typeOptions = [
   { value: "all", label: "Tất cả" },
@@ -43,7 +43,10 @@ export function HeldRequisitionsFilter({
   const { data: departments = [] } = useQuery(departmentOptionsQueryOptions())
   const departmentFilterOptions = [
     { value: "all", label: "Tất cả" },
-    ...buildSelectOptions(departments),
+    ...departments.map((department) => ({
+      value: department.id,
+      label: department.name,
+    })),
   ]
   const [q, setQ] = useState(search.q ?? "")
 

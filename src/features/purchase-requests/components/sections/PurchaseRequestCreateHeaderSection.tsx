@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query"
 import { withForm } from "@/hooks/use-app-form"
 import { departmentOptionsQueryOptions } from "@/features/departments/api"
 import { createPurchaseRequestFormDefaultValues } from "@/features/purchase-requests/schemas/create-purchase-request.schema"
-import { buildSelectOptions } from "@/lib/utils"
 
 export const PurchaseRequestCreateHeaderSection = withForm({
   defaultValues: createPurchaseRequestFormDefaultValues,
@@ -31,7 +30,10 @@ export const PurchaseRequestCreateHeaderSection = withForm({
                 label="Phòng ban"
                 required
                 placeholder="Chọn phòng ban"
-                options={buildSelectOptions(departments)}
+                options={departments.map((department) => ({
+                  value: department.id,
+                  label: department.name,
+                }))}
                 disabled={disabled}
               />
             )}

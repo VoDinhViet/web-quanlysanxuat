@@ -7,8 +7,7 @@ import type { ProductionJobStatus as ProductionJobStatusType } from "@/lib/types
 
 // Server-searched options for a Job filter dropdown: debounces the typed term and reads
 // productionJobOptionsQueryOptions (GET /api/production-jobs?status=...&...) from the shared query
-// cache. `select` maps each job to the {value, label} pair the filter expects — not
-// `buildSelectOptions` (src/lib/utils.ts), since that maps a {id, name} ref and a Job's display
+// cache. `select` maps each job to the {value, label} pair the filter expects; a Job's display
 // text is its `code`, not a `name`. Defaults `status` to IN_PROGRESS (outsourcing/requisition
 // pickers keep that filter); pass `null` to fetch every status (inventory-receipts pickers).
 export function useGetProductionJobOptions(

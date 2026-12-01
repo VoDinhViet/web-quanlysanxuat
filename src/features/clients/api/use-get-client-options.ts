@@ -2,7 +2,6 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { useDebounceValue } from "usehooks-ts"
 
 import { clientOptionsQueryOptions } from "@/features/clients/api/options"
-import { buildSelectOptions } from "@/lib/utils"
 
 // Server-searched options for the "Khách hàng" combobox: debounces the typed
 // term and reads from the query cache under `clients`' own key — shared
@@ -15,12 +14,22 @@ import { buildSelectOptions } from "@/lib/utils"
 export function useGetClientOptions() {
   const [q, setQ] = useDebounceValue("", 300)
 
-  const { data: clients = [], isFetching } = useQuery({
+  const { data, isFetching } = useQuery({
     ...clientOptionsQueryOptions(q),
     placeholderData: keepPreviousData,
+    select: (clients) => ({
+      clients,
+      options: clients.map((client) => ({
+        value: client.id,
+        label: client.name,
+      })),
+    }),
   })
 
-  const options = buildSelectOptions(clients)
-
-  return { clients, options, isFetching, onSearchChange: setQ }
+  return {
+    clients: data?.clients ?? [],
+    options: data?.options ?? [],
+    isFetching,
+    onSearchChange: setQ,
+  }
 }

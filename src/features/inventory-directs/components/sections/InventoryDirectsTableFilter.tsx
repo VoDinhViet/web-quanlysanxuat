@@ -26,7 +26,7 @@ import { supplierOptionsQueryOptions } from "@/features/suppliers/api"
 import type { InventoryStatus } from "@/lib/types/inventory-direct.type"
 import { inventoryStatusLabels } from "@/lib/types/inventory-direct.type"
 import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
-import { buildOptionsFromLabels, buildSelectOptions } from "@/lib/utils"
+import { buildOptionsFromLabels } from "@/lib/utils"
 import type { SelectOption } from "@/lib/utils"
 
 const statusOptions: SelectOption[] = [
@@ -49,7 +49,10 @@ export function InventoryDirectsTableFilter() {
   )
   const itemCategoryFilterOptions = [
     { value: "all", label: "Tất cả" },
-    ...buildSelectOptions(itemCategories),
+    ...itemCategories.map((category) => ({
+      value: category.id,
+      label: category.name,
+    })),
   ]
   const [q, setQ] = useState(search.q ?? "")
 

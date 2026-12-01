@@ -4,7 +4,6 @@ import { departmentOptionsQueryOptions } from "@/features/departments/api"
 import { NcrCreateStepCard } from "@/features/ncrs/components/layouts/NcrCreateStepCard"
 import { createNcrFormDefaultValues } from "@/features/ncrs/schemas/create-ncr.schema"
 import { withForm } from "@/hooks/use-app-form"
-import { buildSelectOptions } from "@/lib/utils"
 
 type NcrDefectDetailsStepProps = {
   disabled: boolean
@@ -43,7 +42,10 @@ export const NcrDefectDetailsStep = withForm({
                   label="Bộ phận phát sinh"
                   required={isCustomerNcr}
                   placeholder="Chọn bộ phận"
-                  options={buildSelectOptions(departments)}
+                  options={departments.map((department) => ({
+                    value: department.id,
+                    label: department.name,
+                  }))}
                   isPending={isDepartmentsPending}
                   disabled={disabled}
                 />

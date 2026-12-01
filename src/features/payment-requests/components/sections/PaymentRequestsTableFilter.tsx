@@ -22,7 +22,7 @@ import { exportPaymentRequests } from "@/features/payment-requests/api/server-fu
 import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
 import type { PaymentRequestStatus } from "@/lib/types/payment-request.type"
 import { paymentRequestStatusLabels } from "@/lib/types/payment-request.type"
-import { buildOptionsFromLabels, buildSelectOptions } from "@/lib/utils"
+import { buildOptionsFromLabels } from "@/lib/utils"
 
 const statusOptions = [
   { value: "all", label: "Tất cả" },
@@ -68,7 +68,10 @@ export function PaymentRequestsTableFilter() {
   const { data: suppliers } = useSuspenseQuery(supplierOptionsQueryOptions())
   const supplierFilterOptions = [
     { value: "all", label: "Tất cả" },
-    ...buildSelectOptions(suppliers),
+    ...suppliers.map((supplier) => ({
+      value: supplier.id,
+      label: supplier.name,
+    })),
   ]
 
   // Debounced search — 300ms after last keystroke, same idiom as OrdersTableFilter. Factored so

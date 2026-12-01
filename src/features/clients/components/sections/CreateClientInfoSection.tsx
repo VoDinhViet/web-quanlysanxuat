@@ -4,7 +4,7 @@ import { withForm } from "@/hooks/use-app-form"
 import { clientGroupOptionsQueryOptions } from "@/features/clients/api/options"
 import { createClientFormDefaultValues } from "@/features/clients/schemas/create-client.schema"
 import { clientStatusLabels } from "@/lib/types/client.type"
-import { buildOptionsFromLabels, buildSelectOptions } from "@/lib/utils"
+import { buildOptionsFromLabels } from "@/lib/utils"
 
 const clientStatusOptions = buildOptionsFromLabels(clientStatusLabels)
 
@@ -15,8 +15,8 @@ export const CreateClientInfoSection = withForm({
   },
   render: function Render({ form, disabled }) {
     const clientGroupOptionsQuery = useQuery(clientGroupOptionsQueryOptions())
-    const clientGroupSelectOptions = buildSelectOptions(
-      clientGroupOptionsQuery.data ?? []
+    const clientGroupSelectOptions = (clientGroupOptionsQuery.data ?? []).map(
+      (group) => ({ value: group.id, label: group.name })
     )
 
     return (

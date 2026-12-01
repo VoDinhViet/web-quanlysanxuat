@@ -39,15 +39,8 @@ export interface SelectOption {
   value: string
 }
 
-// Turns `{id, name}` reference rows (departments, positions, roles) into
-// select options.
-export function buildSelectOptions(items: SelectOptionItem[]): SelectOption[] {
-  return items.map((item) => ({ value: item.id, label: item.name }))
-}
-
-// One-value counterpart of `buildSelectOptions`: maps a single optional
-// `{id, name}` reference to a select/combobox option, or `undefined` when
-// absent — for a preselected value handed to `ComboboxField`.
+// Maps a single optional `{id, name}` reference to a select/combobox option, or
+// `undefined` when absent — for a preselected value handed to `ComboboxField`.
 export function buildSelectOption(
   item: SelectOptionItem | null | undefined
 ): SelectOption | undefined {

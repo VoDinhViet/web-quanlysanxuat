@@ -19,7 +19,7 @@ import { UserCombobox } from "@/components/shared/composites/UserCombobox"
 import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
 import { departmentOptionsQueryOptions } from "@/features/departments/api"
 import { purchaseRequestStatusLabels } from "@/lib/types/purchase-request.type"
-import { buildOptionsFromLabels, buildSelectOptions } from "@/lib/utils"
+import { buildOptionsFromLabels } from "@/lib/utils"
 import type { PurchaseRequestStatus } from "@/lib/types/purchase-request.type"
 
 const statusFilterOptions = [
@@ -38,7 +38,10 @@ export function PurchaseRequestsTableFilter() {
   )
   const departmentOptions = [
     { value: "all", label: "Tất cả" },
-    ...buildSelectOptions(departments),
+    ...departments.map((department) => ({
+      value: department.id,
+      label: department.name,
+    })),
   ]
 
   // Filters as the user types, 300ms after the last keystroke — same idiom as

@@ -5,7 +5,6 @@ import { departmentOptionsQueryOptions } from "@/features/departments/api"
 import { createInventoryRequisitionFormDefaultValues } from "@/features/inventory-requisitions/schemas/create-inventory-requisition.schema"
 import { withForm } from "@/hooks/use-app-form"
 import { InventoryRequisitionType } from "@/lib/types/inventory-requisition.type"
-import { buildSelectOptions } from "@/lib/utils"
 
 // Cụm field header của bước ③ — tách khỏi CreateInventoryRequisitionForm.tsx khi file đó vượt
 // ~150 dòng, cùng cách PurchaseRequestCreateHeaderSection.tsx tách khỏi
@@ -46,7 +45,10 @@ export const CreateInventoryRequisitionInfoSection = withForm({
               <field.SelectField
                 label="Bộ phận"
                 placeholder="Chọn bộ phận"
-                options={buildSelectOptions(departments)}
+                options={departments.map((department) => ({
+                  value: department.id,
+                  label: department.name,
+                }))}
                 disabled={disabled}
               />
             )}

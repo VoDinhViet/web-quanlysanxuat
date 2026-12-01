@@ -9,7 +9,7 @@ import { createProductFormDefaultValues } from "@/features/products/schemas/crea
 import { useGetClientOptions } from "@/features/clients/api"
 import { unitOptionsQueryOptions } from "@/features/units/api"
 import { itemStatusLabels } from "@/lib/types/item.type"
-import { buildOptionsFromLabels, buildSelectOptions } from "@/lib/utils"
+import { buildOptionsFromLabels } from "@/lib/utils"
 
 const statusOptions = buildOptionsFromLabels(itemStatusLabels)
 
@@ -20,9 +20,12 @@ export const CreateProductInfoSection = withForm({
   },
   render: function Render({ form, disabled }) {
     // The route loader already prefetches this — resolves synchronously off cache.
-    const { data: unitOptions } = useSuspenseQuery(unitOptionsQueryOptions())
+    const { data: unitSelectOptions } = useSuspenseQuery({
+      ...unitOptionsQueryOptions(),
+      select: (unitOptions) =>
+        unitOptions.map((unit) => ({ value: unit.id, label: unit.name })),
+    })
 
-    const unitSelectOptions = buildSelectOptions(unitOptions)
     const client = useGetClientOptions()
 
     return (

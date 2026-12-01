@@ -17,7 +17,7 @@ import { Label } from "@/components/ui/label"
 import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
 import { supplierOptionsQueryOptions } from "@/features/suppliers/api"
 import { purchaseOrderProgressLabels } from "@/lib/types/purchase-order.type"
-import { buildOptionsFromLabels, buildSelectOptions } from "@/lib/utils"
+import { buildOptionsFromLabels } from "@/lib/utils"
 import type { PurchaseOrderProgress } from "@/lib/types/purchase-order.type"
 
 const statusFilterOptions = [
@@ -34,7 +34,10 @@ export function PurchaseOrdersTableFilter() {
   const { data: suppliers } = useSuspenseQuery(supplierOptionsQueryOptions())
   const supplierFilterOptions = [
     { value: "all", label: "Tất cả" },
-    ...buildSelectOptions(suppliers),
+    ...suppliers.map((supplier) => ({
+      value: supplier.id,
+      label: supplier.name,
+    })),
   ]
 
   // Filters as the user types, 300ms after the last keystroke — same idiom as

@@ -9,7 +9,7 @@ import { updateProductFormDefaultValues } from "@/features/products/schemas/upda
 import { useGetClientOptions } from "@/features/clients/api"
 import { unitOptionsQueryOptions } from "@/features/units/api"
 import { itemStatusLabels } from "@/lib/types/item.type"
-import { buildOptionsFromLabels, buildSelectOptions } from "@/lib/utils"
+import { buildOptionsFromLabels } from "@/lib/utils"
 import type { ComboboxOption } from "@/components/shared/composites/ComboboxField"
 
 const statusOptions = buildOptionsFromLabels(itemStatusLabels)
@@ -23,9 +23,11 @@ export const UpdateProductInfoSection = withForm({
   render: function Render({ form, disabled, selectedClient }) {
     const client = useGetClientOptions()
     // The route loader already prefetches this — resolves synchronously off cache.
-    const { data: unitOptions } = useSuspenseQuery(unitOptionsQueryOptions())
-
-    const unitSelectOptions = buildSelectOptions(unitOptions)
+    const { data: unitSelectOptions } = useSuspenseQuery({
+      ...unitOptionsQueryOptions(),
+      select: (unitOptions) =>
+        unitOptions.map((unit) => ({ value: unit.id, label: unit.name })),
+    })
 
     return (
       <div>

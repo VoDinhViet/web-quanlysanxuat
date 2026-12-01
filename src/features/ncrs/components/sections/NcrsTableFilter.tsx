@@ -18,7 +18,7 @@ import {
 import { departmentOptionsQueryOptions } from "@/features/departments/api"
 import { ncrStatusLabels, ncrTypeLabels } from "@/lib/types/ncr.type"
 import type { NcrStatus, NcrType } from "@/lib/types/ncr.type"
-import { buildOptionsFromLabels, buildSelectOptions } from "@/lib/utils"
+import { buildOptionsFromLabels } from "@/lib/utils"
 import type { SelectOption } from "@/lib/utils"
 
 const statusOptions: SelectOption[] = [
@@ -40,7 +40,10 @@ export function NcrsTableFilter() {
   const { data: departments = [] } = useQuery(departmentOptionsQueryOptions())
   const departmentOptions: SelectOption[] = [
     { value: "all", label: "Tất cả bộ phận" },
-    ...buildSelectOptions(departments),
+    ...departments.map((department) => ({
+      value: department.id,
+      label: department.name,
+    })),
   ]
 
   const handleQChange = useDebounceCallback((term: string) => {

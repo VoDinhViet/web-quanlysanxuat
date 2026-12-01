@@ -24,7 +24,7 @@ import { exportDirects } from "@/features/directs/api/server-functions/export-di
 import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
 import { itemStatusLabels } from "@/lib/types/item.type"
 import type { ItemStatus } from "@/lib/types/item.type"
-import { buildOptionsFromLabels, buildSelectOptions } from "@/lib/utils"
+import { buildOptionsFromLabels } from "@/lib/utils"
 
 const statusOptions = buildOptionsFromLabels(itemStatusLabels)
 
@@ -40,7 +40,10 @@ export function DirectsTableFilter() {
   )
   const itemCategoryFilterOptions = [
     { value: "all", label: "Tất cả" },
-    ...buildSelectOptions(itemCategories),
+    ...itemCategories.map((category) => ({
+      value: category.id,
+      label: category.name,
+    })),
   ]
 
   const exportDirectsFn = useServerFn(exportDirects)

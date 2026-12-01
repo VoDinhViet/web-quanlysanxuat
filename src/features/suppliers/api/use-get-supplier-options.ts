@@ -1,32 +1,30 @@
-import { useMemo, useState } from "react"
-import { useQuery } from "@tanstack/react-query"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { useDebounceValue } from "usehooks-ts"
 
 import { supplierOptionsQueryOptions } from "@/features/suppliers/api/options"
-import { buildSelectOptions } from "@/lib/utils"
 
-// Client-side searched options for a "NCC" combobox. Unlike useGetClientOptions,
-// supplierOptionsQueryOptions() has no search param of its own — it fetches up to 100 rows once
-// (the same list every plain <Select> caller already reads) and degrades to [] on failure. For a
-// list this small, filtering the already-fetched rows by name/code as the user types is simpler
-// than adding server-side search, and avoids an extra round trip per keystroke.
+// Server-searched options for the "NCC" combobox: debounces the typed term and
+// lets GET /api/suppliers/options filter by code or name. Returns the raw
+// `suppliers` too, for callers that need more than `{value,label}`.
 export function useGetSupplierOptions() {
-  const [q, setQ] = useState("")
-  const { data: suppliers = [], isFetching } = useQuery(
-    supplierOptionsQueryOptions()
-  )
+  const [q, setQ] = useDebounceValue("", 300)
 
-  const options = useMemo(() => {
-    const term = q.trim().toLowerCase()
-    const filtered = term
-      ? suppliers.filter(
-          (supplier) =>
-            supplier.name.toLowerCase().includes(term) ||
-            supplier.code.toLowerCase().includes(term)
-        )
-      : suppliers
+  const { data, isFetching } = useQuery({
+    ...supplierOptionsQueryOptions(q),
+    placeholderData: keepPreviousData,
+    select: (suppliers) => ({
+      suppliers,
+      options: suppliers.map((supplier) => ({
+        value: supplier.id,
+        label: supplier.name,
+      })),
+    }),
+  })
 
-    return buildSelectOptions(filtered)
-  }, [suppliers, q])
-
-  return { suppliers, options, isFetching, onSearchChange: setQ }
+  return {
+    suppliers: data?.suppliers ?? [],
+    options: data?.options ?? [],
+    isFetching,
+    onSearchChange: setQ,
+  }
 }

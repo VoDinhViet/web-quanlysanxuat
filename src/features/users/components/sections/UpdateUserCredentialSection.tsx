@@ -5,7 +5,6 @@ import { Switch } from "@/components/ui/switch"
 import { withForm } from "@/hooks/use-app-form"
 import { rolesQueryOptions } from "@/features/roles/api"
 import { updateUserFormDefaultValues } from "@/features/users/schemas/update-user.schema"
-import { buildSelectOptions } from "@/lib/utils"
 
 export const UpdateUserCredentialSection = withForm({
   defaultValues: updateUserFormDefaultValues,
@@ -22,7 +21,10 @@ export const UpdateUserCredentialSection = withForm({
     // quyền chỉ làm rỗng combobox Vai trò, vốn đã optional.
     const rolesQuery = useQuery(rolesQueryOptions())
     const roles = rolesQuery.data ?? []
-    const roleOptions = buildSelectOptions(roles)
+    const roleOptions = roles.map((role) => ({
+      value: role.id,
+      label: role.name,
+    }))
 
     // Fields stay on screen when the toggle is off so the section keeps its shape — they're
     // just inert. `credential` is undefined then, so an untoggled account still submits as "no

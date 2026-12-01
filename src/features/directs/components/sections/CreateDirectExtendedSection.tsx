@@ -3,7 +3,6 @@ import { useSuspenseQuery } from "@tanstack/react-query"
 import { withForm } from "@/hooks/use-app-form"
 import { createDirectFormDefaultValues } from "@/features/directs/schemas/create-direct.schema"
 import { supplierOptionsQueryOptions } from "@/features/suppliers/api"
-import { buildSelectOptions } from "@/lib/utils"
 
 export const CreateDirectExtendedSection = withForm({
   defaultValues: createDirectFormDefaultValues,
@@ -12,10 +11,14 @@ export const CreateDirectExtendedSection = withForm({
   },
   render: function Render({ form, disabled }) {
     // The route loader already prefetches this — resolves synchronously off cache.
-    const { data: supplierOptions } = useSuspenseQuery(
-      supplierOptionsQueryOptions()
-    )
-    const supplierSelectOptions = buildSelectOptions(supplierOptions)
+    const { data: supplierSelectOptions } = useSuspenseQuery({
+      ...supplierOptionsQueryOptions(),
+      select: (supplierOptions) =>
+        supplierOptions.map((supplier) => ({
+          value: supplier.id,
+          label: supplier.name,
+        })),
+    })
 
     return (
       <div>

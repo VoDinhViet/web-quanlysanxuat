@@ -23,7 +23,7 @@ import { exportUsers } from "@/features/users/api/server-functions/export-users.
 import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
 import { employeeStatusLabels } from "@/lib/types/user.type"
 import type { EmployeeStatus } from "@/lib/types/user.type"
-import { buildOptionsFromLabels, buildSelectOptions } from "@/lib/utils"
+import { buildOptionsFromLabels } from "@/lib/utils"
 import type { SelectOption } from "@/lib/utils"
 
 const statusFilterOptions: SelectOption[] = [
@@ -39,7 +39,10 @@ export function UsersTableFilter() {
   const departmentsQuery = useQuery(departmentOptionsQueryOptions())
   const departmentFilterOptions: SelectOption[] = [
     { value: "all", label: "Tất cả" },
-    ...buildSelectOptions(departmentsQuery.data ?? []),
+    ...(departmentsQuery.data ?? []).map((department) => ({
+      value: department.id,
+      label: department.name,
+    })),
   ]
 
   const exportUsersFn = useServerFn(exportUsers)

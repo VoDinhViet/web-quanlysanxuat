@@ -26,7 +26,6 @@ import type { UpdateNcrFormValue } from "@/features/ncrs/schemas/update-ncr.sche
 import { useAppForm } from "@/hooks/use-app-form"
 import { NcrOriginType, NcrStatus } from "@/lib/types/ncr.type"
 import type { NcrDetail } from "@/lib/types/ncr.type"
-import { buildSelectOptions } from "@/lib/utils"
 
 type NcrAnalysisFormProps = {
   ncr: NcrDetail
@@ -103,7 +102,10 @@ export function NcrAnalysisForm({ ncr }: NcrAnalysisFormProps) {
                       label="Bộ phận phát sinh NCR"
                       required
                       placeholder="Chọn bộ phận"
-                      options={buildSelectOptions(departments)}
+                      options={departments.map((department) => ({
+                        value: department.id,
+                        label: department.name,
+                      }))}
                       isPending={isDepartmentsPending}
                       disabled={disabled}
                     />
