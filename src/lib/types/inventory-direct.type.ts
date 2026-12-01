@@ -1,6 +1,6 @@
 import type { ItemCategoryRef } from "@/lib/types/item-category.type"
 import type { SupplierRef } from "@/lib/types/supplier.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 
 /** Tình trạng tồn kho — backend không còn trả field này (chỉ còn dùng để lọc, `?status=`), FE tự
  *  suy từ `available`/`minStock` bằng `resolveInventoryStatus` để hiển thị. Ba ngưỡng khớp 1:1 với
@@ -38,7 +38,7 @@ export type DirectInventoryItem = {
   id: string
   code: string
   name: string
-  unit: Unit
+  unit: UnitRef
   supplier: SupplierRef | null
   itemCategory: ItemCategoryRef | null
   image: { url: string } | null

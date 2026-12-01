@@ -23,10 +23,10 @@ import {
   operationStatusLabels,
 } from "@/lib/types/operation.type"
 import { cn } from "@/lib/utils"
-import type { OperationDetail } from "@/lib/types/operation.type"
+import type { Operation } from "@/lib/types/operation.type"
 
 type OperationDetailHeaderProps = {
-  operation: OperationDetail
+  operation: Operation
   isSaving: boolean
   onSave: () => void
 }

@@ -23,31 +23,20 @@ export const operationStatusLabels: Record<OperationStatus, string> = {
 }
 
 /**
- * Nested ref in a routing/BOM step. It carries no type: the step's own `type` applies (see
- * `ProductOperation`). The catalog type lives on `OperationRef` and `OperationDetail`.
+ * Mirrors backend's OperationRefResDto: the picker row (GET /operations/options) and the
+ * `operation` nested in a routing/BOM step. The catalog `type` here is not the step's own `type`
+ * (see `ProductOperation`).
  */
-export type Operation = {
-  id: string
-  code: string
-  name: string
-}
-
-/** Mirrors backend's OperationRefResDto (GET /operations/options), the picker row. */
-export type OperationRef = Operation & {
-  type: OperationType
-}
-
-/**
- * Mirrors backend's OperationResDto (GET/POST/PATCH /operations) — the full catalogue record for
- * the management screen. Deliberately separate from `Operation`/`OperationRef` above, which stay
- * the narrow picker shape consumed by BOM/routing steps — widening those would ripple into every
- * consumer that only needs id/code/name/type.
- */
-export type OperationDetail = {
+export type OperationRef = {
   id: string
   code: string
   name: string
   type: OperationType
+}
+
+/** Mirrors backend's OperationResDto (GET/POST/PATCH /operations) — the full catalogue record for
+ * the management screen; `OperationRef` above stays the narrow ref other features embed. */
+export type Operation = OperationRef & {
   note: string | null
   status: OperationStatus
   creatorBy: UserRef | null
@@ -67,7 +56,7 @@ export type ProductOperation = {
   sortOrder: number
   note: string | null
   type: OperationType
-  operation: Operation
+  operation: OperationRef
   createdAt: string
   updatedAt: string
 }

@@ -3,7 +3,7 @@ import type { FileResource } from "@/lib/types/file.type"
 import type { ItemCategoryRef } from "@/lib/types/item-category.type"
 import type { ItemStatus } from "@/lib/types/item.type"
 import type { SupplierRef } from "@/lib/types/supplier.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 
 // Vật tư (DIRECT) is a `type = "DIRECT"` row of the backend's `items` table (products+directs merged,
 // see be-quanlysanxuat/docs/decisions/items-merge.md) — this feature never sends/reads `type`
@@ -24,7 +24,7 @@ export type Direct = {
   code: string
   name: string
   status: ItemStatus
-  unit: Unit
+  unit: UnitRef
   client: ClientRef | null
   image: FileResource | null
   /** Tồn thực tế (gộp mọi kho) — chỉ có khi gọi danh sách với `withOnHand`. */

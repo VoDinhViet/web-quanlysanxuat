@@ -69,7 +69,7 @@ export const buildAssignableUserColumns = ({
       meta: { headerClassName: "min-w-44", cellClassName: "font-normal" },
       cell: ({ row }) => <OperationUserCell user={row.original} />,
     }),
-    assignableColumnHelper.accessor((row) => row.department.name, {
+    assignableColumnHelper.accessor((user) => user.department.name, {
       id: "department",
       header: "Phòng ban",
       meta: { headerClassName: "min-w-32" },
@@ -77,7 +77,7 @@ export const buildAssignableUserColumns = ({
         <span className="text-muted-foreground">{getValue()}</span>
       ),
     }),
-    assignableColumnHelper.accessor((row) => row.position.name, {
+    assignableColumnHelper.accessor((user) => user.position.name, {
       id: "position",
       header: "Chức vụ",
       meta: { headerClassName: "min-w-32" },

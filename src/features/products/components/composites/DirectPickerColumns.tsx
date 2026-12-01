@@ -6,7 +6,7 @@ import { Gallery } from "@solar-icons/react"
 import { Checkbox } from "@/components/ui/checkbox"
 import { resolveFileUrl } from "@/lib/file-url"
 import type { FileResource } from "@/lib/types/file.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 
 // Shape an DIRECT `Direct` row satisfies — the only picker for a BOM node's linked item now that
 // COMPONENT nodes take a typed code/name instead (docs/decisions/wip-removal.md).
@@ -14,7 +14,7 @@ export type DirectPickerRow = {
   id: string
   code: string
   name: string
-  unit: Unit
+  unit: UnitRef
   image: FileResource | null
   client: { name: string } | null
 }

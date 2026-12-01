@@ -3,7 +3,7 @@
  * tham chiếu cùng {id, code, name} này, mirrors the backend's UnitRefResDto).
  * Đặt ở global types vì nhiều feature dùng lại.
  */
-export type Unit = {
+export type UnitRef = {
   id: string
   code: string
   name: string
@@ -38,8 +38,8 @@ export const unitStatusLabels: Record<UnitStatus, string> = {
 }
 
 /** Mirrors the backend's UnitResDto (GET/POST/PATCH /units) — the full catalogue record for the
- * management screen; `Unit` above stays the narrow ref other features embed. */
-export type UnitDetail = Unit & {
+ * management screen; `UnitRef` above stays the narrow ref other features embed. */
+export type Unit = UnitRef & {
   type: UnitType
   status: UnitStatus
   updatedAt: string

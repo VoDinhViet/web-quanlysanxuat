@@ -1,4 +1,4 @@
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 
 /** Mirrors the backend's InventoryProductResDto (GET /api/inventory-products) — field names match
  *  the backend 1:1 (not translated to friendlier FE names). No `type`/`supplier`/`minStock`
@@ -11,7 +11,7 @@ export type ProductInventoryItem = {
   code: string
   revision: string
   name: string
-  unit: Unit
+  unit: UnitRef
   image: { url: string } | null
   /** Tồn thực tế: Σ nhập − Σ xuất trên các phiếu chưa xoá */
   onHand: number

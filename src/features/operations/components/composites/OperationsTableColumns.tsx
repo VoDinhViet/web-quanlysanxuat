@@ -20,7 +20,7 @@ import {
   OperationType,
   operationTypeLabels,
 } from "@/lib/types/operation.type"
-import type { OperationDetail } from "@/lib/types/operation.type"
+import type { Operation } from "@/lib/types/operation.type"
 
 const statusStyles: Record<OperationStatus, string> = {
   [OperationStatus.ACTIVE]: "bg-success/15 text-success",
@@ -37,7 +37,7 @@ const typeStyles: Record<OperationType, string> = {
 
 const operationColumnHelper = createColumnHelper<
   typeof appTableFeatures,
-  OperationDetail
+  Operation
 >()
 
 type OperationColumnsOptions = {
@@ -107,11 +107,14 @@ export const buildOperationColumns = ({ offset }: OperationColumnsOptions) =>
         )
       },
     }),
-    operationColumnHelper.accessor((row) => row.creatorBy?.fullName ?? "—", {
-      id: "creator",
-      header: "Người tạo",
-      meta: { headerClassName: "min-w-32" },
-    }),
+    operationColumnHelper.accessor(
+      (operation) => operation.creatorBy?.fullName ?? "—",
+      {
+        id: "creator",
+        header: "Người tạo",
+        meta: { headerClassName: "min-w-32" },
+      }
+    ),
     operationColumnHelper.accessor("createdAt", {
       header: "Ngày tạo",
       cell: ({ getValue }) =>

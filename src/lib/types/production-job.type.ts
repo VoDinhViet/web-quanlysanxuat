@@ -3,7 +3,7 @@ import type { OperationType } from "@/lib/types/operation.type"
 import type { OrderClientRef, OrderRef } from "@/lib/types/order.type"
 import type { ItemFile, ItemRef } from "@/lib/types/item.type"
 import type { NcrProductionAction } from "@/lib/types/ncr.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 
 /** Mirrors the backend's real `production_jobs.status` column (`GET /production-jobs`,
  *  `GET /production-jobs/:jobId`). Khôi phục điểm kết thúc 2026-08-24 — `PENDING → IN_PROGRESS →
@@ -95,7 +95,7 @@ export type ProductionJobDetail = {
   itemId: string
   item: ItemRef
   // Đơn vị tính của sản phẩm — null khi sản phẩm không còn đơn vị (BE leftJoin `units`).
-  unit: Unit | null
+  unit: UnitRef | null
   quantity: number
   status: ProductionJobStatus
   startedBy: string | null

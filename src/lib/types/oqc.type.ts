@@ -3,7 +3,7 @@ import type { QcFile } from "@/lib/types/iqc.type"
 import type { FileResource } from "@/lib/types/file.type"
 import type { ItemRef } from "@/lib/types/item.type"
 import type { NcrProductionAction, NcrRef } from "@/lib/types/ncr.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 import type { UserRef } from "@/lib/types/user.type"
 
 // OQC (kiểm chất lượng đầu ra) tái dùng IqcResult và label map của nó thẳng từ iqc.type.ts — cùng
@@ -101,7 +101,7 @@ export type Oqc = {
   operation: { code: string; name: string }
   bomItem: { code: string; name: string }
   item: ItemRef
-  unit: Unit
+  unit: UnitRef
   quantity: number
   inspectionDate: string
   result: IqcResult | null

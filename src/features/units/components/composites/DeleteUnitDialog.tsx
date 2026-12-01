@@ -18,10 +18,10 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { deleteUnit } from "@/features/units/api/server-functions/delete-unit.api"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 
 type DeleteUnitDialogProps = {
-  unit: Unit
+  unit: UnitRef
   trigger: ReactElement
 }
 

@@ -2,7 +2,7 @@
 
 import type { FileResource } from "@/lib/types/file.type"
 import type { SupplierRef } from "@/lib/types/supplier.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 import type { UserRef } from "@/lib/types/user.type"
 
 // Khớp `OutsourcingOrderStatus` bên BE (be-quanlysanxuat/src/database/schemas/inventory/
@@ -112,7 +112,7 @@ export type OutsourcingOrderItem = {
   itemCode: string
   itemName: string
   item: { id: string; code: string; name: string } | null
-  unit: Unit | null
+  unit: UnitRef | null
   image: FileResource | null // ảnh node BOM của Job
   productionJob: { id: string; code: string } | null
   operationCode: string
@@ -161,7 +161,7 @@ export type OutsourcingOrderDetail = {
 // 1:1, wire-nested — no client-side flattening needed (get-outsourceable-operations.api.ts just
 // returns response.data). `job`/`bomItem`/`operation` are inlined (each used exactly once, no
 // other domain reuses these exact ref shapes — same idiom as `job: {id, code} | null` in
-// outbound-order.type.ts); `unit` reuses the shared `Unit` type since that ref shape repeats
+// outbound-order.type.ts); `unit` reuses the shared `UnitRef` type since that ref shape repeats
 // across every domain.
 export type OutsourceableOperation = {
   productionJobOperationId: string // id gửi lại khi tạo phiếu
@@ -174,7 +174,7 @@ export type OutsourceableOperation = {
     code: string
     name: string
   }
-  unit: Unit | null // chỉ khi node là DIRECT
+  unit: UnitRef | null // chỉ khi node là DIRECT
   image: FileResource | null // ảnh node BOM của Job
   plannedQuantity: number // SL định mức (theo Job) — đóng băng lúc duyệt LSX
   sentQuantity: number // SL đã gửi (OS-OUT trước, POSTED)

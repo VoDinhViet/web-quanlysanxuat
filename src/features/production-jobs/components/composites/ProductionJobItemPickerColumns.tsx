@@ -6,14 +6,14 @@ import { Gallery } from "@solar-icons/react"
 import { Checkbox } from "@/components/ui/checkbox"
 import { resolveFileUrl } from "@/lib/file-url"
 import type { FileResource } from "@/lib/types/file.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 
 // Shape a DIRECT `Direct` row satisfies — the picker for items added to a Job.
 export type ProductionJobItemPickerRow = {
   id: string
   code: string
   name: string
-  unit: Unit
+  unit: UnitRef
   image: FileResource | null
   client: { name: string } | null
 }

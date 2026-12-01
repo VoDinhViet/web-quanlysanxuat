@@ -20,7 +20,7 @@ import {
   unitStatusLabels,
   unitTypeLabels,
 } from "@/lib/types/unit.type"
-import type { UnitDetail } from "@/lib/types/unit.type"
+import type { Unit } from "@/lib/types/unit.type"
 import { cn } from "@/lib/utils"
 
 const statusStyles: Record<UnitStatus, string> = {
@@ -28,10 +28,7 @@ const statusStyles: Record<UnitStatus, string> = {
   [UnitStatus.INACTIVE]: "bg-muted text-muted-foreground",
 }
 
-const unitColumnHelper = createColumnHelper<
-  typeof appTableFeatures,
-  UnitDetail
->()
+const unitColumnHelper = createColumnHelper<typeof appTableFeatures, Unit>()
 
 export const unitColumns = unitColumnHelper.columns([
   unitColumnHelper.accessor("code", {

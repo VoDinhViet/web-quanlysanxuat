@@ -5,7 +5,7 @@ import type { ClientContact } from "@/lib/types/client.type"
 import type { FileResource } from "@/lib/types/file.type"
 import type { ItemFile, ItemRef } from "@/lib/types/item.type"
 import type { PaymentTerm } from "@/lib/types/payment-term.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 
 // Mirrors the backend's OrderStatus exactly. DRAFT → PENDING_CONFIRMATION (submit) →
 // AWAITING_PRODUCTION (director approve only, never a direct PATCH) → IN_PROGRESS →
@@ -218,7 +218,7 @@ export type OrderItemRef = {
   code: string
   revision?: string
   name: string
-  unit: Unit
+  unit: UnitRef
   image: FileResource | null
   files?: ItemFile[]
 }
@@ -248,7 +248,7 @@ export type OrderItem = {
   status: OrderItemStatus
   sortOrder: number
   item: ItemRef
-  unit: Unit
+  unit: UnitRef
   image: FileResource | null
 }
 

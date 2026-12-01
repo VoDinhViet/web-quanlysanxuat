@@ -3,7 +3,7 @@ import type { FileResource } from "@/lib/types/file.type"
 import type { InventoryDocumentStatus } from "@/lib/types/supplier-return.type"
 import type { SupplierRef } from "@/lib/types/supplier.type"
 import type { UserRef } from "@/lib/types/user.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 
 export const IqcResult = {
   PASS: "PASS",
@@ -95,7 +95,7 @@ export type Iqc = {
   // một item), khi đó chỉ còn `itemCode`/`itemName` để hiển thị.
   itemCode: string
   itemName: string
-  item: { id: string; code: string; name: string; unit: Unit } | null
+  item: { id: string; code: string; name: string; unit: UnitRef } | null
   quantity: number
   inspectionDate: string
   result: IqcResult | null

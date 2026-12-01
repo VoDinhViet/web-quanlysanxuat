@@ -1,6 +1,6 @@
 import type { ClientRef } from "@/lib/types/client.type"
 import type { FileResource } from "@/lib/types/file.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 
 export enum ItemStatus {
   ACTIVE = "ACTIVE",
@@ -34,7 +34,7 @@ export type ItemRef = {
   code: string
   revision: string
   name: string
-  unit?: Unit
+  unit?: UnitRef
 }
 
 /** Mirrors the backend's nested creator relation (UserRefResDto). */
@@ -68,7 +68,7 @@ export type Item = {
   image: FileResource | null
   status: ItemStatus
   note: string | null
-  unit: Unit
+  unit: UnitRef
   client: ClientRef | null
   // The item this one was cloned from (POST /:id/copy); null for an
   // originally-created item.
@@ -100,7 +100,7 @@ export type ItemIssue = {
   itemId: string
   code: string
   name: string
-  unit: Unit
+  unit: UnitRef
   image: FileResource | string | null
   requiredQty: number
 }

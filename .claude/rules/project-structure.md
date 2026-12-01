@@ -7,7 +7,7 @@ Features are vertical slices under `src/features/<domain>/` (`api/`, `components
 Every feature follows the `api/` layout (`src/features/orders/api/` is the reference).
 
 A reference resource with several consumers but no single owning feature is an **api-only
-feature** (`api/` only): `units`, `operations`, `countries`. If one later gets a screen, add
+feature** (`api/` only): `countries`, `positions`. If one later gets a screen, add
 `components/`/`pages/` beside its `api/`.
 
 A feature's `components/` stays flat until a feature has several components per screen AND at

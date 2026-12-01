@@ -1,7 +1,7 @@
 import type { FileResource } from "@/lib/types/file.type"
 import { InventoryDocumentStatus } from "@/lib/types/supplier-return.type"
 import type { SupplierRef } from "@/lib/types/supplier.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 import type { UserRef } from "@/lib/types/user.type"
 
 // Re-exported so call sites can import the shared `inventory_document_status` enum straight from
@@ -46,7 +46,7 @@ export type OutsourcingReceiptItem = {
   itemCode: string
   itemName: string
   item: { id: string; code: string; name: string } | null
-  unit: Unit | null
+  unit: UnitRef | null
   image: FileResource | null
   operationCode: string
   operationName: string

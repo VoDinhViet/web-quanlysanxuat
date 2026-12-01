@@ -5,7 +5,7 @@ import { operationsSearchSchema } from "@/features/operations/schemas/operations
 import { http, logHttpError } from "@/lib/http"
 import type { ApiErrorResponse } from "@/lib/http"
 import type { PaginatedResponse } from "@/lib/types/pagination.type"
-import type { OperationDetail } from "@/lib/types/operation.type"
+import type { Operation } from "@/lib/types/operation.type"
 
 const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
 
@@ -27,9 +27,9 @@ function resolveGetOperationsErrorMessage(error: unknown): string {
 // returning the narrower `OperationRef` shape for BOM/routing steps.
 export const getOperations = createServerFn({ method: "GET" })
   .validator(operationsSearchSchema)
-  .handler(async ({ data }): Promise<PaginatedResponse<OperationDetail>> => {
+  .handler(async ({ data }): Promise<PaginatedResponse<Operation>> => {
     try {
-      const response = await http.get<PaginatedResponse<OperationDetail>>(
+      const response = await http.get<PaginatedResponse<Operation>>(
         "/api/operations",
         { params: data }
       )

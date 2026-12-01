@@ -5,7 +5,7 @@ import { z } from "zod"
 import { http, logHttpError } from "@/lib/http"
 import type { ApiErrorResponse } from "@/lib/http"
 import { UnitStatus, UnitType } from "@/lib/types/unit.type"
-import type { UnitDetail } from "@/lib/types/unit.type"
+import type { Unit } from "@/lib/types/unit.type"
 
 const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
 
@@ -28,11 +28,11 @@ const getUnitsSchema = z.object({
 
 export const getUnits = createServerFn({ method: "GET" })
   .validator(getUnitsSchema)
-  .handler(async ({ data }): Promise<UnitDetail[]> => {
+  .handler(async ({ data }): Promise<Unit[]> => {
     try {
       // Unlike the other reference lists, /units is not paginated: it returns
       // a bare array, so there is no envelope to unwrap and no `limit` to cap.
-      const response = await http.get<UnitDetail[]>("/api/units", {
+      const response = await http.get<Unit[]>("/api/units", {
         params: { q: data.q, type: data.type, status: data.status },
       })
 

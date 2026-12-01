@@ -1,6 +1,6 @@
 import type { FileResource } from "@/lib/types/file.type"
 import type { SupplierRef } from "@/lib/types/supplier.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 import type { UserRef } from "@/lib/types/user.type"
 
 /** Mirrors the backend's `inventory_document_status` pg enum
@@ -38,7 +38,7 @@ export type SupplierReturn = {
     id: string
     code: string
     name: string
-    unit: Unit
+    unit: UnitRef
   } | null
   quantity: number
   supplier: SupplierRef

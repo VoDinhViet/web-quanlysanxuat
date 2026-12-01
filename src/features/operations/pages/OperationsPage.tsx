@@ -146,7 +146,7 @@ export function OperationsPage() {
           />
         ) : (
           <OperationsTable
-            rows={operationsQuery.data.data}
+            operations={operationsQuery.data.data}
             pagination={operationsQuery.data.pagination}
             isPending={operationsQuery.isFetching}
           />

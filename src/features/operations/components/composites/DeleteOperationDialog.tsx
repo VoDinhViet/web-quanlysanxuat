@@ -18,10 +18,10 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { deleteOperation } from "@/features/operations/api/server-functions/delete-operation.api"
-import type { OperationDetail } from "@/lib/types/operation.type"
+import type { Operation } from "@/lib/types/operation.type"
 
 type DeleteOperationDialogProps = {
-  operation: OperationDetail
+  operation: Operation
   trigger: ReactElement
 }
 

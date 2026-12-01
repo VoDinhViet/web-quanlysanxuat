@@ -157,7 +157,7 @@ export function UnitsPage() {
           onRetry={() => void unitsQuery.refetch()}
         />
       ) : (
-        <UnitsTable rows={unitsQuery.data} isPending={unitsQuery.isFetching} />
+        <UnitsTable units={unitsQuery.data} isPending={unitsQuery.isFetching} />
       )}
     </div>
   )

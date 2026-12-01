@@ -1,6 +1,6 @@
 import type { FileResource } from "@/lib/types/file.type"
 import type { SupplierRef } from "@/lib/types/supplier.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 
 /** Mirrors the backend's `PurchaseQuotationStatus` (`be-quanlysanxuat/src/database/schemas/
  *  purchasing/purchase-quotations.ts`) exactly — an approval lifecycle, same shape as
@@ -106,7 +106,7 @@ export type PurchaseQuotationItemDetail = {
     id: string
     code: string
     name: string
-    unit: Unit
+    unit: UnitRef
     image?: FileResource | null
   }
   image?: FileResource | null

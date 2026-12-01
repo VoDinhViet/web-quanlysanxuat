@@ -4,7 +4,7 @@ import { z } from "zod"
 
 import { http, logHttpError } from "@/lib/http"
 import type { ApiErrorResponse } from "@/lib/http"
-import type { OperationDetail } from "@/lib/types/operation.type"
+import type { Operation } from "@/lib/types/operation.type"
 
 const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
 
@@ -23,9 +23,9 @@ function resolveGetOperationErrorMessage(error: unknown): string {
 
 export const getOperation = createServerFn({ method: "GET" })
   .validator(z.object({ operationId: z.uuid() }))
-  .handler(async ({ data }): Promise<OperationDetail> => {
+  .handler(async ({ data }): Promise<Operation> => {
     try {
-      const response = await http.get<OperationDetail>(
+      const response = await http.get<Operation>(
         `/api/operations/${data.operationId}`
       )
 

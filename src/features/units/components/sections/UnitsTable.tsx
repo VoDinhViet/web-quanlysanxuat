@@ -19,30 +19,30 @@ import { CreateUnitDialog } from "@/features/units/components/composites/CreateU
 import { unitColumns } from "@/features/units/components/composites/UnitsTableColumns"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import type { UnitDetail } from "@/lib/types/unit.type"
+import type { Unit } from "@/lib/types/unit.type"
 
 type UnitsTableProps = {
-  rows: UnitDetail[]
+  units: Unit[]
   isPending: boolean
 }
 
 // Bảng danh sách đơn vị tính — không phân trang, vì GET /units trả cả danh mục (không quá vài chục
 // dòng) chứ không phải offset/limit như các danh sách khác.
-export function UnitsTable({ rows, isPending }: UnitsTableProps) {
+export function UnitsTable({ units, isPending }: UnitsTableProps) {
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState<PageSize>(10)
 
   // Clamp so deleting the last row of the last page (or a narrower filter) doesn't strand the
   // user on an empty page.
-  const lastPage = Math.max(1, Math.ceil(rows.length / pageSize))
+  const lastPage = Math.max(1, Math.ceil(units.length / pageSize))
   const currentPage = Math.min(page, lastPage)
-  const pageRows = rows.slice(
+  const pageUnits = units.slice(
     (currentPage - 1) * pageSize,
     currentPage * pageSize
   )
 
   const table = useTable({
-    data: pageRows,
+    data: pageUnits,
     columns: unitColumns,
     features: appTableFeatures,
   })
@@ -54,7 +54,7 @@ export function UnitsTable({ rows, isPending }: UnitsTableProps) {
         isPending && "pointer-events-none opacity-50"
       )}
     >
-      {rows.length === 0 ? (
+      {units.length === 0 ? (
         <div className="p-4 sm:p-5">
           <TableEmpty
             icon={Ruler}
@@ -116,12 +116,12 @@ export function UnitsTable({ rows, isPending }: UnitsTableProps) {
           </Table>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-3">
             <p className="text-xs text-muted-foreground">
-              Tổng {rows.length} đơn vị tính
+              Tổng {units.length} đơn vị tính
             </p>
             <Pagination
               page={currentPage}
               pageSize={pageSize}
-              total={rows.length}
+              total={units.length}
               onPageChange={setPage}
               onPageSizeChange={(size) => {
                 setPageSize(size)

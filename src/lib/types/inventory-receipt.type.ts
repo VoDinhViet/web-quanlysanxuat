@@ -2,7 +2,7 @@ import type { ClientRef } from "@/lib/types/client.type"
 import type { FileResource } from "@/lib/types/file.type"
 import type { ItemRef } from "@/lib/types/item.type"
 import type { SupplierRef } from "@/lib/types/supplier.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 
 // PENDING_RECEIPT/PENDING_IQC/IQC_COMPLETED sit between DRAFT and POSTED — reached via `confirm`
 // (InventoryReceiptsController's `POST :id/confirm`), which the purchase-lane wizard calls
@@ -180,7 +180,7 @@ export type InventoryReceiptPurchaseOrderItemRef = {
 export type InventoryReceiptItem = {
   id: string
   item: ItemRef & { image: FileResource | null }
-  unit: Unit
+  unit: UnitRef
   quantity: number
   unitPrice: number | null
   quotationUnit?: string | null

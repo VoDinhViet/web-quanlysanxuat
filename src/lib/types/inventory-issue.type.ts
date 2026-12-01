@@ -1,6 +1,6 @@
 import type { FileResource } from "@/lib/types/file.type"
 import type { ItemRef } from "@/lib/types/item.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 
 // Shares the backend's `InventoryDocumentStatus` enum at the DB/DTO level with
 // inventory-receipts, but the issues controller has no `confirm` step — an issue only ever
@@ -87,7 +87,7 @@ export type InventoryIssueDepartmentRef = {
 export type InventoryIssueItem = {
   id: string
   item: ItemRef
-  unit: Unit
+  unit: UnitRef
   quantity: number
   orderItemId: string | null
   note: string | null

@@ -20,9 +20,9 @@ import { buildOptionsFromLabels } from "@/lib/utils"
 import { updateUnit } from "@/features/units/api/server-functions/update-unit.api"
 import { updateUnitSchema } from "@/features/units/schemas/update-unit.schema"
 import type { UpdateUnitSchema } from "@/features/units/schemas/update-unit.schema"
-import type { UnitDetail } from "@/lib/types/unit.type"
+import type { Unit } from "@/lib/types/unit.type"
 
-function getUnitDefaultValues(unit: UnitDetail): UpdateUnitSchema {
+function getUnitDefaultValues(unit: Unit): UpdateUnitSchema {
   return {
     unitId: unit.id,
     code: unit.code,
@@ -35,7 +35,7 @@ function getUnitDefaultValues(unit: UnitDetail): UpdateUnitSchema {
 const statusOptions = buildOptionsFromLabels(unitStatusLabels)
 
 type UpdateUnitFormProps = {
-  unit: UnitDetail
+  unit: Unit
   onSuccess: () => void
   onCancel: () => void
 }

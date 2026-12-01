@@ -1,6 +1,6 @@
 import type { DepartmentRef } from "@/lib/types/department.type"
 import type { FileResource } from "@/lib/types/file.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 
 /** Mirrors the backend's `purchase_requests.status` column. `DRAFT → PENDING_APPROVAL` (send) →
  *  `APPROVED`/`REJECTED` (approve/reject). `REJECTED` is a dead end with no direct route back to
@@ -85,7 +85,7 @@ export type PurchaseRequestItemRef = {
   id: string
   code: string
   name: string
-  unit: Unit
+  unit: UnitRef
   image: FileResource | null
 }
 

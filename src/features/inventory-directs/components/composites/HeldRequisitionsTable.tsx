@@ -18,12 +18,12 @@ import {
 } from "@/features/inventory-directs/components/composites/HeldRequisitionsTableColumns"
 import { appTableFeatures } from "@/lib/table-features"
 import type { HeldRequisitionsResult } from "@/lib/types/held-requisition.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 import { cn } from "@/lib/utils"
 
 type HeldRequisitionsTableProps = {
   heldRequisitions: HeldRequisitionsResult
-  unit: Unit
+  unit: UnitRef
   isFetching: boolean
   hasFilters: boolean
   onPageChange: (page: number) => void

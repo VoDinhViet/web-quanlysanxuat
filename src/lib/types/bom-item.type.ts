@@ -1,6 +1,6 @@
 import type { FileResource } from "@/lib/types/file.type"
 import type { ProductOperation } from "@/lib/types/operation.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 
 /** Mirrors the backend's `BomType` (`bom_items.type`) — COMPONENT là node cấu trúc con: KHÔNG trỏ
  *  item, mang `code`/`name` nhập tay riêng cho vị trí này trong cây, lồng được nhiều cấp và gắn
@@ -41,7 +41,7 @@ export type BomItem = {
   // DIRECT: ảnh của item liên kết; COMPONENT: ảnh riêng gán trên node (`imageFileId`, upload
   // với type BOM_ITEM_IMAGE) — null nếu chưa gán.
   image: FileResource | null
-  unit: Unit | null
+  unit: UnitRef | null
   quantity: number
   sortOrder: number
   // Depth tính từ Cấp 0, backend tính sẵn — con trực tiếp của Cấp 0 = 1, …
@@ -70,7 +70,7 @@ export type BomDirect = {
   revision: string | null
   name: string
   image: FileResource | null
-  unit: Unit | null
+  unit: UnitRef | null
   quantity: number
   note: string | null
 }

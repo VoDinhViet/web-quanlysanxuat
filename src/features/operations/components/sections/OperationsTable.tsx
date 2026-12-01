@@ -20,17 +20,17 @@ import { buildOperationColumns } from "@/features/operations/components/composit
 import { useRoutePagination } from "@/hooks/use-route-pagination"
 import { cn } from "@/lib/utils"
 import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
-import type { OperationDetail } from "@/lib/types/operation.type"
+import type { Operation } from "@/lib/types/operation.type"
 
 type OperationsTableProps = {
-  rows: OperationDetail[]
+  operations: Operation[]
   pagination: PaginationMeta
   isPending: boolean
 }
 
 // Bảng danh sách công đoạn — phân trang theo `page`/`limit` trên URL (GET /operations trả kèm `pagination`).
 export function OperationsTable({
-  rows,
+  operations,
   pagination,
   isPending,
 }: OperationsTableProps) {
@@ -43,7 +43,7 @@ export function OperationsTable({
     [pagination.currentPage, pagination.limit]
   )
   const table = useTable({
-    data: rows,
+    data: operations,
     columns,
     features: appTableFeatures,
   })
@@ -55,7 +55,7 @@ export function OperationsTable({
         isPending && "pointer-events-none opacity-50"
       )}
     >
-      {rows.length === 0 ? (
+      {operations.length === 0 ? (
         <div className="p-4 sm:p-5">
           <TableEmpty
             icon={Routing}

@@ -16,7 +16,7 @@ import { UnfulfilledItemImageCell } from "@/features/outbound-orders/components/
 import type { UpdateOutboundOrderItemValue } from "@/features/outbound-orders/schemas/update-outbound-order.schema"
 import type { FileResource } from "@/lib/types/file.type"
 import type { ItemRef } from "@/lib/types/item.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 
 const quantityFormatter = new Intl.NumberFormat("vi-VN")
 
@@ -29,7 +29,7 @@ export type OutboundOrderItemDisplay = {
   job: { id: string; code: string } | null
   item: ItemRef
   image: FileResource | null
-  unit: Unit
+  unit: UnitRef
   orderedQuantity: number
   issuedQuantity: number
   onHandQuantity: number

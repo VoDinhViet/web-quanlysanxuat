@@ -2,7 +2,7 @@ import type { BomItem } from "@/lib/types/bom-item.type"
 import type { FileResource } from "@/lib/types/file.type"
 import type { Item } from "@/lib/types/item.type"
 import type { ProductOperation } from "@/lib/types/operation.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 
 // Nơi Part mới sẽ gắn vào khi tạo — dialog cần cả `parentLabel` để nói rõ vị
 // trí, vì "Thêm Part con" và "Thêm Part cùng cấp" mở chung một dialog và nhìn
@@ -33,7 +33,7 @@ export type BomTree = {
   name: string
   revision: string | null
   image: FileResource | null
-  unit: Unit | null
+  unit: UnitRef | null
   quantity: number
   level: number
   isRoot: boolean

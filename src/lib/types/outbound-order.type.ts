@@ -4,7 +4,7 @@ import type { ClientRef } from "@/lib/types/client.type"
 import type { FileResource } from "@/lib/types/file.type"
 import type { InventoryIssueStatus } from "@/lib/types/inventory-issue.type"
 import type { ItemRef } from "@/lib/types/item.type"
-import type { Unit } from "@/lib/types/unit.type"
+import type { UnitRef } from "@/lib/types/unit.type"
 import type { UserRef } from "@/lib/types/user.type"
 
 // Khớp đúng `OutboundOrderStatus` bên BE (be-quanlysanxuat/src/database/schemas/inventory/
@@ -162,7 +162,7 @@ export type OutboundOrderItem = {
   productionJob: { id: string; code: string } | null
   item: ItemRef
   image: FileResource | null
-  unit: Unit
+  unit: UnitRef
   quantity: number // SL giao dòng này
   note: string | null
   orderedQuantity: number
@@ -186,7 +186,7 @@ export type UnfulfilledOrderItem = {
   job: { id: string; code: string } | null
   item: ItemRef
   image: FileResource | null
-  unit: Unit
+  unit: UnitRef
   orderedQuantity: number
   issuedQuantity: number
   onHandQuantity: number

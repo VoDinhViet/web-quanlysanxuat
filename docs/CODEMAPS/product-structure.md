@@ -1,4 +1,4 @@
-<!-- Generated: 2026-11-05 | Files scanned: ~210 | Token estimate: ~5000 -->
+<!-- Generated: 2026-12-01 | Files scanned: ~210 | Token estimate: ~5000 -->
 # Product-structure codemap (web)
 Items (FG products and DIRECT materials), BOM tree, routing and BOM operations, operation catalog, units. BE twin: `be-quanlysanxuat/docs/CODEMAPS/product-structure.md` (sections 2 Routes, 3 Data model and flows, 4 Key rules and error codes). Screens and button labels: `docs/ui-flow.md`.
 Server fns: `src/features/<feature>/api/server-functions/<name>.api.ts`; query factories in `api/options/`. Server fns carry no permission; BE controllers do. BE paths are relative to `be-quanlysanxuat/`.
@@ -88,7 +88,7 @@ All paths prefixed `/api`. BE file paths below are `src/api/<domain>/<domain>.co
 
 | UI | Server function | Endpoint | Permission | BE |
 | --- | --- | --- | --- | --- |
-| List (loader) and options (`itemCategoryOptionsQueryOptions`, read by directs form/filter and inventory-directs filter) | getItemCategories | GET /item-categories | public | getItemCategories |
+| List (loader) and options (`itemCategoryOptionsQueryOptions`, read by directs form/filter and inventory-directs filter) | getItemCategories | GET /item-categories | signed-in | getItemCategories |
 | "Thêm nhóm vật tư" (FE gate items:create) | createItemCategory | POST /item-categories | items:create | createItemCategory |
 | Row edit (FE gate items:update) | updateItemCategory | PATCH /item-categories/:itemCategoryId | items:update | updateItemCategory |
 | Row delete (FE gate items:update) | deleteItemCategory | DELETE /item-categories/:itemCategoryId | items:update | deleteItemCategory (409 when in use) |
@@ -98,8 +98,8 @@ Directs: form field "Nhóm vật tư" (option "Không có nhóm" clears it), lis
 ### units (BE codemap section 2 Routes: units)
 | Action / trigger | Server fn | Endpoint | Permission | BE Controller.method (file:line) |
 |---|---|---|---|---|
-| List (loader) and options (`unitOptionsQueryOptions`) | getUnits | GET /units | public (no `@Permissions`) | getUnits (units:33) |
-| Single unit | getUnit | GET /units/:unitId | public | getUnit (units:42) |
+| List (loader) and options (`unitOptionsQueryOptions`) | getUnits | GET /units | signed-in (no `@Permissions`) | getUnits |
+| Single unit | getUnit | GET /units/:unitId | signed-in | getUnit |
 | "Thêm đơn vị tính" (FE gate items:create) | createUnit | POST /units | items:create | createUnit (units:52) |
 | Row edit (FE gate items:update) | updateUnit | PATCH /units/:unitId | items:update | updateUnit (units:62) |
 | Row delete (FE gate items:update) | deleteUnit | DELETE /units/:unitId | items:update | deleteUnit (units:76) |
@@ -117,7 +117,7 @@ Rows above: 46 (45 call a BE route, 38 distinct routes; `previewImportDirects` h
 ## 5. Gaps and quirks
 - item-units: the 4 BE routes `GET|POST /api/items/:itemId/units` and `PATCH|DELETE /api/items/:itemId/units/:unitId` (item-units.controller.ts:32/42/54/68) have no FE caller. Verified: no `item-units` feature folder, no type, no reference to `/units` under an item anywhere in `src/`. Units are only the global catalog plus a single `unit` per item/BOM line.
 - `directs` has no delete and no detail page (edit page only); `DELETE /items/:itemId` is reachable only from `products`.
-- `getUnit` (`unitQueryOptions`) is defined but no consumer was found outside `api/`. Unit GET routes are public on the BE while the screens gate on `items:read`.
+- `getUnit` (`unitQueryOptions`) is defined but no consumer was found outside `api/`. Unit GET routes only need a login on the BE while the screens gate on `items:read`.
 - `updateDirect` and `updateDirectStatus` share `PATCH /items/:itemId`; `copyItem` and `copyDirect` share `POST /items/:itemId/copy`; `exportItems`/`exportDirects` share `GET /items/export` (differ by the hard-coded `type`).
 - Naming mismatch (BE side, not a bug): boms/bom-operations/routings controllers name every handler `createItem`/`updateItem`/`deleteItem`/`createOperation`/...; the BE codemap lists the service names (e.g. `createBomItem`). `GET .../directs` is controller `getDirects`, service `getBomDirects`.
 - "Issues" (`getItemIssues`, type `ItemIssue`) means rolled-up DIRECT requirements per root item (`requiredQty`), not stock issues (`inventory-issues`). The product detail tab with value `directs` is labeled "Thành phần vật tư" and renders `ProductIssuesTab`.

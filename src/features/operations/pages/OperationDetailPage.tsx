@@ -18,10 +18,10 @@ import { operationQueryOptions } from "@/features/operations/api/options"
 import { updateOperationSchema } from "@/features/operations/schemas/update-operation.schema"
 import { useAppForm } from "@/hooks/use-app-form"
 import type { UpdateOperationSchema } from "@/features/operations/schemas/update-operation.schema"
-import type { OperationDetail } from "@/lib/types/operation.type"
+import type { Operation } from "@/lib/types/operation.type"
 
 function getOperationDefaultValues(
-  operation: OperationDetail
+  operation: Operation
 ): UpdateOperationSchema {
   return {
     operationId: operation.id,
