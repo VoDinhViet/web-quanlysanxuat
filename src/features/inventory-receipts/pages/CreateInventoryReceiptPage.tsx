@@ -3,7 +3,7 @@ import { useNavigate, useSearch } from "@tanstack/react-router"
 import { Tabs, TabsContent } from "@/components/ui/tabs"
 import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
 import { CreateInventoryReceiptLaneTabs } from "@/features/inventory-receipts/components/layouts/CreateInventoryReceiptLaneTabs"
-import { CreateInventoryReceiptFromPoForm } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptFromPoForm"
+import { CreateInventoryReceiptPurchaseForm } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptPurchaseForm"
 import { CreateInventoryReceiptOtherForm } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptOtherForm"
 import { CreateInventoryReceiptReturnForm } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptReturnForm"
 import { createInventoryReceiptLaneSchema } from "@/features/inventory-receipts/schemas/create-inventory-receipt-lane-search.schema"
@@ -46,7 +46,7 @@ export function CreateInventoryReceiptPage() {
           <CreateInventoryReceiptLaneTabs />
 
           <TabsContent value="po">
-            <CreateInventoryReceiptFromPoForm />
+            <CreateInventoryReceiptPurchaseForm />
           </TabsContent>
 
           <TabsContent value="return">

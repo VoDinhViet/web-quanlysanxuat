@@ -20,12 +20,12 @@ import {
 } from "@/components/ui/table"
 import { Label } from "@/components/ui/label"
 import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { CreateInventoryReceiptFromPoItemsDialog } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptFromPoItemsDialog"
+import { CreateInventoryReceiptPurchaseItemsDialog } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptPurchaseItemsDialog"
 import {
-  buildCreateInventoryReceiptFromPoPickerColumns,
+  buildCreateInventoryReceiptPurchasePickerColumns,
   isOtherSupplierPurchaseOrder,
-} from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptFromPoPickerColumns"
-import { createInventoryReceiptFromPoFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-from-po.schema"
+} from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptPurchasePickerColumns"
+import { createInventoryReceiptPurchaseFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema"
 import { purchaseOrdersQueryOptions } from "@/features/purchase-orders/api"
 import { withForm } from "@/hooks/use-app-form"
 import { cn } from "@/lib/utils"
@@ -35,8 +35,8 @@ import type { PageSize } from "@/components/shared/composites/Pagination"
 // (`hasRemainingReceipt: true`, xem purchase-orders-search.schema.ts). Hỗ trợ tìm theo mã PO
 // hoặc theo tên/mã vật tư trong PO (`directKeyword`). Sau khi chọn PO đầu tiên, PO của NCC khác bị
 // khóa; `lockedSupplierId` lấy từ PO đã fetch ở form cha vì PO đã chọn có thể nằm ở trang khác.
-export const CreateInventoryReceiptFromPoPickerSection = withForm({
-  defaultValues: createInventoryReceiptFromPoFormDefaultValues,
+export const CreateInventoryReceiptPurchasePickerSection = withForm({
+  defaultValues: createInventoryReceiptPurchaseFormDefaultValues,
   props: { disabled: false, lockedSupplierId: "" },
   render: function Render({ form, disabled, lockedSupplierId }) {
     const [page, setPage] = useState(1)
@@ -56,7 +56,7 @@ export const CreateInventoryReceiptFromPoPickerSection = withForm({
 
     const columns = useMemo(
       () =>
-        buildCreateInventoryReceiptFromPoPickerColumns({
+        buildCreateInventoryReceiptPurchasePickerColumns({
           selectedPurchaseOrderIds,
           lockedSupplierId,
           disabled,
@@ -122,14 +122,14 @@ export const CreateInventoryReceiptFromPoPickerSection = withForm({
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="w-full max-w-xs space-y-1.5">
             <Label
-              htmlFor="receipt-from-po-search"
+              htmlFor="receipt-purchase-search"
               className="text-xs font-medium text-muted-foreground"
             >
               Mã PO
             </Label>
             <div className="relative">
               <Input
-                id="receipt-from-po-search"
+                id="receipt-purchase-search"
                 className="pr-9 text-xs placeholder:text-muted-foreground/75"
                 placeholder="Tìm theo mã PO..."
                 value={q}
@@ -145,14 +145,14 @@ export const CreateInventoryReceiptFromPoPickerSection = withForm({
 
           <div className="w-full max-w-xs space-y-1.5">
             <Label
-              htmlFor="receipt-from-po-direct-search"
+              htmlFor="receipt-purchase-direct-search"
               className="text-xs font-medium text-muted-foreground"
             >
               Vật tư
             </Label>
             <div className="relative">
               <Input
-                id="receipt-from-po-direct-search"
+                id="receipt-purchase-direct-search"
                 className="pr-9 text-xs placeholder:text-muted-foreground/75"
                 placeholder="Tìm theo tên hoặc mã vật tư..."
                 value={directKeyword}
@@ -273,7 +273,7 @@ export const CreateInventoryReceiptFromPoPickerSection = withForm({
           />
         )}
 
-        <CreateInventoryReceiptFromPoItemsDialog
+        <CreateInventoryReceiptPurchaseItemsDialog
           purchaseOrderId={peekPurchaseOrderId}
           onClose={() => setPeekPurchaseOrderId(null)}
         />

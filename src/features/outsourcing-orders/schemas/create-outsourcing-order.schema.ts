@@ -10,7 +10,7 @@ import { z } from "zod"
 // (create-outsourcing-order.api.ts) — không pre-flatten sớm ở form schema, đúng quy ước "wire-payload
 // mapping happens in the server function's .validator()". plannedQuantity/sentQuantity/
 // remainingQuantity là UI-only (hiển thị lại không cần fetch lần 2), cùng idiom
-// inventory-receipt-from-po item schema.
+// inventory-receipt-purchase item schema.
 const createOutsourcingOrderItemFields = {
   productionJobOperationId: z.string().trim().min(1),
   productionJobBomItemId: z.string().trim().min(1),
@@ -59,7 +59,7 @@ const createOutsourcingOrderItemFields = {
 }
 
 // SL gửi lần này không được vượt SL còn được phép gửi — chặn ngay ở form, cùng ràng buộc backend tự
-// kiểm lại (mirror inventoryReceiptFromPoItemSchema's "SL nhận > SL đặt").
+// kiểm lại (mirror inventoryReceiptPurchaseItemSchema's "SL nhận > SL đặt").
 export const createOutsourcingOrderItemSchema = z
   .object(createOutsourcingOrderItemFields)
   .refine((item) => item.quantity <= item.remainingQuantity, {

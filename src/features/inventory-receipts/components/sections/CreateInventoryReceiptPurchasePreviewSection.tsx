@@ -8,16 +8,16 @@ import {
 } from "@/components/ui/table"
 import { ItemImageCell } from "@/components/shared/primitives/ItemImageCell"
 import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { createInventoryReceiptFromPoFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-from-po.schema"
+import { createInventoryReceiptPurchaseFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema"
 import { withForm } from "@/hooks/use-app-form"
 import { cn } from "@/lib/utils"
 import type { PurchaseOrderDetail } from "@/lib/types/purchase-order.type"
 
 const quantityFormatter = new Intl.NumberFormat("vi-VN")
 // Bước ② — xem trước đọc-only các dòng của các PO đã chọn ở bước ① (việc seed `items` cho bước ③
-// được thực hiện ở cấp form cha trong CreateInventoryReceiptFromPoForm.tsx, nơi cũng fetch các PO).
-export const CreateInventoryReceiptFromPoPreviewSection = withForm({
-  defaultValues: createInventoryReceiptFromPoFormDefaultValues,
+// được thực hiện ở cấp form cha trong CreateInventoryReceiptPurchaseForm.tsx, nơi cũng fetch các PO).
+export const CreateInventoryReceiptPurchasePreviewSection = withForm({
+  defaultValues: createInventoryReceiptPurchaseFormDefaultValues,
   props: {
     disabled: false,
     purchaseOrders: [] as PurchaseOrderDetail[],

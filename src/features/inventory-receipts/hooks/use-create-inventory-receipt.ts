@@ -28,7 +28,12 @@ export function useCreateInventoryReceipt() {
   const createdReceiptIdRef = useRef<string | null>(null)
 
   const invalidateAndGoToList = async () => {
-    await queryClient.invalidateQueries({ queryKey: ["inventory-receipts"] })
+    // Xác nhận phiếu sinh phiếu IQC và đổi số "chờ xử lý" ở menu.
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["inventory-receipts"] }),
+      queryClient.invalidateQueries({ queryKey: ["iqc"] }),
+      queryClient.invalidateQueries({ queryKey: ["reports"] }),
+    ])
     await navigate({
       to: "/manage/inventory-receipts",
       search: { page: 1, limit: 10 },

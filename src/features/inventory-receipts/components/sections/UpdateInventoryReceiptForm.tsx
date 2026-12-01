@@ -65,7 +65,10 @@ export function UpdateInventoryReceiptForm({
     mutationFn: (value: UpdateInventoryReceiptSchema) =>
       updateInventoryReceiptFn({ data: value }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["inventory-receipts"] })
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["inventory-receipts"] }),
+        queryClient.invalidateQueries({ queryKey: ["purchase-orders"] }),
+      ])
       toast.success("Đã cập nhật phiếu nhập kho")
     },
     onError: (error) => toast.error(error.message),

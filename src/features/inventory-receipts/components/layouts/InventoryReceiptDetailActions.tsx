@@ -34,7 +34,7 @@ import { cancelInventoryReceipt } from "@/features/inventory-receipts/api/server
 import { confirmInventoryReceipt } from "@/features/inventory-receipts/api/server-functions/confirm-inventory-receipt.api"
 import { exportInventoryReceiptPdf } from "@/features/inventory-receipts/api/server-functions/export-inventory-receipt-pdf.api"
 import { postInventoryReceipt } from "@/features/inventory-receipts/api/server-functions/post-inventory-receipt.api"
-import { ConfirmGoodsReceiptDialog } from "@/features/inventory-receipts/components/sections/ConfirmGoodsReceiptDialog"
+import { PostFinishedGoodsReceiptDialog } from "@/features/inventory-receipts/components/composites/PostFinishedGoodsReceiptDialog"
 import {
   downloadBase64File,
   PDF_MIME_TYPE,
@@ -66,7 +66,7 @@ export function InventoryReceiptDetailActions({
 
   const { id: receiptId, stockKind } = inventoryReceipt
   const isFinishedGoods = stockKind === ReceiptStockKind.FINISHED_GOODS
-  // Phiếu thành phẩm từ OQC: kho nhập SL thực đếm khi ghi sổ (xem ConfirmGoodsReceiptDialog).
+  // Phiếu thành phẩm từ OQC: kho nhập SL thực đếm khi ghi sổ (xem PostFinishedGoodsReceiptDialog).
   const needsCounting =
     isFinishedGoods &&
     inventoryReceipt.receiptType === InventoryReceiptType.PRODUCTION
@@ -110,10 +110,11 @@ export function InventoryReceiptDetailActions({
   }
 
   // Confirming/posting a receipt moves stock, opens IQC inspections and advances the
-  // production order/job it was received for.
+  // production order/job it was received for. Cancelling also cancels its draft supplier returns.
   const invalidate = () =>
     Promise.all([
       queryClient.invalidateQueries({ queryKey: ["inventory-receipts"] }),
+      queryClient.invalidateQueries({ queryKey: ["supplier-returns"] }),
       queryClient.invalidateQueries({ queryKey: ["inventory-products"] }),
       queryClient.invalidateQueries({ queryKey: ["iqc"] }),
       queryClient.invalidateQueries({ queryKey: ["ncrs"] }),
@@ -280,7 +281,7 @@ export function InventoryReceiptDetailActions({
       )}
 
       {isCountingPost && (
-        <ConfirmGoodsReceiptDialog
+        <PostFinishedGoodsReceiptDialog
           inventoryReceipt={inventoryReceipt}
           onClose={() => setConfirmAction(null)}
           onPosted={invalidate}

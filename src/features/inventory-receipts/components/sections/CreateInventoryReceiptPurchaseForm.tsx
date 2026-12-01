@@ -15,40 +15,40 @@ import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent } from "@/components/ui/tabs"
-import { CreateInventoryReceiptFromPoConfirmSection } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptFromPoConfirmSection"
-import { CreateInventoryReceiptFromPoHelpPanel } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptFromPoHelpPanel"
-import { CreateInventoryReceiptFromPoItemsSection } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptFromPoItemsSection"
-import { CreateInventoryReceiptFromPoPickerSection } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptFromPoPickerSection"
-import { CreateInventoryReceiptFromPoPreviewSection } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptFromPoPreviewSection"
+import { CreateInventoryReceiptPurchaseConfirmSection } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptPurchaseConfirmSection"
+import { CreateInventoryReceiptPurchaseHelpPanel } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptPurchaseHelpPanel"
+import { CreateInventoryReceiptPurchaseItemsSection } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptPurchaseItemsSection"
+import { CreateInventoryReceiptPurchasePickerSection } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptPurchasePickerSection"
+import { CreateInventoryReceiptPurchasePreviewSection } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptPurchasePreviewSection"
 import {
-  CreateInventoryReceiptFromPoStepsTabs,
+  CreateInventoryReceiptPurchaseStepsTabs,
   stepItems,
-} from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptFromPoStepsTabs"
+} from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptPurchaseStepsTabs"
 import { confirmInventoryReceipt } from "@/features/inventory-receipts/api/server-functions/confirm-inventory-receipt.api"
 import { createInventoryReceipt } from "@/features/inventory-receipts/api/server-functions/create-inventory-receipt.api"
 import { getReceiptDateRange } from "@/features/inventory-receipts/constants/receipt-date"
 import {
-  createInventoryReceiptFromPoFormDefaultValues,
-  createInventoryReceiptFromPoFormSchema,
-} from "@/features/inventory-receipts/schemas/create-inventory-receipt-from-po.schema"
+  createInventoryReceiptPurchaseFormDefaultValues,
+  createInventoryReceiptPurchaseFormSchema,
+} from "@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema"
 import { purchaseOrderQueryOptions } from "@/features/purchase-orders/api"
 import { useAppForm } from "@/hooks/use-app-form"
 import { restoreFormDraft, useFormDraft } from "@/hooks/use-form-draft"
 import { InventoryReceiptType } from "@/lib/types/inventory-receipt.type"
 import { getStepNav } from "@/lib/wizard-steps"
-import type { InventoryReceiptFromPoWizardStep } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptFromPoStepsTabs"
+import type { InventoryReceiptPurchaseWizardStep } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptPurchaseStepsTabs"
 import type { CreateInventoryReceiptSchema } from "@/features/inventory-receipts/schemas/create-inventory-receipt.schema"
 import type {
-  CreateInventoryReceiptFromPoFormSchema,
-  InventoryReceiptFromPoItemValue,
-} from "@/features/inventory-receipts/schemas/create-inventory-receipt-from-po.schema"
+  CreateInventoryReceiptPurchaseFormSchema,
+  InventoryReceiptPurchaseItemValue,
+} from "@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema"
 import type { PurchaseOrderDetail } from "@/lib/types/purchase-order.type"
 
 // Ghép giá trị wizard-local (UI-only field) + các PO đã fetch thành đúng payload
 // CreateInventoryReceiptSchema mà createInventoryReceipt server function cần — không có ô nhập
 // tay nào cho supplierId/unitPrice trong 3 bước, tất cả tự suy ra từ các PO.
 function buildCreateInventoryReceiptPayload(
-  value: CreateInventoryReceiptFromPoFormSchema,
+  value: CreateInventoryReceiptPurchaseFormSchema,
   purchaseOrders: PurchaseOrderDetail[],
   supplierId: string
 ): CreateInventoryReceiptSchema {
@@ -123,7 +123,7 @@ function combinePurchaseOrderQueries(
 // /inventory-receipts, "Xác nhận" gọi thêm confirm để chuyển DRAFT → PENDING_RECEIPT/PENDING_IQC)
 // — không phải lưu cục bộ như RFQ. `useFormDraft` (localStorage) tách riêng, chỉ để khôi phục nếu
 // người dùng refresh giữa chừng, tự lưu mỗi lần đổi bước qua `handleStepChange`.
-export function CreateInventoryReceiptFromPoForm() {
+export function CreateInventoryReceiptPurchaseForm() {
   const navigate = useNavigate({
     from: "/manage/inventory-receipts/create-receipt",
   })
@@ -132,7 +132,7 @@ export function CreateInventoryReceiptFromPoForm() {
   const confirmReceiptFn = useServerFn(confirmInventoryReceipt)
 
   const { draft, saveDraft, clearDraft } =
-    useFormDraft<CreateInventoryReceiptFromPoFormSchema>(
+    useFormDraft<CreateInventoryReceiptPurchaseFormSchema>(
       "qlsx:draft:create-inventory-receipt-from-po-v5"
     )
   const draftRestoredRef = useRef(false)
@@ -143,7 +143,7 @@ export function CreateInventoryReceiptFromPoForm() {
   const shouldConfirmRef = useRef(false)
 
   const { mutate: createReceipt, isPending } = useMutation({
-    mutationFn: async (value: CreateInventoryReceiptFromPoFormSchema) => {
+    mutationFn: async (value: CreateInventoryReceiptPurchaseFormSchema) => {
       const supplierId = purchaseOrders.at(0)?.supplier.id
       if (
         !supplierId ||
@@ -171,6 +171,9 @@ export function CreateInventoryReceiptFromPoForm() {
         queryClient.invalidateQueries({ queryKey: ["inventory-receipts"] }),
         queryClient.invalidateQueries({ queryKey: ["purchase-orders"] }),
         queryClient.invalidateQueries({ queryKey: ["purchase-ledger"] }),
+        // Xác nhận phiếu sinh phiếu IQC và đổi số "chờ xử lý" ở menu.
+        queryClient.invalidateQueries({ queryKey: ["iqc"] }),
+        queryClient.invalidateQueries({ queryKey: ["reports"] }),
       ])
       toast.success(
         shouldConfirmRef.current
@@ -187,17 +190,17 @@ export function CreateInventoryReceiptFromPoForm() {
 
   const form = useAppForm({
     defaultValues: {
-      ...createInventoryReceiptFromPoFormDefaultValues,
+      ...createInventoryReceiptPurchaseFormDefaultValues,
       receiptDate: getReceiptDateRange().max,
     },
     validationLogic: revalidateLogic(),
     validators: {
-      onDynamic: createInventoryReceiptFromPoFormSchema,
+      onDynamic: createInventoryReceiptPurchaseFormSchema,
     },
     onSubmit: ({ value }) => createReceipt(value),
   })
 
-  const [step, setStep] = useState<InventoryReceiptFromPoWizardStep>("po")
+  const [step, setStep] = useState<InventoryReceiptPurchaseWizardStep>("po")
 
   useEffect(() => {
     if (!draftRestoredRef.current && draft) {
@@ -300,7 +303,7 @@ export function CreateInventoryReceiptFromPoForm() {
       draftRestoredRef.current &&
       seededPurchaseOrderIds.size === 0 &&
       form.state.values.items.length > 0
-    const newItems: InventoryReceiptFromPoItemValue[] = purchaseOrderLines
+    const newItems: InventoryReceiptPurchaseItemValue[] = purchaseOrderLines
       .filter(
         ({ purchaseOrderId, remaining }) =>
           remaining > 0 &&
@@ -341,7 +344,7 @@ export function CreateInventoryReceiptFromPoForm() {
     form.setFieldValue("items", [...keptItems, ...newItems])
   }, [purchaseOrders, hasAllPurchaseOrders, form])
 
-  function handleStepChange(nextStep: InventoryReceiptFromPoWizardStep) {
+  function handleStepChange(nextStep: InventoryReceiptPurchaseWizardStep) {
     setStep(nextStep)
     saveDraft(form.state.values)
   }
@@ -385,7 +388,7 @@ export function CreateInventoryReceiptFromPoForm() {
             })}
           >
             {({ hasPurchaseOrder, hasItems }) => (
-              <CreateInventoryReceiptFromPoStepsTabs
+              <CreateInventoryReceiptPurchaseStepsTabs
                 canGoToPreview={hasPurchaseOrder}
                 canGoToItems={hasPurchaseOrder && hasItems}
               />
@@ -393,14 +396,14 @@ export function CreateInventoryReceiptFromPoForm() {
           </form.Subscribe>
 
           <TabsContent value="po" keepMounted className="m-0 outline-none">
-            <CreateInventoryReceiptFromPoPickerSection
+            <CreateInventoryReceiptPurchasePickerSection
               form={form}
               disabled={isPending}
               lockedSupplierId={supplierId}
             />
           </TabsContent>
           <TabsContent value="preview" keepMounted className="m-0 outline-none">
-            <CreateInventoryReceiptFromPoPreviewSection
+            <CreateInventoryReceiptPurchasePreviewSection
               form={form}
               disabled={isPending}
               purchaseOrders={purchaseOrders}
@@ -408,12 +411,12 @@ export function CreateInventoryReceiptFromPoForm() {
             />
           </TabsContent>
           <TabsContent value="items" keepMounted className="m-0 outline-none">
-            <CreateInventoryReceiptFromPoItemsSection
+            <CreateInventoryReceiptPurchaseItemsSection
               form={form}
               disabled={isPending}
               isPoFetching={isPoFetching}
             />
-            <CreateInventoryReceiptFromPoConfirmSection
+            <CreateInventoryReceiptPurchaseConfirmSection
               form={form}
               disabled={isPending}
               purchaseOrders={purchaseOrders}
@@ -539,7 +542,7 @@ export function CreateInventoryReceiptFromPoForm() {
         </div>
       </div>
 
-      <CreateInventoryReceiptFromPoHelpPanel />
+      <CreateInventoryReceiptPurchaseHelpPanel />
     </form>
   )
 }

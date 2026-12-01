@@ -1,4 +1,4 @@
-<!-- Generated: 2026-11-30 | Files scanned: ~75 | Token estimate: ~4500 -->
+<!-- Generated: 2026-12-01 | Files scanned: ~75 | Token estimate: ~4500 -->
 # Quality codemap (web)
 
 IQC (incoming), OQC (outgoing) and NCR (non-conformance), including the OQC Fail -> Sort -> NCR -> secondary LSX -> re-OQC flow seen from the UI. BE twin: `be-quanlysanxuat/docs/CODEMAPS/quality.md` (sections 1 Modules, 2 Routes, 3 State flows incl. "PH-136 flow", 4 Key rules, 5 Cross-domain links). Screen and button map: `docs/ui-flow.md`. Job and LSX screens: `docs/CODEMAPS/production.md`.
@@ -63,7 +63,7 @@ BE column is the handler method line in `be-quanlysanxuat/src/api/<feature>/<fea
 
 ## 4. UI state flow
 IQC (`IqcStatus`: DRAFT "Chưa kiểm", PENDING "Chờ xử lý", IN_PROGRESS "Chờ trả NCC", COMPLETED "Hoàn thành", CANCELLED "Đã hủy")
-- Rows are never created from the IQC screens. They come from an inventory receipt "Xác nhận & Gửi IQC" (`CreateInventoryReceiptFromPoForm.tsx`) or from the OS-IN wizard switch "Yêu cầu QC" (see production.md); both create the row on the BE.
+- Rows are never created from the IQC screens. They come from an inventory receipt "Xác nhận & Gửi IQC" (`CreateInventoryReceiptPurchaseForm.tsx`) or from the OS-IN wizard switch "Yêu cầu QC" (see production.md); both create the row on the BE.
 - Detail "Lưu" (`confirmIqc`, `iqc:update`; hidden when IN_PROGRESS or CANCELLED) moves the row, outcomes per BE quality.md section 3:
 ```
 PASS                      -> COMPLETED

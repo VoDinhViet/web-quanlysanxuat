@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query"
 
 import { getReceiptDateRange } from "@/features/inventory-receipts/constants/receipt-date"
 import { InventoryReceiptStatusBadge } from "@/features/inventory-receipts/components/primitives/InventoryReceiptBadges"
-import { createInventoryReceiptFromPoFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-from-po.schema"
+import { createInventoryReceiptPurchaseFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema"
 import { supplierQueryOptions } from "@/features/suppliers/api"
 import { withForm } from "@/hooks/use-app-form"
 import {
@@ -39,8 +39,8 @@ function PreviewField({ label, value }: PreviewFieldProps) {
 // props `purchaseOrders` (form cha đã fetch), liên hệ/điện thoại từ supplierQueryOptions (đại diện chính, hoặc đại diện đầu tiên nếu
 // không có ai được đánh dấu chính; số điện thoại fallback về số của chính NCC nếu đại diện không
 // có số riêng). Ngày nhập mặc định hôm nay, giới hạn theo `getReceiptDateRange`.
-export const CreateInventoryReceiptFromPoConfirmSection = withForm({
-  defaultValues: createInventoryReceiptFromPoFormDefaultValues,
+export const CreateInventoryReceiptPurchaseConfirmSection = withForm({
+  defaultValues: createInventoryReceiptPurchaseFormDefaultValues,
   props: { disabled: false, purchaseOrders: [] as PurchaseOrderDetail[] },
   render: function Render({ form, purchaseOrders }) {
     const requiresIqc =

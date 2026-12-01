@@ -92,7 +92,7 @@ type PickerColumnsOptions = PickerSupplierLock & {
 // Own useReactTable columns for bước ① — tick chọn nhiều PO cùng NCC, rút gọn từ
 // PurchaseOrdersTableColumns.tsx (bỏ RFQ nguồn/PR nguồn/người phụ trách/thao tác — không cần
 // thiết ở bước chọn PO của wizard này).
-export function buildCreateInventoryReceiptFromPoPickerColumns({
+export function buildCreateInventoryReceiptPurchasePickerColumns({
   selectedPurchaseOrderIds,
   lockedSupplierId,
   disabled,

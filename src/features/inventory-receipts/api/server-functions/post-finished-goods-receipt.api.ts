@@ -8,7 +8,7 @@ import { emptyToUndefined } from "@/lib/zod-transforms"
 
 const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
 
-function resolveConfirmGoodsReceiptErrorMessage(error: unknown): string {
+function resolvePostFinishedGoodsReceiptErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
     return GENERIC_ERROR_MESSAGE
   }
@@ -29,7 +29,7 @@ function resolveConfirmGoodsReceiptErrorMessage(error: unknown): string {
   }
 }
 
-const confirmGoodsReceiptSchema = z.object({
+const postFinishedGoodsReceiptSchema = z.object({
   receiptId: z.uuid(),
   lines: z.array(
     z.object({
@@ -46,17 +46,17 @@ const confirmGoodsReceiptSchema = z.object({
 
 // PENDING_RECEIPT → POSTED cho phiếu thành phẩm từ OQC. `lines` chỉ gồm các dòng kho đã sửa SL thực
 // đếm; dòng không gửi mặc định nhận đủ SL trên phiếu. Thiếu thì BE ghi SL thực đếm vào phiếu và tự
-// lập NCR cho phần thiếu. Xem ConfirmGoodsReceiptDialog.tsx.
-export const confirmGoodsReceipt = createServerFn({ method: "POST" })
-  .validator(confirmGoodsReceiptSchema)
+// lập NCR cho phần thiếu. Xem PostFinishedGoodsReceiptDialog.tsx.
+export const postFinishedGoodsReceipt = createServerFn({ method: "POST" })
+  .validator(postFinishedGoodsReceiptSchema)
   .handler(async ({ data }): Promise<void> => {
     try {
       await http.post(`/api/finished-goods-receipts/${data.receiptId}/post`, {
         lines: data.lines,
       })
     } catch (error) {
-      logHttpError(error, "confirmGoodsReceipt")
+      logHttpError(error, "postFinishedGoodsReceipt")
 
-      throw new Error(resolveConfirmGoodsReceiptErrorMessage(error))
+      throw new Error(resolvePostFinishedGoodsReceiptErrorMessage(error))
     }
   })

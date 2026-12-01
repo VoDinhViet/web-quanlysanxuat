@@ -6,9 +6,9 @@ import { TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { cn } from "@/lib/utils"
 import type { WizardStepNavItem } from "@/lib/wizard-steps"
 
-export type InventoryReceiptFromPoWizardStep = "po" | "preview" | "items"
+export type InventoryReceiptPurchaseWizardStep = "po" | "preview" | "items"
 
-type StepItem = WizardStepNavItem<InventoryReceiptFromPoWizardStep> & {
+type StepItem = WizardStepNavItem<InventoryReceiptPurchaseWizardStep> & {
   label: string
   icon: ComponentType<IconProps>
 }
@@ -35,20 +35,20 @@ export const stepItems: StepItem[] = [
   },
 ]
 
-type CreateInventoryReceiptFromPoStepsTabsProps = {
+type CreateInventoryReceiptPurchaseStepsTabsProps = {
   canGoToPreview: boolean
   canGoToItems: boolean
 }
 
 // Chỉ vẽ dải trigger — Tabs root (value/onValueChange) + TabsContent panel sống ở
-// CreateInventoryReceiptFromPoForm.tsx, cùng cách tách ProductDetailTabs.tsx ("Only the triggers
+// CreateInventoryReceiptPurchaseForm.tsx, cùng cách tách ProductDetailTabs.tsx ("Only the triggers
 // — the panels live in the page"). 3 bước, mỗi bước có điều kiện riêng để mở khoá (xem
-// CreateInventoryReceiptFromPoForm.tsx's canGoToX). Bước ① luôn mở được để quay lại đổi PO.
-export function CreateInventoryReceiptFromPoStepsTabs({
+// CreateInventoryReceiptPurchaseForm.tsx's canGoToX). Bước ① luôn mở được để quay lại đổi PO.
+export function CreateInventoryReceiptPurchaseStepsTabs({
   canGoToPreview,
   canGoToItems,
-}: CreateInventoryReceiptFromPoStepsTabsProps) {
-  const disabledByStep: Record<InventoryReceiptFromPoWizardStep, boolean> = {
+}: CreateInventoryReceiptPurchaseStepsTabsProps) {
+  const disabledByStep: Record<InventoryReceiptPurchaseWizardStep, boolean> = {
     po: false,
     preview: !canGoToPreview,
     items: !canGoToItems,

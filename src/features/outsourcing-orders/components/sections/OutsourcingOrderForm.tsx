@@ -46,7 +46,7 @@ type OutsourcingOrderFormProps = {
   }
 }
 
-// Vỏ wizard "Tạo/Sửa phiếu OS-OUT" — rập khuôn CreateInventoryReceiptFromPoForm.tsx/
+// Vỏ wizard "Tạo/Sửa phiếu OS-OUT" — rập khuôn CreateInventoryReceiptPurchaseForm.tsx/
 // PurchaseRequestCreateForm.tsx, 3 tab, chỉ 1 hành động submit: POST /outsourcing-orders luôn tạo
 // phiếu ở trạng thái DRAFT, PATCH chỉ sửa được phiếu DRAFT/REJECTED. Gửi duyệt làm ở trang chi tiết.
 export function OutsourcingOrderForm({

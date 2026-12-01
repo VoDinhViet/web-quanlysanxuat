@@ -41,7 +41,7 @@ const processingLogic = [
 ]
 
 // Panel hướng dẫn & quy tắc nghiệp vụ tinh gọn đặt ở dưới cùng của form tạo phiếu nhập từ PO.
-export function CreateInventoryReceiptFromPoHelpPanel() {
+export function CreateInventoryReceiptPurchaseHelpPanel() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (

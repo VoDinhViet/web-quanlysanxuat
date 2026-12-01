@@ -14,8 +14,8 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { buildCreateInventoryReceiptFromPoItemColumns } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptFromPoItemsColumns"
-import { createInventoryReceiptFromPoFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-from-po.schema"
+import { buildCreateInventoryReceiptPurchaseItemColumns } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptPurchaseItemsColumns"
+import { createInventoryReceiptPurchaseFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema"
 import { withForm } from "@/hooks/use-app-form"
 import { inventoryReceiptAssetTypeLabels } from "@/lib/types/inventory-receipt.type"
 import { buildOptionsFromLabels } from "@/lib/utils"
@@ -25,8 +25,8 @@ const assetTypeOptions = buildOptionsFromLabels(inventoryReceiptAssetTypeLabels)
 
 // Bước ③ — bật/tắt yêu cầu QC (IQC) cho cả phiếu, rồi nhập SL nhận thực tế + ghi chú cho từng
 // dòng đã seed từ bước ②. Footer + 2 khối ghi chú nghiệp vụ theo đúng ảnh mẫu.
-export const CreateInventoryReceiptFromPoItemsSection = withForm({
-  defaultValues: createInventoryReceiptFromPoFormDefaultValues,
+export const CreateInventoryReceiptPurchaseItemsSection = withForm({
+  defaultValues: createInventoryReceiptPurchaseFormDefaultValues,
   props: { disabled: false, isPoFetching: false },
   render: function Render({ form, disabled, isPoFetching }) {
     const [itemSearch, setItemSearch] = useState("")
@@ -50,7 +50,10 @@ export const CreateInventoryReceiptFromPoItemsSection = withForm({
 
     const columns = useMemo(
       () =>
-        buildCreateInventoryReceiptFromPoItemColumns({ itemsField, disabled }),
+        buildCreateInventoryReceiptPurchaseItemColumns({
+          itemsField,
+          disabled,
+        }),
       [itemsField, disabled]
     )
 
@@ -108,7 +111,7 @@ export const CreateInventoryReceiptFromPoItemsSection = withForm({
           <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative w-full max-w-xs">
               <Input
-                id="receipt-from-po-items-search"
+                id="receipt-purchase-items-search"
                 className="pr-9 text-xs placeholder:text-muted-foreground/75"
                 placeholder="Tìm theo tên hoặc mã vật tư..."
                 value={itemSearch}

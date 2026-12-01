@@ -10,5 +10,7 @@ export const inventoryReceiptsQueryOptions = (
 ) =>
   queryOptions({
     queryKey: ["inventory-receipts", "list", stockKind, search],
+    // Fast-moving tier (see src/router.tsx): status is synced by other users' IQC/return actions, so always revalidate on mount.
+    staleTime: 0,
     queryFn: () => getInventoryReceipts({ data: { ...search, stockKind } }),
   })

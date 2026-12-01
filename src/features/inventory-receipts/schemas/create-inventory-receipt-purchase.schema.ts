@@ -11,8 +11,8 @@ import { InventoryReceiptAssetType } from "@/lib/types/inventory-receipt.type"
 // itemLabel/itemUnit/itemImage/itemOnHand/requestedQuantity/remainingQuantity là UI-only (hiển thị lại không
 // cần fetch lần 2, cùng idiom inventory-receipt-item-form.schema.ts). Cố ý không có `unitPrice` —
 // ảnh mẫu không cho sửa đơn giá ở luồng này; submit lấy thẳng unitPrice từ dòng PO gốc (xem
-// CreateInventoryReceiptFromPoForm.tsx's buildCreateInventoryReceiptPayload).
-const inventoryReceiptFromPoItemFields = {
+// CreateInventoryReceiptPurchaseForm.tsx's buildCreateInventoryReceiptPayload).
+const inventoryReceiptPurchaseItemFields = {
   purchaseOrderItemId: z.string().trim().min(1),
   purchaseOrderCode: z.string(),
   itemId: z.string().trim().min(1),
@@ -42,8 +42,8 @@ const inventoryReceiptFromPoItemFields = {
 // SL nhận lần này không được vượt SL còn lại — cùng ràng buộc backend tự kiểm lại ở confirm
 // (`ensureReceiptQuantitiesWithinOrdered`), chặn ngay ở form thay vì để round-trip lên server
 // rồi báo lỗi.
-export const inventoryReceiptFromPoItemSchema = z
-  .object(inventoryReceiptFromPoItemFields)
+export const inventoryReceiptPurchaseItemSchema = z
+  .object(inventoryReceiptPurchaseItemFields)
   .refine(
     (item) => {
       const limit =
@@ -57,8 +57,8 @@ export const inventoryReceiptFromPoItemSchema = z
       path: ["quantity"],
     }
   )
-export type InventoryReceiptFromPoItemValue = z.input<
-  typeof inventoryReceiptFromPoItemSchema
+export type InventoryReceiptPurchaseItemValue = z.input<
+  typeof inventoryReceiptPurchaseItemSchema
 >
 
 // Toàn bộ form 3 bước — `purchaseOrderIds` (bước ①, các PO cùng một NCC), `receiptDate` và
@@ -66,7 +66,7 @@ export type InventoryReceiptFromPoItemValue = z.input<
 // boolean thật khi build payload), `items` (bước ③). Cố ý không có supplierId/receiptType — wizard
 // tự suy ra từ các PO đã chọn lúc submit (NCC chung của các PO, loại phiếu luôn PURCHASE). Ngày
 // mặc định hôm nay do form đặt lúc dựng, không ghi ở đây vì module sống lâu hơn một ngày.
-export const createInventoryReceiptFromPoFormSchema = z.object({
+export const createInventoryReceiptPurchaseFormSchema = z.object({
   receiptDate: z
     .string()
     .min(1, "Vui lòng chọn ngày nhập")
@@ -80,15 +80,15 @@ export const createInventoryReceiptFromPoFormSchema = z.object({
   requiresIqc: z.enum(["no", "yes"]),
   assetType: z.enum(InventoryReceiptAssetType),
   items: z
-    .array(inventoryReceiptFromPoItemSchema)
+    .array(inventoryReceiptPurchaseItemSchema)
     .min(1, "Cần ít nhất một dòng vật tư"),
 })
 
-export type CreateInventoryReceiptFromPoFormSchema = z.input<
-  typeof createInventoryReceiptFromPoFormSchema
+export type CreateInventoryReceiptPurchaseFormSchema = z.input<
+  typeof createInventoryReceiptPurchaseFormSchema
 >
 
-export const createInventoryReceiptFromPoFormDefaultValues: CreateInventoryReceiptFromPoFormSchema =
+export const createInventoryReceiptPurchaseFormDefaultValues: CreateInventoryReceiptPurchaseFormSchema =
   {
     receiptDate: "",
     purchaseOrderIds: [],

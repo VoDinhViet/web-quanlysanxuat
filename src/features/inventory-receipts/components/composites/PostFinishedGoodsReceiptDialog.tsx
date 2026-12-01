@@ -25,13 +25,13 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { finishedGoodsReceiptItemsQueryOptions } from "@/features/inventory-receipts/api/options/finished-goods-receipt-items.options"
-import { confirmGoodsReceipt } from "@/features/inventory-receipts/api/server-functions/confirm-goods-receipt.api"
+import { postFinishedGoodsReceipt } from "@/features/inventory-receipts/api/server-functions/post-finished-goods-receipt.api"
 import type {
   InventoryReceiptDetail,
   InventoryReceiptItem,
 } from "@/lib/types/inventory-receipt.type"
 
-type ConfirmGoodsReceiptDialogProps = {
+type PostFinishedGoodsReceiptDialogProps = {
   inventoryReceipt: InventoryReceiptDetail
   onClose: () => void
   onPosted: () => Promise<unknown>
@@ -176,12 +176,12 @@ function ReceivedQuantityRow({
 // Hộp thoại "Xác nhận nhập kho" của phiếu thành phẩm từ OQC: kho nhập SL thực đếm từng dòng (mặc
 // định bằng SL trên phiếu). Các dòng tải theo trang từ API; chỉ dòng kho sửa mới được gửi lên. Thiếu
 // thì bắt buộc ghi lý do và BE tự lập NCR cho phần thiếu.
-export function ConfirmGoodsReceiptDialog({
+export function PostFinishedGoodsReceiptDialog({
   inventoryReceipt,
   onClose,
   onPosted,
-}: ConfirmGoodsReceiptDialogProps) {
-  const confirmGoodsReceiptFn = useServerFn(confirmGoodsReceipt)
+}: PostFinishedGoodsReceiptDialogProps) {
+  const postFinishedGoodsReceiptFn = useServerFn(postFinishedGoodsReceipt)
   const [page, setPage] = useState(1)
   const [editedLineByItemId, setEditedLineByItemId] = useState(
     () => new Map<string, EditedLine>()
@@ -198,7 +198,7 @@ export function ConfirmGoodsReceiptDialog({
 
   const { mutate: confirmReceipt, isPending } = useMutation({
     mutationFn: () =>
-      confirmGoodsReceiptFn({
+      postFinishedGoodsReceiptFn({
         data: {
           receiptId: inventoryReceipt.id,
           lines: [...editedLineByItemId].map(([receiptItemId, editedLine]) => ({

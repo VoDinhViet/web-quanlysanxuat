@@ -36,7 +36,7 @@ function PreviewField({ label, value }: PreviewFieldProps) {
 
 // Phần dưới của bước ③ — xem lại thông tin phiếu sẽ tạo trước khi Lưu nháp/Xác nhận. Có 1 field suy từ fetch
 // riêng (`clientQueryOptions`, lấy tên khách hàng để hiển thị — form state chỉ giữ `clientId`),
-// cùng cách CreateInventoryReceiptFromPoConfirmSection.tsx fetch supplierQueryOptions.
+// cùng cách CreateInventoryReceiptPurchaseConfirmSection.tsx fetch supplierQueryOptions.
 export const CreateInventoryReceiptReturnConfirmSection = withForm({
   defaultValues: createInventoryReceiptReturnFormDefaultValues,
   props: { disabled: false },

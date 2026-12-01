@@ -29,9 +29,15 @@ export function usePostSupplierReturn({
       // `recomputeAffectedOutsourcing`), và SL còn được nhận hiện ở popup tạo OS-IN mới
       // (`receivedQuantityByOrderItemIdSubquery` cũng trừ SL trả) — invalidate cả 3 cache đó dù
       // phiếu trả không phải lúc nào cũng sinh từ OS-IN, rẻ hơn kiểm điều kiện ở FE.
+      // Phiếu trả mua hàng còn trừ SL thực nhập của phiếu nhập kho, SL đã nhận của PO (nên PO được
+      // nhận bù) và tồn kho — các màn đó đọc cùng dữ liệu nên phải làm mới theo.
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ["supplier-returns"] }),
         queryClient.invalidateQueries({ queryKey: ["iqc"] }),
+        queryClient.invalidateQueries({ queryKey: ["inventory-receipts"] }),
+        queryClient.invalidateQueries({ queryKey: ["inventory-products"] }),
+        queryClient.invalidateQueries({ queryKey: ["purchase-orders"] }),
+        queryClient.invalidateQueries({ queryKey: ["purchase-ledger"] }),
         queryClient.invalidateQueries({ queryKey: ["outsourcing-orders"] }),
         queryClient.invalidateQueries({ queryKey: ["outsourcing-receipts"] }),
         queryClient.invalidateQueries({ queryKey: ["production-jobs"] }),

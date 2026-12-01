@@ -91,7 +91,7 @@ export const CreateInventoryReceiptReturnHeaderSection = withForm({
           </form.AppField>
 
           {/* `requiresIqc` là boolean trong form state (không đổi sang chuỗi "no"/"yes" như
-              CreateInventoryReceiptFromPoItemsSection.tsx's field.RadioPillField) — đổi type sẽ làm
+              CreateInventoryReceiptPurchaseItemsSection.tsx's field.RadioPillField) — đổi type sẽ làm
               form lệch khỏi CreateInventoryReceiptSchema mà các section bên dưới đang khoá cứng. */}
           <form.Field name="requiresIqc">
             {(field) => (

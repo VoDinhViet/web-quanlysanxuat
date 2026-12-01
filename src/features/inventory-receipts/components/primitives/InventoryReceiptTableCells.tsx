@@ -126,7 +126,10 @@ export function InventoryReceiptActionsCell({
         data: { receiptId: receipt.id, stockKind: receipt.stockKind },
       }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["inventory-receipts"] })
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["inventory-receipts"] }),
+        queryClient.invalidateQueries({ queryKey: ["purchase-orders"] }),
+      ])
       setDeleteOpen(false)
     },
   })

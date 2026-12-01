@@ -38,7 +38,7 @@ type CreateDirectStepsTabsProps = {
 }
 
 // Chỉ vẽ dải trigger — Tabs root + TabsContent panel sống ở CreateDirectDialog.tsx, cùng cách
-// CreateInventoryReceiptFromPoStepsTabs.tsx tách (dùng @solar-icons/react nên không qua
+// CreateInventoryReceiptPurchaseStepsTabs.tsx tách (dùng @solar-icons/react nên không qua
 // WizardStepsTabs dùng chung — component đó cố định kiểu icon lucide-react).
 export function CreateDirectStepsTabs({
   canGoToDetails,

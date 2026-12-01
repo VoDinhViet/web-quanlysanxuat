@@ -5,8 +5,8 @@ import type { SupplierRef } from "@/lib/types/supplier.type"
 import type { Unit } from "@/lib/types/unit.type"
 
 // PENDING_RECEIPT/PENDING_IQC/IQC_COMPLETED sit between DRAFT and POSTED — reached via `confirm`
-// (InventoryReceiptsController's `POST :id/confirm`), which the create-from-PO wizard calls
-// right after create (see inventory-receipts/components/create-from-po/). `requiresIqc` on the
+// (InventoryReceiptsController's `POST :id/confirm`), which the purchase-lane wizard calls
+// right after create (see CreateInventoryReceiptPurchaseForm.tsx). `requiresIqc` on the
 // receipt decides which of the two `confirm` lands on; `post` accepts either (PENDING_IQC only
 // once every IQC inspection tied to it is COMPLETED). The backend flips PENDING_IQC to
 // IQC_COMPLETED on its own when the last inspection finishes.

@@ -24,7 +24,7 @@ export type BuildCreateInventoryReceiptReturnItemColumnsArgs = {
   itemHeader?: string
 }
 
-// Own useReactTable columns cho bước ③, cùng khuôn CreateInventoryReceiptFromPoItemsColumns.tsx —
+// Own useReactTable columns cho bước ③, cùng khuôn CreateInventoryReceiptPurchaseItemsColumns.tsx —
 // không có cột "SL đặt"/"Còn lại" (không có PO đối chiếu ở lane này) và không có cột đơn giá.
 export function buildCreateInventoryReceiptReturnItemColumns({
   itemsField,

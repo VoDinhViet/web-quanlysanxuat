@@ -13,16 +13,16 @@ import {
 import { ItemImageCell } from "@/components/shared/primitives/ItemImageCell"
 import { NumericCellInput } from "@/components/shared/primitives/NumericCellInput"
 import { TableTextCellInput } from "@/components/shared/primitives/TableTextCellInput"
-import type { InventoryReceiptFromPoItemValue } from "@/features/inventory-receipts/schemas/create-inventory-receipt-from-po.schema"
+import type { InventoryReceiptPurchaseItemValue } from "@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema"
 
 const quantityFormatter = new Intl.NumberFormat("vi-VN")
 
-const inventoryReceiptFromPoItemColumnHelper = createColumnHelper<
+const inventoryReceiptPurchaseItemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
-  InventoryReceiptFromPoItemValue
+  InventoryReceiptPurchaseItemValue
 >()
 
-export type BuildCreateInventoryReceiptFromPoItemColumnsArgs = {
+export type BuildCreateInventoryReceiptPurchaseItemColumnsArgs = {
   itemsField: AnyFieldApi
   disabled?: boolean
 }
@@ -34,7 +34,7 @@ function findItemIndex(
   itemsField: AnyFieldApi,
   purchaseOrderItemId: string
 ): number {
-  const items: InventoryReceiptFromPoItemValue[] = itemsField.state.value
+  const items: InventoryReceiptPurchaseItemValue[] = itemsField.state.value
   return items.findIndex(
     (item) => item.purchaseOrderItemId === purchaseOrderItemId
   )
@@ -44,12 +44,12 @@ function findItemIndex(
 // `findItemIndex`, cùng idiom PurchaseRequestCreateQuantityColumns.tsx. SL nhận vượt
 // SL còn lại vẫn gõ được (không khoá phím) nhưng bị chặn ở submit qua schema's `.refine` — dòng cảnh
 // báo dưới ô chỉ là gợi ý tức thời, không phải nguồn validate duy nhất.
-export function buildCreateInventoryReceiptFromPoItemColumns({
+export function buildCreateInventoryReceiptPurchaseItemColumns({
   itemsField,
   disabled,
-}: BuildCreateInventoryReceiptFromPoItemColumnsArgs) {
-  return inventoryReceiptFromPoItemColumnHelper.columns([
-    inventoryReceiptFromPoItemColumnHelper.display({
+}: BuildCreateInventoryReceiptPurchaseItemColumnsArgs) {
+  return inventoryReceiptPurchaseItemColumnHelper.columns([
+    inventoryReceiptPurchaseItemColumnHelper.display({
       id: "index",
       header: "STT",
       meta: { headerClassName: "w-10" },
@@ -57,14 +57,14 @@ export function buildCreateInventoryReceiptFromPoItemColumns({
         <span className="text-muted-foreground">{row.index + 1}</span>
       ),
     }),
-    inventoryReceiptFromPoItemColumnHelper.accessor("purchaseOrderCode", {
+    inventoryReceiptPurchaseItemColumnHelper.accessor("purchaseOrderCode", {
       header: "PO",
       meta: {
         headerClassName: "min-w-28",
         cellClassName: "font-mono text-xs font-medium text-primary",
       },
     }),
-    inventoryReceiptFromPoItemColumnHelper.display({
+    inventoryReceiptPurchaseItemColumnHelper.display({
       id: "image",
       header: "Ảnh",
       meta: { headerClassName: "w-16 text-center" },
@@ -75,18 +75,18 @@ export function buildCreateInventoryReceiptFromPoItemColumns({
         />
       ),
     }),
-    inventoryReceiptFromPoItemColumnHelper.accessor("itemLabel", {
+    inventoryReceiptPurchaseItemColumnHelper.accessor("itemLabel", {
       header: "Vật tư",
       meta: { cellClassName: "font-medium text-foreground" },
     }),
-    inventoryReceiptFromPoItemColumnHelper.accessor("itemUnit", {
+    inventoryReceiptPurchaseItemColumnHelper.accessor("itemUnit", {
       header: "ĐVT",
       meta: {
         headerClassName: "w-16",
         cellClassName: "text-muted-foreground",
       },
     }),
-    inventoryReceiptFromPoItemColumnHelper.accessor("itemOnHand", {
+    inventoryReceiptPurchaseItemColumnHelper.accessor("itemOnHand", {
       header: "Tồn thực tế",
       meta: {
         headerClassName: "w-28 text-right",
@@ -94,7 +94,7 @@ export function buildCreateInventoryReceiptFromPoItemColumns({
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
-    inventoryReceiptFromPoItemColumnHelper.accessor("requestedQuantity", {
+    inventoryReceiptPurchaseItemColumnHelper.accessor("requestedQuantity", {
       header: "SL đặt",
       meta: {
         headerClassName: "w-24 text-right",
@@ -102,7 +102,7 @@ export function buildCreateInventoryReceiptFromPoItemColumns({
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
-    inventoryReceiptFromPoItemColumnHelper.accessor(
+    inventoryReceiptPurchaseItemColumnHelper.accessor(
       (row) => row.remainingQuantity ?? row.requestedQuantity,
       {
         id: "remainingQuantity",
@@ -114,7 +114,7 @@ export function buildCreateInventoryReceiptFromPoItemColumns({
         cell: ({ getValue }) => quantityFormatter.format(getValue()),
       }
     ),
-    inventoryReceiptFromPoItemColumnHelper.display({
+    inventoryReceiptPurchaseItemColumnHelper.display({
       id: "quantity",
       header: "SL nhận lần này",
       meta: { headerClassName: "w-36 text-right" },
@@ -169,7 +169,7 @@ export function buildCreateInventoryReceiptFromPoItemColumns({
         )
       },
     }),
-    inventoryReceiptFromPoItemColumnHelper.display({
+    inventoryReceiptPurchaseItemColumnHelper.display({
       id: "quotationQuantity",
       header: "Qty BG",
       meta: { headerClassName: "min-w-40 text-right" },
@@ -249,7 +249,7 @@ export function buildCreateInventoryReceiptFromPoItemColumns({
         )
       },
     }),
-    inventoryReceiptFromPoItemColumnHelper.accessor(
+    inventoryReceiptPurchaseItemColumnHelper.accessor(
       (row) => row.quotationUnit || "—",
       {
         id: "quotationUnit",
@@ -260,13 +260,13 @@ export function buildCreateInventoryReceiptFromPoItemColumns({
         },
       }
     ),
-    inventoryReceiptFromPoItemColumnHelper.display({
+    inventoryReceiptPurchaseItemColumnHelper.display({
       id: "note",
       header: "Ghi chú",
       meta: { headerClassName: "w-48" },
       cell: ({ row }) => {
         const item = row.original
-        const inputId = `inventory-receipt-from-po-note-${item.purchaseOrderItemId}`
+        const inputId = `inventory-receipt-purchase-note-${item.purchaseOrderItemId}`
         return (
           <>
             <label htmlFor={inputId} className="sr-only">
@@ -291,7 +291,7 @@ export function buildCreateInventoryReceiptFromPoItemColumns({
         )
       },
     }),
-    inventoryReceiptFromPoItemColumnHelper.display({
+    inventoryReceiptPurchaseItemColumnHelper.display({
       id: "actions",
       header: "Thao tác",
       meta: {
