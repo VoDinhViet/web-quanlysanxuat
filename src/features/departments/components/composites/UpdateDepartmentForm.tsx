@@ -24,7 +24,7 @@ function getDepartmentDefaultValues(
     departmentId: department.id,
     code: department.code,
     name: department.name,
-    isActive: department.isActive ?? true,
+    isActive: department.isActive,
   }
 }
 

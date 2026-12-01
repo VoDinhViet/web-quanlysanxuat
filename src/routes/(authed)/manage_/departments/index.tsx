@@ -8,8 +8,7 @@ import { departmentsSearchSchema } from "@/features/departments/schemas/departme
 export const Route = createFileRoute("/(authed)/manage_/departments/")({
   validateSearch: departmentsSearchSchema,
   // No loaderDeps: a search-box navigation must not create a new route match (that would
-  // re-trigger this loader and blank the outlet). The list itself is read client-side in
-  // DepartmentsPage via useQuery instead — see units' index.tsx, the pattern this mirrors.
+  // re-trigger this loader and blank the outlet). DepartmentsPage reads the list itself.
   loader: ({ context, location }) => {
     return context.queryClient.query({
       ...departmentsQueryOptions(

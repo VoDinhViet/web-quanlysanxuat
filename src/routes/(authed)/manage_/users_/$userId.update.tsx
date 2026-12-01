@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router"
 
 import { LayoutPagePending } from "@/components/shared/layouts/LayoutPagePending"
 import { UpdateUserPage } from "@/features/users/pages/UpdateUserPage"
-import { departmentQueryOptions } from "@/features/departments/api"
+import { departmentOptionsQueryOptions } from "@/features/departments/api"
 import { positionOptionsQueryOptions } from "@/features/positions/api"
 import { userQueryOptions } from "@/features/users/api/options"
 
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/(authed)/manage_/users_/$userId/update")(
 
       await Promise.all([
         context.queryClient.query({
-          ...departmentQueryOptions(),
+          ...departmentOptionsQueryOptions(),
           staleTime: "static",
         }),
         context.queryClient.query({

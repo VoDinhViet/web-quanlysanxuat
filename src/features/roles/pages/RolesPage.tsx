@@ -33,7 +33,7 @@ export function RolesPage() {
           />
         ) : (
           <RolesTable
-            rows={rolesQuery.data}
+            roles={rolesQuery.data}
             isPending={rolesQuery.isFetching}
           />
         )}

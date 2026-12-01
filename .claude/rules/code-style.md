@@ -26,6 +26,19 @@
   plural of its entity, a callback parameter the singular (`(purchase) => ...`), never
   `r`/`x`. A lookup `Map` is `<value>By<Key>` (`supplierById`). Apply it to code you touch
   or add; don't rename unrelated variables in the same change.
+- Shape words are not prefixes: don't call something `row…` unless it is a table row
+  (react-table `row`, `rowByFeatureKey`); a list of departments is `departments`, a prop
+  `rows` becomes `departments`. Keep names short: a state of a feature is `isActive`, not
+  `departmentActiveStatusValue`.
+- `queryOptions` factories: a list is `<entities>QueryOptions` (`departmentsQueryOptions`), one
+  record is `<entity>QueryOptions` (`departmentQueryOptions(departmentId)`), a dropdown list is
+  `<entity>OptionsQueryOptions` (`departmentOptionsQueryOptions`); the file is
+  `<entity>.options.ts` (`department-options.options.ts` for the dropdown one).
+- A type nested inside another record is `<Entity>Ref = Pick<Entity, …>` with exactly the
+  fields the backend returns there (`DepartmentRef` inside `Position`), never the full type.
+  No type aliases that only rename another (`DepartmentDetail = Department`).
+- Fields the backend always returns are required in the domain type (`isActive: boolean`); no
+  `?? true`, `!== false` or `value &&` guards for a field that cannot be missing.
 - Module-scope constants use `camelCase` (`quickAccessTiles`, `orderStatusLabels`,
   `mockRows`) — same as every label map in `src/lib/types/*.type.ts`.
   `SCREAMING_SNAKE_CASE` is reserved for actual configuration/infrastructure constants

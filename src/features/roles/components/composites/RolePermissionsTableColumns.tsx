@@ -6,29 +6,32 @@ import {
 import type { Table } from "@tanstack/react-table"
 
 import { appTableFeatures } from "@/lib/table-features"
-import { gridActions } from "@/features/roles/constants/permission-blocks"
-import type { PermissionModule } from "@/features/roles/constants/permission-blocks"
+import {
+  permissionCodes,
+  gridActions,
+} from "@/features/roles/constants/permission-matrix"
+import type { PermissionFeature } from "@/features/roles/constants/permission-matrix"
 import { PermissionGrantCheckbox } from "@/features/roles/components/primitives/PermissionGrantCheckbox"
 import { SpecialPermissionChip } from "@/features/roles/components/primitives/SpecialPermissionChip"
 import type { PermissionCode } from "@/lib/types/permission.type"
 import { cn } from "@/lib/utils"
 
-export type RolePermissionsTableMeta = {
+type RolePermissionsTableMeta = {
   selected: Set<PermissionCode>
   disabled?: boolean
-  onToggleOne: (code: PermissionCode, checked: boolean) => void
+  onToggleCodes: (codes: PermissionCode[], checked: boolean) => void
 }
 
 // Extends the app-wide `appTableFeatures` (src/lib/table-features.ts) with a `tableMeta` slot
 // — `tableMeta` is per-table by design (see `metaHelper`'s doc comment), since
-// `selected`/`onToggleOne` only make sense for this one table.
+// `selected`/`onToggleCodes` only make sense for this one table.
 export const rolePermissionsTableFeatures = tableFeatures({
   ...appTableFeatures,
   tableMeta: metaHelper<RolePermissionsTableMeta>(),
 })
 
 function getTableMeta(
-  table: Table<typeof rolePermissionsTableFeatures, PermissionModule>
+  table: Table<typeof rolePermissionsTableFeatures, PermissionFeature>
 ): RolePermissionsTableMeta {
   const { meta } = table.options
   if (!meta) {
@@ -39,12 +42,12 @@ function getTableMeta(
 
 const columnHelper = createColumnHelper<
   typeof rolePermissionsTableFeatures,
-  PermissionModule
+  PermissionFeature
 >()
 
 export const rolePermissionsColumns = columnHelper.columns([
   columnHelper.display({
-    id: "module",
+    id: "feature",
     header: "Phân hệ / Chức năng",
     meta: {
       headerClassName:
@@ -53,32 +56,29 @@ export const rolePermissionsColumns = columnHelper.columns([
         "sticky left-0 z-1 bg-card px-4 py-3 align-middle whitespace-normal",
     },
     cell: ({ row, table }) => {
-      const module = row.original
-      const { selected, disabled, onToggleOne } = getTableMeta(table)
+      const feature = row.original
+      const { selected, disabled, onToggleCodes } = getTableMeta(table)
 
-      const codes = [
-        ...gridActions.flatMap((a) => module.byAction[a.key] ?? []),
-        ...module.extras,
-      ].map((permission) => permission.code)
+      const codes = permissionCodes([feature])
       const grantedCount = codes.filter((code) => selected.has(code)).length
 
       return (
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
           <div className="min-w-0">
             <p className="text-sm font-medium text-foreground">
-              {module.label}
+              {feature.label}
             </p>
-            {module.description && (
+            {feature.description && (
               <p
-                title={module.description}
+                title={feature.description}
                 className="mt-0.5 line-clamp-1 text-xs font-normal text-muted-foreground"
               >
-                {module.description}
+                {feature.description}
               </p>
             )}
-            {module.extras.length > 0 && (
+            {feature.extras.length > 0 && (
               <div className="mt-2 flex flex-wrap gap-1.5">
-                {module.extras.map((extra) => (
+                {feature.extras.map((extra) => (
                   <SpecialPermissionChip
                     key={extra.code}
                     label={extra.label}
@@ -86,7 +86,7 @@ export const rolePermissionsColumns = columnHelper.columns([
                     checked={selected.has(extra.code)}
                     disabled={disabled}
                     onCheckedChange={(checked) =>
-                      onToggleOne(extra.code, checked)
+                      onToggleCodes([extra.code], checked)
                     }
                   />
                 ))}
@@ -138,9 +138,9 @@ export const rolePermissionsColumns = columnHelper.columns([
         cellClassName: "p-0 text-center align-middle",
       },
       cell: ({ row, table }) => {
-        const module = row.original
-        const { selected, disabled, onToggleOne } = getTableMeta(table)
-        const permission = module.byAction[action.key]
+        const feature = row.original
+        const { selected, disabled, onToggleCodes } = getTableMeta(table)
+        const permission = feature.byAction[action.key]
 
         // Phân hệ không có quyền ở cột này: để trống, không vẽ ô checkbox giả.
         if (!permission) {
@@ -152,8 +152,8 @@ export const rolePermissionsColumns = columnHelper.columns([
             <PermissionGrantCheckbox
               checked={selected.has(permission.code)}
               disabled={disabled}
-              onCheckedChange={(next) => onToggleOne(permission.code, next)}
-              label={`Quyền ${action.label} của phân hệ ${module.label}`}
+              onCheckedChange={(next) => onToggleCodes([permission.code], next)}
+              label={`Quyền ${action.label} của phân hệ ${feature.label}`}
             />
           </div>
         )

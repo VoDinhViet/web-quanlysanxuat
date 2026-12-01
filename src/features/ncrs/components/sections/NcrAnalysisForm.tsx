@@ -12,7 +12,7 @@ import {
 
 import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
 import { Button } from "@/components/ui/button"
-import { departmentQueryOptions } from "@/features/departments/api"
+import { departmentOptionsQueryOptions } from "@/features/departments/api"
 import { updateNcr } from "@/features/ncrs/api/server-functions/update-ncr.api"
 import { NcrReworkOperationsPicker } from "@/features/ncrs/components/composites/NcrReworkOperationsPicker"
 import { NcrQuantitySplit } from "@/features/ncrs/components/composites/NcrQuantitySplit"
@@ -42,7 +42,7 @@ export function NcrAnalysisForm({ ncr }: NcrAnalysisFormProps) {
     ncr.status === NcrStatus.OPEN || ncr.status === NcrStatus.REJECTED
 
   const { data: departments = [], isPending: isDepartmentsPending } = useQuery(
-    departmentQueryOptions()
+    departmentOptionsQueryOptions()
   )
 
   const { mutate: save, isPending } = useMutation({

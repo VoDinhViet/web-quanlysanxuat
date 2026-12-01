@@ -1,6 +1,6 @@
-import type { Department } from "@/lib/types/department.type"
+import type { DepartmentRef } from "@/lib/types/department.type"
 import type { FileResource } from "@/lib/types/file.type"
-import type { Position } from "@/lib/types/position.type"
+import type { PositionRef } from "@/lib/types/position.type"
 import type { RoleRef } from "@/lib/types/role.type"
 
 /** Mirrors the backend's UserRefResDto (GET /users/options). */
@@ -47,8 +47,8 @@ export type User = {
   phoneNumber: string | null
   address: string | null
   avatar: FileResource | null
-  department: Department
-  position: Position
+  department: DepartmentRef
+  position: PositionRef
   hireDate: string
   note: string | null
   status: EmployeeStatus
@@ -70,8 +70,8 @@ export type UserListItem = {
   email: string | null
   address: string | null
   avatar: FileResource | null
-  department: Department
-  position: Position
+  department: DepartmentRef
+  position: PositionRef
   role: RoleRef | null
   hireDate: string
   note: string | null

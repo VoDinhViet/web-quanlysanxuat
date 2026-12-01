@@ -11,7 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { withForm } from "@/hooks/use-app-form"
-import { departmentQueryOptions } from "@/features/departments/api"
+import { departmentOptionsQueryOptions } from "@/features/departments/api"
 import { positionOptionsQueryOptions } from "@/features/positions/api"
 import { updateUserFormDefaultValues } from "@/features/users/schemas/update-user.schema"
 import { employeeStatusLabels } from "@/lib/types/user.type"
@@ -29,7 +29,7 @@ export const UpdateUserJobInfoSection = withForm({
     // first render off cache — kept as a plain `useQuery` (not `useSuspenseQuery`) so the field
     // degrades gracefully with its own "Đang tải..." state instead of suspending the whole page
     // if that ever weren't true.
-    const departmentsQuery = useQuery(departmentQueryOptions())
+    const departmentsQuery = useQuery(departmentOptionsQueryOptions())
     const departments = departmentsQuery.data ?? []
 
     const departmentId = useField({ form, name: "departmentId" }).state.value

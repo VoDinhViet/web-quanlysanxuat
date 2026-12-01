@@ -4,7 +4,7 @@ import { z } from "zod"
 
 import { http, logHttpError } from "@/lib/http"
 import type { ApiErrorResponse } from "@/lib/http"
-import type { DepartmentDetail } from "@/lib/types/department.type"
+import type { Department } from "@/lib/types/department.type"
 
 const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
 
@@ -23,9 +23,9 @@ function resolveGetDepartmentErrorMessage(error: unknown): string {
 
 export const getDepartment = createServerFn({ method: "GET" })
   .validator(z.object({ departmentId: z.uuid() }))
-  .handler(async ({ data }): Promise<DepartmentDetail> => {
+  .handler(async ({ data }): Promise<Department> => {
     try {
-      const response = await http.get<DepartmentDetail>(
+      const response = await http.get<Department>(
         `/api/departments/${data.departmentId}`
       )
 

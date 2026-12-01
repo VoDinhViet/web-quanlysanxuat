@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 
 import { PagePending } from "@/components/shared/layouts/PagePending"
-import { departmentQueryOptions } from "@/features/departments/api"
+import { departmentOptionsQueryOptions } from "@/features/departments/api"
 import { purchaseRequestsQueryOptions } from "@/features/purchase-requests/api/options"
 import { PurchaseRequestsPage } from "@/features/purchase-requests/pages/PurchaseRequestsPage"
 import { purchaseRequestsSearchSchema } from "@/features/purchase-requests/schemas/purchase-requests-search.schema"
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/(authed)/manage_/purchase-requests/")({
         staleTime: "static",
       }),
       context.queryClient.query({
-        ...departmentQueryOptions(),
+        ...departmentOptionsQueryOptions(),
         staleTime: "static",
       }),
     ]),

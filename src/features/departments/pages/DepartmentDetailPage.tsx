@@ -16,7 +16,7 @@ import { DeleteDepartmentDialog } from "@/features/departments/components/compos
 import { UpdateDepartmentDialog } from "@/features/departments/components/composites/UpdateDepartmentDialog"
 import { DepartmentOverviewSection } from "@/features/departments/components/sections/DepartmentOverviewSection"
 import { DepartmentPositionsSection } from "@/features/departments/components/sections/DepartmentPositionsSection"
-import { departmentDetailQueryOptions } from "@/features/departments/api/options"
+import { departmentQueryOptions } from "@/features/departments/api/options"
 import { cn } from "@/lib/utils"
 
 export function DepartmentDetailPage() {
@@ -25,10 +25,9 @@ export function DepartmentDetailPage() {
   })
   const navigate = useNavigate({ from: "/manage/departments/$departmentId" })
 
-  // The route loader prefetches this with staleTime: "static" — resolves synchronously here,
-  // like useLoaderData used to.
+  // The route loader prefetches this with staleTime: "static", so it resolves synchronously.
   const { data: department } = useSuspenseQuery(
-    departmentDetailQueryOptions(departmentId)
+    departmentQueryOptions(departmentId)
   )
 
   return (
@@ -69,7 +68,7 @@ export function DepartmentDetailPage() {
                     variant="outline"
                     className={cn(
                       "gap-1.5 text-xs font-medium",
-                      department.isActive !== false
+                      department.isActive
                         ? "bg-success/10 text-success"
                         : "bg-muted text-muted-foreground"
                     )}
@@ -77,14 +76,12 @@ export function DepartmentDetailPage() {
                     <span
                       className={cn(
                         "size-1.5 rounded-full",
-                        department.isActive !== false
+                        department.isActive
                           ? "bg-success"
                           : "bg-muted-foreground/50"
                       )}
                     />
-                    {department.isActive !== false
-                      ? "Đang hoạt động"
-                      : "Ngừng hoạt động"}
+                    {department.isActive ? "Đang hoạt động" : "Ngừng hoạt động"}
                   </Badge>
                 </div>
 

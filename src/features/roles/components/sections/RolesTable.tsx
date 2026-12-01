@@ -18,15 +18,15 @@ import { cn } from "@/lib/utils"
 import type { Role } from "@/lib/types/role.type"
 
 type RolesTableProps = {
-  rows: Role[]
+  roles: Role[]
   isPending: boolean
 }
 
 // Bảng danh sách vai trò — không phân trang, vì GET /roles trả cả danh mục (không quá vài chục
 // dòng) chứ không phải offset/limit như các danh sách khác.
-export function RolesTable({ rows, isPending }: RolesTableProps) {
+export function RolesTable({ roles, isPending }: RolesTableProps) {
   const table = useTable({
-    data: rows,
+    data: roles,
     columns: roleColumns,
     features: appTableFeatures,
   })
@@ -38,7 +38,7 @@ export function RolesTable({ rows, isPending }: RolesTableProps) {
         isPending && "pointer-events-none opacity-50"
       )}
     >
-      {rows.length === 0 ? (
+      {roles.length === 0 ? (
         <TableEmpty
           icon={ShieldCheck}
           title="Chưa có vai trò nào"

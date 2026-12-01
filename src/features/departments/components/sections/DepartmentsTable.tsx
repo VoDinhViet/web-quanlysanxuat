@@ -22,18 +22,18 @@ import type { Department } from "@/lib/types/department.type"
 import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
 
 type DepartmentsTableProps = {
-  rows: Department[]
+  departments: Department[]
   pagination: PaginationMeta
   isPending: boolean
 }
 
 export function DepartmentsTable({
-  rows,
+  departments,
   pagination,
   isPending,
 }: DepartmentsTableProps) {
   const table = useTable({
-    data: rows,
+    data: departments,
     columns: departmentColumns,
     getRowId: (department) => department.id,
     features: appTableFeatures,
@@ -48,7 +48,7 @@ export function DepartmentsTable({
         isPending && "pointer-events-none opacity-50"
       )}
     >
-      {rows.length === 0 ? (
+      {departments.length === 0 ? (
         <TableEmpty
           icon={Building}
           title="Chưa có phòng ban nào"

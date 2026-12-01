@@ -19,7 +19,7 @@ type RolePermissionsFilterProps = {
   onQueryChange: (value: string) => void
   disabled?: boolean
   isFiltered: boolean
-  visibleModuleCount: number
+  visibleFeatureCount: number
   onGrantReadOnly: () => void
   onGrantAll: () => void
   onRevokeAll: () => void
@@ -27,19 +27,19 @@ type RolePermissionsFilterProps = {
 }
 
 /** Search plus the 3 bulk-grant presets, scoped to whatever the search currently shows — a
- *  purely presentational filter bar, the scope logic itself lives in `RolePermissions`. */
+ *  purely presentational filter bar, the scope logic itself lives in `RolePermissionMatrix`. */
 export function RolePermissionsFilter({
   query,
   onQueryChange,
   disabled,
   isFiltered,
-  visibleModuleCount,
+  visibleFeatureCount,
   onGrantReadOnly,
   onGrantAll,
   onRevokeAll,
   canRevoke,
 }: RolePermissionsFilterProps) {
-  const scopeSuffix = isFiltered ? ` (${visibleModuleCount} phân hệ)` : ""
+  const scopeSuffix = isFiltered ? ` (${visibleFeatureCount} phân hệ)` : ""
 
   return (
     <div className="flex flex-col gap-3 border-b border-border bg-card px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
@@ -49,7 +49,7 @@ export function RolePermissionsFilter({
         </InputGroupAddon>
         <InputGroupInput
           value={query}
-          onChange={(e) => onQueryChange(e.target.value)}
+          onChange={(event) => onQueryChange(event.target.value)}
           disabled={disabled}
           placeholder="Tìm phân hệ hoặc quyền..."
           className="text-xs"

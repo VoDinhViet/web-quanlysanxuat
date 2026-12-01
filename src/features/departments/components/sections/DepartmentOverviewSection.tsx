@@ -6,11 +6,11 @@ import type { ReactNode } from "react"
 import { Skeleton } from "@/components/ui/skeleton"
 import { positionOptionsQueryOptions } from "@/features/positions/api"
 import { vnZone } from "@/lib/time"
-import type { DepartmentDetail } from "@/lib/types/department.type"
+import type { Department } from "@/lib/types/department.type"
 import { cn } from "@/lib/utils"
 
 type DepartmentOverviewSectionProps = {
-  department: DepartmentDetail
+  department: Department
 }
 
 // Cycles the app's chart tokens (see src/styles.css) rather than one flat color — with up to 6
@@ -120,43 +120,33 @@ export function DepartmentOverviewSection({
               <span
                 className={cn(
                   "size-1.5 rounded-full",
-                  department.isActive !== false
-                    ? "bg-success"
-                    : "bg-muted-foreground/50"
+                  department.isActive ? "bg-success" : "bg-muted-foreground/50"
                 )}
               />
               <span
                 className={cn(
-                  department.isActive !== false
-                    ? "text-success"
-                    : "text-muted-foreground"
+                  department.isActive ? "text-success" : "text-muted-foreground"
                 )}
               >
-                {department.isActive !== false
-                  ? "Đang hoạt động"
-                  : "Ngừng hoạt động"}
+                {department.isActive ? "Đang hoạt động" : "Ngừng hoạt động"}
               </span>
             </span>
           }
         />
-        {department.createdAt && (
-          <InfoRow
-            label="Ngày tạo"
-            value={format(
-              parseISO(department.createdAt, { in: vnZone }),
-              "dd/MM/yyyy HH:mm"
-            )}
-          />
-        )}
-        {department.updatedAt && (
-          <InfoRow
-            label="Cập nhật lần cuối"
-            value={format(
-              parseISO(department.updatedAt, { in: vnZone }),
-              "dd/MM/yyyy HH:mm"
-            )}
-          />
-        )}
+        <InfoRow
+          label="Ngày tạo"
+          value={format(
+            parseISO(department.createdAt, { in: vnZone }),
+            "dd/MM/yyyy HH:mm"
+          )}
+        />
+        <InfoRow
+          label="Cập nhật lần cuối"
+          value={format(
+            parseISO(department.updatedAt, { in: vnZone }),
+            "dd/MM/yyyy HH:mm"
+          )}
+        />
       </div>
     </section>
   )

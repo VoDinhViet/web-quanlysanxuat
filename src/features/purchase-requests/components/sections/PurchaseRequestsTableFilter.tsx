@@ -17,7 +17,7 @@ import { Label } from "@/components/ui/label"
 import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
 import { UserCombobox } from "@/components/shared/composites/UserCombobox"
 import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { departmentQueryOptions } from "@/features/departments/api"
+import { departmentOptionsQueryOptions } from "@/features/departments/api"
 import { purchaseRequestStatusLabels } from "@/lib/types/purchase-request.type"
 import { buildOptionsFromLabels, buildSelectOptions } from "@/lib/utils"
 import type { PurchaseRequestStatus } from "@/lib/types/purchase-request.type"
@@ -33,7 +33,9 @@ export function PurchaseRequestsTableFilter() {
   const [q, setQ] = useState(search.q ?? "")
 
   // Reference list with a fixed key — the loader already prefetched it, resolves synchronously.
-  const { data: departments } = useSuspenseQuery(departmentQueryOptions())
+  const { data: departments } = useSuspenseQuery(
+    departmentOptionsQueryOptions()
+  )
   const departmentOptions = [
     { value: "all", label: "Tất cả" },
     ...buildSelectOptions(departments),

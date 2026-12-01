@@ -1,10 +1,12 @@
+import type { PermissionCode } from "@/lib/types/permission.type"
+
 /** Mirrors the backend's RoleResDto (GET /roles, GET /roles/:id, POST /roles, PATCH /roles/:id). */
 export type Role = {
   id: string
   code: string
   name: string
   description: string | null
-  permissions: string[]
+  permissions: PermissionCode[]
   isSystem: boolean
   createdAt: string
   updatedAt: string

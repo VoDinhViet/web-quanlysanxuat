@@ -13,7 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { departmentQueryOptions } from "@/features/departments/api"
+import { departmentOptionsQueryOptions } from "@/features/departments/api"
 import { heldRequisitionTypeLabels } from "@/lib/types/held-requisition.type"
 import type {
   HeldRequisitionType,
@@ -40,7 +40,7 @@ export function HeldRequisitionsFilter({
   onSearchChange,
   onRefresh,
 }: HeldRequisitionsFilterProps) {
-  const { data: departments = [] } = useQuery(departmentQueryOptions())
+  const { data: departments = [] } = useQuery(departmentOptionsQueryOptions())
   const departmentFilterOptions = [
     { value: "all", label: "Tất cả" },
     ...buildSelectOptions(departments),

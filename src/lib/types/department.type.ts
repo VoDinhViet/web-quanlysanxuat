@@ -6,14 +6,12 @@ export type Department = {
   id: string
   code: string
   name: string
-  isActive?: boolean
-  createdAt?: string
-  updatedAt?: string
+  isActive: boolean
+  createdAt: string
+  updatedAt: string
   positionCount: number
   employeeCount: number
 }
 
-/** Mirrors the backend's department detail row (GET /api/departments/:departmentId) — same
- *  shape as the list row; kept as its own alias so call sites reading a single department stay
- *  explicit about which fetch they depend on. */
-export type DepartmentDetail = Department
+/** The department nested inside a position (GET /api/positions) — no counts or timestamps. */
+export type DepartmentRef = Pick<Department, "id" | "code" | "name">

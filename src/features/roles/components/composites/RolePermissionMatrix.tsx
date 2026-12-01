@@ -17,13 +17,13 @@ import { RolePermissionsFilter } from "@/features/roles/components/composites/Ro
 import { RolePermissionsTable } from "@/features/roles/components/composites/RolePermissionsTable"
 import {
   buildPermissionBlocks,
-  collectPermissionCodes,
+  permissionCodes,
   filterPermissionBlocks,
-} from "@/features/roles/constants/permission-blocks"
+} from "@/features/roles/constants/permission-matrix"
 import type { PermissionCode } from "@/lib/types/permission.type"
 import { cn } from "@/lib/utils"
 
-export type RolePermissionsProps = {
+type RolePermissionMatrixProps = {
   value: PermissionCode[]
   onChange: (value: PermissionCode[]) => void
   disabled?: boolean
@@ -32,16 +32,16 @@ export type RolePermissionsProps = {
   readOnlyReason?: string
 }
 
-/** The role editor's permission matrix: one row per phân hệ (module), grouped into sticky
+/** The role editor's permission matrix: one row per phân hệ (feature), grouped into sticky
  *  business-block sections, with 5 CRUD columns plus inline chips for anything else. Owns the
  *  catalogue fetch, the search filter, and the bulk-grant handlers; the table/toolbar
  *  underneath are presentational. */
-export function RolePermissions({
+export function RolePermissionMatrix({
   value,
   onChange,
   disabled,
   readOnlyReason,
-}: RolePermissionsProps) {
+}: RolePermissionMatrixProps) {
   const {
     data: catalogue,
     isPending,
@@ -60,43 +60,32 @@ export function RolePermissions({
     () => filterPermissionBlocks(blocks, query),
     [blocks, query]
   )
-  const visibleModules = useMemo(
-    () => visibleBlocks.flatMap((b) => b.modules),
+  const visibleFeatures = useMemo(
+    () => visibleBlocks.flatMap((block) => block.features),
     [visibleBlocks]
   )
-  const canRevoke = useMemo(
-    () => collectPermissionCodes(visibleModules).some((c) => selected.has(c)),
-    [visibleModules, selected]
+  const visibleCodes = useMemo(
+    () => permissionCodes(visibleFeatures),
+    [visibleFeatures]
   )
+  const canRevoke = visibleCodes.some((code) => selected.has(code))
 
   const isLocked = disabled || Boolean(readOnlyReason)
-
-  function toggleOne(code: PermissionCode, checked: boolean) {
-    onChange(checked ? [...value, code] : value.filter((c) => c !== code))
-  }
 
   function toggleCodes(codes: PermissionCode[], checked: boolean) {
     const targetSet = new Set(codes)
     if (checked) {
-      onChange([...value, ...codes.filter((c) => !selected.has(c))])
+      onChange([...value, ...codes.filter((code) => !selected.has(code))])
       return
     }
-    onChange(value.filter((c) => !targetSet.has(c)))
+    onChange(value.filter((code) => !targetSet.has(code)))
   }
 
   function handleGrantReadOnly() {
-    const inScopeCodes = new Set(collectPermissionCodes(visibleModules))
-    const readCodes = collectPermissionCodes(visibleModules, "read")
-    const kept = value.filter((c) => !inScopeCodes.has(c))
-    onChange([...kept, ...readCodes])
-  }
-
-  function handleGrantAll() {
-    toggleCodes(collectPermissionCodes(visibleModules), true)
-  }
-
-  function handleRevokeAll() {
-    toggleCodes(collectPermissionCodes(visibleModules), false)
+    const inScopeCodes = new Set(visibleCodes)
+    const readCodes = permissionCodes(visibleFeatures, "read")
+    const keptCodes = value.filter((code) => !inScopeCodes.has(code))
+    onChange([...keptCodes, ...readCodes])
   }
 
   if (isPending) {
@@ -159,10 +148,10 @@ export function RolePermissions({
         onQueryChange={setQuery}
         disabled={isLocked}
         isFiltered={query.trim().length > 0}
-        visibleModuleCount={visibleModules.length}
+        visibleFeatureCount={visibleFeatures.length}
         onGrantReadOnly={handleGrantReadOnly}
-        onGrantAll={handleGrantAll}
-        onRevokeAll={handleRevokeAll}
+        onGrantAll={() => toggleCodes(visibleCodes, true)}
+        onRevokeAll={() => toggleCodes(visibleCodes, false)}
         canRevoke={canRevoke}
       />
 
@@ -171,7 +160,6 @@ export function RolePermissions({
         selected={selected}
         disabled={isLocked}
         filterQuery={query}
-        onToggleOne={toggleOne}
         onToggleCodes={toggleCodes}
       />
     </div>

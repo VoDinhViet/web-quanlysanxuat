@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button"
 import { Field, FieldError } from "@/components/ui/field"
 import { useAppForm } from "@/hooks/use-app-form"
 import { restoreFormDraft, useFormDraft } from "@/hooks/use-form-draft"
-import { RolePermissions } from "@/features/roles/components/composites/RolePermissions"
+import { RolePermissionMatrix } from "@/features/roles/components/composites/RolePermissionMatrix"
 import { createRole } from "@/features/roles/api/server-functions/create-role.api"
 import {
   createRoleFormDefaultValues,
@@ -119,9 +119,9 @@ export function CreateRoleForm() {
               data-invalid={field.state.meta.errors.length > 0}
               className="not-first:border-t not-first:border-border"
             >
-              <RolePermissions
+              <RolePermissionMatrix
                 value={field.state.value}
-                onChange={(val) => field.handleChange(val)}
+                onChange={field.handleChange}
                 disabled={isPending}
               />
               <FieldError errors={field.state.meta.errors} />

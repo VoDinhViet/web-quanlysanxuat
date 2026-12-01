@@ -28,7 +28,7 @@ import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
 import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
 import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
 import { TableQueryLoading } from "@/components/shared/primitives/TableQueryLoading"
-import { departmentQueryOptions } from "@/features/departments/api"
+import { departmentOptionsQueryOptions } from "@/features/departments/api"
 import { operationAssignmentsQueryOptions } from "@/features/operations/api/options"
 import { positionOptionsQueryOptions } from "@/features/positions/api"
 import { OperationAssignmentsDialog } from "@/features/operations/components/composites/OperationAssignmentsDialog"
@@ -60,7 +60,7 @@ export function OperationAssignmentsSection({
   const [departmentId, setDepartmentId] = useState<string | undefined>()
   const [positionId, setPositionId] = useState<string | undefined>()
 
-  const departmentsQuery = useQuery(departmentQueryOptions())
+  const departmentsQuery = useQuery(departmentOptionsQueryOptions())
   // Chức vụ thuộc đúng một phòng ban, nên chỉ tải khi đã chọn phòng ban.
   const positionsQuery = useQuery({
     ...positionOptionsQueryOptions(departmentId ?? ""),

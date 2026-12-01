@@ -8,22 +8,15 @@ import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Field, FieldError } from "@/components/ui/field"
 import { useAppForm } from "@/hooks/use-app-form"
-import { RolePermissions } from "@/features/roles/components/composites/RolePermissions"
+import { currentPermissionsQueryOptions } from "@/features/auth/api"
+import { RolePermissionMatrix } from "@/features/roles/components/composites/RolePermissionMatrix"
 import { updateRole } from "@/features/roles/api/server-functions/update-role.api"
-import { updateRoleSchema } from "@/features/roles/schemas/update-role.schema"
+import {
+  getUpdateRoleDefaultValues,
+  updateRoleSchema,
+} from "@/features/roles/schemas/update-role.schema"
 import type { UpdateRoleSchema } from "@/features/roles/schemas/update-role.schema"
-import type { PermissionCode } from "@/lib/types/permission.type"
 import type { Role } from "@/lib/types/role.type"
-
-function getRoleDefaultValues(role: Role): UpdateRoleSchema {
-  return {
-    roleId: role.id,
-    code: role.code,
-    name: role.name,
-    description: role.description ?? "",
-    permissions: role.permissions as PermissionCode[],
-  }
-}
 
 type UpdateRoleFormProps = {
   role: Role
@@ -42,14 +35,18 @@ export function UpdateRoleForm({ role }: UpdateRoleFormProps) {
     mutationFn: (value: UpdateRoleSchema) => updateRoleFn({ data: value }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["roles"] })
-      await queryClient.invalidateQueries({ queryKey: ["auth", "permissions"] })
+      await queryClient.invalidateQueries({
+        queryKey: currentPermissionsQueryOptions.queryKey,
+      })
       await navigate({ to: "/manage/roles" })
     },
     onError: (error) => toast.error(error.message),
   })
 
+  const isLocked = isPending || role.isSystem
+
   const form = useAppForm({
-    defaultValues: getRoleDefaultValues(role),
+    defaultValues: getUpdateRoleDefaultValues(role),
     validationLogic: revalidateLogic(),
     validators: {
       onDynamic: updateRoleSchema,
@@ -85,7 +82,7 @@ export function UpdateRoleForm({ role }: UpdateRoleFormProps) {
                 label="Mã vai trò"
                 required
                 placeholder="Nhập mã vai trò"
-                disabled={isPending || role.isSystem}
+                disabled={isLocked}
               />
             )}
           </form.AppField>
@@ -96,7 +93,7 @@ export function UpdateRoleForm({ role }: UpdateRoleFormProps) {
                 label="Tên vai trò"
                 required
                 placeholder="Nhập tên vai trò"
-                disabled={isPending || role.isSystem}
+                disabled={isLocked}
               />
             )}
           </form.AppField>
@@ -106,7 +103,7 @@ export function UpdateRoleForm({ role }: UpdateRoleFormProps) {
               <field.TextareaField
                 label="Mô tả"
                 placeholder="Nhập mô tả (nếu có)"
-                disabled={isPending || role.isSystem}
+                disabled={isLocked}
                 className="sm:col-span-2"
               />
             )}
@@ -119,9 +116,9 @@ export function UpdateRoleForm({ role }: UpdateRoleFormProps) {
               data-invalid={field.state.meta.errors.length > 0}
               className="not-first:border-t not-first:border-border"
             >
-              <RolePermissions
+              <RolePermissionMatrix
                 value={field.state.value}
-                onChange={(val) => field.handleChange(val)}
+                onChange={field.handleChange}
                 disabled={isPending}
                 readOnlyReason={readOnlyReason}
               />
@@ -145,9 +142,7 @@ export function UpdateRoleForm({ role }: UpdateRoleFormProps) {
             {([canSubmit, isSubmitting]) => (
               <Button
                 type="submit"
-                disabled={
-                  !canSubmit || isSubmitting || isPending || role.isSystem
-                }
+                disabled={!canSubmit || isSubmitting || isLocked}
               >
                 {isSubmitting || isPending ? (
                   <>

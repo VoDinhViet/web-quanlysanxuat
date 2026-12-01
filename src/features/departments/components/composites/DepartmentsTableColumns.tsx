@@ -1,14 +1,9 @@
 import { format, parseISO } from "date-fns"
-import { useState } from "react"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useServerFn } from "@tanstack/react-start"
 import { createColumnHelper } from "@tanstack/react-table"
 import { Edit3, Eye, Trash2 } from "lucide-react"
-import { toast } from "sonner"
 import type { appTableFeatures } from "@/lib/table-features"
 
 import { Button, LinkButton } from "@/components/ui/button"
-import { Switch } from "@/components/ui/switch"
 import {
   Tooltip,
   TooltipContent,
@@ -16,66 +11,11 @@ import {
 } from "@/components/ui/tooltip"
 import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
 import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
+import { DepartmentStatusSwitch } from "@/features/departments/components/composites/DepartmentStatusSwitch"
 import { DeleteDepartmentDialog } from "@/features/departments/components/composites/DeleteDepartmentDialog"
 import { UpdateDepartmentDialog } from "@/features/departments/components/composites/UpdateDepartmentDialog"
-import { updateDepartmentStatus } from "@/features/departments/api/server-functions/update-department-status.api"
-import { useHasPermission } from "@/hooks/use-permissions"
 import { vnZone } from "@/lib/time"
 import type { Department } from "@/lib/types/department.type"
-
-type DepartmentStatusProps = {
-  department: Department
-}
-
-function DepartmentStatus({ department }: DepartmentStatusProps) {
-  const queryClient = useQueryClient()
-  const updateDepartmentStatusFn = useServerFn(updateDepartmentStatus)
-  const canUpdate = useHasPermission("departments:update")
-
-  // Optimistic local echo of the toggle — the row's own `department.isActive` only catches up
-  // once the invalidated query refetches, which would otherwise snap the switch back and forth.
-  const [pendingStatus, setPendingStatus] = useState<boolean | null>(null)
-  const isActive = pendingStatus ?? department.isActive ?? true
-
-  const { mutate: updateStatus, isPending } = useMutation({
-    mutationFn: (nextActive: boolean) => {
-      setPendingStatus(nextActive)
-      return updateDepartmentStatusFn({
-        data: { departmentId: department.id, isActive: nextActive },
-      })
-    },
-    onSuccess: async (_data, nextActive) => {
-      await queryClient.invalidateQueries({ queryKey: ["departments"] })
-      toast.success(
-        nextActive
-          ? `Đã kích hoạt phòng ban "${department.name}"`
-          : `Đã ngừng hoạt động phòng ban "${department.name}"`
-      )
-    },
-    onError: (error) => toast.error(error.message),
-    onSettled: () => setPendingStatus(null),
-  })
-
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <div className="inline-flex">
-            <Switch
-              checked={isActive}
-              onCheckedChange={(checked) => updateStatus(checked)}
-              disabled={!canUpdate || isPending}
-              aria-label={`Trạng thái phòng ban ${department.name}`}
-            />
-          </div>
-        }
-      />
-      {!canUpdate && (
-        <TooltipContent>Bạn không có quyền sửa phòng ban</TooltipContent>
-      )}
-    </Tooltip>
-  )
-}
 
 type DepartmentActionsProps = {
   department: Department
@@ -169,11 +109,11 @@ export const departmentColumns = departmentColumnHelper.columns([
       </p>
     ),
   }),
-  departmentColumnHelper.accessor((department) => department.isActive ?? true, {
+  departmentColumnHelper.accessor("isActive", {
     id: "isActive",
     header: "Trạng thái",
     meta: { headerClassName: "w-28 text-center", cellClassName: "text-center" },
-    cell: ({ row }) => <DepartmentStatus department={row.original} />,
+    cell: ({ row }) => <DepartmentStatusSwitch department={row.original} />,
   }),
   departmentColumnHelper.accessor("positionCount", {
     header: "Chức vụ",
@@ -204,17 +144,11 @@ export const departmentColumns = departmentColumnHelper.columns([
   departmentColumnHelper.accessor("updatedAt", {
     header: "Ngày cập nhật",
     meta: { headerClassName: "min-w-36" },
-    cell: ({ getValue }) => {
-      const updatedAt = getValue()
-
-      return (
-        <span className="text-xs text-muted-foreground">
-          {updatedAt
-            ? format(parseISO(updatedAt, { in: vnZone }), "dd/MM/yyyy HH:mm")
-            : "—"}
-        </span>
-      )
-    },
+    cell: ({ getValue }) => (
+      <span className="text-xs text-muted-foreground">
+        {format(parseISO(getValue(), { in: vnZone }), "dd/MM/yyyy HH:mm")}
+      </span>
+    ),
   }),
   departmentColumnHelper.display({
     id: "actions",

@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
 import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { departmentQueryOptions } from "@/features/departments/api"
+import { departmentOptionsQueryOptions } from "@/features/departments/api"
 import { exportUsers } from "@/features/users/api/server-functions/export-users.api"
 import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
 import { employeeStatusLabels } from "@/lib/types/user.type"
@@ -36,7 +36,7 @@ export function UsersTableFilter() {
   const navigate = useNavigate({ from: "/manage/users/" })
   const [q, setQ] = useState(search.q ?? "")
 
-  const departmentsQuery = useQuery(departmentQueryOptions())
+  const departmentsQuery = useQuery(departmentOptionsQueryOptions())
   const departmentFilterOptions: SelectOption[] = [
     { value: "all", label: "Tất cả" },
     ...buildSelectOptions(departmentsQuery.data ?? []),

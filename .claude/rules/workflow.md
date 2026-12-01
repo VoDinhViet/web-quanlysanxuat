@@ -12,7 +12,8 @@ There are no test files yet. Vitest is wired up (`vite.config.ts`); colocate new
 
 1. `pnpm typecheck` is clean.
 2. `pnpm exec eslint <changed-files>` is clean.
-3. `pnpm format` has been run.
+3. `pnpm exec prettier --check <changed-files>` is clean (`--write` to fix). Never run `pnpm format`:
+   it rewrites every file in the repo, including ones outside the change.
 4. UI change: `.claude/skills/impeccable/scripts/impeccable detect <changed UI files>` exits 0
    (see `design.md`).
 5. Re-read the full `git diff` — no stray `console.log`, temp files, or out-of-scope

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { departmentQueryOptions } from "@/features/departments/api"
+import { departmentOptionsQueryOptions } from "@/features/departments/api"
 import { NcrCreateStepCard } from "@/features/ncrs/components/layouts/NcrCreateStepCard"
 import { createNcrFormDefaultValues } from "@/features/ncrs/schemas/create-ncr.schema"
 import { withForm } from "@/hooks/use-app-form"
@@ -26,7 +26,7 @@ export const NcrDefectDetailsStep = withForm({
   props: defaultProps,
   render: function Render({ form, disabled, isCustomerNcr, isDone, unitName }) {
     const { data: departments = [], isPending: isDepartmentsPending } =
-      useQuery(departmentQueryOptions())
+      useQuery(departmentOptionsQueryOptions())
 
     return (
       <NcrCreateStepCard

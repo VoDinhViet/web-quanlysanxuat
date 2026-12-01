@@ -9,8 +9,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { collectPermissionCodes } from "@/features/roles/constants/permission-blocks"
-import type { PermissionBlock } from "@/features/roles/constants/permission-blocks"
+import { permissionCodes } from "@/features/roles/constants/permission-matrix"
+import type { PermissionBlock } from "@/features/roles/constants/permission-matrix"
 import { PermissionGrantCheckbox } from "@/features/roles/components/primitives/PermissionGrantCheckbox"
 import {
   rolePermissionsColumns,
@@ -23,33 +23,34 @@ type RolePermissionsTableProps = {
   selected: Set<PermissionCode>
   disabled?: boolean
   filterQuery: string
-  onToggleOne: (code: PermissionCode, checked: boolean) => void
   onToggleCodes: (codes: PermissionCode[], checked: boolean) => void
 }
 
 /** Renders through `useTable`/`flexRender` like every other list in the app — `data` is the
- *  flat list of visible modules, and `selected`/`disabled`/`onToggleOne` travel via
+ *  flat list of visible feature rows, and `selected`/`disabled`/`onToggleCodes` travel via
  *  `table.options.meta` since they change on every grant, not through the column defs
- *  themselves (see `RolePermissionsTableColumns.tsx`). `onToggleCodes` stays a plain prop —
- *  no column cell needs it, only the block-header "select all" built here. Block section
+ *  themselves (see `RolePermissionsTableColumns.tsx`); the block-header "select all" built here
+ *  calls `onToggleCodes` directly. Block section
  *  headers aren't part of react-table's row model — it has no built-in group/colSpan row for
  *  this shape — so they're inserted by hand while walking `blocks`, looked up back to their
- *  `flexRender`ed row by resource. */
+ *  `flexRender`ed row by feature. */
 export function RolePermissionsTable({
   blocks,
   selected,
   disabled,
   filterQuery,
-  onToggleOne,
   onToggleCodes,
 }: RolePermissionsTableProps) {
-  const modules = useMemo(() => blocks.flatMap((b) => b.modules), [blocks])
+  const visibleFeatures = useMemo(
+    () => blocks.flatMap((block) => block.features),
+    [blocks]
+  )
 
   const table = useTable({
-    data: modules,
+    data: visibleFeatures,
     columns: rolePermissionsColumns,
     features: rolePermissionsTableFeatures,
-    meta: { selected, disabled, onToggleOne },
+    meta: { selected, disabled, onToggleCodes },
   })
 
   if (blocks.length === 0) {
@@ -61,8 +62,8 @@ export function RolePermissionsTable({
     )
   }
 
-  const rowsByResource = new Map(
-    table.getRowModel().rows.map((row) => [row.original.resource, row])
+  const rowByFeatureKey = new Map(
+    table.getRowModel().rows.map((row) => [row.original.key, row])
   )
 
   return (
@@ -95,9 +96,9 @@ export function RolePermissionsTable({
 
       <TableBody>
         {blocks.map((block) => {
-          const blockCodes = collectPermissionCodes(block.modules)
-          const blockCheckedCount = blockCodes.filter((c) =>
-            selected.has(c)
+          const blockCodes = permissionCodes(block.features)
+          const blockCheckedCount = blockCodes.filter((code) =>
+            selected.has(code)
           ).length
           const blockChecked =
             blockCodes.length > 0 && blockCheckedCount === blockCodes.length
@@ -127,14 +128,14 @@ export function RolePermissionsTable({
                       {block.label}
                     </span>
                     <span className="text-xs text-muted-foreground">
-                      {block.modules.length} phân hệ
+                      {block.features.length} phân hệ
                     </span>
                   </div>
                 </TableCell>
               </TableRow>
 
-              {block.modules.map((module) => {
-                const row = rowsByResource.get(module.resource)
+              {block.features.map((feature) => {
+                const row = rowByFeatureKey.get(feature.key)
                 if (!row) return null
 
                 return (

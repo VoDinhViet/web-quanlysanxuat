@@ -1,6 +1,7 @@
 import { z } from "zod"
 
 import type { PermissionCode } from "@/lib/types/permission.type"
+import type { Role } from "@/lib/types/role.type"
 import { emptyToNull } from "@/lib/zod-transforms"
 
 // Wire contract for PATCH /api/roles/:roleId — also the client-side onSubmit validator for
@@ -37,10 +38,13 @@ export const updateRoleSchema = z.object({
 
 export type UpdateRoleSchema = z.input<typeof updateRoleSchema>
 
-export const updateRoleFormDefaultValues: UpdateRoleSchema = {
-  roleId: "",
-  code: "",
-  name: "",
-  description: "",
-  permissions: [],
+// Role → raw form values: a null description becomes "" for the textarea.
+export function getUpdateRoleDefaultValues(role: Role): UpdateRoleSchema {
+  return {
+    roleId: role.id,
+    code: role.code,
+    name: role.name,
+    description: role.description ?? "",
+    permissions: role.permissions,
+  }
 }

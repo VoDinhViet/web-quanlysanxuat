@@ -5,7 +5,7 @@ All 125 files under `src/routes/`. Tree shape and guard flow: `architecture.md`.
 
 ## How to read
 - File column is relative to `src/routes/(authed)/manage_/` (shell rows give the full path). Page = component the route renders, from `src/features/<Feature>/pages/`.
-- Preloads = `<name>QueryOptions` factories called in the route `loader` (suffix dropped). Names without `(bg)` are normally awaited with `staleTime: "static"`; `(bg)` = fire-and-forget `void query(...).catch(noop)`. `-` = no loader (page reads client-side). `department` = unfiltered department options, `item`/`items` = `products` feature.
+- Preloads = `<name>QueryOptions` factories called in the route `loader` (suffix dropped). Names without `(bg)` are normally awaited with `staleTime: "static"`; `(bg)` = fire-and-forget `void query(...).catch(noop)`. `-` = no loader (page reads client-side). `departmentOptions` = unfiltered department options, `department` = one department, `item`/`items` = `products` feature.
 - Gate = `routePermissions` entry in `src/lib/route-permissions.ts`, enforced once in `(authed)/route.tsx` beforeLoad; all matched routes' codes are ANDed, denial redirects `/manage`. "any" = signed-in user. Sidebar visibility uses the same map (`canAccessRoute`).
 - Layout wrappers: every list/create folder `<slug>/` holds `route.tsx` (34 files: `PageTitleBar` + `<Outlet/>`, no loader; `inventory-requisitions` uses `PageShell`) beside `index.tsx` (list loader, `PagePending`). They are not repeated below. `$id` / `create` / `update` leaves live in sibling `<slug>_/`.
 - Trailing `_` on a folder or on `$id_` means the URL nests under the parent path but the page does not render inside the parent layout.
@@ -47,7 +47,7 @@ All 125 files under `src/routes/`. Tree shape and guard flow: `architecture.md`.
 ### Quản lý mua hàng
 | URL | File | Page | Feature | Preloads | Gate |
 |---|---|---|---|---|---|
-| `/manage/purchase-requests` | `purchase-requests/index.tsx` | PurchaseRequestsPage | purchase-requests | department, purchaseRequests | purchase-requests:read |
+| `/manage/purchase-requests` | `purchase-requests/index.tsx` | PurchaseRequestsPage | purchase-requests | departmentOptions, purchaseRequests | purchase-requests:read |
 | `/manage/purchase-requests/$purchaseRequestId` | `purchase-requests_/$purchaseRequestId.tsx` | PurchaseRequestDetailPage | purchase-requests | purchaseRequest | purchase-requests:read |
 | `/manage/purchase-requests/create` | `purchase-requests_/create.tsx` | PurchaseRequestCreatePage | purchase-requests | - | purchase-requests:create |
 | `/manage/purchase-quotations` | `purchase-quotations/index.tsx` | PurchaseQuotationsPage | purchase-quotations | purchaseQuotations | purchasing:read |
@@ -95,7 +95,7 @@ All 125 files under `src/routes/`. Tree shape and guard flow: `architecture.md`.
 | URL | File | Page | Feature | Preloads | Gate |
 |---|---|---|---|---|---|
 | `/manage/iqc` | `iqc/index.tsx` | IqcPage | iqc | iqcStats, iqcs, supplierOptions | iqc:read |
-| `/manage/iqc/$iqcId` | `iqc_/$iqcId.tsx` | IqcDetailPage | iqc | department, iqc, item | iqc:read |
+| `/manage/iqc/$iqcId` | `iqc_/$iqcId.tsx` | IqcDetailPage | iqc | departmentOptions, iqc, item | iqc:read |
 | `/manage/oqc` | `oqc/index.tsx` | OqcPage | oqc | oqcs | oqc:read |
 | `/manage/oqc/$oqcId` | `oqc_/$oqcId.tsx` | OqcDetailPage | oqc | oqc, item | oqc:read |
 | `/manage/ncrs` | `ncrs/index.tsx` | NcrsPage | ncrs | ncrs | ncr:read |
@@ -137,10 +137,10 @@ All 125 files under `src/routes/`. Tree shape and guard flow: `architecture.md`.
 | URL | File | Page | Feature | Preloads | Gate |
 |---|---|---|---|---|---|
 | `/manage/users` | `users/index.tsx` | UsersPage | users | users | users:update |
-| `/manage/users/$userId/update` | `users_/$userId.update.tsx` | UpdateUserPage | users | department, positionOptions, user, roles | users:update |
-| `/manage/users/create` | `users_/create/index.tsx` | CreateUserPage | users | department, positionOptions, roles | users:create |
+| `/manage/users/$userId/update` | `users_/$userId.update.tsx` | UpdateUserPage | users | departmentOptions, positionOptions, user, roles | users:update |
+| `/manage/users/create` | `users_/create/index.tsx` | CreateUserPage | users | departmentOptions, positionOptions, roles | users:create |
 | `/manage/roles` | `roles/index.tsx` | RolesPage | roles | roles | roles:read |
 | `/manage/roles/$roleId/update` | `roles_/$roleId.update.tsx` | UpdateRolePage | roles | permissionCatalogue, role | roles:update |
 | `/manage/roles/create` | `roles_/create.tsx` | CreateRolePage | roles | permissionCatalogue | roles:create |
 | `/manage/departments` | `departments/index.tsx` | DepartmentsPage | departments | departments | departments:read |
-| `/manage/departments/$departmentId` | `departments_/$departmentId.tsx` | DepartmentDetailPage | departments | departmentDetail | departments:read |
+| `/manage/departments/$departmentId` | `departments_/$departmentId.tsx` | DepartmentDetailPage | departments | department | departments:read |

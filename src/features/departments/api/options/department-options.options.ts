@@ -5,7 +5,7 @@ import { getDepartments } from "@/features/departments/api/server-functions/get-
 // The reference-list read every other feature's form/filter uses (users, purchase-requests,
 // ...) — full unfiltered set, long `staleTime`. The admin screen's own filtered list lives in
 // `departmentsQueryOptions` instead.
-export const departmentQueryOptions = () =>
+export const departmentOptionsQueryOptions = () =>
   queryOptions({
     queryKey: ["departments", "options"],
     queryFn: async () => {

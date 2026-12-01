@@ -15,7 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { departmentQueryOptions } from "@/features/departments/api"
+import { departmentOptionsQueryOptions } from "@/features/departments/api"
 import { ncrStatusLabels, ncrTypeLabels } from "@/lib/types/ncr.type"
 import type { NcrStatus, NcrType } from "@/lib/types/ncr.type"
 import { buildOptionsFromLabels, buildSelectOptions } from "@/lib/utils"
@@ -37,7 +37,7 @@ export function NcrsTableFilter() {
 
   const [q, setQ] = useState(search.q ?? "")
 
-  const { data: departments = [] } = useQuery(departmentQueryOptions())
+  const { data: departments = [] } = useQuery(departmentOptionsQueryOptions())
   const departmentOptions: SelectOption[] = [
     { value: "all", label: "Tất cả bộ phận" },
     ...buildSelectOptions(departments),

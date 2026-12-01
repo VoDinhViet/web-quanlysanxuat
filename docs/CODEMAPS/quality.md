@@ -16,7 +16,7 @@ Server fns live in `src/features/<feature>/api/server-functions/<name>.api.ts`; 
 | UI route (URL) | Route file (`src/routes/(authed)/`) | Page component | Loader preloads (options) | Permission gate | Reached from |
 |---|---|---|---|---|---|
 | `/manage/iqc` | `manage_/iqc/index.tsx` | `IqcPage` | iqcStatsQueryOptions, iqcsQueryOptions, supplierOptionsQueryOptions | `iqc:read` | Sidebar "IQC" |
-| `/manage/iqc/$iqcId` | `manage_/iqc_/$iqcId.tsx` | `IqcDetailPage` | departmentQueryOptions, iqcQueryOptions, itemQueryOptions | `iqc:read` | IQC list row |
+| `/manage/iqc/$iqcId` | `manage_/iqc_/$iqcId.tsx` | `IqcDetailPage` | departmentOptionsQueryOptions, iqcQueryOptions, itemQueryOptions | `iqc:read` | IQC list row |
 | `/manage/oqc` | `manage_/oqc/index.tsx` | `OqcPage` | oqcsQueryOptions | `oqc:read` | Sidebar "OQC" |
 | `/manage/oqc/$oqcId` | `manage_/oqc_/$oqcId.tsx` | `OqcDetailPage` | oqcQueryOptions, itemQueryOptions | `oqc:read` | OQC list row; NCR trace card "OQC lại" rows |
 | `/manage/ncrs` | `manage_/ncrs/index.tsx` | `NcrsPage` | ncrsQueryOptions | `ncr:read` | Sidebar "NCR"; LSX list "Tạo LSX từ NCR" (`?status=APPROVED`) |

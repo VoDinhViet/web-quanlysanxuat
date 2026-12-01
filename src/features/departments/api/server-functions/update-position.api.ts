@@ -17,6 +17,8 @@ function resolveUpdatePositionErrorMessage(error: unknown): string {
       return "Không tìm thấy chức vụ."
     case "position.error.code_exists":
       return "Mã chức vụ đã tồn tại."
+    case "position.error.department_change_blocked":
+      return "Chức vụ đang có nhân sự nên không thể chuyển sang phòng ban khác."
     case "auth.error.forbidden":
       return "Bạn không có quyền sửa chức vụ."
     default:

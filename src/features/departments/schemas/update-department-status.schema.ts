@@ -8,7 +8,3 @@ export const updateDepartmentStatusSchema = z.object({
   departmentId: z.uuid(),
   isActive: z.boolean(),
 })
-
-export type UpdateDepartmentStatusSchema = z.input<
-  typeof updateDepartmentStatusSchema
->

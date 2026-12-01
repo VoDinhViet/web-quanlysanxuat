@@ -1,4 +1,4 @@
-<!-- Generated: 2026-11-09 | Files scanned: 62 | Token estimate: ~3600 -->
+<!-- Generated: 2026-12-01 | Files scanned: 62 | Token estimate: ~3600 -->
 # Identity & access codemap (web)
 
 Scope: FE features `auth`, `users`, `roles`, `departments`, `positions` plus the login/session/permission plumbing in `src/lib`. BE twin: `be-quanlysanxuat/docs/CODEMAPS/identity-access.md`. Screens: `docs/ui-flow.md` (its sidebar section is stale for this group, see section 5). Platform view: `architecture.md`.
@@ -8,11 +8,11 @@ Scope: FE features `auth`, `users`, `roles`, `departments`, `positions` plus the
 |---|---|---|---|---|
 | `auth` | Login form, session/profile/permission reads, logout hook, idle-tab watchdog | `LoginPage`, `AuthLayout` | `src/lib/types/login.type.ts`, `session.type.ts`, `permission.type.ts` | `login.schema.ts` (+ `loginSearchSchema` `redirectTo`) |
 | `users` | Staff list/create/update, Excel export, `userOptions` picker for other features | `UsersPage`, `CreateUserPage`, `UpdateUserPage` | `user.type.ts` (`EmployeeStatus` WORKING "Đang làm việc" / RESIGNED "Đã nghỉ việc") | `users-search`, `create-user`, `update-user` |
-| `roles` | Role CRUD + permission catalogue grid | `RolesPage`, `CreateRolePage`, `UpdateRolePage` | `role.type.ts` (`isSystem`), `permission.type.ts` (87 codes) | `create-role`, `update-role`; `constants/permission-blocks.ts` |
+| `roles` | Role CRUD + permission catalogue grid | `RolesPage`, `CreateRolePage`, `UpdateRolePage` | `role.type.ts` (`isSystem`), `permission.type.ts` (87 codes) | `create-role`, `update-role`; `constants/permission-matrix.ts` (block → feature → action) |
 | `departments` | Department list/detail, owns position CRUD (dialogs on the detail page) | `DepartmentsPage`, `DepartmentDetailPage` | `department.type.ts` (`isActive`), `position.type.ts` | `departments-search`, `create/update-department`, `update-department-status`, `create/update-position` |
 | `positions` | api-only: `positionOptionsQueryOptions(departmentId)` for the user form | none | `position.type.ts` | none |
 
-Cross-feature barrels: `users/api` exports `userOptionsQueryOptions`, `useGetUserOptions`, `usersQueryOptions`; `roles/api` exports `rolesQueryOptions`; `departments/api` exports `departmentQueryOptions` (unfiltered options, used by iqc, purchase-requests, users); `auth/api` exports `currentUserQueryOptions`, `currentPermissionsQueryOptions`, `useLogout`.
+Cross-feature barrels: `users/api` exports `userOptionsQueryOptions`, `useGetUserOptions`, `usersQueryOptions`; `roles/api` exports `rolesQueryOptions`; `departments/api` exports `departmentOptionsQueryOptions` (unfiltered options, used by iqc, purchase-requests, users); `auth/api` exports `currentUserQueryOptions`, `currentPermissionsQueryOptions`, `useLogout`.
 
 ## 2. Screens
 Gate = entry in `src/lib/route-permissions.ts` (checked in `(authed)/route.tsx` beforeLoad, see 4b). `bg` = fire-and-forget preload.
@@ -27,7 +27,7 @@ Gate = entry in `src/lib/route-permissions.ts` (checked in `(authed)/route.tsx` 
 | `/manage/roles/create` | `manage_/roles_/create.tsx` | `CreateRolePage` | `permissionCatalogue` | `roles:create` | "Tạo vai trò" |
 | `/manage/roles/$roleId/update` | `manage_/roles_/$roleId.update.tsx` | `UpdateRolePage` | `permissionCatalogue`, `role` | `roles:update` | row icon "Chỉnh sửa" |
 | `/manage/departments` | `manage_/departments/index.tsx` | `DepartmentsPage` | `departments` | `departments:read` | sidebar "Phòng ban" |
-| `/manage/departments/$departmentId` | `manage_/departments_/$departmentId.tsx` | `DepartmentDetailPage` | `departmentDetail` | `departments:read` | row icon "Xem chi tiết" |
+| `/manage/departments/$departmentId` | `manage_/departments_/$departmentId.tsx` | `DepartmentDetailPage` | `department` | `departments:read` | row icon "Xem chi tiết" |
 
 Dialogs, not routes: create/update/delete department (`CreateDepartmentDialog` "Thêm phòng ban", `UpdateDepartmentDialog`, `DeleteDepartmentDialog`) and positions (`CreatePositionDialog` "Thêm chức vụ", update, delete). Delete role: `DeleteRoleDialog` from the row icon "Xóa".
 

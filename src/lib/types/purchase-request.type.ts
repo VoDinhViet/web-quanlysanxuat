@@ -1,4 +1,4 @@
-import type { Department } from "@/lib/types/department.type"
+import type { DepartmentRef } from "@/lib/types/department.type"
 import type { FileResource } from "@/lib/types/file.type"
 import type { Unit } from "@/lib/types/unit.type"
 
@@ -57,7 +57,7 @@ export type PurchaseRequest = {
   status: PurchaseRequestStatus
   note: string | null
   createdAt: string
-  department: Department
+  department: DepartmentRef
   requesterBy: PurchaseRequestUserRef | null
   senderBy: PurchaseRequestUserRef | null
   sentAt: string | null
@@ -129,7 +129,7 @@ export type PurchaseRequestDetail = {
   status: PurchaseRequestStatus
   note: string | null
   createdAt: string
-  department: Department
+  department: DepartmentRef
   requesterBy: PurchaseRequestUserRef | null
   senderBy: PurchaseRequestUserRef | null
   sentAt: string | null

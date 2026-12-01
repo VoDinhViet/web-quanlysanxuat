@@ -22,7 +22,7 @@ Routes under `src/routes/(authed)/manage_/`; each feature folder has a `route.ts
 
 | UI route | Route file | Page | Loader preloads | Permission gate | Reached from |
 |---|---|---|---|---|---|
-| `/manage/purchase-requests` ("Quản lý mua hàng") | `purchase-requests/index.tsx` | PurchaseRequestsPage | purchaseRequestsQueryOptions, departmentQueryOptions | purchase-requests:read | sidebar |
+| `/manage/purchase-requests` ("Quản lý mua hàng") | `purchase-requests/index.tsx` | PurchaseRequestsPage | purchaseRequestsQueryOptions, departmentOptionsQueryOptions | purchase-requests:read | sidebar |
 | `/manage/purchase-requests/create` | `purchase-requests_/create.tsx` | PurchaseRequestCreatePage | none | purchase-requests:create | "Tạo đề xuất mua hàng (Manual)" |
 | `/manage/purchase-requests/$purchaseRequestId` | `purchase-requests_/$purchaseRequestId.tsx` | PurchaseRequestDetailPage | purchase request (+ related notes card) | purchase-requests:read | row "Xem chi tiết" |
 | `/manage/purchase-quotations` ("Báo giá NCC") | `purchase-quotations/index.tsx` | PurchaseQuotationsPage | list only | purchasing:read | sidebar |

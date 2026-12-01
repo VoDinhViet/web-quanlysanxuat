@@ -7,23 +7,23 @@ import type { PermissionCode } from "@/lib/types/permission.type"
 
 const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
 
-export type PermissionCatalogueItem = {
+export type PermissionCatalogueAction = {
   code: PermissionCode
   action: string
   label: string
-  description?: string
+  description?: string | null
 }
 
-export type PermissionCatalogueGroup = {
+/** Mirrors the backend catalogue entry; its `resource` is what the matrix shows as a feature. */
+export type PermissionCatalogueResource = {
   resource: string
-  /** Business block key this resource belongs to, e.g. "warehouse" — the backend already
-   *  orders groups by block, so the matrix only needs to bucket consecutive rows sharing it. */
+  /** Business block key this feature belongs to, e.g. "warehouse" — the backend already
+   *  orders features by block, so the matrix only needs to bucket consecutive features sharing it. */
   block: string
   blockLabel: string
   label: string
-  description?: string
-  codes: PermissionCode[]
-  permissions: PermissionCatalogueItem[]
+  description: string
+  permissions: PermissionCatalogueAction[]
 }
 
 function resolveGetPermissionCatalogueErrorMessage(error: unknown): string {
@@ -41,9 +41,9 @@ function resolveGetPermissionCatalogueErrorMessage(error: unknown): string {
 
 export const getPermissionCatalogue = createServerFn({
   method: "GET",
-}).handler(async (): Promise<PermissionCatalogueGroup[]> => {
+}).handler(async (): Promise<PermissionCatalogueResource[]> => {
   try {
-    const response = await http.get<PermissionCatalogueGroup[]>(
+    const response = await http.get<PermissionCatalogueResource[]>(
       "/api/roles/permissions"
     )
     return response.data
