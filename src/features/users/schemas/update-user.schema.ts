@@ -1,6 +1,9 @@
+import { format, parseISO } from "date-fns"
 import { z } from "zod"
 
 import { imageFieldSchema } from "@/lib/file-field.schema"
+import { vnZone } from "@/lib/time"
+import type { User } from "@/lib/types/user.type"
 import {
   emptyToUndefined,
   emptyToUndefinedIsoDate,
@@ -98,8 +101,8 @@ export const updateUserSchema = z.object({
 export type UpdateUserSchema = z.input<typeof updateUserSchema>
 
 // Only used for withForm's type inference in the update flow's own sections — the real values
-// always come from UpdateUserForm's own `defaultValues` (getUserDefaultValues), so placeholders
-// here are harmless.
+// always come from UpdateUserForm's own `defaultValues` (getUpdateUserDefaultValues), so
+// placeholders here are harmless.
 export const updateUserFormDefaultValues: UpdateUserSchema = {
   userId: "",
   fullName: "",
@@ -115,4 +118,38 @@ export const updateUserFormDefaultValues: UpdateUserSchema = {
   note: "",
   status: "WORKING",
   credential: undefined,
+}
+
+// User → raw form values: nullable fields become "", ISO datetimes become the yyyy-MM-dd
+// strings the date pickers work with. `credential` carries the existing ERP account's id
+// — updateCredentialSchema reads it to allow a blank password (blank = keep the current
+// password); an employee with no account yet gets undefined.
+export function getUpdateUserDefaultValues(user: User): UpdateUserSchema {
+  return {
+    userId: user.id,
+    fullName: user.fullName,
+    gender: user.gender,
+    dateOfBirth: user.dateOfBirth
+      ? format(parseISO(user.dateOfBirth, { in: vnZone }), "yyyy-MM-dd")
+      : "",
+    idNumber: user.idNumber ?? "",
+    phoneNumber: user.phoneNumber ?? "",
+    address: user.address ?? "",
+    avatar: user.avatar,
+    departmentId: user.department.id,
+    positionId: user.position.id,
+    hireDate: format(parseISO(user.hireDate, { in: vnZone }), "yyyy-MM-dd"),
+    note: user.note ?? "",
+    status: user.status,
+    credential: user.credential
+      ? {
+          credentialId: user.credential.id,
+          username: user.credential.username,
+          email: user.credential.email,
+          password: "",
+          roleId: user.credential.role?.id ?? "",
+          credentialEnabled: user.credential.credentialEnabled,
+        }
+      : undefined,
+  }
 }
