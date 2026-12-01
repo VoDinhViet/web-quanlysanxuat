@@ -394,6 +394,8 @@ export type ProductionJobByOperation = {
   operationDueDate: string | null
   operationStatus: ProductionOperationProgressStatus
   operationEvaluation: ProductionOperationEvaluation | null
+  /** Số chi tiết của Job đã sẵn sàng làm ở công đoạn của dòng này. */
+  waitingPartCount: number
 }
 
 /** Mirrors `GET /production-execution/jobs/:productionJobId/reports` — một dòng nhật ký báo cáo sản lượng

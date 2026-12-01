@@ -1,4 +1,4 @@
-<!-- Generated: 2026-11-30 | Files scanned: ~120 | Token estimate: ~5000 -->
+<!-- Generated: 2026-12-01 | Files scanned: ~120 | Token estimate: ~5000 -->
 # Production codemap (web)
 
 Production orders (LSX), production jobs (JOB), shop-floor execution, outsourcing OS-OUT and OS-IN. BE twin: `be-quanlysanxuat/docs/CODEMAPS/production.md` (sections 1 Modules, 2 Routes, 3 State flows, 4 Key rules, 5 Cross-domain links). Screen and button map: `docs/ui-flow.md`. Quality-side screens (OQC request, NCR): `docs/CODEMAPS/quality.md`.
@@ -76,7 +76,7 @@ Server fn file = kebab-case of the fn name + `.api.ts`. BE column is the handler
 | Action / screen trigger | Server fn | Endpoint | Permission | BE line |
 |---|---|---|---|---|
 | Operation tiles on list | `getProductionExecutionOperations` | GET /api/production-execution/operations | production-execution:read | :37 (`getOperations`) |
-| Jobs for chosen operation | `getProductionJobsByOperation` | GET /api/production-execution/jobs | production-execution:read | :52 (`getJobs`) |
+| Jobs for chosen operation (filter `ready=true` keeps Jobs with ready parts; each row has `waitingPartCount`, shown under the JOB code; the sidebar item opens the screen with the busiest tile + `ready`) | `getProductionJobsByOperation` | GET /api/production-execution/jobs | production-execution:read | :52 (`getJobs`) |
 | Job page header | `getProductionExecutionJob` | GET /api/production-execution/jobs/:productionJobId | production-execution:read | :66 (`getJob`) |
 | Job page "parts" tab | `getProductionExecutionJobOperations` | GET /api/production-execution/jobs/:productionJobId/operations | production-execution:read | :86 (`getJobOperations`) |
 | Job page "reports" tab ("Lịch sử báo cáo") | `getJobOperationReports` | GET /api/production-execution/jobs/:productionJobId/reports | production-execution:read | :106 |

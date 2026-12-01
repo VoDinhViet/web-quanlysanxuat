@@ -28,6 +28,8 @@ export const productionExecutionSearchSchema = z.object({
   dueDateFrom: z.iso.date().optional().catch(undefined),
   dueDateTo: z.iso.date().optional().catch(undefined),
   operationId: z.string().trim().min(1).optional().catch(undefined),
+  // `true` = chỉ Job có chi tiết sẵn sàng làm ở công đoạn (BE `ready`); không bật thì bỏ hẳn khỏi URL.
+  ready: z.literal(true).optional().catch(undefined),
   operationSort: z.enum(OPERATION_SORTS).optional().catch(undefined),
 })
 

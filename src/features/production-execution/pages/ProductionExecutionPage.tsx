@@ -1,6 +1,7 @@
 import { useEffect } from "react"
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { maxBy } from "lodash-es"
 
 import { Surface } from "@/components/shared/layouts/Surface"
 import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
@@ -44,7 +45,9 @@ export function ProductionExecutionPage() {
   )
 
   // Chưa chọn công đoạn nào (lần vào đầu, hoặc bộ lọc vừa đổi khiến công đoạn cũ biến mất) → tự
-  // chọn công đoạn đầu tiên ngay khi danh sách về. `replace` để không tạo thêm 1 bước back vô nghĩa.
+  // chọn công đoạn ngay khi danh sách về. `replace` để không tạo thêm 1 bước back vô nghĩa.
+  // Lần vào đầu (URL chưa có `operationId`): ưu tiên công đoạn có nhiều chi tiết sẵn sàng nhất và
+  // bật bộ lọc "Sẵn sàng"; không có chi tiết nào sẵn sàng thì chọn công đoạn đầu tiên như cũ.
   useEffect(() => {
     if (operationsQuery.data === undefined) return
     // "Tất cả công đoạn" là lựa chọn hợp lệ dù không nằm trong danh sách thẻ công đoạn.
@@ -55,11 +58,21 @@ export function ProductionExecutionPage() {
       )
     if (stillValid) return
 
-    const firstOperationId = operationsQuery.data.at(0)?.operationId
-    if (firstOperationId === undefined) return
+    const firstOperation = operationsQuery.data.at(0)
+    if (firstOperation === undefined) return
+
+    const busiestOperation = maxBy(operationsQuery.data, "waitingPartCount")
+    const hasReadyParts =
+      operationId === undefined && (busiestOperation?.waitingPartCount ?? 0) > 0
+    const selectedOperation = hasReadyParts ? busiestOperation : firstOperation
 
     void navigate({
-      search: (prev) => ({ ...prev, operationId: firstOperationId, page: 1 }),
+      search: (prev) => ({
+        ...prev,
+        operationId: selectedOperation?.operationId,
+        ready: hasReadyParts ? true : prev.ready,
+        page: 1,
+      }),
       replace: true,
     })
   }, [operationsQuery.data, operationId, navigate])

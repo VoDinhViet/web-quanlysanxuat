@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge"
 import { formatJobOperationDueDate } from "@/components/shared/composites/JobOperationDueDateCell"
 import { createColumnHelper } from "@tanstack/react-table"
 import { differenceInCalendarDays, format, parseISO } from "date-fns"
@@ -75,8 +76,16 @@ export const productionExecutionJobColumns = columnHelper.columns([
   columnHelper.accessor("jobCode", {
     header: "JOB",
     meta: { headerClassName: "min-w-32" },
-    cell: ({ getValue }) => (
-      <span className="font-mono font-medium text-primary">{getValue()}</span>
+    cell: ({ getValue, row }) => (
+      <div className="flex flex-col">
+        <span className="font-mono font-medium text-primary">{getValue()}</span>
+        {row.original.waitingPartCount > 0 && (
+          <Badge variant="default" className="mt-1">
+            <span className="size-1.5 rounded-full bg-current" />
+            {row.original.waitingPartCount} chi tiết sẵn sàng
+          </Badge>
+        )}
+      </div>
     ),
   }),
   // Chỉ hiện khi xem "Tất cả công đoạn" (ProductionExecutionJobsTable ẩn/hiện qua columnVisibility).

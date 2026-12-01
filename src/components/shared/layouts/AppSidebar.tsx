@@ -1,7 +1,8 @@
 import { useMemo } from "react"
 import { useQuery } from "@tanstack/react-query"
+import { sumBy } from "lodash-es"
 import { Image } from "@unpic/react"
-import { useLocation } from "@tanstack/react-router"
+import { Link, useLocation } from "@tanstack/react-router"
 import {
   BookText,
   Boxes,
@@ -9,6 +10,7 @@ import {
   Building2,
   ClipboardCheck,
   ClipboardList,
+  ChevronRight,
   ClipboardMinus,
   Cog,
   Container,
@@ -38,6 +40,13 @@ import {
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
+import { Badge } from "@/components/ui/badge"
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@/components/ui/hover-card"
+import { Skeleton } from "@/components/ui/skeleton"
 import {
   Sidebar,
   SidebarContent,
@@ -50,8 +59,10 @@ import {
   SidebarMenuItem,
   SidebarMenuLinkButton,
   SidebarRail,
+  useSidebar,
 } from "@/components/ui/sidebar"
 import { currentPermissionsQueryOptions } from "@/features/auth/api"
+import { productionExecutionOperationsQueryOptions } from "@/features/production-execution/api"
 import { pendingApprovalsQueryOptions } from "@/features/reports/api"
 import { canAccessRoute } from "@/lib/route-permissions"
 import { cn } from "@/lib/utils"
@@ -69,6 +80,9 @@ type MenuItem = {
   // Số đếm "cần xử lý" (không phải chờ duyệt) hiện thêm bên trái badge chính — nền primary.
   todoBadgeKey?: keyof PendingApprovals
   todoBadgeLabel?: string
+  // Có chữ này thì số đếm "cần xử lý" hiện thành viên thuốc kèm chữ và chấm nhấp nháy, để nhân viên
+  // thuộc công đoạn nhận ra việc của mình ngay; không set thì vẫn là ô số nhỏ như các menu khác.
+  todoBadgeCaption?: string
 }
 
 type MenuGroup = {
@@ -120,6 +134,7 @@ const menuGroups: MenuGroup[] = [
         href: "/manage/production-execution",
         todoBadgeKey: "productionOperationsWaiting",
         todoBadgeLabel: "chi tiết chờ làm",
+        todoBadgeCaption: "chờ làm",
       },
       {
         label: "Phiếu lãnh vật tư",
@@ -465,6 +480,9 @@ function MenuButton({
     ? (pendingApprovals?.[item.todoBadgeKey] ?? 0)
     : 0
   const hasTodoBadge = todoCount > 0
+  const hasTodoCaption = hasTodoBadge && item.todoBadgeCaption !== undefined
+  const { state: sidebarState } = useSidebar()
+  const hasWaitingPopper = hasTodoCaption && sidebarState !== "collapsed"
   const tooltip = [
     item.label,
     hasBadge && `${badgeCount} chờ duyệt`,
@@ -473,36 +491,64 @@ function MenuButton({
     .filter(Boolean)
     .join(" · ")
 
+  const menuLink = (
+    <SidebarMenuLinkButton
+      to={item.href}
+      tooltip={tooltip}
+      isActive={isActive}
+      className={cn(
+        menuButtonClass,
+        hasBadge && "pr-11",
+        hasBadge && hasTodoBadge && "pr-[4.5rem]",
+        !hasBadge && hasTodoBadge && "pr-11",
+        hasTodoCaption && "pr-24"
+      )}
+    >
+      <Icon />
+      <span className="min-w-0 truncate">{item.label}</span>
+      {hasBadge && <span className="sr-only">, {badgeCount} chờ duyệt</span>}
+      {hasTodoBadge && (
+        <span className="sr-only">
+          , {todoCount} {item.todoBadgeLabel}
+        </span>
+      )}
+    </SidebarMenuLinkButton>
+  )
+
   return (
     <SidebarMenuItem>
-      <SidebarMenuLinkButton
-        to={item.href}
-        tooltip={tooltip}
-        isActive={isActive}
-        className={cn(
-          menuButtonClass,
-          hasBadge && "pr-11",
-          hasBadge && hasTodoBadge && "pr-[4.5rem]",
-          !hasBadge && hasTodoBadge && "pr-11"
-        )}
-      >
-        <Icon />
-        <span className="min-w-0 truncate">{item.label}</span>
-        {hasBadge && <span className="sr-only">, {badgeCount} chờ duyệt</span>}
-        {hasTodoBadge && (
-          <span className="sr-only">
-            , {todoCount} {item.todoBadgeLabel}
-          </span>
-        )}
-      </SidebarMenuLinkButton>
+      {hasWaitingPopper ? (
+        <HoverCard>
+          <HoverCardTrigger render={menuLink} />
+          <HoverCardContent
+            side="right"
+            align="start"
+            sideOffset={10}
+            className="w-64"
+          >
+            <WaitingOperationsCard />
+          </HoverCardContent>
+        </HoverCard>
+      ) : (
+        menuLink
+      )}
       {hasTodoBadge && (
         <SidebarMenuBadge
           className={cn(
             "top-2.5! h-4 min-w-4 bg-primary px-1 text-xs leading-none font-medium text-primary-foreground",
-            hasBadge ? "right-9" : "right-3"
+            hasBadge ? "right-9" : "right-3",
+            hasTodoCaption &&
+              "top-2! h-5 gap-1.5 rounded-full bg-primary px-2 text-primary-foreground shadow-sm"
           )}
         >
+          {hasTodoCaption && (
+            <span aria-hidden className="relative flex size-1.5">
+              <span className="absolute inline-flex size-full rounded-full bg-primary-foreground opacity-75 motion-safe:animate-ping" />
+              <span className="relative inline-flex size-1.5 rounded-full bg-primary-foreground" />
+            </span>
+          )}
           {todoCount > 99 ? "99+" : todoCount}
+          {hasTodoCaption && ` ${item.todoBadgeCaption}`}
         </SidebarMenuBadge>
       )}
       {hasBadge && (
@@ -512,4 +558,92 @@ function MenuButton({
       )}
     </SidebarMenuItem>
   )
+}
+
+// Popper của menu "Thực hiện sản xuất": mỗi công đoạn người dùng được phân công đang có bao nhiêu
+// chi tiết chờ. Chỉ gọi API khi popper mở; dùng chung query với thẻ công đoạn.
+function WaitingOperationsCard() {
+  const {
+    data: operations = [],
+    isPending,
+    isError,
+  } = useQuery(productionExecutionOperationsQueryOptions({}))
+  const waitingOperations = operations.filter(
+    (operation) => operation.waitingPartCount > 0
+  )
+  const totalWaitingPartCount = sumBy(waitingOperations, "waitingPartCount")
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-2.5">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
+          <Cog className="size-4" />
+        </span>
+        <div className="flex min-w-0 flex-col">
+          <p className="text-sm font-medium text-foreground">
+            Việc đang chờ bạn
+          </p>
+          <p className="text-xs text-muted-foreground">
+            {resolveWaitingSummary({
+              isPending,
+              isError,
+              totalWaitingPartCount,
+            })}
+          </p>
+        </div>
+      </div>
+
+      {isPending && <Skeleton className="h-9 w-full" />}
+
+      {waitingOperations.length > 0 && (
+        <>
+          <ul className="flex flex-col gap-1 border-t border-border/60 pt-2">
+            {waitingOperations.map((operation) => (
+              <li key={operation.operationId}>
+                <Link
+                  to="/manage/production-execution"
+                  search={{
+                    page: 1,
+                    limit: 10,
+                    operationId: operation.operationId,
+                    ready: true,
+                  }}
+                  className="group flex items-center gap-2 rounded-md px-2 py-2 text-sm transition-colors hover:bg-muted"
+                >
+                  <span className="min-w-0 flex-1 truncate font-medium text-foreground">
+                    {operation.name}
+                  </span>
+                  <Badge variant="default" className="tabular-nums">
+                    {operation.waitingPartCount} chi tiết
+                  </Badge>
+                  <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-muted-foreground">
+            Bấm một công đoạn để mở danh sách Job có chi tiết sẵn sàng.
+          </p>
+        </>
+      )}
+    </div>
+  )
+}
+
+type WaitingSummaryState = {
+  isPending: boolean
+  isError: boolean
+  totalWaitingPartCount: number
+}
+
+function resolveWaitingSummary({
+  isPending,
+  isError,
+  totalWaitingPartCount,
+}: WaitingSummaryState): string {
+  if (isPending) return "Đang tải..."
+  if (isError) return "Không tải được danh sách công đoạn."
+  if (totalWaitingPartCount === 0) return "Chưa có chi tiết nào sẵn sàng"
+
+  return `${totalWaitingPartCount} chi tiết đã sẵn sàng làm`
 }

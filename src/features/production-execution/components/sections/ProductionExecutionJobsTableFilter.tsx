@@ -1,5 +1,7 @@
 import { useState } from "react"
 import { useNavigate, useSearch } from "@tanstack/react-router"
+import { useQuery } from "@tanstack/react-query"
+import { sumBy } from "lodash-es"
 import { useDebounceCallback } from "usehooks-ts"
 import { RotateCw, Search } from "lucide-react"
 
@@ -15,6 +17,8 @@ import {
 import { Label } from "@/components/ui/label"
 import { ClientCombobox } from "@/components/shared/composites/ClientCombobox"
 import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
+import { productionExecutionOperationsQueryOptions } from "@/features/production-execution/api/options"
+import { ALL_OPERATIONS } from "@/features/production-execution/schemas/production-execution-search.schema"
 import { productionOperationProgressStatusLabels } from "@/lib/types/production-job.type"
 import { buildOptionsFromLabels } from "@/lib/utils"
 import type { ProductionOperationProgressStatus } from "@/lib/types/production-job.type"
@@ -32,6 +36,24 @@ export function ProductionExecutionJobsTableFilter() {
   })
   const navigate = useNavigate({ from: "/manage/production-execution/" })
   const [q, setQ] = useState(search.q ?? "")
+
+  // Cùng query key với thẻ công đoạn nên React Query dùng chung cache, không gọi API thêm.
+  const { data: operations = [] } = useQuery(
+    productionExecutionOperationsQueryOptions({
+      q: search.q,
+      clientId: search.clientId,
+      dueDateFrom: search.dueDateFrom,
+      dueDateTo: search.dueDateTo,
+      operationSort: search.operationSort,
+    })
+  )
+  const waitingPartCount =
+    search.operationId === ALL_OPERATIONS
+      ? sumBy(operations, "waitingPartCount")
+      : (operations.find(
+          (operation) => operation.operationId === search.operationId
+        )?.waitingPartCount ?? 0)
+  const isReadyFilterOn = search.ready === true
 
   const handleSearch = useDebounceCallback((term: string) => {
     const trimmed = term.trim()
@@ -71,6 +93,16 @@ export function ProductionExecutionJobsTableFilter() {
     void navigate({ search: (prev) => ({ ...prev, operationStatus, page: 1 }) })
   }
 
+  const handleReadyToggle = () => {
+    void navigate({
+      search: (prev) => ({
+        ...prev,
+        ready: isReadyFilterOn ? undefined : true,
+        page: 1,
+      }),
+    })
+  }
+
   const resetFilters = () => {
     handleSearch.cancel()
     setQ("")
@@ -82,6 +114,7 @@ export function ProductionExecutionJobsTableFilter() {
           clientId: _clientId,
           dueDateFrom: _dueDateFrom,
           dueDateTo: _dueDateTo,
+          ready: _ready,
           ...rest
         } = prev
         return { ...rest, page: 1 }
@@ -174,15 +207,28 @@ export function ProductionExecutionJobsTableFilter() {
           </div>
         </div>
 
-        <Button
-          type="button"
-          variant="outline"
-          className="text-xs"
-          onClick={resetFilters}
-        >
-          <RotateCw className="size-4" />
-          Làm mới
-        </Button>
+        <div className="flex items-center gap-2">
+          {(waitingPartCount > 0 || isReadyFilterOn) && (
+            <Button
+              type="button"
+              variant={isReadyFilterOn ? "default" : "outline"}
+              aria-pressed={isReadyFilterOn}
+              className="text-xs"
+              onClick={handleReadyToggle}
+            >
+              Sẵn sàng · {waitingPartCount} chi tiết
+            </Button>
+          )}
+          <Button
+            type="button"
+            variant="outline"
+            className="text-xs"
+            onClick={resetFilters}
+          >
+            <RotateCw className="size-4" />
+            Làm mới
+          </Button>
+        </div>
       </div>
     </div>
   )
