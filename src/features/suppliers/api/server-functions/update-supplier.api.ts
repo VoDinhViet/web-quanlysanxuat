@@ -5,7 +5,6 @@ import { updateSupplierSchema } from "@/features/suppliers/schemas/update-suppli
 import { http, logHttpError } from "@/lib/http"
 import type { ApiErrorResponse } from "@/lib/http"
 import { resolveApiFileId, resolveApiFileIds } from "@/lib/file-field.schema"
-import type { Supplier } from "@/lib/types/supplier.type"
 
 type SupplierRepresentativePayload = {
   name: string
@@ -65,15 +64,11 @@ function resolveUpdateSupplierErrorMessage(error: unknown): string {
 
 export const updateSupplier = createServerFn({ method: "POST" })
   .validator(updateSupplierPayloadSchema)
-  .handler(async ({ data }): Promise<Supplier> => {
+  .handler(async ({ data }): Promise<void> => {
     try {
       const { supplierId, ...payload } = data
-      const response = await http.patch<Supplier>(
-        `/api/suppliers/${supplierId}`,
-        payload
-      )
 
-      return response.data
+      await http.patch(`/api/suppliers/${supplierId}`, payload)
     } catch (error) {
       logHttpError(error, "updateSupplier")
 

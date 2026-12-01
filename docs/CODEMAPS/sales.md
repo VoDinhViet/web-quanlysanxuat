@@ -1,4 +1,4 @@
-<!-- Generated: 2026-11-30 | Files scanned: 214 | Token estimate: ~3600 -->
+<!-- Generated: 2026-12-01 | Files scanned: 214 | Token estimate: ~3600 -->
 # Sales codemap (web)
 
 Scope: FE features `orders`, `outbound-orders`, `clients` (+ client-groups call), `countries`. BE twin: `be-quanlysanxuat/docs/CODEMAPS/sales.md`; screens and button labels: `docs/ui-flow.md`. Permission gate source: `src/lib/route-permissions.ts`, enforced once in `src/routes/(authed)/route.tsx` (redirect to `/manage`); in-page `PermissionGate` / `RoutePermissionGate` only hide buttons, BE is the real check.
@@ -40,12 +40,12 @@ Server fn files are `src/features/<feature>/api/server-functions/<name>.api.ts`.
 |---|---|---|---|---|
 | Create form submit | create-client | POST /clients | clients:create | ClientsController.createClient (clients:89) |
 | Row "Xóa" (DeleteClientDialog) | delete-client | DELETE /clients/:clientId | clients:delete | deleteClient (clients:115) |
-| Group select | get-client-groups | GET /client-groups (`limit:100`) | public | ClientGroupsController.getClientGroups (client-groups:21) |
+| Group select | get-client-groups | GET /client-groups (`limit:100`) | signed-in | ClientGroupsController.getClientGroups |
 | Client pickers (orders, DO, products, directs...) | get-client-options | GET /clients/options | clients:read | getClientOptions (clients:54) |
 | Update route loader | get-client | GET /clients/:clientId | clients:read | getClient (clients:66) |
 | List page | get-clients | GET /clients | clients:read | getClients (clients:41) |
 | Update form submit | update-client | PATCH /clients/:clientId | clients:update | updateClient (clients:102) |
-| Country selects (suppliers forms) | get-countries (feature `countries`) | GET /countries | public | CountriesController.getCountries (countries:20) |
+| Country selects (suppliers forms) | get-countries (feature `countries`) | GET /countries | signed-in | CountriesController.getCountries |
 
 ### orders
 | Action / trigger | Server fn | Endpoint | Permission | BE handler |

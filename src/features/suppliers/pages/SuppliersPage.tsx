@@ -39,7 +39,7 @@ export function SuppliersPage() {
           />
         ) : (
           <SuppliersTable
-            rows={suppliersQuery.data.data}
+            suppliers={suppliersQuery.data.data}
             pagination={suppliersQuery.data.pagination}
             isPending={suppliersQuery.isFetching}
           />

@@ -21,7 +21,7 @@ import type { Supplier } from "@/lib/types/supplier.type"
 import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
 
 type SuppliersTableProps = {
-  rows: Supplier[]
+  suppliers: Supplier[]
   pagination: PaginationMeta
   isPending: boolean
 }
@@ -29,12 +29,12 @@ type SuppliersTableProps = {
 // Bảng danh sách nhà cung cấp — tự dựng useReactTable/flexRender thay vì qua một khung DataTable
 // dùng chung, để mỗi trang danh sách tự do tiến hoá riêng.
 export function SuppliersTable({
-  rows,
+  suppliers,
   pagination,
   isPending,
 }: SuppliersTableProps) {
   const table = useTable({
-    data: rows,
+    data: suppliers,
     columns: supplierColumns,
     features: appTableFeatures,
   })
@@ -48,7 +48,7 @@ export function SuppliersTable({
         isPending && "pointer-events-none opacity-50"
       )}
     >
-      {rows.length === 0 ? (
+      {suppliers.length === 0 ? (
         <TableEmpty
           icon={Building2}
           title="Chưa có nhà cung cấp nào"

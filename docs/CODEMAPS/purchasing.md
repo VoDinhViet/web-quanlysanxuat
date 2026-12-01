@@ -1,4 +1,4 @@
-<!-- Generated: 2026-11-30 | Files scanned: 307 | Token estimate: ~4800 -->
+<!-- Generated: 2026-12-01 | Files scanned: 307 | Token estimate: ~4800 -->
 # Purchasing codemap (web)
 
 Scope: FE features `purchase-requests` (PR), `purchase-quotations` (RFQ), `purchase-orders` (PO/DMH), `purchase-ledger`, `payment-requests` (YCTT), `suppliers` (+ supplier-groups call). BE twin: `be-quanlysanxuat/docs/CODEMAPS/purchasing.md` (state flow sections "RFQ -> DMH" and "Payment request"); screens and button labels: `docs/ui-flow.md`. Permission gate source: `src/lib/route-permissions.ts` (enforced once in `src/routes/(authed)/route.tsx`); `PermissionGate` only hides buttons, BE is the real check.
@@ -117,14 +117,15 @@ Server fn: `src/features/<feature>/api/server-functions/<name>.api.ts`. BE: `src
 ### suppliers (+ supplier-groups; perm prefix `suppliers:`)
 | Action / trigger | Server fn | Endpoint | Perm | BE handler |
 |---|---|---|---|---|
-| Create form | create-supplier | POST /suppliers | create | SuppliersController.createSupplier (suppliers:74) |
-| Row "Xóa" (DeleteSupplierDialog) | delete-supplier | DELETE /suppliers/:supplierId | delete | deleteSupplier (suppliers:100) |
-| Group select | get-supplier-groups | GET /supplier-groups | public | SupplierGroupsController.getSupplierGroups (supplier-groups:21) |
-| Stat cards | get-supplier-stats | GET /suppliers/stats | read | getSupplierStats (suppliers:51) |
-| Detail / update loader | get-supplier | GET /suppliers/:supplierId | read | getSupplier (suppliers:61) |
-| List, supplier pickers | get-suppliers | GET /suppliers | read | getSuppliers (suppliers:39) |
+| Create form | create-supplier | POST /suppliers (204, no body) | create | SuppliersController.createSupplier |
+| Row "Xóa" (DeleteSupplierDialog) | delete-supplier | DELETE /suppliers/:supplierId | delete | deleteSupplier |
+| Group select | get-supplier-groups | GET /supplier-groups | signed-in | SupplierGroupsController.getSupplierGroups |
+| Stat cards | get-supplier-stats | GET /suppliers/stats | read | getSupplierStats |
+| Detail / update loader | get-supplier | GET /suppliers/:supplierId | read | getSupplier |
+| List | get-suppliers | GET /suppliers | read | getSuppliers |
+| Supplier dropdowns (`supplierOptionsQueryOptions`, `useGetSupplierOptions`) | get-supplier-options | GET /suppliers/options (first 100 by name, `q` optional; degrades to `[]` on error) | read | getSupplierOptions |
 | List "Xuất Excel" (button in `SuppliersTableFilter`) | export-suppliers | GET /suppliers/export | read | exportSuppliers (suppliers.controller.ts); `E336` over 10.000 rows |
-| Update form | update-supplier | PATCH /suppliers/:supplierId | update | updateSupplier (suppliers:87) |
+| Update form | update-supplier | PATCH /suppliers/:supplierId (204, no body) | update | updateSupplier |
 
 ## 4. UI state flow
 

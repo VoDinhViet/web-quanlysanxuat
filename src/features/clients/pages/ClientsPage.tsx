@@ -35,7 +35,7 @@ export function ClientsPage() {
           />
         ) : (
           <ClientsTable
-            rows={clientsQuery.data.data}
+            clients={clientsQuery.data.data}
             pagination={clientsQuery.data.pagination}
             isPending={clientsQuery.isFetching}
           />

@@ -84,21 +84,21 @@ export const supplierColumns = supplierColumnHelper.columns([
       )
     },
   }),
-  supplierColumnHelper.accessor((row) => row.group?.name ?? "—", {
+  supplierColumnHelper.accessor((supplier) => supplier.group?.name ?? "—", {
     id: "group",
     header: "Nhóm NCC",
     meta: { headerClassName: "min-w-32" },
   }),
-  supplierColumnHelper.accessor((row) => row.taxCode ?? "—", {
+  supplierColumnHelper.accessor((supplier) => supplier.taxCode ?? "—", {
     id: "taxCode",
     header: "Mã số thuế",
     meta: { headerClassName: "min-w-28" },
   }),
   supplierColumnHelper.accessor(
-    (row) => {
-      const primary = row.representatives.find((rep) => rep.isPrimary)
+    (supplier) => {
+      const primary = supplier.representatives.find((rep) => rep.isPrimary)
 
-      return (primary ?? row.representatives.at(0))?.name
+      return (primary ?? supplier.representatives.at(0))?.name
     },
     {
       id: "representative",
@@ -122,7 +122,7 @@ export const supplierColumns = supplierColumnHelper.columns([
       },
     }
   ),
-  supplierColumnHelper.accessor((row) => row.phoneNumber ?? "—", {
+  supplierColumnHelper.accessor((supplier) => supplier.phoneNumber ?? "—", {
     id: "phoneNumber",
     header: "Điện thoại",
     meta: { headerClassName: "min-w-28" },

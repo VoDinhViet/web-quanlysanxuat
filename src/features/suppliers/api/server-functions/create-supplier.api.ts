@@ -5,7 +5,6 @@ import { createSupplierSchema } from "@/features/suppliers/schemas/create-suppli
 import { http, logHttpError } from "@/lib/http"
 import type { ApiErrorResponse } from "@/lib/http"
 import { resolveApiFileId, resolveApiFileIds } from "@/lib/file-field.schema"
-import type { Supplier } from "@/lib/types/supplier.type"
 
 type SupplierRepresentativePayload = {
   name: string
@@ -63,11 +62,9 @@ function resolveCreateSupplierErrorMessage(error: unknown): string {
 
 export const createSupplier = createServerFn({ method: "POST" })
   .validator(createSupplierPayloadSchema)
-  .handler(async ({ data }): Promise<Supplier> => {
+  .handler(async ({ data }): Promise<void> => {
     try {
-      const response = await http.post<Supplier>("/api/suppliers", data)
-
-      return response.data
+      await http.post("/api/suppliers", data)
     } catch (error) {
       logHttpError(error, "createSupplier")
 

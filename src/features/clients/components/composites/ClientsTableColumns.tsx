@@ -45,10 +45,10 @@ export const clientColumns = clientColumnHelper.columns([
     ),
   }),
   clientColumnHelper.accessor(
-    (row) => {
-      const primary = row.contacts.find((contact) => contact.isPrimary)
+    (client) => {
+      const primary = client.contacts.find((contact) => contact.isPrimary)
 
-      return (primary ?? row.contacts.at(0))?.name
+      return (primary ?? client.contacts.at(0))?.name
     },
     {
       id: "primaryContact",
@@ -67,7 +67,7 @@ export const clientColumns = clientColumnHelper.columns([
     meta: { headerClassName: "min-w-44" },
     cell: ({ getValue }) => getValue() ?? "—",
   }),
-  clientColumnHelper.accessor((row) => row.group.name, {
+  clientColumnHelper.accessor((client) => client.group.name, {
     id: "group",
     header: "Nhóm khách hàng",
     meta: { headerClassName: "min-w-32" },

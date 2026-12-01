@@ -21,7 +21,7 @@ import type { Client } from "@/lib/types/client.type"
 import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
 
 type ClientsTableProps = {
-  rows: Client[]
+  clients: Client[]
   pagination: PaginationMeta
   isPending: boolean
 }
@@ -29,12 +29,12 @@ type ClientsTableProps = {
 // Bảng danh sách khách hàng — tự dựng useReactTable/flexRender thay vì qua một khung DataTable
 // dùng chung, để mỗi trang danh sách tự do tiến hoá riêng.
 export function ClientsTable({
-  rows,
+  clients,
   pagination,
   isPending,
 }: ClientsTableProps) {
   const table = useTable({
-    data: rows,
+    data: clients,
     columns: clientColumns,
     features: appTableFeatures,
   })
@@ -48,7 +48,7 @@ export function ClientsTable({
         isPending && "pointer-events-none opacity-50"
       )}
     >
-      {rows.length === 0 ? (
+      {clients.length === 0 ? (
         <TableEmpty
           icon={UserRound}
           title="Chưa có khách hàng nào"
