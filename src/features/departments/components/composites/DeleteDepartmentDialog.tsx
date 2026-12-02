@@ -61,7 +61,7 @@ export function DeleteDepartmentDialog({
           </AlertDialogMedia>
           <AlertDialogTitle>Xóa phòng ban này?</AlertDialogTitle>
           <AlertDialogDescription>
-            {`"${department.name}" (${department.code}) sẽ bị xóa khỏi danh mục phòng ban. Phòng ban đang có chức vụ hoặc nhân sự sẽ không xóa được.`}
+            {`"${department.name}" (${department.code}) sẽ bị xóa khỏi danh mục phòng ban. Phòng ban đang có chức vụ, nhân sự hoặc chứng từ sẽ không xóa được.`}
           </AlertDialogDescription>
         </AlertDialogHeader>
 

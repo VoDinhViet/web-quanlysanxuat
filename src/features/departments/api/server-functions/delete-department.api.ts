@@ -16,7 +16,7 @@ function resolveDeleteDepartmentErrorMessage(error: unknown): string {
     case "department.error.not_found":
       return "Không tìm thấy phòng ban."
     case "department.error.in_use":
-      return "Phòng ban đang có chức vụ hoặc nhân sự, không thể xoá."
+      return "Phòng ban đang có chức vụ, nhân sự hoặc chứng từ, không thể xoá."
     case "auth.error.forbidden":
       return "Bạn không có quyền xoá phòng ban."
     default:
