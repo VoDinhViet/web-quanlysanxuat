@@ -39,6 +39,8 @@ function resolveUpdateDirectErrorMessage(error: unknown): string {
       return "Nhà cung cấp không tồn tại."
     case "auth.error.forbidden":
       return "Bạn không có quyền thực hiện thao tác này."
+    case "item.error.in_use":
+      return "Không đổi được mã hoặc đơn vị tính vì vật tư đã có chứng từ sử dụng."
     default:
       return GENERIC_ERROR_MESSAGE
   }

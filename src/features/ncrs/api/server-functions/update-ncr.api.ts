@@ -22,6 +22,8 @@ function resolveUpdateNcrErrorMessage(error: unknown): string {
       return "Bộ phận đã chọn không tồn tại."
     case "auth.error.forbidden":
       return "Bạn không có quyền sửa NCR."
+    case "ncr.error.rework_operation_invalid":
+      return "Công đoạn sửa chữa không thuộc quy trình của sản phẩm."
     default:
       return GENERIC_ERROR_MESSAGE
   }

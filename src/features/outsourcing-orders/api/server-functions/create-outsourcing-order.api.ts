@@ -27,6 +27,8 @@ function resolveCreateOutsourcingOrderErrorMessage(error: unknown): string {
       return "Bạn không có quyền tạo phiếu gia công ngoài."
     case "common.error.date_before_start":
       return "Ngày hẹn về không được trước ngày gửi."
+    case "outsourcing_order.error.operation_not_outsourced":
+      return "Công đoạn được chọn không phải công đoạn gia công ngoài."
     default:
       return GENERIC_ERROR_MESSAGE
   }

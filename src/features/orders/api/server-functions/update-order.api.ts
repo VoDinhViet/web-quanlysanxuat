@@ -61,6 +61,8 @@ function resolveUpdateOrderErrorMessage(error: unknown): string {
       return "Bạn không có quyền thực hiện thao tác này."
     case "common.error.date_before_start":
       return "Ngày giao hàng không được trước ngày đặt hàng."
+    case "order.error.item_not_finished_good":
+      return "Đơn hàng chỉ nhận thành phẩm. Vui lòng bỏ vật tư khỏi các dòng."
     default:
       return GENERIC_ERROR_MESSAGE
   }

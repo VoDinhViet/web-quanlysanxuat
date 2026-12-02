@@ -38,6 +38,8 @@ function resolveUpdateItemErrorMessage(error: unknown): string {
       return "Khách hàng không tồn tại."
     case "auth.error.forbidden":
       return "Bạn không có quyền thực hiện thao tác này."
+    case "item.error.in_use":
+      return "Không đổi được mã hoặc đơn vị tính vì đã có chứng từ sử dụng."
     default:
       return GENERIC_ERROR_MESSAGE
   }

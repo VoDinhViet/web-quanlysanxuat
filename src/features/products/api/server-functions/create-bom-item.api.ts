@@ -35,6 +35,8 @@ function resolveCreateBomItemErrorMessage(error: unknown): string {
       return "Số lượng phải là số nguyên đối với cấu trúc con."
     case "file.error.not_found":
       return "Ảnh đã tải lên không còn tồn tại, vui lòng tải lại."
+    case "bom_item.error.has_direct_materials":
+      return "Cụm này còn vật tư trực tiếp. Vui lòng xoá vật tư trước khi thêm cụm con."
     default:
       return GENERIC_ERROR_MESSAGE
   }

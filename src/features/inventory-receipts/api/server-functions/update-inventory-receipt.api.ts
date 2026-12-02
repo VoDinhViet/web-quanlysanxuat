@@ -42,6 +42,10 @@ function resolveUpdateInventoryReceiptErrorMessage(error: unknown): string {
       return "Phiếu nhập từ khác không được gắn PO, nhà cung cấp, khách hàng hay Job."
     case "auth.error.forbidden":
       return "Bạn không có quyền sửa phiếu nhập kho này."
+    case "inventory_receipt.error.supplier_mismatch":
+      return "Đơn mua không thuộc nhà cung cấp của phiếu nhập."
+    case "inventory_receipt.error.item_mismatch":
+      return "Vật tư của dòng không khớp vật tư của dòng đơn mua."
     default:
       return GENERIC_ERROR_MESSAGE
   }
