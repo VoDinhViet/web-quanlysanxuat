@@ -40,14 +40,23 @@ async function requestRefresh(refreshToken: string): Promise<void> {
       refreshToken,
     })
   } catch (error) {
-    // 403 = the account is disabled or resigned: terminal. Keeping the cookie would leave the
-    // guard trusting a dead session, so the user is stuck on error pages and `/login` bounces
-    // them back. Not 401: that also means "this request carried an already-rotated refresh
-    // token", a normal race between parallel requests or tabs, and clearing the cookie there
-    // would log out a healthy user. Network/5xx errors may be transient and keep the session.
-    if (axios.isAxiosError(error) && error.response?.status === 403) {
+    // The session is dead and must be dropped, otherwise the guard keeps trusting the cookie and
+    // the user is stuck on error pages while `/login` bounces them back. Two cases:
+    // - 403: the account is disabled or resigned.
+    // - 401 with the cookie still holding the refresh token we just sent: the backend rejects it
+    //   for good (blacklisted, signing key changed). If the cookie already holds a different
+    //   token, a parallel request or tab rotated it first — a normal race, so the healthy session
+    //   stays. Network/5xx errors may be transient and also keep the session.
+    if (axios.isAxiosError(error)) {
+      const status = error.response?.status
       const staleSession = await getAppSession()
-      staleSession.destroy()
+
+      if (
+        status === 403 ||
+        (status === 401 && staleSession.refreshToken === refreshToken)
+      ) {
+        staleSession.destroy()
+      }
     }
     throw error
   }
