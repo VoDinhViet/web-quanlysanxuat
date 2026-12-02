@@ -42,6 +42,8 @@ function resolveCreateOrderErrorMessage(error: unknown): string {
       return "Tài liệu đính kèm không còn tồn tại. Vui lòng tải lên lại."
     case "auth.error.forbidden":
       return "Bạn không có quyền thực hiện thao tác này."
+    case "common.error.date_before_start":
+      return "Ngày giao hàng không được trước ngày đặt hàng."
     default:
       return GENERIC_ERROR_MESSAGE
   }

@@ -30,6 +30,8 @@ function resolveUpdateOutsourcingOrderErrorMessage(error: unknown): string {
       return "Số lượng gửi vượt định mức còn lại của công đoạn. Vui lòng kiểm tra lại số lượng."
     case "auth.error.forbidden":
       return "Bạn không có quyền sửa phiếu gia công ngoài."
+    case "common.error.date_before_start":
+      return "Ngày hẹn về không được trước ngày gửi."
     default:
       return GENERIC_ERROR_MESSAGE
   }

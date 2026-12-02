@@ -20,6 +20,8 @@ function resolveUpdateJobOperationDueDateErrorMessage(error: unknown): string {
       return "Chỉ đặt được hạn khi Job đang sản xuất."
     case "production_job_operation.error.not_found":
       return "Không tìm thấy công đoạn."
+    case "common.error.date_in_past":
+      return "Hạn công đoạn không được ở quá khứ."
     default:
       return GENERIC_ERROR_MESSAGE
   }

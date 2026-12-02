@@ -22,6 +22,8 @@ function resolveUpdateOutboundOrderErrorMessage(error: unknown): string {
       return "Có dòng vượt số lượng có thể giao — kiểm tra lại tồn kho hoặc lệnh xuất khác đang giữ hàng."
     case "auth.error.forbidden":
       return "Bạn không có quyền sửa phiếu giao hàng này."
+    case "common.error.date_in_past":
+      return "Ngày giao không được ở quá khứ."
     default:
       return GENERIC_ERROR_MESSAGE
   }

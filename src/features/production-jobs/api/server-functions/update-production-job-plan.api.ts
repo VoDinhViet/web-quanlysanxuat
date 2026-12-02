@@ -18,6 +18,10 @@ function resolveUpdateProductionJobPlanErrorMessage(error: unknown): string {
       return "Không tìm thấy Job."
     case "production_job.error.invalid_status_transition":
       return "Chỉ lập kế hoạch được khi Job đang sản xuất."
+    case "common.error.date_in_past":
+      return "Hạn công đoạn không được ở quá khứ."
+    case "production_job_operation.error.not_found":
+      return "Không tìm thấy công đoạn trong Job."
     default:
       return GENERIC_ERROR_MESSAGE
   }

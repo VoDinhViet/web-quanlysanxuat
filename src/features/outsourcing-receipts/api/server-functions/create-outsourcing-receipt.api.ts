@@ -28,6 +28,8 @@ function resolveCreateOutsourcingReceiptErrorMessage(error: unknown): string {
       return "Không tìm thấy phiếu OS-OUT nguồn."
     case "auth.error.forbidden":
       return "Bạn không có quyền tạo phiếu nhận gia công ngoài."
+    case "common.error.date_before_start":
+      return "Ngày nhận không được trước ngày gửi của phiếu gia công."
     default:
       return GENERIC_ERROR_MESSAGE
   }

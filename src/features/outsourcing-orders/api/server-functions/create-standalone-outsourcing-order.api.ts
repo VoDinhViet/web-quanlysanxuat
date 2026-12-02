@@ -33,6 +33,8 @@ export function resolveStandaloneOutsourcingOrderErrorMessage(
       return "Phiếu không còn ở trạng thái sửa được. Vui lòng tải lại trang."
     case "auth.error.forbidden":
       return "Bạn không có quyền lập hoặc sửa phiếu gia công ngoài."
+    case "common.error.date_before_start":
+      return "Ngày hẹn về không được trước ngày gửi."
     default:
       return GENERIC_ERROR_MESSAGE
   }

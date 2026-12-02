@@ -20,6 +20,8 @@ function resolveUpdatePurchaseOrderErrorMessage(error: unknown): string {
       return "Đơn mua hàng đã đổi trạng thái. Vui lòng tải lại trang."
     case "purchase_order.error.assigned_user_not_found":
       return "Không tìm thấy người phụ trách."
+    case "common.error.date_in_past":
+      return "Hạn giao dự kiến không được ở quá khứ."
     default:
       return GENERIC_ERROR_MESSAGE
   }
