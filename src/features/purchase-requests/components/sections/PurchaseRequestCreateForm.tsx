@@ -22,7 +22,7 @@ import { useAutoFocusFirstField } from "@/hooks/use-autofocus-first-field"
 import { restoreFormDraft, useFormDraft } from "@/hooks/use-form-draft"
 import { getStepNav } from "@/lib/wizard-steps"
 import { PurchaseRequestCreateHeaderSection } from "@/features/purchase-requests/components/sections/PurchaseRequestCreateHeaderSection"
-import { PurchaseRequestCreateDirectPickerSection } from "@/features/purchase-requests/components/sections/PurchaseRequestCreateDirectPickerSection"
+import { PurchaseRequestCreateSupplyPickerSection } from "@/features/purchase-requests/components/sections/PurchaseRequestCreateSupplyPickerSection"
 import { PurchaseRequestCreateQuantitySection } from "@/features/purchase-requests/components/sections/PurchaseRequestCreateQuantitySection"
 import {
   PurchaseRequestCreateStepsTabs,
@@ -52,7 +52,7 @@ export function PurchaseRequestCreateForm() {
   // -v2: the item shape changed (itemLabel → itemCode/itemName/itemUnit/minStock, for the
   // picker-table redesign) — a v1 key would let restoreFormDraft() write a stale-shaped draft
   // into the form (it doesn't validate against the current schema on restore), showing "—" for
-  // every direct's name. Renaming the key lets old drafts harmlessly expire, same idiom as
+  // every supply's name. Renaming the key lets old drafts harmlessly expire, same idiom as
   // create-purchase-quotation-v2.
   const { draft, saveDraft, clearDraft } =
     useFormDraft<CreatePurchaseRequestSchema>(
@@ -89,7 +89,7 @@ export function PurchaseRequestCreateForm() {
     onSubmit: ({ value }) => create(value).catch(() => undefined),
   })
 
-  const [step, setStep] = useState<PurchaseRequestCreateWizardStep>("directs")
+  const [step, setStep] = useState<PurchaseRequestCreateWizardStep>("supplies")
   const canGoToQuantities =
     useField({ form, name: "items" }).state.value.length > 0
 
@@ -145,8 +145,8 @@ export function PurchaseRequestCreateForm() {
             canGoToQuantities={canGoToQuantities}
           />
 
-          <TabsContent value="directs" className="m-0 outline-none">
-            <PurchaseRequestCreateDirectPickerSection
+          <TabsContent value="supplies" className="m-0 outline-none">
+            <PurchaseRequestCreateSupplyPickerSection
               form={form}
               disabled={isPending}
             />
@@ -212,7 +212,7 @@ export function PurchaseRequestCreateForm() {
                   form.reset()
                   restoreFormDraft(form, defaultValues)
                   clearDraft()
-                  setStep("directs")
+                  setStep("supplies")
                 }}
               >
                 <RotateCcw className="size-4" />

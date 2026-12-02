@@ -94,7 +94,7 @@ export function BomCodeCell({ row }: { row: BomTree }) {
       {/* Badge vật tư */}
       {row.bomItem?.isOffStructure && (
         <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
-          {bomItemTypeLabels.DIRECT}
+          {bomItemTypeLabels.SUPPLY}
         </span>
       )}
     </div>

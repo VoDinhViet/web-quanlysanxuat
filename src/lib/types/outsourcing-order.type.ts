@@ -101,7 +101,7 @@ export type OutsourcingOrder = {
 
 // Mirrors OutsourcingOrderItemResDto (1 dòng của phiếu — mỗi dòng 1 công đoạn/part).
 // `itemCode`/`itemName` là snapshot bắt buộc và là nguồn hiển thị chính; `item`/`unit` chỉ có khi
-// node gửi đi là DIRECT (node COMPONENT không phải một item → null). `plannedQuantity` và
+// node gửi đi là SUPPLY (node COMPONENT không phải một item → null). `plannedQuantity` và
 // `sentByOtherOrdersQuantity` tính lại lúc đọc, dùng để dựng form sửa phiếu nháp (còn được gửi =
 // định mức − đã gửi ở phiếu khác).
 export type OutsourcingOrderItem = {
@@ -167,7 +167,7 @@ export type OutsourcingOrderDetail = {
 export type OutsourceableOperation = {
   productionJobOperationId: string // id gửi lại khi tạo phiếu
   productionJobBomItemId: string // node BOM của Job — gửi lại khi tạo phiếu
-  itemId: string | null // vật tư tham khảo, chỉ khi node là DIRECT; null với node COMPONENT
+  itemId: string | null // vật tư tham khảo, chỉ khi node là SUPPLY; null với node COMPONENT
   job: { id: string; code: string }
   bomItem: { code: string; name: string } // snapshot BOM của Job — gửi lại làm itemCode/itemName
   operation: {
@@ -175,7 +175,7 @@ export type OutsourceableOperation = {
     code: string
     name: string
   }
-  unit: UnitRef | null // chỉ khi node là DIRECT
+  unit: UnitRef | null // chỉ khi node là SUPPLY
   image: FileResource | null // ảnh node BOM của Job
   plannedQuantity: number // SL định mức (theo Job) — đóng băng lúc duyệt LSX
   sentQuantity: number // SL đã gửi (OS-OUT trước, POSTED)

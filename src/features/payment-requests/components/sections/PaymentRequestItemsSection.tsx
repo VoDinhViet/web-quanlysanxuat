@@ -45,12 +45,12 @@ function buildItemColumns(hasQuotation: boolean) {
       header: "Vật tư / Hàng hóa",
       meta: { headerClassName: "min-w-44" },
       cell: ({ row }) => {
-        const { directName, directCode } = row.original
+        const { supplyName, supplyCode } = row.original
         return (
           <div className="space-y-0.5">
-            <p className="font-medium text-foreground">{directName}</p>
+            <p className="font-medium text-foreground">{supplyName}</p>
             <p className="font-mono text-xs text-muted-foreground">
-              {directCode}
+              {supplyCode}
             </p>
           </div>
         )

@@ -14,7 +14,7 @@ const getSupplierOptionsSchema = z.object({
 // a bare `{id, code, name}` array, with no pagination envelope.
 //
 // A failed fetch degrades to an empty option list instead of taking down the
-// page: this dropdown is non-core, and a directs-only role may lack
+// page: this dropdown is non-core, and a supplies-only role may lack
 // `suppliers:read`. Route loaders read it through `query()`, which doesn't
 // catch, so the fallback has to live here.
 export const getSupplierOptions = createServerFn({ method: "GET" })

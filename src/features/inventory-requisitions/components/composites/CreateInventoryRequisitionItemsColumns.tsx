@@ -60,7 +60,7 @@ export function buildCreateInventoryRequisitionItemColumns({
       ),
     }),
     createInventoryRequisitionItemColumnHelper.display({
-      id: "direct",
+      id: "supply",
       header: "Vật tư",
       meta: { headerClassName: "min-w-56" },
       cell: ({ row }) => (

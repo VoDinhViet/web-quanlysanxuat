@@ -6,7 +6,7 @@ import {
 import { cn } from "@/lib/utils"
 
 // 5 statuses need more distinct tones than the 3 semantic ones (success/warning/destructive)
-// can tell apart, so this mirrors OrderBadges' palette (not InventoryDirectStatusBadge's,
+// can tell apart, so this mirrors OrderBadges' palette (not InventorySupplyStatusBadge's,
 // which only has 3 tones to cover). PurchaseLedgerLegend also reads this map, to render the dot
 // on its own without a badge.
 export const purchaseLedgerStatusStyles: Record<

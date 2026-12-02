@@ -18,7 +18,7 @@ import { Pagination } from "@/components/shared/composites/Pagination"
 import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
 import { buildProductionJobItemPickerColumns } from "@/features/production-jobs/components/composites/ProductionJobItemPickerColumns"
 import type { ProductionJobItemPickerRow } from "@/features/production-jobs/components/composites/ProductionJobItemPickerColumns"
-import { directsQueryOptions } from "@/features/directs/api"
+import { suppliesQueryOptions } from "@/features/supplies/api"
 
 // Dialog table, not a page: 6 rows keeps the dialog short; no page-size selector (Pagination hides
 // it when `onPageSizeChange` is omitted).
@@ -48,7 +48,7 @@ export function ProductionJobItemPickerTable({
   const [debouncedQ] = useDebounceValue(q, 300)
 
   const query = useQuery({
-    ...directsQueryOptions({
+    ...suppliesQueryOptions({
       page,
       limit: PAGE_SIZE,
       q: debouncedQ.trim() || undefined,

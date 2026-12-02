@@ -21,13 +21,13 @@ type BomItemDetailTabItem = {
 
 const bomItemDetailTabItems: BomItemDetailTabItem[] = [
   { value: "info", label: "Thông tin chung", icon: LayersMinimalistic },
-  { value: "directs", label: "Vật tư", icon: Box },
+  { value: "supplies", label: "Vật tư", icon: Box },
   { value: "operations", label: "Công đoạn", icon: ClipboardList },
 ]
 
 type BomItemDetailTabsProps = {
   // Tab "Vật tư" khoá khi hạng mục còn cấu trúc con (COMPONENT) bên dưới — chỉ cấp cuối cùng mới
-  // gắn được vật tư trực tiếp, xem canAddDirects ở BomItemDetailScreen.
+  // gắn được vật tư trực tiếp, xem canAddSupplies ở BomItemDetailScreen.
   lockedTabs?: BomItemDetailTab[]
   lockedHint?: string
 }

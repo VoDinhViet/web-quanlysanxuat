@@ -21,32 +21,32 @@ export const itemIssueColumns = col.columns([
     },
   }),
   col.display({
-    id: "direct",
+    id: "supply",
     header: "Vật tư",
     meta: { headerClassName: "min-w-64" },
     cell: ({ row }) => {
-      const direct = row.original
-      const imageUrl = direct.image
-        ? typeof direct.image === "string"
-          ? resolveFileUrl(direct.image)
-          : resolveFileUrl(direct.image.url)
+      const supply = row.original
+      const imageUrl = supply.image
+        ? typeof supply.image === "string"
+          ? resolveFileUrl(supply.image)
+          : resolveFileUrl(supply.image.url)
         : null
 
       return (
         <div className="flex min-w-0 items-center gap-3 py-1">
           <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40">
             {imageUrl ? (
-              <ZoomableImage src={imageUrl} alt={direct.name} />
+              <ZoomableImage src={imageUrl} alt={supply.name} />
             ) : (
               <Gallery className="size-4 text-muted-foreground/50" />
             )}
           </div>
           <div className="min-w-0">
             <p className="truncate text-xs font-medium text-foreground">
-              {direct.name}
+              {supply.name}
             </p>
             <p className="truncate font-mono text-xs text-muted-foreground">
-              {direct.code}
+              {supply.code}
             </p>
           </div>
         </div>

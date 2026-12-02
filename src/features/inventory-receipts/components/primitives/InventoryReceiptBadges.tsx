@@ -73,13 +73,13 @@ type ItemTypeBadgeStyle = {
   icon: ComponentType<IconProps>
 }
 
-// Màu/icon copy nguyên từ ProductBadges.tsx (DIRECT/FG type badges) để đồng nhất toàn app cho cùng 1
+// Màu/icon copy nguyên từ ProductBadges.tsx (SUPPLY/FG type badges) để đồng nhất toàn app cho cùng 1
 // khái niệm.
 export const inventoryReceiptItemTypeStyles: Record<
   InventoryReceiptItemType,
   ItemTypeBadgeStyle
 > = {
-  DIRECT: { badge: "bg-info/10 text-info", icon: Bolt },
+  SUPPLY: { badge: "bg-info/10 text-info", icon: Bolt },
   FG: { badge: "bg-primary/10 text-primary", icon: Box },
 }
 
@@ -88,14 +88,14 @@ type InventoryReceiptItemTypeBadgeProps = {
   className?: string
 }
 
-// Phân biệt phiếu nhập vật tư (DIRECT) hay thành phẩm (FG) theo `stockKind` — trục khác với `assetType`
+// Phân biệt phiếu nhập vật tư (SUPPLY) hay thành phẩm (FG) theo `stockKind` — trục khác với `assetType`
 // ("Vật tư công ty"/"Vật tư khách hàng" = ai sở hữu, không phải loại hàng gì).
 export function InventoryReceiptItemTypeBadge({
   stockKind,
   className,
 }: InventoryReceiptItemTypeBadgeProps) {
   const itemType =
-    stockKind === ReceiptStockKind.FINISHED_GOODS ? "FG" : "DIRECT"
+    stockKind === ReceiptStockKind.FINISHED_GOODS ? "FG" : "SUPPLY"
   const { badge, icon: Icon } = inventoryReceiptItemTypeStyles[itemType]
 
   return (

@@ -16,10 +16,10 @@ import {
 } from "@/components/ui/tooltip"
 import { NumericCellInput } from "@/components/shared/primitives/NumericCellInput"
 import { PurchaseRequestItemImageCell } from "@/components/shared/primitives/PurchaseRequestItemImageCell"
-import type { Direct } from "@/lib/types/direct.type"
+import type { Supply } from "@/lib/types/supply.type"
 
 export type PurchaseRequestItemDraft = {
-  direct: Direct
+  supply: Supply
   quantity: number | undefined
 }
 
@@ -51,34 +51,34 @@ export function CreatePurchaseRequestItemsDetailsTable({
           </TableRow>
         </TableHeader>
         <TableBody>
-          {items.map(({ direct, quantity }) => (
+          {items.map(({ supply, quantity }) => (
             <TableRow
-              key={direct.id}
+              key={supply.id}
               className="h-14 bg-card hover:bg-muted/25"
             >
               <TableCell className="text-center">
                 <PurchaseRequestItemImageCell
-                  image={direct.image}
-                  name={direct.name}
+                  image={supply.image}
+                  name={supply.name}
                 />
               </TableCell>
               <TableCell>
                 <p className="text-xs font-medium text-foreground">
-                  {direct.name}
+                  {supply.name}
                 </p>
                 <p className="font-mono text-xs text-muted-foreground">
-                  {direct.code}
+                  {supply.code}
                 </p>
               </TableCell>
               <TableCell className="text-xs text-muted-foreground">
-                {direct.unit.name}
+                {supply.unit.name}
               </TableCell>
               <TableCell>
                 <NumericCellInput
                   value={quantity}
                   min={0.001}
                   disabled={disabled}
-                  onValueChange={(value) => onQuantityChange(direct.id, value)}
+                  onValueChange={(value) => onQuantityChange(supply.id, value)}
                 />
               </TableCell>
               <TableCell>
@@ -89,10 +89,10 @@ export function CreatePurchaseRequestItemsDetailsTable({
                         type="button"
                         variant="outline"
                         size="icon-sm"
-                        aria-label={`Bỏ chọn ${direct.name}`}
+                        aria-label={`Bỏ chọn ${supply.name}`}
                         className="border-destructive/30 text-destructive hover:border-destructive/50 hover:bg-destructive/10 hover:text-destructive"
                         disabled={disabled}
-                        onClick={() => onRemove(direct.id)}
+                        onClick={() => onRemove(supply.id)}
                       >
                         <TrashBinTrash className="size-3.5" />
                       </Button>

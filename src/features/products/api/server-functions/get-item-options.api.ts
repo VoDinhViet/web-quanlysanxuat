@@ -5,11 +5,11 @@ import { http, logHttpError } from "@/lib/http"
 import type { ItemRef } from "@/lib/types/item.type"
 import { optional } from "@/lib/zod-transforms"
 
-// `type` also accepts "DIRECT" here (unlike ItemType, which is FG-only) — dùng bởi các picker
-// FG/DIRECT khác nhau (đơn hàng, phiếu nhập kho), không phải BOM.
+// `type` also accepts "SUPPLY" here (unlike ItemType, which is FG-only) — dùng bởi các picker
+// FG/SUPPLY khác nhau (đơn hàng, phiếu nhập kho), không phải BOM.
 const getItemOptionsSchema = z.object({
   q: optional(z.string().trim()),
-  type: z.enum(["FG", "DIRECT"]).optional(),
+  type: z.enum(["FG", "SUPPLY"]).optional(),
 })
 
 // Purpose-built dropdown endpoint (GET /api/items/options), distinct from

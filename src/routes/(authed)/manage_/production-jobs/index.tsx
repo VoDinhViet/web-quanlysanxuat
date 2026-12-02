@@ -13,7 +13,7 @@ import { customersQueryOptions } from "@/features/customers/api"
 
 export const Route = createFileRoute("/(authed)/manage_/production-jobs/")({
   validateSearch: productionJobsSearchSchema,
-  // No loaderDeps: see directs.tsx for why — a filter/pagination navigation must
+  // No loaderDeps: see supplies.tsx for why — a filter/pagination navigation must
   // not create a new route match, which would re-trigger this loader and blank
   // the outlet. The list itself is read client-side in
   // ProductionJobsPage via useQuery instead.

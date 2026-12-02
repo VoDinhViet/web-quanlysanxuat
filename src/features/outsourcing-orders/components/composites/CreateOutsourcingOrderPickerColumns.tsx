@@ -26,7 +26,7 @@ type BuildCreateOutsourcingOrderPickerColumnsArgs = {
 }
 
 // Own useReactTable columns, independent of the shared DataTable — same reasoning as
-// PurchaseRequestCreateDirectPickerColumns.tsx (the repo's other checkbox-column picker). A row
+// PurchaseRequestCreateSupplyPickerColumns.tsx (the repo's other checkbox-column picker). A row
 // đã gửi đủ định mức hoặc khác công đoạn đang chọn (`isRowLocked`) không chọn được, bất kể prop `disabled`.
 export function buildCreateOutsourcingOrderPickerColumns({
   pickedOperationIds,

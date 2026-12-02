@@ -45,7 +45,7 @@ function resolveUploadFileErrorMessage(
     return GENERIC_ERROR_MESSAGE
   }
 
-  const noun = type === "DIRECT_DOCUMENT" ? "tài liệu" : "ảnh"
+  const noun = type === "SUPPLY_DOCUMENT" ? "tài liệu" : "ảnh"
 
   switch (error.response?.data.errorCode) {
     case "upload.error.file_empty":

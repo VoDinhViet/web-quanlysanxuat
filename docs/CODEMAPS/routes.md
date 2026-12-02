@@ -75,7 +75,7 @@ All 125 files under `src/routes/`. Tree shape and guard flow: `architecture.md`.
 | `/manage/finished-goods-issues` | `finished-goods-issues/index.tsx` | FinishedGoodsIssuesPage | inventory-issues | inventoryIssues (SALES) | inventory:read |
 | `/manage/inventory-issues` | `inventory-issues/index.tsx` | InventoryIssuesPage | inventory-issues | inventoryIssues | inventory:read |
 | `/manage/inventory-issues/$issueId` | `inventory-issues_/$issueId.tsx` | InventoryIssueDetailPage | inventory-issues | inventoryIssue | inventory:read |
-| `/manage/inventory-directs` | `inventory-directs/index.tsx` | InventoryDirectsPage | inventory-directs | directInventory, supplierOptions | inventory:read |
+| `/manage/inventory-supplies` | `inventory-supplies/index.tsx` | InventorySuppliesPage | inventory-supplies | supplyInventory, supplierOptions | inventory:read |
 | `/manage/inventory-products` | `inventory-products/index.tsx` | InventoryProductsPage | inventory-products | inventoryProducts | inventory:read |
 | `/manage/inventory-products/$itemId` | `inventory-products_/$itemId.tsx` | InventoryProductDetailPage | inventory-products | itemInventory, item | inventory:read |
 
@@ -116,10 +116,10 @@ All 125 files under `src/routes/`. Tree shape and guard flow: `architecture.md`.
 | `/manage/products/$productId` | `products_/$productId.tsx` | ProductDetailPage | products | item, unitOptions | items:read |
 | `/manage/products/$productId/bom/$bomItemId` | `products_/$productId_/bom/$bomItemId.tsx` | BomItemDetailPage | products | bomItemOperations, itemBom, item, unitOptions | items:read |
 | `/manage/products/create` | `products_/create/index.tsx` | CreateProductPage | products | unitOptions | items:create |
-| `/manage/directs` | `directs/index.tsx` | DirectsPage | directs | directs, customers | items:read |
-| `/manage/directs/$directId/update` | `directs_/$directId.update.tsx` | UpdateDirectPage | directs | direct, supplierOptions, unitOptions | items:update |
-| `/manage/directs/create` | `directs_/create/index.tsx` | CreateDirectPage | directs | supplierOptions, unitOptions | items:create |
-| `/manage/directs/import` | `directs_/import/index.tsx` | ImportDirectsPage | directs | - | items:create |
+| `/manage/supplies` | `supplies/index.tsx` | SuppliesPage | supplies | supplies, customers | items:read |
+| `/manage/supplies/$supplyId/update` | `supplies_/$supplyId.update.tsx` | UpdateSupplyPage | supplies | supply, supplierOptions, unitOptions | items:update |
+| `/manage/supplies/create` | `supplies_/create/index.tsx` | CreateSupplyPage | supplies | supplierOptions, unitOptions | items:create |
+| `/manage/supplies/import` | `supplies_/import/index.tsx` | ImportSuppliesPage | supplies | - | items:create |
 
 ### Danh mục (second sidebar group, settings)
 | URL | File | Page | Feature | Preloads | Gate |

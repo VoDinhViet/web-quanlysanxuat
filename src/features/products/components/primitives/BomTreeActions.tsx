@@ -31,11 +31,11 @@ import { bomItemTypeLabels } from "@/lib/types/bom-item.type"
 import type { BomItem } from "@/lib/types/bom-item.type"
 
 const partLabel = bomItemTypeLabels.COMPONENT
-const extraLabel = bomItemTypeLabels.DIRECT
+const extraLabel = bomItemTypeLabels.SUPPLY
 
 // Chỉ còn tạo COMPONENT (con hoặc cùng cấp trong cây) và xoá — Sửa hạng mục
 // giờ mở ở trang BomItemDetailPage (Xem chi tiết), không còn dialog Sửa riêng
-// ở bảng cây nữa; vật tư (DIRECT) cũng không tạo được từ bảng cây, chỉ tạo
+// ở bảng cây nữa; vật tư (SUPPLY) cũng không tạo được từ bảng cây, chỉ tạo
 // qua tab Vật tư trong trang chi tiết.
 export type BomTableActions = {
   onCreate: (options: BomCreateOptions) => void
@@ -146,7 +146,7 @@ export function CreateActionsMenu({
   )
 }
 
-// Xoá — chỉ hợp lệ cho node COMPONENT/DIRECT thật (dòng Cấp 0 không xoá
+// Xoá — chỉ hợp lệ cho node COMPONENT/SUPPLY thật (dòng Cấp 0 không xoá
 // qua đây, xem ProductBomTableColumns.tsx).
 export function DeletePartAction({
   bomItem,
@@ -181,7 +181,7 @@ export function DeletePartAction({
 }
 
 // Xoá một dòng vật tư trực tiếp — cũng là một node `bom_items` (`row.bomItem`), dùng chung hộp thoại xác nhận với Part.
-export function DeleteDirectAction({
+export function DeleteSupplyAction({
   row,
   actions,
 }: {
@@ -213,23 +213,23 @@ export function DeleteDirectAction({
   )
 }
 
-// "Chỉnh sửa vật tư" — mở trang UpdateDirectPage cho dòng vật tư trực tiếp ngoài cấu trúc.
-export function EditDirectAction({ row }: { row: BomTree }) {
-  const directId = row.bomItem?.itemId
-  if (!directId) {
+// "Chỉnh sửa vật tư" — mở trang UpdateSupplyPage cho dòng vật tư trực tiếp ngoài cấu trúc.
+export function EditSupplyAction({ row }: { row: BomTree }) {
+  const supplyId = row.bomItem?.itemId
+  if (!supplyId) {
     return null
   }
 
   const label = "Chỉnh sửa vật tư"
 
   return (
-    <RoutePermissionGate route="/manage/directs/$directId/update">
+    <RoutePermissionGate route="/manage/supplies/$supplyId/update">
       <Tooltip>
         <TooltipTrigger
           render={
             <LinkButton
-              to="/manage/directs/$directId/update"
-              params={{ directId }}
+              to="/manage/supplies/$supplyId/update"
+              params={{ supplyId }}
               variant="outline"
               size="icon-sm"
               aria-label={label}

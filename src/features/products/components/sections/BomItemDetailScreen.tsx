@@ -9,7 +9,7 @@ import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
 import { BomItemDetailHeader } from "@/features/products/components/layouts/BomItemDetailHeader"
 import { BomItemDetailSidebar } from "@/features/products/components/layouts/BomItemDetailSidebar"
 import { BomItemInfoTab } from "@/features/products/components/sections/BomItemInfoTab"
-import { BomItemDirectsTable } from "@/features/products/components/composites/BomItemDirectsTable"
+import { BomItemSuppliesTable } from "@/features/products/components/composites/BomItemSuppliesTable"
 import { ProductOperationsPanel } from "@/features/products/components/composites/ProductOperationsPanel"
 import { DeleteBomItemDialog } from "@/features/products/components/composites/DeleteBomItemDialog"
 import { useProductBom } from "@/features/products/hooks/use-product-bom"
@@ -71,15 +71,15 @@ export function BomItemDetailScreen({
 
   // Một lượt qua `nodes` thay vì find/filter/some riêng lẻ — cùng gom cha, đếm vật tư con trực
   // tiếp (chỉ cần số đếm cho sidebar — danh sách thật giờ đọc qua query riêng, phân trang ở BE,
-  // xem BomItemDirectsTable.tsx), và "còn cấu trúc con COMPONENT bên dưới" (quyết định
+  // xem BomItemSuppliesTable.tsx), và "còn cấu trúc con COMPONENT bên dưới" (quyết định
   // `hasChildPart`: vật tư thêm ở tab Vật tư là vật tư ngoài cấu trúc).
   let parent: BomItem | null = null
-  let directsCount = 0
+  let suppliesCount = 0
   let hasChildPart = false
   for (const node of nodes) {
     if (node.id === bomItem.parentId) parent = node
     if (node.parentId === bomItem.id) {
-      if (node.type === "DIRECT") directsCount += 1
+      if (node.type === "SUPPLY") suppliesCount += 1
       else hasChildPart = true
     }
   }
@@ -169,9 +169,9 @@ export function BomItemDetailScreen({
                   />
                 </TabsContent>
 
-                <TabsContent value="directs" className="m-0 outline-none">
+                <TabsContent value="supplies" className="m-0 outline-none">
                   <div className="px-4 py-5 sm:px-5">
-                    <BomItemDirectsTable
+                    <BomItemSuppliesTable
                       productId={product.id}
                       bomItem={bomItem}
                       hasChildPart={hasChildPart}
@@ -199,7 +199,7 @@ export function BomItemDetailScreen({
                     product={product}
                     bomItem={bomItem}
                     parent={parent}
-                    directsCount={directsCount}
+                    suppliesCount={suppliesCount}
                     operationsCount={operations.length}
                   />
                 </aside>

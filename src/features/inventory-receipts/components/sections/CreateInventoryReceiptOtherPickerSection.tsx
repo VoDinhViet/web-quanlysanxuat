@@ -18,7 +18,7 @@ import {
 import { Label } from "@/components/ui/label"
 import { Pagination } from "@/components/shared/composites/Pagination"
 import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { directsQueryOptions } from "@/features/directs/api"
+import { suppliesQueryOptions } from "@/features/supplies/api"
 import { buildCreateInventoryReceiptReturnPickerColumns } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptReturnPickerColumns"
 import { createInventoryReceiptOtherFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-other.schema"
 import { withForm } from "@/hooks/use-app-form"
@@ -30,13 +30,13 @@ import type { InventoryReceiptPickerItem } from "@/features/inventory-receipts/c
 import type { PageSize } from "@/components/shared/composites/Pagination"
 
 function buildPickedReturnItem(
-  direct: InventoryReceiptPickerItem
+  supply: InventoryReceiptPickerItem
 ): InventoryReceiptItemFormValue {
   return {
     ...inventoryReceiptItemDefaultValue,
-    itemId: direct.id,
-    itemLabel: `${direct.code} — ${direct.name}`,
-    itemUnit: direct.unit.name,
+    itemId: supply.id,
+    itemLabel: `${supply.code} — ${supply.name}`,
+    itemUnit: supply.unit.name,
   }
 }
 
@@ -54,8 +54,8 @@ export const CreateInventoryReceiptOtherPickerSection = withForm({
     const itemsField = useField({ form, name: "items" })
     const items = itemsField.state.value
 
-    const directsQuery = useQuery({
-      ...directsQueryOptions({
+    const suppliesQuery = useQuery({
+      ...suppliesQueryOptions({
         page,
         limit: pageSize,
         q: debouncedQ.trim() || undefined,
@@ -66,22 +66,22 @@ export const CreateInventoryReceiptOtherPickerSection = withForm({
     })
 
     const toggleRow = useCallback(
-      (direct: InventoryReceiptPickerItem) => {
-        const index = items.findIndex((item) => item.itemId === direct.id)
+      (supply: InventoryReceiptPickerItem) => {
+        const index = items.findIndex((item) => item.itemId === supply.id)
         if (index >= 0) {
           itemsField.removeValue(index)
         } else {
-          itemsField.pushValue(buildPickedReturnItem(direct))
+          itemsField.pushValue(buildPickedReturnItem(supply))
         }
       },
       [items, itemsField]
     )
 
     const rows = useMemo(
-      () => directsQuery.data?.data ?? [],
-      [directsQuery.data]
+      () => suppliesQuery.data?.data ?? [],
+      [suppliesQuery.data]
     )
-    const pagination = directsQuery.data?.pagination
+    const pagination = suppliesQuery.data?.pagination
     const pickedIds = useMemo(
       () => new Set(items.map((item) => item.itemId)),
       [items]
@@ -189,7 +189,7 @@ export const CreateInventoryReceiptOtherPickerSection = withForm({
                     <TableEmpty
                       colSpan={columns.length}
                       title={
-                        directsQuery.isPending
+                        suppliesQuery.isPending
                           ? "Đang tải..."
                           : "Không tìm thấy vật tư nào"
                       }

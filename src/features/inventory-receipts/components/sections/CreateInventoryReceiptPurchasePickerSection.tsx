@@ -33,7 +33,7 @@ import type { PageSize } from "@/components/shared/composites/Pagination"
 
 // Bước ① của wizard — tick chọn một hay nhiều PO cùng NCC, đã ORDERED và còn hàng chưa nhận đủ
 // (`hasRemainingReceipt: true`, xem purchase-orders-search.schema.ts). Hỗ trợ tìm theo mã PO
-// hoặc theo tên/mã vật tư trong PO (`directKeyword`). Sau khi chọn PO đầu tiên, PO của NCC khác bị
+// hoặc theo tên/mã vật tư trong PO (`supplyKeyword`). Sau khi chọn PO đầu tiên, PO của NCC khác bị
 // khóa; `lockedSupplierId` lấy từ PO đã fetch ở form cha vì PO đã chọn có thể nằm ở trang khác.
 export const CreateInventoryReceiptPurchasePickerSection = withForm({
   defaultValues: createInventoryReceiptPurchaseFormDefaultValues,
@@ -43,8 +43,8 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
     const [pageSize, setPageSize] = useState<PageSize>(10)
     const [q, setQ] = useState("")
     const [debouncedQ] = useDebounceValue(q, 300)
-    const [directKeyword, setDirectKeyword] = useState("")
-    const [debouncedDirectKeyword] = useDebounceValue(directKeyword, 300)
+    const [supplyKeyword, setSupplyKeyword] = useState("")
+    const [debouncedSupplyKeyword] = useDebounceValue(supplyKeyword, 300)
     // PO đang mở dialog "xem nhanh" — một id thay vì boolean mỗi hàng, để chỉ mở được 1 lúc.
     const [peekPurchaseOrderId, setPeekPurchaseOrderId] = useState<
       string | null
@@ -82,7 +82,7 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
         page,
         limit: pageSize,
         q: debouncedQ.trim() || undefined,
-        directKeyword: debouncedDirectKeyword.trim() || undefined,
+        supplyKeyword: debouncedSupplyKeyword.trim() || undefined,
         hasRemainingReceipt: true,
       }),
       placeholderData: keepPreviousData,
@@ -90,11 +90,11 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
 
     // Trim giống hệt query bên trên: gõ toàn khoảng trắng không lọc gì, nên cũng không hiện
     // nút "Xóa tìm kiếm" lẫn empty state "không tìm thấy".
-    const hasFilter = Boolean(q.trim() || directKeyword.trim())
+    const hasFilter = Boolean(q.trim() || supplyKeyword.trim())
 
     const handleResetSearch = () => {
       setQ("")
-      setDirectKeyword("")
+      setSupplyKeyword("")
       setPage(1)
     }
 
@@ -145,20 +145,20 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
 
           <div className="w-full max-w-xs space-y-1.5">
             <Label
-              htmlFor="receipt-purchase-direct-search"
+              htmlFor="receipt-purchase-supply-search"
               className="text-xs font-medium text-muted-foreground"
             >
               Vật tư
             </Label>
             <div className="relative">
               <Input
-                id="receipt-purchase-direct-search"
+                id="receipt-purchase-supply-search"
                 className="pr-9 text-xs placeholder:text-muted-foreground/75"
                 placeholder="Tìm theo tên hoặc mã vật tư..."
-                value={directKeyword}
+                value={supplyKeyword}
                 disabled={disabled}
                 onChange={(event) => {
-                  setDirectKeyword(event.target.value)
+                  setSupplyKeyword(event.target.value)
                   setPage(1)
                 }}
               />

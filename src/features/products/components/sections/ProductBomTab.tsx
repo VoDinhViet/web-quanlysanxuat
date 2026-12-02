@@ -4,7 +4,7 @@ import type { ReactNode } from "react"
 
 import { Button } from "@/components/ui/button"
 import { TableQueryLoading } from "@/components/shared/primitives/TableQueryLoading"
-import { CreateDirectDialog } from "@/features/products/components/composites/CreateDirectDialog"
+import { CreateSupplyDialog } from "@/features/products/components/composites/CreateSupplyDialog"
 import { CreateComponentItemDialog } from "@/features/products/components/composites/CreateComponentItemDialog"
 import { DeleteBomItemDialog } from "@/features/products/components/composites/DeleteBomItemDialog"
 import { ProductBomTable } from "@/features/products/components/composites/ProductBomTable"
@@ -32,7 +32,7 @@ function BomTabMessage({ children }: { children: ReactNode }) {
 }
 
 export function ProductBomTab({ product }: ProductBomTabProps) {
-  // Chỉ có đúng 1 dialog tạo còn lại (tạo COMPONENT từ bảng cây) — vật tư (DIRECT) và
+  // Chỉ có đúng 1 dialog tạo còn lại (tạo COMPONENT từ bảng cây) — vật tư (SUPPLY) và
   // sửa hạng mục giờ mở ở trang riêng (BomItemDetailPage), không còn dialog. `createOptions`
   // chỉ có nghĩa khi dialog đang mở — tách riêng khỏi `isCreateOpen` thay vì gộp "đóng"/"tạo ở
   // gốc" vào cùng một sentinel `undefined`/`null`, cùng khuôn với `deletingBomItem` bên dưới.
@@ -128,7 +128,7 @@ export function ProductBomTab({ product }: ProductBomTabProps) {
         isSaving={bom.isSaving}
       />
 
-      <CreateDirectDialog
+      <CreateSupplyDialog
         open={extraOwner !== undefined}
         onOpenChange={(open) => {
           if (!open) setExtraOwner(undefined)

@@ -24,7 +24,7 @@ export type BomCreateOptions = {
 export type TreeGuideType = "vertical" | "blank" | "tee" | "corner"
 
 // Một node hiển thị trong cây BOM — node Cấp 0 (đầu bảng) và node
-// COMPONENT/DIRECT thật dùng chung shape này để bảng chỉ còn một đường
+// COMPONENT/SUPPLY thật dùng chung shape này để bảng chỉ còn một đường
 // render.
 export type BomTree = {
   id: string
@@ -63,7 +63,7 @@ function formatBomPath(path: number[]): string {
 }
 
 // "0.V1", "0.1.V2" cho vật tư trực tiếp ngoài cấu trúc
-function formatDirectPath(path: number[], index: number): string {
+function formatSupplyPath(path: number[], index: number): string {
   return ["0", ...path, `V${index}`].join(".")
 }
 
@@ -128,12 +128,12 @@ function mapPart(
   }
 }
 
-// Chuyển node DIRECT (Vật tư ngoài cấu trúc) thành node cây BomTree
+// Chuyển node SUPPLY (Vật tư ngoài cấu trúc) thành node cây BomTree
 // STT: `<STT cha>.V<n>`, ví dụ 0.V1, 0.V2
-function mapDirect(node: BomItem, index: number): BomTree {
+function mapSupply(node: BomItem, index: number): BomTree {
   return {
     id: node.id,
-    path: formatDirectPath(node.path, index),
+    path: formatSupplyPath(node.path, index),
     code: node.code,
     name: node.name,
     revision: null,
@@ -208,21 +208,21 @@ export function buildBomTree(
   nodes: BomItem[],
   rootOperations: ProductOperation[]
 ): BomTree[] {
-  // 1. Chỉ giữ node COMPONENT (Part) và DIRECT ngoài cấu trúc (isOffStructure)
+  // 1. Chỉ giữ node COMPONENT (Part) và SUPPLY ngoài cấu trúc (isOffStructure)
   const treeNodes = nodes.filter(
-    (node) => node.isOffStructure || node.type !== "DIRECT"
+    (node) => node.isOffStructure || node.type !== "SUPPLY"
   )
 
   const labelByBomItemId = new Map<string, string>()
-  const directCountByParent = new Map<string | null, number>()
+  const supplyCountByParent = new Map<string | null, number>()
   const nodeMap = new Map<string, BomItem>(nodes.map((node) => [node.id, node]))
 
-  // 2. Chuyển đổi từng node con sang BomTree (Part hoặc Direct)
+  // 2. Chuyển đổi từng node con sang BomTree (Part hoặc Supply)
   const childNodes = treeNodes.map((node) => {
     if (node.isOffStructure) {
-      const index = (directCountByParent.get(node.parentId) ?? 0) + 1
-      directCountByParent.set(node.parentId, index)
-      return mapDirect(node, index)
+      const index = (supplyCountByParent.get(node.parentId) ?? 0) + 1
+      supplyCountByParent.set(node.parentId, index)
+      return mapSupply(node, index)
     }
 
     labelByBomItemId.set(node.id, `${formatBomPath(node.path)} · ${node.name}`)

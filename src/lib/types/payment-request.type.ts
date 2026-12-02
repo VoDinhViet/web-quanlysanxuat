@@ -74,12 +74,12 @@ export type PaymentRequest = {
   createdAt: string
 }
 
-/** One direct line inside a payment request — read back from the source PO's items, not
+/** One supply line inside a payment request — read back from the source PO's items, not
  *  stored on `payment_requests` itself. Mirrors `PaymentRequestItemResDto`. */
 export type PaymentRequestItem = {
   id: string
-  directCode: string
-  directName: string
+  supplyCode: string
+  supplyName: string
   unit: string
   orderedQty: number
   receivedQty: number

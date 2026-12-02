@@ -18,16 +18,16 @@ Entry point for tracing the web app (TanStack Start). A codemap is a map; the co
 | `system-flow.md` | cross-stack chains with UI button, server fn, endpoint, service, tables, status change, blocking error codes; section 7 lists disagreements between BE codemap, code, FE and `ui-flow.md` |
 | `sales.md` | orders (SO), outbound-orders (DO), customers (+customer-groups), countries |
 | `purchasing.md` | purchase-requests, purchase-quotations (RFQ), purchase-orders (DMH), purchase-ledger, payment-requests, suppliers (+supplier-groups) |
-| `inventory.md` | inventory-receipts, inventory-issues, inventory-requisitions, inventory-adjustments (no UI), inventory-products, inventory-directs, supplier-returns |
-| `product-structure.md` | products (BOM/routing screens), directs, units, operations; item-units has no UI |
+| `inventory.md` | inventory-receipts, inventory-issues, inventory-requisitions, inventory-adjustments (no UI), inventory-products, inventory-supplies, supplier-returns |
+| `product-structure.md` | products (BOM/routing screens), supplies, units, operations; item-units has no UI |
 | `production.md` | production-orders (LSX), production-jobs (JOB), production-execution, outsourcing-orders, outsourcing-receipts |
 | `quality.md` | iqc, oqc, ncrs (OQC Fail -> Sort -> NCR -> secondary LSX -> re-OQC from the UI side) |
 | `identity-access.md` | auth/session, users, roles, departments, positions, permission model in the UI |
 | `integration.md` | reports (dashboard), file upload/download path, `/api/v1/integration/*` (external only, no FE caller), Ask bubble (ai-platform embed) |
 
 ## Naming traps
-- FE feature folders differ from BE domains: BE `items` is FE `products` (type FG) and `directs` (type DIRECT); `production-jobs` server fns also call `production-execution`; `auth` calls BE `auth` and `users`; `departments` calls `departments` and `positions`.
-- FE `getItemIssues` / `ItemIssue` is rolled-up DIRECT requirements per item, not `inventory-issues`.
+- FE feature folders differ from BE domains: BE `items` is FE `products` (type FG) and `supplies` (type SUPPLY); `production-jobs` server fns also call `production-execution`; `auth` calls BE `auth` and `users`; `departments` calls `departments` and `positions`.
+- FE `getItemIssues` / `ItemIssue` is rolled-up SUPPLY requirements per item, not `inventory-issues`.
 - Route folders ending `_` (`orders_/$orderId`) escape layout nesting; URLs drop the `(authed)` / `manage_` group syntax.
 - BE `file:line` in the FE codemaps is the handler method line. BE codemaps use their own per-file convention (handler line, decorator line, service line); each file states which.
 

@@ -3,14 +3,14 @@ import type { appTableFeatures } from "@/lib/table-features"
 
 import { Checkbox } from "@/components/ui/checkbox"
 import { ItemImageCell } from "@/components/shared/primitives/ItemImageCell"
-import type { Direct } from "@/lib/types/direct.type"
+import type { Supply } from "@/lib/types/supply.type"
 import type { FileResource } from "@/lib/types/file.type"
 
 const quantityFormatter = new Intl.NumberFormat("vi-VN")
 
-// Dòng của bảng chọn: vật tư (`Direct`) hoặc thành phẩm (`ProductInventoryItem`) đều đủ các field này.
+// Dòng của bảng chọn: vật tư (`Supply`) hoặc thành phẩm (`ProductInventoryItem`) đều đủ các field này.
 export type InventoryReceiptPickerItem = Pick<
-  Direct,
+  Supply,
   "id" | "code" | "name" | "unit" | "onHand"
 > & { image: Pick<FileResource, "url"> | null }
 
@@ -28,7 +28,7 @@ export type BuildCreateInventoryReceiptReturnPickerColumnsArgs = {
   onToggleAll: (checked: boolean) => void
 }
 
-// Own useReactTable columns, cùng khuôn PurchaseRequestCreateDirectPickerColumns.tsx — không có
+// Own useReactTable columns, cùng khuôn PurchaseRequestCreateSupplyPickerColumns.tsx — không có
 // cột "Định mức tồn"/"Khách hàng" như bản đó vì bảng này đã lọc sẵn theo đúng 1 khách hàng
 // (customerId chọn ở bước ①), lặp lại cột đó là thừa.
 export function buildCreateInventoryReceiptReturnPickerColumns({
@@ -74,7 +74,7 @@ export function buildCreateInventoryReceiptReturnPickerColumns({
       ),
     }),
     inventoryReceiptReturnPickerColumnHelper.display({
-      id: "direct",
+      id: "supply",
       header: itemHeader,
       meta: { headerClassName: "min-w-56" },
       cell: ({ row }) => (

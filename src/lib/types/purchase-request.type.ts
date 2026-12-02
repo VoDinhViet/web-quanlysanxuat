@@ -3,7 +3,7 @@ import type { FileResource } from "@/lib/types/file.type"
 import type { UnitRef } from "@/lib/types/unit.type"
 
 /** Mirrors the backend's `purchase_requests.status` column. `DRAFT → PENDING_APPROVAL` (send) →
- *  `APPROVED`/`REJECTED` (approve/reject). `REJECTED` is a dead end with no direct route back to
+ *  `APPROVED`/`REJECTED` (approve/reject). `REJECTED` is a dead end with no way back to
  *  `DRAFT` — editing or deleting a line (`PATCH`/`DELETE .../items/:id`) is the only way out,
  *  which flips it to `DRAFT` as a side effect (see `docs/domains/purchase-requests.md` ở repo
  *  backend). */
@@ -78,9 +78,9 @@ export type PurchaseRequestProductionJobRef = {
 }
 
 /** Mirrors the backend's OrderItemRefResDto nested in a purchase request line —
- *  `purchase_request_items` always points at an DIRECT in practice, but the column itself references
+ *  `purchase_request_items` always points at an SUPPLY in practice, but the column itself references
  *  the shared `items` table. The DTO also carries `image` — omitted here since this feature never
- *  renders an item's image (same narrowing idiom as `item.type.ts`'s DIRECT-only field omission). */
+ *  renders an item's image (same narrowing idiom as `item.type.ts`'s SUPPLY-only field omission). */
 export type PurchaseRequestItemRef = {
   id: string
   code: string

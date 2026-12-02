@@ -10,7 +10,7 @@ Server fns: `src/features/<feature>/api/server-functions/<name>.api.ts`; query f
 | inventory-issues | Issue (PXK) list and detail, post/cancel; material list excludes SALES (`excludeIssueType`), finished-goods list pinned to SALES | InventoryIssuesPage, FinishedGoodsIssuesPage, InventoryIssueDetailPage | `inventory-issue.type.ts`: DRAFT "Nháp", POSTED "Đã xuất kho", CANCELLED "Đã huỷ"; type PRODUCTION/SALES/RETURN | search only |
 | inventory-requisitions | Material requisition ("Phiếu lãnh vật tư") with approval | InventoryRequisitionsPage, InventoryRequisitionDetailPage, InventoryRequisitionCreatePage | `inventory-requisition.type.ts`: DRAFT "Nháp", PENDING_APPROVAL "Chờ duyệt", APPROVED "Đã duyệt", ISSUED "Đã xuất", REJECTED "Từ chối", CANCELLED "Đã hủy"; type PRODUCTION/OTHER | create, reject, search |
 | inventory-products | Finished-goods stock list, per-item detail, ledger tab | InventoryProductsPage, InventoryProductDetailPage | `inventory-product.type.ts`, `product-ledger.type.ts` (movement labels derived on FE, e.g. "Nhập từ sản xuất", "Giao hàng (DO)", "Đảo bút toán (huỷ phiếu)") | search, detail-search |
-| inventory-directs | Material (DIRECT) stock list | InventoryDirectsPage | `inventory-direct.type.ts`: NORMAL "Bình thường", WARNING "Cảnh báo", SHORTAGE "Thiếu" (computed from available vs minStock) | search |
+| inventory-supplies | Material (SUPPLY) stock list | InventorySuppliesPage | `inventory-supply.type.ts`: NORMAL "Bình thường", WARNING "Cảnh báo", SHORTAGE "Thiếu" (computed from available vs minStock) | search |
 | supplier-returns | Return-to-supplier list/detail, post, edit reason | SupplierReturnsPage, SupplierReturnDetailPage | `supplier-return.type.ts`: DRAFT "Chờ xuất", POSTED "Đã xuất", CANCELLED "Đã huỷ" | post, update, search |
 
 ## 2. Screens
@@ -32,7 +32,7 @@ Permission gate = entry in `src/lib/route-permissions.ts` (checked in `(authed)`
 | /manage/inventory-requisitions/create?type=PRODUCTION\|OTHER&productionJobId= | inventory-requisitions_/create.tsx | InventoryRequisitionCreatePage | none | inventory-requisitions:create | list "+ Lãnh từ LSX" / "+ Lãnh khác"; Job BOM tab (production-jobs/ProductionJobBomTab.tsx) |
 | /manage/inventory-products | inventory-products/index.tsx | InventoryProductsPage | inventoryProductsQueryOptions | inventory:read | Sidebar "Tồn kho thành phẩm" |
 | /manage/inventory-products/$itemId | inventory-products_/$itemId.tsx | InventoryProductDetailPage | itemInventoryQueryOptions, itemQueryOptions (products) | inventory:read (comment: read-only viewer must reach it) | list row |
-| /manage/inventory-directs | inventory-directs/index.tsx | InventoryDirectsPage | directInventoryQueryOptions, supplierOptionsQueryOptions | inventory:read | Sidebar "Tồn kho vật tư" |
+| /manage/inventory-supplies | inventory-supplies/index.tsx | InventorySuppliesPage | supplyInventoryQueryOptions, supplierOptionsQueryOptions | inventory:read | Sidebar "Tồn kho vật tư" |
 | /manage/supplier-returns | supplier-returns/index.tsx | SupplierReturnsPage | supplierReturnsQueryOptions, supplierOptionsQueryOptions | inventory:read | Sidebar "Trả NCC" |
 | /manage/supplier-returns/$supplierReturnId | supplier-returns_/$supplierReturnId.tsx | SupplierReturnDetailPage | itemQueryOptions, supplierReturnQueryOptions, supplierQueryOptions | inventory:read | list row; IQC detail (iqc/IqcDetailActions.tsx link) |
 
@@ -85,17 +85,17 @@ Server functions take `stockKind` and call `/api/inventory-receipts` (MATERIAL, 
 | Detail "In" / "Xuất" > PDF (`PdfExportActions`) | export-supplier-return-pdf | GET /supplier-returns/:supplierReturnId/export-pdf | inventory:read | exportSupplierReturnPdf |
 | Detail return-reason field (toast "Đã cập nhật lý do trả hàng") | updateSupplierReturn | PATCH /supplier-returns/:supplierReturnId | inventory:update | updateSupplierReturn (:64) |
 | Detail "Xác nhận xuất" (DRAFT; FE gate inventory:update; optional note + attachments) | postSupplierReturn | POST /supplier-returns/:supplierReturnId/post | inventory:update | postSupplierReturn (:82) |
-### inventory-products and inventory-directs
+### inventory-products and inventory-supplies
 | Action / trigger | Server fn | Endpoint | Permission | BE Controller.method (file:line) |
 |---|---|---|---|---|
 | FG stock list (loader) | getProductInventory | GET /inventory-products | inventory:read | getInventoryProducts (src/api/inventory-products/inventory-products.controller.ts:28) |
 | FG detail stat tiles (loader) | getItemInventory | GET /inventory-products | inventory:read | getInventoryProducts (:28), same route as above, filtered by item |
 | Detail "ledger" tab | getProductLedger | GET /inventory-products/:itemId/ledger | inventory:read | getProductLedger (:42) |
-| Material stock list (loader) | getDirectInventory | GET /inventory-directs | inventory:read | getInventoryDirects (src/api/inventory-directs/inventory-directs.controller.ts:39) |
-| Material stock list "Xuất Excel" (button in `InventoryDirectsTableFilter`; same `asOfDate` end-of-day transform as the list) | exportInventoryDirects | GET /inventory-directs/export | inventory:read | exportInventoryDirects (src/api/inventory-directs/inventory-directs.controller.ts); `E336` over 10.000 rows |
-| Material list > eye button or "Đã giữ X" link opens `HeldRequisitionsDialog` ("Chi tiết số lượng đã giữ"; filters and paging are local state, item numbers come from the list row) | getHeldRequisitions | GET /inventory-directs/:itemId/held-requisitions | inventory:read | getHeldRequisitions (:55) |
-| "Nhập tồn" dialog > template card "Tải về" (`InventoryImportDialog`, gate inventory:import) | downloadInventoryImportTemplate | GET /inventory-directs/import-template | inventory:import | downloadImportTemplate (:51) |
-| Same dialog > "Nhập tồn kho" (drop / pick / Ctrl+V a .xlsx; file parsed in the server fn, blank "Tồn thực tế" rows skipped) | importInventoryFile | POST /inventory-directs/import | inventory:import | importStock (:62); invalidates inventory-directs + inventory-requisitions |
+| Material stock list (loader) | getSupplyInventory | GET /inventory-supplies | inventory:read | getInventorySupplies (src/api/inventory-supplies/inventory-supplies.controller.ts:39) |
+| Material stock list "Xuất Excel" (button in `InventorySuppliesTableFilter`; same `asOfDate` end-of-day transform as the list) | exportInventorySupplies | GET /inventory-supplies/export | inventory:read | exportInventorySupplies (src/api/inventory-supplies/inventory-supplies.controller.ts); `E336` over 10.000 rows |
+| Material list > eye button or "Đã giữ X" link opens `HeldRequisitionsDialog` ("Chi tiết số lượng đã giữ"; filters and paging are local state, item numbers come from the list row) | getHeldRequisitions | GET /inventory-supplies/:itemId/held-requisitions | inventory:read | getHeldRequisitions (:55) |
+| "Nhập tồn" dialog > template card "Tải về" (`InventoryImportDialog`, gate inventory:import) | downloadInventoryImportTemplate | GET /inventory-supplies/import-template | inventory:import | downloadImportTemplate (:51) |
+| Same dialog > "Nhập tồn kho" (drop / pick / Ctrl+V a .xlsx; file parsed in the server fn, blank "Tồn thực tế" rows skipped) | importInventoryFile | POST /inventory-supplies/import | inventory:import | importStock (:62); invalidates inventory-supplies + inventory-requisitions |
 
 Rows above: 31 (30 distinct BE routes).
 
@@ -122,11 +122,11 @@ Stock screens are read-only (no actions).
 - inventory-adjustments (7 routes: list, detail, create, patch, delete, post, cancel): no UI at all. The orphan FE folder `features/inventory-adjustments/` was removed on 2026-11-30.
 - inventory-issues POST/PATCH/DELETE (3): no server fn. PXK are created by the BE on requisition approve or DO approve (DRAFT SALES issue; PATCH/DELETE blocked E319); the UI only lists, views, posts and cancels them.
 - inventory-requisitions POST :id/cancel (1): no server fn or button; a requisition becomes CANCELLED only through its PXK cancel.
-- GET /inventory/balances and /inventory/transactions (2): no FE caller. FE stock screens use /inventory-products and /inventory-directs instead.
+- GET /inventory/balances and /inventory/transactions (2): no FE caller. FE stock screens use /inventory-products and /inventory-supplies instead.
 Other quirks:
 - `getProductInventory` (list) and `getItemInventory` (detail) hit the same `GET /inventory-products`; they differ only in filters and query key (`["inventory-products","list"|"detail"]`).
 - Receipt create route is only `create-receipt?lane=po|return|other` (default `po`); there is no `/create`. POs are picked inside the PO-lane wizard (not from the PO detail page): step 1 ticks one or more POs of one supplier (other suppliers' rows are disabled), steps 2 and 3 list the lines of all of them with a PO column. A receipt has no header PO: the list and detail read `purchaseOrders[]` (`PurchaseOrderLinks`) and each detail line carries its own `purchaseOrder`; the update form shows the PO codes read-only and edits lines within them. Draft key `create-inventory-receipt-purchase-v5`. Receipt date (PH-215): every create/update header and the PO wizard step 3 (`DateField`, default today) accept only today-7..today via `getReceiptDateRange()` (`constants/receipt-date.ts`, VN time) passed as `minDate`/`maxDate` to `DatePicker`/`DateField`; the schemas refine the same range, a restored wizard draft resets its date to today, and BE `E335` shows the same message.
-- `ui-flow.md` stale items: `/manage/inventory-issues/$issueId` exists; stock-materials URL is `/manage/inventory-directs` ("Tồn kho vật tư"); requisition create is deep-linked from the Job BOM tab ("Lãnh vật tư cho Job").
+- `ui-flow.md` stale items: `/manage/inventory-issues/$issueId` exists; stock-materials URL is `/manage/inventory-supplies` ("Tồn kho vật tư"); requisition create is deep-linked from the Job BOM tab ("Lãnh vật tư cho Job").
 - Print: receipt export works; issue, requisition and supplier-return have no print button (the disabled placeholders were removed).
 - Supplier return reason edit has no PermissionGate in `SupplierReturnReasonField.tsx`; the BE enforces inventory:update. Unverified: whether the field is read-only after POSTED.
 - Sidebar badge counts (`inventoryRequisitions`, `inventoryReceiptsToPost`, `inventoryIssuesToPost`) come from the reports/integration domain; origin endpoint unverified here.

@@ -15,9 +15,9 @@ import {
 } from "@/features/products/components/primitives/BomTableCells"
 import {
   CreateActionsMenu,
-  DeleteDirectAction,
+  DeleteSupplyAction,
   DeletePartAction,
-  EditDirectAction,
+  EditSupplyAction,
   ViewDetailAction,
 } from "@/features/products/components/primitives/BomTreeActions"
 import type { BomTableActions } from "@/features/products/components/primitives/BomTreeActions"
@@ -148,8 +148,8 @@ export function createBomColumns(
             )}
             {bomRow.bomItem?.isOffStructure ? (
               <>
-                <EditDirectAction row={bomRow} />
-                <DeleteDirectAction row={bomRow} actions={actions} />
+                <EditSupplyAction row={bomRow} />
+                <DeleteSupplyAction row={bomRow} actions={actions} />
               </>
             ) : (
               <>

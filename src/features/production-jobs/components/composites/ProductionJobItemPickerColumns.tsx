@@ -8,7 +8,7 @@ import { resolveFileUrl } from "@/lib/file-url"
 import type { FileResource } from "@/lib/types/file.type"
 import type { UnitRef } from "@/lib/types/unit.type"
 
-// Shape a DIRECT `Direct` row satisfies — the picker for items added to a Job.
+// Shape a SUPPLY `Supply` row satisfies — the picker for items added to a Job.
 export type ProductionJobItemPickerRow = {
   id: string
   code: string

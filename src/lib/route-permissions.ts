@@ -52,7 +52,7 @@ const routePermissions: Record<ManageRoutePath, PermissionCode | null> = {
   "/manage/inventory-issues": "inventory:read",
   "/manage/inventory-issues/$issueId": "inventory:read",
 
-  "/manage/inventory-directs": "inventory:read",
+  "/manage/inventory-supplies": "inventory:read",
   "/manage/inventory-products": "inventory:read",
   // Guarded on `inventory:read`, not a write permission: a read-only viewer should reach this
   // screen. It has no write actions of its own — editing stays on the Products feature.
@@ -71,10 +71,10 @@ const routePermissions: Record<ManageRoutePath, PermissionCode | null> = {
   "/manage/iqc": "iqc:read",
   "/manage/iqc/$iqcId": "iqc:read",
 
-  "/manage/directs": "items:read",
-  "/manage/directs/create": "items:create",
-  "/manage/directs/import": "items:create",
-  "/manage/directs/$directId/update": "items:update",
+  "/manage/supplies": "items:read",
+  "/manage/supplies/create": "items:create",
+  "/manage/supplies/import": "items:create",
+  "/manage/supplies/$supplyId/update": "items:update",
 
   "/manage/operations": "operations:read",
   "/manage/operations/$operationId": "operations:read",

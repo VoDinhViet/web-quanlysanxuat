@@ -167,7 +167,7 @@ export type InventoryRequisitionLine = {
  *  moment a requisition is approved (`DRAFT`, kho `post` sau đó mới trừ tồn). Shown as plain
  *  text on `InventoryRequisitionInfoCard`; `InventoryRequisitionDetailActions` also links out to
  *  `/manage/inventory-issues` filtered by this `code` — no detail route for `inventory-issues`
- *  on the frontend yet, so that's a list filter, not a direct link. */
+ *  on the frontend yet, so that's a list filter, not a link to one document. */
 export type InventoryRequisitionIssueRef = {
   id: string
   code: string

@@ -8,7 +8,7 @@ import type { PaymentTerm } from "@/lib/types/payment-term.type"
 import type { UnitRef } from "@/lib/types/unit.type"
 
 // Mirrors the backend's OrderStatus exactly. DRAFT → PENDING_CONFIRMATION (submit) →
-// AWAITING_PRODUCTION (director approve only, never a direct PATCH) → IN_PROGRESS →
+// AWAITING_PRODUCTION (director approve only, never a plain PATCH) → IN_PROGRESS →
 // COMPLETED/CANCELLED. A reject sends PENDING_CONFIRMATION to REJECTED; editing a REJECTED
 // order without changing `status` reverts it to DRAFT, or it can be resubmitted straight to
 // PENDING_CONFIRMATION without editing anything.

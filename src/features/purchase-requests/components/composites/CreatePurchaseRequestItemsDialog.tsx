@@ -25,7 +25,7 @@ import {
 } from "@/features/purchase-requests/components/composites/CreatePurchaseRequestItemsStepsTabs"
 import type { CreatePurchaseRequestItemsStep } from "@/features/purchase-requests/components/composites/CreatePurchaseRequestItemsStepsTabs"
 import { getStepNav } from "@/lib/wizard-steps"
-import type { Direct } from "@/lib/types/direct.type"
+import type { Supply } from "@/lib/types/supply.type"
 import type { PurchaseRequestDetail } from "@/lib/types/purchase-request.type"
 
 type CreatePurchaseRequestItemsDialogProps = {
@@ -50,7 +50,7 @@ export function CreatePurchaseRequestItemsDialog({
         data: {
           purchaseRequestId: purchaseRequest.id,
           items: drafts.map((draft) => ({
-            itemId: draft.direct.id,
+            itemId: draft.supply.id,
             quantity: draft.quantity ?? 0,
           })),
         },
@@ -117,13 +117,13 @@ function CreatePurchaseRequestItemsWizard({
     step
   )
 
-  const toggleRow = useCallback((direct: Direct) => {
+  const toggleRow = useCallback((supply: Supply) => {
     setPicked((prev) => {
       const next = new Map(prev)
-      if (next.has(direct.id)) {
-        next.delete(direct.id)
+      if (next.has(supply.id)) {
+        next.delete(supply.id)
       } else {
-        next.set(direct.id, { direct, quantity: 1 })
+        next.set(supply.id, { supply, quantity: 1 })
       }
       return next
     })

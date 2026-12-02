@@ -15,11 +15,11 @@ import {
 } from "@/components/ui/table"
 import { Pagination } from "@/components/shared/composites/Pagination"
 import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { directsQueryOptions } from "@/features/directs/api"
+import { suppliesQueryOptions } from "@/features/supplies/api"
 import { PurchaseRequestItemImageCell } from "@/components/shared/primitives/PurchaseRequestItemImageCell"
 import { ItemStatus } from "@/lib/types/item.type"
 import { cn } from "@/lib/utils"
-import type { Direct } from "@/lib/types/direct.type"
+import type { Supply } from "@/lib/types/supply.type"
 
 const PAGE_SIZE = 6
 
@@ -27,7 +27,7 @@ type CreatePurchaseRequestItemsPickerProps = {
   pickedIds: Set<string>
   existingItemIds: Set<string>
   disabled: boolean
-  onToggleRow: (direct: Direct) => void
+  onToggleRow: (supply: Supply) => void
 }
 
 // Vật tư chọn thêm: tìm theo mã/tên, chỉ vật tư đang sử dụng; vật tư đã có trong phiếu bị khoá
@@ -42,8 +42,8 @@ export function CreatePurchaseRequestItemsPicker({
   const [q, setQ] = useState("")
   const [debouncedQ] = useDebounceValue(q, 300)
 
-  const directsQuery = useQuery({
-    ...directsQueryOptions({
+  const suppliesQuery = useQuery({
+    ...suppliesQueryOptions({
       page,
       limit: PAGE_SIZE,
       q: debouncedQ.trim() || undefined,
@@ -52,8 +52,8 @@ export function CreatePurchaseRequestItemsPicker({
     placeholderData: keepPreviousData,
   })
 
-  const rows = directsQuery.data?.data ?? []
-  const pagination = directsQuery.data?.pagination
+  const rows = suppliesQuery.data?.data ?? []
+  const pagination = suppliesQuery.data?.pagination
 
   return (
     <div className="flex flex-col gap-3">
@@ -90,7 +90,7 @@ export function CreatePurchaseRequestItemsPicker({
                   <TableEmpty
                     colSpan={5}
                     title={
-                      directsQuery.isPending
+                      suppliesQuery.isPending
                         ? "Đang tải..."
                         : "Không tìm thấy vật tư nào"
                     }
@@ -98,13 +98,13 @@ export function CreatePurchaseRequestItemsPicker({
                 </TableCell>
               </TableRow>
             ) : (
-              rows.map((direct) => {
-                const isExisting = existingItemIds.has(direct.id)
-                const isPicked = pickedIds.has(direct.id)
+              rows.map((supply) => {
+                const isExisting = existingItemIds.has(supply.id)
+                const isPicked = pickedIds.has(supply.id)
 
                 return (
                   <TableRow
-                    key={direct.id}
+                    key={supply.id}
                     className={cn(
                       "h-14 bg-card hover:bg-muted/25",
                       isPicked && "bg-primary/5",
@@ -115,25 +115,25 @@ export function CreatePurchaseRequestItemsPicker({
                       <Checkbox
                         checked={isPicked}
                         disabled={disabled || isExisting}
-                        onCheckedChange={() => onToggleRow(direct)}
-                        aria-label={`Chọn ${direct.name}`}
+                        onCheckedChange={() => onToggleRow(supply)}
+                        aria-label={`Chọn ${supply.name}`}
                       />
                     </TableCell>
                     <TableCell className="text-center">
                       <PurchaseRequestItemImageCell
-                        image={direct.image}
-                        name={direct.name}
+                        image={supply.image}
+                        name={supply.name}
                       />
                     </TableCell>
                     <TableCell>
                       <p className="text-xs font-medium text-foreground">
-                        {direct.name}
+                        {supply.name}
                       </p>
                       <p className="font-mono text-xs text-muted-foreground">
-                        {direct.code}
+                        {supply.code}
                       </p>
                     </TableCell>
-                    <TableCell>{direct.unit.name}</TableCell>
+                    <TableCell>{supply.unit.name}</TableCell>
                     <TableCell>
                       {isExisting && (
                         <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">

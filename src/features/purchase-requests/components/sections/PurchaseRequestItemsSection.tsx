@@ -124,7 +124,7 @@ export function PurchaseRequestItemsSection({
             <span className="font-medium text-foreground">SL đề xuất</span> là
             phần thiếu đã chốt lúc tạo phiếu. Xem thêm tại{" "}
             <Link
-              to="/manage/inventory-directs"
+              to="/manage/inventory-supplies"
               search={{ page: 1, limit: 10 }}
               className="font-medium text-primary underline-offset-2 hover:underline"
             >

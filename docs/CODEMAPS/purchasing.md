@@ -169,4 +169,4 @@ Supplier: ACTIVE / PAUSED / STOPPED set in the form status select (no transition
 - `SupplierDetailPage` renders the same editable `UpdateSupplierForm` as the update route; only `suppliers:read` is required to open it, `suppliers:update` is enforced by BE on save.
 - Dead mapping: `update-purchase-quotation.api.ts` maps `purchase_quotation.error.not_draft`, absent in BE (BE returns `invalid_status_transition`, E118), so users see the generic message.
 - No BE-only routes for these features (all 57 BE routes have a server fn; `getPurchaseOrders` and `getPurchaseOrdersByQuotation` share `GET /purchase-orders`).
-- Other consumers: directs, inventory-directs, iqc, outsourcing-receipts, supplier-returns (supplier options); inventory-receipts (purchase-orders options).
+- Other consumers: supplies, inventory-supplies, iqc, outsourcing-receipts, supplier-returns (supplier options); inventory-receipts (purchase-orders options).

@@ -10,7 +10,7 @@ import type { ProductInventoryItem } from "@/lib/types/inventory-product.type"
 
 const col = createColumnHelper<typeof appTableFeatures, ProductInventoryItem>()
 
-// A right-aligned header with a static formula sub-line — same shape inventory-directs uses for
+// A right-aligned header with a static formula sub-line — same shape inventory-supplies uses for
 // its own quantity columns.
 function QuantityColumnHeader({
   label,

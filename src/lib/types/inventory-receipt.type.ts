@@ -90,27 +90,27 @@ export const inventoryReceiptTypeLabels: Record<InventoryReceiptType, string> =
     [InventoryReceiptType.OTHER]: "Nhập từ khác",
   }
 
-export type InventoryReceiptItemType = "DIRECT" | "FG"
+export type InventoryReceiptItemType = "SUPPLY" | "FG"
 
 export const inventoryReceiptItemTypeLabels: Record<
   InventoryReceiptItemType,
   string
 > = {
-  DIRECT: "Vật tư",
+  SUPPLY: "Vật tư",
   FG: "Thành phẩm",
 }
 
-// Loại vật phẩm hợp lệ cho combobox chọn dòng — PURCHASE là nguyên vật liệu mua về (DIRECT); RETURN là
-// vật tư DO khách hàng cung cấp cho gia công (DIRECT, không phải khách trả lại hàng đã mua — xem
+// Loại vật phẩm hợp lệ cho combobox chọn dòng — PURCHASE là nguyên vật liệu mua về (SUPPLY); RETURN là
+// vật tư DO khách hàng cung cấp cho gia công (SUPPLY, không phải khách trả lại hàng đã mua — xem
 // CreateInventoryReceiptReturnHeaderSection.tsx); chỉ PRODUCTION là thành phẩm (hàng ra từ Job sản
 // xuất). Không receiptType nào trộn cả hai loại trên cùng 1 phiếu. Dùng bởi
 // UpdateInventoryReceiptManualItemsSection.tsx để
 // truyền đúng `type` xuống GET /items/options — không dùng `ItemType` (chỉ FG, item.type.ts)
-// vì DIRECT không nằm trong union đó.
+// vì SUPPLY không nằm trong union đó.
 export function resolveInventoryReceiptItemType(
   receiptType: InventoryReceiptType
 ): InventoryReceiptItemType {
-  return receiptType === InventoryReceiptType.PRODUCTION ? "FG" : "DIRECT"
+  return receiptType === InventoryReceiptType.PRODUCTION ? "FG" : "SUPPLY"
 }
 
 // Nhãn phân loại tài sản — chọn tay độc lập, không tách inventory_balances theo chủ sở hữu, xem

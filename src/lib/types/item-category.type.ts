@@ -1,4 +1,4 @@
-/** Nhóm vật tư — mirrors the backend's ItemCategoryRefResDto, embedded by `Direct`. */
+/** Nhóm vật tư — mirrors the backend's ItemCategoryRefResDto, embedded by `Supply`. */
 export type ItemCategoryRef = {
   id: string
   code: string

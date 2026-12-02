@@ -23,7 +23,7 @@ function resolveCreatePurchaseRequestItemsErrorMessage(error: unknown): string {
       return "Có vật tư bị chọn trùng nhau."
     case "purchase_request.error.item_already_in_request":
       return "Có vật tư đã nằm trong đề xuất này. Muốn đổi số lượng thì sửa dòng hiện có."
-    case "purchase_request_item.error.item_not_direct":
+    case "purchase_request_item.error.item_not_supply":
       return "Chỉ thêm được vật tư trực tiếp vào đề xuất mua hàng."
     case "item.error.not_found":
       return "Có vật tư không còn tồn tại. Vui lòng tải lại danh sách."

@@ -41,7 +41,7 @@ Server fn files are `src/features/<feature>/api/server-functions/<name>.api.ts`.
 | Create form submit | create-customer | POST /customers | customers:create | CustomersController.createCustomer (customers:89) |
 | Row "Xóa" (DeleteCustomerDialog) | delete-customer | DELETE /customers/:customerId | customers:delete | deleteCustomer (customers:115) |
 | Group select | get-customer-groups | GET /customer-groups (`limit:100`) | signed-in | CustomerGroupsController.getCustomerGroups |
-| Customer pickers (orders, DO, products, directs...) | get-customer-options | GET /customers/options | customers:read | getCustomerOptions (customers:54) |
+| Customer pickers (orders, DO, products, supplies...) | get-customer-options | GET /customers/options | customers:read | getCustomerOptions (customers:54) |
 | Update route loader | get-customer | GET /customers/:customerId | customers:read | getCustomer (customers:66) |
 | List page | get-customers | GET /customers | customers:read | getCustomers (customers:41) |
 | Update form submit | update-customer | PATCH /customers/:customerId | customers:update | updateCustomer (customers:102) |
@@ -116,5 +116,5 @@ DRAFT|PENDING_APPROVAL|PENDING_DELIVERY --"Hủy đơn DO" cancel--> CANCELLED ;
 - Dead or wrong mappings: `get-orders.api.ts` maps `order.error.invalid_date_range`, absent in BE. `approve-outbound-order.api.ts` maps `outbound_order.error.oqc_not_completed` (E205), but BE runs the OQC gate in send only (`ensureAllJobsQcCompleted`), approve runs `ensureOutboundLinesIssuable` (E194). FE comments in `order.type.ts` (`canUpdateOrder`) say PENDING_CONFIRMATION edit is "front-end only"; BE `ensureOrderEditable` throws E090 (`order.error.locked_pending_confirmation`) and FE has no mapping for it (generic message).
 - Placeholders: customers row "Xem chi tiết" and "Thao tác khác" have no handler; the disabled "In phiếu DO" and "In danh sách" were removed. "Lưu nháp" in the order wizard is localStorage only (`qlsx:draft:create-order-v3`).
 - DO create button label: list "Tạo DO mới", wizard title "Tạo phiếu giao hàng" (ui-flow.md uses the latter).
-- Cross-feature consumers of the customers barrel: orders pickers, outbound-orders CreateOutboundOrderForm (default delivery info via `select-default-delivery-info.ts`), products, directs, suppliers filter, ncrs, inventory-receipts. `orderQueryOptions` is also preloaded by production-orders detail.
+- Cross-feature consumers of the customers barrel: orders pickers, outbound-orders CreateOutboundOrderForm (default delivery info via `select-default-delivery-info.ts`), products, supplies, suppliers filter, ncrs, inventory-receipts. `orderQueryOptions` is also preloaded by production-orders detail.
 - Customer delete maps `customer.error.in_use` to "Khách hàng đang được sử dụng ở đơn hàng, không thể xoá."; update sends the full contacts array (BE replaces all).

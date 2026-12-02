@@ -87,7 +87,7 @@ export const CreateOutsourcingOrderPickerSection = withForm({
     const { options: operationOptions } = useGetOperationOptions()
 
     // `useField`, not `form.Field`'s render-prop — useReactTable/useMemo below are real hooks,
-    // same reasoning as PurchaseRequestCreateDirectPickerSection.tsx.
+    // same reasoning as PurchaseRequestCreateSupplyPickerSection.tsx.
     const itemsField = useField({ form, name: "items" })
     const items = itemsField.state.value
 

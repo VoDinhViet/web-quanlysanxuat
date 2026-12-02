@@ -5,7 +5,7 @@ import { customerOptionsQueryOptions } from "@/features/customers/api/options"
 
 // Server-searched options for the "Khách hàng" combobox: debounces the typed
 // term and reads from the query cache under `customers`' own key — shared
-// across products/directs/orders via this feature's `api` barrel; a customer
+// across products/supplies/orders via this feature's `api` barrel; a customer
 // write invalidates it along with the rest of `["customers"]`.
 // `getCustomerOptions` (GET /api/customers/options) already degrades to `[]` on
 // failure, so no `.catch()` is needed here. Returns the raw `customers` too

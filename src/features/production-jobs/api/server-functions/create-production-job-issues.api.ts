@@ -19,7 +19,7 @@ function resolveCreateProductionJobIssuesErrorMessage(error: unknown): string {
       return "Job đã xác nhận kế hoạch, không thể thêm vật tư. Vui lòng tải lại trang."
     case "production_job_issue.error.duplicate_item":
       return "Có vật tư đã nằm trong Job. Hãy sửa số lượng ở dòng hiện có."
-    case "production_job_issue.error.item_not_direct":
+    case "production_job_issue.error.item_not_supply":
       return "Chỉ thêm được vật tư (không phải thành phẩm) vào Job."
     case "item.error.not_found":
       return "Không tìm thấy vật tư."

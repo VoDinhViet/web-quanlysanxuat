@@ -25,7 +25,7 @@ function resolveGetCustomersErrorMessage(error: unknown): string {
 // Broader than the customers feature's route-facing `customersSearchSchema`
 // (page/limit restricted to 10|20|50, `.catch()` defaults for URL parsing,
 // which stays local to that route) — this one only needs to stay wire-valid
-// for the backend. The cross-domain reference dropdown (directs/products/
+// for the backend. The cross-domain reference dropdown (supplies/products/
 // orders) no longer goes through here — it calls the dedicated
 // GET /api/customers/options endpoint (get-customer-options.api.ts) instead.
 const getCustomersSchema = z.object({

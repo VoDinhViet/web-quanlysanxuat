@@ -16,7 +16,7 @@ export type CustomerGroupRef = {
 }
 
 /** Lightweight reference to a customer itself (GET /api/customers) — used by other
- *  domains' nested `customer` relation (e.g. Direct.customer, Product.customer). */
+ *  domains' nested `customer` relation (e.g. Supply.customer, Product.customer). */
 export type CustomerRef = Pick<Customer, "id" | "code" | "name">
 
 /** Mirrors the backend's CustomerContactResDto — a customer can have several

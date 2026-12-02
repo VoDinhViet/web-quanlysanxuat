@@ -174,7 +174,7 @@ Ledger writer is only `InventoryPostingService.postDocument` (`inventory-posting
 | Supplier return post | 3.4 | `supplier-returns.service.ts:356` | ISSUE (-); skipped if OS-IN origin or source receipt not POSTED | E106 |
 | Adjustment post / cancel (reversal) | BE only, no FE server fn | `inventory-adjustments.service.ts:212 / :251` | ADJUSTMENT_IN / OUT | E106 |
 | Outsourcing OS-OUT / OS-IN | 5.2, 5.3 | none | no ledger write | - |
-| Directs list `/manage/inventory-directs` (+ held-requisitions dialog) | - | read-only | - | - |
+| Supplies list `/manage/inventory-supplies` (+ held-requisitions dialog) | - | read-only | - | - |
 
 Requisition steps (stock-reservation chain):
 
@@ -192,8 +192,8 @@ Reservation map (available = onHand - held - remaining BOM demand, `available-qu
 | Holds stock | While | Released by |
 |---|---|---|
 | FG: DO (`HOLDING_STATUSES`, `outbound-orders.query.ts:16`) | DRAFT, PENDING_APPROVAL, PENDING_DELIVERY | post of its SALES issue (becomes ISSUE), cancel, delete |
-| DIRECT: requisition (`HOLDING_STATUS`, `inventory-requisitions.query.ts:16`) | APPROVED only | PXK post (ISSUED) or cancel |
-| DIRECT: remaining JOB BOM demand (`production_job_issues`) | JOB PENDING/IN_PROGRESS minus issued | issuing via 6.4 |
+| SUPPLY: requisition (`HOLDING_STATUS`, `inventory-requisitions.query.ts:16`) | APPROVED only | PXK post (ISSUED) or cancel |
+| SUPPLY: remaining JOB BOM demand (`production_job_issues`) | JOB PENDING/IN_PROGRESS minus issued | issuing via 6.4 |
 | none (read-only plan) | SO approve `getInitialPlanItems` sizes LSX qty from stock, writes no hold | - |
 
 BE routes with no FE server fn (cannot be triggered from UI): `POST /inventory-requisitions/:id/cancel` (UI cancels via the PXK, 6.5), `POST|PATCH|DELETE /inventory-issues` (manual PXK; E234 forbids manual PRODUCTION type), all `/inventory-adjustments`, `GET /inventory/balances|transactions`. Source: BE inventory.md sections 3-5.

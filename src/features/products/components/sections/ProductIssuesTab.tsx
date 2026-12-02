@@ -22,7 +22,7 @@ export function ProductIssuesTab({ product }: ProductIssuesTabProps) {
   const page = search.page ?? defaultPage
   const limit = search.limit ?? defaultLimit
 
-  const directsQuery = useQuery(
+  const suppliesQuery = useQuery(
     itemIssuesQueryOptions(product.id, { page, limit, q: search.q })
   )
 
@@ -40,18 +40,18 @@ export function ProductIssuesTab({ product }: ProductIssuesTabProps) {
         onSearchChange={handleSearchChange}
       />
 
-      {directsQuery.isPending ? (
+      {suppliesQuery.isPending ? (
         <TableQueryLoading rows={limit} />
-      ) : directsQuery.isError ? (
+      ) : suppliesQuery.isError ? (
         <TableQueryError
-          error={directsQuery.error.message}
-          onRetry={() => void directsQuery.refetch()}
+          error={suppliesQuery.error.message}
+          onRetry={() => void suppliesQuery.refetch()}
         />
       ) : (
         <ProductIssuesTable
-          rows={directsQuery.data.data}
-          pagination={directsQuery.data.pagination}
-          isPending={directsQuery.isFetching}
+          rows={suppliesQuery.data.data}
+          pagination={suppliesQuery.data.pagination}
+          isPending={suppliesQuery.isFetching}
         />
       )}
     </div>

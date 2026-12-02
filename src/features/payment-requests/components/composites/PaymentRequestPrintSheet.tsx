@@ -149,10 +149,10 @@ export function PaymentRequestPrintSheet({
                       {index + 1}
                     </td>
                     <td className="border border-black px-2 py-1">
-                      {item.directCode}
+                      {item.supplyCode}
                     </td>
                     <td className="border border-black px-2 py-1">
-                      {item.directName}
+                      {item.supplyName}
                     </td>
                     <td className="border border-black px-2 py-1 text-center">
                       {item.unit}

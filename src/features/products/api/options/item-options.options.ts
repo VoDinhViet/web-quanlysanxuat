@@ -4,12 +4,12 @@ import { getItemOptions } from "@/features/products/api/server-functions/get-ite
 
 type ItemOptionsFilter = {
   q: string
-  type?: "FG" | "DIRECT"
+  type?: "FG" | "SUPPLY"
 }
 
-// Purpose-built dropdown endpoint (GET /api/items/options) — dùng bởi các picker "FG hay DIRECT"
-// khác (đơn hàng, phiếu nhập kho...), không phải BOM (node COMPONENT giờ nhập tay code/name, node DIRECT
-// dùng picker vật tư riêng, xem DirectsPickerTable). Backend luôn lọc ACTIVE, không có `status`
+// Purpose-built dropdown endpoint (GET /api/items/options) — dùng bởi các picker "FG hay SUPPLY"
+// khác (đơn hàng, phiếu nhập kho...), không phải BOM (node COMPONENT giờ nhập tay code/name, node SUPPLY
+// dùng picker vật tư riêng, xem SuppliesPickerTable). Backend luôn lọc ACTIVE, không có `status`
 // param. Trả `{id, code, name}` (ItemRef), không phải full `Item` — xem
 // order-item-options.options.ts cho picker cần nhiều hơn.
 export const itemOptionsQueryOptions = (filter: ItemOptionsFilter) =>

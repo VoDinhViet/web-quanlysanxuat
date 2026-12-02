@@ -135,4 +135,4 @@ While `/me/permissions` is still loading, hooks use `[]`, so gates render closed
 - BE-only identity routes used elsewhere: none. All 26 other auth/users/roles/departments/positions routes are matched.
 - `requireSession` reads the cached session with `staleTime: "static"`, so ordinary navigation does not re-validate it; expiry is caught by the 401 interceptor, the 5-minute watchdog and window focus.
 - BE GET /departments and /positions are public, but FE routes still require `departments:read`.
-- `docs/ui-flow.md` is stale here: it lists "Phân quyền" as `devOnlyRoutes`/F4 (no such code now; sidebar filters by permission), uses `/manage/units`, `/manage/materials`, `/manage/inventory-materials` (now `/manage/settings/units`, `/manage/directs`, `/manage/inventory-directs`) and lacks "Phòng ban" `/manage/departments`.
+- `docs/ui-flow.md` is stale here: it lists "Phân quyền" as `devOnlyRoutes`/F4 (no such code now; sidebar filters by permission), uses `/manage/units`, `/manage/materials`, `/manage/inventory-materials` (now `/manage/settings/units`, `/manage/supplies`, `/manage/inventory-supplies`) and lacks "Phòng ban" `/manage/departments`.

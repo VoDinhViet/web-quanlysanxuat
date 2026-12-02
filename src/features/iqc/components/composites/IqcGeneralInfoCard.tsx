@@ -10,7 +10,7 @@ import { format, parseISO } from "date-fns"
 import type { ComponentType, ReactNode } from "react"
 
 import { IqcDetailSectionCard } from "@/features/iqc/components/layouts/IqcDetailSectionCard"
-import { IqcDirectStrip } from "@/features/iqc/components/composites/IqcDirectStrip"
+import { IqcSupplyStrip } from "@/features/iqc/components/composites/IqcSupplyStrip"
 import { IqcPoOrReasonCell } from "@/features/iqc/components/primitives/IqcTableCells"
 import { DateTimePicker } from "@/components/shared/composites/DateTimePicker"
 import { Field, FieldError, FieldLabel } from "@/components/ui/field"
@@ -24,7 +24,7 @@ type IqcGeneralInfoCardProps = {
   disabled?: boolean
 }
 
-// THÔNG TIN CHUNG — dải vật tư (xem IqcDirectStrip.tsx) + tham chiếu (NCC, PO/lý do, người
+// THÔNG TIN CHUNG — dải vật tư (xem IqcSupplyStrip.tsx) + tham chiếu (NCC, PO/lý do, người
 // tạo, ngày tạo, gộp từ IqcDetailReferenceCard cũ đã xoá) + field user sửa được ở card này: Ngày
 // kiểm tra (gộp từ IqcAqlInputCard cũ đã xoá cùng đợt bỏ AQL). Tham chiếu render dạng ô
 // label/icon/value xếp chồng, mỗi ô có icon riêng cho dễ quét mắt, thay vì hàng dt/dd dẹt.
@@ -41,7 +41,7 @@ export function IqcGeneralInfoCard({
     >
       <div className="space-y-5">
         <div className="border-b border-border pb-5">
-          <IqcDirectStrip iqc={iqc} />
+          <IqcSupplyStrip iqc={iqc} />
         </div>
 
         <div className="space-y-3">

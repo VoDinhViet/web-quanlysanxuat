@@ -226,7 +226,7 @@ const menuGroups: MenuGroup[] = [
       {
         label: "Tồn kho vật tư",
         icon: Warehouse,
-        href: "/manage/inventory-directs",
+        href: "/manage/inventory-supplies",
       },
       {
         label: "Tồn kho thành phẩm",
@@ -301,7 +301,7 @@ const menuGroups: MenuGroup[] = [
       {
         label: "Vật tư",
         icon: Layers,
-        href: "/manage/directs",
+        href: "/manage/supplies",
       },
     ],
   },
