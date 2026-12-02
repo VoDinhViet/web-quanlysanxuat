@@ -16,7 +16,7 @@ export type DirectPickerRow = {
   name: string
   unit: UnitRef
   image: FileResource | null
-  client: { name: string } | null
+  customer: { name: string } | null
 }
 
 const directPickerColumnHelper = createColumnHelper<
@@ -105,8 +105,8 @@ export function buildDirectPickerColumns({
         <span className="text-xs text-muted-foreground">{getValue()}</span>
       ),
     }),
-    directPickerColumnHelper.accessor((row) => row.client?.name ?? "—", {
-      id: "client",
+    directPickerColumnHelper.accessor((row) => row.customer?.name ?? "—", {
+      id: "customer",
       header: "Khách hàng",
       meta: { headerClassName: "min-w-24" },
       cell: ({ getValue }) => (

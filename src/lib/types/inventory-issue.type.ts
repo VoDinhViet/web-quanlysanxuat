@@ -101,12 +101,12 @@ export type InventoryIssueRequisitionRef = {
   code: string
 }
 
-/** Mirrors the backend's `OutboundOrderClientRefResDto` — DO sinh ra phiếu xuất SALES này, kèm
+/** Mirrors the backend's `OutboundOrderCustomerRefResDto` — DO sinh ra phiếu xuất SALES này, kèm
  *  khách hàng để cột "DO / Khách hàng" hiển thị không phải gọi thêm. */
 export type InventoryIssueOutboundOrderRef = {
   id: string
   code: string
-  client: { id: string; code: string; name: string }
+  customer: { id: string; code: string; name: string }
 }
 
 export type InventoryIssue = {

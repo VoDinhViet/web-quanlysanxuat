@@ -106,8 +106,8 @@ export function buildCreateInventoryRequisitionJobPickerColumns({
         </span>
       ),
     }),
-    jobPickerColumnHelper.accessor((row) => row.client?.name ?? "—", {
-      id: "client",
+    jobPickerColumnHelper.accessor((row) => row.customer?.name ?? "—", {
+      id: "customer",
       header: "Khách hàng",
       meta: { headerClassName: "min-w-36" },
       cell: ({ getValue }) => (

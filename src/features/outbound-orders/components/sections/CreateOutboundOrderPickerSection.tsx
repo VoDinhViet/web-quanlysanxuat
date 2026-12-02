@@ -64,14 +64,14 @@ export const CreateOutboundOrderPickerSection = withForm({
     const [filters, setFilters] = useState<CreateOutboundOrderPickerFilters>({})
 
     const lookupUnfulfilledOrderItem = useUnfulfilledOrderItemLookup()
-    const clientIdField = useField({ form, name: "clientId" })
+    const customerIdField = useField({ form, name: "customerId" })
     // `useField`, không phải `form.Field`'s render-prop — useReactTable/useMemo bên dưới là hook
     // thật, cùng lý do CreateOutsourcingReceiptPickerSection.tsx.
     const itemsField = useField({ form, name: "items" })
     const items = itemsField.state.value
-    const lockedClientId =
+    const lockedCustomerId =
       items.length > 0
-        ? lookupUnfulfilledOrderItem(items[0].orderItemId)?.client.id
+        ? lookupUnfulfilledOrderItem(items[0].orderItemId)?.customer.id
         : undefined
 
     const query = useQuery({
@@ -98,12 +98,15 @@ export const CreateOutboundOrderPickerSection = withForm({
         if (index >= 0) {
           itemsField.removeValue(index)
           if (items.length === 1) {
-            clientIdField.handleChange("")
+            customerIdField.handleChange("")
           }
           return
         }
 
-        if (lockedClientId !== undefined && lockedClientId !== row.client.id) {
+        if (
+          lockedCustomerId !== undefined &&
+          lockedCustomerId !== row.customer.id
+        ) {
           toast.error(
             "Chỉ có thể chọn các dòng cùng một khách hàng trong 1 phiếu."
           )
@@ -112,10 +115,10 @@ export const CreateOutboundOrderPickerSection = withForm({
 
         itemsField.pushValue(buildPickedOutboundOrderItem(row))
         if (items.length === 0) {
-          clientIdField.handleChange(row.client.id)
+          customerIdField.handleChange(row.customer.id)
         }
       },
-      [items, itemsField, clientIdField, lockedClientId]
+      [items, itemsField, customerIdField, lockedCustomerId]
     )
 
     const selectableRows = useMemo(
@@ -131,11 +134,13 @@ export const CreateOutboundOrderPickerSection = withForm({
           const toAdd = selectableRows.filter(
             (row) => !pickedIds.has(row.orderItemId)
           )
-          const distinctClientIds = new Set(toAdd.map((row) => row.client.id))
+          const distinctCustomerIds = new Set(
+            toAdd.map((row) => row.customer.id)
+          )
           const hasMismatch =
-            distinctClientIds.size > 1 ||
-            (lockedClientId !== undefined &&
-              toAdd.some((row) => row.client.id !== lockedClientId))
+            distinctCustomerIds.size > 1 ||
+            (lockedCustomerId !== undefined &&
+              toAdd.some((row) => row.customer.id !== lockedCustomerId))
 
           if (hasMismatch) {
             toast.error(
@@ -149,7 +154,7 @@ export const CreateOutboundOrderPickerSection = withForm({
             ...toAdd.map(buildPickedOutboundOrderItem),
           ])
           if (items.length === 0 && toAdd.length > 0) {
-            clientIdField.handleChange(toAdd[0].client.id)
+            customerIdField.handleChange(toAdd[0].customer.id)
           }
         } else {
           const remaining = items.filter(
@@ -157,7 +162,7 @@ export const CreateOutboundOrderPickerSection = withForm({
           )
           itemsField.setValue(remaining)
           if (remaining.length === 0) {
-            clientIdField.handleChange("")
+            customerIdField.handleChange("")
           }
         }
       },
@@ -167,8 +172,8 @@ export const CreateOutboundOrderPickerSection = withForm({
         pickedIds,
         items,
         itemsField,
-        clientIdField,
-        lockedClientId,
+        customerIdField,
+        lockedCustomerId,
       ]
     )
 
@@ -182,11 +187,11 @@ export const CreateOutboundOrderPickerSection = withForm({
           pickedIds,
           disabled: Boolean(disabled),
           allChecked,
-          lockedClientId,
+          lockedCustomerId,
           onToggleRow: toggleRow,
           onToggleAll: toggleAll,
         }),
-      [pickedIds, disabled, allChecked, lockedClientId, toggleRow, toggleAll]
+      [pickedIds, disabled, allChecked, lockedCustomerId, toggleRow, toggleAll]
     )
 
     const table = useTable({
@@ -211,7 +216,7 @@ export const CreateOutboundOrderPickerSection = withForm({
             {items.length > 0 && (
               <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
                 KH:{" "}
-                {lookupUnfulfilledOrderItem(items[0].orderItemId)?.client
+                {lookupUnfulfilledOrderItem(items[0].orderItemId)?.customer
                   .name ?? "—"}
               </span>
             )}
@@ -268,22 +273,22 @@ export const CreateOutboundOrderPickerSection = withForm({
               ) : (
                 table.getRowModel().rows.map((row) => {
                   const isPicked = pickedIds.has(row.original.orderItemId)
-                  const isOtherClient =
-                    lockedClientId !== undefined &&
-                    row.original.client.id !== lockedClientId
+                  const isOtherCustomer =
+                    lockedCustomerId !== undefined &&
+                    row.original.customer.id !== lockedCustomerId
 
                   return (
                     <TableRow
                       key={row.id}
                       className={cn(
                         "h-14 bg-card",
-                        isOtherClient
+                        isOtherCustomer
                           ? "opacity-60"
                           : "cursor-pointer hover:bg-muted/25",
                         isPicked && "bg-primary/5"
                       )}
                       onClick={() =>
-                        !disabled && !isOtherClient && toggleRow(row.original)
+                        !disabled && !isOtherCustomer && toggleRow(row.original)
                       }
                     >
                       {row.getVisibleCells().map((cell) => (
@@ -337,7 +342,7 @@ export const CreateOutboundOrderPickerSection = withForm({
               disabled={disabled}
               onClick={() => {
                 itemsField.setValue([])
-                clientIdField.handleChange("")
+                customerIdField.handleChange("")
               }}
             >
               Bỏ chọn tất cả

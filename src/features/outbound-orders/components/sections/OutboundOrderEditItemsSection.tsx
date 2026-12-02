@@ -67,14 +67,14 @@ export const OutboundOrderEditItemsSection = withForm({
   defaultValues: updateOutboundOrderFormDefaultValues,
   props: {
     disabled: false,
-    clientId: "",
+    customerId: "",
     outboundOrderId: "",
     items: [] as OutboundOrderItem[],
   },
   render: function Render({
     form,
     disabled,
-    clientId,
+    customerId,
     outboundOrderId,
     items,
   }) {
@@ -135,7 +135,7 @@ export const OutboundOrderEditItemsSection = withForm({
             Danh sách thành phẩm giao hàng
           </h3>
           <OutboundOrderAddItemsDialog
-            clientId={clientId}
+            customerId={customerId}
             outboundOrderId={outboundOrderId}
             alreadyPickedOrderItemIds={pickedOrderItemIds}
             onAdd={handleAdd}

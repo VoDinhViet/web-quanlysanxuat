@@ -19,8 +19,8 @@ type OrderDetailInfoCardProps = {
 // A dense 2-column record of order facts, matching the reference layout —
 // "Điều khoản giao hàng" has no backing field on `OrderDetail` yet, so it
 // falls back to "--" like every other field the API hasn't populated.
-// "Địa chỉ"/"Mã số thuế"/"Email" read off `order.client`; "Người liên hệ" (and its phone, falling
-// back to the client's) is the contact picked on the order (`order.clientContact`).
+// "Địa chỉ"/"Mã số thuế"/"Email" read off `order.customer`; "Người liên hệ" (and its phone, falling
+// back to the customer's) is the contact picked on the order (`order.customerContact`).
 export function OrderDetailInfoCard({ order }: OrderDetailInfoCardProps) {
   return (
     <OrderDetailSectionCard icon={InfoCircle} title="Thông tin đơn hàng">
@@ -31,22 +31,22 @@ export function OrderDetailInfoCard({ order }: OrderDetailInfoCardProps) {
             label="PO"
             value={<OrderBuyerPoInlineEdit order={order} />}
           />
-          <InfoRow label="Khách hàng" value={order.client?.name ?? "--"} />
+          <InfoRow label="Khách hàng" value={order.customer?.name ?? "--"} />
           <InfoRow
             label="Người liên hệ"
-            value={order.clientContact?.name ?? "--"}
+            value={order.customerContact?.name ?? "--"}
           />
-          <InfoRow label="Địa chỉ" value={order.client?.address ?? "--"} />
-          <InfoRow label="Mã số thuế" value={order.client?.taxCode ?? "--"} />
+          <InfoRow label="Địa chỉ" value={order.customer?.address ?? "--"} />
+          <InfoRow label="Mã số thuế" value={order.customer?.taxCode ?? "--"} />
           <InfoRow
             label="Điện thoại"
             value={
-              order.clientContact?.phoneNumber ??
-              order.client?.phoneNumber ??
+              order.customerContact?.phoneNumber ??
+              order.customer?.phoneNumber ??
               "--"
             }
           />
-          <InfoRow label="Email" value={order.client?.email ?? "--"} />
+          <InfoRow label="Email" value={order.customer?.email ?? "--"} />
         </div>
 
         <div className="space-y-3">

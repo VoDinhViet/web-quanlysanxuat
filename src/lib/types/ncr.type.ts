@@ -1,5 +1,5 @@
 import type { FileResource } from "@/lib/types/file.type"
-import type { ClientRef } from "@/lib/types/client.type"
+import type { CustomerRef } from "@/lib/types/customer.type"
 import type { IqcResult } from "@/lib/types/iqc.type"
 import type { ItemRef } from "@/lib/types/item.type"
 import type { OqcStatus } from "@/lib/types/oqc.type"
@@ -112,7 +112,7 @@ export type Ncr = {
   originType: NcrOriginType
   status: NcrStatus
   item: ItemRef
-  client: ClientRef | null
+  customer: CustomerRef | null
   order: { id: string; code: string } | null
   productionJob: { id: string; code: string } | null
   department: NcrDepartmentRef | null

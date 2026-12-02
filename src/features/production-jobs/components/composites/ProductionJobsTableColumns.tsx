@@ -27,8 +27,8 @@ const baseProductionJobColumns = [
     meta: { headerClassName: "w-16" },
     cell: ({ row }) => <ProductImageCell image={row.original.image} />,
   }),
-  productionJobColumnHelper.accessor((row) => row.client?.name ?? "—", {
-    id: "client",
+  productionJobColumnHelper.accessor((row) => row.customer?.name ?? "—", {
+    id: "customer",
     header: "KH",
     meta: { headerClassName: "min-w-36" },
   }),
@@ -146,7 +146,7 @@ export type BuildProductionJobColumnsOptions = {
   isIndeterminate: boolean
   // Biểu mẫu kế hoạch chỉ xuất được cho một khách hàng — đã tích Job của KH nào thì Job của KH
   // khác (hoặc Job chưa có KH) bị khoá.
-  selectedClientId: string | undefined
+  selectedCustomerId: string | undefined
   hasSelectableRows: boolean
 }
 
@@ -155,16 +155,19 @@ export type BuildProductionJobColumnsOptions = {
 const disabledCheckboxClassName =
   "data-disabled:cursor-not-allowed data-disabled:bg-muted data-disabled:opacity-40"
 
-const otherClientHint = "Job thuộc khách hàng khác với các Job đã chọn"
-const noClientHint = "Job chưa có khách hàng nên không xuất được biểu mẫu"
+const otherCustomerHint = "Job thuộc khách hàng khác với các Job đã chọn"
+const noCustomerHint = "Job chưa có khách hàng nên không xuất được biểu mẫu"
 
 function getJobSelectionHint(
   job: ProductionJob,
-  selectedClientId: string | undefined
+  selectedCustomerId: string | undefined
 ) {
-  if (job.client === null) return noClientHint
-  if (selectedClientId !== undefined && job.client.id !== selectedClientId) {
-    return otherClientHint
+  if (job.customer === null) return noCustomerHint
+  if (
+    selectedCustomerId !== undefined &&
+    job.customer.id !== selectedCustomerId
+  ) {
+    return otherCustomerHint
   }
   return undefined
 }
@@ -194,7 +197,10 @@ export function buildProductionJobColumns(
           "w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2",
       },
       cell: ({ row }) => {
-        const hint = getJobSelectionHint(row.original, options.selectedClientId)
+        const hint = getJobSelectionHint(
+          row.original,
+          options.selectedCustomerId
+        )
 
         return (
           <div className="flex items-center justify-center" title={hint}>

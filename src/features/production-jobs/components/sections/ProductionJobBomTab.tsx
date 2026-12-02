@@ -141,7 +141,8 @@ function ProductionJobBomFilter({
 
       <div className="flex items-center gap-2">
         {/* Sửa chữa (REWORK) không cấp vật tư mới: không có phiếu lãnh để lập. */}
-        {ncrAction === NcrProductionAction.REWORK ? null : status === ProductionJobStatus.PENDING ? (
+        {ncrAction === NcrProductionAction.REWORK ? null : status ===
+          ProductionJobStatus.PENDING ? (
           <DisabledAction
             label="Lãnh vật tư cho Job"
             hint="Job chưa xác nhận kế hoạch"

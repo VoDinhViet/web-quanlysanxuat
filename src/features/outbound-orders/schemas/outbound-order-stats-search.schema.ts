@@ -6,7 +6,7 @@ import { outboundOrdersSearchSchema } from "@/features/outbound-orders/schemas/o
 // list would show once filtered by that tile's own status.
 export const outboundOrderStatsSearchSchema = outboundOrdersSearchSchema.pick({
   q: true,
-  clientId: true,
+  customerId: true,
   poNo: true,
   itemCode: true,
   itemName: true,

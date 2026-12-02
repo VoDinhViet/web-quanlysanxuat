@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 
 import { PagePending } from "@/components/shared/layouts/PagePending"
-import { clientsQueryOptions } from "@/features/clients/api"
+import { customersQueryOptions } from "@/features/customers/api"
 import {
   productionJobsByOperationQueryOptions,
   productionExecutionOperationsQueryOptions,
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/(authed)/manage_/production-execution/")(
         context.queryClient.query({
           ...productionExecutionOperationsQueryOptions({
             q: search.q,
-            clientId: search.clientId,
+            customerId: search.customerId,
             dueDateFrom: search.dueDateFrom,
             dueDateTo: search.dueDateTo,
           }),
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/(authed)/manage_/production-execution/")(
             })
           : Promise.resolve(),
         context.queryClient.query({
-          ...clientsQueryOptions({ page: 1, limit: 20 }),
+          ...customersQueryOptions({ page: 1, limit: 20 }),
           staleTime: "static",
         }),
       ])

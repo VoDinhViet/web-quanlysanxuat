@@ -9,7 +9,7 @@ import { ItemStatus } from "@/lib/types/item.type"
 // `itemId` lives directly in the form's own state, so mutationFn receives the form value
 // as-is — no manual id merge at the call site. Deliberately shares no field definitions with
 // create-product.schema.ts: on a PATCH an omitted key means "leave unchanged", not "not
-// provided", so `clientId`/`note` here transform ""→null (an explicit clear) instead of
+// provided", so `customerId`/`note` here transform ""→null (an explicit clear) instead of
 // ""→undefined — see UpdateItemReqDto's `nullable: true` fields on the backend. `code` stays
 // ""→undefined on both flows: the backend treats a missing `code` as "keep the current one",
 // not "clear it". Không còn field `type` — trang này chỉ sửa FG, server-function
@@ -32,7 +32,7 @@ export const updateProductSchema = z.object({
     .min(1, "Vui lòng nhập tên sản phẩm")
     .max(255, "Tên sản phẩm tối đa 255 ký tự"),
   unitId: z.string().trim().min(1, "Vui lòng chọn đơn vị tính"),
-  clientId: z.string().trim().transform(emptyToNull),
+  customerId: z.string().trim().transform(emptyToNull),
   image: imageFieldSchema,
   files: z.array(fileFieldSchema),
   status: z.enum(ItemStatus),
@@ -53,7 +53,7 @@ export const updateProductFormDefaultValues: UpdateProductSchema = {
   revision: "",
   name: "",
   unitId: "",
-  clientId: "",
+  customerId: "",
   image: null,
   files: [],
   status: ItemStatus.ACTIVE,

@@ -183,7 +183,7 @@ function DeliveryActivityCard({ itemId }: CardProps) {
               },
               {
                 label: "Khách hàng",
-                value: outboundOrder.client.name,
+                value: outboundOrder.customer.name,
               },
             ]
           : []
@@ -275,7 +275,7 @@ function OrderActivityCard({ itemId }: CardProps) {
           ? [
               {
                 label: "Khách hàng",
-                value: order.client?.name ?? "—",
+                value: order.customer?.name ?? "—",
               },
               {
                 label: "Ngày đặt",

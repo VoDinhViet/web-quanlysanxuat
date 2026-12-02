@@ -1,4 +1,4 @@
-import type { ClientRef } from "@/lib/types/client.type"
+import type { CustomerRef } from "@/lib/types/customer.type"
 import type { FileResource } from "@/lib/types/file.type"
 import type { ItemRef } from "@/lib/types/item.type"
 import type { SupplierRef } from "@/lib/types/supplier.type"
@@ -117,7 +117,7 @@ export function resolveInventoryReceiptItemType(
 // docs/domains/inventory.md (be-quanlysanxuat) mục "Nhập từ khách hàng".
 export const InventoryReceiptAssetType = {
   COMPANY: "COMPANY",
-  CLIENT: "CLIENT",
+  CUSTOMER: "CUSTOMER",
 } as const
 
 export type InventoryReceiptAssetType =
@@ -128,7 +128,7 @@ export const inventoryReceiptAssetTypeLabels: Record<
   string
 > = {
   [InventoryReceiptAssetType.COMPANY]: "Vật tư công ty",
-  [InventoryReceiptAssetType.CLIENT]: "Vật tư khách hàng",
+  [InventoryReceiptAssetType.CUSTOMER]: "Vật tư khách hàng",
 }
 
 /** Mirrors the backend's `UserRefResDto` as nested on a receipt row — declared locally rather
@@ -215,7 +215,7 @@ export type InventoryReceipt = {
   status: InventoryReceiptStatus
   receiptDate: string
   supplier: SupplierRef | null
-  client: ClientRef | null
+  customer: CustomerRef | null
   purchaseRequest: InventoryReceiptPurchaseRequestRef | null
   productionOrder: InventoryReceiptProductionOrderRef | null
   productionJob: InventoryReceiptProductionJobRef | null

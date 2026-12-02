@@ -30,7 +30,7 @@ export type BuildCreateInventoryReceiptReturnPickerColumnsArgs = {
 
 // Own useReactTable columns, cùng khuôn PurchaseRequestCreateDirectPickerColumns.tsx — không có
 // cột "Định mức tồn"/"Khách hàng" như bản đó vì bảng này đã lọc sẵn theo đúng 1 khách hàng
-// (clientId chọn ở bước ①), lặp lại cột đó là thừa.
+// (customerId chọn ở bước ①), lặp lại cột đó là thừa.
 export function buildCreateInventoryReceiptReturnPickerColumns({
   pickedIds,
   disabled,

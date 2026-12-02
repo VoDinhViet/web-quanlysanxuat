@@ -1,4 +1,4 @@
-import type { ClientRef } from "@/lib/types/client.type"
+import type { CustomerRef } from "@/lib/types/customer.type"
 import type { FileResource } from "@/lib/types/file.type"
 import type { ItemCategoryRef } from "@/lib/types/item-category.type"
 import type { ItemStatus } from "@/lib/types/item.type"
@@ -13,11 +13,11 @@ import type { UnitRef } from "@/lib/types/unit.type"
 // directly from `@/lib/types/item.type` at call sites.
 
 /** Mirrors the backend's DirectResDto (GET /api/items?type=DIRECT, GET /api/items/:id) narrowed to
- *  the DIRECT-only fields this feature reads — `id`/`code`/`name`/`status`/`unit`/`client`/`image`/
+ *  the DIRECT-only fields this feature reads — `id`/`code`/`name`/`status`/`unit`/`customer`/`image`/
  *  `note` are shared with FG (see `Item` in item.type.ts); `supplier`/`minStock`/8 extended
  *  fields below are always null/default on a non-DIRECT row and only meaningful here.
- *  `itemCategory` is the user-managed nhóm vật tư (optional). No `type` (INTERNAL/CLIENT) — dropped
- *  when products+directs merged into `items` (ownership giờ suy từ `clientId` có set hay không). No
+ *  `itemCategory` is the user-managed nhóm vật tư (optional). No `type` (INTERNAL/CUSTOMER) — dropped
+ *  when products+directs merged into `items` (ownership giờ suy từ `customerId` có set hay không). No
  *  `attachments` — `direct_attachments` was dropped too, only `image` remains. */
 export type Direct = {
   id: string
@@ -25,7 +25,7 @@ export type Direct = {
   name: string
   status: ItemStatus
   unit: UnitRef
-  client: ClientRef | null
+  customer: CustomerRef | null
   image: FileResource | null
   /** Tồn thực tế (gộp mọi kho) — chỉ có khi gọi danh sách với `withOnHand`. */
   onHand?: number
@@ -52,7 +52,7 @@ export type DirectImportKey =
   | "name"
   | "unitCode"
   | "supplierCode"
-  | "clientCode"
+  | "customerCode"
   | "itemCategoryCode"
   | "minStock"
   | "specificWeight"
@@ -78,7 +78,7 @@ export const directImportFields: DirectImportField[] = [
   { key: "name", label: "Tên vật tư", required: true },
   { key: "unitCode", label: "Mã ĐVT", required: true },
   { key: "supplierCode", label: "Mã NCC" },
-  { key: "clientCode", label: "Mã khách hàng" },
+  { key: "customerCode", label: "Mã khách hàng" },
   { key: "itemCategoryCode", label: "Mã nhóm VT" },
   { key: "minStock", label: "Tồn tối thiểu" },
   { key: "specificWeight", label: "Trọng lượng riêng" },

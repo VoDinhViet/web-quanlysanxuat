@@ -24,7 +24,7 @@ function resolveExportDirectsErrorMessage(error: unknown): string {
 const exportDirectsParamsSchema = directsSearchSchema.pick({
   q: true,
   status: true,
-  clientId: true,
+  customerId: true,
   itemCategoryId: true,
 })
 

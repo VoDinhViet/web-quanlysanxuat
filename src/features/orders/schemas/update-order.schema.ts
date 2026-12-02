@@ -27,8 +27,8 @@ import { PaymentTerm } from "@/lib/types/payment-term.type"
 // DRAFT). No contact snapshot fields — see create-order.schema.ts's comment.
 export const updateOrderSchema = z.object({
   orderId: z.uuid(),
-  clientId: z.string().trim().min(1, "Vui lòng chọn khách hàng"),
-  clientContactId: z.string().trim().transform(emptyToNull),
+  customerId: z.string().trim().min(1, "Vui lòng chọn khách hàng"),
+  customerContactId: z.string().trim().transform(emptyToNull),
   assignedUserId: z.string().trim().transform(emptyToNull),
   orderDate: z
     .string()
@@ -99,8 +99,8 @@ export type UpdateOrderSchema = z.input<typeof updateOrderSchema>
 // call, same relationship as createOrderFormDefaultValues in create-order.schema.ts.
 export const updateOrderFormDefaultValues: UpdateOrderSchema = {
   orderId: "",
-  clientId: "",
-  clientContactId: "",
+  customerId: "",
+  customerContactId: "",
   assignedUserId: "",
   orderDate: "",
   dueDate: "",

@@ -10,7 +10,7 @@ const getUserOptionsSchema = z.object({
 })
 
 // Dedicated dropdown endpoint (đang làm việc only, capped at 100, search theo code/tên) — not
-// paginated. No `users:*` permission required, unlike GET /users. Mirror get-client-options.api.ts:
+// paginated. No `users:*` permission required, unlike GET /users. Mirror get-customer-options.api.ts:
 // a failed fetch degrades to an empty option list instead of taking down the whole page.
 export const getUserOptions = createServerFn({ method: "GET" })
   .validator(getUserOptionsSchema)

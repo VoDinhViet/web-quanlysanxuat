@@ -10,16 +10,16 @@ import {
 
 // Validator cho làn "Khách hàng" (?lane=return trên route create-receipt,
 // CreateInventoryReceiptReturnForm.tsx) — dùng lại nguyên createInventoryReceiptSchema, chỉ
-// refine thêm bắt buộc `clientId` (khách hàng cung cấp vật tư gia công, không phải khách trả lại
+// refine thêm bắt buộc `customerId` (khách hàng cung cấp vật tư gia công, không phải khách trả lại
 // hàng đã mua — xem CreateInventoryReceiptReturnHeaderSection.tsx) và `reason` ("PO / Lý do" Kho
 // ghi để biết lô hàng nhập làm gì, hiện ở cột "PO / Lý do" của danh sách phiếu nhập; BE không
 // ép). `note` để tuỳ chọn. `refine` (không `.extend()`) giữ nguyên z.input y hệt
 // CreateInventoryReceiptSchema — cần thiết để các section withForm khoá cứng theo type đó
 // tái dùng được thẳng, không phải ép kiểu ở call site.
 export const createInventoryReceiptReturnSchema = createInventoryReceiptSchema
-  .refine((value) => Boolean(value.clientId), {
+  .refine((value) => Boolean(value.customerId), {
     message: "Vui lòng chọn khách hàng",
-    path: ["clientId"],
+    path: ["customerId"],
   })
   .refine((value) => Boolean(value.reason), {
     message: "Vui lòng nhập PO / Lý do nhập",
@@ -34,6 +34,6 @@ export const createInventoryReceiptReturnFormDefaultValues: CreateInventoryRecei
   {
     ...createInventoryReceiptFormDefaultValues,
     receiptType: InventoryReceiptType.RETURN,
-    assetType: InventoryReceiptAssetType.CLIENT,
+    assetType: InventoryReceiptAssetType.CUSTOMER,
     requiresIqc: false,
   }

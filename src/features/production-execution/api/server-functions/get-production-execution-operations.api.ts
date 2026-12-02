@@ -8,13 +8,13 @@ import type { ProductionExecutionOperation } from "@/lib/types/production-job.ty
 
 // Same filter set as get-production-jobs-by-operation.api.ts minus pagination, operationId and
 // operationStatus — "CHỌN CÔNG ĐOẠN" tile row shows the status breakdown per operation over the
-// same search/client/date set the job table below it reads. `dueDateFrom`/`dueDateTo` rename to
+// same search/customer/date set the job table below it reads. `dueDateFrom`/`dueDateTo` rename to
 // `startDate`/`endDate` on the wire, same as get-production-jobs.api.ts.
 const getProductionExecutionOperationsParamsSchema =
   productionExecutionSearchSchema
     .pick({
       q: true,
-      clientId: true,
+      customerId: true,
       dueDateFrom: true,
       dueDateTo: true,
       operationSort: true,

@@ -29,8 +29,8 @@ const columns = columnHelper.columns([
     header: "DO",
     meta: { cellClassName: "text-xs font-medium" },
   }),
-  columnHelper.accessor((row) => row.client.name, {
-    id: "client",
+  columnHelper.accessor((row) => row.customer.name, {
+    id: "customer",
     header: "Khách hàng",
     meta: { cellClassName: "max-w-20 truncate text-xs" },
   }),

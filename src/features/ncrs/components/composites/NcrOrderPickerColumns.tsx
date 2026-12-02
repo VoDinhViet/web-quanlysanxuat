@@ -41,8 +41,8 @@ export function buildNcrOrderPickerColumns() {
         cellClassName: "text-muted-foreground",
       },
     }),
-    orderPickerColumnHelper.accessor((order) => order.client?.name ?? "—", {
-      id: "client",
+    orderPickerColumnHelper.accessor((order) => order.customer?.name ?? "—", {
+      id: "customer",
       header: "Khách hàng",
       meta: { headerClassName: "min-w-36" },
     }),

@@ -21,7 +21,7 @@ function resolveExportIqcErrorMessage(error: unknown): string {
   }
 }
 
-// Backend (`ExportIqcReqDto`) còn nhận thêm `clientId`/`disposition` mà `iqcSearchSchema` chưa
+// Backend (`ExportIqcReqDto`) còn nhận thêm `customerId`/`disposition` mà `iqcSearchSchema` chưa
 // expose trên URL — bỏ qua, không ảnh hưởng: thiếu field optional chỉ nghĩa là không lọc theo nó.
 const exportIqcParamsSchema = iqcSearchSchema.pick({
   q: true,

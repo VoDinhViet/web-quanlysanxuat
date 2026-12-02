@@ -27,7 +27,7 @@ function getInventoryReceiptDefaultValues(
       "yyyy-MM-dd"
     ),
     supplierId: inventoryReceipt.supplier?.id ?? "",
-    clientId: inventoryReceipt.client?.id ?? "",
+    customerId: inventoryReceipt.customer?.id ?? "",
     purchaseRequestId: inventoryReceipt.purchaseRequest?.id ?? "",
     productionOrderId: inventoryReceipt.productionOrder?.id ?? "",
     productionJobId: inventoryReceipt.productionJob?.id ?? "",
@@ -121,11 +121,11 @@ export function UpdateInventoryReceiptForm({
                 }
               : undefined
           }
-          initialClient={
-            inventoryReceipt.client
+          initialCustomer={
+            inventoryReceipt.customer
               ? {
-                  value: inventoryReceipt.client.id,
-                  label: inventoryReceipt.client.name,
+                  value: inventoryReceipt.customer.id,
+                  label: inventoryReceipt.customer.name,
                 }
               : undefined
           }

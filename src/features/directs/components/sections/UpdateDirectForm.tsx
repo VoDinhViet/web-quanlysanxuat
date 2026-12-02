@@ -22,7 +22,7 @@ function getDirectDefaultValues(direct: Direct): UpdateDirectSchema {
     code: direct.code,
     name: direct.name,
     unitId: direct.unit.id,
-    clientId: direct.client?.id ?? "",
+    customerId: direct.customer?.id ?? "",
     itemCategoryId: direct.itemCategory?.id ?? "",
     image: direct.image,
     status: direct.status,
@@ -87,9 +87,9 @@ export function UpdateDirectForm({ direct }: UpdateDirectFormProps) {
         <UpdateDirectInfoSection
           form={form}
           disabled={isPending}
-          selectedClient={
-            direct.client
-              ? { value: direct.client.id, label: direct.client.name }
+          selectedCustomer={
+            direct.customer
+              ? { value: direct.customer.id, label: direct.customer.name }
               : undefined
           }
         />

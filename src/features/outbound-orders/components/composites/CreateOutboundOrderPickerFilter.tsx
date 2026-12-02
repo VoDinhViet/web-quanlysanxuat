@@ -3,7 +3,7 @@ import { Delivery } from "@solar-icons/react"
 import { ListFilter, RotateCw, Search } from "lucide-react"
 import { useDebounceCallback } from "usehooks-ts"
 
-import { ClientCombobox } from "@/components/shared/composites/ClientCombobox"
+import { CustomerCombobox } from "@/components/shared/composites/CustomerCombobox"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -16,7 +16,7 @@ import { Switch } from "@/components/ui/switch"
 import { cn } from "@/lib/utils"
 
 export type CreateOutboundOrderPickerFilters = {
-  clientId?: string
+  customerId?: string
   poNo?: string
   jobCode?: string
   itemKeyword?: string
@@ -85,14 +85,16 @@ export function CreateOutboundOrderPickerFilter({
     <div className="mt-4 grid grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(12rem,1.2fr)_repeat(3,minmax(10rem,1fr))_auto]">
       <div className="space-y-1.5">
         <Label
-          htmlFor="client-combobox"
+          htmlFor="customer-combobox"
           className="text-xs font-medium text-muted-foreground"
         >
           Khách hàng
         </Label>
-        <ClientCombobox
-          selectedClientId={filters.clientId}
-          onSelectClient={(clientId) => onChange({ ...filters, clientId })}
+        <CustomerCombobox
+          selectedCustomerId={filters.customerId}
+          onSelectCustomer={(customerId) =>
+            onChange({ ...filters, customerId })
+          }
         />
       </div>
 

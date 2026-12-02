@@ -77,7 +77,7 @@ export function CreateDirectForm() {
         <CreateDirectInfoSection
           form={form}
           disabled={isPending}
-          selectedClient={undefined}
+          selectedCustomer={undefined}
         />
 
         <CreateDirectExtendedSection form={form} disabled={isPending} />

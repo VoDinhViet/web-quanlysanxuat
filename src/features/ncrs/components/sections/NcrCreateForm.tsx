@@ -9,11 +9,11 @@ import { toast } from "sonner"
 import type { ComboboxOption } from "@/components/shared/composites/ComboboxField"
 import { RadioCardField } from "@/components/shared/composites/RadioCardField"
 import type { RadioCardOption } from "@/components/shared/composites/RadioCardField"
-import { useGetClientOptions } from "@/features/clients/api"
+import { useGetCustomerOptions } from "@/features/customers/api"
 import { createNcr } from "@/features/ncrs/api/server-functions/create-ncr.api"
 import { NcrCreateStepCard } from "@/features/ncrs/components/layouts/NcrCreateStepCard"
 import { NcrItemStep } from "@/features/ncrs/components/sections/NcrItemStep"
-import { NcrOrderClientStep } from "@/features/ncrs/components/sections/NcrOrderClientStep"
+import { NcrOrderCustomerStep } from "@/features/ncrs/components/sections/NcrOrderCustomerStep"
 import { NcrDefectDetailsStep } from "@/features/ncrs/components/sections/NcrDefectDetailsStep"
 import { NcrCreateSummaryCard } from "@/features/ncrs/components/composites/NcrCreateSummaryCard"
 import {
@@ -59,8 +59,8 @@ export function NcrCreateForm() {
 
   const [selectedItem, setSelectedItem] = useState<Item>()
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null)
-  const [selectedClient, setSelectedClient] = useState<ComboboxOption>()
-  const client = useGetClientOptions()
+  const [selectedCustomer, setSelectedCustomer] = useState<ComboboxOption>()
+  const customer = useGetCustomerOptions()
 
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateNcrSchema) => createNcrFn({ data: value }),
@@ -94,14 +94,17 @@ export function NcrCreateForm() {
   function handleOrderSelect(order: Order | null) {
     form.setFieldValue("orderId", order?.id ?? "")
     setSelectedOrder(order)
-    if (!order?.client) return
-    form.setFieldValue("clientId", order.client.id)
-    setSelectedClient({ value: order.client.id, label: order.client.name })
+    if (!order?.customer) return
+    form.setFieldValue("customerId", order.customer.id)
+    setSelectedCustomer({
+      value: order.customer.id,
+      label: order.customer.name,
+    })
   }
 
-  function handleClientChange(clientId: string) {
-    setSelectedClient(
-      client.options.find((option) => option.value === clientId)
+  function handleCustomerChange(customerId: string) {
+    setSelectedCustomer(
+      customer.options.find((option) => option.value === customerId)
     )
   }
 
@@ -143,17 +146,17 @@ export function NcrCreateForm() {
                 onItemChange={handleItemChange}
               />
 
-              <NcrOrderClientStep
+              <NcrOrderCustomerStep
                 form={form}
                 disabled={isPending}
                 isCustomerNcr={values.type === NcrType.CUSTOMER}
                 selectedItem={selectedItem}
-                selectedClient={selectedClient}
+                selectedCustomer={selectedCustomer}
                 orderId={values.orderId}
-                isDone={values.orderId !== "" || values.clientId !== ""}
-                clientPicker={client}
+                isDone={values.orderId !== "" || values.customerId !== ""}
+                customerPicker={customer}
                 onOrderSelect={handleOrderSelect}
-                onClientChange={handleClientChange}
+                onCustomerChange={handleCustomerChange}
               />
 
               <NcrDefectDetailsStep
@@ -175,7 +178,9 @@ export function NcrCreateForm() {
                 selectedItem && `${selectedItem.code} — ${selectedItem.name}`
               }
               orderCode={values.orderId ? selectedOrder?.code : undefined}
-              clientName={values.clientId ? selectedClient?.label : undefined}
+              customerName={
+                values.customerId ? selectedCustomer?.label : undefined
+              }
               ngQtyLabel={
                 values.ngQty === undefined
                   ? undefined

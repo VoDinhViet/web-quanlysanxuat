@@ -113,7 +113,7 @@ export function ProductionExecutionJobHeader({
             <InfoCell
               icon={Buildings2}
               label="Khách hàng"
-              value={job.client?.name ?? "—"}
+              value={job.customer?.name ?? "—"}
             />
             <InfoCell
               icon={CalendarAdd}

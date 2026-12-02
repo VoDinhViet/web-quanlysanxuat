@@ -22,7 +22,7 @@ function resolveGetDirectsErrorMessage(error: unknown): string {
   }
 }
 
-// Broader than any single caller's own search schema — see get-clients.api.ts for why
+// Broader than any single caller's own search schema — see get-customers.api.ts for why
 // (route-facing `directsSearchSchema` stays local to the directs route, this one just needs
 // to be wire-valid for the backend). `type` isn't part of this schema — this feature only ever
 // reads DIRECT, so the handler below fixes it, mirroring get-items.api.ts's own `type` handling.
@@ -30,7 +30,7 @@ const getDirectsSchema = z.object({
   page: z.number().int().min(1).optional(),
   limit: z.number().int().min(1).optional(),
   q: optional(z.string().trim()),
-  clientId: z.string().trim().min(1).optional(),
+  customerId: z.string().trim().min(1).optional(),
   itemCategoryId: z.string().trim().min(1).optional(),
   status: z.enum(ItemStatus).optional(),
   withOnHand: z.boolean().optional(),

@@ -19,12 +19,12 @@ import type { ComboboxOption } from "@/components/shared/composites/ComboboxFiel
 import { Button } from "@/components/ui/button"
 import { Field, FieldError, FieldLabel } from "@/components/ui/field"
 import { Textarea } from "@/components/ui/textarea"
-import { clientQueryOptions } from "@/features/clients/api"
+import { customerQueryOptions } from "@/features/customers/api"
 import { exchangeRateQueryOptions } from "@/features/orders/api/options"
-import { ClientPicker } from "@/features/orders/components/composites/ClientPicker"
+import { CustomerPicker } from "@/features/orders/components/composites/CustomerPicker"
 import { pickDefaultContactId } from "@/features/orders/constants/pick-default-contact-id"
 import { resolveExchangeRatePlaceholder } from "@/features/orders/constants/resolve-exchange-rate-placeholder"
-import { useClientContactOptions } from "@/features/orders/hooks/use-client-contact-options"
+import { useCustomerContactOptions } from "@/features/orders/hooks/use-customer-contact-options"
 import { updateOrderFormDefaultValues } from "@/features/orders/schemas/update-order.schema"
 import { useGetUserOptions } from "@/features/users/api"
 import { withForm } from "@/hooks/use-app-form"
@@ -118,12 +118,12 @@ export const UpdateOrderInfoSection = withForm({
     const user = useGetUserOptions()
 
     const currency = useField({ form, name: "currency" }).state.value
-    const clientContactField = useField({ form, name: "clientContactId" })
-    const clientId = useField({ form, name: "clientId" }).state.value
-    const contactOptions = useClientContactOptions(clientId || undefined)
-    const { data: selectedClient } = useQuery({
-      ...clientQueryOptions(clientId || ""),
-      enabled: !!clientId,
+    const customerContactField = useField({ form, name: "customerContactId" })
+    const customerId = useField({ form, name: "customerId" }).state.value
+    const contactOptions = useCustomerContactOptions(customerId || undefined)
+    const { data: selectedCustomer } = useQuery({
+      ...customerQueryOptions(customerId || ""),
+      enabled: !!customerId,
     })
     const { data: rate, isFetching } = useQuery({
       ...exchangeRateQueryOptions(currency),
@@ -207,7 +207,7 @@ export const UpdateOrderInfoSection = withForm({
             description="Đơn vị mua hàng, người liên hệ tiếp nhận và nhân viên phụ trách kinh doanh"
           >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <form.Field name="clientId">
+              <form.Field name="customerId">
                 {(field) => {
                   const isInvalid =
                     field.state.meta.isTouched &&
@@ -218,12 +218,12 @@ export const UpdateOrderInfoSection = withForm({
                       <FieldLabel className="text-xs font-medium text-foreground">
                         Khách hàng <span className="text-destructive">*</span>
                       </FieldLabel>
-                      <ClientPicker
+                      <CustomerPicker
                         value={field.state.value || undefined}
                         onValueChange={(next) => field.handleChange(next ?? "")}
-                        onClientSelect={(client) =>
-                          clientContactField.handleChange(
-                            pickDefaultContactId(client)
+                        onCustomerSelect={(customer) =>
+                          customerContactField.handleChange(
+                            pickDefaultContactId(customer)
                           )
                         }
                         onBlur={field.handleBlur}
@@ -236,18 +236,18 @@ export const UpdateOrderInfoSection = withForm({
                 }}
               </form.Field>
 
-              <form.AppField name="clientContactId">
+              <form.AppField name="customerContactId">
                 {(field) => (
                   <field.SelectField
                     label="Người liên hệ"
                     placeholder={
-                      clientId
+                      customerId
                         ? "Chọn người liên hệ"
                         : "Vui lòng chọn khách hàng trước"
                     }
                     options={contactOptions.options}
                     isPending={contactOptions.isPending}
-                    disabled={disabled || !clientId}
+                    disabled={disabled || !customerId}
                   />
                 )}
               </form.AppField>
@@ -276,46 +276,46 @@ export const UpdateOrderInfoSection = withForm({
                 )}
               </form.Field>
 
-              {selectedClient && (
+              {selectedCustomer && (
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground sm:col-span-3">
                   <span className="flex items-center gap-1.5">
                     <span className="text-muted-foreground">Mã KH:</span>
                     <span className="font-medium text-foreground">
-                      {selectedClient.code}
+                      {selectedCustomer.code}
                     </span>
                   </span>
-                  {selectedClient.taxCode && (
+                  {selectedCustomer.taxCode && (
                     <>
                       <span className="text-muted-foreground/40">•</span>
                       <span className="flex items-center gap-1">
                         <span className="text-muted-foreground">MST:</span>
                         <span className="font-mono text-foreground">
-                          {selectedClient.taxCode}
+                          {selectedCustomer.taxCode}
                         </span>
                       </span>
                     </>
                   )}
-                  {selectedClient.phoneNumber && (
+                  {selectedCustomer.phoneNumber && (
                     <>
                       <span className="text-muted-foreground/40">•</span>
                       <span className="flex items-center gap-1">
                         <Phone className="size-3 text-muted-foreground/70" />
                         <span className="font-mono text-foreground">
-                          {selectedClient.phoneNumber}
+                          {selectedCustomer.phoneNumber}
                         </span>
                       </span>
                     </>
                   )}
-                  {selectedClient.address && (
+                  {selectedCustomer.address && (
                     <>
                       <span className="text-muted-foreground/40">•</span>
                       <span className="flex min-w-0 items-center gap-1">
                         <MapPin className="size-3 shrink-0 text-muted-foreground/70" />
                         <span
                           className="truncate text-foreground/90"
-                          title={selectedClient.address}
+                          title={selectedCustomer.address}
                         >
-                          {selectedClient.address}
+                          {selectedCustomer.address}
                         </span>
                       </span>
                     </>
@@ -385,13 +385,13 @@ export const UpdateOrderInfoSection = withForm({
                       >
                         Địa chỉ giao hàng
                       </FieldLabel>
-                      {selectedClient?.address && !disabled && (
+                      {selectedCustomer?.address && !disabled && (
                         <Button
                           type="button"
                           variant="ghost"
                           size="xs"
                           onClick={() => {
-                            field.handleChange(selectedClient.address!)
+                            field.handleChange(selectedCustomer.address!)
                             toast.success(
                               "Đã cập nhật Địa chỉ giao hàng theo khách hàng"
                             )

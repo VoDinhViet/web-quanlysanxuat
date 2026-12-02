@@ -7,7 +7,7 @@ import type { ZodString } from "zod"
 // writing `value || undefined` itself. Constrained to ZodString (not a fully
 // generic ZodType): the collapse-empty-to-undefined behavior is specifically
 // string semantics. Several GET endpoints 422 on a present-but-empty query
-// param, so this is load-bearing, not cosmetic — see get-client-options.ts.
+// param, so this is load-bearing, not cosmetic — see get-customer-options.ts.
 export function optional<T extends ZodString>(schema: T) {
   return schema.transform((value) => value || undefined).optional()
 }

@@ -50,7 +50,7 @@ export function ProductDetailSidebar({ product }: ProductDetailSidebarProps) {
           <SummaryRow
             icon={Buildings2}
             label="Khách hàng"
-            value={product.client?.name ?? "—"}
+            value={product.customer?.name ?? "—"}
           />
           <SummaryRow
             icon={Ruler}

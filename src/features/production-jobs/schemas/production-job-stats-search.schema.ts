@@ -6,7 +6,7 @@ import { productionJobsSearchSchema } from "@/features/production-jobs/schemas/p
 // once filtered by that tile's status.
 export const productionJobStatsSearchSchema = productionJobsSearchSchema.pick({
   q: true,
-  clientId: true,
+  customerId: true,
   itemId: true,
   dueDateFrom: true,
   dueDateTo: true,

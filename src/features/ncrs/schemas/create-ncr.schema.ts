@@ -9,7 +9,7 @@ export const createNcrSchema = z
   .object({
     type: z.enum(NcrType),
     itemId: z.string().trim().min(1, "Vui lòng chọn sản phẩm"),
-    clientId: z.string().trim().transform(emptyToUndefined),
+    customerId: z.string().trim().transform(emptyToUndefined),
     orderId: z.string().trim().transform(emptyToUndefined),
     departmentId: z.string().trim().transform(emptyToUndefined),
     ngQty: z.number().min(0, "SL không được âm").optional(),
@@ -22,10 +22,10 @@ export const createNcrSchema = z
   .superRefine((value, ctx) => {
     if (value.type !== NcrType.CUSTOMER) return
 
-    if (!value.clientId) {
+    if (!value.customerId) {
       ctx.addIssue({
         code: "custom",
-        path: ["clientId"],
+        path: ["customerId"],
         message: "NCR khách hàng cần chọn khách hàng",
       })
     }
@@ -44,7 +44,7 @@ export type CreateNcrSchema = z.input<typeof createNcrSchema>
 export const createNcrFormDefaultValues: CreateNcrSchema = {
   type: NcrType.INTERNAL,
   itemId: "",
-  clientId: "",
+  customerId: "",
   orderId: "",
   departmentId: "",
   ngQty: undefined,

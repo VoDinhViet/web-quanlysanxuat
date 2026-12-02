@@ -23,7 +23,7 @@ import {
 } from "@/features/directs/constants/import-direct-form-fields"
 import { getRowErrors } from "@/features/directs/constants/import-direct-rows"
 import {
-  ClientCodeCombobox,
+  CustomerCodeCombobox,
   SupplierCodeCombobox,
 } from "@/features/directs/components/composites/ImportDirectsCodeComboboxes"
 import { itemCategoryOptionsQueryOptions } from "@/features/item-categories/api"
@@ -167,13 +167,13 @@ function ImportDirectsRowForm({
               </div>
               <div className="grid gap-x-4 gap-y-3 sm:grid-cols-3">
                 {keys.map((key) =>
-                  key === "supplierCode" || key === "clientCode" ? (
+                  key === "supplierCode" || key === "customerCode" ? (
                     <form.Field key={key} name={key}>
                       {(field) => {
                         const Combobox =
                           key === "supplierCode"
                             ? SupplierCodeCombobox
-                            : ClientCodeCombobox
+                            : CustomerCodeCombobox
 
                         return (
                           <Combobox

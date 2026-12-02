@@ -37,7 +37,7 @@ const quantityFormatter = new Intl.NumberFormat("vi-VN")
 const col = createColumnHelper<typeof appTableFeatures, UnfulfilledOrderItem>()
 
 type OutboundOrderAddItemsDialogProps = {
-  clientId: string
+  customerId: string
   outboundOrderId: string
   trigger: ReactElement
   alreadyPickedOrderItemIds: Set<string>
@@ -45,13 +45,13 @@ type OutboundOrderAddItemsDialogProps = {
 }
 
 // Popup "Thêm từ PO/Job" (BUG-090) — mở lại từ trang Sửa, khác bước ① wizard Tạo
-// (CreateOutboundOrderPickerSection.tsx) ở 2 điểm: đã biết sẵn `clientId` (lọc thẳng ở BE, không
-// khoá client theo dòng đầu tiên chọn) và truyền `excludeOutboundOrderId` để "Đã giữ"/"Có thể
+// (CreateOutboundOrderPickerSection.tsx) ở 2 điểm: đã biết sẵn `customerId` (lọc thẳng ở BE, không
+// khoá customer theo dòng đầu tiên chọn) và truyền `excludeOutboundOrderId` để "Đã giữ"/"Có thể
 // giao" không tự trừ chính phiếu đang sửa (BE đã làm ở outbound-orders.query.ts). Click một dòng
 // là thêm ngay (không cần chọn nhiều rồi bấm xác nhận) — dòng đã có trong phiếu disable lại, popup
 // không tự đóng để thêm liên tiếp nhiều dòng.
 export function OutboundOrderAddItemsDialog({
-  clientId,
+  customerId,
   outboundOrderId,
   trigger,
   alreadyPickedOrderItemIds,
@@ -63,7 +63,7 @@ export function OutboundOrderAddItemsDialog({
 
   const query = useQuery({
     ...unfulfilledOrderItemsQueryOptions({
-      clientId,
+      customerId,
       excludeOutboundOrderId: outboundOrderId,
       page,
       limit,

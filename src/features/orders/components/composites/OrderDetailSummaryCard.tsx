@@ -104,10 +104,13 @@ export function OrderDetailSummaryCard({
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <MetaField label="Khách hàng" value={order.client?.name ?? "--"} />
+            <MetaField
+              label="Khách hàng"
+              value={order.customer?.name ?? "--"}
+            />
             <MetaField
               label="Điện thoại KH"
-              value={order.client?.phoneNumber ?? "—"}
+              value={order.customer?.phoneNumber ?? "—"}
             />
             <MetaField
               label="Ngày đặt hàng"

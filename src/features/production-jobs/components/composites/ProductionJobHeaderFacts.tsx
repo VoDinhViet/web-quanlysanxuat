@@ -73,7 +73,7 @@ export function ProductionJobHeaderFacts({
       <InfoField
         className="col-span-2"
         label="Khách hàng"
-        value={job.client?.name ?? "—"}
+        value={job.customer?.name ?? "—"}
       />
       <InfoField label="Ngày tạo" value={formatDate(job.createdAt)} />
       <InfoField label="Ngày giao hàng" value={formatDate(job.order.dueDate)} />

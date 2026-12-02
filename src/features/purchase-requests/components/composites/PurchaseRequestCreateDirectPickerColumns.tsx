@@ -106,9 +106,9 @@ export function buildPurchaseRequestDirectPickerColumns({
       ),
     }),
     purchaseRequestDirectPickerColumnHelper.accessor(
-      (row) => row.client?.name ?? "—",
+      (row) => row.customer?.name ?? "—",
       {
-        id: "client",
+        id: "customer",
         header: "Khách hàng",
         meta: { headerClassName: "min-w-32" },
         cell: ({ getValue }) => (

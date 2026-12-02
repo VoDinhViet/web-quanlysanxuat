@@ -11,7 +11,7 @@ export const ncrsSearchSchema = z.object({
   status: z.enum(NcrStatus).optional().catch(undefined),
   type: z.enum(NcrType).optional().catch(undefined),
   departmentId: z.uuid().optional().catch(undefined),
-  clientId: z.uuid().optional().catch(undefined),
+  customerId: z.uuid().optional().catch(undefined),
 })
 
 export type NcrsSearchSchema = z.infer<typeof ncrsSearchSchema>

@@ -1,7 +1,7 @@
 <!-- Generated: 2026-12-01 | Files scanned: 214 | Token estimate: ~3600 -->
 # Sales codemap (web)
 
-Scope: FE features `orders`, `outbound-orders`, `clients` (+ client-groups call), `countries`. BE twin: `be-quanlysanxuat/docs/CODEMAPS/sales.md`; screens and button labels: `docs/ui-flow.md`. Permission gate source: `src/lib/route-permissions.ts`, enforced once in `src/routes/(authed)/route.tsx` (redirect to `/manage`); in-page `PermissionGate` / `RoutePermissionGate` only hide buttons, BE is the real check.
+Scope: FE features `orders`, `outbound-orders`, `customers` (+ customer-groups call), `countries`. BE twin: `be-quanlysanxuat/docs/CODEMAPS/sales.md`; screens and button labels: `docs/ui-flow.md`. Permission gate source: `src/lib/route-permissions.ts`, enforced once in `src/routes/(authed)/route.tsx` (redirect to `/manage`); in-page `PermissionGate` / `RoutePermissionGate` only hide buttons, BE is the real check.
 
 ## 1. Features
 
@@ -9,18 +9,18 @@ Scope: FE features `orders`, `outbound-orders`, `clients` (+ client-groups call)
 |---|---|---|---|---|
 | `src/features/orders` | Sales order (SO) CRUD, approval, exports | OrdersPage, CreateOrderPage, OrderDetailPage, UpdateOrderPage | `src/lib/types/order.type.ts`: `OrderStatus` DRAFT "Nháp", PENDING_CONFIRMATION "Chờ xác nhận", REJECTED "Từ chối", AWAITING_PRODUCTION "Chờ sản xuất", IN_PROGRESS "Đang thực hiện", COMPLETED "Hoàn thành", CANCELLED "Đã hủy"; derived "Trễ hạn"; item NORMAL/CANCELLED | create-order, order-item-form, orders-search, reject-order, update-order |
 | `src/features/outbound-orders` | Delivery order (DO) lifecycle | OutboundOrdersPage, CreateOutboundOrderPage, OutboundOrderDetailPage | `outbound-order.type.ts` (+ `outboundOrderInvoiceStatusLabels` NOT_ISSUED "Chưa xuất", ISSUED "Đã xuất"): DRAFT "Nháp", PENDING_APPROVAL "Chờ duyệt", PENDING_DELIVERY "Chờ xuất kho", DELIVERED "Đã giao", CANCELLED "Đã hủy", REJECTED "Bị từ chối" | create-outbound-order, outbound-order-detail-search, outbound-orders-search, outbound-order-stats-search, reject-outbound-order, update-outbound-order, update-outbound-order-invoice |
-| `src/features/clients` | Customer master data | ClientsPage, CreateClientPage, UpdateClientPage | `client.type.ts`: ACTIVE "Hoạt động", PAUSED "Tạm ngưng"; `ClientGroupRef`, `ClientRef` | client-contact, clients-search, create-client, update-client |
+| `src/features/customers` | Customer master data | CustomersPage, CreateCustomerPage, UpdateCustomerPage | `customer.type.ts`: ACTIVE "Hoạt động", PAUSED "Tạm ngưng"; `CustomerGroupRef`, `CustomerRef` | customer-contact, customers-search, create-customer, update-customer |
 | `src/features/countries` | api-only (country options, key `["countries","options"]`, staleTime 5 min) | none | `CountryRef` lives in `supplier.type.ts` | none |
 
-Client groups have no feature: `getClientGroups` sits in `clients/api` and feeds the group select.
+Customer groups have no feature: `getCustomerGroups` sits in `customers/api` and feeds the group select.
 
 ## 2. Screens
 
 | UI route | Route file (`src/routes/(authed)/`) | Page | Loader preloads | Permission gate | Reached from |
 |---|---|---|---|---|---|
-| `/manage/clients` | `manage_/clients/index.tsx` | ClientsPage | clientsQueryOptions(search), clientGroupOptionsQueryOptions | clients:read | sidebar |
-| `/manage/clients/create` | `manage_/clients_/create/index.tsx` | CreateClientPage | clientGroupOptions | clients:create | "Tạo khách hàng" |
-| `/manage/clients/$clientId/update` | `manage_/clients_/$clientId.update.tsx` | UpdateClientPage | clientQueryOptions, clientGroupOptions | clients:update | row "Chỉnh sửa" |
+| `/manage/customers` | `manage_/customers/index.tsx` | CustomersPage | customersQueryOptions(search), customerGroupOptionsQueryOptions | customers:read | sidebar |
+| `/manage/customers/create` | `manage_/customers_/create/index.tsx` | CreateCustomerPage | customerGroupOptions | customers:create | "Tạo khách hàng" |
+| `/manage/customers/$customerId/update` | `manage_/customers_/$customerId.update.tsx` | UpdateCustomerPage | customerQueryOptions, customerGroupOptions | customers:update | row "Chỉnh sửa" |
 | `/manage/orders` | `manage_/orders/index.tsx` | OrdersPage | ordersQueryOptions (awaited), orderStatsQueryOptions (non-blocking `void ... .catch`) | orders:read | sidebar |
 | `/manage/orders/create` | `manage_/orders_/create.tsx` | CreateOrderPage | none | orders:create | "Tạo đơn hàng" |
 | `/manage/orders/$orderId` | `manage_/orders_/$orderId.tsx` | OrderDetailPage | orderQueryOptions, orderItemsQueryOptions | orders:read | row eye icon, create success |
@@ -29,22 +29,22 @@ Client groups have no feature: `getClientGroups` sits in `clients/api` and feeds
 | `/manage/outbound-orders/create` | `manage_/outbound-orders_/create.tsx` | CreateOutboundOrderPage | none | outbound:create | "Tạo DO mới" |
 | `/manage/outbound-orders/$outboundOrderId` | `manage_/outbound-orders_/$outboundOrderId.tsx` | OutboundOrderDetailPage (`?mode=edit\|view`) | outboundOrderQueryOptions, outboundOrderItemsQueryOptions | outbound:read | row "Xem chi tiết DO" |
 
-No client detail route and no outbound-orders `/update` route (edit is `?mode=edit` on detail, page falls back to view when status is not DRAFT). Layout titles: "Danh sách khách hàng", "Đơn hàng (Sales Order)", "Danh sách giao hàng (DO)".
+No customer detail route and no outbound-orders `/update` route (edit is `?mode=edit` on detail, page falls back to view when status is not DRAFT). Layout titles: "Danh sách khách hàng", "Đơn hàng (Sales Order)", "Danh sách giao hàng (DO)".
 
 ## 3. Actions -> endpoints
 
 Server fn files are `src/features/<feature>/api/server-functions/<name>.api.ts`. BE paths `src/api/<domain>/<domain>.controller.ts:<line>`; `/api` prefix omitted.
 
-### clients (+ client-groups, countries)
+### customers (+ customer-groups, countries)
 | Action / trigger | Server fn | Endpoint | Permission | BE handler |
 |---|---|---|---|---|
-| Create form submit | create-client | POST /clients | clients:create | ClientsController.createClient (clients:89) |
-| Row "Xóa" (DeleteClientDialog) | delete-client | DELETE /clients/:clientId | clients:delete | deleteClient (clients:115) |
-| Group select | get-client-groups | GET /client-groups (`limit:100`) | signed-in | ClientGroupsController.getClientGroups |
-| Client pickers (orders, DO, products, directs...) | get-client-options | GET /clients/options | clients:read | getClientOptions (clients:54) |
-| Update route loader | get-client | GET /clients/:clientId | clients:read | getClient (clients:66) |
-| List page | get-clients | GET /clients | clients:read | getClients (clients:41) |
-| Update form submit | update-client | PATCH /clients/:clientId | clients:update | updateClient (clients:102) |
+| Create form submit | create-customer | POST /customers | customers:create | CustomersController.createCustomer (customers:89) |
+| Row "Xóa" (DeleteCustomerDialog) | delete-customer | DELETE /customers/:customerId | customers:delete | deleteCustomer (customers:115) |
+| Group select | get-customer-groups | GET /customer-groups (`limit:100`) | signed-in | CustomerGroupsController.getCustomerGroups |
+| Customer pickers (orders, DO, products, directs...) | get-customer-options | GET /customers/options | customers:read | getCustomerOptions (customers:54) |
+| Update route loader | get-customer | GET /customers/:customerId | customers:read | getCustomer (customers:66) |
+| List page | get-customers | GET /customers | customers:read | getCustomers (customers:41) |
+| Update form submit | update-customer | PATCH /customers/:customerId | customers:update | updateCustomer (customers:102) |
 | Country selects (suppliers forms) | get-countries (feature `countries`) | GET /countries | signed-in | CountriesController.getCountries |
 
 ### orders
@@ -110,11 +110,11 @@ DRAFT|PENDING_APPROVAL|PENDING_DELIVERY --"Hủy đơn DO" cancel--> CANCELLED ;
 
 ## 5. Gaps and quirks
 
-- BE-only routes (no server fn): `GET /api/clients/:clientId/contacts` (clients:read, clients:77; FE reads contacts embedded in getClient) and `GET /api/orders/export` (orders:81, alias; FE uses `/export-excel`).
+- BE-only routes (no server fn): `GET /api/customers/:customerId/contacts` (customers:read, customers:77; FE reads contacts embedded in getCustomer) and `GET /api/orders/export` (orders:81, alias; FE uses `/export-excel`).
 - `getOrders` renames `orderDateFrom/To` to `startDate/endDate`, which BE filters on dueDate (unverified whether intended).
-- `getClientOptions` swallows errors and returns `[]`; `get-exchange-rate` is not BE: it calls `https://open.er-api.com` directly (null on failure) for non-VND currency in Create/UpdateOrderInfoSection.
+- `getCustomerOptions` swallows errors and returns `[]`; `get-exchange-rate` is not BE: it calls `https://open.er-api.com` directly (null on failure) for non-VND currency in Create/UpdateOrderInfoSection.
 - Dead or wrong mappings: `get-orders.api.ts` maps `order.error.invalid_date_range`, absent in BE. `approve-outbound-order.api.ts` maps `outbound_order.error.oqc_not_completed` (E205), but BE runs the OQC gate in send only (`ensureAllJobsQcCompleted`), approve runs `ensureOutboundLinesIssuable` (E194). FE comments in `order.type.ts` (`canUpdateOrder`) say PENDING_CONFIRMATION edit is "front-end only"; BE `ensureOrderEditable` throws E090 (`order.error.locked_pending_confirmation`) and FE has no mapping for it (generic message).
-- Placeholders: clients row "Xem chi tiết" and "Thao tác khác" have no handler; the disabled "In phiếu DO" and "In danh sách" were removed. "Lưu nháp" in the order wizard is localStorage only (`qlsx:draft:create-order-v3`).
+- Placeholders: customers row "Xem chi tiết" and "Thao tác khác" have no handler; the disabled "In phiếu DO" and "In danh sách" were removed. "Lưu nháp" in the order wizard is localStorage only (`qlsx:draft:create-order-v3`).
 - DO create button label: list "Tạo DO mới", wizard title "Tạo phiếu giao hàng" (ui-flow.md uses the latter).
-- Cross-feature consumers of the clients barrel: orders pickers, outbound-orders CreateOutboundOrderForm (default delivery info via `select-default-delivery-info.ts`), products, directs, suppliers filter, ncrs, inventory-receipts. `orderQueryOptions` is also preloaded by production-orders detail.
-- Client delete maps `client.error.in_use` to "Khách hàng đang được sử dụng ở đơn hàng, không thể xoá."; update sends the full contacts array (BE replaces all).
+- Cross-feature consumers of the customers barrel: orders pickers, outbound-orders CreateOutboundOrderForm (default delivery info via `select-default-delivery-info.ts`), products, directs, suppliers filter, ncrs, inventory-receipts. `orderQueryOptions` is also preloaded by production-orders detail.
+- Customer delete maps `customer.error.in_use` to "Khách hàng đang được sử dụng ở đơn hàng, không thể xoá."; update sends the full contacts array (BE replaces all).

@@ -15,7 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
-import { ClientCombobox } from "@/components/shared/composites/ClientCombobox"
+import { CustomerCombobox } from "@/components/shared/composites/CustomerCombobox"
 import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
 import { productionExecutionOperationsQueryOptions } from "@/features/production-execution/api/options"
 import { ALL_OPERATIONS } from "@/features/production-execution/schemas/production-execution-search.schema"
@@ -41,7 +41,7 @@ export function ProductionExecutionJobsTableFilter() {
   const { data: operations = [] } = useQuery(
     productionExecutionOperationsQueryOptions({
       q: search.q,
-      clientId: search.clientId,
+      customerId: search.customerId,
       dueDateFrom: search.dueDateFrom,
       dueDateTo: search.dueDateTo,
       operationSort: search.operationSort,
@@ -67,9 +67,9 @@ export function ProductionExecutionJobsTableFilter() {
     })
   }, 300)
 
-  const handleClientChange = (value: string | undefined) => {
+  const handleCustomerChange = (value: string | undefined) => {
     void navigate({
-      search: (prev) => ({ ...prev, clientId: value, page: 1 }),
+      search: (prev) => ({ ...prev, customerId: value, page: 1 }),
     })
   }
 
@@ -111,7 +111,7 @@ export function ProductionExecutionJobsTableFilter() {
         const {
           q: _q,
           operationStatus: _operationStatus,
-          clientId: _clientId,
+          customerId: _customerId,
           dueDateFrom: _dueDateFrom,
           dueDateTo: _dueDateTo,
           ready: _ready,
@@ -150,14 +150,14 @@ export function ProductionExecutionJobsTableFilter() {
 
           <div className="space-y-1.5">
             <Label
-              htmlFor="client-combobox"
+              htmlFor="customer-combobox"
               className="text-xs font-medium text-muted-foreground"
             >
               Khách hàng
             </Label>
-            <ClientCombobox
-              selectedClientId={search.clientId}
-              onSelectClient={handleClientChange}
+            <CustomerCombobox
+              selectedCustomerId={search.customerId}
+              onSelectCustomer={handleCustomerChange}
             />
           </div>
 

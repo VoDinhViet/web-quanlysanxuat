@@ -14,8 +14,12 @@ const fulfillmentTypeOptions = buildOptionsFromLabels(fulfillmentTypeLabels)
 // nguồn của items (không phải field BE riêng).
 export const OutboundOrderEditHeaderSection = withForm({
   defaultValues: updateOutboundOrderFormDefaultValues,
-  props: { disabled: false, clientName: "", items: [] as OutboundOrderItem[] },
-  render: function Render({ form, disabled, clientName, items }) {
+  props: {
+    disabled: false,
+    customerName: "",
+    items: [] as OutboundOrderItem[],
+  },
+  render: function Render({ form, disabled, customerName, items }) {
     const orderCodes = useMemo(
       () => [...new Set(items.map((item) => item.order.code))].join(", "),
       [items]
@@ -29,7 +33,7 @@ export const OutboundOrderEditHeaderSection = withForm({
               Khách hàng
             </p>
             <p className="mt-1.5 text-sm font-medium text-foreground">
-              {clientName}
+              {customerName}
             </p>
           </div>
 

@@ -42,7 +42,7 @@ export const importDirectRowSchema = z.object({
   name: requiredText(255),
   unitCode: requiredText(50),
   supplierCode: optionalText(50),
-  clientCode: optionalText(50),
+  customerCode: optionalText(50),
   itemCategoryCode: optionalText(50),
   minStock: optionalNumber,
   specificWeight: optionalNumber,

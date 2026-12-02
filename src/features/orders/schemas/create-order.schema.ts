@@ -14,10 +14,10 @@ import { PaymentTerm } from "@/lib/types/payment-term.type"
 // unchanged" rather than "not provided", so the two flows need different empty-string
 // transforms (undefined here vs. null there) and must evolve independently. No contact
 // snapshot fields — the backend dropped `contactName`/`contactPhone`/`contactEmail`; contact
-// info now reads through `clientId` instead (see order.type.ts's `OrderClientRef`).
+// info now reads through `customerId` instead (see order.type.ts's `OrderCustomerRef`).
 export const createOrderSchema = z.object({
-  clientId: z.string().trim().min(1, "Vui lòng chọn khách hàng"),
-  clientContactId: z.string().trim().transform(emptyToUndefined),
+  customerId: z.string().trim().min(1, "Vui lòng chọn khách hàng"),
+  customerContactId: z.string().trim().transform(emptyToUndefined),
   assignedUserId: z.string().trim().transform(emptyToUndefined),
   orderDate: z
     .string()
@@ -80,8 +80,8 @@ export const createOrderSchema = z.object({
 export type CreateOrderSchema = z.input<typeof createOrderSchema>
 
 export const createOrderFormDefaultValues: CreateOrderSchema = {
-  clientId: "",
-  clientContactId: "",
+  customerId: "",
+  customerContactId: "",
   assignedUserId: "",
   orderDate: "",
   dueDate: "",

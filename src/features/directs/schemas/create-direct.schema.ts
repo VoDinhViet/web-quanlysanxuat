@@ -10,9 +10,9 @@ import { ItemStatus } from "@/lib/types/item.type"
 // user-entered and required; the backend 409s on a duplicate code + revision). Every optional field transforms "" straight to undefined here, so the parsed value
 // is already wire-ready — no separate mapping step. Deliberately shares no field definitions
 // with update-direct.schema.ts: the two flows evolve independently. No `directGroupId`/
-// `type` (INTERNAL/CLIENT) — both concepts were dropped when products+directs merged into
-// `items` (be-quanlysanxuat/docs/decisions/items-merge.md), taking the "CLIENT requires a
-// client" rule with them. No `attachments` — `direct_attachments` was dropped too.
+// `type` (INTERNAL/CUSTOMER) — both concepts were dropped when products+directs merged into
+// `items` (be-quanlysanxuat/docs/decisions/items-merge.md), taking the "CUSTOMER requires a
+// customer" rule with them. No `attachments` — `direct_attachments` was dropped too.
 export const createDirectSchema = z.object({
   code: z
     .string()
@@ -25,7 +25,7 @@ export const createDirectSchema = z.object({
     .min(1, "Vui lòng nhập tên vật tư")
     .max(255, "Tên vật tư tối đa 255 ký tự"),
   unitId: z.string().trim().min(1, "Vui lòng chọn đơn vị tính"),
-  clientId: z.string().trim().transform(emptyToUndefined),
+  customerId: z.string().trim().transform(emptyToUndefined),
   itemCategoryId: z.string().trim().transform(emptyToUndefined),
   image: imageFieldSchema,
   status: z.enum(ItemStatus),
@@ -88,7 +88,7 @@ export const createDirectFormDefaultValues: CreateDirectSchema = {
   code: "",
   name: "",
   unitId: "",
-  clientId: "",
+  customerId: "",
   itemCategoryId: "",
   image: null,
   status: ItemStatus.ACTIVE,

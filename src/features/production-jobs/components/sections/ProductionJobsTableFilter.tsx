@@ -29,7 +29,7 @@ import {
 } from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
 import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { ClientCombobox } from "@/components/shared/composites/ClientCombobox"
+import { CustomerCombobox } from "@/components/shared/composites/CustomerCombobox"
 import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
 import { productionJobStatusLabels } from "@/lib/types/production-job.type"
 import { buildOptionsFromLabels } from "@/lib/utils"
@@ -70,9 +70,9 @@ export function ProductionJobsTableFilter({
     })
   }, 300)
 
-  const handleClientChange = (value: string | undefined) => {
+  const handleCustomerChange = (value: string | undefined) => {
     void navigate({
-      search: (prev) => ({ ...prev, clientId: value, page: 1 }),
+      search: (prev) => ({ ...prev, customerId: value, page: 1 }),
     })
   }
 
@@ -110,7 +110,7 @@ export function ProductionJobsTableFilter({
         const {
           q: _q,
           status: _status,
-          clientId: _clientId,
+          customerId: _customerId,
           dueDateFrom: _dueDateFrom,
           dueDateTo: _dueDateTo,
           ...rest
@@ -148,14 +148,14 @@ export function ProductionJobsTableFilter({
 
           <div className="space-y-1.5">
             <Label
-              htmlFor="client-combobox"
+              htmlFor="customer-combobox"
               className="text-xs font-medium text-muted-foreground"
             >
               Khách hàng
             </Label>
-            <ClientCombobox
-              selectedClientId={search.clientId}
-              onSelectClient={handleClientChange}
+            <CustomerCombobox
+              selectedCustomerId={search.customerId}
+              onSelectCustomer={handleCustomerChange}
             />
           </div>
 

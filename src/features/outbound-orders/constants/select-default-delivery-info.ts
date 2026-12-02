@@ -1,16 +1,16 @@
-import type { Client } from "@/lib/types/client.type"
+import type { Customer } from "@/lib/types/customer.type"
 
 // Địa chỉ giao hàng + người nhận mặc định của phiếu giao hàng theo khách hàng: liên hệ chính
 // (không có thì liên hệ đầu tiên), điện thoại ưu tiên của liên hệ rồi mới đến của khách. Trống thì
 // "" — giá trị rỗng của ô nhập.
-export function selectDefaultDeliveryInfo(client: Client) {
+export function selectDefaultDeliveryInfo(customer: Customer) {
   const receiverContact =
-    client.contacts.find((contact) => contact.isPrimary) ??
-    client.contacts.at(0)
+    customer.contacts.find((contact) => contact.isPrimary) ??
+    customer.contacts.at(0)
 
   return {
-    deliveryAddress: client.address ?? "",
+    deliveryAddress: customer.address ?? "",
     receiverName: receiverContact?.name ?? "",
-    receiverPhone: receiverContact?.phoneNumber ?? client.phoneNumber ?? "",
+    receiverPhone: receiverContact?.phoneNumber ?? customer.phoneNumber ?? "",
   }
 }

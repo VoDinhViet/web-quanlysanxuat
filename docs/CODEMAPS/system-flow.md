@@ -106,7 +106,7 @@ NCR-NB vs NCR-KH (same table `ncrs`, same state machine, FE labels `ncrTypeLabel
 | | NCR-NB (`INTERNAL`, "NCR-NB (nội bộ)") | NCR-KH (`CUSTOMER`, "NCR-KH (khách hàng)") |
 |---|---|---|
 | Born by | auto from OQC SORT NG (`originType OQC`) or manual (3.6) | manual only (3.6) |
-| Required at create | none | clientId E304, departmentId E302 |
+| Required at create | none | customerId E304, departmentId E302 |
 | orderId (needed for secondary LSX, E305) | copied from the JOB's LSX | picked by the user |
 | Re-OQC / LSX phụ | yes, same routes | yes, same routes (needs `productionJobId` for 3.12: E311) |
 

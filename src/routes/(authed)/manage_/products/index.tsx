@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router"
 
 import { PagePending } from "@/components/shared/layouts/PagePending"
-import { clientOptionsQueryOptions } from "@/features/clients/api"
+import { customerOptionsQueryOptions } from "@/features/customers/api"
 import { itemsQueryOptions } from "@/features/products/api/options"
 import { ProductsPage } from "@/features/products/pages/ProductsPage"
 import { productsSearchSchema } from "@/features/products/schemas/products-search.schema"
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/(authed)/manage_/products/")({
         staleTime: "static",
       }),
       context.queryClient.query({
-        ...clientOptionsQueryOptions(""),
+        ...customerOptionsQueryOptions(""),
         staleTime: "static",
       }),
     ]),

@@ -27,7 +27,7 @@ export function ProductionJobInfoTab({
   const productionOrderQuery = useQuery(
     productionOrderQueryOptions(productionJob.productionOrderId)
   )
-  const { client, order } = productionJob
+  const { customer, order } = productionJob
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_340px]">
@@ -103,24 +103,28 @@ export function ProductionJobInfoTab({
           <ProductDocumentList productFiles={productionJob.productFiles} />
         </section>
 
-        {client && (
+        {customer && (
           <InfoSection title="Liên hệ khách hàng">
-            <InfoField label="Mã số thuế" mono value={client.taxCode ?? "—"} />
+            <InfoField
+              label="Mã số thuế"
+              mono
+              value={customer.taxCode ?? "—"}
+            />
             <InfoField
               label="Điện thoại"
               mono
-              value={client.phoneNumber ?? "—"}
+              value={customer.phoneNumber ?? "—"}
             />
             <InfoField
               className="col-span-2"
               label="Email"
-              value={client.email ?? "—"}
+              value={customer.email ?? "—"}
             />
             <InfoField
               className="col-span-full"
               label="Địa chỉ"
               wrap
-              value={client.address ?? "—"}
+              value={customer.address ?? "—"}
             />
           </InfoSection>
         )}

@@ -4,7 +4,7 @@ import { format, parseISO } from "date-fns"
 
 import { InventoryReceiptStatusBadge } from "@/features/inventory-receipts/components/primitives/InventoryReceiptBadges"
 import { createInventoryReceiptReturnFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-return.schema"
-import { clientQueryOptions } from "@/features/clients/api"
+import { customerQueryOptions } from "@/features/customers/api"
 import { withForm } from "@/hooks/use-app-form"
 import { vnZone } from "@/lib/time"
 import {
@@ -35,7 +35,7 @@ function PreviewField({ label, value }: PreviewFieldProps) {
 }
 
 // Phần dưới của bước ③ — xem lại thông tin phiếu sẽ tạo trước khi Lưu nháp/Xác nhận. Có 1 field suy từ fetch
-// riêng (`clientQueryOptions`, lấy tên khách hàng để hiển thị — form state chỉ giữ `clientId`),
+// riêng (`customerQueryOptions`, lấy tên khách hàng để hiển thị — form state chỉ giữ `customerId`),
 // cùng cách CreateInventoryReceiptPurchaseConfirmSection.tsx fetch supplierQueryOptions.
 export const CreateInventoryReceiptReturnConfirmSection = withForm({
   defaultValues: createInventoryReceiptReturnFormDefaultValues,
@@ -43,14 +43,14 @@ export const CreateInventoryReceiptReturnConfirmSection = withForm({
   render: function Render({ form }) {
     const receiptDate = useField({ form, name: "receiptDate" }).state.value
     const assetType = useField({ form, name: "assetType" }).state.value
-    const clientId = useField({ form, name: "clientId" }).state.value
+    const customerId = useField({ form, name: "customerId" }).state.value
     const reason = useField({ form, name: "reason" }).state.value
     const note = useField({ form, name: "note" }).state.value
     const requiresIqc = useField({ form, name: "requiresIqc" }).state.value
 
-    const { data: client } = useQuery({
-      ...clientQueryOptions(clientId),
-      enabled: Boolean(clientId),
+    const { data: customer } = useQuery({
+      ...customerQueryOptions(customerId),
+      enabled: Boolean(customerId),
     })
 
     return (
@@ -70,7 +70,7 @@ export const CreateInventoryReceiptReturnConfirmSection = withForm({
             label="Loại tài sản"
             value={
               inventoryReceiptAssetTypeLabels[
-                assetType ?? InventoryReceiptAssetType.CLIENT
+                assetType ?? InventoryReceiptAssetType.CUSTOMER
               ]
             }
           />
@@ -84,7 +84,7 @@ export const CreateInventoryReceiptReturnConfirmSection = withForm({
           />
           <PreviewField
             label="Khách hàng cung cấp"
-            value={client?.name ?? "—"}
+            value={customer?.name ?? "—"}
           />
           <PreviewField label="PO / Lý do" value={reason || "—"} />
           <PreviewField

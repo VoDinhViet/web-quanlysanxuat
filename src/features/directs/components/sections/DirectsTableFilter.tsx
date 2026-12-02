@@ -16,7 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
-import { ClientCombobox } from "@/components/shared/composites/ClientCombobox"
+import { CustomerCombobox } from "@/components/shared/composites/CustomerCombobox"
 import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
 import { CreateDirectMenu } from "@/features/directs/components/composites/CreateDirectMenu"
 import { itemCategoryOptionsQueryOptions } from "@/features/item-categories/api"
@@ -79,9 +79,9 @@ export function DirectsTableFilter() {
     })
   }, 300)
 
-  const handleClientChange = (value: string | undefined) => {
+  const handleCustomerChange = (value: string | undefined) => {
     void navigate({
-      search: (prev) => ({ ...prev, clientId: value, page: 1 }),
+      search: (prev) => ({ ...prev, customerId: value, page: 1 }),
     })
   }
 
@@ -106,7 +106,7 @@ export function DirectsTableFilter() {
       search: (prev) => {
         const {
           q: _q,
-          clientId: _clientId,
+          customerId: _customerId,
           itemCategoryId: _itemCategoryId,
           status: _status,
           order: _order,
@@ -145,14 +145,14 @@ export function DirectsTableFilter() {
 
           <div className="space-y-1.5">
             <Label
-              htmlFor="client-combobox"
+              htmlFor="customer-combobox"
               className="text-xs font-medium text-muted-foreground"
             >
               Khách hàng
             </Label>
-            <ClientCombobox
-              selectedClientId={search.clientId}
-              onSelectClient={handleClientChange}
+            <CustomerCombobox
+              selectedCustomerId={search.customerId}
+              onSelectCustomer={handleCustomerChange}
             />
           </div>
 

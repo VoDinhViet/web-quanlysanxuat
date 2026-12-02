@@ -30,7 +30,7 @@ function resolveCreateOrderErrorMessage(error: unknown): string {
   switch (error.response?.data.errorCode) {
     case "order.error.code_exists":
       return "Mã đơn hàng đã tồn tại."
-    case "order.error.client_not_found":
+    case "order.error.customer_not_found":
       return "Khách hàng không tồn tại."
     case "order.error.staff_not_found":
       return "Nhân viên kinh doanh không tồn tại."

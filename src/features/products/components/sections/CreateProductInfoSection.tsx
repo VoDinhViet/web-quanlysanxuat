@@ -6,7 +6,7 @@ import { ComboboxField } from "@/components/shared/composites/ComboboxField"
 import { UploadProductDocuments } from "@/features/products/components/composites/UploadProductDocuments"
 import { ProductImageField } from "@/features/products/components/composites/ProductImageField"
 import { createProductFormDefaultValues } from "@/features/products/schemas/create-product.schema"
-import { useGetClientOptions } from "@/features/clients/api"
+import { useGetCustomerOptions } from "@/features/customers/api"
 import { unitOptionsQueryOptions } from "@/features/units/api"
 import { itemStatusLabels } from "@/lib/types/item.type"
 import { buildOptionsFromLabels } from "@/lib/utils"
@@ -26,7 +26,7 @@ export const CreateProductInfoSection = withForm({
         unitOptions.map((unit) => ({ value: unit.id, label: unit.name })),
     })
 
-    const client = useGetClientOptions()
+    const customer = useGetCustomerOptions()
 
     return (
       <div>
@@ -90,7 +90,7 @@ export const CreateProductInfoSection = withForm({
                 )}
               </form.AppField>
 
-              <form.Field name="clientId">
+              <form.Field name="customerId">
                 {(field) => (
                   <ComboboxField
                     id={field.name}
@@ -105,9 +105,9 @@ export const CreateProductInfoSection = withForm({
                       field.state.meta.errors.length > 0
                     }
                     errors={field.state.meta.errors}
-                    options={client.options}
-                    onSearchChange={client.onSearchChange}
-                    isPending={client.isFetching}
+                    options={customer.options}
+                    onSearchChange={customer.onSearchChange}
+                    isPending={customer.isFetching}
                     emptyMessage="Không tìm thấy khách hàng"
                     disabled={disabled}
                   />

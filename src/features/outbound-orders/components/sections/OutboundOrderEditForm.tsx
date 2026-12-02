@@ -97,14 +97,14 @@ export function OutboundOrderEditForm({
       <OutboundOrderEditHeaderSection
         form={form}
         disabled={isPending}
-        clientName={order.client.name}
+        customerName={order.customer.name}
         items={items}
       />
 
       <OutboundOrderEditItemsSection
         form={form}
         disabled={isPending}
-        clientId={order.client.id}
+        customerId={order.customer.id}
         outboundOrderId={order.id}
         items={items}
       />

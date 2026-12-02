@@ -83,8 +83,8 @@ export function buildOrderColumns(options?: BuildOrderColumnsOptions) {
         )
       },
     }),
-    orderColumnHelper.accessor((row) => row.client?.name ?? "--", {
-      id: "client",
+    orderColumnHelper.accessor((row) => row.customer?.name ?? "--", {
+      id: "customer",
       header: "Khách hàng",
       meta: { headerClassName: "min-w-44" },
     }),

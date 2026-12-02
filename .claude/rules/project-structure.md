@@ -15,7 +15,7 @@ least two screens duplicate a near-identical set (e.g. create and update forms e
 own info/items/totals sections). Then split into subfolders named after the screen (`create/`,
 `update/`, `detail/`, `list/`); anything shared across screens stays at the root. Don't split
 preemptively, and migrate a feature's layout only when a change already touches it. `orders`,
-`clients`, `suppliers` and `materials` have split into `create/`/`update/`.
+`customers`, `suppliers` and `materials` have split into `create/`/`update/`.
 
 Domain types live in `src/lib/types/*.type.ts` — one file per domain, holding its types, enums
 and label maps together. Features import them via `@/lib/types/<name>.type`; `src/lib` never

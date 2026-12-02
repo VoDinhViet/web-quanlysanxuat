@@ -68,7 +68,7 @@ export const purchaseLedgerWarningDescriptions: Record<
 }
 
 /** Mirrors the backend's `PurchaseRequestRefResDto` as nested on a ledger row — declared locally
- *  rather than imported from `purchase-request.type.ts`, same idiom as `OrderClientRef`: each
+ *  rather than imported from `purchase-request.type.ts`, same idiom as `OrderCustomerRef`: each
  *  domain owns its own ref shape even where it happens to coincide with another domain's. */
 export type PurchaseLedgerPurchaseRequestRef = {
   id: string

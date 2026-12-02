@@ -3,21 +3,21 @@ import { Radio } from "@base-ui/react/radio"
 import { RadioGroup } from "@/components/ui/radio-group"
 import { ComboboxField } from "@/components/shared/composites/ComboboxField"
 import { withForm } from "@/hooks/use-app-form"
-import { useGetClientOptions } from "@/features/clients/api"
+import { useGetCustomerOptions } from "@/features/customers/api"
 import { getReceiptDateRange } from "@/features/inventory-receipts/constants/receipt-date"
 import { createInventoryReceiptReturnFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-return.schema"
 
 // Bước ① của wizard "Khách hàng" — tính năng nhận vật tư DO khách hàng cung cấp (không phải
 // khách hàng trả lại hàng đã mua). Chỉ 1 loại phiếu cố định RETURN, không có field "Loại phiếu",
 // khác CreateInventoryReceiptHeaderSection.tsx ở combobox "Khách hàng cung cấp" thay cho các
-// combobox NCC/PO/Job. Cùng lý do, `assetType` cũng khoá cứng CLIENT (không hiện field chọn) —
+// combobox NCC/PO/Job. Cùng lý do, `assetType` cũng khoá cứng CUSTOMER (không hiện field chọn) —
 // lane này chỉ có đúng 1 tình huống hợp lệ, để chọn tay dễ nhầm sang COMPANY.
 export const CreateInventoryReceiptReturnHeaderSection = withForm({
   defaultValues: createInventoryReceiptReturnFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
     const { min, max } = getReceiptDateRange()
-    const client = useGetClientOptions()
+    const customer = useGetCustomerOptions()
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -43,7 +43,7 @@ export const CreateInventoryReceiptReturnHeaderSection = withForm({
             )}
           </form.AppField>
 
-          <form.Field name="clientId">
+          <form.Field name="customerId">
             {(field) => (
               <ComboboxField
                 id={field.name}
@@ -58,9 +58,9 @@ export const CreateInventoryReceiptReturnHeaderSection = withForm({
                   field.state.meta.errors.length > 0
                 }
                 errors={field.state.meta.errors}
-                options={client.options}
-                onSearchChange={client.onSearchChange}
-                isPending={client.isFetching}
+                options={customer.options}
+                onSearchChange={customer.onSearchChange}
+                isPending={customer.isFetching}
                 emptyMessage="Không tìm thấy khách hàng"
                 disabled={disabled}
               />

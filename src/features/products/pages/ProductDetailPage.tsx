@@ -26,7 +26,7 @@ import type { UpdateProductSchema } from "@/features/products/schemas/update-pro
 import type { Item } from "@/lib/types/item.type"
 
 // Item → raw form values: nullable relations/text become "", the nested
-// unit/client refs collapse to their id for the selects.
+// unit/customer refs collapse to their id for the selects.
 function getProductDefaultValues(product: Item): UpdateProductSchema {
   return {
     itemId: product.id,
@@ -34,7 +34,7 @@ function getProductDefaultValues(product: Item): UpdateProductSchema {
     revision: product.revision,
     name: product.name,
     unitId: product.unit.id,
-    clientId: product.client?.id ?? "",
+    customerId: product.customer?.id ?? "",
     image: product.image,
     files: product.files.map((itemFile) => itemFile.file),
     status: product.status,
@@ -132,7 +132,7 @@ export function ProductDetailPage() {
                   <ProductInfoTab
                     form={form}
                     isSaving={isPending}
-                    selectedClient={buildSelectOption(product.client)}
+                    selectedCustomer={buildSelectOption(product.customer)}
                   />
                 </TabsContent>
 

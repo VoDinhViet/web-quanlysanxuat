@@ -22,7 +22,7 @@ function resolveCreateOutboundOrderErrorMessage(error: unknown): string {
       return "Không tìm thấy dòng PO nguồn."
     case "outbound_order.error.order_item_not_deliverable":
       return "Có dòng PO không còn ở trạng thái có thể giao."
-    case "outbound_order.error.client_mismatch":
+    case "outbound_order.error.customer_mismatch":
       return "Có dòng không cùng khách hàng với phiếu — vui lòng chọn lại."
     case "outbound_order.error.quantity_exceeds_ordered":
       return "SL giao vượt SL đặt của dòng PO."

@@ -4,7 +4,7 @@ import { getUserOptions } from "@/features/users/api/server-functions/get-user-o
 
 // Purpose-built dropdown endpoint (GET /api/users/options) — see
 // use-get-user-options.ts (purchase-orders feature) for the debounced combobox hook built on
-// top, mirroring use-get-client-options.ts.
+// top, mirroring use-get-customer-options.ts.
 export const userOptionsQueryOptions = (q: string) =>
   queryOptions({
     queryKey: ["users", "options", q],

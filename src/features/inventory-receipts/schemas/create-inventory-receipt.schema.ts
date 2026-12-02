@@ -39,7 +39,7 @@ export const createInventoryReceiptSchema = z.object({
     }, RECEIPT_DATE_OUT_OF_RANGE_MESSAGE)
     .transform(toIsoDate),
   supplierId: z.string().trim().transform(emptyToUndefined),
-  clientId: z.string().trim().transform(emptyToUndefined),
+  customerId: z.string().trim().transform(emptyToUndefined),
   purchaseRequestId: z.string().trim().transform(emptyToUndefined),
   productionOrderId: z.string().trim().transform(emptyToUndefined),
   productionJobId: z.string().trim().transform(emptyToUndefined),
@@ -73,7 +73,7 @@ export const createInventoryReceiptFormDefaultValues: CreateInventoryReceiptSche
     receiptType: InventoryReceiptType.PURCHASE,
     receiptDate: "",
     supplierId: "",
-    clientId: "",
+    customerId: "",
     purchaseRequestId: "",
     productionOrderId: "",
     productionJobId: "",

@@ -4,7 +4,7 @@ import { FulfillmentType } from "@/lib/types/outbound-order.type"
 
 // Một dòng của phiếu đang sửa — dòng có sẵn (round-trip nguyên vẹn từ OutboundOrderItem, chỉ
 // quantity/note đổi được) hoặc dòng vừa thêm qua popup "Thêm từ PO/Job"
-// (OutboundOrderAddItemsDialog.tsx, đọc GET .../unfulfilled-order-items với `clientId`/
+// (OutboundOrderAddItemsDialog.tsx, đọc GET .../unfulfilled-order-items với `customerId`/
 // `excludeOutboundOrderId` — BE đã loại trừ chéo DO đang sửa sẵn, xem outbound-orders.query.ts).
 // orderItemId/itemId/productionJobId không editable trực tiếp ở UI dù schema cho phép — chỉ
 // gán khi chọn dòng từ popup hoặc round-trip từ dòng có sẵn.
@@ -25,7 +25,7 @@ export type UpdateOutboundOrderItemValue = z.input<
 >
 
 // Wire contract cho PATCH /api/outbound-orders/:outboundOrderId (BUG-090) — chỉ hợp lệ khi phiếu
-// còn DRAFT (E259). clientId không có ở đây — bất biến, khớp UpdateOutboundOrderReqDto
+// còn DRAFT (E259). customerId không có ở đây — bất biến, khớp UpdateOutboundOrderReqDto
 // (be-quanlysanxuat) bỏ field này.
 export const updateOutboundOrderSchema = z.object({
   outboundOrderId: z.uuid(),

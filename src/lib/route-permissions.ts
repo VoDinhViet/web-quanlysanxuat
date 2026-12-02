@@ -35,9 +35,9 @@ type MatchedRoutePath = MakeRouteMatchUnion["fullPath"]
 const routePermissions: Record<ManageRoutePath, PermissionCode | null> = {
   "/manage": null,
 
-  "/manage/clients": "clients:read",
-  "/manage/clients/create": "clients:create",
-  "/manage/clients/$clientId/update": "clients:update",
+  "/manage/customers": "customers:read",
+  "/manage/customers/create": "customers:create",
+  "/manage/customers/$customerId/update": "customers:update",
 
   "/manage/departments": "departments:read",
   "/manage/departments/$departmentId": "departments:read",

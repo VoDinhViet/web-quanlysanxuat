@@ -1,6 +1,6 @@
 import type { FileResource } from "@/lib/types/file.type"
 import type { OperationType } from "@/lib/types/operation.type"
-import type { OrderClientRef, OrderRef } from "@/lib/types/order.type"
+import type { OrderCustomerRef, OrderRef } from "@/lib/types/order.type"
 import type { ItemFile, ItemRef } from "@/lib/types/item.type"
 import type { NcrProductionAction } from "@/lib/types/ncr.type"
 import type { UnitRef } from "@/lib/types/unit.type"
@@ -65,7 +65,7 @@ export type ProductionJob = {
   orderCode: string
   buyerPoNo: string | null
   item: ItemRef
-  client: OrderClientRef | null
+  customer: OrderCustomerRef | null
   image: FileResource | null
   quantity: number
   orderDate: string
@@ -76,7 +76,7 @@ export type ProductionJob = {
 }
 
 /** Mirrors the backend's ProductionJobDetailResDto (`GET /production-jobs/:jobId`) — joins in
- *  the parent order, its client and the FG item (`OrderBaseResDto`/`ClientBaseResDto`/
+ *  the parent order, its customer and the FG item (`OrderBaseResDto`/`CustomerBaseResDto`/
  *  `ItemRefResDto` server-side). `productionOrderId` has no matching LSX code on this endpoint —
  *  the detail screen links to the LSX by id instead of rendering its code. */
 export type ProductionJobDetail = {
@@ -89,9 +89,9 @@ export type ProductionJobDetail = {
   ncrId: string | null
   ncrCode: string | null
   order: OrderRef
-  // Cùng một dòng `clients` với `order.client` (service leftJoin `clients` trên
-  // `orders.client_id`) — backend expose ở cả 2 chỗ; UI đọc field top-level này.
-  client: OrderClientRef | null
+  // Cùng một dòng `customers` với `order.customer` (service leftJoin `customers` trên
+  // `orders.customer_id`) — backend expose ở cả 2 chỗ; UI đọc field top-level này.
+  customer: OrderCustomerRef | null
   itemId: string
   item: ItemRef
   // Đơn vị tính của sản phẩm — null khi sản phẩm không còn đơn vị (BE leftJoin `units`).

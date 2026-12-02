@@ -32,7 +32,7 @@ import type {
   InventoryReceiptPurchaseOrderRef,
   InventoryReceiptPurchaseRequestRef,
 } from "@/lib/types/inventory-receipt.type"
-import type { ClientRef } from "@/lib/types/client.type"
+import type { CustomerRef } from "@/lib/types/customer.type"
 import type { SupplierRef } from "@/lib/types/supplier.type"
 
 export function SupplierLink({ supplier }: { supplier: SupplierRef }) {
@@ -71,19 +71,19 @@ export function PurchaseOrderLinks({
 type InventoryReceiptSourceCellProps = {
   purchaseOrders: InventoryReceiptPurchaseOrderRef[]
   supplier: SupplierRef | null
-  client: ClientRef | null
+  customer: CustomerRef | null
   purchaseRequest: InventoryReceiptPurchaseRequestRef | null
   productionOrder: InventoryReceiptProductionOrderRef | null
 }
 
-// Ưu tiên hiển thị PO → NCC → Khách hàng → PR → "—". `supplier`/`client` loại trừ lẫn nhau
+// Ưu tiên hiển thị PO → NCC → Khách hàng → PR → "—". `supplier`/`customer` loại trừ lẫn nhau
 // (E253) nên không bao giờ cùng có giá trị. `productionOrder` không tham gia hiển thị (phiếu từ
 // LSX hiếm khi cũng gắn NCC/PO) nhưng vẫn nhận qua props để chữ ký khớp đủ 5 nguồn gốc có thể có
 // trên một phiếu — tránh gọi nhầm thiếu tham số khi thêm cột khác sau này.
 export function InventoryReceiptSourceCell({
   purchaseOrders,
   supplier,
-  client,
+  customer,
   purchaseRequest,
 }: InventoryReceiptSourceCellProps) {
   if (purchaseOrders.length > 0) {
@@ -94,8 +94,8 @@ export function InventoryReceiptSourceCell({
     return <SupplierLink supplier={supplier} />
   }
 
-  if (client) {
-    return <span className="text-xs text-foreground">{client.name}</span>
+  if (customer) {
+    return <span className="text-xs text-foreground">{customer.name}</span>
   }
 
   if (purchaseRequest) {

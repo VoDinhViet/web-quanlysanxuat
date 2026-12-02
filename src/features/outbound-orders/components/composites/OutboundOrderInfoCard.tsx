@@ -20,7 +20,7 @@ type OutboundOrderInfoCardProps = {
 }
 
 // Ghi chú + người tạo + người/ngày duyệt (ẩn khi chưa duyệt) — hai field thật còn lại chưa có chỗ
-// hiển thị (client/fulfillmentDate/fulfillmentType đã có ở header's meta grid). Địa chỉ giao/tài
+// hiển thị (customer/fulfillmentDate/fulfillmentType đã có ở header's meta grid). Địa chỉ giao/tài
 // xế/SĐT cũ đã bỏ — BE chưa có field nào cho vận chuyển (docs/domains/inventory.md, mục "Giao
 // hàng"). Lý do từ chối đã có OutboundOrderRejectionNotice.tsx riêng, không lặp lại ở đây.
 export function OutboundOrderInfoCard({ order }: OutboundOrderInfoCardProps) {

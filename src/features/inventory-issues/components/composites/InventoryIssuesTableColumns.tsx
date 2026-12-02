@@ -80,7 +80,7 @@ export const inventoryIssuesColumns = col.columns([
             {outboundOrder.code}
           </Link>
           <span className="text-xs text-muted-foreground">
-            {outboundOrder.client.name}
+            {outboundOrder.customer.name}
           </span>
         </div>
       )

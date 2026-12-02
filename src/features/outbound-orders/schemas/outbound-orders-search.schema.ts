@@ -18,7 +18,7 @@ export const outboundOrdersSearchSchema = z.object({
   page: z.number().int().min(1).catch(1),
   limit: z.union([z.literal(10), z.literal(20), z.literal(50)]).catch(20),
   q: z.string().trim().min(1).optional().catch(undefined), // Mã DO
-  clientId: z.string().trim().min(1).optional().catch(undefined),
+  customerId: z.string().trim().min(1).optional().catch(undefined),
   poNo: z.string().trim().min(1).optional().catch(undefined), // PO của khách hoặc mã SO
   itemCode: z.string().trim().min(1).optional().catch(undefined),
   itemName: z.string().trim().min(1).optional().catch(undefined),

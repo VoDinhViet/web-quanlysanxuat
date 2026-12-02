@@ -92,12 +92,12 @@ export function CreateOrderForm() {
 
   const [step, setStep] = useState<CreateOrderWizardStep>("info")
 
-  const clientId = useField({ form, name: "clientId" }).state.value
+  const customerId = useField({ form, name: "customerId" }).state.value
   const orderDate = useField({ form, name: "orderDate" }).state.value
   const dueDate = useField({ form, name: "dueDate" }).state.value
   const exchangeRate = useField({ form, name: "exchangeRate" }).state.value
   const canGoToSelectItems =
-    Boolean(clientId) &&
+    Boolean(customerId) &&
     Boolean(orderDate) &&
     Boolean(dueDate) &&
     exchangeRate !== undefined

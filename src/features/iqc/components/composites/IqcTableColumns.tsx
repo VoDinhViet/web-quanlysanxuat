@@ -52,7 +52,7 @@ export const iqcColumns = iqcColumnHelper.columns([
   }),
 
   iqcColumnHelper.accessor(
-    (row) => row.supplier?.name ?? row.client?.name ?? "—",
+    (row) => row.supplier?.name ?? row.customer?.name ?? "—",
     {
       id: "supplier",
       header: "NCC / Khách hàng",

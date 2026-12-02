@@ -19,7 +19,7 @@ import {
 import { Label } from "@/components/ui/label"
 import { ComboboxField } from "@/components/shared/composites/ComboboxField"
 import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { useGetClientOptions } from "@/features/clients/api"
+import { useGetCustomerOptions } from "@/features/customers/api"
 import { directsQueryOptions } from "@/features/directs/api"
 import { buildPurchaseRequestDirectPickerColumns } from "@/features/purchase-requests/components/composites/PurchaseRequestCreateDirectPickerColumns"
 import { createPurchaseRequestFormDefaultValues } from "@/features/purchase-requests/schemas/create-purchase-request.schema"
@@ -56,7 +56,7 @@ export const PurchaseRequestCreateDirectPickerSection = withForm({
     const [pageSize, setPageSize] = useState<PageSize>(10)
     const [q, setQ] = useState("")
     const [debouncedQ] = useDebounceValue(q, 300)
-    const [clientId, setClientId] = useState<string | undefined>()
+    const [customerId, setCustomerId] = useState<string | undefined>()
 
     // `useField`, not `form.Field`'s render-prop — useReactTable/useMemo below are real hooks
     // and can only be called at the component's top level, not inside a nested render-prop
@@ -65,14 +65,14 @@ export const PurchaseRequestCreateDirectPickerSection = withForm({
     const itemsField = useField({ form, name: "items" })
     const items = itemsField.state.value
 
-    const client = useGetClientOptions()
+    const customer = useGetCustomerOptions()
 
     const directsQuery = useQuery({
       ...directsQueryOptions({
         page,
         limit: pageSize,
         q: debouncedQ.trim() || undefined,
-        clientId,
+        customerId,
         status: ItemStatus.ACTIVE,
       }),
       placeholderData: keepPreviousData,
@@ -184,21 +184,21 @@ export const PurchaseRequestCreateDirectPickerSection = withForm({
 
           <div className="space-y-1.5">
             <Label
-              htmlFor="purchase-request-picker-client"
+              htmlFor="purchase-request-picker-customer"
               className="text-xs font-medium text-muted-foreground"
             >
               Khách hàng
             </Label>
             <ComboboxField
-              id="purchase-request-picker-client"
-              value={clientId}
+              id="purchase-request-picker-customer"
+              value={customerId}
               onValueChange={(value) => {
-                setClientId(value)
+                setCustomerId(value)
                 setPage(1)
               }}
-              options={client.options}
-              onSearchChange={client.onSearchChange}
-              isPending={client.isFetching}
+              options={customer.options}
+              onSearchChange={customer.onSearchChange}
+              isPending={customer.isFetching}
               emptyMessage="Không tìm thấy khách hàng"
               placeholder="Tìm khách hàng..."
               disabled={disabled}

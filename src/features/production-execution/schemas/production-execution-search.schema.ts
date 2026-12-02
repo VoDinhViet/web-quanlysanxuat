@@ -24,7 +24,7 @@ export const productionExecutionSearchSchema = z.object({
     .enum(productionOperationProgressStatusOrder)
     .optional()
     .catch(undefined),
-  clientId: z.string().trim().min(1).optional().catch(undefined),
+  customerId: z.string().trim().min(1).optional().catch(undefined),
   dueDateFrom: z.iso.date().optional().catch(undefined),
   dueDateTo: z.iso.date().optional().catch(undefined),
   operationId: z.string().trim().min(1).optional().catch(undefined),
@@ -46,5 +46,5 @@ export type ProductionExecutionSearchSchema = z.infer<
 // so the two can't drift.
 export type ProductionExecutionFilters = Pick<
   ProductionExecutionSearchSchema,
-  "q" | "clientId" | "dueDateFrom" | "dueDateTo" | "operationSort"
+  "q" | "customerId" | "dueDateFrom" | "dueDateTo" | "operationSort"
 >

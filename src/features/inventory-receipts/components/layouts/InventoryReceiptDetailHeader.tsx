@@ -62,7 +62,7 @@ export function InventoryReceiptDetailHeader({
                 <InventoryReceiptSourceCell
                   purchaseOrders={inventoryReceipt.purchaseOrders}
                   supplier={inventoryReceipt.supplier}
-                  client={inventoryReceipt.client}
+                  customer={inventoryReceipt.customer}
                   purchaseRequest={inventoryReceipt.purchaseRequest}
                   productionOrder={inventoryReceipt.productionOrder}
                 />

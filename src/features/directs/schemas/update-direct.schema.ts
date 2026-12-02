@@ -13,7 +13,7 @@ import { ItemStatus } from "@/lib/types/item.type"
 // at the call site. Deliberately shares no field definitions with create-direct.schema.ts: on
 // a PATCH an omitted key means "leave unchanged", not "not provided", so every optional field here
 // transforms ""→null (an explicit clear) instead of ""→undefined — see UpdateItemReqDto's
-// `nullable: true` fields on the backend. No `directGroupId`/`type` (INTERNAL/CLIENT) — both
+// `nullable: true` fields on the backend. No `directGroupId`/`type` (INTERNAL/CUSTOMER) — both
 // concepts were dropped when products+directs merged into `items`
 // (be-quanlysanxuat/docs/decisions/items-merge.md). No `attachments` — `direct_attachments`
 // was dropped too.
@@ -30,7 +30,7 @@ export const updateDirectSchema = z.object({
     .min(1, "Vui lòng nhập tên vật tư")
     .max(255, "Tên vật tư tối đa 255 ký tự"),
   unitId: z.string().trim().min(1, "Vui lòng chọn đơn vị tính"),
-  clientId: z.string().trim().transform(emptyToNull),
+  customerId: z.string().trim().transform(emptyToNull),
   itemCategoryId: z.string().trim().transform(emptyToNull),
   image: imageFieldSchema,
   status: z.enum(ItemStatus),
@@ -100,7 +100,7 @@ export const updateDirectFormDefaultValues: UpdateDirectSchema = {
   code: "",
   name: "",
   unitId: "",
-  clientId: "",
+  customerId: "",
   itemCategoryId: "",
   image: null,
   status: ItemStatus.ACTIVE,

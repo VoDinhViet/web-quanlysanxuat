@@ -34,7 +34,7 @@ function resolveUpdateItemErrorMessage(error: unknown): string {
       return "File đính kèm không còn tồn tại. Vui lòng tải lên lại."
     case "unit.error.not_found":
       return "Đơn vị tính không tồn tại."
-    case "client.error.not_found":
+    case "customer.error.not_found":
       return "Khách hàng không tồn tại."
     case "auth.error.forbidden":
       return "Bạn không có quyền thực hiện thao tác này."

@@ -71,8 +71,8 @@ export const productColumns = productColumnHelper.columns([
       cellClassName: "text-center font-mono",
     },
   }),
-  productColumnHelper.accessor((row) => row.client?.name ?? "—", {
-    id: "client",
+  productColumnHelper.accessor((row) => row.customer?.name ?? "—", {
+    id: "customer",
     header: "Khách hàng",
     meta: { headerClassName: "min-w-32" },
     cell: ({ getValue }) => (

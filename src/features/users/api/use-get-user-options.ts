@@ -4,7 +4,7 @@ import { useDebounceValue } from "usehooks-ts"
 import { userOptionsQueryOptions } from "@/features/users/api/options"
 
 // Server-searched options for a "Người phụ trách"/"Nhân viên kinh doanh"-style combobox — same
-// idiom as clients' useGetClientOptions.ts: debounces the typed term and reads through this
+// idiom as customers' useGetCustomerOptions.ts: debounces the typed term and reads through this
 // feature's own query cache, so a user write invalidates it along with the rest of `["users"]`.
 // Lives here (not in the consuming feature's own hooks/) so orders can use it too without
 // importing purchase-orders' hooks/ — see .claude/rules/architecture.md "Layer boundaries".

@@ -26,7 +26,7 @@ const getItemsSchema = z.object({
   page: z.number().int().min(1).optional(),
   limit: z.number().int().min(1).optional(),
   q: optional(z.string().trim()),
-  clientId: z.string().trim().min(1).optional(),
+  customerId: z.string().trim().min(1).optional(),
   status: z.enum(ItemStatus).optional(),
   order: z.enum(["ASC", "DESC"]).optional(),
 })

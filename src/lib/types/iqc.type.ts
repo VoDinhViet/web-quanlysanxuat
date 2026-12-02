@@ -1,4 +1,4 @@
-import type { ClientRef } from "@/lib/types/client.type"
+import type { CustomerRef } from "@/lib/types/customer.type"
 import type { FileResource } from "@/lib/types/file.type"
 import type { InventoryDocumentStatus } from "@/lib/types/supplier-return.type"
 import type { SupplierRef } from "@/lib/types/supplier.type"
@@ -82,15 +82,15 @@ export const iqcStatusDescriptions: Record<IqcStatus, string> = {
  *  `result` is null for a `NOT_INSPECTED` row (chưa kiểm); `disposition` is only ever
  *  set when `result` is FAIL (DB check constraint `chk_iqc_inspections_disposition_requires_fail`);
  *  `purchaseOrder`/`reason` are the "PO / Lý do" column's two mutually-exclusive sources (see
- *  docs/domains/quality.md). `supplier`/`client` are also mutually exclusive — `client` only set
- *  when the row was generated from a client RETURN receipt (BUG-038/065). */
+ *  docs/domains/quality.md). `supplier`/`customer` are also mutually exclusive — `customer` only set
+ *  when the row was generated from a customer RETURN receipt (BUG-038/065). */
 export type Iqc = {
   id: string
   code: string
   inventoryReceipt: { id: string; code: string } | null
   purchaseOrder: { id: string; code: string } | null
   supplier: SupplierRef | null
-  client: ClientRef | null
+  customer: CustomerRef | null
   // Snapshot mã/tên — luôn có; `item` null khi lô kiểm là node COMPONENT nhận về từ OS-IN (không phải
   // một item), khi đó chỉ còn `itemCode`/`itemName` để hiển thị.
   itemCode: string

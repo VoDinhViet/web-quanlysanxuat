@@ -25,7 +25,7 @@ export function ProductionExecutionPage() {
     operationId,
     limit,
     q,
-    clientId,
+    customerId,
     dueDateFrom,
     dueDateTo,
     operationSort,
@@ -37,7 +37,7 @@ export function ProductionExecutionPage() {
   const operationsQuery = useQuery(
     productionExecutionOperationsQueryOptions({
       q,
-      clientId,
+      customerId,
       dueDateFrom,
       dueDateTo,
       operationSort,

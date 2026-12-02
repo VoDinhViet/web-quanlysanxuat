@@ -16,7 +16,7 @@ import { exportProductionJobsPlanPdf } from "@/features/production-jobs/api/serv
 import { downloadBase64File, PDF_MIME_TYPE } from "@/lib/download-file"
 import type { ProductionJob } from "@/lib/types/production-job.type"
 
-type SelectedJobClient = { id: string; name: string }
+type SelectedJobCustomer = { id: string; name: string }
 
 export function ProductionJobsPage() {
   // useSearch keys off the file-based route id. The loader prefetched this
@@ -34,12 +34,12 @@ export function ProductionJobsPage() {
   // Biểu mẫu kế hoạch thuộc về đúng một khách hàng: tích Job đầu tiên sẽ khoá khách hàng, các
   // Job của khách hàng khác bị vô hiệu cho tới khi bỏ chọn hết. Lưu jobId → khách hàng để lựa
   // chọn giữ được qua các trang.
-  const [selection, setSelection] = useState<Map<string, SelectedJobClient>>(
+  const [selection, setSelection] = useState<Map<string, SelectedJobCustomer>>(
     () => new Map()
   )
   const selectedJobIds = new Set(selection.keys())
-  const selectedClient = selection.values().next().value
-  const selectedClientId = selectedClient?.id
+  const selectedCustomer = selection.values().next().value
+  const selectedCustomerId = selectedCustomer?.id
   const pageJobs = productionJobsQuery.data?.data
 
   const handleClearSelection = useCallback(() => {
@@ -51,8 +51,8 @@ export function ProductionJobsPage() {
       const next = new Map(prev)
       if (next.has(job.id)) {
         next.delete(job.id)
-      } else if (job.client !== null) {
-        next.set(job.id, { id: job.client.id, name: job.client.name })
+      } else if (job.customer !== null) {
+        next.set(job.id, { id: job.customer.id, name: job.customer.name })
       }
       return next
     })
@@ -62,13 +62,14 @@ export function ProductionJobsPage() {
     (checked: boolean) => {
       setSelection((prev) => {
         const next = new Map(prev)
-        const targetClientId =
+        const targetCustomerId =
           prev.values().next().value?.id ??
-          pageJobs?.find((job) => job.client !== null)?.client?.id
+          pageJobs?.find((job) => job.customer !== null)?.customer?.id
         for (const job of pageJobs ?? []) {
-          if (job.client === null || job.client.id !== targetClientId) continue
+          if (job.customer === null || job.customer.id !== targetCustomerId)
+            continue
           if (checked) {
-            next.set(job.id, { id: job.client.id, name: job.client.name })
+            next.set(job.id, { id: job.customer.id, name: job.customer.name })
           } else {
             next.delete(job.id)
           }
@@ -111,10 +112,10 @@ export function ProductionJobsPage() {
           onExportPlan={handleExportPlan}
         />
 
-        {selectedClient !== undefined && (
+        {selectedCustomer !== undefined && (
           <ProductionJobsSelectionBar
             selectedCount={selectedJobIds.size}
-            clientName={selectedClient.name}
+            customerName={selectedCustomer.name}
             onClearSelection={handleClearSelection}
           />
         )}
@@ -132,7 +133,7 @@ export function ProductionJobsPage() {
             pagination={productionJobsQuery.data.pagination}
             isPending={productionJobsQuery.isFetching}
             selectedJobIds={selectedJobIds}
-            selectedClientId={selectedClientId}
+            selectedCustomerId={selectedCustomerId}
             onToggleJob={handleToggleJob}
             onToggleAll={handleToggleAll}
           />

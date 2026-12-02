@@ -12,7 +12,7 @@ function resolveCreateNcrErrorMessage(error: unknown): string {
   }
 
   switch (error.response?.data.errorCode) {
-    case "ncr.error.client_required":
+    case "ncr.error.customer_required":
       return "NCR khách hàng cần chọn khách hàng."
     case "ncr.error.department_required":
       return "Vui lòng chọn bộ phận phát sinh NCR."

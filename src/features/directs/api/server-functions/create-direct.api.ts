@@ -33,7 +33,7 @@ function resolveCreateDirectErrorMessage(error: unknown): string {
       return "File đính kèm không còn tồn tại. Vui lòng tải lên lại."
     case "unit.error.not_found":
       return "Đơn vị tính không tồn tại."
-    case "client.error.not_found":
+    case "customer.error.not_found":
       return "Khách hàng không tồn tại."
     case "item_category.error.not_found":
       return "Nhóm vật tư không tồn tại."

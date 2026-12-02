@@ -12,7 +12,7 @@ export function getRouter() {
       queries: {
         // Three freshness tiers. This is the default one: data is fresh for 30s, so going back to
         // a page just visited reuses the cache instead of refetching; older data is served
-        // instantly and revalidated in the background. Reference lists (units, clients, ...)
+        // instantly and revalidated in the background. Reference lists (units, customers, ...)
         // override it upward with a literal 5–15 min `staleTime`; fast-moving screens (stock,
         // production execution) override it to 0. Every mutation invalidates the feature roots
         // it affects, so the user's own writes are never hidden behind this window.

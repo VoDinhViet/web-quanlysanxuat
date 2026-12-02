@@ -15,7 +15,7 @@ export type ProductionJobItemPickerRow = {
   name: string
   unit: UnitRef
   image: FileResource | null
-  client: { name: string } | null
+  customer: { name: string } | null
 }
 
 const pickerColumnHelper = createColumnHelper<
@@ -80,8 +80,8 @@ export function buildProductionJobItemPickerColumns({
         <span className="text-xs text-muted-foreground">{getValue()}</span>
       ),
     }),
-    pickerColumnHelper.accessor((row) => row.client?.name ?? "—", {
-      id: "client",
+    pickerColumnHelper.accessor((row) => row.customer?.name ?? "—", {
+      id: "customer",
       header: "Khách hàng",
       meta: { headerClassName: "min-w-24" },
       cell: ({ getValue }) => (

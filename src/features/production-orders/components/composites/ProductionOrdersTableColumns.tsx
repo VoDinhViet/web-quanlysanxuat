@@ -54,11 +54,14 @@ export const productionOrderColumns = productionOrderColumnHelper.columns([
     meta: { headerClassName: "min-w-28" },
     cell: ({ getValue }) => <span className="font-mono">{getValue()}</span>,
   }),
-  productionOrderColumnHelper.accessor((row) => row.order.client?.name ?? "—", {
-    id: "client",
-    header: "Khách hàng",
-    meta: { headerClassName: "min-w-44" },
-  }),
+  productionOrderColumnHelper.accessor(
+    (row) => row.order.customer?.name ?? "—",
+    {
+      id: "customer",
+      header: "Khách hàng",
+      meta: { headerClassName: "min-w-44" },
+    }
+  ),
   productionOrderColumnHelper.accessor((row) => row.order.orderDate, {
     id: "orderDate",
     header: "Ngày đặt đơn",

@@ -41,7 +41,7 @@ function resolveUpdateOrderErrorMessage(error: unknown): string {
       return "Không tìm thấy đơn hàng."
     case "order.error.not_editable":
       return "Đơn hàng đã hoàn thành hoặc đã hủy nên không thể chỉnh sửa."
-    case "order.error.client_not_found":
+    case "order.error.customer_not_found":
       return "Khách hàng không tồn tại."
     case "order.error.staff_not_found":
       return "Nhân viên kinh doanh không tồn tại."

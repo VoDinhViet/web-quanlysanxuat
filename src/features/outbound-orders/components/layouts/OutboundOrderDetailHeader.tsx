@@ -17,7 +17,7 @@ type OutboundOrderDetailHeaderProps = {
   isEditing: boolean
 }
 
-// Meta grid giữ field BE thật sự trả — client/fulfillmentDate/fulfillmentType (gốc) +
+// Meta grid giữ field BE thật sự trả — customer/fulfillmentDate/fulfillmentType (gốc) +
 // deliveryAddress/receiverName/receiverPhone/vehicle (BUG-090, mở rộng theo UI Spec, đều
 // nullable). Không có kho xuất — BE bỏ warehouseId khỏi outbound_orders.
 export function OutboundOrderDetailHeader({
@@ -48,7 +48,7 @@ export function OutboundOrderDetailHeader({
 
         {!isEditing && (
           <div className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-3">
-            <MetaField label="Khách hàng" value={order.client.name} />
+            <MetaField label="Khách hàng" value={order.customer.name} />
             <MetaField
               label="Ngày giao"
               value={format(

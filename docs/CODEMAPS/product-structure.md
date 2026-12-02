@@ -17,11 +17,11 @@ There is no `src/features/items/`: the BE `items` table is split on the FE by a 
 Permission gate = entry in `src/lib/route-permissions.ts` (checked in `(authed)` beforeLoad). Route files under `src/routes/(authed)/manage_/`.
 | UI route (URL) | Route file | Page component | Loader preloads (options) | Permission gate | Reached from |
 |---|---|---|---|---|---|
-| /manage/products | products/index.tsx | ProductsPage | itemsQueryOptions, clientOptionsQueryOptions | items:read | Sidebar "Sản phẩm" |
+| /manage/products | products/index.tsx | ProductsPage | itemsQueryOptions, customerOptionsQueryOptions | items:read | Sidebar "Sản phẩm" |
 | /manage/products/create | products_/create/index.tsx | CreateProductPage | unitOptionsQueryOptions | items:create | list "Thêm sản phẩm" |
 | /manage/products/$productId?tab=info\|boms\|directs | products_/$productId.tsx | ProductDetailPage | itemQueryOptions, unitOptionsQueryOptions | items:read | list row; IQC/OQC/Job/supplier-return/stock detail also preload `itemQueryOptions` |
 | /manage/products/$productId/bom/$bomItemId?tab= | products_/$productId_/bom/$bomItemId.tsx | BomItemDetailPage | itemBomQueryOptions, bomItemOperationsQueryOptions, itemQueryOptions, unitOptionsQueryOptions | items:read | BOM tree row on product detail tab "Cấu trúc & Công đoạn" |
-| /manage/directs | directs/index.tsx | DirectsPage | directsQueryOptions, clientsQueryOptions | items:read | Sidebar "Vật tư" |
+| /manage/directs | directs/index.tsx | DirectsPage | directsQueryOptions, customersQueryOptions | items:read | Sidebar "Vật tư" |
 | /manage/directs/create | directs_/create/index.tsx | CreateDirectPage | supplierOptionsQueryOptions, unitOptionsQueryOptions | items:create | list menu "Tạo vật tư mới" |
 | /manage/directs/import | directs_/import/index.tsx | ImportDirectsPage | none | items:create | list menu "Nhập từ Excel" |
 | /manage/directs/$directId/update | directs_/$directId.update.tsx | UpdateDirectPage | directQueryOptions, supplierOptionsQueryOptions, unitOptionsQueryOptions | items:update | list row "Chỉnh sửa" |

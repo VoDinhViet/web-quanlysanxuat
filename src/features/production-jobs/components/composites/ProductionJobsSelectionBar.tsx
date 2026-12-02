@@ -2,13 +2,13 @@ import { Button } from "@/components/ui/button"
 
 type ProductionJobsSelectionBarProps = {
   selectedCount: number
-  clientName: string
+  customerName: string
   onClearSelection: () => void
 }
 
 export function ProductionJobsSelectionBar({
   selectedCount,
-  clientName,
+  customerName,
   onClearSelection,
 }: ProductionJobsSelectionBarProps) {
   return (
@@ -20,7 +20,7 @@ export function ProductionJobsSelectionBar({
           {selectedCount} Job
         </strong>{" "}
         của{" "}
-        <strong className="font-medium text-foreground">{clientName}</strong>
+        <strong className="font-medium text-foreground">{customerName}</strong>
       </p>
       <Button
         type="button"

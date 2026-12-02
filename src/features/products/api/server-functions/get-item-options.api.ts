@@ -16,7 +16,7 @@ const getItemOptionsSchema = z.object({
 // getItems (GET /api/items): the backend always filters ACTIVE, caps at
 // 100, and returns a bare array — no `status`/`limit`/`page` param to send, no
 // PaginatedResponse envelope to unwrap. Returns only `{id, code, name}`, not
-// the full Item shape — see get-client-options.api.ts, same pattern.
+// the full Item shape — see get-customer-options.api.ts, same pattern.
 //
 // Like the other option lists behind a filter control, a failed fetch
 // degrades to an empty option list instead of taking down the whole page —

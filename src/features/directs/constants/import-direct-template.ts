@@ -9,7 +9,7 @@ const headerByKey: Record<DirectImportKey, string> = {
   name: "Tên vật tư",
   unitCode: "Mã đơn vị tính",
   supplierCode: "Mã nhà cung cấp",
-  clientCode: "Mã khách hàng",
+  customerCode: "Mã khách hàng",
   itemCategoryCode: "Mã nhóm vật tư",
   minStock: "Định mức tồn tối thiểu",
   specificWeight: "Trọng lượng riêng",

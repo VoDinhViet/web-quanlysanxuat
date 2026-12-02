@@ -16,7 +16,7 @@ Entry point for tracing the web app (TanStack Start). A codemap is a map; the co
 | `architecture.md` | entry points, `createServerFn` trust boundary, `src/lib/http.ts`, session/token, route guard, loader -> options -> server fn flow, forms/tables, "add a screen" checklist |
 | `routes.md` | every route file: URL, page/layout, feature, loader preloads, permission gate |
 | `system-flow.md` | cross-stack chains with UI button, server fn, endpoint, service, tables, status change, blocking error codes; section 7 lists disagreements between BE codemap, code, FE and `ui-flow.md` |
-| `sales.md` | orders (SO), outbound-orders (DO), clients (+client-groups), countries |
+| `sales.md` | orders (SO), outbound-orders (DO), customers (+customer-groups), countries |
 | `purchasing.md` | purchase-requests, purchase-quotations (RFQ), purchase-orders (DMH), purchase-ledger, payment-requests, suppliers (+supplier-groups) |
 | `inventory.md` | inventory-receipts, inventory-issues, inventory-requisitions, inventory-adjustments (no UI), inventory-products, inventory-directs, supplier-returns |
 | `product-structure.md` | products (BOM/routing screens), directs, units, operations; item-units has no UI |

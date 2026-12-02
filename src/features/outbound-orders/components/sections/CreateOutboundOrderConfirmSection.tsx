@@ -42,7 +42,7 @@ function PreviewField({ label, value, className }: PreviewFieldProps) {
 
 // Bước ③ — xem lại toàn bộ phiếu trước khi tạo, cùng aesthetic "phiếu kho" của
 // CreateOutsourcingReceiptConfirmSection.tsx. Khách hàng tra qua `lookupUnfulfilledOrderItem` từ
-// dòng đầu tiên đã chọn (item value chỉ giữ 5 field gửi BE, không có clientName) — mọi dòng luôn
+// dòng đầu tiên đã chọn (item value chỉ giữ 5 field gửi BE, không có customerName) — mọi dòng luôn
 // cùng 1 khách hàng vì đã chọn cố định từ đầu bước ① (BE chặn khác khách hàng — E192).
 export const CreateOutboundOrderConfirmSection = withForm({
   defaultValues: createOutboundOrderFormDefaultValues,
@@ -59,9 +59,9 @@ export const CreateOutboundOrderConfirmSection = withForm({
     const items = useField({ form, name: "items" }).state.value
     const lookupUnfulfilledOrderItem = useUnfulfilledOrderItemLookup()
 
-    const clientName =
+    const customerName =
       items.length > 0
-        ? lookupUnfulfilledOrderItem(items[0].orderItemId)?.client.name
+        ? lookupUnfulfilledOrderItem(items[0].orderItemId)?.customer.name
         : undefined
 
     const totalQuantity = items.reduce(
@@ -111,7 +111,7 @@ export const CreateOutboundOrderConfirmSection = withForm({
           </div>
 
           <div className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-3">
-            <PreviewField label="Khách hàng" value={clientName ?? "—"} />
+            <PreviewField label="Khách hàng" value={customerName ?? "—"} />
             <PreviewField
               label="Ngày giao"
               value={

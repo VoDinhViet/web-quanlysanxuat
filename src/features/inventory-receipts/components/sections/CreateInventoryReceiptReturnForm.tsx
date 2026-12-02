@@ -26,9 +26,9 @@ import { getStepNav } from "@/lib/wizard-steps"
 import type { InventoryReceiptReturnWizardStep } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptReturnStepsTabs"
 
 // Vỏ wizard "Khách hàng" — 3 bước: Thông tin chung → Chọn vật tư (checkbox picker, lọc theo
-// clientId đã chọn) → Nhập số lượng & Xác nhận. Khác `CreateInventoryReceiptPurchaseForm.tsx` ở
+// customerId đã chọn) → Nhập số lượng & Xác nhận. Khác `CreateInventoryReceiptPurchaseForm.tsx` ở
 // header section (combobox khách hàng thay "Nguồn nhập"/"PO / Lý do") và schema (bắt buộc
-// clientId — mở khoá bước ② thay "note" của làn "Khác").
+// customerId — mở khoá bước ② thay "note" của làn "Khác").
 export function CreateInventoryReceiptReturnForm() {
   const navigate = useNavigate({
     from: "/manage/inventory-receipts/create-receipt",
@@ -54,7 +54,7 @@ export function CreateInventoryReceiptReturnForm() {
     form.store,
     (state) =>
       Boolean(state.values.receiptDate) &&
-      Boolean(state.values.clientId) &&
+      Boolean(state.values.customerId) &&
       Boolean(state.values.reason.trim())
   )
   const hasItems = useStore(

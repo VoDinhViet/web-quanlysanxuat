@@ -11,8 +11,8 @@ paths:
 `src/features/<domain>/api/server-functions/*.api.ts` holds one `createServerFn` per operation;
 `api/options/*.options.ts` holds one `queryOptions` factory per file, re-exported from
 `api/options/index.ts`. A server function used by one feature lives in that feature; one used
-by several lives in its natural owner (`getClientOptions` belongs to `clients`, read by others
-via `@/features/clients/api`) or, with no natural owner, becomes an api-only feature.
+by several lives in its natural owner (`getCustomerOptions` belongs to `customers`, read by others
+via `@/features/customers/api`) or, with no natural owner, becomes an api-only feature.
 
 Pattern (see `src/features/orders/api/server-functions/create-order.api.ts`):
 
@@ -64,7 +64,7 @@ export const doThing = createServerFn({ method: "POST" })
   inline number/date variants (PATCH — omitted key means "leave unchanged", so clearing needs
   an explicit `null`; check the backend DTO's `nullable: true` fields). `update-x.schema.ts`
   declares the entity id (`productId: z.uuid()`) as its first field, so the update form owns it.
-  Models: `src/features/orders/schemas/` and `src/features/clients/schemas/`.
+  Models: `src/features/orders/schemas/` and `src/features/customers/schemas/`.
 - Wire-payload mapping happens in the server function's `.validator()`, not the form schema:
   chain a local `.transform()` onto the create/update schema so `data` in `.handler()` is
   already wire-ready. File fields (image/avatar/logo → `*FileId`, attachments →
@@ -105,7 +105,7 @@ export const doThing = createServerFn({ method: "POST" })
   and read `isPending` for pending UI. See `src/features/auth/components/LoginForm.tsx`.
 - `QueryClient` is created once, in `src/router.tsx` (wired via
   `setupRouterSsrQueryIntegration`) — never a second instance. Freshness has three tiers: the
-  30s default; reference-option factories (units, clients, operations, ...) override `staleTime`
+  30s default; reference-option factories (units, customers, operations, ...) override `staleTime`
   upward to a literal 5–15 min; fast-moving screens (stock in `inventory-products`, floor
   progress in `production-execution`) use `0`. The 30s window is only safe because every
   mutation invalidates the feature roots it affects **including other features that read the
@@ -147,7 +147,7 @@ context.queryClient.query({...usersQueryOptions(deps), staleTime: "static"})` (s
   form on `create`). Fixed-key reference lists (group/country/unit) are read directly by the
   leaf section that renders the select, not threaded through Page → Form; React Query dedupes by
   key (see `src/features/users/components/CreateUserJobInfoSection.tsx`). A value derived from
-  an entity (a combobox's `initialOption` from `material.client`) still flows down as a prop.
+  an entity (a combobox's `initialOption` from `material.customer`) still flows down as a prop.
 - **Client-interactive reads a loader can't prefetch** (debounced combobox search,
   `enabled: open` sheets) use plain `useQuery`, spreading the factory and adding observer-only
   options. `select` stays at the `useQuery` call site, never in a factory — `query()` applies

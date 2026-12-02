@@ -84,8 +84,8 @@ export const directColumns = directColumnHelper.columns([
     },
     cell: ({ getValue }) => quantityFormatter.format(getValue()),
   }),
-  directColumnHelper.accessor((row) => row.client?.name ?? "—", {
-    id: "client",
+  directColumnHelper.accessor((row) => row.customer?.name ?? "—", {
+    id: "customer",
     header: "Khách hàng",
     meta: { headerClassName: "min-w-32" },
     cell: ({ getValue }) => (

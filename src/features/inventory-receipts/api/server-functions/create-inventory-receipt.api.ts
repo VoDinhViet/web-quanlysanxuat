@@ -21,7 +21,7 @@ function resolveCreateInventoryReceiptErrorMessage(error: unknown): string {
       return "Một vật tư trong phiếu không tồn tại."
     case "inventory_document.error.invalid_reference":
       return "Nhà cung cấp/khách hàng/đề xuất mua/LSX tham chiếu không tồn tại."
-    case "inventory_receipt.error.supplier_client_exclusive":
+    case "inventory_receipt.error.supplier_customer_exclusive":
       return "Chỉ được chọn một trong hai: Nhà cung cấp hoặc Khách hàng."
     case "purchase_order.error.not_found":
       return "Đơn mua hàng không tồn tại."

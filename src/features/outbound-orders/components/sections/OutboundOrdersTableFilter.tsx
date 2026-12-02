@@ -3,7 +3,7 @@ import { useNavigate, useSearch } from "@tanstack/react-router"
 import { RotateCw, Search } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { ClientCombobox } from "@/components/shared/composites/ClientCombobox"
+import { CustomerCombobox } from "@/components/shared/composites/CustomerCombobox"
 import { DatePicker } from "@/components/shared/composites/DatePicker"
 import {
   FilterField,
@@ -32,7 +32,7 @@ const fulfillmentTypeFilterOptions = buildOptionsFromLabels(
 // Giá trị các ô lọc trên form: ô chữ giữ chuỗi (rỗng = chưa nhập), ô chọn giữ `undefined` = "Tất cả".
 type OutboundOrdersFilters = {
   q: string
-  clientId?: string
+  customerId?: string
   poNo: string
   status?: string
   invoiceStatus?: string
@@ -47,7 +47,7 @@ const getFiltersFromSearch = (
   search: Partial<OutboundOrdersSearchSchema>
 ): OutboundOrdersFilters => ({
   q: search.q ?? "",
-  clientId: search.clientId,
+  customerId: search.customerId,
   poNo: search.poNo ?? "",
   status: search.status,
   invoiceStatus: search.invoiceStatus,
@@ -78,7 +78,7 @@ export function OutboundOrdersTableFilter() {
       search: (prev) => ({
         ...prev,
         q: parsed.q,
-        clientId: parsed.clientId,
+        customerId: parsed.customerId,
         poNo: parsed.poNo,
         // Chỉ DO đã giao mới có hóa đơn: chọn lọc hóa đơn mà bỏ trống trạng thái thì ngầm lọc "Đã giao",
         // để danh sách khớp con số ở thẻ "DO chưa xuất hóa đơn".
@@ -123,10 +123,10 @@ export function OutboundOrdersTableFilter() {
             onValueChange={(q) => patchFilters({ q })}
           />
 
-          <FilterField label="Khách hàng" htmlFor="client-combobox">
-            <ClientCombobox
-              selectedClientId={filters.clientId}
-              onSelectClient={(clientId) => patchFilters({ clientId })}
+          <FilterField label="Khách hàng" htmlFor="customer-combobox">
+            <CustomerCombobox
+              selectedCustomerId={filters.customerId}
+              onSelectCustomer={(customerId) => patchFilters({ customerId })}
             />
           </FilterField>
 

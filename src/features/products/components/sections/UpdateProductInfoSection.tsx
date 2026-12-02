@@ -6,7 +6,7 @@ import { ComboboxField } from "@/components/shared/composites/ComboboxField"
 import { UploadProductDocuments } from "@/features/products/components/composites/UploadProductDocuments"
 import { ProductImageField } from "@/features/products/components/composites/ProductImageField"
 import { updateProductFormDefaultValues } from "@/features/products/schemas/update-product.schema"
-import { useGetClientOptions } from "@/features/clients/api"
+import { useGetCustomerOptions } from "@/features/customers/api"
 import { unitOptionsQueryOptions } from "@/features/units/api"
 import { itemStatusLabels } from "@/lib/types/item.type"
 import { buildOptionsFromLabels } from "@/lib/utils"
@@ -18,10 +18,10 @@ export const UpdateProductInfoSection = withForm({
   defaultValues: updateProductFormDefaultValues,
   props: {
     disabled: false,
-    selectedClient: undefined as ComboboxOption | undefined,
+    selectedCustomer: undefined as ComboboxOption | undefined,
   },
-  render: function Render({ form, disabled, selectedClient }) {
-    const client = useGetClientOptions()
+  render: function Render({ form, disabled, selectedCustomer }) {
+    const customer = useGetCustomerOptions()
     // The route loader already prefetches this — resolves synchronously off cache.
     const { data: unitSelectOptions } = useSuspenseQuery({
       ...unitOptionsQueryOptions(),
@@ -91,7 +91,7 @@ export const UpdateProductInfoSection = withForm({
                 )}
               </form.AppField>
 
-              <form.Field name="clientId">
+              <form.Field name="customerId">
                 {(field) => (
                   <ComboboxField
                     id={field.name}
@@ -105,10 +105,10 @@ export const UpdateProductInfoSection = withForm({
                       field.state.meta.errors.length > 0
                     }
                     errors={field.state.meta.errors}
-                    options={client.options}
-                    onSearchChange={client.onSearchChange}
-                    isPending={client.isFetching}
-                    initialOption={selectedClient}
+                    options={customer.options}
+                    onSearchChange={customer.onSearchChange}
+                    isPending={customer.isFetching}
+                    initialOption={selectedCustomer}
                     emptyMessage="Không tìm thấy khách hàng"
                     disabled={disabled}
                   />

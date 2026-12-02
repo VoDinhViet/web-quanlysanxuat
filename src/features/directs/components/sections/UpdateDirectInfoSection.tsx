@@ -4,7 +4,7 @@ import { withForm } from "@/hooks/use-app-form"
 import { ComboboxField } from "@/components/shared/composites/ComboboxField"
 import { DirectImageField } from "@/features/directs/components/composites/DirectImageField"
 import { updateDirectFormDefaultValues } from "@/features/directs/schemas/update-direct.schema"
-import { useGetClientOptions } from "@/features/clients/api"
+import { useGetCustomerOptions } from "@/features/customers/api"
 import { itemCategoryOptionsQueryOptions } from "@/features/item-categories/api"
 import { unitOptionsQueryOptions } from "@/features/units/api"
 import { itemStatusLabels } from "@/lib/types/item.type"
@@ -17,10 +17,10 @@ export const UpdateDirectInfoSection = withForm({
   defaultValues: updateDirectFormDefaultValues,
   props: {
     disabled: false,
-    selectedClient: undefined as ComboboxOption | undefined,
+    selectedCustomer: undefined as ComboboxOption | undefined,
   },
-  render: function Render({ form, disabled, selectedClient }) {
-    const client = useGetClientOptions()
+  render: function Render({ form, disabled, selectedCustomer }) {
+    const customer = useGetCustomerOptions()
     // The route loader already prefetches this — resolves synchronously off cache.
     const { data: unitSelectOptions } = useSuspenseQuery({
       ...unitOptionsQueryOptions(),
@@ -101,7 +101,7 @@ export const UpdateDirectInfoSection = withForm({
                 )}
               </form.AppField>
 
-              <form.Field name="clientId">
+              <form.Field name="customerId">
                 {(field) => (
                   <ComboboxField
                     id={field.name}
@@ -115,10 +115,10 @@ export const UpdateDirectInfoSection = withForm({
                       field.state.meta.errors.length > 0
                     }
                     errors={field.state.meta.errors}
-                    options={client.options}
-                    onSearchChange={client.onSearchChange}
-                    isPending={client.isFetching}
-                    initialOption={selectedClient}
+                    options={customer.options}
+                    onSearchChange={customer.onSearchChange}
+                    isPending={customer.isFetching}
+                    initialOption={selectedCustomer}
                     emptyMessage="Không tìm thấy khách hàng"
                     disabled={disabled}
                   />

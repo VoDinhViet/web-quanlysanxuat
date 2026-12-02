@@ -36,9 +36,9 @@ All 125 files under `src/routes/`. Tree shape and guard flow: `architecture.md`.
 |---|---|---|---|---|---|
 | `/manage/production-orders` | `production-orders/index.tsx` | ProductionOrdersPage | production-orders | productionOrders | production:read |
 | `/manage/production-orders/$productionOrderId` | `production-orders_/$productionOrderId.tsx` | ProductionOrderDetailPage | production-orders | order, productionOrderLogs(bg), productionOrder | production:read |
-| `/manage/production-jobs` | `production-jobs/index.tsx` | ProductionJobsPage | production-jobs | productionJobs, clients | production:read |
+| `/manage/production-jobs` | `production-jobs/index.tsx` | ProductionJobsPage | production-jobs | productionJobs, customers | production:read |
 | `/manage/production-jobs/$productionJobId` | `production-jobs_/$productionJobId.tsx` | ProductionJobDetailPage | production-jobs | productionJob, item | production:read |
-| `/manage/production-execution` | `production-execution/index.tsx` | ProductionExecutionPage | production-execution | clients, productionJobsByOperation, productionExecutionOperations | production-execution:read |
+| `/manage/production-execution` | `production-execution/index.tsx` | ProductionExecutionPage | production-execution | customers, productionJobsByOperation, productionExecutionOperations | production-execution:read |
 | `/manage/production-execution/$productionJobId` | `production-execution_/$productionJobId.tsx` | ProductionExecutionJobPage | production-execution | productionExecutionJobOperations, productionExecutionJob | production-execution:read |
 | `/manage/inventory-requisitions` | `inventory-requisitions/index.tsx` | InventoryRequisitionsPage | inventory-requisitions | inventoryRequisitions | inventory-requisitions:read |
 | `/manage/inventory-requisitions/$requisitionId` | `inventory-requisitions_/$requisitionId.tsx` | InventoryRequisitionDetailPage | inventory-requisitions | inventoryRequisition | inventory-requisitions:read |
@@ -105,18 +105,18 @@ All 125 files under `src/routes/`. Tree shape and guard flow: `architecture.md`.
 ### Danh mục
 | URL | File | Page | Feature | Preloads | Gate |
 |---|---|---|---|---|---|
-| `/manage/clients` | `clients/index.tsx` | ClientsPage | clients | clientGroupOptions, clients | clients:read |
-| `/manage/clients/$clientId/update` | `clients_/$clientId.update.tsx` | UpdateClientPage | clients | clientGroupOptions, client | clients:update |
-| `/manage/clients/create` | `clients_/create/index.tsx` | CreateClientPage | clients | clientGroupOptions | clients:create |
+| `/manage/customers` | `customers/index.tsx` | CustomersPage | customers | customerGroupOptions, customers | customers:read |
+| `/manage/customers/$customerId/update` | `customers_/$customerId.update.tsx` | UpdateCustomerPage | customers | customerGroupOptions, customer | customers:update |
+| `/manage/customers/create` | `customers_/create/index.tsx` | CreateCustomerPage | customers | customerGroupOptions | customers:create |
 | `/manage/suppliers` | `suppliers/index.tsx` | SuppliersPage | suppliers | countryOptions, supplierGroupOptions, supplierStats(bg), suppliers | suppliers:read |
 | `/manage/suppliers/$supplierId` | `suppliers_/$supplierId.tsx` | SupplierDetailPage | suppliers | supplierGroupOptions, supplier, countryOptions | suppliers:read |
 | `/manage/suppliers/$supplierId/update` | `suppliers_/$supplierId.update.tsx` | UpdateSupplierPage | suppliers | supplierGroupOptions, supplier, countryOptions | suppliers:update |
 | `/manage/suppliers/create` | `suppliers_/create/index.tsx` | CreateSupplierPage | suppliers | countryOptions, supplierGroupOptions | suppliers:create |
-| `/manage/products` | `products/index.tsx` | ProductsPage | products | clientOptions, items | items:read |
+| `/manage/products` | `products/index.tsx` | ProductsPage | products | customerOptions, items | items:read |
 | `/manage/products/$productId` | `products_/$productId.tsx` | ProductDetailPage | products | item, unitOptions | items:read |
 | `/manage/products/$productId/bom/$bomItemId` | `products_/$productId_/bom/$bomItemId.tsx` | BomItemDetailPage | products | bomItemOperations, itemBom, item, unitOptions | items:read |
 | `/manage/products/create` | `products_/create/index.tsx` | CreateProductPage | products | unitOptions | items:create |
-| `/manage/directs` | `directs/index.tsx` | DirectsPage | directs | directs, clients | items:read |
+| `/manage/directs` | `directs/index.tsx` | DirectsPage | directs | directs, customers | items:read |
 | `/manage/directs/$directId/update` | `directs_/$directId.update.tsx` | UpdateDirectPage | directs | direct, supplierOptions, unitOptions | items:update |
 | `/manage/directs/create` | `directs_/create/index.tsx` | CreateDirectPage | directs | supplierOptions, unitOptions | items:create |
 | `/manage/directs/import` | `directs_/import/index.tsx` | ImportDirectsPage | directs | - | items:create |

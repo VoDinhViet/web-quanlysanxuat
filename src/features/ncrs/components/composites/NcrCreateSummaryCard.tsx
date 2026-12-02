@@ -5,7 +5,7 @@ type NcrCreateSummaryCardProps = {
   typeLabel: string
   itemLabel: string | undefined
   orderCode: string | undefined
-  clientName: string | undefined
+  customerName: string | undefined
   ngQtyLabel: string | undefined
   isPending: boolean
 }
@@ -16,7 +16,7 @@ export function NcrCreateSummaryCard({
   typeLabel,
   itemLabel,
   orderCode,
-  clientName,
+  customerName,
   ngQtyLabel,
   isPending,
 }: NcrCreateSummaryCardProps) {
@@ -31,7 +31,7 @@ export function NcrCreateSummaryCard({
         <SummaryRow label="Loại NCR" value={typeLabel} />
         <SummaryRow label="Sản phẩm" value={itemLabel} />
         <SummaryRow label="Đơn hàng" value={orderCode} />
-        <SummaryRow label="Khách hàng" value={clientName} />
+        <SummaryRow label="Khách hàng" value={customerName} />
         <SummaryRow label="SL hàng lỗi" value={ngQtyLabel} />
       </dl>
       <div className="flex justify-end gap-2 border-t border-border px-4 py-3.5 sm:px-5">

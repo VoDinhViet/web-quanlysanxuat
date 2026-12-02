@@ -5,7 +5,7 @@ import { IqcResult, IqcStatus } from "@/lib/types/iqc.type"
 // Mirrors the backend's GetIqcsReqDto (GET /api/iqc). Every optional field carries
 // `.catch(undefined)` so a hand-mangled URL degrades gracefully instead of taking the route down.
 // `q` (inherited from PageOptionsDto, searches `iqcInspections.code`) is the "Mã IQC" box — same
-// field name as clients-search.schema.ts/users-search.schema.ts use for their own primary code/
+// field name as customers-search.schema.ts/users-search.schema.ts use for their own primary code/
 // name search box. `order` isn't here: PageOptionsDto accepts it but the service hardcodes
 // `orderBy: desc(iqcInspections.createdAt)`, same as supplier-returns-search.schema.ts.
 // `directKeyword`/`poCode` removed — backend dropped them (they 500'd `GET /iqc`, a correlated

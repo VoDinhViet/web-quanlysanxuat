@@ -24,7 +24,7 @@ type ProductionJobsTableProps = {
   pagination: PaginationMeta
   isPending: boolean
   selectedJobIds: Set<string>
-  selectedClientId: string | undefined
+  selectedCustomerId: string | undefined
   onToggleJob: (job: ProductionJob) => void
   onToggleAll: (checked: boolean) => void
 }
@@ -36,14 +36,17 @@ export function ProductionJobsTable({
   pagination,
   isPending,
   selectedJobIds,
-  selectedClientId,
+  selectedCustomerId,
   onToggleJob,
   onToggleAll,
 }: ProductionJobsTableProps) {
   // Nút "chọn tất cả" áp cho khách hàng đang khoá, hoặc khách hàng của Job đầu tiên trên trang.
-  const targetClientId =
-    selectedClientId ?? rows.find((row) => row.client !== null)?.client?.id
-  const selectableRows = rows.filter((row) => row.client?.id === targetClientId)
+  const targetCustomerId =
+    selectedCustomerId ??
+    rows.find((row) => row.customer !== null)?.customer?.id
+  const selectableRows = rows.filter(
+    (row) => row.customer?.id === targetCustomerId
+  )
   const allChecked =
     selectableRows.length > 0 &&
     selectableRows.every((row) => selectedJobIds.has(row.id))
@@ -58,7 +61,7 @@ export function ProductionJobsTable({
         onToggleAll,
         allChecked,
         isIndeterminate,
-        selectedClientId,
+        selectedCustomerId,
         hasSelectableRows: selectableRows.length > 0,
       }),
     [
@@ -67,7 +70,7 @@ export function ProductionJobsTable({
       onToggleAll,
       allChecked,
       isIndeterminate,
-      selectedClientId,
+      selectedCustomerId,
       selectableRows.length,
     ]
   )
@@ -124,8 +127,8 @@ export function ProductionJobsTable({
                       "[&>td:first-child]:shadow-[inset_3px_0_0_0_var(--color-destructive)]",
                     selectedJobIds.has(row.original.id) &&
                       "bg-primary/[0.04] hover:bg-primary/[0.08]",
-                    selectedClientId !== undefined &&
-                      row.original.client?.id !== selectedClientId &&
+                    selectedCustomerId !== undefined &&
+                      row.original.customer?.id !== selectedCustomerId &&
                       "opacity-45"
                   )}
                 >
