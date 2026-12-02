@@ -51,6 +51,7 @@ export type OutsourcingReceiptItem = {
   operationCode: string
   operationName: string
   quantity: number
+  returnedQuantity: number // SL đã trả NCC (phiếu trả POSTED)
   weight: number | null
   area: number | null
   note: string | null
@@ -73,6 +74,7 @@ export type OutsourcingReceipt = {
   note: string | null
   creatorBy: UserRef | null
   totalQuantity: number // Σ SL nhận mọi dòng của phiếu
+  returnedQuantity: number // Σ SL đã trả NCC (phiếu trả POSTED)
   createdAt: string
   updatedAt: string
 }

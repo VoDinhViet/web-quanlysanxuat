@@ -21,8 +21,9 @@ type OutsourcingOrderDetailActionsProps = {
 }
 
 // Nháp/Bị từ chối → Sửa, Gửi duyệt; Chờ duyệt → Duyệt, Từ chối; Đã duyệt → Xác nhận xuất gia công
-// (hàng rời xưởng, từ đây mới nhập về được). Hủy phiếu dùng được ở mọi trạng thái chưa hủy, BE chặn
-// nếu còn OS-IN chưa hủy.
+// (hàng rời xưởng, từ đây mới nhập về được). Hủy phiếu dùng được ở mọi trạng thái chưa hủy, trừ khi
+// đã nhận hàng (`receivedQuantity` > 0, tức có OS-IN chưa hủy): BE chặn nên ẩn nút. OS-IN đã trả hết
+// (`receivedQuantity` = 0) vẫn chặn hủy, nút còn hiện và BE báo lỗi khi bấm.
 export function OutsourcingOrderDetailActions({
   order,
 }: OutsourcingOrderDetailActionsProps) {
@@ -35,6 +36,7 @@ export function OutsourcingOrderDetailActions({
   const isPendingApproval =
     order.status === OutsourcingOrderStatus.PENDING_APPROVAL
   const isApproved = order.status === OutsourcingOrderStatus.APPROVED
+  const hasActiveReceipts = order.receivedQuantity > 0
 
   return (
     <div className="flex flex-wrap items-center gap-2 print:hidden">
@@ -91,7 +93,7 @@ export function OutsourcingOrderDetailActions({
         </PermissionGate>
       )}
 
-      {!isCancelled && (
+      {!isCancelled && !hasActiveReceipts && (
         <PermissionGate permission="outsourcing:update">
           <Button
             type="button"

@@ -38,6 +38,10 @@ export function OutsourcingReceiptItemsCard({
   })
 
   const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0)
+  const totalReturnedQuantity = items.reduce(
+    (sum, item) => sum + item.returnedQuantity,
+    0
+  )
   const totalWeight = items.reduce((sum, item) => sum + (item.weight ?? 0), 0)
   const totalArea = items.reduce((sum, item) => sum + (item.area ?? 0), 0)
 
@@ -100,6 +104,9 @@ export function OutsourcingReceiptItemsCard({
                 </TableCell>
                 <TableCell className="text-right font-medium tabular-nums">
                   {quantityFormatter.format(totalQuantity)}
+                </TableCell>
+                <TableCell className="text-right font-medium tabular-nums">
+                  {quantityFormatter.format(totalReturnedQuantity)}
                 </TableCell>
                 <TableCell className="text-right font-medium tabular-nums">
                   {decimalFormatter.format(totalWeight)}

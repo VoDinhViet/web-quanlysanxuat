@@ -17,6 +17,9 @@ import {
 
 export const Route = createFileRoute("/(authed)/manage")({
   validateSearch: manageSearchSchema,
+  // Loader không chặn route nên server render skeleton, còn client hydrate đã có dữ liệu (dehydrate
+  // sau đó) → lệch hydration (#418). Chỉ render component ở client.
+  ssr: "data-only",
   // The dashboard is reports; a user without `reports:read` lands on the first page they can read.
   beforeLoad: ({ context }) => {
     if (hasPermission(context.permissions, "reports:read")) {

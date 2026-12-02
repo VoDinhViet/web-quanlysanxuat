@@ -86,6 +86,14 @@ export const outsourcingReceiptItemsColumns = itemColumnHelper.columns([
     },
     cell: ({ getValue }) => quantityFormatter.format(getValue()),
   }),
+  itemColumnHelper.accessor("returnedQuantity", {
+    header: "Đã trả NCC",
+    meta: {
+      headerClassName: "w-24 text-right",
+      cellClassName: "text-right tabular-nums",
+    },
+    cell: ({ getValue }) => quantityFormatter.format(getValue()),
+  }),
   itemColumnHelper.accessor("weight", {
     header: "Trọng lượng (kg)",
     meta: {

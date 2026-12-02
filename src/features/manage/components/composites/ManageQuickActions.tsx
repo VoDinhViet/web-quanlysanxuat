@@ -1,10 +1,13 @@
 import {
+  Bill,
   BillList,
   Box,
   CartLarge2,
   DocumentAdd,
+  Export,
   InboxIn,
   InboxOut,
+  Settings,
 } from "@solar-icons/react"
 import type { IconProps } from "@solar-icons/react"
 import type { ComponentType } from "react"
@@ -23,6 +26,11 @@ const tileClassName =
   "h-auto flex-col gap-1.5 px-2 py-4 text-center text-xs whitespace-normal"
 
 const quickActions: QuickAction[] = [
+  {
+    label: "Quản lý Job",
+    icon: Settings,
+    to: "/manage/production-jobs",
+  },
   {
     label: "Tạo DO",
     icon: InboxOut,
@@ -49,9 +57,19 @@ const quickActions: QuickAction[] = [
     to: "/manage/inventory-receipts/create-receipt",
   },
   {
+    label: "Xuất kho vật tư",
+    icon: Export,
+    to: "/manage/inventory-issues",
+  },
+  {
     label: "Báo giá (RFQ)",
     icon: BillList,
     to: "/manage/purchase-quotations/create",
+  },
+  {
+    label: "PO mua hàng",
+    icon: Bill,
+    to: "/manage/purchase-orders",
   },
 ]
 

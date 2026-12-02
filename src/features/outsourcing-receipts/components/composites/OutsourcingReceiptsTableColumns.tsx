@@ -40,6 +40,15 @@ export const outsourcingReceiptsColumns =
       },
     }),
 
+    outsourcingReceiptColumnHelper.accessor("returnedQuantity", {
+      header: "Đã trả NCC",
+      meta: {
+        headerClassName: "min-w-24 text-right",
+        cellClassName: "text-right tabular-nums",
+      },
+      cell: ({ getValue }) => getValue() || "—",
+    }),
+
     outsourcingReceiptColumnHelper.accessor("requiresIqc", {
       header: "Yêu cầu QC",
       meta: {
