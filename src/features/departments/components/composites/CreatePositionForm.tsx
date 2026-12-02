@@ -33,7 +33,7 @@ export function CreatePositionForm({
   const queryClient = useQueryClient()
   const createPositionFn = useServerFn(createPosition)
 
-  const { mutate: create, isPending } = useMutation({
+  const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreatePositionSchema) =>
       createPositionFn({ data: value }),
     onSuccess: async () => {
@@ -52,7 +52,7 @@ export function CreatePositionForm({
     validators: {
       onDynamic: createPositionSchema,
     },
-    onSubmit: ({ value }) => create(value),
+    onSubmit: ({ value }) => create(value).catch(() => undefined),
   })
 
   return (

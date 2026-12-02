@@ -38,7 +38,7 @@ export function CreateOutboundOrderForm() {
 
   const [tab, setTab] = useState<CreateOutboundOrderWizardTab>("picker")
 
-  const { mutate: create, isPending } = useMutation({
+  const { mutateAsync: create, isPending } = useMutation({
     mutationFn: createOutboundOrderFn,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["outbound-orders"] })
@@ -57,7 +57,7 @@ export function CreateOutboundOrderForm() {
     validators: {
       onDynamic: createOutboundOrderSchema,
     },
-    onSubmit: ({ value }) => create({ data: value }),
+    onSubmit: ({ value }) => create({ data: value }).catch(() => undefined),
   })
 
   // Khách hàng của phiếu do bước ① suy ra từ dòng đầu tiên đã chọn. Đổi sang khách khác thì ghi đè

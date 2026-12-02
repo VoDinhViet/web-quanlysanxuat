@@ -61,7 +61,7 @@ export function UpdateInventoryReceiptForm({
   const queryClient = useQueryClient()
   const updateInventoryReceiptFn = useServerFn(updateInventoryReceipt)
 
-  const { mutate: update, isPending } = useMutation({
+  const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateInventoryReceiptSchema) =>
       updateInventoryReceiptFn({ data: value }),
     onSuccess: async () => {
@@ -80,7 +80,7 @@ export function UpdateInventoryReceiptForm({
     validators: {
       onDynamic: updateInventoryReceiptSchema,
     },
-    onSubmit: ({ value }) => update(value),
+    onSubmit: ({ value }) => update(value).catch(() => undefined),
   })
 
   return (

@@ -82,7 +82,7 @@ function OutboundOrderInvoiceForm({
         invoiceDate: true,
       }),
     },
-    onSubmit: ({ value }) => mutation.mutate(value),
+    onSubmit: ({ value }) => mutation.mutateAsync(value).catch(() => undefined),
   })
 
   return (

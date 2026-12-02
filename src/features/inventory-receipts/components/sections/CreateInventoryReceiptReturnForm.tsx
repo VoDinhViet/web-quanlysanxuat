@@ -44,7 +44,7 @@ export function CreateInventoryReceiptReturnForm() {
     validators: {
       onDynamic: createInventoryReceiptReturnSchema,
     },
-    onSubmit: ({ value }) => submit(value),
+    onSubmit: ({ value }) => submit(value).catch(() => undefined),
   })
 
   const [step, setStep] = useState<InventoryReceiptReturnWizardStep>("info")

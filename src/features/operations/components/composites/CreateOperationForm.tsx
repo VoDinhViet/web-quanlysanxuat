@@ -40,7 +40,7 @@ export function CreateOperationForm({
   const queryClient = useQueryClient()
   const createOperationFn = useServerFn(createOperation)
 
-  const { mutate: create, isPending } = useMutation({
+  const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateOperationSchema) =>
       createOperationFn({ data: value }),
     onSuccess: async () => {
@@ -56,7 +56,7 @@ export function CreateOperationForm({
     validators: {
       onDynamic: createOperationSchema,
     },
-    onSubmit: ({ value }) => create(value),
+    onSubmit: ({ value }) => create(value).catch(() => undefined),
   })
 
   return (

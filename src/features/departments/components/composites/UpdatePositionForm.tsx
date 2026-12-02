@@ -40,7 +40,7 @@ export function UpdatePositionForm({
   const queryClient = useQueryClient()
   const updatePositionFn = useServerFn(updatePosition)
 
-  const { mutate: update, isPending } = useMutation({
+  const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdatePositionSchema) =>
       updatePositionFn({ data: value }),
     onSuccess: async () => {
@@ -59,7 +59,7 @@ export function UpdatePositionForm({
     validators: {
       onDynamic: updatePositionSchema,
     },
-    onSubmit: ({ value }) => update(value),
+    onSubmit: ({ value }) => update(value).catch(() => undefined),
   })
 
   return (

@@ -57,7 +57,7 @@ export function CreateInventoryRequisitionForm() {
   // `(authed)`), vẫn đổi được ở ô Bộ phận.
   const { data: currentUser } = useQuery(currentUserQueryOptions)
 
-  const { mutate: create, isPending } = useMutation({
+  const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateInventoryRequisitionSchema) =>
       createInventoryRequisitionFn({ data: value }),
     onSuccess: async () => {
@@ -87,7 +87,7 @@ export function CreateInventoryRequisitionForm() {
     validators: {
       onDynamic: createInventoryRequisitionSchema,
     },
-    onSubmit: ({ value }) => create(value),
+    onSubmit: ({ value }) => create(value).catch(() => undefined),
   })
 
   const [step, setStep] = useState<CreateInventoryRequisitionWizardStep>(

@@ -35,7 +35,7 @@ export function CreateUnitForm({ onSuccess, onCancel }: CreateUnitFormProps) {
   const queryClient = useQueryClient()
   const createUnitFn = useServerFn(createUnit)
 
-  const { mutate: create, isPending } = useMutation({
+  const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateUnitSchema) => createUnitFn({ data: value }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["units"] })
@@ -50,7 +50,7 @@ export function CreateUnitForm({ onSuccess, onCancel }: CreateUnitFormProps) {
     validators: {
       onDynamic: createUnitSchema,
     },
-    onSubmit: ({ value }) => create(value),
+    onSubmit: ({ value }) => create(value).catch(() => undefined),
   })
 
   return (

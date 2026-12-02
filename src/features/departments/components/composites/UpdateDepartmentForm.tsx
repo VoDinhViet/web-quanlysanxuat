@@ -42,7 +42,7 @@ export function UpdateDepartmentForm({
   const queryClient = useQueryClient()
   const updateDepartmentFn = useServerFn(updateDepartment)
 
-  const { mutate: update, isPending } = useMutation({
+  const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateDepartmentSchema) =>
       updateDepartmentFn({ data: value }),
     onSuccess: async () => {
@@ -58,7 +58,7 @@ export function UpdateDepartmentForm({
     validators: {
       onDynamic: updateDepartmentSchema,
     },
-    onSubmit: ({ value }) => update(value),
+    onSubmit: ({ value }) => update(value).catch(() => undefined),
   })
 
   return (

@@ -43,7 +43,7 @@ export function UpdateItemCategoryForm({
   const queryClient = useQueryClient()
   const updateItemCategoryFn = useServerFn(updateItemCategory)
 
-  const { mutate: update, isPending } = useMutation({
+  const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateItemCategorySchema) =>
       updateItemCategoryFn({ data: value }),
     onSuccess: async () => {
@@ -61,7 +61,7 @@ export function UpdateItemCategoryForm({
     validators: {
       onDynamic: updateItemCategorySchema,
     },
-    onSubmit: ({ value }) => update(value),
+    onSubmit: ({ value }) => update(value).catch(() => undefined),
   })
 
   return (

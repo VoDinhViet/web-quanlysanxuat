@@ -43,7 +43,7 @@ export function ProductionJobNotesSection({
   const queryClient = useQueryClient()
   const createProductionJobNoteFn = useServerFn(createProductionJobNote)
 
-  const { mutate: createNote, isPending } = useMutation({
+  const { mutateAsync: createNote, isPending } = useMutation({
     mutationFn: (content: string) =>
       createProductionJobNoteFn({ data: { productionJobId, content } }),
     onSuccess: async () => {
@@ -64,7 +64,7 @@ export function ProductionJobNotesSection({
     validators: {
       onDynamic: createProductionJobNoteSchema.pick({ content: true }),
     },
-    onSubmit: ({ value }) => createNote(value.content),
+    onSubmit: ({ value }) => createNote(value.content).catch(() => undefined),
   })
 
   return (

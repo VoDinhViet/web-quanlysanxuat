@@ -31,7 +31,7 @@ export function CreateUserForm() {
   >("qlsx:draft:create-user")
   const draftRestoredRef = useRef(false)
 
-  const { mutate: create, isPending } = useMutation({
+  const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateUserSchema) => createUserFn({ data: value }),
     onSuccess: async () => {
       clearDraft()
@@ -47,7 +47,7 @@ export function CreateUserForm() {
     validators: {
       onDynamic: createUserSchema,
     },
-    onSubmit: ({ value }) => create(value),
+    onSubmit: ({ value }) => create(value).catch(() => undefined),
   })
 
   // Auto-restore a saved draft into the form once, after localStorage hydrates.

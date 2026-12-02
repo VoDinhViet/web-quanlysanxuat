@@ -36,7 +36,7 @@ export function UpdateUserForm() {
   const updateUserFn = useServerFn(updateUser)
   const hasExistingCredential = user.credential != null
 
-  const { mutate: update, isPending } = useMutation({
+  const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateUserSchema) => updateUserFn({ data: value }),
     // Stay on the page: editing an employee is often several passes over the
     // same record, so a save is no reason to bounce back to the list. The
@@ -54,7 +54,7 @@ export function UpdateUserForm() {
     validators: {
       onDynamic: updateUserSchema,
     },
-    onSubmit: ({ value }) => update(value),
+    onSubmit: ({ value }) => update(value).catch(() => undefined),
   })
 
   return (

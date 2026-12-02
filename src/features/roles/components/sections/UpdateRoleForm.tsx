@@ -31,7 +31,7 @@ export function UpdateRoleForm({ role }: UpdateRoleFormProps) {
     ? "Đây là vai trò mặc định của hệ thống. Bạn có thể xem quyền hạn nhưng không thể lưu thay đổi."
     : undefined
 
-  const { mutate: update, isPending } = useMutation({
+  const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateRoleSchema) => updateRoleFn({ data: value }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["roles"] })
@@ -51,7 +51,7 @@ export function UpdateRoleForm({ role }: UpdateRoleFormProps) {
     validators: {
       onDynamic: updateRoleSchema,
     },
-    onSubmit: ({ value }) => update(value),
+    onSubmit: ({ value }) => update(value).catch(() => undefined),
   })
 
   return (

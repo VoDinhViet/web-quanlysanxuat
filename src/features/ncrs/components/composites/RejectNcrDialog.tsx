@@ -66,7 +66,8 @@ function RejectNcrForm({ ncr, onClose }: RejectNcrFormProps) {
     defaultValues: { reason: "" },
     validationLogic: revalidateLogic(),
     validators: { onDynamic: rejectNcrSchema.pick({ reason: true }) },
-    onSubmit: ({ value }) => mutation.mutate(value.reason),
+    onSubmit: ({ value }) =>
+      mutation.mutateAsync(value.reason).catch(() => undefined),
   })
 
   return (

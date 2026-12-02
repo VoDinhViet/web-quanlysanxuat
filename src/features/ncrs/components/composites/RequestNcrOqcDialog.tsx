@@ -81,7 +81,8 @@ function RequestNcrOqcForm({ ncr, onClose }: RequestNcrOqcFormProps) {
     validators: {
       onDynamic: requestNcrOqcSchema.pick({ quantity: true }),
     },
-    onSubmit: ({ value }) => mutation.mutate(value.quantity),
+    onSubmit: ({ value }) =>
+      mutation.mutateAsync(value.quantity).catch(() => undefined),
   })
 
   return (

@@ -93,7 +93,8 @@ function CopyProductForm({ product, onClose }: CopyProductFormProps) {
     validators: {
       onDynamic: copyProductSchema.pick({ revision: true }),
     },
-    onSubmit: ({ value }) => mutation.mutate(value.revision),
+    onSubmit: ({ value }) =>
+      mutation.mutateAsync(value.revision).catch(() => undefined),
   })
 
   return (

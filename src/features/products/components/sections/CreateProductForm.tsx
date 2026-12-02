@@ -27,7 +27,7 @@ export function CreateProductForm() {
   )
   const draftRestoredRef = useRef(false)
 
-  const { mutate: create, isPending } = useMutation({
+  const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateProductSchema) => createItemFn({ data: value }),
     onSuccess: async () => {
       clearDraft()
@@ -43,7 +43,7 @@ export function CreateProductForm() {
     validators: {
       onDynamic: createProductSchema,
     },
-    onSubmit: ({ value }) => create(value),
+    onSubmit: ({ value }) => create(value).catch(() => undefined),
   })
 
   // Auto-restore a saved draft into the form once, after localStorage hydrates.

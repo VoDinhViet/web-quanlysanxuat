@@ -29,7 +29,7 @@ export function CreateDirectForm() {
   )
   const draftRestoredRef = useRef(false)
 
-  const { mutate: create, isPending } = useMutation({
+  const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateDirectSchema) => createDirectFn({ data: value }),
     onSuccess: async () => {
       clearDraft()
@@ -48,7 +48,7 @@ export function CreateDirectForm() {
     validators: {
       onDynamic: createDirectSchema,
     },
-    onSubmit: ({ value }) => create(value),
+    onSubmit: ({ value }) => create(value).catch(() => undefined),
   })
 
   // Auto-restore a saved draft into the form once, after localStorage hydrates.

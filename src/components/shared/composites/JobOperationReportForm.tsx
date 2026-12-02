@@ -36,7 +36,7 @@ export function JobOperationReportForm({
   onClose,
 }: JobOperationReportFormProps) {
   const { bomItem, operation } = row
-  const { mutate, isPending } = useCreateJobOperationReport()
+  const { mutateAsync: createReport, isPending } = useCreateJobOperationReport()
 
   // SL hoàn thành còn lại tối đa được phép báo cáo để đạt đủ chỉ tiêu kế hoạch.
   // SL không đạt (NG) không bị giới hạn bởi kế hoạch (E256), cho phép nhập bù tới khi đạt đủ.
@@ -72,12 +72,11 @@ export function JobOperationReportForm({
           }
         ),
     },
-    onSubmit: ({ value }) => {
-      mutate(
+    onSubmit: ({ value }) =>
+      createReport(
         { ...value, note: value.note.trim() || undefined },
         { onSuccess: onClose }
-      )
-    },
+      ).catch(() => undefined),
   })
 
   return (

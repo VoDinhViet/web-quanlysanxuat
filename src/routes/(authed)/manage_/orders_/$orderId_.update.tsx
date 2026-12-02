@@ -1,4 +1,5 @@
-import { createFileRoute, redirect } from "@tanstack/react-router"
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router"
+import { z } from "zod"
 
 import { LayoutPagePending } from "@/components/shared/layouts/LayoutPagePending"
 import { UpdateOrderPage } from "@/features/orders/pages/UpdateOrderPage"
@@ -15,6 +16,8 @@ export const Route = createFileRoute(
   "/(authed)/manage_/orders_/$orderId_/update"
 )({
   loader: async ({ context, params }) => {
+    if (!z.uuid().safeParse(params.orderId).success) throw notFound()
+
     const [order] = await Promise.all([
       context.queryClient.query({
         ...orderQueryOptions(params.orderId),

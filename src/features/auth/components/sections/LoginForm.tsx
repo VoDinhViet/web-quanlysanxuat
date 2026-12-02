@@ -32,7 +32,7 @@ export function LoginForm() {
 
   const loginWithEmailPasswordFn = useServerFn(loginWithEmailPassword)
 
-  const { mutate: login, isPending } = useMutation({
+  const { mutateAsync: login, isPending } = useMutation({
     mutationFn: (value: LoginSchema) =>
       loginWithEmailPasswordFn({ data: value }),
     onSuccess: async () => {
@@ -56,7 +56,7 @@ export function LoginForm() {
     },
     validationLogic: revalidateLogic(),
     validators: { onDynamic: loginSchema },
-    onSubmit: ({ value }) => login(value),
+    onSubmit: ({ value }) => login(value).catch(() => undefined),
   })
 
   return (

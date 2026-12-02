@@ -74,7 +74,7 @@ function PurchaseRequestItemNoteDialogForm({
   const queryClient = useQueryClient()
   const updateItemFn = useServerFn(updatePurchaseRequestItem)
 
-  const { mutate: save, isPending } = useMutation({
+  const { mutateAsync: save, isPending } = useMutation({
     mutationFn: (nextNote: string | null) =>
       updateItemFn({
         data: { purchaseRequestId, purchaseRequestItemId, note: nextNote },
@@ -90,7 +90,8 @@ function PurchaseRequestItemNoteDialogForm({
     defaultValues: { note: note ?? "" },
     validationLogic: revalidateLogic(),
     validators: { onDynamic: updatePurchaseRequestItemNoteSchema },
-    onSubmit: ({ value }) => save(value.note.length > 0 ? value.note : null),
+    onSubmit: ({ value }) =>
+      save(value.note.length > 0 ? value.note : null).catch(() => undefined),
   })
 
   return (

@@ -40,7 +40,7 @@ export function useCreateInventoryReceipt() {
     })
   }
 
-  const { mutate: submit, isPending } = useMutation({
+  const { mutateAsync: submit, isPending } = useMutation({
     mutationFn: async (value: CreateInventoryReceiptSchema) => {
       createdReceiptIdRef.current = null
       const receipt = await createReceiptFn({ data: value })

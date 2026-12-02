@@ -48,7 +48,7 @@ export function UpdateClientForm({ client }: UpdateClientFormProps) {
   const queryClient = useQueryClient()
   const updateClientFn = useServerFn(updateClient)
 
-  const { mutate: update, isPending } = useMutation({
+  const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateClientSchema) => updateClientFn({ data: value }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["clients"] })
@@ -63,7 +63,7 @@ export function UpdateClientForm({ client }: UpdateClientFormProps) {
     validators: {
       onDynamic: updateClientSchema,
     },
-    onSubmit: ({ value }) => update(value),
+    onSubmit: ({ value }) => update(value).catch(() => undefined),
   })
 
   return (

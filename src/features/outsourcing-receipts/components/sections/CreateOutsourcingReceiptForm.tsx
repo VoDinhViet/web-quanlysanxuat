@@ -37,7 +37,7 @@ export function CreateOutsourcingReceiptForm() {
 
   const [tab, setTab] = useState<CreateOutsourcingReceiptWizardTab>("picker")
 
-  const { mutate: create, isPending } = useMutation({
+  const { mutateAsync: create, isPending } = useMutation({
     mutationFn: createOutsourcingReceiptFn,
     onSuccess: async () => {
       await queryClient.invalidateQueries({
@@ -58,7 +58,7 @@ export function CreateOutsourcingReceiptForm() {
     validators: {
       onDynamic: createOutsourcingReceiptSchema,
     },
-    onSubmit: ({ value }) => create({ data: value }),
+    onSubmit: ({ value }) => create({ data: value }).catch(() => undefined),
   })
 
   // RAC's onSelectionChange returns a `Key` (string | number); `find` narrows it back

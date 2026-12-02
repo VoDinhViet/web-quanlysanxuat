@@ -48,7 +48,8 @@ export function SupplierReturnDetailActions({
     defaultValues: { note: "", files: [] as FileFieldValue[] },
     validationLogic: revalidateLogic(),
     validators: { onDynamic: postSupplierReturnSchema },
-    onSubmit: ({ value }) => postMutation.mutate(value),
+    onSubmit: ({ value }) =>
+      postMutation.mutateAsync(value).catch(() => undefined),
   })
 
   const isDraft = supplierReturn.status === InventoryDocumentStatus.DRAFT

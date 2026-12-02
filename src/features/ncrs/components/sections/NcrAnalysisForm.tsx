@@ -44,7 +44,7 @@ export function NcrAnalysisForm({ ncr }: NcrAnalysisFormProps) {
     departmentOptionsQueryOptions()
   )
 
-  const { mutate: save, isPending } = useMutation({
+  const { mutateAsync: save, isPending } = useMutation({
     mutationFn: (value: UpdateNcrFormValue) => updateNcrFn({ data: value }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["ncrs"] })
@@ -57,7 +57,7 @@ export function NcrAnalysisForm({ ncr }: NcrAnalysisFormProps) {
     defaultValues: getNcrDefaultValues(ncr),
     validationLogic: revalidateLogic(),
     validators: { onDynamic: updateNcrSchema },
-    onSubmit: ({ value }) => save(value),
+    onSubmit: ({ value }) => save(value).catch(() => undefined),
   })
 
   const disabled = !isEditable || isPending

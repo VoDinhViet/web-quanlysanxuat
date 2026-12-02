@@ -43,7 +43,7 @@ export function CreateInventoryReceiptOtherForm() {
     validators: {
       onDynamic: createInventoryReceiptOtherSchema,
     },
-    onSubmit: ({ value }) => submit(value),
+    onSubmit: ({ value }) => submit(value).catch(() => undefined),
   })
 
   const [step, setStep] = useState<InventoryReceiptOtherWizardStep>("info")

@@ -44,7 +44,7 @@ export function UpdateQuotationForm({
     [purchaseQuotation]
   )
 
-  const { mutate: update, isPending } = useMutation({
+  const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: CreateQuotationFormSchema) =>
       updateQuotationFn({
         data: {
@@ -78,7 +78,7 @@ export function UpdateQuotationForm({
     validators: {
       onDynamic: createQuotationFormSchema,
     },
-    onSubmit: ({ value }) => update(value),
+    onSubmit: ({ value }) => update(value).catch(() => undefined),
     onSubmitInvalid: () =>
       toast.error("Vui lòng kiểm tra lại thông tin đã nhập trước khi lưu RFQ."),
   })

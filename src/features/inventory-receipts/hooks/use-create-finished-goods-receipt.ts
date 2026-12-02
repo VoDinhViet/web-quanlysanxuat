@@ -32,7 +32,7 @@ export function useCreateFinishedGoodsReceipt() {
     })
   }
 
-  const { mutate: submit, isPending } = useMutation({
+  const { mutateAsync: submit, isPending } = useMutation({
     mutationFn: async (value: CreateFinishedGoodsReceiptSchema) => {
       createdReceiptIdRef.current = null
       const receipt = await createReceiptFn({ data: value })

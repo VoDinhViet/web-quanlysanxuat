@@ -66,7 +66,7 @@ function CopyDirectForm({ direct, onClose }: CopyDirectFormProps) {
     validators: {
       onDynamic: copyDirectSchema.pick({ code: true, name: true }),
     },
-    onSubmit: ({ value }) => mutation.mutate(value),
+    onSubmit: ({ value }) => mutation.mutateAsync(value).catch(() => undefined),
   })
 
   return (

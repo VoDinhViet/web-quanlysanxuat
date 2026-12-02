@@ -64,7 +64,7 @@ export function OutboundOrderEditForm({
   const queryClient = useQueryClient()
   const updateOutboundOrderFn = useServerFn(updateOutboundOrder)
 
-  const { mutate: update, isPending } = useMutation({
+  const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateOutboundOrderSchema) =>
       updateOutboundOrderFn({ data: value }),
     onSuccess: async () => {
@@ -81,7 +81,7 @@ export function OutboundOrderEditForm({
     validators: {
       onDynamic: updateOutboundOrderSchema,
     },
-    onSubmit: ({ value }) => update(value),
+    onSubmit: ({ value }) => update(value).catch(() => undefined),
   })
 
   return (

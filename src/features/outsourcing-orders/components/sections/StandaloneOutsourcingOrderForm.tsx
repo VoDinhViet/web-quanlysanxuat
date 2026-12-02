@@ -89,7 +89,7 @@ export function StandaloneOutsourcingOrderForm({
           search: { page: 1, limit: 10 },
         })
 
-  const { mutate: save, isPending } = useMutation({
+  const { mutateAsync: save, isPending } = useMutation({
     mutationFn: (value: StandaloneOutsourcingOrderSchema) =>
       editing
         ? updateOrderFn({
@@ -120,7 +120,7 @@ export function StandaloneOutsourcingOrderForm({
       : standaloneOutsourcingOrderFormDefaultValues,
     validationLogic: revalidateLogic(),
     validators: { onDynamic: standaloneOutsourcingOrderSchema },
-    onSubmit: ({ value }) => save(value),
+    onSubmit: ({ value }) => save(value).catch(() => undefined),
     // Lỗi chỉ bắt lúc lưu (ngày nhận trước ngày gửi, trùng mã hàng) nằm ở bước khác: đưa người dùng
     // về đúng bước đó thay vì để lỗi khuất sau tab.
     onSubmitInvalid: ({ formApi }) => {

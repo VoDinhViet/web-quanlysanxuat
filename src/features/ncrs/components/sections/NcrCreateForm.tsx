@@ -62,7 +62,7 @@ export function NcrCreateForm() {
   const [selectedClient, setSelectedClient] = useState<ComboboxOption>()
   const client = useGetClientOptions()
 
-  const { mutate: create, isPending } = useMutation({
+  const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateNcrSchema) => createNcrFn({ data: value }),
     onSuccess: async () => {
       await Promise.all([
@@ -81,7 +81,7 @@ export function NcrCreateForm() {
     defaultValues: createNcrFormDefaultValues,
     validationLogic: revalidateLogic(),
     validators: { onDynamic: createNcrSchema },
-    onSubmit: ({ value }) => create(value),
+    onSubmit: ({ value }) => create(value).catch(() => undefined),
   })
 
   function handleItemChange(item: Item | undefined) {

@@ -38,7 +38,10 @@ type CreateComponentItemDialogProps = {
   // null với dòng Cấp 0 — chỉ có đúng 1 dòng Cấp 0 nên không có "cùng cấp";
   // dialog bỏ qua bước chọn vị trí khi null.
   siblingTarget: BomCreateTarget | null
-  onSubmit: (value: CreateComponentItemSchema, target: BomCreateTarget) => void
+  onSubmit: (
+    value: CreateComponentItemSchema,
+    target: BomCreateTarget
+  ) => Promise<unknown>
   isSaving: boolean
 }
 
@@ -78,7 +81,10 @@ type PlacementValue = "child" | "sibling"
 type CreatePartItemFormProps = {
   childTarget: BomCreateTarget
   siblingTarget: BomCreateTarget | null
-  onSubmit: (value: CreateComponentItemSchema, target: BomCreateTarget) => void
+  onSubmit: (
+    value: CreateComponentItemSchema,
+    target: BomCreateTarget
+  ) => Promise<unknown>
   onCancel: () => void
   isSaving: boolean
 }

@@ -76,7 +76,7 @@ export function UpdateSupplierForm({ supplier }: UpdateSupplierFormProps) {
   const queryClient = useQueryClient()
   const updateSupplierFn = useServerFn(updateSupplier)
 
-  const { mutate: update, isPending } = useMutation({
+  const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateSupplierSchema) =>
       updateSupplierFn({ data: value }),
     onSuccess: async () => {
@@ -95,7 +95,7 @@ export function UpdateSupplierForm({ supplier }: UpdateSupplierFormProps) {
     validators: {
       onDynamic: updateSupplierSchema,
     },
-    onSubmit: ({ value }) => update(value),
+    onSubmit: ({ value }) => update(value).catch(() => undefined),
   })
 
   return (

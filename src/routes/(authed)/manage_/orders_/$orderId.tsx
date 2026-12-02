@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, notFound } from "@tanstack/react-router"
+import { z } from "zod"
 
 import { LayoutPagePending } from "@/components/shared/layouts/LayoutPagePending"
 import { OrderDetailPage } from "@/features/orders/pages/OrderDetailPage"
@@ -10,8 +11,10 @@ import {
 // No `validateSearch`: the page is a single continuous scroll of cards (no
 // tabs), so there's no shareable UI state left to keep in the URL.
 export const Route = createFileRoute("/(authed)/manage_/orders_/$orderId")({
-  loader: ({ context, params }) =>
-    Promise.all([
+  loader: ({ context, params }) => {
+    if (!z.uuid().safeParse(params.orderId).success) throw notFound()
+
+    return Promise.all([
       context.queryClient.query({
         ...orderQueryOptions(params.orderId),
         staleTime: "static",
@@ -20,7 +23,8 @@ export const Route = createFileRoute("/(authed)/manage_/orders_/$orderId")({
         ...orderItemsQueryOptions(params.orderId),
         staleTime: "static",
       }),
-    ]),
+    ])
+  },
   component: OrderDetailPage,
   pendingComponent: LayoutPagePending,
 })

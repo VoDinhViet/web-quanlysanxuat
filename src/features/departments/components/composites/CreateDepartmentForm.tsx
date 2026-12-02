@@ -31,7 +31,7 @@ export function CreateDepartmentForm({
   const queryClient = useQueryClient()
   const createDepartmentFn = useServerFn(createDepartment)
 
-  const { mutate: create, isPending } = useMutation({
+  const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateDepartmentSchema) =>
       createDepartmentFn({ data: value }),
     onSuccess: async () => {
@@ -47,7 +47,7 @@ export function CreateDepartmentForm({
     validators: {
       onDynamic: createDepartmentSchema,
     },
-    onSubmit: ({ value }) => create(value),
+    onSubmit: ({ value }) => create(value).catch(() => undefined),
   })
 
   return (

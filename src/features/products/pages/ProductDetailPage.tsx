@@ -53,7 +53,7 @@ export function ProductDetailPage() {
 
   const { data: product } = useSuspenseQuery(itemQueryOptions(productId))
 
-  const { mutate: update, isPending } = useMutation({
+  const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateProductSchema) => updateItemFn({ data: value }),
     // Stay on the page: this is a multi-tab authoring screen, so saving one tab
     // is no reason to navigate away.
@@ -68,7 +68,7 @@ export function ProductDetailPage() {
     defaultValues: getProductDefaultValues(product),
     validationLogic: revalidateLogic(),
     validators: { onDynamic: updateProductSchema },
-    onSubmit: ({ value }) => update(value),
+    onSubmit: ({ value }) => update(value).catch(() => undefined),
   })
 
   // RAC's onSelectionChange returns a `Key` (string | number); safeParse narrows it back

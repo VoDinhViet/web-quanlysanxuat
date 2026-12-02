@@ -77,7 +77,8 @@ function RejectRequisitionForm({
     validators: {
       onDynamic: rejectInventoryRequisitionSchema.pick({ reason: true }),
     },
-    onSubmit: ({ value }) => mutation.mutate(value.reason),
+    onSubmit: ({ value }) =>
+      mutation.mutateAsync(value.reason).catch(() => undefined),
   })
 
   return (

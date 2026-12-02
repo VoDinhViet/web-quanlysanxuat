@@ -62,7 +62,7 @@ export function PurchaseRequestCreateForm() {
 
   // Trả về void (giống createOrder/createInventoryReceipt) — backend không trả id nên điều hướng
   // về danh sách, không vào thẳng trang chi tiết vừa tạo.
-  const { mutate: create, isPending } = useMutation({
+  const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreatePurchaseRequestSchema) =>
       createPurchaseRequestFn({ data: value }),
     onSuccess: async () => {
@@ -86,7 +86,7 @@ export function PurchaseRequestCreateForm() {
     validators: {
       onDynamic: createPurchaseRequestSchema,
     },
-    onSubmit: ({ value }) => create(value),
+    onSubmit: ({ value }) => create(value).catch(() => undefined),
   })
 
   const [step, setStep] = useState<PurchaseRequestCreateWizardStep>("directs")

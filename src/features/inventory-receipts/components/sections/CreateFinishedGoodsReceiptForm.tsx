@@ -45,7 +45,7 @@ export function CreateFinishedGoodsReceiptForm() {
     validators: {
       onDynamic: createFinishedGoodsReceiptSchema,
     },
-    onSubmit: ({ value }) => submit(value),
+    onSubmit: ({ value }) => submit(value).catch(() => undefined),
   })
 
   const [step, setStep] = useState<FinishedGoodsReceiptWizardStep>("info")

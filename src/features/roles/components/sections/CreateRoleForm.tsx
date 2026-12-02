@@ -28,7 +28,7 @@ export function CreateRoleForm() {
   )
   const draftRestoredRef = useRef(false)
 
-  const { mutate: create, isPending } = useMutation({
+  const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateRoleSchema) => createRoleFn({ data: value }),
     onSuccess: async () => {
       clearDraft()
@@ -44,7 +44,7 @@ export function CreateRoleForm() {
     validators: {
       onDynamic: createRoleSchema,
     },
-    onSubmit: ({ value }) => create(value),
+    onSubmit: ({ value }) => create(value).catch(() => undefined),
   })
 
   // Auto-restore a saved draft into the form once, after localStorage hydrates.

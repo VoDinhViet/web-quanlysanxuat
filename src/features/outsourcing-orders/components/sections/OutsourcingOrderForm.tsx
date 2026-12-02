@@ -81,7 +81,7 @@ export function OutsourcingOrderForm({
     editing ? "items" : "picker"
   )
 
-  const { mutate: save, isPending } = useMutation({
+  const { mutateAsync: save, isPending } = useMutation({
     mutationFn: (value: CreateOutsourcingOrderSchema) =>
       editing
         ? updateOutsourcingOrderFn({
@@ -116,7 +116,7 @@ export function OutsourcingOrderForm({
     validators: {
       onDynamic: createOutsourcingOrderSchema,
     },
-    onSubmit: ({ value }) => save(value),
+    onSubmit: ({ value }) => save(value).catch(() => undefined),
   })
 
   useEffect(() => {

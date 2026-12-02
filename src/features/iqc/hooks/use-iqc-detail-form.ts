@@ -46,13 +46,15 @@ export function useIqcDetailForm(iqc: IqcDetail) {
       onDynamic: confirmIqcSchema,
     },
     onSubmit: ({ value }: { value: ConfirmIqcFormValue }) =>
-      mutation.mutate({
-        ...value,
-        // `validators.onDynamic` (confirmIqcSchema) has already guaranteed a non-blank `result`
-        // by the time this runs — TS just can't narrow it from the form's own (deliberately
-        // looser, blank-until-picked) value type.
-        result: value.result as IqcResult,
-      }),
+      mutation
+        .mutateAsync({
+          ...value,
+          // `validators.onDynamic` (confirmIqcSchema) has already guaranteed a non-blank `result`
+          // by the time this runs — TS just can't narrow it from the form's own (deliberately
+          // looser, blank-until-picked) value type.
+          result: value.result as IqcResult,
+        })
+        .catch(() => undefined),
   })
 
   return { form, mutation }

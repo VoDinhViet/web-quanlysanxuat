@@ -64,13 +64,15 @@ function useOqcDetailForm(oqc: OqcDetail) {
       onDynamic: confirmOqcSchema,
     },
     onSubmit: ({ value }: { value: ConfirmOqcFormValue }) =>
-      mutation.mutate({
-        ...value,
-        // `validators.onDynamic` (confirmOqcSchema) has already guaranteed a non-blank `result`
-        // by the time this runs — TS just can't narrow it from the form's own (deliberately
-        // looser, blank-until-picked) value type.
-        result: value.result as IqcResult,
-      }),
+      mutation
+        .mutateAsync({
+          ...value,
+          // `validators.onDynamic` (confirmOqcSchema) has already guaranteed a non-blank `result`
+          // by the time this runs — TS just can't narrow it from the form's own (deliberately
+          // looser, blank-until-picked) value type.
+          result: value.result as IqcResult,
+        })
+        .catch(() => undefined),
   })
 
   return { form, mutation }

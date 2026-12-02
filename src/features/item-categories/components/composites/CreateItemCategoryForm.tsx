@@ -32,7 +32,7 @@ export function CreateItemCategoryForm({
   const queryClient = useQueryClient()
   const createItemCategoryFn = useServerFn(createItemCategory)
 
-  const { mutate: create, isPending } = useMutation({
+  const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateItemCategorySchema) =>
       createItemCategoryFn({ data: value }),
     onSuccess: async () => {
@@ -48,7 +48,7 @@ export function CreateItemCategoryForm({
     validators: {
       onDynamic: createItemCategorySchema,
     },
-    onSubmit: ({ value }) => create(value),
+    onSubmit: ({ value }) => create(value).catch(() => undefined),
   })
 
   return (

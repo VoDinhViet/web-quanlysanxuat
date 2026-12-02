@@ -60,7 +60,7 @@ export function ProductionOrderDetailPage() {
   const queryClient = useQueryClient()
   const updateProductionOrderFn = useServerFn(updateProductionOrder)
 
-  const { mutate: update, isPending } = useMutation({
+  const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateProductionOrderSchema) =>
       updateProductionOrderFn({ data: value }),
     onSuccess: async () => {
@@ -80,7 +80,7 @@ export function ProductionOrderDetailPage() {
       update({
         ...value,
         items: getChangedProductionItems(value, production),
-      }),
+      }).catch(() => undefined),
   })
 
   return (

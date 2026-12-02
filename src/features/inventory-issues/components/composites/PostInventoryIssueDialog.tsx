@@ -66,7 +66,9 @@ export function PostInventoryIssueDialog({
     validationLogic: revalidateLogic(),
     validators: { onDynamic: postInventoryIssueSchema },
     onSubmit: ({ value }) =>
-      postMutation.mutate(postInventoryIssueSchema.parse(value)),
+      postMutation
+        .mutateAsync(postInventoryIssueSchema.parse(value))
+        .catch(() => undefined),
   })
 
   const isBusy = postMutation.isPending || isUploading

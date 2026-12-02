@@ -48,7 +48,7 @@ export function UpdateUnitForm({
   const queryClient = useQueryClient()
   const updateUnitFn = useServerFn(updateUnit)
 
-  const { mutate: update, isPending } = useMutation({
+  const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateUnitSchema) => updateUnitFn({ data: value }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["units"] })
@@ -63,7 +63,7 @@ export function UpdateUnitForm({
     validators: {
       onDynamic: updateUnitSchema,
     },
-    onSubmit: ({ value }) => update(value),
+    onSubmit: ({ value }) => update(value).catch(() => undefined),
   })
 
   return (

@@ -134,7 +134,7 @@ export function UpdateOrderForm({ order, items }: UpdateOrderFormProps) {
       params: { orderId: order.id },
     })
 
-  const { mutate: update, isPending } = useMutation({
+  const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateOrderSchema) => updateOrderFn({ data: value }),
     // Stay on the page: editing an order is often several passes over the
     // same record, and the totals panel already labels itself "số liệu tạm
@@ -165,7 +165,7 @@ export function UpdateOrderForm({ order, items }: UpdateOrderFormProps) {
     validators: {
       onDynamic: updateOrderSchema,
     },
-    onSubmit: ({ value }) => update(value),
+    onSubmit: ({ value }) => update(value).catch(() => undefined),
   })
 
   // ComboboxField so `initialOption` theo tham chiếu để quyết định seed lại cache nhãn — memo

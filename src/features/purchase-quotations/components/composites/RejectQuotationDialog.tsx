@@ -81,7 +81,8 @@ function RejectQuotationForm({
     validators: {
       onDynamic: rejectPurchaseQuotationSchema.pick({ reason: true }),
     },
-    onSubmit: ({ value }) => mutation.mutate(value.reason),
+    onSubmit: ({ value }) =>
+      mutation.mutateAsync(value.reason).catch(() => undefined),
   })
 
   return (

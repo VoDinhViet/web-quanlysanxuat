@@ -108,7 +108,7 @@ export interface UseProductBomResult {
     value: CreateBomItemSchema,
     parentId: string | null,
     onSuccess?: () => void
-  ) => void
+  ) => Promise<unknown>
   // Thêm nhiều vật tư (DIRECT) cùng lúc — CreateDirectDialog. `values` đã kèm `parentId` riêng cho
   // từng phần tử (luôn giống nhau trong thực tế — cùng một bomItem — nhưng để mảng tự khai báo
   // thay vì một `parentId` chung, khỏi phải zip lại ở đây).
@@ -117,7 +117,7 @@ export interface UseProductBomResult {
     value: UpdateBomItemSchema,
     bomItemId: string,
     onSuccess?: () => void
-  ) => void
+  ) => Promise<unknown>
   deleteItem: (bomItemId: string, onSuccess?: () => void) => void
   isSaving: boolean
   isDeleting: boolean
@@ -144,7 +144,9 @@ export function useProductBom(
     parentId: string | null,
     onSuccess?: () => void
   ) {
-    createItemOperation.mutate({ ...value, parentId }, { onSuccess })
+    return createItemOperation
+      .mutateAsync({ ...value, parentId }, { onSuccess })
+      .catch(() => undefined)
   }
 
   function createItems(values: CreateBomItemInput[], onSuccess?: () => void) {
@@ -156,7 +158,9 @@ export function useProductBom(
     bomItemId: string,
     onSuccess?: () => void
   ) {
-    updateItemOperation.mutate({ ...value, bomItemId }, { onSuccess })
+    return updateItemOperation
+      .mutateAsync({ ...value, bomItemId }, { onSuccess })
+      .catch(() => undefined)
   }
 
   function deleteItem(bomItemId: string, onSuccess?: () => void) {

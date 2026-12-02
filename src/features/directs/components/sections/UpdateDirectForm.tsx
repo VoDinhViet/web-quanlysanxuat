@@ -51,7 +51,7 @@ export function UpdateDirectForm({ direct }: UpdateDirectFormProps) {
   const queryClient = useQueryClient()
   const updateDirectFn = useServerFn(updateDirect)
 
-  const { mutate: update, isPending } = useMutation({
+  const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateDirectSchema) => updateDirectFn({ data: value }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["directs"] })
@@ -69,7 +69,7 @@ export function UpdateDirectForm({ direct }: UpdateDirectFormProps) {
     validators: {
       onDynamic: updateDirectSchema,
     },
-    onSubmit: ({ value }) => update(value),
+    onSubmit: ({ value }) => update(value).catch(() => undefined),
   })
 
   return (

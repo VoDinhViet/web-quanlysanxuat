@@ -142,7 +142,7 @@ export function CreateInventoryReceiptPurchaseForm() {
   // luôn đọc giá trị mới nhất tại thời điểm gọi.
   const shouldConfirmRef = useRef(false)
 
-  const { mutate: createReceipt, isPending } = useMutation({
+  const { mutateAsync: createReceipt, isPending } = useMutation({
     mutationFn: async (value: CreateInventoryReceiptPurchaseFormSchema) => {
       const supplierId = purchaseOrders.at(0)?.supplier.id
       if (
@@ -197,7 +197,7 @@ export function CreateInventoryReceiptPurchaseForm() {
     validators: {
       onDynamic: createInventoryReceiptPurchaseFormSchema,
     },
-    onSubmit: ({ value }) => createReceipt(value),
+    onSubmit: ({ value }) => createReceipt(value).catch(() => undefined),
   })
 
   const [step, setStep] = useState<InventoryReceiptPurchaseWizardStep>("po")

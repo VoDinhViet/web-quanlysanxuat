@@ -44,7 +44,7 @@ export function OperationDetailPage() {
     operationQueryOptions(operationId)
   )
 
-  const { mutate: update, isPending } = useMutation({
+  const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateOperationSchema) =>
       updateOperationFn({ data: value }),
     // Stay on the page: saving is no reason to navigate away.
@@ -59,7 +59,7 @@ export function OperationDetailPage() {
     defaultValues: getOperationDefaultValues(operation),
     validationLogic: revalidateLogic(),
     validators: { onDynamic: updateOperationSchema },
-    onSubmit: ({ value }) => update(value),
+    onSubmit: ({ value }) => update(value).catch(() => undefined),
   })
 
   return (

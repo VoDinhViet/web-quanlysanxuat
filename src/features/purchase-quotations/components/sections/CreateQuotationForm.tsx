@@ -45,7 +45,7 @@ export function CreateQuotationForm() {
     )
   const draftRestoredRef = useRef(false)
 
-  const { mutate: create, isPending } = useMutation({
+  const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateQuotationFormSchema) =>
       createQuotationFn({ data: value }),
     onSuccess: async () => {
@@ -71,7 +71,7 @@ export function CreateQuotationForm() {
     validators: {
       onDynamic: createQuotationFormSchema,
     },
-    onSubmit: ({ value }) => create(value),
+    onSubmit: ({ value }) => create(value).catch(() => undefined),
     onSubmitInvalid: () =>
       toast.error("Vui lòng kiểm tra lại thông tin đã nhập trước khi tạo RFQ."),
   })
