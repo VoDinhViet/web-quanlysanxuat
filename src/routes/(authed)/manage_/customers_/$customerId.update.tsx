@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, notFound } from "@tanstack/react-router"
+import { z } from "zod"
 
 import { LayoutPagePending } from "@/components/shared/layouts/LayoutPagePending"
 import {
@@ -10,6 +11,9 @@ import { UpdateCustomerPage } from "@/features/customers/pages/UpdateCustomerPag
 export const Route = createFileRoute(
   "/(authed)/manage_/customers_/$customerId/update"
 )({
+  beforeLoad: ({ params }) => {
+    if (!z.uuid().safeParse(params.customerId).success) throw notFound()
+  },
   loader: ({ context, params }) =>
     Promise.all([
       context.queryClient.query({

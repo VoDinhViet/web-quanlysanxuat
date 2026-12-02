@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, notFound } from "@tanstack/react-router"
+import { z } from "zod"
 
 import { LayoutPagePending } from "@/components/shared/layouts/LayoutPagePending"
 import {
@@ -10,6 +11,10 @@ import { OutsourcingReceiptDetailPage } from "@/features/outsourcing-receipts/pa
 export const Route = createFileRoute(
   "/(authed)/manage_/outsourcing-receipts_/$outsourcingReceiptId"
 )({
+  beforeLoad: ({ params }) => {
+    if (!z.uuid().safeParse(params.outsourcingReceiptId).success)
+      throw notFound()
+  },
   loader: ({ context, params }) =>
     Promise.all([
       context.queryClient.query({

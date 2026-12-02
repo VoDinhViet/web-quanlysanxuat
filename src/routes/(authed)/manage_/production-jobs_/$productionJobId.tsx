@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, notFound } from "@tanstack/react-router"
+import { z } from "zod"
 
 import { LayoutPagePending } from "@/components/shared/layouts/LayoutPagePending"
 import { productionJobQueryOptions } from "@/features/production-jobs/api/options"
@@ -12,6 +13,9 @@ export const Route = createFileRoute(
   "/(authed)/manage_/production-jobs_/$productionJobId"
 )({
   validateSearch: productionJobDetailSearchSchema,
+  beforeLoad: ({ params }) => {
+    if (!z.uuid().safeParse(params.productionJobId).success) throw notFound()
+  },
   loader: async ({ context, params }) => {
     const job = await context.queryClient.query({
       ...productionJobQueryOptions(params.productionJobId),

@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, notFound } from "@tanstack/react-router"
+import { z } from "zod"
 
 import { LayoutPagePending } from "@/components/shared/layouts/LayoutPagePending"
 import { departmentOptionsQueryOptions } from "@/features/departments/api"
@@ -12,6 +13,9 @@ import { itemQueryOptions } from "@/features/products/api"
 // (for IqcGeneralInfoCard's Bộ phận QC select) doesn't depend on the IQC, so it runs alongside
 // the primary query instead of waiting on it.
 export const Route = createFileRoute("/(authed)/manage_/iqc_/$iqcId")({
+  beforeLoad: ({ params }) => {
+    if (!z.uuid().safeParse(params.iqcId).success) throw notFound()
+  },
   loader: async ({ context, params }) => {
     const [iqc] = await Promise.all([
       context.queryClient.query({

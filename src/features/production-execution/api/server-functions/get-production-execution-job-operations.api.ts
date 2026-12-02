@@ -1,3 +1,4 @@
+import { notFound } from "@tanstack/react-router"
 import { createServerFn } from "@tanstack/react-start"
 import axios from "axios"
 import { z } from "zod"
@@ -40,6 +41,10 @@ export const getProductionExecutionJobOperations = createServerFn({
       return response.data
     } catch (error) {
       logHttpError(error, "getProductionExecutionJobOperations")
+
+      if (axios.isAxiosError(error) && error.response?.status === 404) {
+        throw notFound()
+      }
 
       throw new Error(
         resolveGetProductionExecutionJobOperationsErrorMessage(error)

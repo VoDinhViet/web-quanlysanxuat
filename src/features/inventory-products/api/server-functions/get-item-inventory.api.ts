@@ -1,3 +1,4 @@
+import { notFound } from "@tanstack/react-router"
 import { createServerFn } from "@tanstack/react-start"
 import axios from "axios"
 import { z } from "zod"
@@ -41,6 +42,10 @@ export const getItemInventory = createServerFn({ method: "GET" })
       return response.data.data[0] ?? null
     } catch (error) {
       logHttpError(error, "getItemInventory")
+
+      if (axios.isAxiosError(error) && error.response?.status === 404) {
+        throw notFound()
+      }
 
       throw new Error(resolveGetItemInventoryErrorMessage(error))
     }

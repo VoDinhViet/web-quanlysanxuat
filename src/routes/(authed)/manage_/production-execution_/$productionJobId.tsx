@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, notFound } from "@tanstack/react-router"
+import { z } from "zod"
 
 import { LayoutPagePending } from "@/components/shared/layouts/LayoutPagePending"
 import {
@@ -16,6 +17,9 @@ export const Route = createFileRoute(
   // keystroke), this route's entire dataset depends on `operationId` — it SHOULD re-run the
   // loader when it changes.
   loaderDeps: ({ search }) => ({ operationId: search.operationId }),
+  beforeLoad: ({ params }) => {
+    if (!z.uuid().safeParse(params.productionJobId).success) throw notFound()
+  },
   // Thiếu `operationId` (link cũ/gõ tay): bỏ qua loader, trang tự quay về màn chọn công đoạn.
   loader: ({ context, params, deps }) =>
     deps.operationId

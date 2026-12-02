@@ -1,4 +1,5 @@
-import { createFileRoute, redirect } from "@tanstack/react-router"
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router"
+import { z } from "zod"
 
 import { LayoutPagePending } from "@/components/shared/layouts/LayoutPagePending"
 import { UpdateInventoryReceiptPage } from "@/features/inventory-receipts/pages/UpdateInventoryReceiptPage"
@@ -14,6 +15,9 @@ import {
 export const Route = createFileRoute(
   "/(authed)/manage_/inventory-receipts_/$inventoryReceiptId_/update"
 )({
+  beforeLoad: ({ params }) => {
+    if (!z.uuid().safeParse(params.inventoryReceiptId).success) throw notFound()
+  },
   loader: async ({ context, params }) => {
     const detail = await context.queryClient.query({
       ...inventoryReceiptQueryOptions(

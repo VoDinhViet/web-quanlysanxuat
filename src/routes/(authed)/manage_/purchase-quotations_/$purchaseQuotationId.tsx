@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, notFound } from "@tanstack/react-router"
+import { z } from "zod"
 
 import { LayoutPagePending } from "@/components/shared/layouts/LayoutPagePending"
 import {
@@ -13,6 +14,10 @@ import { PurchaseQuotationDetailPage } from "@/features/purchase-quotations/page
 export const Route = createFileRoute(
   "/(authed)/manage_/purchase-quotations_/$purchaseQuotationId"
 )({
+  beforeLoad: ({ params }) => {
+    if (!z.uuid().safeParse(params.purchaseQuotationId).success)
+      throw notFound()
+  },
   loader: async ({ context, params }) => {
     await Promise.all([
       context.queryClient.query({

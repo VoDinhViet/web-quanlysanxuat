@@ -1,4 +1,5 @@
-import { createFileRoute, redirect } from "@tanstack/react-router"
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router"
+import { z } from "zod"
 
 import { LayoutPagePending } from "@/components/shared/layouts/LayoutPagePending"
 import { BomItemDetailPage } from "@/features/products/pages/BomItemDetailPage"
@@ -17,6 +18,10 @@ export const Route = createFileRoute(
   "/(authed)/manage_/products_/$productId_/bom/$bomItemId"
 )({
   validateSearch: bomItemDetailSearchSchema,
+  beforeLoad: ({ params }) => {
+    if (!z.uuid().safeParse(params.productId).success) throw notFound()
+    if (!z.uuid().safeParse(params.bomItemId).success) throw notFound()
+  },
   loader: async ({ context, params }) => {
     const [, nodes] = await Promise.all([
       context.queryClient.query({

@@ -11,9 +11,10 @@ import {
 // No `validateSearch`: the page is a single continuous scroll of cards (no
 // tabs), so there's no shareable UI state left to keep in the URL.
 export const Route = createFileRoute("/(authed)/manage_/orders_/$orderId")({
-  loader: ({ context, params }) => {
+  beforeLoad: ({ params }) => {
     if (!z.uuid().safeParse(params.orderId).success) throw notFound()
-
+  },
+  loader: ({ context, params }) => {
     return Promise.all([
       context.queryClient.query({
         ...orderQueryOptions(params.orderId),

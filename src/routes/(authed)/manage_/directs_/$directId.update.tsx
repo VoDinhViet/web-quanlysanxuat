@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, notFound } from "@tanstack/react-router"
+import { z } from "zod"
 
 import { LayoutPagePending } from "@/components/shared/layouts/LayoutPagePending"
 import { UpdateDirectPage } from "@/features/directs/pages/UpdateDirectPage"
@@ -10,6 +11,9 @@ import { unitOptionsQueryOptions } from "@/features/units/api"
 export const Route = createFileRoute(
   "/(authed)/manage_/directs_/$directId/update"
 )({
+  beforeLoad: ({ params }) => {
+    if (!z.uuid().safeParse(params.directId).success) throw notFound()
+  },
   loader: ({ context, params }) =>
     Promise.all([
       context.queryClient.query({

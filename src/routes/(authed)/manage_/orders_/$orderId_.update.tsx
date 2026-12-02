@@ -15,9 +15,10 @@ import { canUpdateOrder } from "@/lib/types/order.type"
 export const Route = createFileRoute(
   "/(authed)/manage_/orders_/$orderId_/update"
 )({
-  loader: async ({ context, params }) => {
+  beforeLoad: ({ params }) => {
     if (!z.uuid().safeParse(params.orderId).success) throw notFound()
-
+  },
+  loader: async ({ context, params }) => {
     const [order] = await Promise.all([
       context.queryClient.query({
         ...orderQueryOptions(params.orderId),

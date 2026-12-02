@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, notFound } from "@tanstack/react-router"
+import { z } from "zod"
 
 import { LayoutPagePending } from "@/components/shared/layouts/LayoutPagePending"
 import {
@@ -15,6 +16,9 @@ export const Route = createFileRoute(
   "/(authed)/manage_/outbound-orders_/$outboundOrderId"
 )({
   validateSearch: outboundOrderDetailSearchSchema,
+  beforeLoad: ({ params }) => {
+    if (!z.uuid().safeParse(params.outboundOrderId).success) throw notFound()
+  },
   loader: ({ context, params }) =>
     Promise.all([
       context.queryClient.query({

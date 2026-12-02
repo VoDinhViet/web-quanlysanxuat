@@ -1,5 +1,6 @@
 import { noop } from "@tanstack/react-query"
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, notFound } from "@tanstack/react-router"
+import { z } from "zod"
 
 import { LayoutPagePending } from "@/components/shared/layouts/LayoutPagePending"
 import {
@@ -11,6 +12,9 @@ import { ProductionOrderDetailPage } from "@/features/production-orders/pages/Pr
 export const Route = createFileRoute(
   "/(authed)/manage_/production-orders_/$productionOrderId"
 )({
+  beforeLoad: ({ params }) => {
+    if (!z.uuid().safeParse(params.productionOrderId).success) throw notFound()
+  },
   loader: async ({ context, params }) => {
     await context.queryClient.query({
       ...productionOrderQueryOptions(params.productionOrderId),
