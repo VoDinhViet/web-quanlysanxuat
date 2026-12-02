@@ -24,6 +24,8 @@ function resolveCreateJobOperationReportErrorMessage(error: unknown): string {
       return "Công đoạn gia công ngoài tự cập nhật khi nhận hàng (OS-IN), không nhập tay."
     case "production_job_operation.error.assembly_not_ready":
       return "Chưa thể báo cáo công đoạn Lắp ráp vì vẫn còn chi tiết khác trong Job chưa hoàn thành."
+    case "production_job_operation.error.quantity_required":
+      return "Vui lòng nhập SL đạt hoặc SL không đạt lớn hơn 0."
     case "production_job_operation.error.completed_quantity_exceeds_planned":
     case "production_job_operation.error.completed_plus_rejected_exceeds_planned":
       return "SL hoàn thành không được vượt quá SL kế hoạch."

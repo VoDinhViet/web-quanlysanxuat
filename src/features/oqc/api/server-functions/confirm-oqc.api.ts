@@ -53,11 +53,11 @@ function resolveConfirmOqcErrorMessage(error: unknown): string {
       return "Phiếu đã hoàn tất — không thể sửa kết quả nữa."
     case "oqc_inspection.error.disposition_not_allowed_for_pass":
       return "Kết quả PASS thì không được chọn phương án xử lý."
-    case "iqc_inspection.error.sort_quantity_mismatch":
+    case "oqc_inspection.error.sort_quantity_mismatch":
       return "SL OK + SL NG phải bằng đúng SL lô."
-    case "iqc_inspection.error.sort_quantity_required":
+    case "oqc_inspection.error.sort_quantity_required":
       return "Vui lòng nhập SL NG cho phương án Sàng lọc."
-    case "iqc_inspection.error.sort_quantity_not_allowed":
+    case "oqc_inspection.error.sort_quantity_not_allowed":
       return "Chỉ nhập SL OK/NG khi chọn phương án Sàng lọc."
     case "file.error.not_found":
       return "File bằng chứng không còn tồn tại. Vui lòng tải lên lại."

@@ -48,6 +48,11 @@ function resolveUploadFileErrorMessage(
   const noun = type === "DIRECT_DOCUMENT" ? "tài liệu" : "ảnh"
 
   switch (error.response?.data.errorCode) {
+    case "upload.error.file_empty":
+      return `File ${noun} rỗng (0 byte).`
+    case "upload.error.file_content_mismatch":
+      return `Nội dung file không khớp với định dạng ${noun}.`
+    case "upload.error.file_type_not_allowed":
     case "upload.error.invalid_file":
       return `Định dạng ${noun} không hợp lệ.`
     case "upload.error.file_too_large":
