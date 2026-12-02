@@ -141,6 +141,7 @@ export type OutsourcingOrderDetail = {
   totalQuantity: number
   receivedQuantity: number
   remainingQuantity: number
+  hasActiveReceipts: boolean // còn OS-IN chưa hủy → BE chặn hủy phiếu (E169)
   note: string | null
   creatorBy: UserRef | null
   posterBy: UserRef | null
