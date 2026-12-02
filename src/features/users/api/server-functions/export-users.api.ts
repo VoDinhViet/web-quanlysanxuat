@@ -21,9 +21,14 @@ function resolveExportUsersErrorMessage(error: unknown): string {
   }
 }
 
-// Backend (`ExportUsersReqDto`) chỉ nhận `q` — bỏ page/limit/status/order khỏi bộ lọc URL hiện có,
-// giữ đúng khuôn `.pick()` từ cùng schema danh sách như `get-users.api.ts` dùng.
-const exportUsersParamsSchema = usersSearchSchema.pick({ q: true })
+// Backend (`ExportUsersReqDto`) nhận các bộ lọc của danh sách (q, status, departmentId, positionId)
+// để file Excel khớp với bảng đang xem — bỏ page/limit/order khỏi bộ lọc URL hiện có.
+const exportUsersParamsSchema = usersSearchSchema.pick({
+  q: true,
+  status: true,
+  departmentId: true,
+  positionId: true,
+})
 
 export type ExportUsersResult = { base64: string; filename: string }
 
