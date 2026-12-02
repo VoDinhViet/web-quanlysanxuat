@@ -76,7 +76,7 @@ Server fn file = kebab-case of the fn name + `.api.ts`. BE column is the handler
 | Action / screen trigger | Server fn | Endpoint | Permission | BE line |
 |---|---|---|---|---|
 | Operation tiles on list | `getProductionExecutionOperations` | GET /api/production-execution/operations | production-execution:read | :37 (`getOperations`) |
-| Jobs for chosen operation (filter `ready=true` keeps Jobs with ready parts; each row has `waitingPartCount`, shown under the JOB code; the sidebar item opens the screen with the busiest tile + `ready`) | `getProductionJobsByOperation` | GET /api/production-execution/jobs | production-execution:read | :52 (`getJobs`) |
+| Jobs for chosen operation (filter `ready=true` keeps Jobs with ready parts; each row has `waitingPartCount`, shown under the JOB code; the first visit opens the tile flagged `isBusiest` by BE + `ready`) | `getProductionJobsByOperation` | GET /api/production-execution/jobs | production-execution:read | :52 (`getJobs`) |
 | Job page header | `getProductionExecutionJob` | GET /api/production-execution/jobs/:productionJobId | production-execution:read | :66 (`getJob`) |
 | Job page "parts" tab | `getProductionExecutionJobOperations` | GET /api/production-execution/jobs/:productionJobId/operations | production-execution:read | :86 (`getJobOperations`) |
 | Job page "reports" tab ("Lịch sử báo cáo") | `getJobOperationReports` | GET /api/production-execution/jobs/:productionJobId/reports | production-execution:read | :106 |

@@ -1,7 +1,6 @@
 import { useEffect } from "react"
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { maxBy } from "lodash-es"
 
 import { Surface } from "@/components/shared/layouts/Surface"
 import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
@@ -51,26 +50,27 @@ export function ProductionExecutionPage() {
   useEffect(() => {
     if (operationsQuery.data === undefined) return
     // "Tất cả công đoạn" là lựa chọn hợp lệ dù không nằm trong danh sách thẻ công đoạn.
-    const stillValid =
+    const isListed =
       operationId === ALL_OPERATIONS ||
       operationsQuery.data.some(
         (operation) => operation.operationId === operationId
       )
-    if (stillValid) return
+    if (isListed) return
 
     const firstOperation = operationsQuery.data.at(0)
     if (firstOperation === undefined) return
 
-    const busiestOperation = maxBy(operationsQuery.data, "waitingPartCount")
-    const hasReadyParts =
-      operationId === undefined && (busiestOperation?.waitingPartCount ?? 0) > 0
-    const selectedOperation = hasReadyParts ? busiestOperation : firstOperation
+    const isFirstVisit = operationId === undefined
+    const busiestOperation = isFirstVisit
+      ? operationsQuery.data.find((operation) => operation.isBusiest)
+      : undefined
+    const selectedOperation = busiestOperation ?? firstOperation
 
     void navigate({
       search: (prev) => ({
         ...prev,
-        operationId: selectedOperation?.operationId,
-        ready: hasReadyParts ? true : prev.ready,
+        operationId: selectedOperation.operationId,
+        ready: busiestOperation ? true : prev.ready,
         page: 1,
       }),
       replace: true,

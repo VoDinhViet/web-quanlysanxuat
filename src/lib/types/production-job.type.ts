@@ -150,7 +150,7 @@ export type ProductionJobOperation = {
   sortOrder: number
   note: string | null
   nextOperationName: string | null
-  /** Job đang sản xuất, công đoạn chưa xong và mọi bước đứng trước đã xong. */
+  /** Job đang sản xuất, công đoạn chưa xong và mọi bước đứng trước (nếu có) đã xong. */
   isReady: boolean
   plannedQuantity: number
   completedQuantity: number
@@ -307,6 +307,8 @@ export type ProductionExecutionOperation = {
   overdueJobCount: number
   /** Số công đoạn của Part đã sẵn sàng làm ở công đoạn này — không phụ thuộc bộ lọc của màn. */
   waitingPartCount: number
+  /** Công đoạn nhiều chi tiết sẵn sàng nhất (> 0); tối đa một thẻ — màn mở mặc định vào thẻ này. */
+  isBusiest: boolean
 }
 
 export const productionOperationProgressStatusOrder = [

@@ -535,7 +535,7 @@ function MenuButton({
       {hasTodoBadge && (
         <SidebarMenuBadge
           className={cn(
-            "top-2.5! h-4 min-w-4 bg-primary px-1 text-xs leading-none font-medium text-primary-foreground",
+            "top-2.5! h-4 min-w-4 bg-primary px-1 text-xs leading-none font-medium text-primary-foreground peer-data-active/menu-button:bg-primary-foreground peer-data-active/menu-button:text-primary",
             hasBadge ? "right-9" : "right-3",
             hasTodoCaption &&
               "top-2! h-5 gap-1.5 rounded-full bg-primary px-2 text-primary-foreground shadow-sm"
@@ -543,8 +543,8 @@ function MenuButton({
         >
           {hasTodoCaption && (
             <span aria-hidden className="relative flex size-1.5">
-              <span className="absolute inline-flex size-full rounded-full bg-primary-foreground opacity-75 motion-safe:animate-ping" />
-              <span className="relative inline-flex size-1.5 rounded-full bg-primary-foreground" />
+              <span className="absolute inline-flex size-full rounded-full bg-current opacity-75 motion-safe:animate-ping" />
+              <span className="relative inline-flex size-1.5 rounded-full bg-current" />
             </span>
           )}
           {todoCount > 99 ? "99+" : todoCount}
