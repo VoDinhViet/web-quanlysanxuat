@@ -55,6 +55,9 @@ export const doThing = createServerFn({ method: "POST" })
   surface `error.response?.data.message` or any raw backend/HTTP string to the UI.** Server
   functions are the only place that reads the raw `AxiosError`/`errorCode`; it must not leak into
   loaders or components.
+- A known `errorCode` maps to its own Vietnamese message and never falls through to
+  `GENERIC_ERROR_MESSAGE`. A 422 validation error puts the specific message of the field or rule that
+  failed (from `details`) into the toast, not a generic "Có lỗi xảy ra".
 - Use the shared `http` client (`src/lib/http.ts`). No ad-hoc axios instances.
 - **Create and update each get their own schema** (`create-x.schema.ts`, `update-x.schema.ts`),
   each declaring every DTO field directly — no shared `xProfileFields` spread, so the two flows
@@ -68,7 +71,7 @@ export const doThing = createServerFn({ method: "POST" })
 - Wire-payload mapping happens in the server function's `.validator()`, not the form schema:
   chain a local `.transform()` onto the create/update schema so `data` in `.handler()` is
   already wire-ready. File fields (image/avatar/logo → `*FileId`, attachments →
-  `attachmentFileIds`) use `resolveApiFileId`/`resolveApiAttachmentFileIds`
+  `attachmentFileIds`) use `resolveApiFileId`/`resolveApiFileIds`
   (`src/lib/file-field.schema.ts`): `undefined` on create (omit the key), explicit `null` on
   update (PATCH treats a missing key as "no change"). See
   `src/features/users/api/server-functions/create-user.api.ts` and `update-user.api.ts`.
@@ -82,7 +85,7 @@ export const doThing = createServerFn({ method: "POST" })
   `isValid(parseISO(value))`. A date-only `yyyy-MM-dd` sent to the API as an ISO instant is
   `new Date(value).toISOString()` (00:00 UTC, matching the BE `date` columns), not parsed in
   `vnZone`. Numbers/percentages use `Intl.NumberFormat("vi-VN", ...)` at call sites, not
-  `toFixed`/string concatenation (see `src/features/suppliers/components/SupplierStatCards.tsx`).
+  `toFixed`/string concatenation (see `src/features/suppliers/components/sections/SupplierStatCards.tsx`).
 
 ## Loaders don't catch — errors bubble to a shared `errorComponent`
 
@@ -102,7 +105,7 @@ export const doThing = createServerFn({ method: "POST" })
   server function (bound via `useServerFn`) as `mutationFn` — it already throws on failure.
   Destructure `const { mutate: create, isPending } = useMutation({...})`, wire
   `onError: (error) => toast.error(error.message)` (a `sonner` toast, not an inline `Alert`),
-  and read `isPending` for pending UI. See `src/features/auth/components/LoginForm.tsx`.
+  and read `isPending` for pending UI. See `src/features/auth/components/sections/LoginForm.tsx`.
 - `QueryClient` is created once, in `src/router.tsx` (wired via
   `setupRouterSsrQueryIntegration`) — never a second instance. Freshness has three tiers: the
   30s default; reference-option factories (units, customers, operations, ...) override `staleTime`
@@ -146,7 +149,7 @@ context.queryClient.query({...usersQueryOptions(deps), staleTime: "static"})` (s
   leaf can't safely re-derive the id (`useParams` throws on a route without it, e.g. the shared
   form on `create`). Fixed-key reference lists (group/country/unit) are read directly by the
   leaf section that renders the select, not threaded through Page → Form; React Query dedupes by
-  key (see `src/features/users/components/CreateUserJobInfoSection.tsx`). A value derived from
+  key (see `src/features/users/components/sections/CreateUserJobInfoSection.tsx`). A value derived from
   an entity (a combobox's `initialOption` from `material.customer`) still flows down as a prop.
 - **Client-interactive reads a loader can't prefetch** (debounced combobox search,
   `enabled: open` sheets) use plain `useQuery`, spreading the factory and adding observer-only

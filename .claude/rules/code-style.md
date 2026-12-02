@@ -2,7 +2,7 @@
 
 - Domain values are language-neutral in code (`"active"`, not `"Hoạt động"`) and mapped
   to Vietnamese labels at the display edge via a `Record<Enum, string>` — see
-  `userStatusLabels`-style maps in `src/lib/types/*.type.ts` files.
+  `orderStatusLabels`-style maps in `src/lib/types/*.type.ts` files.
 - Server-function error messages are Vietnamese strings written directly in each
   `resolve<Thing>ErrorMessage` switch (see `src/features/auth/api/server-functions/login-with-email-password.api.ts`); never
   surface a raw backend/HTTP error string to the UI.
@@ -12,20 +12,10 @@
 
 ## Naming
 
-- An `id`-shaped function parameter or callback prop names the entity it identifies
-  (`revisionId`, `userId`, `productId`) instead of the bare `id` — e.g.
-  `onEdit: (revisionId: string) => void`, not `onEdit: (id: string) => void`. A call site
-  like `onEdit(revision.id)` should be self-documenting from the type alone, without
-  checking the component that defines it. Exception: a component's own `id` prop for a
-  single obvious subject (e.g. `type UserRowProps = { id: string }`) can stay `id` — the
-  rule is about disambiguating _which_ id once a component or callback deals with more
-  than one kind of entity.
-- Name a variable after what it holds, not after its shape: no generic `rows`, `row`,
-  `data`, `result`, `list` for query results, table data or intermediate values — write
-  `lastPurchases`, `unfulfilledOrderItems`, `requisitionLines`. A collection takes the
-  plural of its entity, a callback parameter the singular (`(purchase) => ...`), never
-  `r`/`x`. A lookup `Map` is `<value>By<Key>` (`supplierById`). Apply it to code you touch
-  or add; don't rename unrelated variables in the same change.
+- The global naming rule (`~/.claude/rules/kho/naming.md`) applies here: no generic `rows`/`data`/`result`,
+  plural collections, singular callback parameters, `<value>By<Key>` maps, entity-named `id` parameters.
+  It covers callback props too: `onEdit: (revisionId: string) => void`, not `(id: string) => void`; a
+  component's own `id` prop for a single obvious subject may stay `id`.
 - Shape words are not prefixes: don't call something `row…` unless it is a table row
   (react-table `row`, `rowByFeatureKey`); a list of departments is `departments`, a prop
   `rows` becomes `departments`. Keep names short: a state of a feature is `isActive`, not
@@ -39,8 +29,7 @@
   No type aliases that only rename another (`DepartmentDetail = Department`).
 - Fields the backend always returns are required in the domain type (`isActive: boolean`); no
   `?? true`, `!== false` or `value &&` guards for a field that cannot be missing.
-- Module-scope constants use `camelCase` (`quickAccessTiles`, `orderStatusLabels`,
-  `mockRows`) — same as every label map in `src/lib/types/*.type.ts`.
+- Module-scope constants use `camelCase` (`orderStatusLabels`) — same as every label map in `src/lib/types/*.type.ts`.
   `SCREAMING_SNAKE_CASE` is reserved for actual configuration/infrastructure constants
   (`API_BASE_URL`, `HTTP_TIMEOUT_MS`, `SESSION_MAX_AGE_SECONDS`, `MOBILE_BREAKPOINT`,
   `MAX_*_SIZE_BYTES`, `PERMISSION_CODES`) and for `GENERIC_ERROR_MESSAGE` in each
@@ -50,12 +39,16 @@
 
 - Don't introduce an abstraction until the third use.
 - Split components over ~150 lines and functions over ~40 lines or 3 levels of nesting.
-- Keep call sites simple and their intent obvious. An expression that needs a second read
-  (chained or conditional spreads, filter + dedupe, nested ternaries) becomes a small named
-  function — pure, non-exported, module scope, in the file that uses it. A single-use helper is
-  fine: it names logic, it isn't an abstraction for reuse. Once a second file needs it, check
-  `src/lib/utils.ts` first, then promote it there (or to the feature's `constants/` if it
-  carries domain logic). Don't wrap trivial one-liners (`a ?? b`, `items.length > 0`).
+- Keep call sites simple and their intent obvious. Split a function only when there is a real flow to
+  name; a one-line option or map stays inline, and a function whose body only calls another function (or a
+  library call with one fixed option) is not worth a name (`format(parseISO(x, { in: vnZone }), "dd/MM/yyyy")`
+  at the call site). Don't build a helper for a trivial map: `.map((x) => ({ value: x.id, label: x.name }))`
+  inline.
+- A computed intermediate result keeps its own named `const`, one step per line; never stack logic inside
+  another expression (object literal, ternary, call argument). When this and inlining pull apart,
+  readability wins. A constant or variable used 3 times or fewer is inlined, for code you add.
+- Real reusable logic that is needed by a second file goes to `src/lib/utils.ts` (time code to
+  `src/lib/time.ts`), or to the feature's `constants/` if it carries domain logic.
 - Pick the first construct that fits:
 
   | Situation                               | Use                                                                                        |
@@ -91,4 +84,4 @@
   its place. Keep the ternary when there's a genuine second branch to render (`cond ? <A/> : <B/>`)
   or when `cond` isn't already a safe boolean — `count && <Badge/>` renders the literal `0` when
   `count` is `0`; guard with `count > 0 && <Badge/>` (or an explicit ternary) instead.
-- No new dependency without approval. No inline `eslint-disable`.
+- No inline `eslint-disable`. Fix the cause instead of adding an eslint or tsconfig override.

@@ -33,8 +33,9 @@ schema>`, error styling gated on `field.state.meta.isTouched` (see
 - `Create*`/`Update*` Section and Step trees stay separate per flow, same reasoning as their
   schemas. TanStack Form has no `form.trigger()`, so a wizard gates a step with a plain boolean
   (see `canGoToSelectItems` in `CreateOrderForm`).
-- Select options come from label maps via `buildOptionsFromLabels` or `{id, name}` reference
-  rows from the route loader (see `src/routes/(authed)/manage_/users_/create.tsx`).
+- Select options come from label maps via `buildOptionsFromLabels`, or from a reference query read where
+  the options are used, with the `{ value, label }` list derived in that call site's `select` (never in the
+  `queryOptions` factory). A combobox searches through the BE `q` parameter; the FE never filters the list.
 - Shareable state — filters, pagination, active tab — lives in Zod-validated URL search params
   via `validateSearch`, not `useState`. Give every optional param a `.catch(...)` default so a
   malformed URL never crashes the route.
@@ -46,7 +47,3 @@ schema>`, error styling gated on `field.state.meta.isTouched` (see
 - `useSearch`/`useLoaderData` `from` takes the file-based route id (`"/(authed)/manage_/users"`);
   `useNavigate` `from` takes the resolved path (`"/manage/users"`). Pass literal strings at each
   call site, no intermediate constants (see `src/features/users/pages/UsersPage.tsx`).
-- List pages reuse the presentational `Pagination`
-  (`src/components/shared/composites/Pagination.tsx`: flat `page`/`pageSize`/`total`/
-  `onPageChange`/`onPageSizeChange?` props). Route-backed lists bind the callbacks via
-  `useRoutePagination` (`src/hooks/use-route-pagination.ts`).

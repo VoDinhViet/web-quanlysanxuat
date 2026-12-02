@@ -10,12 +10,10 @@ A reference resource with several consumers but no single owning feature is an *
 feature** (`api/` only): `countries`, `positions`. If one later gets a screen, add
 `components/`/`pages/` beside its `api/`.
 
-A feature's `components/` stays flat until a feature has several components per screen AND at
-least two screens duplicate a near-identical set (e.g. create and update forms each with their
-own info/items/totals sections). Then split into subfolders named after the screen (`create/`,
-`update/`, `detail/`, `list/`); anything shared across screens stays at the root. Don't split
-preemptively, and migrate a feature's layout only when a change already touches it. `orders`,
-`customers`, `suppliers` and `materials` have split into `create/`/`update/`.
+A feature's `components/` is split by layer, using only the folders the feature needs:
+`sections/` (a block of one screen), `composites/`, `primitives/`, `layouts/`; see `ui-kit.md` for
+what each layer holds. A small feature may stay flat. Don't restructure a feature unless a change
+already touches it.
 
 Domain types live in `src/lib/types/*.type.ts` — one file per domain, holding its types, enums
 and label maps together. Features import them via `@/lib/types/<name>.type`; `src/lib` never

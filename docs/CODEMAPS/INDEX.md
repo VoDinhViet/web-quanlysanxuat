@@ -39,4 +39,4 @@ Same as `be-quanlysanxuat/docs/CODEMAPS/INDEX.md`: SO sales order, LSX productio
 - Workspace entry: `../../CODEMAP.md`.
 
 ## Maintenance
-When a change adds or edits a route, a server function, a permission gate or a status-driven button, update the matching codemap and refresh its `Generated:` header (`/ecc:update-codemaps` helps). Rule is in `.claude/rules/workflow.md`.
+When a change adds or edits a route, a server function, a permission gate or a status-driven button, update the matching codemap and refresh its `Generated:` header. Rule is in `.claude/rules/workflow.md`.

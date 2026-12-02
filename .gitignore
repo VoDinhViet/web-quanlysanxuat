@@ -26,11 +26,3 @@ todos.json
 
 # chrome-devtools-mcp / playwright-mcp test-run artifacts
 .playwright-mcp/
-
-# impeccable-ignore-start
-.claude/skills/impeccable/scripts/bin/
-.impeccable/config.local.json
-.impeccable/live/
-.impeccable/screenshots/
-.impeccable/cache/
-# impeccable-ignore-end

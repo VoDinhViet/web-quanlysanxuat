@@ -27,11 +27,9 @@ The kit grows incrementally: each piece ships in the same commit as one migratio
 no file lands unused. When another feature needs a component below, import it directly, don't
 rewrite it.
 
-**The kit serves only `inventory-requisitions`** (except `TimelineCard`/`StatusNotice`, already
-used by several features). Moving `purchase-requests` onto `StatusBadge`,
-`ConfirmActionDialog`/`ReasonDialog` and `DetailHeader` was requested to be reverted — **do not
-migrate more features into the kit, and do not add another feature's component to this table
-without asking first.**
+Several features already import the kit (`PdfExportActions`, `StatusNotice`, `PageShell`,
+`WizardStepsTabs`, `RowActions`). Do not migrate a feature's existing components into it, and do
+not add a new component to this table without asking first (naming is the user's call).
 
 ## Existing components
 
@@ -81,9 +79,9 @@ Each feature builds these itself, not through a shared component:
   checking; keep it as a slot at the call site.
 - **`reject-*.schema.ts`** — it is the server function's `.validator()` (trust boundary); don't fold
   it into a shared schema.
-- **`*StatCards.tsx`** (`orders`/`iqc`/`suppliers`/`manage`) — the 4 files differ in layout
+- **`*StatCards.tsx`** (`orders`/`iqc`/`suppliers`/`manage`/`outbound-orders`/`production-jobs`) — the files differ in layout
   (vertical inside a `Card` vs icon beside text) and in the shape of the secondary line (3-tone
-  trend / percent / subtitle / toneless trend); one component flexible enough for all four would
+  trend / percent / subtitle / toneless trend); one component flexible enough for all of them would
   need more variant props than any other kit component, for little gain. Only consider merging
   the 3 horizontal-layout files, without `orders`.
 - **`StatusLegend` as `dl`/`dt`/`dd`** (`OrderStatusLegend`, `PurchaseOrderLegend`, …) and
@@ -103,3 +101,11 @@ Each feature builds these itself, not through a shared component:
    ask.
 5. An `as` cast that comes from splitting a component is acceptable if it already existed in the
    original (e.g. `Number(key) as PageSize` in `Pagination`).
+
+## UI guardrails
+
+`PRODUCT.md` (users, purpose) and `DESIGN.md` (the visual system documented from `src/styles.css`) give context for UI work. Reuse a kit component before writing a new one.
+
+- Semantic tone tokens (`bg-warning-soft text-warning-ink`, `Badge variant`), never raw palette colours; `text-xs`/`text-sm` only; `rounded-lg` cards.
+- Compose classes with `cn()` (`src/lib/utils.ts`), passing the class string straight in rather than parking it in an intermediate `const`.
+- Icon-only buttons need `aria-label`; invalid inputs need `aria-invalid`; every `<button>` inside a `<form>` has an explicit `type`.
