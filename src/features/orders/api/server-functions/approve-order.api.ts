@@ -20,6 +20,8 @@ function resolveApproveOrderErrorMessage(error: unknown): string {
       return "Đơn hàng không còn ở trạng thái Chờ xác nhận. Vui lòng tải lại trang."
     case "auth.error.forbidden":
       return "Bạn không có quyền duyệt đơn hàng."
+    case "order.error.no_items":
+      return "Đơn hàng chưa có dòng sản phẩm nào."
     default:
       return GENERIC_ERROR_MESSAGE
   }

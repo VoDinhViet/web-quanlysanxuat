@@ -63,6 +63,8 @@ function resolveUpdateOrderErrorMessage(error: unknown): string {
       return "Ngày giao hàng không được trước ngày đặt hàng."
     case "order.error.item_not_finished_good":
       return "Đơn hàng chỉ nhận thành phẩm. Vui lòng bỏ vật tư khỏi các dòng."
+    case "order.error.no_items":
+      return "Đơn hàng chưa có dòng sản phẩm nào."
     default:
       return GENERIC_ERROR_MESSAGE
   }
