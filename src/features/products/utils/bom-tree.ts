@@ -56,7 +56,7 @@ const EMPTY_CREATE_OPTIONS: BomCreateOptions = {
 }
 
 // "0.1.2" cho node con — path (mảng rank anh em từng cấp, con trực tiếp của
-// Cấp 0 bắt đầu từ [1]) đã tính sẵn ở backend (BomsService.getBomItem), đây
+// Cấp 0 bắt đầu từ [1]) đã tính sẵn ở backend (BomsService.getBomItems), đây
 // chỉ là bước format hiển thị.
 function formatBomPath(path: number[]): string {
   return `0.${path.join(".")}`

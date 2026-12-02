@@ -46,7 +46,7 @@ All paths prefixed `/api`. BE file paths below are `src/api/<domain>/<domain>.co
 | Detail header delete (FE gate items:delete; navigates to list) and list row | deleteItem | DELETE /items/:itemId | items:delete | deleteItem (items:176) |
 | List row copy dialog (FE gate items:copy) | copyItem | POST /items/:itemId/copy | items:copy | copyItem (items:187) |
 | Detail tab "Thành phần vật tư" (ProductIssuesTab: DIRECT requirement rollup per root item) | getItemIssues | GET /items/:itemId/issues | items:read | getItemIssues (items:163) |
-| Detail tab "Cấu trúc & Công đoạn": tree | getItemBom | GET /items/:itemId/bom | items:read | getBomItem (boms:34) |
+| Detail tab "Cấu trúc & Công đoạn": tree | getItemBom | GET /items/:itemId/bom | items:read | getBomItems (boms:34) |
 | BOM tree "Thêm" > add part / add direct(s) (FE gate items:bom-manage); body carries `rootItemId`, `type` COMPONENT or DIRECT | createBomItem | POST /items/:itemId/bom/items | items:bom-manage | createItem (boms:45) |
 | BOM node edit | updateBomItem | PATCH /items/:itemId/bom/items/:bomItemId | items:bom-manage | updateItem (boms:59) |
 | BOM tree "Xoá vật tư" / delete part | deleteBomItem | DELETE /items/:itemId/bom/items/:bomItemId | items:bom-manage | deleteItem (boms:73) |

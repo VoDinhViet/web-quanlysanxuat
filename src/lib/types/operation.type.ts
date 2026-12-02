@@ -47,9 +47,7 @@ export type Operation = OperationRef & {
 /**
  * Mirrors backend's RoutingOperationResDto / BomOperationResDto — one step of a product or BOM item
  * routing. `type` is chosen per attachment (the same catalog operation can be Inhouse on one
- * routing and Outsource on another) — it's a top-level sibling of `operation`, matching the
- * create/update DTOs (`CreateOperationInput` etc. in use-product-operations.ts), which also take
- * `type` as a sibling of `operationId`, not nested under it.
+ * routing and Outsource on another) — it's a top-level sibling of `operation`, not nested under it.
  */
 export type ProductOperation = {
   id: string

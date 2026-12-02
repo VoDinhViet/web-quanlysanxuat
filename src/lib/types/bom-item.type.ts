@@ -17,13 +17,11 @@ export const bomItemTypeLabels: Record<BomItemType, string> = {
   DIRECT: "Vật tư",
 }
 
-// One node — mirrors the backend's BomItemResDto 1:1, the single shape shared
-// by the BOM GET (tree), and the add/update endpoints (GET/POST/PATCH under
-// /api/items/:itemId/bom). The backend returns the tree flat (`parentId`
-// links each node to its parent, no nested `children`), already sorted
-// depth-first with `path` pre-computed (`BomsService.getBomItem` +
-// `bom-tree.util.ts`) — build the display rows client-side (filter
-// DIRECT, format `path`), see `buildBomTree` in
+// One node — mirrors the backend's BomItemResDto 1:1, returned by
+// GET /api/items/:itemId/bom (the add/update/delete endpoints answer 204 with no body). The backend
+// returns the tree flat (`parentId` links each node to its parent, no nested `children`), already
+// sorted depth-first with `path` pre-computed (`BomsService.getBomItems` + `bom-tree.ts`) — build the
+// display rows client-side (filter DIRECT, format `path`), see `buildBomTree` in
 // products/utils/bom-tree.ts.
 // `parentId: null` means directly under Cấp 0 — multiple nodes may share it (a forest of
 // top-level nodes, not a single root), since Cấp 0 itself never appears as a row here.
@@ -48,7 +46,7 @@ export type BomItem = {
   level: number
   // Vị trí trong cây, mảng rank anh em từng cấp — con trực tiếp của Cấp 0 bắt đầu từ [1], ví dụ
   // [1,2] nghĩa là con thứ 1 của Cấp 0 rồi con thứ 2 của node đó. Backend tính sẵn
-  // (BomsService.getBomItem), mảng trả về đã đúng thứ tự depth-first — FE chỉ format thành chuỗi
+  // (BomsService.getBomItems), mảng trả về đã đúng thứ tự depth-first — FE chỉ format thành chuỗi
   // hiển thị ("0.1.2"), không tự dựng lại cây nữa.
   path: number[]
   note: string | null
