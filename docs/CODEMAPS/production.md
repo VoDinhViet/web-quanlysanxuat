@@ -1,4 +1,4 @@
-<!-- Generated: 2026-12-01 | Files scanned: ~120 | Token estimate: ~5000 -->
+<!-- Generated: 2026-12-02 | Files scanned: ~120 | Token estimate: ~5000 -->
 # Production codemap (web)
 
 Production orders (LSX), production jobs (JOB), shop-floor execution, outsourcing OS-OUT and OS-IN. BE twin: `be-quanlysanxuat/docs/CODEMAPS/production.md` (sections 1 Modules, 2 Routes, 3 State flows, 4 Key rules, 5 Cross-domain links). Screen and button map: `docs/ui-flow.md`. Quality-side screens (OQC request, NCR): `docs/CODEMAPS/quality.md`.
@@ -138,7 +138,7 @@ OS-OUT (`OutsourcingOrderStatus`: SENT "Đang gia công", PARTIAL "Về 1 phần
 
 OS-IN (`InventoryDocumentStatus`, labels "Chờ nhận" DRAFT / "Đã nhận" POSTED / "Đã huỷ" CANCELLED)
 - "Xác nhận nhập" creates it as POSTED (DRAFT is unreachable). "Hủy phiếu" -> CANCELLED (hidden when CANCELLED; BE refuses once an IQC exists, E173).
-- Switch "Yêu cầu QC" = Có makes BE create an IQC row per line (outsourcing-receipts.service.ts:398); that IQC is then handled on `/manage/iqc` (see quality.md).
+- Switch "Yêu cầu QC" = Có makes BE create an IQC row per line (outsourcing-receipts.service.ts:398); that IQC is then handled on `/manage/iqc` (see quality.md). When the last FG operation of a JOB is OUTSOURCE, the JOB header "Yêu cầu OQC" enables once the OS-IN is posted (requestable qty = received minus returned), with or without that IQC.
 
 ## 5. Gaps and quirks
 - BE `PATCH /api/production-orders/:productionOrdersId/note` (`production:update`, `updateProductionOrderNote`, production-orders.controller.ts:118) has no FE caller. Verified by grep: no server fn, no UI. `productionOrderNote` exists only as a read-only field in `production-order.type.ts:46` and is never rendered.
