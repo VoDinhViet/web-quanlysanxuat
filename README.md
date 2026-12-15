@@ -19,4 +19,3 @@ Other commands: `pnpm typecheck`, `pnpm lint`, `pnpm format`, `pnpm build`.
 - `CLAUDE.md` and `.claude/rules/` — coding conventions and workflow.
 - `PRODUCT.md` — users, purpose, principles. `DESIGN.md` — the visual system (source of truth is
   `src/styles.css`).
-- `docs/ui-flow.md` — screen ↔ route ↔ status map.

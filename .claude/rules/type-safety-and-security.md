@@ -1,29 +1,16 @@
+# Type safety and security
+
 ## Type safety
 
-- No `any`, `@ts-ignore`, `@ts-expect-error`, or non-null `!`. Every `as` cast must be
-  justified by something the type checker genuinely cannot know.
-- Type-only imports use `import type` (`verbatimModuleSyntax` is on).
-- `type` vs `interface`: use `interface` for a named, object-shaped public contract meant to
-  be read or extended (a hook's `UseXResult`, `declare`-merged globals); `type` for unions,
-  intersections, mapped/utility types and aliases. When both fit, follow the surrounding code
-  (most of the repo uses `type`).
-- Name an object type and declare it above its use instead of inlining it in a generic or
-  parameter annotation — `type StatusBadgeStyle = {...}` then
-  `Record<ProductStatus, StatusBadgeStyle>`. Same for component props (`type FooProps = {...}`).
-- Domain types carry no presentation data — see "Language boundaries" in `code-style.md`.
-- Outside the shadcn-generated `src/components/ui/`, import named exports from `react`
-  (`import { useState } from "react"`), not `import * as React from "react"`.
+- ESLint flags `any`, `@ts-*` comments and non-null `!` (the last as a warning while old uses remain) and enforces `import type`. An `as` cast needs a reason the type checker genuinely cannot know.
+- Outside `src/components/ui/`, import named exports from `react` (`import { useState } from "react"`).
+- `interface` for a named object-shaped public contract meant to be read or extended (a hook's `UseXResult`, `declare`-merged globals); `type` for unions, intersections, mapped types and aliases. When both fit, follow the surrounding code (mostly `type`).
+- Declare a named object type above its use instead of inlining it in a generic or parameter: `type StatusBadgeStyle = {...}` then `Record<ProductStatus, StatusBadgeStyle>`; component props are `type FooProps = {...}`.
 
 ## Security (non-negotiable)
 
-- Tokens live only in the httpOnly session cookie (`src/lib/session.server.ts`,
-  `getAppSession`). Never in localStorage, sessionStorage, React state, or props.
-- Never put secrets behind a `VITE_` prefix — `VITE_*` vars are bundled into the client.
-  `SESSION_SECRET` is server-only; `VITE_API_URL` is intentionally public.
-- Every route under `(authed)` must be reachable only through the `beforeLoad` session
-  guard in `src/routes/(authed)/route.tsx` (calls `getCurrentSession`, redirects to
-  `/login` on failure). Don't add a second, parallel auth check elsewhere.
-- Any `redirectTo` value must go through `resolveInternalRedirect`
-  (`src/lib/redirect.ts`) before use, to reject open redirects (protocol-relative URLs,
-  absolute URLs, `javascript:` schemes, etc.).
-- Never log tokens, passwords, or raw HTTP responses.
+- Tokens live only in the httpOnly session cookie (`src/lib/session.server.ts`, `getAppSession`), never in localStorage, sessionStorage, React state or props.
+- A `VITE_` prefix bundles a variable into the client, so no secret carries it. `SESSION_SECRET` is server-only; `VITE_API_URL` is public by design.
+- Every route under `(authed)` is reached through the single `beforeLoad` session guard in `src/routes/(authed)/route.tsx` (`getCurrentSession`, redirect to `/login`); a second parallel auth check is not added.
+- Any `redirectTo` passes through `resolveInternalRedirect` (`src/lib/redirect.ts`) to reject open redirects (protocol-relative, absolute, `javascript:`).
+- Tokens, passwords and raw HTTP responses are never logged.
