@@ -31,7 +31,7 @@ jobs:
       # package.json has no `packageManager` field, so pin pnpm here (same version as the Dockerfile).
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.4.0
+          version: 12.29.0
       - uses: actions/setup-node@v7
         with:
           node-version: 24

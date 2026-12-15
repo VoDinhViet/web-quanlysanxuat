@@ -29,7 +29,7 @@ cmds = [
   # ("Cannot find matching keyid") — update corepack itself first.
   "corepack enable",
   "npm install -g corepack@latest",
-  "corepack prepare pnpm@11.4.0 --activate",
+  "corepack prepare pnpm@12.29.0 --activate",
   "pnpm install --frozen-lockfile --prefer-offline",
 ]
 

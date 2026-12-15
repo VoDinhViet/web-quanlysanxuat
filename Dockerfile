@@ -12,7 +12,7 @@
 FROM node:24-bookworm-slim AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable && corepack prepare pnpm@11.4.0 --activate
+RUN corepack enable && corepack prepare pnpm@12.29.0 --activate
 WORKDIR /app
 
 # ---- Dependencies: full install (devDeps included — vite is needed to serve) ----
