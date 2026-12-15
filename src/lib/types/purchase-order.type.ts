@@ -98,7 +98,7 @@ export type PurchaseOrderUserRef = {
 
 /** Wire-accurate mirror of `PagePurchaseOrderResDto`
  *  (`be-quanlysanxuat/src/api/purchase-orders/dto/page-purchase-order.res.dto.ts`) — the PO list
- *  page's row, and also what the RFQ detail page's "Đơn mua đã sinh" card reads off
+ *  page's row, and also what the RFQ detail page's "Đơn đặt hàng NCC đã sinh" card reads off
  *  `GET /purchase-orders?quotationId=...` (same DTO, narrower query). `progress` is computed by
  *  the backend, not re-derived client-side (see `PurchaseOrderProgress` above). The list DTO
  *  carries `itemCount`/`totalAmount` (computed aggregates), not a full `items[]` array — unlike

@@ -1,4 +1,4 @@
-<!-- Generated: 2026-12-01 | Files scanned: ~190 | Token estimate: ~4800 -->
+<!-- Generated: 2026-12-15 | Files scanned: ~190 | Token estimate: ~4800 -->
 # Inventory codemap (web)
 Receipts (PNK), issues (PXK), material requisitions, supplier returns, stock screens. BE twin: `be-quanlysanxuat/docs/CODEMAPS/inventory.md` (sections 2 Routes, 3 State flows, 4 Key rules). Screens and button labels: `docs/ui-flow.md` (see section 5 for stale parts).
 Server fns: `src/features/<feature>/api/server-functions/<name>.api.ts`; query factories in `api/options/`. No server fn checks permissions; the BE controller does. BE paths are relative to `be-quanlysanxuat/`.
@@ -89,6 +89,7 @@ Server functions take `stockKind` and call `/api/inventory-receipts` (MATERIAL, 
 | Action / trigger | Server fn | Endpoint | Permission | BE Controller.method (file:line) |
 |---|---|---|---|---|
 | FG stock list (loader) | getProductInventory | GET /inventory-products | inventory:read | getInventoryProducts (src/api/inventory-products/inventory-products.controller.ts:28) |
+| FG list "Xuất Excel" | exportInventoryProducts | GET /inventory-products/export | inventory:read | exportInventoryProducts |
 | FG detail stat tiles (loader) | getItemInventory | GET /inventory-products | inventory:read | getInventoryProducts (:28), same route as above, filtered by item |
 | Detail "ledger" tab | getProductLedger | GET /inventory-products/:itemId/ledger | inventory:read | getProductLedger (:42) |
 | Material stock list (loader) | getSupplyInventory | GET /inventory-supplies | inventory:read | getInventorySupplies (src/api/inventory-supplies/inventory-supplies.controller.ts:39) |

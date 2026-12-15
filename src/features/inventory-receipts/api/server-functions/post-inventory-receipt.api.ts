@@ -24,7 +24,7 @@ function resolvePostInventoryReceiptErrorMessage(error: unknown): string {
     case "inventory_receipt.error.iqc_not_completed":
       return "Còn phiếu IQC chưa hoàn tất — kiểm tra chất lượng xong mới nhập kho được."
     case "purchase_order.error.not_ordered":
-      return "Đơn mua hàng đã bị huỷ hoặc không còn ở trạng thái đã đặt hàng."
+      return "Đơn đặt hàng NCC đã bị huỷ hoặc không còn ở trạng thái đã đặt hàng."
     case "inventory_receipt.error.other_reason_required":
       return "Vui lòng nhập lý do nhập kho."
     case "inventory_receipt.error.other_no_partner":

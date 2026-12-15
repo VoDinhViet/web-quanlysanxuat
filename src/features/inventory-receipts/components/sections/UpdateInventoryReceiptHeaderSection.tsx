@@ -126,7 +126,7 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
           {isPurchase && purchaseOrders.length > 0 && (
             <div className="space-y-1.5">
               <p className="text-xs font-medium text-muted-foreground">
-                Đơn mua hàng (PO)
+                Đơn đặt hàng NCC (PO)
               </p>
               <PurchaseOrderLinks purchaseOrders={purchaseOrders} />
             </div>

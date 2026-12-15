@@ -209,7 +209,7 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
                         poQuery.isPending
                           ? "Đang tải..."
                           : hasFilter
-                            ? "Không tìm thấy đơn mua phù hợp"
+                            ? "Không tìm thấy đơn đặt hàng NCC phù hợp"
                             : "Không có PO nào cần nhập kho"
                       }
                       description={

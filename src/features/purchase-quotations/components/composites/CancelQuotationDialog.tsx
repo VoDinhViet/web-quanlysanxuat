@@ -105,9 +105,9 @@ function CancelQuotationForm({
           Hủy báo giá {purchaseQuotation.code}
         </DialogTitle>
         <DialogDescription className="text-xs leading-normal">
-          Báo giá sẽ chuyển sang "Đã hủy" và các đơn mua chờ xác nhận đã tạo từ
-          báo giá này sẽ bị xóa. Số lượng đã báo giá được trả lại để đề xuất mua
-          hàng báo giá lại. Không thể hoàn tác.
+          Báo giá sẽ chuyển sang "Đã hủy" và các đơn đặt hàng NCC chờ xác nhận
+          đã tạo từ báo giá này sẽ bị xóa. Số lượng đã báo giá được trả lại để
+          đề xuất mua hàng báo giá lại. Không thể hoàn tác.
         </DialogDescription>
       </DialogHeader>
 

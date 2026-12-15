@@ -105,7 +105,7 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
             <div className="px-4 py-5 sm:px-5">
               <div>
                 <h2 className="font-heading text-base font-medium text-foreground">
-                  Dòng vật tư từ đơn mua hàng
+                  Dòng vật tư từ đơn đặt hàng NCC
                 </h2>
                 <p className="text-sm text-muted-foreground">
                   Chọn dòng cần nhận và điều chỉnh số lượng thực nhận nếu khác
@@ -115,7 +115,7 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
               </div>
 
               <div className="mt-4 overflow-hidden rounded-md border border-dashed border-border/50 bg-card">
-                <Table aria-label="Danh sách vật tư đơn mua hàng">
+                <Table aria-label="Danh sách vật tư đơn đặt hàng NCC">
                   <TableHeader className="[&>tr]:h-12 [&>tr]:hover:bg-muted/45">
                     <TableRow>
                       <TableHead className="w-10" />
@@ -134,8 +134,8 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
                             colSpan={6}
                             title={
                               isFetching
-                                ? "Đang tải dòng đơn mua hàng..."
-                                : "Đơn mua hàng không có dòng nào"
+                                ? "Đang tải dòng đơn đặt hàng NCC..."
+                                : "Đơn đặt hàng NCC không có dòng nào"
                             }
                           />
                         </TableCell>

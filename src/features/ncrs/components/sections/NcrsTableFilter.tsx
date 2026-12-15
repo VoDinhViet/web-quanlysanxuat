@@ -1,13 +1,20 @@
 import { useState } from "react"
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import { useQuery } from "@tanstack/react-query"
-import { useDebounceCallback } from "usehooks-ts"
-import { Plus, RotateCw, Search } from "lucide-react"
+import { useDebounceCallback, useDebounceValue } from "usehooks-ts"
+import { ListFilter, Plus, RotateCw, Search } from "lucide-react"
 
+import { ComboboxField } from "@/components/shared/composites/ComboboxField"
+import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
 import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
 import { Button, LinkButton } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 import {
   Select,
   SelectContent,
@@ -16,6 +23,8 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { departmentOptionsQueryOptions } from "@/features/departments/api"
+import { useGetProductionJobOptions } from "@/features/production-jobs/api"
+import { productionOrdersQueryOptions } from "@/features/production-orders/api"
 import { ncrStatusLabels, ncrTypeLabels } from "@/lib/types/ncr.type"
 import type { NcrStatus, NcrType } from "@/lib/types/ncr.type"
 import { buildOptionsFromLabels } from "@/lib/utils"
@@ -37,6 +46,14 @@ export function NcrsTableFilter() {
 
   const [q, setQ] = useState(search.q ?? "")
 
+  // Filters inside the "Bộ lọc" popover, counted so the closed button shows they are active.
+  const activeFilterCount = [
+    search.type,
+    search.departmentId,
+    search.productionOrderId,
+    search.productionJobId,
+  ].filter(Boolean).length
+
   const { data: departments = [] } = useQuery(departmentOptionsQueryOptions())
   const departmentOptions: SelectOption[] = [
     { value: "all", label: "Tất cả bộ phận" },
@@ -45,6 +62,27 @@ export function NcrsTableFilter() {
       label: department.name,
     })),
   ]
+
+  const [productionOrderKeyword, setProductionOrderKeyword] = useDebounceValue(
+    "",
+    300
+  )
+  const { data: productionOrderOptions = [], isFetching: isOrdersFetching } =
+    useQuery({
+      ...productionOrdersQueryOptions({
+        page: 1,
+        limit: 50,
+        q: productionOrderKeyword.trim() || undefined,
+      }),
+      select: (response) =>
+        response.data.map((productionOrder) => ({
+          value: productionOrder.id,
+          // Only an unapproved order can lack a code.
+          label: productionOrder.code ?? productionOrder.order.code,
+        })),
+    })
+  // Every status: an NCR often belongs to a Job that has already finished.
+  const jobSearch = useGetProductionJobOptions(null)
 
   const handleQChange = useDebounceCallback((term: string) => {
     const trimmed = term.trim()
@@ -90,40 +128,6 @@ export function NcrsTableFilter() {
 
       <div className="flex w-40 flex-col gap-1.5">
         <Label
-          htmlFor="ncr-type"
-          className="text-xs font-medium text-muted-foreground"
-        >
-          Loại NCR
-        </Label>
-        <Select
-          items={typeOptions}
-          value={search.type ?? "all"}
-          onValueChange={(value) =>
-            value !== null &&
-            void navigate({
-              search: (prev) => ({
-                ...prev,
-                type: value === "all" ? undefined : (value as NcrType),
-                page: 1,
-              }),
-            })
-          }
-        >
-          <SelectTrigger id="ncr-type" className="w-full text-xs">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {typeOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className="flex w-40 flex-col gap-1.5">
-        <Label
           htmlFor="ncr-status"
           className="text-xs font-medium text-muted-foreground"
         >
@@ -156,39 +160,170 @@ export function NcrsTableFilter() {
         </Select>
       </div>
 
-      <div className="flex w-48 flex-col gap-1.5">
+      <div className="flex w-64 flex-col gap-1.5">
         <Label
-          htmlFor="ncr-department"
+          htmlFor="ncr-created-date"
           className="text-xs font-medium text-muted-foreground"
         >
-          Bộ phận phát sinh
+          Ngày lập
         </Label>
-        <Select
-          items={departmentOptions}
-          value={search.departmentId ?? "all"}
-          onValueChange={(value) =>
-            value !== null &&
+        <DateRangePicker
+          id="ncr-created-date"
+          from={search.createdStartDate}
+          to={search.createdEndDate}
+          onChange={(createdStartDate, createdEndDate) =>
             void navigate({
               search: (prev) => ({
                 ...prev,
-                departmentId: value === "all" ? undefined : value,
+                createdStartDate,
+                createdEndDate,
                 page: 1,
               }),
             })
           }
-        >
-          <SelectTrigger id="ncr-department" className="w-full text-xs">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {departmentOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        />
       </div>
+
+      <Popover>
+        <PopoverTrigger
+          render={
+            <Button type="button" variant="outline" className="text-xs">
+              <ListFilter className="size-3.5" />
+              Bộ lọc
+              {activeFilterCount > 0 && (
+                <span className="rounded-full bg-primary/10 px-1.5 text-xs font-medium text-primary">
+                  {activeFilterCount}
+                </span>
+              )}
+            </Button>
+          }
+        />
+        <PopoverContent align="end" className="w-80 gap-3 sm:w-[30rem]">
+          <p className="text-xs font-medium text-foreground">Bộ lọc</p>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div className="flex min-w-0 flex-col gap-1.5">
+              <Label
+                htmlFor="ncr-type"
+                className="text-xs font-medium text-muted-foreground"
+              >
+                Loại NCR
+              </Label>
+              <Select
+                items={typeOptions}
+                value={search.type ?? "all"}
+                onValueChange={(value) =>
+                  value !== null &&
+                  void navigate({
+                    search: (prev) => ({
+                      ...prev,
+                      type: value === "all" ? undefined : (value as NcrType),
+                      page: 1,
+                    }),
+                  })
+                }
+              >
+                <SelectTrigger id="ncr-type" className="w-full text-xs">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {typeOptions.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex min-w-0 flex-col gap-1.5">
+              <Label
+                htmlFor="ncr-department"
+                className="text-xs font-medium text-muted-foreground"
+              >
+                Bộ phận phát sinh
+              </Label>
+              <Select
+                items={departmentOptions}
+                value={search.departmentId ?? "all"}
+                onValueChange={(value) =>
+                  value !== null &&
+                  void navigate({
+                    search: (prev) => ({
+                      ...prev,
+                      departmentId: value === "all" ? undefined : value,
+                      page: 1,
+                    }),
+                  })
+                }
+              >
+                <SelectTrigger id="ncr-department" className="w-full text-xs">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {departmentOptions.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex min-w-0 flex-col gap-1.5">
+              <Label
+                htmlFor="ncr-production-order"
+                className="text-xs font-medium text-muted-foreground"
+              >
+                Lệnh sản xuất
+              </Label>
+              <ComboboxField
+                id="ncr-production-order"
+                placeholder="Chọn LSX..."
+                className="text-xs"
+                value={search.productionOrderId}
+                initialOption={productionOrderOptions.find(
+                  (option) => option.value === search.productionOrderId
+                )}
+                options={productionOrderOptions}
+                onSearchChange={setProductionOrderKeyword}
+                isPending={isOrdersFetching}
+                onValueChange={(productionOrderId) =>
+                  void navigate({
+                    search: (prev) => ({ ...prev, productionOrderId, page: 1 }),
+                  })
+                }
+              />
+            </div>
+
+            <div className="flex min-w-0 flex-col gap-1.5">
+              <Label
+                htmlFor="ncr-job"
+                className="text-xs font-medium text-muted-foreground"
+              >
+                Job
+              </Label>
+              <ComboboxField
+                id="ncr-job"
+                placeholder="Chọn Job..."
+                className="text-xs"
+                value={search.productionJobId}
+                initialOption={jobSearch.options.find(
+                  (option) => option.value === search.productionJobId
+                )}
+                options={jobSearch.options}
+                onSearchChange={jobSearch.onSearchChange}
+                isPending={jobSearch.isFetching}
+                onValueChange={(productionJobId) =>
+                  void navigate({
+                    search: (prev) => ({ ...prev, productionJobId, page: 1 }),
+                  })
+                }
+              />
+            </div>
+          </div>
+        </PopoverContent>
+      </Popover>
 
       <Button
         type="button"

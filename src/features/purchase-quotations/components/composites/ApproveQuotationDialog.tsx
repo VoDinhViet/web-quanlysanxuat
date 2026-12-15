@@ -86,7 +86,7 @@ export function ApproveQuotationDialog({
           </AlertDialogMedia>
           <AlertDialogTitle>Duyệt báo giá này?</AlertDialogTitle>
           <AlertDialogDescription>
-            {`Báo giá ${purchaseQuotation.code} sẽ chuyển sang trạng thái "Đã duyệt". Hệ thống sẽ tạo ${distinctSupplierCount} đơn mua nháp cho ${distinctSupplierCount} NCC thắng thầu.`}
+            {`Báo giá ${purchaseQuotation.code} sẽ chuyển sang trạng thái "Đã duyệt". Hệ thống sẽ tạo ${distinctSupplierCount} đơn đặt hàng nháp cho ${distinctSupplierCount} NCC thắng thầu.`}
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -102,7 +102,9 @@ export function ApproveQuotationDialog({
             disabled={mutation.isPending}
             onClick={() => mutation.mutate()}
           >
-            {mutation.isPending ? "Đang xử lý..." : "Duyệt & tạo đơn mua"}
+            {mutation.isPending
+              ? "Đang xử lý..."
+              : "Duyệt & tạo đơn đặt hàng NCC"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

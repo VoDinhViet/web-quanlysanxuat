@@ -14,11 +14,11 @@ function resolveUpdateAdvancePaymentErrorMessage(error: unknown): string {
 
   switch (error.response?.data.errorCode) {
     case "purchase_order.error.not_found":
-      return "Không tìm thấy đơn mua hàng."
+      return "Không tìm thấy đơn đặt hàng NCC."
     case "purchase_order.error.advance_payment_exceeds_total":
-      return "Tiền tạm ứng không được vượt tổng tiền đơn mua."
+      return "Tiền tạm ứng không được vượt tổng tiền đơn đặt hàng NCC."
     case "purchase_order.error.advance_payment_locked":
-      return "Đơn mua đã huỷ, không thể sửa tiền tạm ứng."
+      return "Đơn đặt hàng NCC đã huỷ, không thể sửa tiền tạm ứng."
     case "payment_request.error.already_paid":
       return "Yêu cầu thanh toán của đơn này đã chi, không thể sửa tiền tạm ứng."
     case "payment_request.error.pending_approval":

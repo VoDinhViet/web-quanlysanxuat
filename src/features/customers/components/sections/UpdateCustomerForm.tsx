@@ -30,6 +30,7 @@ function getCustomerDefaultValues(customer: Customer): UpdateCustomerSchema {
     note: customer.note ?? "",
     status: customer.status,
     contacts: customer.contacts.map((contact) => ({
+      id: contact.id,
       name: contact.name,
       position: contact.position ?? "",
       phoneNumber: contact.phoneNumber ?? "",

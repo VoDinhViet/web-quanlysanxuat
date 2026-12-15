@@ -1,13 +1,18 @@
 import { useState } from "react"
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import { useDebounceCallback } from "usehooks-ts"
-import { RotateCw, Search } from "lucide-react"
+import { useMutation } from "@tanstack/react-query"
+import { useServerFn } from "@tanstack/react-start"
+import { toast } from "sonner"
+import { Download, RotateCw, Search } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { DatePicker } from "@/components/shared/composites/DatePicker"
 import { FilterLabel } from "@/components/shared/primitives/FilterLabel"
+import { exportInventoryProducts } from "@/features/inventory-products/api/server-functions/export-inventory-products.api"
+import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
 
 export function InventoryProductsTableFilter() {
   const search = useSearch({ from: "/(authed)/manage_/inventory-products/" })
@@ -31,6 +36,24 @@ export function InventoryProductsTableFilter() {
     void navigate({
       search: (prev) => ({ ...prev, asOfDate: value || undefined, page: 1 }),
     })
+  }
+
+  const exportInventoryProductsFn = useServerFn(exportInventoryProducts)
+  const { mutateAsync: exportExcel, isPending: isExporting } = useMutation({
+    mutationFn: () => exportInventoryProductsFn({ data: search }),
+  })
+
+  const handleExport = () => {
+    toast.promise(
+      exportExcel().then(({ base64, filename }) => {
+        downloadBase64File(base64, filename, XLSX_MIME_TYPE)
+      }),
+      {
+        loading: "Đang xuất file Excel tồn kho thành phẩm...",
+        success: "Đã xuất file Excel tồn kho thành phẩm",
+        error: (error) => error.message || "Xuất file thất bại",
+      }
+    )
   }
 
   const resetFilters = () => {
@@ -80,6 +103,17 @@ export function InventoryProductsTableFilter() {
             onChange={handleAsOfDateChange}
           />
         </div>
+
+        <Button
+          type="button"
+          variant="outline"
+          className="gap-1.5 text-xs"
+          disabled={isExporting}
+          onClick={handleExport}
+        >
+          <Download className="size-3.5" />
+          {isExporting ? "Đang xuất..." : "Xuất Excel"}
+        </Button>
 
         <Button
           type="button"

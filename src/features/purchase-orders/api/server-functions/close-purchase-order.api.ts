@@ -14,15 +14,15 @@ function resolveClosePurchaseOrderErrorMessage(error: unknown): string {
 
   switch (error.response?.data.errorCode) {
     case "purchase_order.error.not_found":
-      return "Không tìm thấy đơn mua hàng."
+      return "Không tìm thấy đơn đặt hàng NCC."
     case "purchase_order.error.invalid_status_transition":
-      return "Đơn mua hàng đã đổi trạng thái hoặc đã được đóng. Vui lòng tải lại trang."
+      return "Đơn đặt hàng NCC đã đổi trạng thái hoặc đã được đóng. Vui lòng tải lại trang."
     case "purchase_order.error.has_unposted_receipts":
       return "Còn phiếu nhập kho chưa ghi sổ. Hãy ghi sổ hoặc huỷ các phiếu đó trước khi đóng sớm."
     case "purchase_order.error.nothing_to_close":
       return "Đơn chưa nhận hàng hoặc đã nhận đủ — không có gì để đóng sớm."
     case "auth.error.forbidden":
-      return "Bạn không có quyền đóng sớm đơn mua hàng này."
+      return "Bạn không có quyền đóng sớm đơn đặt hàng NCC này."
     default:
       return GENERIC_ERROR_MESSAGE
   }

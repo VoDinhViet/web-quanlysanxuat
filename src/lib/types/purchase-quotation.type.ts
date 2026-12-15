@@ -37,7 +37,7 @@ export const purchaseQuotationStatusDescriptions: Record<
   [PurchaseQuotationStatus.PENDING_APPROVAL]:
     "Đã gửi, chờ duyệt chọn NCC thắng thầu",
   [PurchaseQuotationStatus.APPROVED]:
-    "Đã duyệt, đã tạo đơn mua nháp cho NCC thắng thầu",
+    "Đã duyệt, đã tạo đơn đặt hàng nháp cho NCC thắng thầu",
   [PurchaseQuotationStatus.REJECTED]:
     "Báo giá bị từ chối khi chờ duyệt, sửa hoặc gửi duyệt lại được",
   [PurchaseQuotationStatus.CANCELLED]: "Báo giá đã duyệt nhưng bị hủy",

@@ -49,12 +49,12 @@ export function PurchaseOrdersTable({
       {rows.length === 0 ? (
         <TableEmpty
           icon={ReceiptText}
-          title="Chưa có đơn mua hàng nào"
-          description="Đơn mua hàng sẽ hiển thị tại đây sau khi được lập từ đề xuất mua hàng đã duyệt."
+          title="Chưa có đơn đặt hàng NCC nào"
+          description="Đơn đặt hàng NCC sẽ hiển thị tại đây sau khi được lập từ đề xuất mua hàng đã duyệt."
         />
       ) : (
         <div className="overflow-x-auto rounded-md border border-border/50 bg-card">
-          <Table aria-label="Danh sách đơn mua hàng">
+          <Table aria-label="Danh sách đơn đặt hàng NCC">
             <TableHeader className="[&>tr]:h-12 [&>tr]:hover:bg-muted/45">
               <TableRow>
                 {table.getFlatHeaders().map((header) => (

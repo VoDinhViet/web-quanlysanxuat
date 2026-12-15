@@ -19,7 +19,7 @@ const purchaseOrderColumnHelper = createColumnHelper<
 
 export const purchaseOrdersColumns = purchaseOrderColumnHelper.columns([
   purchaseOrderColumnHelper.accessor("code", {
-    header: "Mã đơn mua",
+    header: "Mã đơn đặt hàng NCC",
     meta: { headerClassName: "min-w-28" },
     cell: ({ getValue }) => (
       <span className="font-mono font-medium text-primary">{getValue()}</span>

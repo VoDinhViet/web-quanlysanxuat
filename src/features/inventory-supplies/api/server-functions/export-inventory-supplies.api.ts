@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start"
 import axios from "axios"
 
-import { toEndOfDayUtcIso } from "@/features/inventory-supplies/api/server-functions/get-supply-inventory.api"
 import { inventorySuppliesSearchSchema } from "@/features/inventory-supplies/schemas/inventory-supplies-search.schema"
 import {
   arrayBufferToBase64,
@@ -10,6 +9,7 @@ import {
 } from "@/lib/export"
 import { http, logHttpError } from "@/lib/http"
 import type { ApiErrorResponse } from "@/lib/http"
+import { toEndOfDayUtcIso } from "@/lib/time"
 
 const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
 const defaultExportFilename = "inventory-supplies.xlsx"

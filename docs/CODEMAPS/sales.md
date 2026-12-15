@@ -1,4 +1,4 @@
-<!-- Generated: 2026-12-01 | Files scanned: 214 | Token estimate: ~3600 -->
+<!-- Generated: 2026-12-15 | Files scanned: 214 | Token estimate: ~3600 -->
 # Sales codemap (web)
 
 Scope: FE features `orders`, `outbound-orders`, `customers` (+ customer-groups call), `countries`. BE twin: `be-quanlysanxuat/docs/CODEMAPS/sales.md`; screens and button labels: `docs/ui-flow.md`. Permission gate source: `src/lib/route-permissions.ts`, enforced once in `src/routes/(authed)/route.tsx` (redirect to `/manage`); in-page `PermissionGate` / `RoutePermissionGate` only hide buttons, BE is the real check.
@@ -107,6 +107,7 @@ DRAFT|PENDING_APPROVAL|PENDING_DELIVERY --"Hủy đơn DO" cancel--> CANCELLED ;
 - "Sửa" (`?mode=edit`) and row "Chỉnh sửa DO": DRAFT only, `outbound:update`. "Xóa DO": DRAFT, `outbound:delete`. "Gửi duyệt DO": DRAFT or REJECTED.
 - No deliver button any more: the DO detail card links to its issue (`order.inventoryIssue`). Approve and cancel invalidate outbound-orders, inventory-issues, reports; posting the issue (`PostInventoryIssueDialog`) invalidates outbound-orders, orders, inventory-products. Create navigates to the DO list, not detail.
 - BE codes surfaced: not_deliverable E237, not_sendable E239, invalid_approval_state E240, not_cancellable E257, not_deletable E258, not_editable E259, quantity_exceeds_deliverable E194.
+- DO create/update/send/approve also surface quantity_exceeds_ordered E193; create/update also surface customer_mismatch E192.
 
 ## 5. Gaps and quirks
 
@@ -117,4 +118,4 @@ DRAFT|PENDING_APPROVAL|PENDING_DELIVERY --"Hủy đơn DO" cancel--> CANCELLED ;
 - Placeholders: customers row "Xem chi tiết" and "Thao tác khác" have no handler; the disabled "In phiếu DO" and "In danh sách" were removed. "Lưu nháp" in the order wizard is localStorage only (`qlsx:draft:create-order-v3`).
 - DO create button label: list "Tạo DO mới", wizard title "Tạo phiếu giao hàng" (ui-flow.md uses the latter).
 - Cross-feature consumers of the customers barrel: orders pickers, outbound-orders CreateOutboundOrderForm (default delivery info via `select-default-delivery-info.ts`), products, supplies, suppliers filter, ncrs, inventory-receipts. `orderQueryOptions` is also preloaded by production-orders detail.
-- Customer delete maps `customer.error.in_use` to "Khách hàng đang được sử dụng ở đơn hàng, không thể xoá."; update sends the full contacts array (BE replaces all).
+- Customer delete maps `customer.error.in_use` to "Khách hàng đang được sử dụng ở đơn hàng, không thể xoá."; update sends the full contacts array, each stored contact with its `id` (BE merges by id); `customer.error.contact_in_use` is surfaced.

@@ -52,7 +52,7 @@ export const inventoryRequisitionsColumns = col.columns([
   }),
 
   col.accessor("creatorBy", {
-    header: "Người tạo",
+    header: "Người lãnh",
     meta: { headerClassName: "min-w-32" },
     cell: ({ getValue }) => getValue()?.fullName ?? "—",
   }),

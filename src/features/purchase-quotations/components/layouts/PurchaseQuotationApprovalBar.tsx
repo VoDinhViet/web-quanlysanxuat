@@ -37,7 +37,7 @@ export function PurchaseQuotationApprovalBar({
         {selectedItemCount > 0 && (
           <span>
             {" "}
-            — sẽ tạo {distinctSupplierCount} đơn mua nháp cho{" "}
+            — sẽ tạo {distinctSupplierCount} đơn đặt hàng nháp cho{" "}
             {distinctSupplierCount} NCC
           </span>
         )}
@@ -62,7 +62,7 @@ export function PurchaseQuotationApprovalBar({
           selectedSuppliers={selectedSuppliers}
           trigger={
             <Button type="button" disabled={!isComplete}>
-              Duyệt & tạo đơn mua
+              Duyệt & tạo đơn đặt hàng NCC
             </Button>
           }
         />

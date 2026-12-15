@@ -65,7 +65,7 @@ export function PurchaseOrderConfirmDialog({
           </AlertDialogMedia>
           <AlertDialogTitle>Xác nhận đặt hàng?</AlertDialogTitle>
           <AlertDialogDescription>
-            {`Đơn mua hàng ${purchaseOrder.code} sẽ chuyển sang trạng thái "Đã đặt hàng" và gửi cho NCC. Không thể sửa SL đặt/đơn giá sau khi xác nhận.`}
+            {`Đơn đặt hàng NCC ${purchaseOrder.code} sẽ chuyển sang trạng thái "Đã đặt hàng" và gửi cho NCC. Không thể sửa SL đặt/đơn giá sau khi xác nhận.`}
           </AlertDialogDescription>
         </AlertDialogHeader>
 

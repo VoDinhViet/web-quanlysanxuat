@@ -1,11 +1,10 @@
 import { createServerFn } from "@tanstack/react-start"
 import axios from "axios"
-import { endOfDay, isValid, parseISO } from "date-fns"
 import { z } from "zod"
 
 import { http, logHttpError } from "@/lib/http"
 import type { ApiErrorResponse } from "@/lib/http"
-import { vnZone } from "@/lib/time"
+import { toEndOfDayUtcIso } from "@/lib/time"
 import type { PaginatedResponse } from "@/lib/types/pagination.type"
 import type { SupplyInventoryItem } from "@/lib/types/inventory-supply.type"
 import { optional } from "@/lib/zod-transforms"
@@ -21,21 +20,6 @@ function resolveGetSupplyInventoryErrorMessage(error: unknown): string {
     default:
       return GENERIC_ERROR_MESSAGE
   }
-}
-
-// `asOfDate` means "tồn tại thời điểm 23:59 ngày này" (see GetInventorySuppliesReqDto's own doc
-// comment on the backend), but the backend's `lte(transactionDate, asOfDate)` doesn't add
-// that end-of-day offset itself — unlike getInventoryTransactions's `endDate`, which does. A bare
-// "yyyy-MM-dd" would parse as UTC midnight and drop same-(Vietnam-)day transactions, so the
-// end-of-day instant has to be built here, in Asia/Ho_Chi_Minh, before it goes on the wire.
-export function toEndOfDayUtcIso(value: string): string {
-  const endOfVnDay = endOfDay(parseISO(value, { in: vnZone }))
-
-  if (!isValid(endOfVnDay)) {
-    throw new Error("Invalid asOfDate")
-  }
-
-  return new Date(endOfVnDay).toISOString()
 }
 
 const getSupplyInventorySchema = z

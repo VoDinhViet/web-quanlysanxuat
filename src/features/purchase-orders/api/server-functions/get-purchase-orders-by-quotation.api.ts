@@ -18,13 +18,13 @@ function resolveGetPurchaseOrdersByQuotationErrorMessage(
 
   switch (error.response?.data.errorCode) {
     case "auth.error.forbidden":
-      return "Bạn không có quyền xem đơn mua hàng."
+      return "Bạn không có quyền xem đơn đặt hàng NCC."
     default:
       return GENERIC_ERROR_MESSAGE
   }
 }
 
-// Narrow read for the RFQ detail page's "Đơn mua đã sinh" card — a quotation generates at most
+// Narrow read for the RFQ detail page's "Đơn đặt hàng NCC đã sinh" card — a quotation generates at most
 // a few POs (one per distinct winning supplier), so this drops `pagination` and just returns
 // `data`. Separate from this feature's own `purchaseOrdersQueryOptions` (page-search-driven) only
 // because this read has no pagination UI of its own, not because the underlying API differs —

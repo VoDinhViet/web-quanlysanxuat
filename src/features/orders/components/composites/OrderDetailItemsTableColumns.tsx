@@ -32,7 +32,7 @@ export const orderDetailItemColumns = col.columns([
     header: "Sản phẩm",
     meta: { headerClassName: "min-w-56" },
     cell: ({ row }) => {
-      const { item, image } = row.original
+      const { item, image, note } = row.original
 
       return (
         <div className="flex min-w-0 items-center gap-3 py-1">
@@ -55,6 +55,11 @@ export const orderDetailItemColumns = col.columns([
             <p className="truncate font-mono text-xs text-muted-foreground">
               {item.code}
             </p>
+            {note && (
+              <p className="text-xs break-words whitespace-normal text-muted-foreground">
+                Ghi chú: {note}
+              </p>
+            )}
           </div>
         </div>
       )

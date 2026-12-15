@@ -43,7 +43,6 @@ function buildPickedOutboundOrderItem(
   )
   return {
     orderItemId: row.orderItemId,
-    itemId: row.item.id,
     productionJobId: row.job?.id ?? null,
     quantity: remainingQuantity > 0 ? remainingQuantity : row.orderedQuantity,
     note: "",

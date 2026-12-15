@@ -149,7 +149,7 @@ export function CreateInventoryReceiptPurchaseForm() {
         !supplierId ||
         purchaseOrders.length !== value.purchaseOrderIds.length
       ) {
-        throw new Error("Chưa tải xong đơn mua hàng — vui lòng thử lại.")
+        throw new Error("Chưa tải xong đơn đặt hàng NCC — vui lòng thử lại.")
       }
 
       const payload = buildCreateInventoryReceiptPayload(

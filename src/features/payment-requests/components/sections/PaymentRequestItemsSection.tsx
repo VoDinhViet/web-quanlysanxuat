@@ -366,7 +366,7 @@ export function PaymentRequestItemsSection({
               {/* Mục 1: hóa đơn & ghi chú */}
               <PaymentRequestFormSection
                 title="Hóa đơn & ghi chú"
-                description="Số hóa đơn NCC để đối chiếu; ghi chú hiển thị trên bản in (mặc định lấy từ đơn mua)."
+                description="Số hóa đơn NCC để đối chiếu; ghi chú hiển thị trên bản in (mặc định lấy từ đơn đặt hàng NCC)."
               >
                 <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
                   <PaymentRequestInvoiceField

@@ -20,12 +20,12 @@ function resolveCreateOutboundOrderErrorMessage(error: unknown): string {
       return "Có dòng PO bị chọn trùng — vui lòng kiểm tra lại."
     case "outbound_order.error.order_item_not_found":
       return "Không tìm thấy dòng PO nguồn."
-    case "outbound_order.error.order_item_not_deliverable":
-      return "Có dòng PO không còn ở trạng thái có thể giao."
+    case "outbound_order.error.order_not_approved":
+      return "Có dòng thuộc đơn hàng chưa duyệt hoặc đã huỷ — không thể giao."
     case "outbound_order.error.customer_mismatch":
       return "Có dòng không cùng khách hàng với phiếu — vui lòng chọn lại."
     case "outbound_order.error.quantity_exceeds_ordered":
-      return "SL giao vượt SL đặt của dòng PO."
+      return "Có dòng giao vượt số còn phải giao của đơn (đã trừ phần đã giao và đang giữ ở phiếu khác)."
     case "outbound_order.error.quantity_exceeds_deliverable":
       return "Có dòng vượt số lượng có thể giao — kiểm tra lại tồn kho hoặc lệnh xuất khác đang giữ hàng."
     case "auth.error.forbidden":
@@ -38,9 +38,9 @@ function resolveCreateOutboundOrderErrorMessage(error: unknown): string {
 }
 
 // Ghép sang payload wire CreateOutboundOrderReqDto — items khớp 1:1
-// createOutboundOrderItemSchema (đã đúng 5 field OutboundOrderItemReqDto cần, xem
-// create-outbound-order.schema.ts), chỉ còn ép kiểu quantity/note ở đây. itemId/productionJobId
-// là snapshot từ dòng đã chọn ở picker, gửi thẳng không resolve lại.
+// createOutboundOrderItemSchema (đã đúng 4 field OutboundOrderItemReqDto cần, xem
+// create-outbound-order.schema.ts), chỉ còn ép kiểu quantity/note ở đây. productionJobId là
+// snapshot từ dòng đã chọn ở picker, gửi thẳng không resolve lại.
 const createOutboundOrderPayloadSchema = createOutboundOrderSchema.transform(
   ({
     items,
@@ -61,7 +61,6 @@ const createOutboundOrderPayloadSchema = createOutboundOrderSchema.transform(
     vehicle: emptyToUndefined(vehicle),
     items: items.map((item) => ({
       orderItemId: item.orderItemId,
-      itemId: item.itemId,
       productionJobId: item.productionJobId,
       quantity: item.quantity,
       note: emptyToUndefined(item.note),

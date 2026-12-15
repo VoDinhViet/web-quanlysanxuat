@@ -14,17 +14,17 @@ function resolveCancelPurchaseOrderErrorMessage(error: unknown): string {
 
   switch (error.response?.data.errorCode) {
     case "purchase_order.error.not_found":
-      return "Không tìm thấy đơn mua hàng."
+      return "Không tìm thấy đơn đặt hàng NCC."
     case "purchase_order.error.invalid_status_transition":
-      return "Đơn mua hàng đã bị huỷ."
+      return "Đơn đặt hàng NCC đã bị huỷ."
     case "purchase_order.error.has_posted_receipts":
       return "Đã có phiếu nhập kho ghi nhận cho đơn này, không thể huỷ."
     case "purchase_quotation.error.order_already_placed":
-      return "Báo giá còn đơn mua khác đã đặt hàng. Hãy huỷ các đơn đó trước khi mở lại báo giá."
+      return "Báo giá còn đơn đặt hàng khác đã đặt. Hãy huỷ các đơn đó trước khi mở lại báo giá."
     case "payment_request.error.already_paid":
-      return "Yêu cầu thanh toán của đơn mua hàng này đã thanh toán, không thể huỷ."
+      return "Yêu cầu thanh toán của đơn đặt hàng NCC này đã thanh toán, không thể huỷ."
     case "auth.error.forbidden":
-      return "Bạn không có quyền huỷ đơn mua hàng này."
+      return "Bạn không có quyền huỷ đơn đặt hàng NCC này."
     default:
       return GENERIC_ERROR_MESSAGE
   }

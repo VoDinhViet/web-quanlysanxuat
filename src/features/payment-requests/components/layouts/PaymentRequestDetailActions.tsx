@@ -110,8 +110,8 @@ export function PaymentRequestDetailActions({
                 <span className="font-mono font-medium">
                   {paymentRequest.code}
                 </span>{" "}
-                về nháp, giữ nguyên số phiếu. Số tiền được tính lại theo đơn mua
-                hàng, chi phí phát sinh nhập lại từ đầu.
+                về nháp, giữ nguyên số phiếu. Số tiền được tính lại theo đơn đặt
+                hàng NCC, chi phí phát sinh nhập lại từ đầu.
               </DialogDescription>
             </DialogHeader>
             {recreateMutation.error ? (

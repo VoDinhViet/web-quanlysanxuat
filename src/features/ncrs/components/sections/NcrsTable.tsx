@@ -15,16 +15,24 @@ import { ncrColumns } from "@/features/ncrs/components/composites/NcrsTableColum
 import { useRoutePagination } from "@/hooks/use-route-pagination"
 import { appTableFeatures } from "@/lib/table-features"
 import { cn } from "@/lib/utils"
-import type { Ncr } from "@/lib/types/ncr.type"
+import type { Ncr, NcrSummary } from "@/lib/types/ncr.type"
 import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
+
+const quantityFormatter = new Intl.NumberFormat("vi-VN")
 
 type NcrsTableProps = {
   ncrs: Ncr[]
   pagination: PaginationMeta
+  summary: NcrSummary | undefined
   isPending: boolean
 }
 
-export function NcrsTable({ ncrs, pagination, isPending }: NcrsTableProps) {
+export function NcrsTable({
+  ncrs,
+  pagination,
+  summary,
+  isPending,
+}: NcrsTableProps) {
   const table = useTable({
     data: ncrs,
     columns: ncrColumns,
@@ -87,6 +95,20 @@ export function NcrsTable({ ncrs, pagination, isPending }: NcrsTableProps) {
             </TableBody>
           </Table>
         </div>
+      )}
+
+      {/* Totals cover every NCR matching the filters, not only the current page. */}
+      {summary && summary.count > 0 && (
+        <p className="pt-3 text-right text-xs text-muted-foreground">
+          Tổng:{" "}
+          <span className="font-semibold text-foreground">
+            {quantityFormatter.format(summary.count)}
+          </span>{" "}
+          phiếu · SL lỗi:{" "}
+          <span className="font-semibold text-foreground">
+            {quantityFormatter.format(summary.totalNgQty)}
+          </span>
+        </p>
       )}
 
       <Pagination

@@ -14,7 +14,7 @@ export function buildPurchaseOrderTimeline(
   const creatorName = purchaseOrder.creatorBy?.fullName ?? "Hệ thống"
   const createdStep: TimelineStep = {
     key: "created",
-    label: "Tạo đơn mua hàng",
+    label: "Tạo đơn đặt hàng NCC",
     state: "done",
     timestamp: purchaseOrder.createdAt,
     actor: creatorName,

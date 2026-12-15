@@ -4,7 +4,10 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { Surface } from "@/components/shared/layouts/Surface"
 import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
 import { TableQueryLoading } from "@/components/shared/primitives/TableQueryLoading"
-import { ncrsQueryOptions } from "@/features/ncrs/api/options"
+import {
+  ncrSummaryQueryOptions,
+  ncrsQueryOptions,
+} from "@/features/ncrs/api/options"
 import { NcrsTable } from "@/features/ncrs/components/sections/NcrsTable"
 import { NcrsTableFilter } from "@/features/ncrs/components/sections/NcrsTableFilter"
 
@@ -13,6 +16,10 @@ export function NcrsPage() {
 
   const ncrsQuery = useQuery({
     ...ncrsQueryOptions(search),
+    placeholderData: keepPreviousData,
+  })
+  const ncrSummaryQuery = useQuery({
+    ...ncrSummaryQueryOptions(search),
     placeholderData: keepPreviousData,
   })
 
@@ -32,6 +39,7 @@ export function NcrsPage() {
           <NcrsTable
             ncrs={ncrsQuery.data.data}
             pagination={ncrsQuery.data.pagination}
+            summary={ncrSummaryQuery.data}
             isPending={ncrsQuery.isFetching}
           />
         )}

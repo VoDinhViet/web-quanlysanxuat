@@ -16,7 +16,7 @@ function resolveGetPurchaseOrdersErrorMessage(error: unknown): string {
 
   switch (error.response?.data.errorCode) {
     case "auth.error.forbidden":
-      return "Bạn không có quyền xem danh sách đơn mua hàng."
+      return "Bạn không có quyền xem danh sách đơn đặt hàng NCC."
     default:
       return GENERIC_ERROR_MESSAGE
   }

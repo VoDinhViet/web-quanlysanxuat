@@ -17,7 +17,7 @@ export function PurchaseOrderClosureNotice({
   return (
     <StatusNotice
       tone="neutral"
-      title="Đơn mua hàng đã đóng sớm"
+      title="Đơn đặt hàng NCC đã đóng sớm"
       reason={
         purchaseOrder.closureReason ??
         "Số lượng từng dòng đã được chốt theo số thực nhập."

@@ -46,7 +46,7 @@ export function PurchaseOrderDetailHeader({
             search={{ page: 1, limit: 10 }}
             variant="ghost"
             className="-ml-1.5 gap-1.5 text-muted-foreground hover:text-foreground"
-            aria-label="Quay lại danh sách đơn mua hàng"
+            aria-label="Quay lại danh sách đơn đặt hàng NCC"
           >
             <AltArrowLeft className="size-4" />
             <span className="hidden sm:inline">Quay lại</span>

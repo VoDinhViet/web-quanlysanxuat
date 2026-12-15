@@ -4,10 +4,11 @@ import { emptyToUndefined, refineOptionalEmail } from "@/lib/zod-transforms"
 
 // One contact row shared by the create and update customer schemas. `isPrimary` has no UI — the
 // array transform below marks the first row primary, matching the list page's "Người liên hệ
-// chính" column. Contacts are replace-all on both create and update (every row is freshly
-// submitted, never partially patched), so there's no PATCH-specific "clear a field" semantics
-// here — unlike the customer's own top-level profile fields.
+// chính" column. The whole list is submitted every time (never partially patched), so there's no
+// PATCH-specific "clear a field" semantics here — unlike the customer's own top-level profile
+// fields. `id` tells the BE to edit that contact in place, so orders pointing at it keep it.
 const customerContactFields = {
+  id: z.uuid().optional(),
   name: z
     .string()
     .trim()
@@ -38,6 +39,7 @@ export const customerContactsSchema = z
 // happens once, at final submit, via `customerContactsSchema` above.
 export const customerContactFormSchema = z
   .object({
+    id: z.uuid().optional(),
     name: z
       .string()
       .trim()

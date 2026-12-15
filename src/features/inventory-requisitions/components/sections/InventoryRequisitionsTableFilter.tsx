@@ -13,6 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import { UserCombobox } from "@/components/shared/composites/UserCombobox"
 import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
 import {
   InventoryRequisitionType,
@@ -56,7 +57,7 @@ export function InventoryRequisitionsTableFilter() {
     setQ("")
     void navigate({
       search: (prev) => {
-        const { q: _q, status: _status, ...rest } = prev
+        const { q: _q, status: _status, createdBy: _createdBy, ...rest } = prev
         return { ...rest, page: 1 }
       },
     })
@@ -65,7 +66,7 @@ export function InventoryRequisitionsTableFilter() {
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
       <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
-        <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(14rem,1.4fr)_minmax(12rem,1.2fr)]">
+        <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(14rem,1.4fr)_minmax(16rem,1.6fr)_minmax(12rem,1.2fr)]">
           <div className="space-y-1.5">
             <Label
               htmlFor="lv-code"
@@ -86,6 +87,24 @@ export function InventoryRequisitionsTableFilter() {
               />
               <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
             </div>
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <Label
+              htmlFor="lv-created-by"
+              className="text-xs font-medium text-muted-foreground"
+            >
+              Người lãnh
+            </Label>
+            <UserCombobox
+              id="lv-created-by"
+              selectedUserId={search.createdBy}
+              onSelectUser={(createdBy) =>
+                void navigate({
+                  search: (prev) => ({ ...prev, createdBy, page: 1 }),
+                })
+              }
+            />
           </div>
 
           <div className="flex flex-col gap-1.5">

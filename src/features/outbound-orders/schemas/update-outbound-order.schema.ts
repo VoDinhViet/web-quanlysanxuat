@@ -6,11 +6,10 @@ import { FulfillmentType } from "@/lib/types/outbound-order.type"
 // quantity/note đổi được) hoặc dòng vừa thêm qua popup "Thêm từ PO/Job"
 // (OutboundOrderAddItemsDialog.tsx, đọc GET .../unfulfilled-order-items với `customerId`/
 // `excludeOutboundOrderId` — BE đã loại trừ chéo DO đang sửa sẵn, xem outbound-orders.query.ts).
-// orderItemId/itemId/productionJobId không editable trực tiếp ở UI dù schema cho phép — chỉ
+// orderItemId/productionJobId không editable trực tiếp ở UI dù schema cho phép — chỉ
 // gán khi chọn dòng từ popup hoặc round-trip từ dòng có sẵn.
 export const updateOutboundOrderItemSchema = z.object({
   orderItemId: z.string().trim().min(1),
-  itemId: z.string().trim().min(1),
   productionJobId: z.string().nullable(),
   quantity: z
     .number("SL giao phải lớn hơn 0")

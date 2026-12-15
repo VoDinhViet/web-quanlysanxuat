@@ -1,6 +1,7 @@
 import type { FileResource } from "@/lib/types/file.type"
 import type { ItemRef } from "@/lib/types/item.type"
 import type { UnitRef } from "@/lib/types/unit.type"
+import type { SupplierRef } from "@/lib/types/supplier.type"
 
 /** Mirrors the backend's `PurchaseLedgerStatus` (`be-quanlysanxuat/src/api/purchase-ledger/
  *  purchase-ledger.constant.ts`) exactly — computed at read time from `quotedQuantity`/
@@ -94,6 +95,8 @@ export type PurchaseLedgerApiRow = {
   image: FileResource | null
   unit: UnitRef
   productionOrder: PurchaseLedgerProductionOrderRef | null
+  // Latest awarded supplier of the line; null until a quotation picks one.
+  supplier: SupplierRef | null
   note: string | null
   buyerPoNo: string | null
   requestNote: string | null

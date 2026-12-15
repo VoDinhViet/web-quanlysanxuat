@@ -40,7 +40,7 @@ export function PurchaseQuotationGeneratedOrdersCard({
     <section className="overflow-hidden rounded-lg bg-card shadow-card">
       <div className="flex items-center gap-2 border-b border-border/60 px-4 py-3.5 font-heading text-base font-medium tracking-tight text-foreground sm:px-5">
         <Bill className="size-4 text-muted-foreground" />
-        Đơn mua đã sinh
+        Đơn đặt hàng NCC đã sinh
       </div>
       <ul className="divide-y divide-border/60">
         {orders.map((order) => (

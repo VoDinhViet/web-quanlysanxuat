@@ -50,7 +50,7 @@ export function PaymentRequestsTable({
         <TableEmpty
           icon={CreditCard}
           title="Chưa có yêu cầu thanh toán nào"
-          description="Yêu cầu thanh toán sẽ hiển thị tại đây sau khi được tạo từ đơn mua hàng đã hoàn tất nhập hàng."
+          description="Yêu cầu thanh toán sẽ hiển thị tại đây sau khi được tạo từ đơn đặt hàng NCC đã hoàn tất nhập hàng."
         />
       ) : (
         <div className="overflow-x-auto rounded-md border border-border/50 bg-card">

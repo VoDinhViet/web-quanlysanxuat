@@ -15,11 +15,11 @@ function PurchaseOrdersLayout() {
   return (
     <main className="min-h-svh bg-background text-foreground">
       <PageTitleBar
-        title="Đơn mua hàng"
+        title="Đơn đặt hàng NCC"
         breadcrumbs={[
           { label: "Bảng điều khiển", href: "/manage" },
           { label: "Quản lý mua hàng" },
-          { label: "Đơn mua hàng" },
+          { label: "Đơn đặt hàng NCC" },
         ]}
       />
 

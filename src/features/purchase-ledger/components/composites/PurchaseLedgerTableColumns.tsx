@@ -97,6 +97,12 @@ export const purchaseLedgerColumns = purchaseLedgerColumnHelper.columns([
     meta: { headerClassName: "min-w-16" },
   }),
 
+  purchaseLedgerColumnHelper.accessor((row) => row.supplier?.name ?? "—", {
+    id: "supplier",
+    header: "Nhà cung cấp",
+    meta: { headerClassName: "min-w-40" },
+  }),
+
   purchaseLedgerColumnHelper.accessor("quantity", {
     header: "SL cần mua",
     meta: quantityColumnMeta,

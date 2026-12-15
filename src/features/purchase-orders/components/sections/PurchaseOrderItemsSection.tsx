@@ -82,7 +82,7 @@ export function PurchaseOrderItemsSection({
           <TableEmpty
             icon={PackageSearch}
             title="Chưa có vật tư nào"
-            description="Đơn mua hàng này chưa có dòng vật tư nào."
+            description="Đơn đặt hàng NCC này chưa có dòng vật tư nào."
           />
         ) : (
           <div className="space-y-4">
@@ -130,13 +130,13 @@ export function PurchaseOrderItemsSection({
                   <TableRow className="h-12 bg-muted/30 font-medium">
                     <TableCell
                       colSpan={2}
-                      className="font-medium text-foreground text-xs"
+                      className="text-xs font-medium text-foreground"
                     >
                       Tổng cộng
                     </TableCell>
-                    <TableCell className="text-right py-2 tabular-nums">
+                    <TableCell className="py-2 text-right tabular-nums">
                       <div className="space-y-0.5">
-                        <p className="font-semibold text-foreground text-xs">
+                        <p className="text-xs font-semibold text-foreground">
                           Đặt: {quantityFormatter.format(totalQuantity)}
                         </p>
                         <p className="text-[11px] text-muted-foreground">

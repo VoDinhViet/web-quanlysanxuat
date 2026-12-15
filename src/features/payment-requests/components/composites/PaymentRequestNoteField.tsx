@@ -82,7 +82,8 @@ export function PaymentRequestNoteField({
       />
       {note === null && purchaseOrderNote ? (
         <p className="text-[11px] text-muted-foreground">
-          Đang hiển thị ghi chú của đơn mua hàng; sửa ở đây không đổi đơn mua.
+          Đang hiển thị ghi chú của đơn đặt hàng NCC; sửa ở đây không đổi đơn
+          đặt hàng.
         </p>
       ) : null}
     </div>

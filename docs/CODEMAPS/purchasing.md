@@ -1,4 +1,4 @@
-<!-- Generated: 2026-12-01 | Files scanned: 307 | Token estimate: ~4800 -->
+<!-- Generated: 2026-12-15 | Files scanned: 307 | Token estimate: ~4800 -->
 # Purchasing codemap (web)
 
 Scope: FE features `purchase-requests` (PR), `purchase-quotations` (RFQ), `purchase-orders` (PO/DMH), `purchase-ledger`, `payment-requests` (YCTT), `suppliers` (+ supplier-groups call). BE twin: `be-quanlysanxuat/docs/CODEMAPS/purchasing.md` (state flow sections "RFQ -> DMH" and "Payment request"); screens and button labels: `docs/ui-flow.md`. Permission gate source: `src/lib/route-permissions.ts` (enforced once in `src/routes/(authed)/route.tsx`); `PermissionGate` only hides buttons, BE is the real check.
@@ -98,7 +98,7 @@ Server fn: `src/features/<feature>/api/server-functions/<name>.api.ts`. BE: `src
 ### purchase-ledger and payment-requests (perm prefix `purchasing:`)
 | Action / trigger | Server fn | Endpoint | Perm | BE handler |
 |---|---|---|---|---|
-| "Xuất Excel" | export-purchase-ledger | GET /purchase-ledger/export | read | exportPurchaseLedgers :39 |
+| "Xuất Excel" | export-purchase-ledger | GET /purchase-ledger/export | read | exportPurchaseLedgers :39 (`supplierId` filter and "Nhà cung cấp" column, same as the list) |
 | List, RFQ create picker | get-purchase-ledger | GET /purchase-ledger | read | getPurchaseLedgers :26 |
 | "Hủy yêu cầu" (reason) | cancel-payment-request | POST /payment-requests/:id/cancel | approve | cancelPaymentRequest :208 |
 | "Xuất Excel" | export-payment-requests | GET /payment-requests/export | read | exportPaymentRequests :62 |

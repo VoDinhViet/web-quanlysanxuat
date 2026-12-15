@@ -62,7 +62,7 @@ export function IqcDetailActions({
                   to="/manage/purchase-orders/$purchaseOrderId"
                   params={{ purchaseOrderId: purchaseOrder.id }}
                 >
-                  Xem đơn mua hàng (PO)
+                  Xem đơn đặt hàng NCC (PO)
                 </DropdownMenuLinkItem>
               )}
               {supplierReturn && (

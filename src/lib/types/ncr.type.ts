@@ -204,6 +204,12 @@ export type NcrDetail = Ncr & {
   reinspections: NcrOqcRef[]
 }
 
+/** Mirrors the backend's NcrSummaryResDto (GET /api/ncrs/summary). */
+export type NcrSummary = {
+  count: number
+  totalNgQty: number
+}
+
 /** Mirrors the backend's NcrOperationResDto (GET /api/ncrs/:ncrId/operations) — the routing
  *  operations a REWORK LSX can be restricted to. */
 export type NcrOperation = {

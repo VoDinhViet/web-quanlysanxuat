@@ -37,7 +37,6 @@ function getOutboundOrderEditDefaultValues(
     vehicle: order.vehicle ?? "",
     items: items.map((item) => ({
       orderItemId: item.orderItemId,
-      itemId: item.item.id,
       productionJobId: item.productionJob?.id ?? null,
       quantity: item.quantity,
       note: item.note ?? "",

@@ -20,6 +20,8 @@ function resolveUpdateCustomerErrorMessage(error: unknown): string {
       return "Mã khách hàng đã tồn tại."
     case "customer.error.tax_code_exists":
       return "Mã số thuế đã tồn tại."
+    case "customer.error.contact_in_use":
+      return "Người liên hệ đang được đơn hàng sử dụng, không thể xoá."
     case "customer_group.error.not_found":
       return "Nhóm khách hàng không tồn tại."
     case "auth.error.forbidden":

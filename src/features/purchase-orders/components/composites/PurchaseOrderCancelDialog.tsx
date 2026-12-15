@@ -130,10 +130,10 @@ function PurchaseOrderCancelForm({
       <DialogHeader className="gap-1">
         <DialogTitle className="flex items-center gap-2 text-base font-medium">
           <CloseCircle className="size-4 text-destructive" />
-          Huỷ đơn mua hàng {purchaseOrder.code}
+          Huỷ đơn đặt hàng NCC {purchaseOrder.code}
         </DialogTitle>
         <DialogDescription className="text-xs leading-normal">
-          Đơn mua hàng sẽ chuyển sang trạng thái "Đã hủy" và không thể khôi
+          Đơn đặt hàng NCC sẽ chuyển sang trạng thái "Đã hủy" và không thể khôi
           phục.
           {purchaseOrder.canClose || purchaseOrder.closeBlockedBy.length > 0
             ? " Muốn dừng phần hàng chưa về nhưng giữ phần đã nhập? Hãy dùng Đóng sớm PO."
@@ -162,7 +162,7 @@ function PurchaseOrderCancelForm({
               description="Các đơn chờ xác nhận khác của báo giá này sẽ bị xoá và tự tạo lại khi duyệt lại."
               flow={[
                 {
-                  label: "Đơn mua hàng: Đã hủy",
+                  label: "Đơn đặt hàng NCC: Đã hủy",
                   tone: "destructive",
                   icon: CloseCircle,
                 },
@@ -187,7 +187,7 @@ function PurchaseOrderCancelForm({
               description="Nếu đây là đơn cuối cùng của báo giá, báo giá cũng được huỷ để dòng đề xuất quay về Chờ mua."
               flow={[
                 {
-                  label: "Đơn mua hàng: Đã hủy",
+                  label: "Đơn đặt hàng NCC: Đã hủy",
                   tone: "destructive",
                   icon: CloseCircle,
                 },
@@ -225,7 +225,7 @@ function PurchaseOrderCancelForm({
           <field.TextareaField
             label="Lý do huỷ"
             required
-            placeholder="Nhập lý do huỷ đơn mua hàng"
+            placeholder="Nhập lý do huỷ đơn đặt hàng NCC"
           />
         )}
       </form.AppField>

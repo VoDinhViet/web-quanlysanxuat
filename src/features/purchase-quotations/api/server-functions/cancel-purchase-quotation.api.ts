@@ -18,7 +18,7 @@ function resolveCancelPurchaseQuotationErrorMessage(error: unknown): string {
     case "purchase_quotation.error.invalid_status_transition":
       return "Báo giá đã đổi trạng thái. Vui lòng tải lại trang."
     case "purchase_quotation.error.order_already_placed":
-      return "Báo giá đã có đơn mua hàng được đặt. Hủy các đơn đó trước."
+      return "Báo giá đã có đơn đặt hàng NCC được xác nhận. Hủy các đơn đó trước."
     case "auth.error.forbidden":
       return "Bạn không có quyền hủy báo giá này."
     default:

@@ -17,7 +17,7 @@ const helpSteps: HelpStep[] = [
     ],
   },
   {
-    title: "2. Xem trước nội dung đơn mua",
+    title: "2. Xem trước nội dung đơn đặt hàng NCC",
     tips: ["Xem chi tiết vật tư và số lượng đặt của PO đã chọn."],
   },
   {

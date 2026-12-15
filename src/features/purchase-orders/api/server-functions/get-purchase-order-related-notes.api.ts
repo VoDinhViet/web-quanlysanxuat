@@ -17,9 +17,9 @@ function resolveGetPurchaseOrderRelatedNotesErrorMessage(
 
   switch (error.response?.data.errorCode) {
     case "purchase_order.error.not_found":
-      return "Không tìm thấy đơn mua hàng."
+      return "Không tìm thấy đơn đặt hàng NCC."
     case "auth.error.forbidden":
-      return "Bạn không có quyền xem đơn mua hàng này."
+      return "Bạn không có quyền xem đơn đặt hàng NCC này."
     default:
       return GENERIC_ERROR_MESSAGE
   }

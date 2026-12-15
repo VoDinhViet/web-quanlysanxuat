@@ -169,7 +169,7 @@ const menuGroups: MenuGroup[] = [
         href: "/manage/purchase-ledger",
       },
       {
-        label: "Đơn mua hàng (PO)",
+        label: "Đơn đặt hàng NCC (PO)",
         icon: ReceiptText,
         href: "/manage/purchase-orders",
         todoBadgeKey: "purchaseOrders",

@@ -25,6 +25,7 @@ const exportPurchaseLedgerParamsSchema = purchaseLedgerSearchSchema.pick({
   q: true,
   status: true,
   requesterId: true,
+  supplierId: true,
   hasRemainingQuotation: true,
   createdStartDate: true,
   createdEndDate: true,

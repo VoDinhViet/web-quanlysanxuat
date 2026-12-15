@@ -52,7 +52,7 @@ export const inventoryReceiptsColumns = col.columns([
 
   col.display({
     id: "purchaseOrder",
-    header: "Mã đơn mua",
+    header: "Mã đơn đặt hàng NCC",
     meta: { headerClassName: "min-w-32" },
     cell: ({ row }) =>
       row.original.purchaseOrders.length > 0 ? (

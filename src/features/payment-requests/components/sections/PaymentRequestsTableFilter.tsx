@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useSuspenseQuery } from "@tanstack/react-query"
+import { useMutation } from "@tanstack/react-query"
 import { useDebounceCallback } from "usehooks-ts"
 import { Download, RotateCw, Search } from "lucide-react"
 import { toast } from "sonner"
@@ -16,8 +16,9 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
+import { ComboboxField } from "@/components/shared/composites/ComboboxField"
 import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
-import { supplierOptionsQueryOptions } from "@/features/suppliers/api"
+import { useGetSupplierOptions } from "@/features/suppliers/api"
 import { exportPaymentRequests } from "@/features/payment-requests/api/server-functions/export-payment-requests.api"
 import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
 import type { PaymentRequestStatus } from "@/lib/types/payment-request.type"
@@ -64,15 +65,7 @@ export function PaymentRequestsTableFilter() {
     )
   }
 
-  // The route loader already prefetches this — resolves synchronously off cache.
-  const { data: suppliers } = useSuspenseQuery(supplierOptionsQueryOptions())
-  const supplierFilterOptions = [
-    { value: "all", label: "Tất cả" },
-    ...suppliers.map((supplier) => ({
-      value: supplier.id,
-      label: supplier.name,
-    })),
-  ]
+  const supplierSearch = useGetSupplierOptions()
 
   // Debounced search — 300ms after last keystroke, same idiom as OrdersTableFilter. Factored so
   // the q/poCode boxes (identical debounce/navigate shape, only the search key differs) share it.
@@ -100,11 +93,6 @@ export function PaymentRequestsTableFilter() {
   const handleUrgencyChange = (value: string) => {
     const isUrgent = value === "all" ? undefined : value === "urgent"
     void navigate({ search: (prev) => ({ ...prev, isUrgent, page: 1 }) })
-  }
-
-  const handleSupplierChange = (value: string) => {
-    const supplierId = value === "all" ? undefined : value
-    void navigate({ search: (prev) => ({ ...prev, supplierId, page: 1 }) })
   }
 
   const handleDateRangeChange = (
@@ -146,9 +134,9 @@ export function PaymentRequestsTableFilter() {
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
       <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
-        <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(12rem,1.2fr)_minmax(11rem,1fr)_minmax(9rem,0.8fr)_minmax(9rem,0.8fr)_minmax(8rem,0.7fr)_minmax(12rem,1.2fr)]">
+        <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-[minmax(12rem,1.2fr)_minmax(16rem,1.8fr)_minmax(9rem,0.8fr)_minmax(9rem,0.8fr)_minmax(8rem,0.7fr)_minmax(12rem,1.2fr)]">
           {/* Từ ngày / Đến ngày */}
-          <div className="space-y-1.5 sm:col-span-2 xl:col-span-1">
+          <div className="space-y-1.5 sm:col-span-2 lg:col-span-1">
             <Label
               htmlFor="pr-date-range"
               className="text-xs font-medium text-muted-foreground"
@@ -164,31 +152,30 @@ export function PaymentRequestsTableFilter() {
           </div>
 
           {/* Nhà cung cấp */}
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1.5 lg:col-span-2 2xl:col-span-1">
             <Label
               htmlFor="pr-supplier"
               className="text-xs font-medium text-muted-foreground"
             >
               Nhà cung cấp
             </Label>
-            <Select
-              items={supplierFilterOptions}
-              value={search.supplierId ?? "all"}
-              onValueChange={(value) =>
-                value !== null && handleSupplierChange(value)
+            <ComboboxField
+              id="pr-supplier"
+              placeholder="Chọn NCC..."
+              className="text-xs"
+              value={search.supplierId}
+              initialOption={supplierSearch.options.find(
+                (option) => option.value === search.supplierId
+              )}
+              options={supplierSearch.options}
+              onSearchChange={supplierSearch.onSearchChange}
+              isPending={supplierSearch.isFetching}
+              onValueChange={(supplierId) =>
+                void navigate({
+                  search: (prev) => ({ ...prev, supplierId, page: 1 }),
+                })
               }
-            >
-              <SelectTrigger id="pr-supplier" className="w-full text-xs">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {supplierFilterOptions.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            />
           </div>
 
           {/* Mã PO */}
@@ -268,7 +255,7 @@ export function PaymentRequestsTableFilter() {
           </div>
 
           {/* Tìm kiếm mã YCTT / Mã PO */}
-          <div className="space-y-1.5 sm:col-span-2 xl:col-span-1">
+          <div className="space-y-1.5 sm:col-span-2 lg:col-span-1">
             <Label
               htmlFor="pr-search"
               className="text-xs font-medium text-muted-foreground"

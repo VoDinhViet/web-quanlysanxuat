@@ -24,17 +24,17 @@ function resolveCreateInventoryReceiptErrorMessage(error: unknown): string {
     case "inventory_receipt.error.supplier_customer_exclusive":
       return "Chỉ được chọn một trong hai: Nhà cung cấp hoặc Khách hàng."
     case "purchase_order.error.not_found":
-      return "Đơn mua hàng không tồn tại."
+      return "Đơn đặt hàng NCC không tồn tại."
     case "purchase_order.error.not_ordered":
-      return "Đơn mua hàng chưa ở trạng thái đã đặt hàng (ORDERED)."
+      return "Đơn đặt hàng NCC chưa ở trạng thái đã đặt hàng (ORDERED)."
     case "purchase_order_item.error.not_found":
-      return "Dòng đơn mua hàng không tồn tại."
+      return "Dòng đơn đặt hàng NCC không tồn tại."
     case "inventory_receipt.error.purchase_orders_supplier_mismatch":
       return "Các PO trong một phiếu phải cùng nhà cung cấp."
     case "inventory_receipt.error.receipt_date_out_of_range":
       return `${RECEIPT_DATE_OUT_OF_RANGE_MESSAGE}.`
     case "purchase_order_item.error.received_quantity_exceeded":
-      return "SL nhận vượt quá SL còn lại của dòng đơn mua hàng. Vui lòng tải lại trang và kiểm tra lại số lượng."
+      return "SL nhận vượt quá SL còn lại của dòng đơn đặt hàng NCC. Vui lòng tải lại trang và kiểm tra lại số lượng."
     case "inventory_receipt.error.other_reason_required":
       return "Vui lòng nhập lý do nhập kho."
     case "inventory_receipt.error.other_no_partner":
@@ -42,9 +42,9 @@ function resolveCreateInventoryReceiptErrorMessage(error: unknown): string {
     case "auth.error.forbidden":
       return "Bạn không có quyền tạo phiếu nhập kho."
     case "inventory_receipt.error.supplier_mismatch":
-      return "Đơn mua không thuộc nhà cung cấp của phiếu nhập."
+      return "Đơn đặt hàng không thuộc nhà cung cấp của phiếu nhập."
     case "inventory_receipt.error.item_mismatch":
-      return "Vật tư của dòng không khớp vật tư của dòng đơn mua."
+      return "Vật tư của dòng không khớp vật tư của dòng đơn đặt hàng NCC."
     default:
       return GENERIC_ERROR_MESSAGE
   }

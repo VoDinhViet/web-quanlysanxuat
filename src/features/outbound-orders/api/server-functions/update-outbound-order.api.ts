@@ -18,6 +18,14 @@ function resolveUpdateOutboundOrderErrorMessage(error: unknown): string {
       return "Không tìm thấy phiếu giao hàng."
     case "outbound_order.error.not_editable":
       return "Phiếu không còn ở trạng thái Nháp — không thể sửa."
+    case "outbound_order.error.order_item_not_found":
+      return "Không tìm thấy dòng PO nguồn."
+    case "outbound_order.error.order_not_approved":
+      return "Có dòng thuộc đơn hàng chưa duyệt hoặc đã huỷ — không thể giao."
+    case "outbound_order.error.customer_mismatch":
+      return "Có dòng không cùng khách hàng với phiếu — vui lòng chọn lại."
+    case "outbound_order.error.quantity_exceeds_ordered":
+      return "Có dòng giao vượt số còn phải giao của đơn (đã trừ phần đã giao và đang giữ ở phiếu khác)."
     case "outbound_order.error.quantity_exceeds_deliverable":
       return "Có dòng vượt số lượng có thể giao — kiểm tra lại tồn kho hoặc lệnh xuất khác đang giữ hàng."
     case "auth.error.forbidden":
@@ -53,7 +61,6 @@ const updateOutboundOrderPayloadSchema = updateOutboundOrderSchema.transform(
     vehicle: emptyToNull(vehicle),
     items: items.map((item) => ({
       orderItemId: item.orderItemId,
-      itemId: item.itemId,
       productionJobId: item.productionJobId,
       quantity: item.quantity,
       note: emptyToNull(item.note),

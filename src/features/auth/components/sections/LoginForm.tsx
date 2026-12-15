@@ -52,7 +52,7 @@ export function LoginForm() {
     defaultValues: {
       identifier: "",
       password: "",
-      keepSignedIn: false,
+      keepSignedIn: true,
     },
     validationLogic: revalidateLogic(),
     validators: { onDynamic: loginSchema },

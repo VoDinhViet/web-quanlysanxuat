@@ -19,6 +19,10 @@ function resolveApproveOutboundOrderErrorMessage(error: unknown): string {
       return "Phiếu không còn ở trạng thái Chờ duyệt. Vui lòng tải lại trang."
     case "outbound_order.error.oqc_not_completed":
       return "Còn lệnh sản xuất chưa qua hết kiểm tra chất lượng (OQC). Không thể duyệt."
+    case "outbound_order.error.order_not_approved":
+      return "Có dòng thuộc đơn hàng chưa duyệt hoặc đã huỷ — hãy huỷ phiếu này."
+    case "outbound_order.error.quantity_exceeds_ordered":
+      return "Có dòng giao vượt số còn phải giao của đơn (đã trừ phần đã giao và đang giữ ở phiếu khác)."
     case "outbound_order.error.quantity_exceeds_deliverable":
       return "Có dòng vượt số lượng có thể giao — kiểm tra lại tồn kho hoặc lệnh xuất khác đang giữ hàng."
     case "auth.error.forbidden":

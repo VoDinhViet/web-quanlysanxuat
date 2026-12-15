@@ -3,7 +3,7 @@ import { z } from "zod"
 import { FulfillmentType } from "@/lib/types/outbound-order.type"
 
 // Bước ① (picker) của wizard "Tạo phiếu giao hàng" — một dòng cho mỗi dòng PO nguồn đã chọn. Chỉ
-// đúng 5 field OutboundOrderItemReqDto cần — orderItemId/itemId/productionJobId/quantity/note.
+// đúng 4 field OutboundOrderItemReqDto cần — orderItemId/productionJobId/quantity/note.
 // Không có field hiển thị (orderCode, customerName, itemName...) — schema này chỉ phục vụ xác nhận
 // data gửi API tạo, không việc khác. Order/Job/Item/Unit/SL đặt để hiển thị lại ở bước ②/③ được
 // tra cứu qua `useUnfulfilledOrderItemLookup` (đọc thẳng từ cache React Query của
@@ -12,7 +12,6 @@ import { FulfillmentType } from "@/lib/types/outbound-order.type"
 // không còn chặn ở form nữa — BE tự kiểm khi tạo phiếu (E193).
 export const createOutboundOrderItemSchema = z.object({
   orderItemId: z.string().trim().min(1),
-  itemId: z.string().trim().min(1),
   productionJobId: z.string().nullable(),
   quantity: z
     .number("SL giao phải lớn hơn 0")

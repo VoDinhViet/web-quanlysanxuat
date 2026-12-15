@@ -18,11 +18,11 @@ export const stepItems: StepItem[] = [
     value: "po",
     label: "1. Chọn PO cần nhập",
     icon: Box,
-    nextLabel: "Tiếp theo: Xem trước đơn mua",
+    nextLabel: "Tiếp theo: Xem trước đơn đặt hàng NCC",
   },
   {
     value: "preview",
-    label: "2. Xem trước đơn mua",
+    label: "2. Xem trước đơn đặt hàng NCC",
     icon: Eye,
     prevLabel: "Quay lại chọn PO",
     nextLabel: "Tiếp theo: Nhập SL & Xác nhận",
@@ -31,7 +31,7 @@ export const stepItems: StepItem[] = [
     value: "items",
     label: "3. Nhập SL & Xác nhận",
     icon: CheckCircle,
-    prevLabel: "Quay lại xem trước đơn mua",
+    prevLabel: "Quay lại xem trước đơn đặt hàng NCC",
   },
 ]
 

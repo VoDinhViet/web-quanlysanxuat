@@ -14,11 +14,11 @@ function resolveUpdatePurchaseOrderItemErrorMessage(error: unknown): string {
 
   switch (error.response?.data.errorCode) {
     case "purchase_order.error.not_found":
-      return "Không tìm thấy đơn mua hàng."
+      return "Không tìm thấy đơn đặt hàng NCC."
     case "purchase_order.error.invalid_status_transition":
-      return "Đơn mua hàng đã đổi trạng thái. Vui lòng tải lại trang."
+      return "Đơn đặt hàng NCC đã đổi trạng thái. Vui lòng tải lại trang."
     case "purchase_order_item.error.not_found":
-      return "Không tìm thấy dòng vật tư này trong đơn mua hàng."
+      return "Không tìm thấy dòng vật tư này trong đơn đặt hàng NCC."
     default:
       return GENERIC_ERROR_MESSAGE
   }

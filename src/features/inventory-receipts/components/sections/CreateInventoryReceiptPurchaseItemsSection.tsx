@@ -165,7 +165,7 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
                           : searchTerm
                             ? "Thử tìm kiếm với tên hoặc mã vật tư khác."
                             : hasPurchaseOrder
-                              ? "Các đơn mua hàng đã chọn không còn vật tư nào cần nhập (đã nhận đủ)."
+                              ? "Các đơn đặt hàng NCC đã chọn không còn vật tư nào cần nhập (đã nhận đủ)."
                               : "Quay lại bước ① để chọn PO."
                       }
                     />

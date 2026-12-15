@@ -36,7 +36,7 @@ export const CreateInventoryReceiptPurchasePreviewSection = withForm({
       <div className="px-4 py-5 sm:px-5">
         <div>
           <h2 className="font-heading text-base font-medium text-foreground">
-            ② Xem trước nội dung đơn mua
+            ② Xem trước nội dung đơn đặt hàng NCC
           </h2>
           {supplierName ? (
             <p className="text-sm text-muted-foreground">
@@ -55,7 +55,7 @@ export const CreateInventoryReceiptPurchasePreviewSection = withForm({
         </div>
 
         <div className="mt-4 overflow-hidden rounded-md border border-dashed border-border/50 bg-card">
-          <Table aria-label="Danh sách vật tư đơn mua hàng">
+          <Table aria-label="Danh sách vật tư đơn đặt hàng NCC">
             <TableHeader className="[&>tr]:h-12 [&>tr]:hover:bg-muted/45">
               <TableRow>
                 <TableHead id="index" className="w-14 text-center">
@@ -98,8 +98,8 @@ export const CreateInventoryReceiptPurchasePreviewSection = withForm({
                       colSpan={10}
                       title={
                         isPoFetching
-                          ? "Đang tải dòng đơn mua hàng..."
-                          : "Đơn mua hàng không có dòng nào"
+                          ? "Đang tải dòng đơn đặt hàng NCC..."
+                          : "Đơn đặt hàng NCC không có dòng nào"
                       }
                     />
                   </TableCell>

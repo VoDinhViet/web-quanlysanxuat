@@ -20,7 +20,7 @@ function resolveUpdatePurchasableErrorMessage(error: unknown): string {
     case "purchase_request.error.not_approved":
       return "Chỉ đánh dấu mua / không mua được sau khi đề xuất đã được duyệt."
     case "purchase_ledger.error.line_not_purchasable":
-      return "Dòng vật tư đang nằm trong đơn mua hàng chưa huỷ hoặc chưa đóng, không thể đánh dấu không mua."
+      return "Dòng vật tư đang nằm trong đơn đặt hàng NCC chưa huỷ hoặc chưa đóng, không thể đánh dấu không mua."
     case "purchase_request_item.error.in_active_quotation":
       return "Dòng vật tư đang nằm trong báo giá nháp hoặc chờ duyệt. Hãy huỷ hoặc sửa báo giá trước khi đánh dấu không mua."
     default:

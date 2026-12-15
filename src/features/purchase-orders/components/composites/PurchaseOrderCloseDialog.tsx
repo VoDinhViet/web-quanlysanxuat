@@ -138,7 +138,7 @@ function PurchaseOrderCloseForm({
         </span>
         <div className="flex flex-col gap-1">
           <DialogTitle className="text-base font-medium">
-            Đóng sớm đơn mua hàng {purchaseOrder.code}
+            Đóng sớm đơn đặt hàng NCC {purchaseOrder.code}
           </DialogTitle>
           <DialogDescription className="text-xs leading-normal">
             Chỉ ghi nhận phần hàng đã nhập. Phần chưa về sẽ bị bỏ khỏi đơn và

@@ -14,9 +14,9 @@ function resolveConfirmPurchaseOrderErrorMessage(error: unknown): string {
 
   switch (error.response?.data.errorCode) {
     case "purchase_order.error.not_found":
-      return "Không tìm thấy đơn mua hàng."
+      return "Không tìm thấy đơn đặt hàng NCC."
     case "purchase_order.error.invalid_status_transition":
-      return "Đơn mua hàng đã đổi trạng thái. Vui lòng tải lại trang."
+      return "Đơn đặt hàng NCC đã đổi trạng thái. Vui lòng tải lại trang."
     case "purchase_order.error.missing_expected_date":
       return "Chưa có ngày giao dự kiến."
     case "purchase_order.error.missing_unit_price":

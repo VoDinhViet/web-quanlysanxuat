@@ -1,5 +1,4 @@
 import { InfoCircle } from "@solar-icons/react"
-import { cn } from "cn"
 import { format, parseISO } from "date-fns"
 import type { ReactNode } from "react"
 
@@ -109,14 +108,8 @@ type InfoRowProps = {
 function InfoRow({ label, value }: InfoRowProps) {
   return (
     <div className="grid grid-cols-[8.5rem_1fr] items-baseline gap-2 text-sm">
-      <dt className="truncate text-muted-foreground">{label}</dt>
-      {/* `truncate` hides overflow, which would clip the focus ring of an input passed as value. */}
-      <dd
-        className={cn(
-          "min-w-0 font-medium text-foreground",
-          typeof value === "string" && "truncate"
-        )}
-      >
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="min-w-0 font-medium break-words text-foreground">
         {value}
       </dd>
     </div>

@@ -178,12 +178,12 @@ function PurchaseOrderItemsBody({
         <DialogDescription>
           {purchaseOrder
             ? `${purchaseOrder.code} — ${purchaseOrder.supplier.name}`
-            : "Đang tải đơn mua hàng..."}
+            : "Đang tải đơn đặt hàng NCC..."}
         </DialogDescription>
       </DialogHeader>
 
       <div className="overflow-x-auto rounded-md border border-border/50">
-        <Table aria-label="Danh sách vật tư cần nhập của đơn mua hàng">
+        <Table aria-label="Danh sách vật tư cần nhập của đơn đặt hàng NCC">
           <TableHeader className="[&>tr]:h-11 [&>tr]:hover:bg-muted/45">
             <TableRow>
               {table.getFlatHeaders().map((header) => (

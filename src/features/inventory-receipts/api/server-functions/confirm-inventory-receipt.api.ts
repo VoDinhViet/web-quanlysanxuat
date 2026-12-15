@@ -30,9 +30,9 @@ function resolveConfirmInventoryReceiptErrorMessage(error: unknown): string {
     case "inventory_receipt.error.final_oqc_missing":
       return "Job chưa được QC thành phẩm (bước Lắp ráp) — chưa thể nhập kho."
     case "purchase_order_item.error.received_quantity_exceeded":
-      return "SL nhận vượt quá SL còn lại của dòng đơn mua hàng. Vui lòng tải lại trang và kiểm tra lại số lượng."
+      return "SL nhận vượt quá SL còn lại của dòng đơn đặt hàng NCC. Vui lòng tải lại trang và kiểm tra lại số lượng."
     case "purchase_order.error.not_ordered":
-      return "Đơn mua hàng đã bị huỷ hoặc không còn ở trạng thái đã đặt hàng."
+      return "Đơn đặt hàng NCC đã bị huỷ hoặc không còn ở trạng thái đã đặt hàng."
     case "inventory_receipt.error.other_reason_required":
       return "Vui lòng nhập lý do nhập kho."
     case "inventory_receipt.error.other_no_partner":

@@ -18,7 +18,7 @@ function resolveRecreatePaymentRequestErrorMessage(error: unknown): string {
     case "payment_request.error.invalid_status_transition":
       return "Yêu cầu thanh toán đã đổi trạng thái. Vui lòng tải lại trang."
     case "payment_request.error.purchase_order_not_eligible":
-      return "Chỉ tạo lại được khi đơn mua hàng còn hiệu lực và đã nhận đủ hàng."
+      return "Chỉ tạo lại được khi đơn đặt hàng NCC còn hiệu lực và đã nhận đủ hàng."
     case "auth.error.forbidden":
       return "Bạn không có quyền tạo lại yêu cầu thanh toán."
     default:

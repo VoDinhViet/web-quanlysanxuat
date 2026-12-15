@@ -1,4 +1,4 @@
-<!-- Generated: 2026-12-01 | Files scanned: ~75 | Token estimate: ~4500 -->
+<!-- Generated: 2026-12-15 | Files scanned: ~75 | Token estimate: ~4500 -->
 # Quality codemap (web)
 
 IQC (incoming), OQC (outgoing) and NCR (non-conformance), including the OQC Fail -> Sort -> NCR -> secondary LSX -> re-OQC flow seen from the UI. BE twin: `be-quanlysanxuat/docs/CODEMAPS/quality.md` (sections 1 Modules, 2 Routes, 3 State flows incl. "PH-136 flow", 4 Key rules, 5 Cross-domain links). Screen and button map: `docs/ui-flow.md`. Job and LSX screens: `docs/CODEMAPS/production.md`.
@@ -44,10 +44,11 @@ BE column is the handler method line in `be-quanlysanxuat/src/api/<feature>/<fea
 | Detail "Lưu" (result, disposition, SORT qty split) | `confirmOqc` | POST /api/oqc/:oqcId/confirm | oqc:update | :74 |
 | Detail or list row "Xoá phiếu" (DRAFT only) | `deleteOqc` | DELETE /api/oqc/:oqcId | oqc:delete | :88 |
 
-### ncrs (13)
+### ncrs (14)
 | Action / screen trigger | Server fn | Endpoint | Permission | BE line |
 |---|---|---|---|---|
 | List table, filters | `getNcrs` | GET /api/ncrs | ncr:read | :39 |
+| List totals line "Tổng: N phiếu · SL lỗi" | `getNcrSummary` | GET /api/ncrs/summary | ncr:read | `getNcrSummary` |
 | Create form "NCR-NB (nội bộ)" / "NCR-KH (khách hàng)" | `createNcr` | POST /api/ncrs | ncr:create | :51 |
 | Detail load | `getNcr` | GET /api/ncrs/:ncrId | ncr:read | :61 |
 | Analysis form rework-operation picker (`NcrReworkOperationsPicker`) | `getNcrOperations` | GET /api/ncrs/:ncrId/operations | ncr:read | :71 |

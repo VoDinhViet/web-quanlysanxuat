@@ -16,9 +16,11 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
+import { ComboboxField } from "@/components/shared/composites/ComboboxField"
 import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
 import { UserCombobox } from "@/components/shared/composites/UserCombobox"
 import { exportPurchaseLedger } from "@/features/purchase-ledger/api/server-functions/export-purchase-ledger.api"
+import { useGetSupplierOptions } from "@/features/suppliers/api"
 import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
 import { purchaseLedgerStatusLabels } from "@/lib/types/purchase-ledger.type"
 import { buildOptionsFromLabels } from "@/lib/utils"
@@ -33,6 +35,8 @@ export function PurchaseLedgerTableFilter() {
   const search = useSearch({ from: "/(authed)/manage_/purchase-ledger/" })
   const navigate = useNavigate({ from: "/manage/purchase-ledger/" })
   const [q, setQ] = useState(search.q ?? "")
+
+  const supplierSearch = useGetSupplierOptions()
 
   const exportPurchaseLedgerFn = useServerFn(exportPurchaseLedger)
   const { mutateAsync: exportExcel, isPending: isExporting } = useMutation({
@@ -114,6 +118,7 @@ export function PurchaseLedgerTableFilter() {
           q: _q,
           status: _status,
           requesterId: _requesterId,
+          supplierId: _supplierId,
           createdStartDate: _createdStartDate,
           createdEndDate: _createdEndDate,
           neededStartDate: _neededStartDate,
@@ -128,7 +133,7 @@ export function PurchaseLedgerTableFilter() {
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
       <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
-        <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(8rem,1fr)_minmax(12rem,1.2fr)_minmax(12rem,1.2fr)_minmax(10rem,1fr)_minmax(12rem,1.3fr)]">
+        <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-[minmax(8rem,1fr)_minmax(14rem,1.2fr)_minmax(14rem,1.2fr)_minmax(11rem,1fr)_minmax(14rem,1.4fr)_minmax(11rem,1fr)]">
           <div className="flex flex-col gap-1.5">
             <Label
               htmlFor="purchase-ledger-status"
@@ -203,7 +208,33 @@ export function PurchaseLedgerTableFilter() {
             />
           </div>
 
-          <div className="space-y-1.5 sm:col-span-2 xl:col-span-1">
+          <div className="flex flex-col gap-1.5 lg:col-span-2 2xl:col-span-1">
+            <Label
+              htmlFor="purchase-ledger-supplier"
+              className="text-xs font-medium text-muted-foreground"
+            >
+              Nhà cung cấp
+            </Label>
+            <ComboboxField
+              id="purchase-ledger-supplier"
+              placeholder="Chọn NCC..."
+              className="text-xs"
+              value={search.supplierId}
+              initialOption={supplierSearch.options.find(
+                (option) => option.value === search.supplierId
+              )}
+              options={supplierSearch.options}
+              onSearchChange={supplierSearch.onSearchChange}
+              isPending={supplierSearch.isFetching}
+              onValueChange={(supplierId) =>
+                void navigate({
+                  search: (prev) => ({ ...prev, supplierId, page: 1 }),
+                })
+              }
+            />
+          </div>
+
+          <div className="space-y-1.5 sm:col-span-2 lg:col-span-1">
             <Label
               htmlFor="purchase-ledger-search"
               className="text-xs font-medium text-muted-foreground"

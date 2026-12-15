@@ -36,7 +36,7 @@ export function RelatedNotesCard({ data, excludeId }: RelatedNotesCardProps) {
     },
     {
       key: "purchaseOrders",
-      label: "Đơn mua hàng",
+      label: "Đơn đặt hàng NCC",
       items: data.purchaseOrders,
       toRoute: "/manage/purchase-orders/$purchaseOrderId",
       paramName: "purchaseOrderId",

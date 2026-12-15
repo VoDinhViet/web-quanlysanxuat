@@ -34,7 +34,7 @@ export function PurchaseOrderCloseTable({
 }: PurchaseOrderCloseTableProps) {
   return (
     <div className="overflow-x-auto rounded-md border border-border/50 bg-card">
-      <Table aria-label="Xem trước phần chốt của đơn mua hàng">
+      <Table aria-label="Xem trước phần chốt của đơn đặt hàng NCC">
         <TableHeader className="[&>tr]:h-12 [&>tr]:hover:bg-muted/45">
           <TableRow>
             <TableHead className="min-w-32">Mã vật tư</TableHead>

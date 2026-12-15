@@ -20,7 +20,7 @@ export function PurchaseOrderCancellationNotice({
 
   return (
     <StatusNotice
-      title="Đơn mua hàng đã bị huỷ"
+      title="Đơn đặt hàng NCC đã bị huỷ"
       reason={purchaseOrder.cancellationReason}
       actorName={purchaseOrder.cancellerBy?.fullName}
       timestamp={purchaseOrder.cancelledAt}

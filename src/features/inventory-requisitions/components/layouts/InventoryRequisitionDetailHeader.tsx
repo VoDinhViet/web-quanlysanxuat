@@ -113,7 +113,7 @@ export function InventoryRequisitionDetailHeader({
 
           <div className="flex flex-col gap-3">
             <MetaField
-              label="Người tạo"
+              label="Người lãnh"
               value={detail.creatorBy?.fullName ?? "—"}
             />
             <MetaField
