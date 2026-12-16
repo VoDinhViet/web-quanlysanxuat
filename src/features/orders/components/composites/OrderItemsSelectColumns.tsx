@@ -10,7 +10,6 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { resolveFileUrl } from "@/lib/file-url"
 import type { ProductInventoryItem } from "@/lib/types/inventory-product.type"
 
 const quantityFormatter = new Intl.NumberFormat("vi-VN")
@@ -55,9 +54,7 @@ function ProductThumbnail({ product }: { product: ProductInventoryItem }) {
   if (!product.image) {
     return <Gallery className="size-5 text-muted-foreground/50" />
   }
-  return (
-    <ZoomableImage src={resolveFileUrl(product.image.url)} alt={product.name} />
-  )
+  return <ZoomableImage image={product.image} alt={product.name} />
 }
 
 const orderItemsSelectColumnHelper = createColumnHelper<

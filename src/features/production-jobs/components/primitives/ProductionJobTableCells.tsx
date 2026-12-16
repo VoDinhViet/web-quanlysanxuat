@@ -8,7 +8,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { resolveFileUrl } from "@/lib/file-url"
 import type { FileResource } from "@/lib/types/file.type"
 
 // `image` is the product's image, already resolved server-side (ProductionJobResDto.image) — the
@@ -20,7 +19,7 @@ export function ProductImageCell({ image }: { image: FileResource | null }) {
   return (
     <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40">
       {image ? (
-        <ZoomableImage src={resolveFileUrl(image.url)} alt="Ảnh sản phẩm" />
+        <ZoomableImage image={image} alt="Ảnh sản phẩm" />
       ) : (
         <Gallery className="size-4 text-muted-foreground/50" />
       )}

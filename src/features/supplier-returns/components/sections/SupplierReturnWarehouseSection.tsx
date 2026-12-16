@@ -3,7 +3,7 @@ import { FileText, PackageCheck } from "lucide-react"
 import type { ReactNode } from "react"
 
 import { SupplierReturnDetailSectionCard } from "@/features/supplier-returns/components/layouts/SupplierReturnDetailSectionCard"
-import { resolveFileUrl } from "@/lib/file-url"
+import { resolveFileUrl, resolveThumbnailUrl } from "@/lib/file-url"
 import { vnZone } from "@/lib/time"
 import { InventoryDocumentStatus } from "@/lib/types/supplier-return.type"
 import type { SupplierReturnDetail } from "@/lib/types/supplier-return.type"
@@ -90,7 +90,7 @@ function EvidenceGallery({ files }: EvidenceGalleryProps) {
           >
             {file.mimetype.startsWith("image/") ? (
               <img
-                src={resolveFileUrl(file.url)}
+                src={resolveThumbnailUrl(file)}
                 alt={file.originalName}
                 className="aspect-square w-full rounded object-cover"
               />

@@ -1,7 +1,6 @@
 import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
 import { Gallery } from "@solar-icons/react"
 
-import { resolveFileUrl } from "@/lib/file-url"
 import { cn } from "@/lib/utils"
 import type { SupplyInventoryItem } from "@/lib/types/inventory-supply.type"
 
@@ -12,12 +11,10 @@ const numberFormatter = new Intl.NumberFormat("vi-VN")
 // not that one's mock raw `<img>`. Standalone "Ảnh" column now — used to be fused into the "Vật
 // tư" cell alongside code/name.
 export function SupplyImageCell({ item }: { item: SupplyInventoryItem }) {
-  const imageUrl = item.image ? resolveFileUrl(item.image.url) : null
-
   return (
     <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/60 bg-muted/40">
-      {imageUrl ? (
-        <ZoomableImage src={imageUrl} alt={item.name} />
+      {item.image ? (
+        <ZoomableImage image={item.image} alt={item.name} />
       ) : (
         <Gallery className="size-4 text-muted-foreground/50" />
       )}

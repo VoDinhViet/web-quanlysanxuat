@@ -28,7 +28,7 @@ import {
   ProductTypeBadge,
 } from "@/features/products/components/primitives/ProductBadges"
 import { getDocumentTypeInfo } from "@/lib/document-type"
-import { resolveFileUrl } from "@/lib/file-url"
+import { resolveFileUrl, resolveThumbnailUrl } from "@/lib/file-url"
 import { vnZone } from "@/lib/time"
 import type { Item, ItemFile } from "@/lib/types/item.type"
 import type { FileResource } from "@/lib/types/file.type"
@@ -294,7 +294,7 @@ function ProductImagePreview({ image, name }: ProductImagePreviewProps) {
         className="group relative flex aspect-square items-center justify-center overflow-hidden rounded-md border border-border bg-muted/30 outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <img
-          src={resolveFileUrl(image.url)}
+          src={resolveThumbnailUrl(image)}
           alt={name}
           className="size-full object-cover transition-transform duration-200 group-hover:scale-105"
           onError={() => setIsBroken(true)}

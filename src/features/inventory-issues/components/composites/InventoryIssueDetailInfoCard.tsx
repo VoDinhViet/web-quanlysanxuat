@@ -108,10 +108,7 @@ function EvidenceGallery({ files }: EvidenceGalleryProps) {
           className="aspect-square overflow-hidden rounded-md border border-border bg-muted/30"
         >
           {file.mimetype.startsWith("image/") ? (
-            <ZoomableImage
-              src={resolveFileUrl(file.url)}
-              alt={file.originalName}
-            />
+            <ZoomableImage image={file} alt={file.originalName} />
           ) : (
             <a
               href={resolveFileUrl(file.url)}

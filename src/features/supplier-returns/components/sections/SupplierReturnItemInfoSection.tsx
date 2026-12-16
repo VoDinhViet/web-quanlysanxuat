@@ -8,7 +8,7 @@ import { itemQueryOptions } from "@/features/products/api"
 import { SupplierReturnReasonField } from "@/features/supplier-returns/components/composites/SupplierReturnReasonField"
 import { SupplierReturnDetailSectionCard } from "@/features/supplier-returns/components/layouts/SupplierReturnDetailSectionCard"
 import { SupplierReturnCodeCell } from "@/features/supplier-returns/components/primitives/SupplierReturnTableCells"
-import { resolveFileUrl } from "@/lib/file-url"
+import { resolveFileUrl, resolveThumbnailUrl } from "@/lib/file-url"
 import { InventoryDocumentStatus } from "@/lib/types/supplier-return.type"
 import type { SupplierReturnDetail } from "@/lib/types/supplier-return.type"
 import type { FileResource } from "@/lib/types/file.type"
@@ -183,7 +183,7 @@ function ItemImagePreview({ image, name }: ItemImagePreviewProps) {
       className="block aspect-square overflow-hidden rounded-md border border-border bg-muted/30"
     >
       <img
-        src={resolveFileUrl(image.url)}
+        src={resolveThumbnailUrl(image)}
         alt={name}
         className="size-full object-cover"
       />

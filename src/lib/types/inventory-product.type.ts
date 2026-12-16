@@ -1,3 +1,4 @@
+import type { FileResource } from "@/lib/types/file.type"
 import type { UnitRef } from "@/lib/types/unit.type"
 
 /** Mirrors the backend's InventoryProductResDto (GET /api/inventory-products) — field names match
@@ -12,7 +13,7 @@ export type ProductInventoryItem = {
   revision: string
   name: string
   unit: UnitRef
-  image: { url: string } | null
+  image: Pick<FileResource, "url" | "thumbnailUrl"> | null
   /** Tồn thực tế: Σ nhập − Σ xuất trên các phiếu chưa xoá */
   onHand: number
   /** Đã giữ — Σ SL lệnh xuất hàng (DO) đang PENDING_APPROVAL/PENDING_DELIVERY. Khác

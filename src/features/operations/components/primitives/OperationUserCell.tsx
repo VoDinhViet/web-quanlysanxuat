@@ -1,7 +1,7 @@
 import { Gallery } from "@solar-icons/react"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { resolveFileUrl } from "@/lib/file-url"
+import { resolveThumbnailUrl } from "@/lib/file-url"
 import type { UserListItem } from "@/lib/types/user.type"
 
 type OperationUserCellProps = {
@@ -15,7 +15,7 @@ export function OperationUserCell({ user }: OperationUserCellProps) {
       <Avatar className="size-9">
         {user.avatar && (
           <AvatarImage
-            src={resolveFileUrl(user.avatar.url)}
+            src={resolveThumbnailUrl(user.avatar)}
             alt={user.fullName}
           />
         )}

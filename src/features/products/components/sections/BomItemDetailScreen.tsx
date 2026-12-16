@@ -18,6 +18,7 @@ import { useHasPermission } from "@/hooks/use-permissions"
 import { useAppForm } from "@/hooks/use-app-form"
 import { bomItemDetailTabSchema } from "@/features/products/schemas/bom-item-detail-search.schema"
 import { updateBomItemSchema } from "@/features/products/schemas/update-bom-item.schema"
+import { hasPendingUploads } from "@/lib/upload-file"
 import { cn } from "@/lib/utils"
 import type { UpdateBomItemSchema } from "@/features/products/schemas/update-bom-item.schema"
 import type { BomItem } from "@/lib/types/bom-item.type"
@@ -112,7 +113,7 @@ export function BomItemDetailScreen({
   }
 
   function handleSave() {
-    if (form.state.isSubmitting) return
+    if (form.state.isSubmitting || hasPendingUploads()) return
     void form.handleSubmit()
   }
 

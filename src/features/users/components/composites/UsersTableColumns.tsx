@@ -15,7 +15,7 @@ import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
 import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
 import { employeeStatusLabels } from "@/lib/types/user.type"
 import type { EmployeeStatus, UserListItem } from "@/lib/types/user.type"
-import { resolveFileUrl } from "@/lib/file-url"
+import { resolveThumbnailUrl } from "@/lib/file-url"
 
 const employeeStatusStyles: Record<EmployeeStatus, string> = {
   WORKING: "bg-success/15 text-success",
@@ -49,7 +49,7 @@ export const userColumns = userColumnHelper.columns([
           <Avatar className="size-9">
             {user.avatar && (
               <AvatarImage
-                src={resolveFileUrl(user.avatar.url)}
+                src={resolveThumbnailUrl(user.avatar)}
                 alt={user.fullName}
               />
             )}

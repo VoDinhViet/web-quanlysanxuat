@@ -12,7 +12,7 @@ const quantityFormatter = new Intl.NumberFormat("vi-VN")
 export type InventoryReceiptPickerItem = Pick<
   Supply,
   "id" | "code" | "name" | "unit" | "onHand"
-> & { image: Pick<FileResource, "url"> | null }
+> & { image: Pick<FileResource, "url" | "thumbnailUrl"> | null }
 
 const inventoryReceiptReturnPickerColumnHelper = createColumnHelper<
   typeof appTableFeatures,

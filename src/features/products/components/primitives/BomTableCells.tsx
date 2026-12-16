@@ -1,7 +1,6 @@
 import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
 import { Gallery } from "@solar-icons/react"
 
-import { resolveFileUrl } from "@/lib/file-url"
 import { bomItemTypeLabels } from "@/lib/types/bom-item.type"
 import { formatOperationSequence } from "@/lib/types/operation.type"
 import type { BomTree, TreeGuideType } from "@/features/products/utils/bom-tree"
@@ -80,7 +79,7 @@ export function BomCodeCell({ row }: { row: BomTree }) {
       {/* Ảnh đại diện */}
       <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/60 bg-muted/40">
         {row.image ? (
-          <ZoomableImage src={resolveFileUrl(row.image.url)} alt={row.name} />
+          <ZoomableImage image={row.image} alt={row.name} />
         ) : (
           <Gallery className="size-3.5 text-muted-foreground/50" />
         )}

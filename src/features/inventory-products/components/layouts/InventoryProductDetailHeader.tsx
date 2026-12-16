@@ -2,7 +2,7 @@ import { useState } from "react"
 import { AltArrowLeft, Box } from "@solar-icons/react"
 
 import { LinkButton } from "@/components/ui/button"
-import { resolveFileUrl } from "@/lib/file-url"
+import { resolveThumbnailUrl } from "@/lib/file-url"
 import type { Item } from "@/lib/types/item.type"
 import type { FileResource } from "@/lib/types/file.type"
 
@@ -79,7 +79,7 @@ function ItemHeaderThumbnail({ image, name }: ItemHeaderThumbnailProps) {
   return (
     <div className="size-11 shrink-0 overflow-hidden rounded-lg border border-border bg-muted/30">
       <img
-        src={resolveFileUrl(image.url)}
+        src={resolveThumbnailUrl(image)}
         alt={name}
         className="size-full object-cover"
         onError={() => setIsBroken(true)}

@@ -18,7 +18,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { resolveFileUrl } from "@/lib/file-url"
+import { resolveFileUrl, resolveThumbnailUrl } from "@/lib/file-url"
 import { cn } from "@/lib/utils"
 import type { FileFieldValue } from "@/lib/file-field.schema"
 
@@ -69,7 +69,7 @@ function DocTile({ mimetype }: { mimetype: string }) {
   )
 }
 
-function resolveExtension(fileName: string): string {
+export function resolveExtension(fileName: string): string {
   const dotIndex = fileName.lastIndexOf(".")
 
   return dotIndex === -1 ? "" : fileName.slice(dotIndex + 1).toUpperCase()
@@ -102,7 +102,7 @@ export function QcEvidenceThumbnail({
       <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted">
         {canPreview ? (
           <img
-            src={fileUrl}
+            src={resolveThumbnailUrl(file)}
             alt={file.originalName}
             className="size-full object-cover"
             onError={() => setIsBroken(true)}

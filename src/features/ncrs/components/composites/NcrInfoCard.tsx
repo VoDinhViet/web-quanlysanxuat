@@ -5,7 +5,6 @@ import type { ReactNode } from "react"
 
 import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
 import { NcrSectionCard } from "@/features/ncrs/components/layouts/NcrSectionCard"
-import { resolveFileUrl } from "@/lib/file-url"
 import { vnZone } from "@/lib/time"
 import { ncrOriginTypeLabels } from "@/lib/types/ncr.type"
 import type { NcrDetail } from "@/lib/types/ncr.type"
@@ -47,10 +46,7 @@ export function NcrInfoCard({ ncr }: NcrInfoCardProps) {
       <div className="flex flex-col gap-5 sm:flex-row">
         <div className="flex size-28 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/60 bg-muted/40">
           {item.image ? (
-            <ZoomableImage
-              src={resolveFileUrl(item.image.url)}
-              alt={item.name}
-            />
+            <ZoomableImage image={item.image} alt={item.name} />
           ) : (
             <Gallery className="size-8 text-muted-foreground/50" />
           )}

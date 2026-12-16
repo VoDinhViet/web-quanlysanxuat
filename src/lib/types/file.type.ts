@@ -59,6 +59,8 @@ export enum FileKind {
 export type FileResource = {
   id: string
   url: string
+  // A small preview of an image; `null` for other files and older images.
+  thumbnailUrl: string | null
   originalName: string
   mimetype: string
   size: number
@@ -70,8 +72,7 @@ export type FileResource = {
 // Mirrors UPLOAD_POLICIES on the backend. These only save a round trip — the
 // server re-checks by magic bytes, which the browser cannot replicate, so a
 // rejection can still come back from the API.
-// Every file type, images included, shares one cap. 95 rather than Cloudflare's 100MB request cap,
-// which also counts the multipart overhead.
+// 95 rather than Cloudflare's 100MB request cap, which also counts the multipart overhead.
 export const MAX_DOCUMENT_SIZE_MB = 95
 export const MAX_DOCUMENT_SIZE_BYTES = MAX_DOCUMENT_SIZE_MB * 1024 * 1024
 

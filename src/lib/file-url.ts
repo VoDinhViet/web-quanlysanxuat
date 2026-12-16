@@ -1,5 +1,11 @@
 import { API_BASE_URL } from "@/lib/constants"
 
+export type ImageFile = {
+  url: string
+  // Missing on images uploaded before thumbnails.
+  thumbnailUrl?: string | null
+}
+
 /**
  * The backend mints `FileResDto.url` host-relative (e.g. `/2026/07/20/<uuid>.png`, served
  * statically by `ServeStaticModule`), but the app and the API are different origins in
@@ -10,4 +16,9 @@ import { API_BASE_URL } from "@/lib/constants"
  */
 export function resolveFileUrl(url: string): string {
   return `${API_BASE_URL}${url}`
+}
+
+/** For lists and preview boxes; a click or a link still opens the original `url`. */
+export function resolveThumbnailUrl({ url, thumbnailUrl }: ImageFile): string {
+  return resolveFileUrl(thumbnailUrl ?? url)
 }

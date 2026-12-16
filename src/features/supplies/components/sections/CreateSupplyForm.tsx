@@ -18,6 +18,7 @@ import {
 } from "@/features/supplies/schemas/create-supply.schema"
 import { createSupply } from "@/features/supplies/api/server-functions/create-supply.api"
 import type { CreateSupplySchema } from "@/features/supplies/schemas/create-supply.schema"
+import { hasPendingUploads } from "@/lib/upload-file"
 
 export function CreateSupplyForm() {
   const navigate = useNavigate({ from: "/manage/supplies/create/" })
@@ -116,6 +117,8 @@ export function CreateSupplyForm() {
               variant="outline"
               disabled={isPending}
               onClick={() => {
+                // A file still uploading would be missing from the draft.
+                if (hasPendingUploads()) return
                 saveDraft(form.state.values)
                 toast.success("Đã lưu nháp")
               }}

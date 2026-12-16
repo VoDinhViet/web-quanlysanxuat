@@ -16,6 +16,7 @@ import {
 } from "@/features/products/schemas/create-product.schema"
 import { createItem } from "@/features/products/api/server-functions/create-item.api"
 import type { CreateProductSchema } from "@/features/products/schemas/create-product.schema"
+import { hasPendingUploads } from "@/lib/upload-file"
 
 export function CreateProductForm() {
   const navigate = useNavigate({ from: "/manage/products/create/" })
@@ -102,6 +103,8 @@ export function CreateProductForm() {
               variant="outline"
               disabled={isPending}
               onClick={() => {
+                // A file still uploading would be missing from the draft.
+                if (hasPendingUploads()) return
                 saveDraft(form.state.values)
                 toast.success("Đã lưu nháp")
               }}

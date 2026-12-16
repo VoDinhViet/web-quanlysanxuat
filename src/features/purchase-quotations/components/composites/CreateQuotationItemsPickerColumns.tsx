@@ -6,7 +6,6 @@ import { format, parseISO } from "date-fns"
 import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
 import { Checkbox } from "@/components/ui/checkbox"
 import { PurchaseLedgerStatusBadge } from "@/components/shared/primitives/PurchaseLedgerStatusBadge"
-import { resolveFileUrl } from "@/lib/file-url"
 import { vnZone } from "@/lib/time"
 import { PurchaseLedgerStatus } from "@/lib/types/purchase-ledger.type"
 import { cn } from "@/lib/utils"
@@ -84,7 +83,7 @@ export function buildQuotationItemsPickerColumns({
         return (
           <div className="mx-auto flex size-10 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40">
             {image ? (
-              <ZoomableImage src={resolveFileUrl(image.url)} alt={item.name} />
+              <ZoomableImage image={image} alt={item.name} />
             ) : (
               <Gallery className="size-4 text-muted-foreground/50" />
             )}

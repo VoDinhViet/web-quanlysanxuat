@@ -6,7 +6,6 @@ import { Gallery } from "@solar-icons/react"
 
 import { Badge } from "@/components/ui/badge"
 import { lineAmountFormatter } from "@/lib/currency"
-import { resolveFileUrl } from "@/lib/file-url"
 import { orderItemStatusLabels, OrderItemStatus } from "@/lib/types/order.type"
 import type { OrderItem } from "@/lib/types/order.type"
 import { cn } from "@/lib/utils"
@@ -38,7 +37,7 @@ export const orderDetailItemColumns = col.columns([
         <div className="flex min-w-0 items-center gap-3 py-1">
           <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40">
             {image ? (
-              <ZoomableImage src={resolveFileUrl(image.url)} alt={item.name} />
+              <ZoomableImage image={image} alt={item.name} />
             ) : (
               <Gallery className="size-4 text-muted-foreground/50" />
             )}

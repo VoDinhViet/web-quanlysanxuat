@@ -4,7 +4,6 @@ import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
 import { Gallery } from "@solar-icons/react"
 
 import { Checkbox } from "@/components/ui/checkbox"
-import { resolveFileUrl } from "@/lib/file-url"
 import type { FileResource } from "@/lib/types/file.type"
 import type { UnitRef } from "@/lib/types/unit.type"
 
@@ -79,7 +78,7 @@ export function buildSupplyPickerColumns({
           <div className="flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/60 bg-muted/40">
             {row.original.image ? (
               <ZoomableImage
-                src={resolveFileUrl(row.original.image.url)}
+                image={row.original.image}
                 alt={row.original.name}
               />
             ) : (

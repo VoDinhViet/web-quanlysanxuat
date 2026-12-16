@@ -1,3 +1,4 @@
+import type { FileResource } from "@/lib/types/file.type"
 import type { ItemCategoryRef } from "@/lib/types/item-category.type"
 import type { SupplierRef } from "@/lib/types/supplier.type"
 import type { UnitRef } from "@/lib/types/unit.type"
@@ -41,7 +42,7 @@ export type SupplyInventoryItem = {
   unit: UnitRef
   supplier: SupplierRef | null
   itemCategory: ItemCategoryRef | null
-  image: { url: string } | null
+  image: Pick<FileResource, "url" | "thumbnailUrl"> | null
   /** Tồn thực tế: Σ nhập − Σ xuất trên các phiếu chưa xoá */
   onHand: number
   /** Đã giữ — Σ SL các phiếu lãnh vật tư đang APPROVED */

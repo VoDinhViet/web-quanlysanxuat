@@ -13,6 +13,8 @@ import { FileKind, UploadType } from "@/lib/types/file.type"
 export const fileFieldSchema = z.object({
   id: z.uuid(),
   url: z.string(),
+  // Optional as well: a form draft saved before thumbnails lacks the key.
+  thumbnailUrl: z.string().nullish(),
   originalName: z.string(),
   mimetype: z.string(),
   size: z.number(),

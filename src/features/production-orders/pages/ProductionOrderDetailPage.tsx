@@ -121,7 +121,10 @@ export function ProductionOrderDetailPage() {
           />
         </section>
 
-        <ProductionOrderSignedFileCard production={production} />
+        <ProductionOrderSignedFileCard
+          key={production.id}
+          production={production}
+        />
 
         <ProductionOrderLogsCard
           logs={logsQuery.data?.data ?? []}

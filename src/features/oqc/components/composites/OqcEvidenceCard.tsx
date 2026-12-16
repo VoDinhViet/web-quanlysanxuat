@@ -1,10 +1,9 @@
 import { useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation } from "@tanstack/react-query"
 import { useDropzone } from "react-dropzone"
 import { Documents } from "@solar-icons/react"
-import { Loader2, Paperclip } from "lucide-react"
+import { Paperclip } from "lucide-react"
 
+import { FileUploadProgress } from "@/components/shared/composites/FileUploadProgress"
 import {
   QcEvidenceThumbnail,
   resolveDropRejectionMessage,
@@ -20,7 +19,7 @@ import {
   MAX_DOCUMENT_SIZE_BYTES,
   UploadType,
 } from "@/lib/types/file.type"
-import { uploadFile } from "@/lib/upload-file"
+import { useFileUploads } from "@/hooks/use-file-uploads"
 import { usePasteToDropzone } from "@/hooks/use-paste-to-dropzone"
 import { cn } from "@/lib/utils"
 
@@ -52,20 +51,10 @@ export const OqcEvidenceCard = withForm({
     disabled,
   }) {
     const [clientError, setClientError] = useState<string | null>(null)
-    const uploadFileFn = useServerFn(uploadFile)
-
-    const {
-      mutateAsync: upload,
-      error,
-      isPending,
-    } = useMutation({
-      mutationFn: (file: File) => {
-        const formData = new FormData()
-        formData.append("file", file)
-        formData.append("type", uploadType)
-        return uploadFileFn({ data: formData })
-      },
-    })
+    const { uploads, upload, retry, cancel } = useFileUploads(
+      uploadType,
+      (uploaded) => form.setFieldValue(name, (prev) => [...prev, ...uploaded])
+    )
 
     const { getRootProps, getInputProps, isDragActive, rootRef, inputRef } =
       useDropzone({
@@ -73,31 +62,13 @@ export const OqcEvidenceCard = withForm({
         maxSize: MAX_DOCUMENT_SIZE_BYTES,
         multiple: true,
         disabled,
-        onDropAccepted: async (files) => {
+        onDropAccepted: (files) => {
           setClientError(null)
-          const results = await Promise.allSettled(
-            files.map((file) => upload(file))
-          )
-          const uploaded = results
-            .filter((result) => result.status === "fulfilled")
-            .map((result) => result.value)
-
-          if (uploaded.length > 0) {
-            form.setFieldValue(name, (prev) => [...prev, ...uploaded])
-          }
-
-          const failedCount = results.length - uploaded.length
-          if (failedCount > 0) {
-            setClientError(
-              `${failedCount} file tải lên thất bại. Vui lòng thử lại.`
-            )
-          }
+          upload(files)
         },
         onDropRejected: (rejections) =>
           setClientError(resolveDropRejectionMessage(rejections)),
       })
-
-    const errorMessage = clientError ?? error?.message
 
     const { isPasteTarget } = usePasteToDropzone({
       rootRef,
@@ -146,17 +117,11 @@ export const OqcEvidenceCard = withForm({
                       </p>
                     )}
                   </div>
-
-                  {isPending && (
-                    <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-background/70">
-                      <Loader2 className="size-6 animate-spin text-muted-foreground" />
-                    </div>
-                  )}
                 </div>
               </div>
 
-              {errorMessage && (
-                <p className="text-xs text-destructive">{errorMessage}</p>
+              {clientError && (
+                <p className="text-xs text-destructive">{clientError}</p>
               )}
 
               {field.state.value.length > 0 && (
@@ -175,6 +140,12 @@ export const OqcEvidenceCard = withForm({
                   ))}
                 </ul>
               )}
+
+              <FileUploadProgress
+                uploads={uploads}
+                onRetry={retry}
+                onCancel={cancel}
+              />
             </div>
           )}
         </form.Field>

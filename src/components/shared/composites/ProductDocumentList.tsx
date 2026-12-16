@@ -47,7 +47,7 @@ export function ProductDocumentList({
           >
             <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/60 bg-muted/50 text-muted-foreground">
               {isImage ? (
-                <ZoomableImage src={fileUrl} alt={file.originalName} />
+                <ZoomableImage image={file} alt={file.originalName} />
               ) : (
                 <DocumentIcon
                   className="size-4"

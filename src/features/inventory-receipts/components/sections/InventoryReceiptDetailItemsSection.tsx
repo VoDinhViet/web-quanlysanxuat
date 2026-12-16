@@ -21,7 +21,6 @@ import type {
 import { ReceiptStockKind } from "@/lib/types/inventory-receipt.type"
 import { vndFormatter } from "@/lib/currency"
 import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { resolveFileUrl } from "@/lib/file-url"
 import { cn } from "@/lib/utils"
 
 const col = createColumnHelper<
@@ -61,7 +60,7 @@ function buildInventoryReceiptDetailItemColumns({
         return (
           <div className="mx-auto flex size-10 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40">
             {image ? (
-              <ZoomableImage src={resolveFileUrl(image.url)} alt={name} />
+              <ZoomableImage image={image} alt={name} />
             ) : (
               <Gallery className="size-4 text-muted-foreground/50" />
             )}

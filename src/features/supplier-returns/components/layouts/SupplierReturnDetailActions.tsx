@@ -22,6 +22,7 @@ import { InventoryDocumentStatus } from "@/lib/types/supplier-return.type"
 import type { FileFieldValue } from "@/lib/file-field.schema"
 import { UploadType } from "@/lib/types/file.type"
 import type { SupplierReturnDetail } from "@/lib/types/supplier-return.type"
+import { hasPendingUploads } from "@/lib/upload-file"
 
 type SupplierReturnDetailActionsProps = {
   supplierReturn: SupplierReturnDetail
@@ -58,7 +59,7 @@ export function SupplierReturnDetailActions({
 
   const closeConfirm = (open: boolean) => {
     // Closing mid-upload would drop the file into a form that was already reset.
-    if (!open && isUploading) return
+    if (!open && hasPendingUploads()) return
     setConfirmOpen(open)
     if (!open) {
       postMutation.reset()

@@ -1,18 +1,18 @@
 import { useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation } from "@tanstack/react-query"
 import { Image } from "@unpic/react"
-import { Camera, Loader2 } from "lucide-react"
+import { Camera } from "lucide-react"
 import { Gallery } from "@solar-icons/react"
 import { ErrorCode, useDropzone } from "react-dropzone"
 
-import { resolveFileUrl } from "@/lib/file-url"
+import { ImageUploadPreview } from "@/components/shared/composites/FileUploadProgress"
+import { resolveThumbnailUrl } from "@/lib/file-url"
 import {
   ACCEPTED_IMAGE_TYPES,
-  MAX_DOCUMENT_SIZE_MB,
   MAX_DOCUMENT_SIZE_BYTES,
+  MAX_DOCUMENT_SIZE_MB,
+  UploadType,
 } from "@/lib/types/file.type"
-import { uploadFile } from "@/lib/upload-file"
+import { useFileUploads } from "@/hooks/use-file-uploads"
 import type { FileFieldValue } from "@/lib/file-field.schema"
 import { usePasteToDropzone } from "@/hooks/use-paste-to-dropzone"
 import { cn } from "@/lib/utils"
@@ -45,21 +45,10 @@ export function ImageUploader({
   disabled,
 }: ImageUploaderProps) {
   const [clientError, setClientError] = useState<string | null>(null)
-  const uploadAvatarFn = useServerFn(uploadFile)
-
-  const {
-    mutate: upload,
-    error,
-    isPending,
-  } = useMutation({
-    mutationFn: (file: File) => {
-      const formData = new FormData()
-      formData.append("file", file)
-      formData.append("type", "USER_AVATAR")
-      return uploadAvatarFn({ data: formData })
-    },
-    onSuccess: (result) => onChange(result),
-  })
+  const { uploads, upload, retry, cancel } = useFileUploads(
+    UploadType.USER_AVATAR,
+    ([file]) => onChange(file)
+  )
 
   const { getRootProps, getInputProps, isDragActive, rootRef, inputRef } =
     useDropzone({
@@ -67,17 +56,18 @@ export function ImageUploader({
       maxSize: MAX_DOCUMENT_SIZE_BYTES,
       multiple: false,
       disabled,
-      onDropAccepted: ([file]) => {
+      onDropAccepted: (files) => {
         setClientError(null)
-        upload(file)
+        // One image per field: a new pick replaces the one still uploading.
+        uploads.forEach(cancel)
+        upload(files)
       },
       onDropRejected: (rejections) =>
         setClientError(resolveDropRejectionMessage(rejections)),
     })
 
-  const errorMessage = clientError ?? error?.message ?? null
-
   usePasteToDropzone({ rootRef, inputRef, disabled })
+  const uploading = uploads.at(-1)
 
   return (
     <div className="flex flex-col items-center gap-3 text-center">
@@ -85,50 +75,52 @@ export function ImageUploader({
         Ảnh đại diện
       </span>
 
-      <div
-        {...getRootProps({
-          role: "button",
-          "aria-label": "Tải ảnh đại diện lên",
-          className: cn(
-            "relative rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            disabled && "pointer-events-none opacity-50"
-          ),
-        })}
+      <ImageUploadPreview
+        upload={uploading}
+        onRetry={retry}
+        onCancel={cancel}
+        overlayClassName="rounded-full"
       >
-        <input {...getInputProps()} />
-
         <div
-          className={cn(
-            "flex size-32 items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-input bg-muted/40 transition-colors",
-            isDragActive && "border-primary bg-primary/5"
-          )}
+          {...getRootProps({
+            role: "button",
+            "aria-label": "Tải ảnh đại diện lên",
+            className: cn(
+              "relative rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              disabled && "pointer-events-none opacity-50"
+            ),
+          })}
         >
-          {value?.url ? (
-            <Image
-              src={resolveFileUrl(value.url)}
-              alt="Ảnh đại diện"
-              layout="fullWidth"
-              objectFit="cover"
-              className="size-full"
-            />
-          ) : (
-            <Gallery className="size-10 text-muted-foreground" />
-          )}
+          <input {...getInputProps()} />
 
-          {isPending && (
-            <div className="absolute inset-0 flex items-center justify-center rounded-full bg-background/70">
-              <Loader2 className="size-6 animate-spin text-muted-foreground" />
-            </div>
-          )}
+          <div
+            className={cn(
+              "flex size-32 items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-input bg-muted/40 transition-colors",
+              isDragActive && "border-primary bg-primary/5",
+              value?.url && "border-0"
+            )}
+          >
+            {value?.url ? (
+              <Image
+                src={resolveThumbnailUrl(value)}
+                alt="Ảnh đại diện"
+                layout="fullWidth"
+                objectFit="cover"
+                className="size-full"
+              />
+            ) : (
+              <Gallery className="size-10 text-muted-foreground" />
+            )}
+          </div>
+
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-0 bottom-0 z-10 flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md ring-2 ring-background"
+          >
+            <Camera className="size-4" />
+          </span>
         </div>
-
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 bottom-0 flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md ring-2 ring-background"
-        >
-          <Camera className="size-4" />
-        </span>
-      </div>
+      </ImageUploadPreview>
 
       <p className="text-xs text-muted-foreground">
         Kéo thả, dán hoặc bấm{" "}
@@ -136,8 +128,8 @@ export function ImageUploader({
         GIF · tối đa {MAX_DOCUMENT_SIZE_MB}MB
       </p>
 
-      {errorMessage && (
-        <p className="max-w-40 text-xs text-destructive">{errorMessage}</p>
+      {clientError && (
+        <p className="max-w-40 text-xs text-destructive">{clientError}</p>
       )}
     </div>
   )

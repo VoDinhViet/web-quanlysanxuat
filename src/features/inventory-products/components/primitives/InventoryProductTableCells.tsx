@@ -8,7 +8,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { resolveFileUrl } from "@/lib/file-url"
 import type { ProductInventoryItem } from "@/lib/types/inventory-product.type"
 import { cn } from "@/lib/utils"
 
@@ -19,12 +18,10 @@ export function ProductImageCell({
 }: {
   product: ProductInventoryItem
 }) {
-  const imageUrl = product.image ? resolveFileUrl(product.image.url) : null
-
   return (
     <div className="flex size-9 items-center justify-center overflow-hidden rounded-md border border-border bg-muted/40">
-      {imageUrl ? (
-        <ZoomableImage src={imageUrl} alt={product.name} />
+      {product.image ? (
+        <ZoomableImage image={product.image} alt={product.name} />
       ) : (
         <Gallery className="size-5 text-muted-foreground/70" />
       )}

@@ -15,7 +15,7 @@ import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
 import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
 import { DeleteSupplierDialog } from "@/features/suppliers/components/composites/DeleteSupplierDialog"
 import { supplierStatusLabels, SupplierStatus } from "@/lib/types/supplier.type"
-import { resolveFileUrl } from "@/lib/file-url"
+import { resolveThumbnailUrl } from "@/lib/file-url"
 import type { Supplier } from "@/lib/types/supplier.type"
 
 const statusStyles: Record<SupplierStatus, string> = {
@@ -51,7 +51,7 @@ export const supplierColumns = supplierColumnHelper.columns([
         <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40">
           {supplier.logo ? (
             <Image
-              src={resolveFileUrl(supplier.logo.url)}
+              src={resolveThumbnailUrl(supplier.logo)}
               alt={supplier.name}
               layout="fullWidth"
               objectFit="cover"

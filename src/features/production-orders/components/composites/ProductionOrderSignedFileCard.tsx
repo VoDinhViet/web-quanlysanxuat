@@ -18,6 +18,7 @@ import {
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
+import { FileUploadProgress } from "@/components/shared/composites/FileUploadProgress"
 import {
   Tooltip,
   TooltipContent,
@@ -32,7 +33,7 @@ import {
   MAX_DOCUMENT_SIZE_MB,
   UploadType,
 } from "@/lib/types/file.type"
-import { uploadFile } from "@/lib/upload-file"
+import { useFileUploads } from "@/hooks/use-file-uploads"
 import { cn } from "@/lib/utils"
 import type { ProductionOrderDetail } from "@/lib/types/production-order.type"
 import type { FileRejection } from "react-dropzone"
@@ -68,32 +69,29 @@ export function ProductionOrderSignedFileCard({
   production,
 }: ProductionOrderSignedFileCardProps) {
   const queryClient = useQueryClient()
-  const uploadFileFn = useServerFn(uploadFile)
   const updateSignedFileFn = useServerFn(updateProductionOrderSignedFile)
   const [isDeleting, setIsDeleting] = useState(false)
 
-  const { mutateAsync: saveSignedFile, isPending: isUploading } = useMutation({
-    mutationFn: async (file: File) => {
-      // 1. Upload file to static registry
-      const body = new FormData()
-      body.append("file", file)
-      body.append("type", UploadType.PRODUCTION_ORDER_SIGNED_DOCUMENT)
-      const uploadedFile = await uploadFileFn({ data: body })
-
-      // 2. Link file with production order
-      return updateSignedFileFn({
-        data: {
-          productionOrderId: production.id,
-          signedFileId: uploadedFile.id,
-        },
-      })
-    },
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["production-orders"] })
-      toast.success("Đã tải lên và lưu file LSX đã ký thành công")
-    },
+  const { mutate: linkSignedFile, isPending: isLinking } = useMutation({
+    mutationFn: (signedFileId: string) =>
+      updateSignedFileFn({
+        data: { productionOrderId: production.id, signedFileId },
+      }),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: ["production-orders"] }),
     onError: (error) => toast.error(error.message),
   })
+
+  const {
+    uploads,
+    isUploading: isSending,
+    upload,
+    retry,
+    cancel,
+  } = useFileUploads(UploadType.PRODUCTION_ORDER_SIGNED_DOCUMENT, ([file]) =>
+    linkSignedFile(file.id)
+  )
+  const isUploading = isSending || isLinking
 
   const { mutateAsync: removeSignedFile, isPending: isRemoving } = useMutation({
     mutationFn: async () => {
@@ -123,12 +121,7 @@ export function ProductionOrderSignedFileCard({
     multiple: false,
     disabled: isBusy,
     noClick: Boolean(production.signedFile), // If file exists, click on dropzone doesn't trigger; user uses buttons
-    onDropAccepted: async (files) => {
-      const file = files.at(0)
-      if (file) {
-        await saveSignedFile(file)
-      }
-    },
+    onDropAccepted: (files) => upload(files),
     onDropRejected: (rejections) => {
       toast.error(resolveDropRejectionMessage(rejections))
     },
@@ -369,6 +362,13 @@ export function ProductionOrderSignedFileCard({
             </div>
           </PermissionGate>
         )}
+
+        <FileUploadProgress
+          uploads={uploads}
+          onRetry={retry}
+          onCancel={cancel}
+          compact
+        />
       </div>
     </section>
   )

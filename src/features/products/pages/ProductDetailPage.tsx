@@ -21,6 +21,7 @@ import { productDetailTabSchema } from "@/features/products/schemas/product-deta
 import { updateItem } from "@/features/products/api/server-functions/update-item.api"
 import { itemQueryOptions } from "@/features/products/api/options"
 import { useAppForm } from "@/hooks/use-app-form"
+import { hasPendingUploads } from "@/lib/upload-file"
 import { buildSelectOption, cn } from "@/lib/utils"
 import type { UpdateProductSchema } from "@/features/products/schemas/update-product.schema"
 import type { Item } from "@/lib/types/item.type"
@@ -102,7 +103,7 @@ export function ProductDetailPage() {
               activeTab={tab}
               isSaving={isPending}
               onSave={() => {
-                if (form.state.isSubmitting) return
+                if (form.state.isSubmitting || hasPendingUploads()) return
                 void form.handleSubmit()
               }}
             />

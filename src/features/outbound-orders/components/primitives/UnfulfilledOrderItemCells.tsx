@@ -1,7 +1,6 @@
 import { Gallery } from "@solar-icons/react"
 
 import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { resolveFileUrl } from "@/lib/file-url"
 import { cn } from "@/lib/utils"
 import type { FileResource } from "@/lib/types/file.type"
 
@@ -19,7 +18,7 @@ export function UnfulfilledItemImageCell({
   return (
     <div className="mx-auto flex size-10 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40">
       {image ? (
-        <ZoomableImage src={resolveFileUrl(image.url)} alt={name} />
+        <ZoomableImage image={image} alt={name} />
       ) : (
         <Gallery className="size-4 text-muted-foreground/50" />
       )}

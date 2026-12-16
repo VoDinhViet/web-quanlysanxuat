@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { useMutation } from "@tanstack/react-query"
 import { Paperclip } from "lucide-react"
 import { toast } from "sonner"
@@ -42,19 +42,29 @@ export function DocumentFilesCard({
 
   const mutation = useMutation({
     mutationFn: onSave,
-    onSuccess: () => toast.success("Đã lưu file đính kèm"),
+    // One save at a time, in order: each one sends the whole list.
+    scope: { id: useId() },
     onError: (error) => toast.error(error.message),
   })
+
+  // The list as last sent. Retried uploads settle one by one, each possibly before the
+  // previous save is refetched, so appending to `files` would drop the earlier one.
+  const sentFilesRef = useRef<FileFieldValue[]>(files)
+  useEffect(() => {
+    if (!mutation.isPending) sentFilesRef.current = files
+  }, [files, mutation.isPending])
 
   const handleChange = (
     next: FileFieldValue[] | ((prev: FileFieldValue[]) => FileFieldValue[])
   ) => {
-    const nextFiles = typeof next === "function" ? next(files) : next
+    const nextFiles =
+      typeof next === "function" ? next(sentFilesRef.current) : next
 
     if (nextFiles.length > MAX_DOCUMENT_FILES) {
       toast.error(`Mỗi phiếu đính kèm tối đa ${MAX_DOCUMENT_FILES} file.`)
       return
     }
+    sentFilesRef.current = nextFiles
     mutation.mutate(nextFiles.map((file) => file.id))
   }
 

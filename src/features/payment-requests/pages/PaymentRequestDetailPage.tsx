@@ -159,7 +159,10 @@ export function PaymentRequestDetailPage() {
                 onRevert={handleRevert}
               />
             </Surface>
-            <PaymentRequestFilesCard paymentRequest={effectivePaymentRequest} />
+            <PaymentRequestFilesCard
+              key={effectivePaymentRequest.id}
+              paymentRequest={effectivePaymentRequest}
+            />
             <PaymentRequestLogsCard paymentRequestId={paymentRequest.id} />
           </div>
 

@@ -11,7 +11,7 @@ import { Button, LinkButton } from "@/components/ui/button"
 import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
 import { BomItemDetailTabs } from "@/features/products/components/layouts/BomItemDetailTabs"
 import { useBrokenImage } from "@/features/products/hooks/use-broken-image"
-import { resolveFileUrl } from "@/lib/file-url"
+import { resolveThumbnailUrl } from "@/lib/file-url"
 import { bomItemTypeLabels } from "@/lib/types/bom-item.type"
 import type { BomItemDetailTab } from "@/features/products/schemas/bom-item-detail-search.schema"
 import type { BomItem, BomItemType } from "@/lib/types/bom-item.type"
@@ -175,7 +175,7 @@ function BomItemHeaderThumbnail({ image, name }: BomItemHeaderThumbnailProps) {
   return (
     <div className="size-11 shrink-0 overflow-hidden rounded-lg border border-border bg-muted/30">
       <img
-        src={resolveFileUrl(image.url)}
+        src={resolveThumbnailUrl(image)}
         alt={name}
         className="size-full object-cover"
         onError={markBroken}

@@ -3,7 +3,6 @@ import type { appTableFeatures } from "@/lib/table-features"
 import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
 import { Gallery } from "@solar-icons/react"
 
-import { resolveFileUrl } from "@/lib/file-url"
 import type { ItemIssue } from "@/lib/types/item.type"
 
 const quantityFormatter = new Intl.NumberFormat("vi-VN")
@@ -26,17 +25,14 @@ export const itemIssueColumns = col.columns([
     meta: { headerClassName: "min-w-64" },
     cell: ({ row }) => {
       const supply = row.original
-      const imageUrl = supply.image
-        ? typeof supply.image === "string"
-          ? resolveFileUrl(supply.image)
-          : resolveFileUrl(supply.image.url)
-        : null
+      const image =
+        typeof supply.image === "string" ? { url: supply.image } : supply.image
 
       return (
         <div className="flex min-w-0 items-center gap-3 py-1">
           <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40">
-            {imageUrl ? (
-              <ZoomableImage src={imageUrl} alt={supply.name} />
+            {image ? (
+              <ZoomableImage image={image} alt={supply.name} />
             ) : (
               <Gallery className="size-4 text-muted-foreground/50" />
             )}

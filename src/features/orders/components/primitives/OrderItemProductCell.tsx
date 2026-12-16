@@ -1,7 +1,6 @@
 import { Gallery } from "@solar-icons/react"
 
 import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { resolveFileUrl } from "@/lib/file-url"
 
 type OrderItemProductCellProps = {
   name: string
@@ -18,7 +17,7 @@ export function OrderItemProductCell({
     <div className="flex min-w-0 items-center gap-3 py-1">
       <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40">
         {imageUrl ? (
-          <ZoomableImage src={resolveFileUrl(imageUrl)} alt={name} />
+          <ZoomableImage image={{ url: imageUrl }} alt={name} />
         ) : (
           <Gallery className="size-4 text-muted-foreground/50" />
         )}

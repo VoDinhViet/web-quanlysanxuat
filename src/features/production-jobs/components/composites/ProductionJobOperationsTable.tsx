@@ -39,7 +39,6 @@ import type {
   ProductionJobStatus,
 } from "@/lib/types/production-job.type"
 import { OperationType } from "@/lib/types/operation.type"
-import { resolveFileUrl } from "@/lib/file-url"
 import type { OutsourceableOperation } from "@/lib/types/outsourcing-order.type"
 import { cn } from "@/lib/utils"
 
@@ -284,10 +283,7 @@ export function BomItemHeaderRow({
         <div className="flex items-center gap-2.5">
           <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border text-muted-foreground">
             {bomItem.image ? (
-              <ZoomableImage
-                src={resolveFileUrl(bomItem.image.url)}
-                alt={bomItem.name}
-              />
+              <ZoomableImage image={bomItem.image} alt={bomItem.name} />
             ) : (
               <Package className="size-4" />
             )}

@@ -9,7 +9,7 @@ import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
 import { DeleteProductDialog } from "@/features/products/components/composites/DeleteProductDialog"
 import { ProductStatusBadge } from "@/features/products/components/primitives/ProductBadges"
 import { ProductDetailTabs } from "@/features/products/components/layouts/ProductDetailTabs"
-import { resolveFileUrl } from "@/lib/file-url"
+import { resolveThumbnailUrl } from "@/lib/file-url"
 import type { ProductDetailTab } from "@/features/products/schemas/product-detail-search.schema"
 import { vnZone } from "@/lib/time"
 import type { Item } from "@/lib/types/item.type"
@@ -172,7 +172,7 @@ function ProductHeaderThumbnail({ image, name }: ProductHeaderThumbnailProps) {
   return (
     <div className="size-11 shrink-0 overflow-hidden rounded-lg border border-border bg-muted/30">
       <img
-        src={resolveFileUrl(image.url)}
+        src={resolveThumbnailUrl(image)}
         alt={name}
         className="size-full object-cover"
         onError={() => setIsBroken(true)}

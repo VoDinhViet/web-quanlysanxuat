@@ -12,7 +12,6 @@ import { RowActions } from "@/components/shared/primitives/RowActions"
 import { DeleteProductionJobIssueDialog } from "@/features/production-jobs/components/composites/DeleteProductionJobIssueDialog"
 import { ProductionJobIssueQuantityCell } from "@/features/production-jobs/components/composites/ProductionJobIssueQuantityCell"
 import type { ProductionJobIssue } from "@/lib/types/production-job.type"
-import { resolveFileUrl } from "@/lib/file-url"
 import { cn } from "@/lib/utils"
 
 const quantityFormatter = new Intl.NumberFormat("vi-VN")
@@ -51,7 +50,7 @@ export function buildProductionJobBomColumns({
         <div className="flex size-9 items-center justify-center overflow-hidden rounded-md border border-border/60 bg-muted/40">
           {row.original.image ? (
             <ZoomableImage
-              src={resolveFileUrl(row.original.image.url)}
+              image={row.original.image}
               alt={row.original.item.name}
             />
           ) : (

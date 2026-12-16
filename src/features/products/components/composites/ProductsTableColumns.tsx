@@ -15,7 +15,6 @@ import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
 import { CopyProductDialog } from "@/features/products/components/composites/CopyProductDialog"
 import { DeleteProductDialog } from "@/features/products/components/composites/DeleteProductDialog"
 import { ProductStatusBadge } from "@/features/products/components/primitives/ProductBadges"
-import { resolveFileUrl } from "@/lib/file-url"
 import { vnZone } from "@/lib/time"
 import type { Item } from "@/lib/types/item.type"
 
@@ -44,10 +43,7 @@ export const productColumns = productColumnHelper.columns([
         <div className="flex min-w-0 items-center gap-3 py-1">
           <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40">
             {product.image ? (
-              <ZoomableImage
-                src={resolveFileUrl(product.image.url)}
-                alt={product.name}
-              />
+              <ZoomableImage image={product.image} alt={product.name} />
             ) : (
               <Gallery className="size-4 text-muted-foreground/50" />
             )}

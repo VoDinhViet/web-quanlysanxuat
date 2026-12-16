@@ -4,7 +4,7 @@ import type { ReactNode } from "react"
 
 import { LinkButton } from "@/components/ui/button"
 import { itemQueryOptions } from "@/features/products/api"
-import { resolveFileUrl } from "@/lib/file-url"
+import { resolveFileUrl, resolveThumbnailUrl } from "@/lib/file-url"
 import type { OqcDetail } from "@/lib/types/oqc.type"
 import type { FileResource } from "@/lib/types/file.type"
 
@@ -104,7 +104,11 @@ function ItemImagePreview({ image, name }: ItemImagePreviewProps) {
       rel="noreferrer"
       className="block size-14 shrink-0 overflow-hidden rounded-lg border border-border bg-muted/30"
     >
-      <img src={imageUrl} alt={name} className="size-full object-cover" />
+      <img
+        src={resolveThumbnailUrl(image)}
+        alt={name}
+        className="size-full object-cover"
+      />
     </a>
   )
 }

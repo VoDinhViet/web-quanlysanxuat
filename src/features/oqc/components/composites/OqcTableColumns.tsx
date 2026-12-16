@@ -10,7 +10,6 @@ import {
   OqcStatusBadge,
 } from "@/features/oqc/components/primitives/OqcBadges"
 import { OqcActionsCell } from "@/features/oqc/components/primitives/OqcTableCells"
-import { resolveFileUrl } from "@/lib/file-url"
 import { vnZone } from "@/lib/time"
 import type { Oqc } from "@/lib/types/oqc.type"
 import { formatNcrJobMarker } from "@/lib/types/ncr.type"
@@ -54,12 +53,10 @@ export const oqcColumns = oqcColumnHelper.columns([
         )
       }
 
-      const imageUrl = resolveFileUrl(image.url)
-
       return (
         <div className="group mx-auto flex size-10 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40 transition hover:border-border">
           <ZoomableImage
-            src={imageUrl}
+            image={image}
             alt={row.original.bomItem.name}
             className="transition group-hover:scale-105"
           />

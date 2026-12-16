@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { LinkButton } from "@/components/ui/button"
-import { resolveFileUrl } from "@/lib/file-url"
 import {
   ProductionJobStatus,
   productionJobStatusLabels,
@@ -38,11 +37,7 @@ export function ProductionExecutionImageCell({
       )}
     >
       {image ? (
-        <ZoomableImage
-          src={resolveFileUrl(image.url)}
-          alt="Ảnh sản phẩm"
-          fit={fit}
-        />
+        <ZoomableImage image={image} alt="Ảnh sản phẩm" fit={fit} />
       ) : (
         <Gallery className="size-4 text-muted-foreground/50" />
       )}

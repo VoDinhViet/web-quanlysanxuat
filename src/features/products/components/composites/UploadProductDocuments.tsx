@@ -1,10 +1,9 @@
 import { useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation } from "@tanstack/react-query"
 import prettyBytes from "pretty-bytes"
 import { ErrorCode, useDropzone } from "react-dropzone"
-import { AlertCircle, ExternalLink, Loader2, Upload, X } from "lucide-react"
+import { AlertCircle, ExternalLink, Upload, X } from "lucide-react"
 
+import { FileUploadProgress } from "@/components/shared/composites/FileUploadProgress"
 import { Button } from "@/components/ui/button"
 import {
   Tooltip,
@@ -19,7 +18,7 @@ import {
   MAX_DOCUMENT_SIZE_MB,
   UploadType,
 } from "@/lib/types/file.type"
-import { uploadFile } from "@/lib/upload-file"
+import { useFileUploads } from "@/hooks/use-file-uploads"
 import { cn } from "@/lib/utils"
 import type { FileFieldValue } from "@/lib/file-field.schema"
 import type { FileRejection } from "react-dropzone"
@@ -60,43 +59,19 @@ export function UploadProductDocuments({
   className,
 }: UploadProductDocumentsProps) {
   const [clientError, setClientError] = useState<string | null>(null)
-  const uploadFileFn = useServerFn(uploadFile)
-
-  const {
-    mutateAsync: upload,
-    error,
-    isPending,
-  } = useMutation({
-    mutationFn: (file: File) => {
-      const formData = new FormData()
-      formData.append("file", file)
-      formData.append("type", UploadType.ITEM_DOCUMENT)
-      return uploadFileFn({ data: formData })
-    },
-  })
+  const { uploads, upload, retry, cancel } = useFileUploads(
+    UploadType.ITEM_DOCUMENT,
+    (uploaded) => onChange((prev) => [...prev, ...uploaded])
+  )
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     accept: ACCEPTED_DOCUMENT_TYPES,
     maxSize: MAX_DOCUMENT_SIZE_BYTES,
     multiple: true,
-    disabled: disabled || isPending,
-    onDropAccepted: async (files) => {
+    disabled,
+    onDropAccepted: (files) => {
       setClientError(null)
-      const results = await Promise.allSettled(
-        files.map((file) => upload(file))
-      )
-      const uploaded = results
-        .filter((result) => result.status === "fulfilled")
-        .map((result) => result.value)
-
-      if (uploaded.length > 0) {
-        onChange((prev) => [...prev, ...uploaded])
-      }
-
-      const failedCount = results.length - uploaded.length
-      if (failedCount > 0) {
-        setClientError(`${failedCount} tệp tải lên thất bại. Vui lòng thử lại.`)
-      }
+      upload(files)
     },
     onDropRejected: (rejections) =>
       setClientError(resolveDropRejectionMessage(rejections)),
@@ -110,7 +85,6 @@ export function UploadProductDocuments({
     onChange([])
   }
 
-  const errorMessage = clientError ?? error?.message
   const totalBytes = value.reduce((sum, file) => sum + (file.size || 0), 0)
 
   return (
@@ -154,7 +128,7 @@ export function UploadProductDocuments({
           className: cn(
             "group relative flex min-h-24 w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border/80 bg-muted/20 px-4 py-4 text-center transition-all duration-150 outline-none hover:border-foreground/25 hover:bg-muted/35 focus-visible:ring-2 focus-visible:ring-ring",
             isDragActive && "scale-[0.995] border-foreground/40 bg-muted/50",
-            (disabled || isPending) && "pointer-events-none opacity-50"
+            disabled && "pointer-events-none opacity-50"
           ),
         })}
       >
@@ -176,23 +150,14 @@ export function UploadProductDocuments({
             Thư mục: nén ZIP trước khi tải
           </p>
         </div>
-
-        {isPending && (
-          <div className="backdrop-blur-2xs absolute inset-0 flex items-center justify-center rounded-xl bg-background/80">
-            <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-              <Loader2 className="size-3.5 animate-spin text-foreground" />
-              <span>Đang tải lên...</span>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Lỗi nếu có */}
-      {errorMessage && (
+      {clientError && (
         <div className="flex items-center justify-between gap-2 rounded-lg border border-destructive/20 bg-destructive/5 px-3 py-1.5 text-xs text-destructive">
           <div className="flex items-center gap-1.5">
             <AlertCircle className="size-3.5 shrink-0" />
-            <span>{errorMessage}</span>
+            <span>{clientError}</span>
           </div>
           <button
             type="button"
@@ -290,6 +255,14 @@ export function UploadProductDocuments({
           })}
         </ul>
       )}
+
+      <FileUploadProgress
+        uploads={uploads}
+        onRetry={retry}
+        onCancel={cancel}
+        className="grid grid-cols-1 gap-2 sm:grid-cols-2"
+        compact
+      />
     </div>
   )
 }

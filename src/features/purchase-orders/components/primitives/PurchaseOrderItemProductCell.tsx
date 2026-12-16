@@ -2,7 +2,6 @@ import { Gallery } from "@solar-icons/react"
 import { format, parseISO } from "date-fns"
 
 import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { resolveFileUrl } from "@/lib/file-url"
 import { vnZone } from "@/lib/time"
 import type { PurchaseOrderItemDetail } from "@/lib/types/purchase-order.type"
 
@@ -21,10 +20,7 @@ export function PurchaseOrderItemProductCell({
     <div className="flex min-w-0 items-start gap-3 py-1">
       <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40">
         {product.image ? (
-          <ZoomableImage
-            src={resolveFileUrl(product.image.url)}
-            alt={product.name}
-          />
+          <ZoomableImage image={product.image} alt={product.name} />
         ) : (
           <Gallery className="size-4 text-muted-foreground/50" />
         )}

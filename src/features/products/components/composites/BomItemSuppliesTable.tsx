@@ -33,7 +33,6 @@ import { CreateSupplyDialog } from "@/features/products/components/composites/Cr
 import { bomItemSuppliesQueryOptions } from "@/features/products/api/options"
 import type { UseProductBomResult } from "@/features/products/hooks/use-product-bom"
 import type { BomItem } from "@/lib/types/bom-item.type"
-import { resolveFileUrl } from "@/lib/file-url"
 
 const quantityFormatter = new Intl.NumberFormat("vi-VN")
 // Bảng nhỏ trong trang, không có selector đổi cỡ trang (Pagination ẩn selector khi bỏ qua
@@ -181,7 +180,7 @@ export function BomItemSuppliesTable({
                         <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/60 bg-muted/40">
                           {supply.image ? (
                             <ZoomableImage
-                              src={resolveFileUrl(supply.image.url)}
+                              image={supply.image}
                               alt={supply.name}
                             />
                           ) : (

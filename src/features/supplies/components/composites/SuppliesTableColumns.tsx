@@ -16,7 +16,6 @@ import { SupplyStatusBadge } from "@/features/supplies/components/primitives/Sup
 import { CopySupplyDialog } from "@/features/supplies/components/composites/CopySupplyDialog"
 import { ToggleSupplyStatusDialog } from "@/features/supplies/components/composites/ToggleSupplyStatusDialog"
 import { ItemStatus } from "@/lib/types/item.type"
-import { resolveFileUrl } from "@/lib/file-url"
 import type { Supply } from "@/lib/types/supply.type"
 
 const quantityFormatter = new Intl.NumberFormat("vi-VN")
@@ -46,10 +45,7 @@ export const supplyColumns = supplyColumnHelper.columns([
         <div className="flex min-w-0 items-center gap-3 py-1">
           <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40">
             {supply.image ? (
-              <ZoomableImage
-                src={resolveFileUrl(supply.image.url)}
-                alt={supply.name}
-              />
+              <ZoomableImage image={supply.image} alt={supply.name} />
             ) : (
               <Gallery className="size-4 text-muted-foreground/50" />
             )}

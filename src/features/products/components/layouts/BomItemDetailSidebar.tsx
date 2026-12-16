@@ -16,7 +16,7 @@ import type { IconProps } from "@solar-icons/react"
 import type { ComponentType, ReactNode } from "react"
 
 import { useBrokenImage } from "@/features/products/hooks/use-broken-image"
-import { resolveFileUrl } from "@/lib/file-url"
+import { resolveFileUrl, resolveThumbnailUrl } from "@/lib/file-url"
 import { bomItemTypeLabels } from "@/lib/types/bom-item.type"
 import type { BomItem } from "@/lib/types/bom-item.type"
 import type { FileResource } from "@/lib/types/file.type"
@@ -217,7 +217,7 @@ function BomItemImagePreview({ image, name }: BomItemImagePreviewProps) {
         className="group relative flex aspect-square items-center justify-center overflow-hidden rounded-md border border-border bg-muted/30 outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <img
-          src={resolveFileUrl(image.url)}
+          src={resolveThumbnailUrl(image)}
           alt={name}
           className="size-full object-cover transition-transform duration-200 group-hover:scale-105"
           onError={markBroken}

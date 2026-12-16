@@ -1,17 +1,17 @@
 import { useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation } from "@tanstack/react-query"
-import { ImageUp, Loader2, X } from "lucide-react"
+import { ImageUp, X } from "lucide-react"
 import { Gallery } from "@solar-icons/react"
 import { ErrorCode, useDropzone } from "react-dropzone"
 
-import { resolveFileUrl } from "@/lib/file-url"
+import { ImageUploadPreview } from "@/components/shared/composites/FileUploadProgress"
+import { resolveThumbnailUrl } from "@/lib/file-url"
 import {
   ACCEPTED_IMAGE_TYPES,
-  MAX_DOCUMENT_SIZE_MB,
   MAX_DOCUMENT_SIZE_BYTES,
+  MAX_DOCUMENT_SIZE_MB,
+  UploadType,
 } from "@/lib/types/file.type"
-import { uploadFile } from "@/lib/upload-file"
+import { useFileUploads } from "@/hooks/use-file-uploads"
 import { usePasteToDropzone } from "@/hooks/use-paste-to-dropzone"
 import { cn } from "@/lib/utils"
 import type { FileFieldValue } from "@/lib/file-field.schema"
@@ -55,21 +55,10 @@ export function SupplierLogoField({
     setPrevValueId(value?.id)
     setIsPreviewBroken(false)
   }
-  const uploadFileFn = useServerFn(uploadFile)
-
-  const {
-    mutate: upload,
-    error,
-    isPending,
-  } = useMutation({
-    mutationFn: (file: File) => {
-      const formData = new FormData()
-      formData.append("file", file)
-      formData.append("type", "SUPPLIER_LOGO")
-      return uploadFileFn({ data: formData })
-    },
-    onSuccess: (result) => onChange(result),
-  })
+  const { uploads, upload, retry, cancel } = useFileUploads(
+    UploadType.SUPPLIER_LOGO,
+    ([file]) => onChange(file)
+  )
 
   const { getRootProps, getInputProps, isDragActive, rootRef, inputRef } =
     useDropzone({
@@ -77,17 +66,18 @@ export function SupplierLogoField({
       maxSize: MAX_DOCUMENT_SIZE_BYTES,
       multiple: false,
       disabled,
-      onDropAccepted: ([file]) => {
+      onDropAccepted: (files) => {
         setClientError(null)
-        upload(file)
+        // One image per field: a new pick replaces the one still uploading.
+        uploads.forEach(cancel)
+        upload(files)
       },
       onDropRejected: (rejections) =>
         setClientError(resolveDropRejectionMessage(rejections)),
     })
 
-  const errorMessage = clientError ?? error?.message ?? null
-
   usePasteToDropzone({ rootRef, inputRef, disabled })
+  const uploading = uploads.at(-1)
 
   return (
     <div className="flex flex-col items-center gap-2 text-center">
@@ -95,7 +85,13 @@ export function SupplierLogoField({
         Logo
       </span>
 
-      <div className="relative w-40">
+      <ImageUploadPreview
+        upload={uploading}
+        onRetry={retry}
+        onCancel={cancel}
+        className="w-40"
+        overlayClassName="rounded-lg"
+      >
         <div
           {...getRootProps({
             role: "button",
@@ -111,12 +107,13 @@ export function SupplierLogoField({
           <div
             className={cn(
               "relative flex aspect-square w-40 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-lg border-2 border-dashed border-input bg-muted/40 p-3 text-center transition-colors",
-              isDragActive && "border-primary bg-primary/5"
+              isDragActive && "border-primary bg-primary/5",
+              value && !isPreviewBroken && "border-0 p-0"
             )}
           >
             {value && !isPreviewBroken ? (
               <img
-                src={resolveFileUrl(value.url)}
+                src={resolveThumbnailUrl(value)}
                 alt="Logo nhà cung cấp"
                 className="size-full object-cover"
                 onError={() => setIsPreviewBroken(true)}
@@ -132,19 +129,13 @@ export function SupplierLogoField({
                 </p>
               </>
             )}
-
-            {isPending ? (
-              <div className="absolute inset-0 flex items-center justify-center bg-background/70">
-                <Loader2 className="size-6 animate-spin text-muted-foreground" />
-              </div>
-            ) : null}
           </div>
         </div>
 
         {/* Outside the dropzone root, or clicking it would reopen the picker.
             Without it there is no way to clear an image, which makes the
             update endpoint's `imageFileId: null` branch unreachable. */}
-        {value && !disabled ? (
+        {value && !disabled && !uploading ? (
           <button
             type="button"
             aria-label="Xóa logo"
@@ -157,15 +148,15 @@ export function SupplierLogoField({
             <X className="size-3.5" />
           </button>
         ) : null}
-      </div>
+      </ImageUploadPreview>
 
       <p className="text-xs text-muted-foreground">
         Định dạng: JPG, PNG, WEBP, GIF (tối đa {MAX_DOCUMENT_SIZE_MB}MB)
       </p>
 
-      {errorMessage ? (
-        <p className="max-w-40 text-xs text-destructive">{errorMessage}</p>
-      ) : null}
+      {clientError && (
+        <p className="max-w-40 text-xs text-destructive">{clientError}</p>
+      )}
     </div>
   )
 }

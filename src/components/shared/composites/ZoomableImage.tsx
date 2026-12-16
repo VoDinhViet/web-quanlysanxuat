@@ -2,11 +2,13 @@ import { useState } from "react"
 import { Gallery } from "@solar-icons/react"
 
 import { ImageLightbox } from "@/components/ui/image-lightbox"
+import { resolveFileUrl, resolveThumbnailUrl } from "@/lib/file-url"
 import { cn } from "@/lib/utils"
+import type { ImageFile } from "@/lib/file-url"
 
 type ZoomableImageProps = {
-  /** URL đã qua `resolveFileUrl`. */
-  src: string
+  // The cell shows the thumbnail; the lightbox opens the original.
+  image: ImageFile
   alt: string
   fit?: "cover" | "contain"
   className?: string
@@ -18,11 +20,12 @@ type ZoomableImageProps = {
 // lẫn lightbox: sự kiện React nổi lên qua portal, không chặn thì bấm ảnh trong hàng bảng có
 // `onClick` điều hướng sẽ chuyển trang.
 export function ZoomableImage({
-  src,
+  image,
   alt,
   fit = "cover",
   className,
 }: ZoomableImageProps) {
+  const src = resolveFileUrl(image.url)
   const [open, setOpen] = useState(false)
   const [brokenSrc, setBrokenSrc] = useState<string | null>(null)
 
@@ -44,7 +47,7 @@ export function ZoomableImage({
         className={cn("block size-full cursor-zoom-in", className)}
       >
         <img
-          src={src}
+          src={resolveThumbnailUrl(image)}
           alt={alt}
           loading="lazy"
           onError={() => setBrokenSrc(src)}

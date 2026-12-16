@@ -1,9 +1,8 @@
 import { useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation } from "@tanstack/react-query"
 import { ErrorCode, useDropzone } from "react-dropzone"
-import { FileText, Loader2, Paperclip, X } from "lucide-react"
+import { FileText, Paperclip, X } from "lucide-react"
 
+import { FileUploadProgress } from "@/components/shared/composites/FileUploadProgress"
 import { Button } from "@/components/ui/button"
 import {
   Tooltip,
@@ -17,7 +16,7 @@ import {
   MAX_DOCUMENT_SIZE_MB,
   UploadType,
 } from "@/lib/types/file.type"
-import { uploadFile } from "@/lib/upload-file"
+import { useFileUploads } from "@/hooks/use-file-uploads"
 import { cn } from "@/lib/utils"
 import type { FileFieldValue } from "@/lib/file-field.schema"
 import type { FileRejection } from "react-dropzone"
@@ -54,48 +53,19 @@ export function SupplierDocumentsField({
   disabled,
 }: SupplierDocumentsFieldProps) {
   const [clientError, setClientError] = useState<string | null>(null)
-  const uploadFileFn = useServerFn(uploadFile)
-
-  const {
-    mutateAsync: upload,
-    error,
-    isPending,
-  } = useMutation({
-    mutationFn: (file: File) => {
-      const formData = new FormData()
-      formData.append("file", file)
-      formData.append("type", UploadType.SUPPLIER_DOCUMENT)
-      return uploadFileFn({ data: formData })
-    },
-  })
+  const { uploads, upload, retry, cancel } = useFileUploads(
+    UploadType.SUPPLIER_DOCUMENT,
+    (uploaded) => onChange((prev) => [...prev, ...uploaded])
+  )
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     accept: ACCEPTED_DOCUMENT_TYPES,
     maxSize: MAX_DOCUMENT_SIZE_BYTES,
     multiple: true,
     disabled,
-    onDropAccepted: async (files) => {
+    onDropAccepted: (files) => {
       setClientError(null)
-      const results = await Promise.allSettled(
-        files.map((file) => upload(file))
-      )
-      const uploaded = results
-        .filter((result) => result.status === "fulfilled")
-        .map((result) => result.value)
-
-      if (uploaded.length > 0) {
-        // Updater, không phải `[...value, ...uploaded]` đọc `value` đóng gói lúc bắt đầu upload —
-        // thả file A rồi thả tiếp file B trước khi A xong sẽ làm callback của B ghi đè mất A nếu
-        // dùng snapshot cũ.
-        onChange((prev) => [...prev, ...uploaded])
-      }
-
-      const failedCount = results.length - uploaded.length
-      if (failedCount > 0) {
-        setClientError(
-          `${failedCount} file tải lên thất bại. Vui lòng thử lại.`
-        )
-      }
+      upload(files)
     },
     onDropRejected: (rejections) =>
       setClientError(resolveDropRejectionMessage(rejections)),
@@ -104,8 +74,6 @@ export function SupplierDocumentsField({
   const removeFile = (id: string) => {
     onChange((prev) => prev.filter((file) => file.id !== id))
   }
-
-  const errorMessage = clientError ?? error?.message
 
   return (
     <div className="space-y-3">
@@ -152,18 +120,10 @@ export function SupplierDocumentsField({
               {MAX_DOCUMENT_SIZE_MB}MB)
             </p>
           </div>
-
-          {isPending && (
-            <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-background/70">
-              <Loader2 className="size-6 animate-spin text-muted-foreground" />
-            </div>
-          )}
         </div>
       </div>
 
-      {errorMessage && (
-        <p className="text-xs text-destructive">{errorMessage}</p>
-      )}
+      {clientError && <p className="text-xs text-destructive">{clientError}</p>}
 
       {value.length > 0 && (
         <ul className="space-y-1.5">
@@ -202,6 +162,14 @@ export function SupplierDocumentsField({
           ))}
         </ul>
       )}
+
+      <FileUploadProgress
+        uploads={uploads}
+        onRetry={retry}
+        onCancel={cancel}
+        className="space-y-1.5"
+        compact
+      />
     </div>
   )
 }

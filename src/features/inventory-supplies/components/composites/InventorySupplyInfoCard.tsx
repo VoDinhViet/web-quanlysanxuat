@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Box } from "@solar-icons/react"
 
-import { resolveFileUrl } from "@/lib/file-url"
+import { resolveThumbnailUrl } from "@/lib/file-url"
 import type { FileResource } from "@/lib/types/file.type"
 import type { SupplyInventoryItem } from "@/lib/types/inventory-supply.type"
 import { cn } from "@/lib/utils"
@@ -49,7 +49,7 @@ export function InventorySupplyInfoCard({
 }
 
 type ItemThumbnailProps = {
-  image: Pick<FileResource, "url"> | null
+  image: Pick<FileResource, "url" | "thumbnailUrl"> | null
   name: string
 }
 
@@ -74,7 +74,7 @@ function ItemThumbnail({ image, name }: ItemThumbnailProps) {
   return (
     <div className="size-24 shrink-0 overflow-hidden rounded-lg border border-border bg-muted/30">
       <img
-        src={resolveFileUrl(image.url)}
+        src={resolveThumbnailUrl(image)}
         alt={name}
         className="size-full object-cover"
         onError={() => setIsBroken(true)}

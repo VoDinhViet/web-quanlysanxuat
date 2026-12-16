@@ -17,6 +17,7 @@ import { NumericCellInput } from "@/components/shared/primitives/NumericCellInpu
 import { TableTextCellInput } from "@/components/shared/primitives/TableTextCellInput"
 import { QuotationSupplierAttachment } from "@/features/purchase-quotations/components/composites/QuotationSupplierAttachment"
 import { vnZone } from "@/lib/time"
+import { hasPendingUploads } from "@/lib/upload-file"
 import { cn } from "@/lib/utils"
 import type {
   PickedQuotationItemValue,
@@ -68,8 +69,13 @@ export function QuotationSupplierQuoteDialog({
   const lastPurchaseDate =
     lastPurchase && parseISO(lastPurchase.orderDate, { in: vnZone })
 
+  // Closing unmounts the attachment field, and a late upload would then overwrite the list.
+  const handleOpenChange = (next: boolean) => {
+    if (next || !hasPendingUploads()) onOpenChange(next)
+  }
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="gap-5 sm:max-w-2xl">
         {/* Header: Đệm pr-8 để không va chạm nút Close X */}
         <DialogHeader className="gap-2 pr-8">
@@ -274,6 +280,8 @@ export function QuotationSupplierQuoteDialog({
                 disabled={disabled}
                 className="gap-1.5 text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
                 onClick={() => {
+                  // The finishing upload would write the removed supplier back.
+                  if (hasPendingUploads()) return
                   onRemove()
                   onOpenChange(false)
                 }}
@@ -289,7 +297,7 @@ export function QuotationSupplierQuoteDialog({
               type="button"
               variant="outline"
               size="sm"
-              onClick={() => onOpenChange(false)}
+              onClick={() => handleOpenChange(false)}
             >
               Đóng
             </Button>
@@ -298,7 +306,7 @@ export function QuotationSupplierQuoteDialog({
               variant="default"
               size="sm"
               className="gap-1.5"
-              onClick={() => onOpenChange(false)}
+              onClick={() => handleOpenChange(false)}
             >
               <IconCheck className="size-4" />
               Hoàn tất

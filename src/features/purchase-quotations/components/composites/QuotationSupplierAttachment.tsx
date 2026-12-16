@@ -1,9 +1,8 @@
 import { useState } from "react"
-import { useMutation } from "@tanstack/react-query"
-import { useServerFn } from "@tanstack/react-start"
-import { Loader2, Paperclip } from "lucide-react"
+import { Paperclip } from "lucide-react"
 import { useDropzone } from "react-dropzone"
 
+import { FileUploadProgress } from "@/components/shared/composites/FileUploadProgress"
 import {
   QcEvidenceThumbnail,
   resolveDropRejectionMessage,
@@ -15,7 +14,7 @@ import {
   MAX_DOCUMENT_SIZE_MB,
   UploadType,
 } from "@/lib/types/file.type"
-import { uploadFile } from "@/lib/upload-file"
+import { useFileUploads } from "@/hooks/use-file-uploads"
 import { cn } from "@/lib/utils"
 import type { FileFieldValue } from "@/lib/file-field.schema"
 
@@ -31,20 +30,10 @@ export function QuotationSupplierAttachment({
   onChange,
 }: QuotationSupplierAttachmentProps) {
   const [clientError, setClientError] = useState<string | null>(null)
-  const uploadFileFn = useServerFn(uploadFile)
-
-  const {
-    mutateAsync: upload,
-    error,
-    isPending,
-  } = useMutation({
-    mutationFn: (file: File) => {
-      const formData = new FormData()
-      formData.append("file", file)
-      formData.append("type", UploadType.QUOTATION_SUPPLIER_EVIDENCE)
-      return uploadFileFn({ data: formData })
-    },
-  })
+  const { uploads, upload, retry, cancel } = useFileUploads(
+    UploadType.QUOTATION_SUPPLIER_EVIDENCE,
+    (uploaded) => onChange?.([...value, ...uploaded])
+  )
 
   const { getRootProps, getInputProps, isDragActive, rootRef, inputRef } =
     useDropzone({
@@ -52,28 +41,9 @@ export function QuotationSupplierAttachment({
       maxSize: MAX_DOCUMENT_SIZE_BYTES,
       multiple: true,
       disabled: disabled || !onChange,
-      onDropAccepted: async (acceptedFiles) => {
+      onDropAccepted: (files) => {
         setClientError(null)
-        const results = await Promise.allSettled(
-          acceptedFiles.map((file) => upload(file))
-        )
-        const uploaded = results
-          .filter(
-            (r): r is PromiseFulfilledResult<FileFieldValue> =>
-              r.status === "fulfilled"
-          )
-          .map((r) => r.value)
-
-        if (uploaded.length > 0 && onChange) {
-          onChange([...value, ...uploaded])
-        }
-
-        const failedCount = results.length - uploaded.length
-        if (failedCount > 0) {
-          setClientError(
-            `${failedCount} tệp tải lên thất bại. Vui lòng thử lại.`
-          )
-        }
+        upload(files)
       },
       onDropRejected: (rejections) =>
         setClientError(resolveDropRejectionMessage(rejections)),
@@ -81,7 +51,6 @@ export function QuotationSupplierAttachment({
 
   usePasteToDropzone({ rootRef, inputRef, disabled: disabled || !onChange })
 
-  const errorMessage = clientError ?? error?.message
   const fileCount = value.length
 
   return (
@@ -108,21 +77,10 @@ export function QuotationSupplierAttachment({
           <p className="mt-0.5 text-[11px] text-muted-foreground/80">
             PDF, Ảnh, Excel, Word (tối đa {MAX_DOCUMENT_SIZE_MB}MB)
           </p>
-
-          {isPending && (
-            <div className="absolute inset-0 flex items-center justify-center rounded-md bg-background/80">
-              <Loader2 className="size-4 animate-spin text-primary" />
-              <span className="ml-1.5 text-xs text-muted-foreground">
-                Đang tải...
-              </span>
-            </div>
-          )}
         </div>
       )}
 
-      {errorMessage && (
-        <p className="text-xs text-destructive">{errorMessage}</p>
-      )}
+      {clientError && <p className="text-xs text-destructive">{clientError}</p>}
 
       {fileCount > 0 && (
         <ul className="max-h-32 divide-y divide-border/40 overflow-y-auto rounded-md border border-border/50 bg-background text-xs">
@@ -140,6 +98,8 @@ export function QuotationSupplierAttachment({
           ))}
         </ul>
       )}
+
+      <FileUploadProgress uploads={uploads} onRetry={retry} onCancel={cancel} />
     </div>
   )
 }

@@ -25,7 +25,7 @@ import { useSidebar } from "@/components/ui/sidebar"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ThemeToggle } from "@/components/shared/layouts/ThemeToggle"
 import { currentUserQueryOptions, useLogout } from "@/features/auth/api"
-import { resolveFileUrl } from "@/lib/file-url"
+import { resolveThumbnailUrl } from "@/lib/file-url"
 import type { FileRouteTypes } from "@/routeTree.gen"
 
 export type PageTitleBreadcrumb = {
@@ -113,7 +113,7 @@ export function UserMenu({ isLoggingOut, onLogout }: UserMenuProps) {
             <Avatar className="size-10">
               {profile?.avatar && (
                 <AvatarImage
-                  src={resolveFileUrl(profile.avatar.url)}
+                  src={resolveThumbnailUrl(profile.avatar)}
                   alt={profile.fullName ?? "--"}
                 />
               )}
@@ -142,7 +142,7 @@ export function UserMenu({ isLoggingOut, onLogout }: UserMenuProps) {
           <Avatar className="size-10">
             {profile?.avatar && (
               <AvatarImage
-                src={resolveFileUrl(profile.avatar.url)}
+                src={resolveThumbnailUrl(profile.avatar)}
                 alt={profile.fullName ?? "--"}
               />
             )}

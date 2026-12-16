@@ -52,7 +52,10 @@ export function InventoryReceiptDetailPage() {
             />
             <InventoryReceiptRelatedNotesCard receiptId={inventoryReceipt.id} />
           </div>
-          <InventoryReceiptFilesCard inventoryReceipt={inventoryReceipt} />
+          <InventoryReceiptFilesCard
+            key={inventoryReceipt.id}
+            inventoryReceipt={inventoryReceipt}
+          />
         </div>
       </div>
     </main>

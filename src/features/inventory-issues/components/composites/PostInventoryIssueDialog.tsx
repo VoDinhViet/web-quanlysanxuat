@@ -21,6 +21,7 @@ import { useAppForm } from "@/hooks/use-app-form"
 import { UploadType } from "@/lib/types/file.type"
 import type { FileFieldValue } from "@/lib/file-field.schema"
 import type { InventoryIssueDetail } from "@/lib/types/inventory-issue.type"
+import { hasPendingUploads } from "@/lib/upload-file"
 
 type PostInventoryIssueDialogProps = {
   inventoryIssue: InventoryIssueDetail
@@ -75,7 +76,7 @@ export function PostInventoryIssueDialog({
 
   const handleOpenChange = (next: boolean) => {
     // Closing mid-upload would drop the photo into a form that was already reset.
-    if (!next && isUploading) return
+    if (!next && hasPendingUploads()) return
     setOpen(next)
     if (!next) {
       postMutation.reset()

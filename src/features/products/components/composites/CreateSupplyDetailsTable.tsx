@@ -17,7 +17,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
-import { resolveFileUrl } from "@/lib/file-url"
 import type { SupplyPickerRow } from "@/features/products/components/composites/SupplyPickerColumns"
 
 export type SupplyDraftItem = {
@@ -66,7 +65,7 @@ export function CreateSupplyDetailsTable({
                   <div className="flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/60 bg-muted/40">
                     {item.row.image ? (
                       <ZoomableImage
-                        src={resolveFileUrl(item.row.image.url)}
+                        image={item.row.image}
                         alt={item.row.name}
                       />
                     ) : (

@@ -24,7 +24,7 @@ import type { PageSize } from "@/components/shared/composites/Pagination"
 import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
 import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
 import { TableQueryLoading } from "@/components/shared/primitives/TableQueryLoading"
-import { resolveFileUrl } from "@/lib/file-url"
+import { resolveFileUrl, resolveThumbnailUrl } from "@/lib/file-url"
 import { vnZone } from "@/lib/time"
 import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
 import type { ProductionExecutionReport } from "@/lib/types/production-job.type"
@@ -262,7 +262,7 @@ export function ProductionExecutionReportHistoryTable({
                                 }
                               >
                                 <img
-                                  src={fileUrl}
+                                  src={resolveThumbnailUrl(file)}
                                   alt={file.originalName || "Minh chứng"}
                                   className="size-full object-cover"
                                   loading="lazy"

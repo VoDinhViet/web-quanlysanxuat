@@ -59,10 +59,7 @@ export function buildProductionOrderItemsColumns({
           <div className="flex min-w-0 items-center gap-3 py-1">
             <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40">
               {item.image ? (
-                <ZoomableImage
-                  src={resolveFileUrl(item.image.url)}
-                  alt={item.name}
-                />
+                <ZoomableImage image={item.image} alt={item.name} />
               ) : (
                 <Gallery className="size-4 text-muted-foreground/50" />
               )}

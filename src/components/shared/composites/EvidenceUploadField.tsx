@@ -1,23 +1,21 @@
-import { useRef, useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation } from "@tanstack/react-query"
+import { useEffect, useRef, useState } from "react"
 import { useDropzone } from "react-dropzone"
-import { Camera, Loader2, Paperclip } from "lucide-react"
+import { Camera, Paperclip } from "lucide-react"
 import type { ChangeEvent } from "react"
 
 import { Button } from "@/components/ui/button"
+import { FileUploadProgress } from "@/components/shared/composites/FileUploadProgress"
 import {
   QcEvidenceThumbnail,
   resolveDropRejectionMessage,
 } from "@/components/shared/composites/QcEvidenceThumbnail"
-import { compressImageIfLarge, isCompressibleImage } from "@/lib/compress-image"
 import {
   ACCEPTED_EVIDENCE_TYPES,
   MAX_DOCUMENT_SIZE_BYTES,
   MAX_DOCUMENT_SIZE_MB,
 } from "@/lib/types/file.type"
 import type { UploadType } from "@/lib/types/file.type"
-import { uploadFile } from "@/lib/upload-file"
+import { useFileUploads } from "@/hooks/use-file-uploads"
 import { usePasteToDropzone } from "@/hooks/use-paste-to-dropzone"
 import { cn } from "@/lib/utils"
 import type { FileFieldValue } from "@/lib/file-field.schema"
@@ -36,7 +34,7 @@ type EvidenceUploadFieldProps = {
 
 // Optional evidence attached when a warehouse document is confirmed (supplier return, stock issue):
 // images and documents, same shape as JobOperationReportEvidenceField. "Chụp ảnh" opens the rear
-// camera on a phone; large photos are downscaled before upload (compressImageIfLarge).
+// camera on a phone.
 export function EvidenceUploadField({
   value,
   onChange,
@@ -46,51 +44,19 @@ export function EvidenceUploadField({
 }: EvidenceUploadFieldProps) {
   const [clientError, setClientError] = useState<string | null>(null)
   const cameraInputRef = useRef<HTMLInputElement>(null)
-  const uploadFileFn = useServerFn(uploadFile)
+  const { uploads, isUploading, upload, retry, cancel } = useFileUploads(
+    uploadType,
+    (uploaded) => onChange((prev) => [...prev, ...uploaded])
+  )
 
-  const {
-    mutateAsync: upload,
-    error,
-    isPending,
-  } = useMutation({
-    mutationFn: async (file: File) => {
-      const formData = new FormData()
-      formData.append("file", await compressImageIfLarge(file))
-      formData.append("type", uploadType)
-      return uploadFileFn({ data: formData })
-    },
-  })
+  useEffect(() => {
+    onUploadingChange?.(isUploading)
+    return () => onUploadingChange?.(false)
+  }, [isUploading, onUploadingChange])
 
-  const uploadFiles = async (files: File[]) => {
+  const uploadFiles = (files: File[]) => {
     setClientError(null)
-    const uploadable = files.filter(
-      (file) =>
-        isCompressibleImage(file) || file.size <= MAX_DOCUMENT_SIZE_BYTES
-    )
-    const oversizedCount = files.length - uploadable.length
-
-    onUploadingChange?.(true)
-    try {
-      const results = await Promise.allSettled(
-        uploadable.map((file) => upload(file))
-      )
-      const uploaded = results
-        .filter((result) => result.status === "fulfilled")
-        .map((result) => result.value)
-
-      if (uploaded.length > 0) {
-        onChange((prev) => [...prev, ...uploaded])
-      }
-
-      const failedCount = results.length - uploaded.length + oversizedCount
-      if (failedCount > 0) {
-        setClientError(
-          `${failedCount} file tải lên thất bại (file tài liệu tối đa ${MAX_DOCUMENT_SIZE_MB}MB). Vui lòng thử lại.`
-        )
-      }
-    } finally {
-      onUploadingChange?.(false)
-    }
+    upload(files)
   }
 
   const { getRootProps, getInputProps, isDragActive, rootRef, inputRef } =
@@ -108,10 +74,8 @@ export function EvidenceUploadField({
     const photos = Array.from(event.target.files ?? [])
     // Reset so taking the same shot again still fires `change`.
     event.target.value = ""
-    if (photos.length > 0) void uploadFiles(photos)
+    if (photos.length > 0) uploadFiles(photos)
   }
-
-  const errorMessage = clientError ?? error?.message
 
   usePasteToDropzone({ rootRef, inputRef, disabled })
 
@@ -126,7 +90,7 @@ export function EvidenceUploadField({
           variant="outline"
           size="sm"
           className="gap-1.5 text-xs"
-          disabled={disabled || isPending}
+          disabled={disabled}
           onClick={() => cameraInputRef.current?.click()}
         >
           <Camera className="size-3.5" aria-hidden />
@@ -175,18 +139,10 @@ export function EvidenceUploadField({
               {MAX_DOCUMENT_SIZE_MB}MB)
             </p>
           </div>
-
-          {isPending && (
-            <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-background/70">
-              <Loader2 className="size-6 animate-spin text-muted-foreground" />
-            </div>
-          )}
         </div>
       </div>
 
-      {errorMessage && (
-        <p className="text-xs text-destructive">{errorMessage}</p>
-      )}
+      {clientError && <p className="text-xs text-destructive">{clientError}</p>}
 
       {value.length > 0 && (
         <ul className="grid @2xl:grid-cols-2 @2xl:gap-x-6">
@@ -202,6 +158,13 @@ export function EvidenceUploadField({
           ))}
         </ul>
       )}
+
+      <FileUploadProgress
+        uploads={uploads}
+        onRetry={retry}
+        onCancel={cancel}
+        className="grid @2xl:grid-cols-2 @2xl:gap-x-6"
+      />
     </div>
   )
 }
