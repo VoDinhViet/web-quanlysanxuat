@@ -1,26 +1,25 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useSuspenseQuery } from "@tanstack/react-query"
-import { useDebounceCallback } from "usehooks-ts"
-import { Plus, RotateCw, Search } from "lucide-react"
-
-import { Button, LinkButton } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { Plus, RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
+import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { supplierOptionsQueryOptions } from "@/features/suppliers/api"
+} from '@/components/ui/select';
+import { supplierOptionsQueryOptions } from '@/features/suppliers/api';
 import {
   InventoryDocumentStatus,
   outsourcingReceiptStatusLabels,
-} from "@/lib/types/outsourcing-receipt.type"
+} from '@/lib/types/outsourcing-receipt.type';
 
 // `outsourcing_receipts.status` giờ là enum riêng bên BE (OutsourcingReceiptStatus, chỉ
 // POSTED/CANCELLED — "không có nháp", docs/decisions/outsourcing-no-draft.md), không còn
@@ -28,7 +27,7 @@ import {
 // POSTED/CANCELLED thay vì buildOptionsFromLabels(outsourcingReceiptStatusLabels) — filter gửi
 // status=DRAFT sẽ bị BE validator từ chối (400).
 const statusOptions = [
-  { value: "all", label: "Tất cả trạng thái" },
+  { value: 'all', label: 'Tất cả trạng thái' },
   {
     value: InventoryDocumentStatus.POSTED,
     label: outsourcingReceiptStatusLabels[InventoryDocumentStatus.POSTED],
@@ -37,25 +36,25 @@ const statusOptions = [
     value: InventoryDocumentStatus.CANCELLED,
     label: outsourcingReceiptStatusLabels[InventoryDocumentStatus.CANCELLED],
   },
-]
+];
 
 const requiresIqcOptions = [
-  { value: "all", label: "Tất cả (Yêu cầu QC)" },
-  { value: "true", label: "Có yêu cầu QC" },
-  { value: "false", label: "Không yêu cầu QC" },
-]
+  { value: 'all', label: 'Tất cả (Yêu cầu QC)' },
+  { value: 'true', label: 'Có yêu cầu QC' },
+  { value: 'false', label: 'Không yêu cầu QC' },
+];
 
 export function OutsourcingReceiptsTableFilter() {
   const search = useSearch({
-    from: "/(authed)/manage_/outsourcing-receipts/",
-  })
-  const navigate = useNavigate({ from: "/manage/outsourcing-receipts/" })
+    from: '/(authed)/manage_/outsourcing-receipts/',
+  });
+  const navigate = useNavigate({ from: '/manage/outsourcing-receipts/' });
 
   const { data: supplierOptions } = useSuspenseQuery(
-    supplierOptionsQueryOptions()
-  )
+    supplierOptionsQueryOptions(),
+  );
 
-  const [q, setQ] = useState(search.q ?? "")
+  const [q, setQ] = useState(search.q ?? '');
 
   const handleSearchDebounced = useDebounceCallback(() => {
     void navigate({
@@ -65,47 +64,47 @@ export function OutsourcingReceiptsTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleSupplierChange = (value: string) => {
     void navigate({
       search: (prev) => ({
         ...prev,
-        supplierId: value === "all" ? undefined : value,
+        supplierId: value === 'all' ? undefined : value,
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const handleStatusChange = (value: string) => {
     void navigate({
       search: (prev) => ({
         ...prev,
         status:
-          value === "all"
+          value === 'all'
             ? undefined
             : (value as
                 | InventoryDocumentStatus.POSTED
                 | InventoryDocumentStatus.CANCELLED),
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const handleRequiresIqcChange = (value: string) => {
     void navigate({
       search: (prev) => ({
         ...prev,
-        requiresIqc: value === "all" ? undefined : value === "true",
+        requiresIqc: value === 'all' ? undefined : value === 'true',
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const handleDateRangeChange = (
     startDate: string | undefined,
-    endDate: string | undefined
+    endDate: string | undefined,
   ) => {
     void navigate({
       search: (prev) => ({
@@ -114,12 +113,12 @@ export function OutsourcingReceiptsTableFilter() {
         endDate,
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const resetFilters = () => {
-    handleSearchDebounced.cancel()
-    setQ("")
+    handleSearchDebounced.cancel();
+    setQ('');
     void navigate({
       search: (prev) => {
         const {
@@ -130,11 +129,11 @@ export function OutsourcingReceiptsTableFilter() {
           startDate: _startDate,
           endDate: _endDate,
           ...rest
-        } = prev
-        return { ...rest, page: 1 }
+        } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-wrap items-end gap-3 bg-card px-4 py-4 lg:px-5">
@@ -162,8 +161,8 @@ export function OutsourcingReceiptsTableFilter() {
             placeholder="Mã phiếu..."
             value={q}
             onChange={(e) => {
-              setQ(e.target.value)
-              handleSearchDebounced()
+              setQ(e.target.value);
+              handleSearchDebounced();
             }}
           />
           <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -179,13 +178,13 @@ export function OutsourcingReceiptsTableFilter() {
         </Label>
         <Select
           items={[
-            { value: "all", label: "Tất cả NCC" },
+            { value: 'all', label: 'Tất cả NCC' },
             ...supplierOptions.map((option) => ({
               value: option.id,
               label: option.name,
             })),
           ]}
-          value={search.supplierId ?? "all"}
+          value={search.supplierId ?? 'all'}
           onValueChange={(value) =>
             value !== null && handleSupplierChange(value)
           }
@@ -213,7 +212,7 @@ export function OutsourcingReceiptsTableFilter() {
         </Label>
         <Select
           items={statusOptions}
-          value={search.status ?? "all"}
+          value={search.status ?? 'all'}
           onValueChange={(value) => value !== null && handleStatusChange(value)}
         >
           <SelectTrigger id="os-in-status" className="w-full text-xs">
@@ -240,7 +239,7 @@ export function OutsourcingReceiptsTableFilter() {
           items={requiresIqcOptions}
           value={
             search.requiresIqc === undefined
-              ? "all"
+              ? 'all'
               : String(search.requiresIqc)
           }
           onValueChange={(value) =>
@@ -285,5 +284,5 @@ export function OutsourcingReceiptsTableFilter() {
         Xóa bộ lọc
       </Button>
     </div>
-  )
+  );
 }

@@ -1,14 +1,13 @@
-import { useSuspenseQuery } from "@tanstack/react-query"
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { countryOptionsQueryOptions } from '@/features/countries/api';
+import { supplierGroupOptionsQueryOptions } from '@/features/suppliers/api/options';
+import { SupplierLogoField } from '@/features/suppliers/components/composites/SupplierLogoField';
+import { createSupplierFormDefaultValues } from '@/features/suppliers/schemas/create-supplier.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { supplierTypeLabels } from '@/lib/types/supplier.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-import { withForm } from "@/hooks/use-app-form"
-import { SupplierLogoField } from "@/features/suppliers/components/composites/SupplierLogoField"
-import { supplierGroupOptionsQueryOptions } from "@/features/suppliers/api/options"
-import { createSupplierFormDefaultValues } from "@/features/suppliers/schemas/create-supplier.schema"
-import { countryOptionsQueryOptions } from "@/features/countries/api"
-import { supplierTypeLabels } from "@/lib/types/supplier.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-
-const supplierTypeOptions = buildOptionsFromLabels(supplierTypeLabels)
+const supplierTypeOptions = buildOptionsFromLabels(supplierTypeLabels);
 
 export const CreateSupplierInfoSection = withForm({
   defaultValues: createSupplierFormDefaultValues,
@@ -24,7 +23,7 @@ export const CreateSupplierInfoSection = withForm({
           value: group.id,
           label: group.name,
         })),
-    })
+    });
     const { data: countrySelectOptions } = useSuspenseQuery({
       ...countryOptionsQueryOptions(),
       select: (countryOptions) =>
@@ -32,7 +31,7 @@ export const CreateSupplierInfoSection = withForm({
           value: country.id,
           label: country.name,
         })),
-    })
+    });
 
     return (
       <div>
@@ -193,6 +192,6 @@ export const CreateSupplierInfoSection = withForm({
           </div>
         </div>
       </div>
-    )
+    );
   },
-})
+});

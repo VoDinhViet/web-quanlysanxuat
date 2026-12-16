@@ -1,13 +1,13 @@
-import type { ComponentType } from "react"
+import type { IconProps } from '@solar-icons/react';
 import {
   AddCircle,
   AltArrowDown,
   BoxMinimalistic,
   FileText,
-} from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
+} from '@solar-icons/react';
+import type { ComponentType } from 'react';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,16 +15,16 @@ import {
   DropdownMenuLabel,
   DropdownMenuLinkItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/dropdown-menu';
+import { cn } from '@/lib/utils';
 
 type CreateSupplyMenuItemProps = {
-  to: "/manage/supplies/create" | "/manage/supplies/import"
-  icon: ComponentType<IconProps>
-  iconClassName: string
-  title: string
-  description: string
-}
+  to: '/manage/supplies/create' | '/manage/supplies/import';
+  icon: ComponentType<IconProps>;
+  iconClassName: string;
+  title: string;
+  description: string;
+};
 
 function CreateSupplyMenuItem({
   to,
@@ -35,13 +35,13 @@ function CreateSupplyMenuItem({
 }: CreateSupplyMenuItemProps) {
   return (
     <DropdownMenuLinkItem to={to} className="items-start gap-3 p-2">
-      <Icon className={cn("mt-0.5 size-5 shrink-0", iconClassName)} />
+      <Icon className={cn('mt-0.5 size-5 shrink-0', iconClassName)} />
       <span className="flex flex-col gap-0.5">
         <span className="text-sm font-medium">{title}</span>
         <span className="text-xs text-muted-foreground">{description}</span>
       </span>
     </DropdownMenuLinkItem>
-  )
+  );
 }
 
 export function CreateSupplyMenu() {
@@ -76,5 +76,5 @@ export function CreateSupplyMenu() {
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
-  )
+  );
 }

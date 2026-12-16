@@ -1,21 +1,22 @@
-import { useCallback, useMemo, useState } from "react"
-import { useField } from "@tanstack/react-form"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { CloseCircle } from "@solar-icons/react"
-import { Search } from "lucide-react"
-import { useDebounceValue } from "usehooks-ts"
-
-import { Input } from "@/components/ui/input"
+import { CloseCircle } from '@solar-icons/react';
+import { useField } from '@tanstack/react-form';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Search } from 'lucide-react';
+import { useCallback, useMemo, useState } from 'react';
+import { useDebounceValue } from 'usehooks-ts';
+import type { PageSize } from '@/components/shared/composites/Pagination';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Pagination } from "@/components/shared/composites/Pagination"
+} from '@/components/ui/select';
 import {
   Table,
   TableBody,
@@ -23,37 +24,35 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Label } from "@/components/ui/label"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { useGetOperationOptions } from "@/features/operations/api"
-import { outsourceableOperationsQueryOptions } from "@/features/outsourcing-orders/api/options"
-import { buildCreateOutsourcingOrderPickerColumns } from "@/features/outsourcing-orders/components/composites/CreateOutsourcingOrderPickerColumns"
+} from '@/components/ui/table';
+import { useGetOperationOptions } from '@/features/operations/api';
+import { outsourceableOperationsQueryOptions } from '@/features/outsourcing-orders/api/options';
+import { buildCreateOutsourcingOrderPickerColumns } from '@/features/outsourcing-orders/components/composites/CreateOutsourcingOrderPickerColumns';
+import type { CreateOutsourcingOrderItemValue } from '@/features/outsourcing-orders/schemas/create-outsourcing-order.schema';
 import {
   createOutsourcingOrderFormDefaultValues,
   getOutsourcingItemOperationKey,
-} from "@/features/outsourcing-orders/schemas/create-outsourcing-order.schema"
-import { useGetProductionJobOptions } from "@/features/production-jobs/api"
-import { withForm } from "@/hooks/use-app-form"
-import { cn } from "@/lib/utils"
-import type { CreateOutsourcingOrderItemValue } from "@/features/outsourcing-orders/schemas/create-outsourcing-order.schema"
-import type { OutsourceableOperation } from "@/lib/types/outsourcing-order.type"
-import type { PageSize } from "@/components/shared/composites/Pagination"
+} from '@/features/outsourcing-orders/schemas/create-outsourcing-order.schema';
+import { useGetProductionJobOptions } from '@/features/production-jobs/api';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
+import type { OutsourceableOperation } from '@/lib/types/outsourcing-order.type';
+import { cn } from '@/lib/utils';
 
 // Item form value mirrors OutsourceableOperation field-for-field (xem create-outsourcing-order.schema.ts)
 // cộng 4 field nhập mới, nên chọn 1 dòng chỉ cần spread — không liệt kê lại từng ref lồng thủ công.
 // SL gửi lần này mặc định bằng toàn bộ "Còn được phép gửi" — người dùng chỉnh xuống ở bước ② nếu
 // chỉ gửi một phần, thay vì phải gõ lại từ ô trống mỗi dòng.
 function buildPickedOutsourcingOrderItem(
-  row: OutsourceableOperation
+  row: OutsourceableOperation,
 ): CreateOutsourcingOrderItemValue {
   return {
     ...row,
     quantity: row.remainingQuantity,
     weight: undefined,
     area: undefined,
-    note: "",
-  }
+    note: '',
+  };
 }
 
 export const CreateOutsourcingOrderPickerSection = withForm({
@@ -74,29 +73,29 @@ export const CreateOutsourcingOrderPickerSection = withForm({
     initialOperationId,
     editingOutsourcingOrderId,
   }) {
-    const [page, setPage] = useState(1)
-    const [pageSize, setPageSize] = useState<PageSize>(10)
-    const [q, setQ] = useState("")
-    const [debouncedQ] = useDebounceValue(q, 300)
+    const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState<PageSize>(10);
+    const [q, setQ] = useState('');
+    const [debouncedQ] = useDebounceValue(q, 300);
     const [productionJobId, setProductionJobId] = useState(
-      initialProductionJobId
-    )
-    const [operationId, setOperationId] = useState(initialOperationId)
+      initialProductionJobId,
+    );
+    const [operationId, setOperationId] = useState(initialOperationId);
 
-    const { options: jobOptions } = useGetProductionJobOptions()
-    const { options: operationOptions } = useGetOperationOptions()
+    const { options: jobOptions } = useGetProductionJobOptions();
+    const { options: operationOptions } = useGetOperationOptions();
 
     // `useField`, not `form.Field`'s render-prop — useReactTable/useMemo below are real hooks,
     // same reasoning as PurchaseRequestCreateSupplyPickerSection.tsx.
-    const itemsField = useField({ form, name: "items" })
-    const items = itemsField.state.value
+    const itemsField = useField({ form, name: 'items' });
+    const items = itemsField.state.value;
 
     // Một phiếu chỉ gửi 1 công đoạn: dòng đầu tiên được tích khóa công đoạn của cả phiếu. Các dòng
     // công đoạn khác vẫn hiện nhưng bị vô hiệu hóa (không lọc ẩn đi) — bỏ chọn hết là mở lại.
-    const lockedItem = items.at(0)
+    const lockedItem = items.at(0);
     const lockedOperationKey = lockedItem
       ? getOutsourcingItemOperationKey(lockedItem)
-      : undefined
+      : undefined;
 
     const query = useQuery({
       ...outsourceableOperationsQueryOptions({
@@ -108,53 +107,53 @@ export const CreateOutsourcingOrderPickerSection = withForm({
         excludeOutsourcingOrderId: editingOutsourcingOrderId,
       }),
       placeholderData: keepPreviousData,
-    })
+    });
 
-    const rows = useMemo(() => query.data?.data ?? [], [query.data])
-    const pagination = query.data?.pagination
+    const rows = useMemo(() => query.data?.data ?? [], [query.data]);
+    const pagination = query.data?.pagination;
     const pickedOperationIds = useMemo(
       () => new Set(items.map((item) => item.productionJobOperationId)),
-      [items]
-    )
+      [items],
+    );
 
     const isRowLocked = useCallback(
       (row: OutsourceableOperation) =>
         row.remainingQuantity <= 0 ||
         (lockedOperationKey !== undefined &&
           getOutsourcingItemOperationKey(row) !== lockedOperationKey),
-      [lockedOperationKey]
-    )
+      [lockedOperationKey],
+    );
 
     const toggleRow = useCallback(
       (row: OutsourceableOperation) => {
         const index = items.findIndex(
           (item) =>
-            item.productionJobOperationId === row.productionJobOperationId
-        )
+            item.productionJobOperationId === row.productionJobOperationId,
+        );
         if (index >= 0) {
-          itemsField.removeValue(index)
+          itemsField.removeValue(index);
         } else {
-          itemsField.pushValue(buildPickedOutsourcingOrderItem(row))
+          itemsField.pushValue(buildPickedOutsourcingOrderItem(row));
         }
       },
-      [items, itemsField]
-    )
+      [items, itemsField],
+    );
 
     const pickableRows = useMemo(
       () => rows.filter((row) => !isRowLocked(row)),
-      [rows, isRowLocked]
-    )
+      [rows, isRowLocked],
+    );
     // Chọn cả trang chỉ hợp lệ khi mọi dòng chọn được cùng một công đoạn. Không cần thêm nhánh
     // `lockedOperationKey !== undefined` (isRowLocked đã loại mọi dòng khác key, nên các dòng còn
     // lại tất yếu cùng key) lẫn `length > 0` (size === 1 đã bao hàm).
     const canToggleAll =
-      new Set(pickableRows.map(getOutsourcingItemOperationKey)).size === 1
+      new Set(pickableRows.map(getOutsourcingItemOperationKey)).size === 1;
 
     const toggleAll = useCallback(
       (checked: boolean) => {
         const pageIds = new Set(
-          pickableRows.map((row) => row.productionJobOperationId)
-        )
+          pickableRows.map((row) => row.productionJobOperationId),
+        );
         itemsField.setValue(
           checked
             ? [
@@ -162,23 +161,23 @@ export const CreateOutsourcingOrderPickerSection = withForm({
                 ...pickableRows
                   .filter(
                     (row) =>
-                      !pickedOperationIds.has(row.productionJobOperationId)
+                      !pickedOperationIds.has(row.productionJobOperationId),
                   )
                   .map(buildPickedOutsourcingOrderItem),
               ]
             : items.filter(
-                (item) => !pageIds.has(item.productionJobOperationId)
-              )
-        )
+                (item) => !pageIds.has(item.productionJobOperationId),
+              ),
+        );
       },
-      [pickableRows, pickedOperationIds, items, itemsField]
-    )
+      [pickableRows, pickedOperationIds, items, itemsField],
+    );
 
     const allChecked =
       pickableRows.length > 0 &&
       pickableRows.every((row) =>
-        pickedOperationIds.has(row.productionJobOperationId)
-      )
+        pickedOperationIds.has(row.productionJobOperationId),
+      );
 
     const columns = useMemo(
       () =>
@@ -199,14 +198,14 @@ export const CreateOutsourcingOrderPickerSection = withForm({
         isRowLocked,
         toggleRow,
         toggleAll,
-      ]
-    )
+      ],
+    );
 
     const table = useTable({
       data: rows,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -241,8 +240,8 @@ export const CreateOutsourcingOrderPickerSection = withForm({
                 value={q}
                 disabled={disabled}
                 onChange={(event) => {
-                  setQ(event.target.value)
-                  setPage(1)
+                  setQ(event.target.value);
+                  setPage(1);
                 }}
               />
               <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -257,12 +256,12 @@ export const CreateOutsourcingOrderPickerSection = withForm({
               Job
             </Label>
             <Select
-              items={[{ value: "all", label: "Tất cả Job" }, ...jobOptions]}
-              value={productionJobId ?? "all"}
+              items={[{ value: 'all', label: 'Tất cả Job' }, ...jobOptions]}
+              value={productionJobId ?? 'all'}
               onValueChange={(value) => {
-                if (value === null) return
-                setProductionJobId(value === "all" ? undefined : value)
-                setPage(1)
+                if (value === null) return;
+                setProductionJobId(value === 'all' ? undefined : value);
+                setPage(1);
               }}
               disabled={disabled}
             >
@@ -289,14 +288,14 @@ export const CreateOutsourcingOrderPickerSection = withForm({
             </Label>
             <Select
               items={[
-                { value: "all", label: "Tất cả công đoạn" },
+                { value: 'all', label: 'Tất cả công đoạn' },
                 ...operationOptions,
               ]}
-              value={operationId ?? "all"}
+              value={operationId ?? 'all'}
               onValueChange={(value) => {
-                if (value === null) return
-                setOperationId(value === "all" ? undefined : value)
-                setPage(1)
+                if (value === null) return;
+                setOperationId(value === 'all' ? undefined : value);
+                setPage(1);
               }}
               disabled={disabled}
             >
@@ -351,7 +350,7 @@ export const CreateOutsourcingOrderPickerSection = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -359,7 +358,7 @@ export const CreateOutsourcingOrderPickerSection = withForm({
             </TableHeader>
             <TableBody
               className={cn(
-                query.isFetching && "pointer-events-none opacity-50"
+                query.isFetching && 'pointer-events-none opacity-50',
               )}
             >
               {table.getRowModel().rows.length === 0 ? (
@@ -369,8 +368,8 @@ export const CreateOutsourcingOrderPickerSection = withForm({
                       colSpan={columns.length}
                       title={
                         query.isPending
-                          ? "Đang tải..."
-                          : "Không tìm thấy chi tiết nào"
+                          ? 'Đang tải...'
+                          : 'Không tìm thấy chi tiết nào'
                       }
                     />
                   </TableCell>
@@ -378,23 +377,23 @@ export const CreateOutsourcingOrderPickerSection = withForm({
               ) : (
                 table.getRowModel().rows.map((row) => {
                   const isPicked = pickedOperationIds.has(
-                    row.original.productionJobOperationId
-                  )
-                  const isLocked = isRowLocked(row.original)
+                    row.original.productionJobOperationId,
+                  );
+                  const isLocked = isRowLocked(row.original);
 
                   return (
                     <TableRow
                       key={row.id}
                       className={cn(
-                        "h-14 bg-card",
+                        'h-14 bg-card',
                         isLocked
-                          ? "opacity-60"
-                          : "cursor-pointer hover:bg-muted/25",
-                        isPicked && "bg-primary/5"
+                          ? 'opacity-60'
+                          : 'cursor-pointer hover:bg-muted/25',
+                        isPicked && 'bg-primary/5',
                       )}
                       title={
                         isLocked && row.original.remainingQuantity > 0
-                          ? "Khác công đoạn đang chọn của phiếu"
+                          ? 'Khác công đoạn đang chọn của phiếu'
                           : undefined
                       }
                       onClick={() =>
@@ -406,18 +405,18 @@ export const CreateOutsourcingOrderPickerSection = withForm({
                           key={cell.id}
                           className={cell.column.columnDef.meta?.cellClassName}
                           onClick={(event) =>
-                            cell.column.id === "select" &&
+                            cell.column.id === 'select' &&
                             event.stopPropagation()
                           }
                         >
                           {flexRender(
                             cell.column.columnDef.cell,
-                            cell.getContext()
+                            cell.getContext(),
                           )}
                         </TableCell>
                       ))}
                     </TableRow>
-                  )
+                  );
                 })
               )}
             </TableBody>
@@ -431,14 +430,14 @@ export const CreateOutsourcingOrderPickerSection = withForm({
             total={pagination.totalRecords}
             onPageChange={setPage}
             onPageSizeChange={(nextPageSize) => {
-              setPageSize(nextPageSize)
-              setPage(1)
+              setPageSize(nextPageSize);
+              setPage(1);
             }}
             disabled={disabled}
             className="mt-3"
           />
         )}
       </div>
-    )
+    );
   },
-})
+});

@@ -1,8 +1,9 @@
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { ClipboardList, Plus } from "lucide-react"
-
-import { LinkButton } from "@/components/ui/button"
+import { flexRender, useTable } from '@tanstack/react-table';
+import { ClipboardList, Plus } from 'lucide-react';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { LinkButton } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -10,21 +11,19 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { useRoutePagination } from "@/hooks/use-route-pagination"
-import { purchaseRequestColumns } from "@/features/purchase-requests/components/composites/PurchaseRequestsTableColumns"
-import { cn } from "@/lib/utils"
-import type { PurchaseRequest } from "@/lib/types/purchase-request.type"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
+} from '@/components/ui/table';
+import { purchaseRequestColumns } from '@/features/purchase-requests/components/composites/PurchaseRequestsTableColumns';
+import { useRoutePagination } from '@/hooks/use-route-pagination';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
+import type { PurchaseRequest } from '@/lib/types/purchase-request.type';
+import { cn } from '@/lib/utils';
 
 type PurchaseRequestsTableProps = {
-  rows: PurchaseRequest[]
-  pagination: PaginationMeta
-  isPending: boolean
-}
+  rows: PurchaseRequest[];
+  pagination: PaginationMeta;
+  isPending: boolean;
+};
 
 // Bảng danh sách đề xuất mua hàng — tự dựng useReactTable/flexRender thay vì qua một khung
 // DataTable dùng chung, để mỗi trang danh sách tự do tiến hoá riêng.
@@ -37,15 +36,15 @@ export function PurchaseRequestsTable({
     data: rows,
     columns: purchaseRequestColumns,
     features: appTableFeatures,
-  })
+  });
 
-  const { onPageChange, onPageSizeChange } = useRoutePagination()
+  const { onPageChange, onPageSizeChange } = useRoutePagination();
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {rows.length === 0 ? (
@@ -79,7 +78,7 @@ export function PurchaseRequestsTable({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -98,7 +97,7 @@ export function PurchaseRequestsTable({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -118,5 +117,5 @@ export function PurchaseRequestsTable({
         className="pt-4"
       />
     </div>
-  )
+  );
 }

@@ -1,6 +1,4 @@
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-
+import { flexRender, useTable } from '@tanstack/react-table';
 import {
   Table,
   TableBody,
@@ -8,14 +6,15 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { purchaseQuotationAllocationsColumns } from "@/features/purchase-quotations/components/composites/PurchaseQuotationAllocationsColumns"
-import { cn } from "@/lib/utils"
-import type { PurchaseQuotationItemDetail } from "@/lib/types/purchase-quotation.type"
+} from '@/components/ui/table';
+import { purchaseQuotationAllocationsColumns } from '@/features/purchase-quotations/components/composites/PurchaseQuotationAllocationsColumns';
+import { appTableFeatures } from '@/lib/table-features';
+import type { PurchaseQuotationItemDetail } from '@/lib/types/purchase-quotation.type';
+import { cn } from '@/lib/utils';
 
 type PurchaseQuotationAllocationsTableProps = {
-  item: PurchaseQuotationItemDetail
-}
+  item: PurchaseQuotationItemDetail;
+};
 
 export function PurchaseQuotationAllocationsTable({
   item,
@@ -24,7 +23,7 @@ export function PurchaseQuotationAllocationsTable({
     data: item.allocations,
     columns: purchaseQuotationAllocationsColumns,
     features: appTableFeatures,
-  })
+  });
 
   return (
     <div className="overflow-x-auto">
@@ -35,14 +34,14 @@ export function PurchaseQuotationAllocationsTable({
               <TableHead
                 key={header.id}
                 className={cn(
-                  "border-b border-primary/15 text-xs font-medium text-muted-foreground",
-                  header.column.columnDef.meta?.headerClassName
+                  'border-b border-primary/15 text-xs font-medium text-muted-foreground',
+                  header.column.columnDef.meta?.headerClassName,
                 )}
               >
                 {!header.isPlaceholder &&
                   flexRender(
                     header.column.columnDef.header,
-                    header.getContext()
+                    header.getContext(),
                   )}
               </TableHead>
             ))}
@@ -68,8 +67,8 @@ export function PurchaseQuotationAllocationsTable({
                   <TableCell
                     key={cell.id}
                     className={cn(
-                      "border-b border-primary/15 py-1.5 text-xs",
-                      cell.column.columnDef.meta?.cellClassName
+                      'border-b border-primary/15 py-1.5 text-xs',
+                      cell.column.columnDef.meta?.cellClassName,
                     )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -81,5 +80,5 @@ export function PurchaseQuotationAllocationsTable({
         </TableBody>
       </Table>
     </div>
-  )
+  );
 }

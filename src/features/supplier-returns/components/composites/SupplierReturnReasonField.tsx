@@ -1,33 +1,33 @@
-import { useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Check, Loader2 } from "lucide-react"
-import { toast } from "sonner"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Check, Loader2 } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
-import { Textarea } from "@/components/ui/textarea"
-import { updateSupplierReturn } from "@/features/supplier-returns/api/server-functions/update-supplier-return.api"
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { updateSupplierReturn } from '@/features/supplier-returns/api/server-functions/update-supplier-return.api';
 
 type SupplierReturnReasonFieldProps = {
-  supplierReturnId: string
-  returnReason: string | null
-  editable: boolean
-}
+  supplierReturnId: string;
+  returnReason: string | null;
+  editable: boolean;
+};
 
 export function SupplierReturnReasonField({
   supplierReturnId,
   returnReason,
   editable,
 }: SupplierReturnReasonFieldProps) {
-  const queryClient = useQueryClient()
-  const updateSupplierReturnFn = useServerFn(updateSupplierReturn)
+  const queryClient = useQueryClient();
+  const updateSupplierReturnFn = useServerFn(updateSupplierReturn);
 
-  const [localValue, setLocalValue] = useState(returnReason ?? "")
-  const [syncedValue, setSyncedValue] = useState(returnReason ?? "")
+  const [localValue, setLocalValue] = useState(returnReason ?? '');
+  const [syncedValue, setSyncedValue] = useState(returnReason ?? '');
 
-  if ((returnReason ?? "") !== syncedValue) {
-    setSyncedValue(returnReason ?? "")
-    setLocalValue(returnReason ?? "")
+  if ((returnReason ?? '') !== syncedValue) {
+    setSyncedValue(returnReason ?? '');
+    setLocalValue(returnReason ?? '');
   }
 
   const { mutate: save, isPending } = useMutation({
@@ -40,23 +40,23 @@ export function SupplierReturnReasonField({
       }),
     onSuccess: async () => {
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["supplier-returns"] }),
-        queryClient.invalidateQueries({ queryKey: ["iqc"] }),
-      ])
-      toast.success("Đã cập nhật lý do trả hàng")
+        queryClient.invalidateQueries({ queryKey: ['supplier-returns'] }),
+        queryClient.invalidateQueries({ queryKey: ['iqc'] }),
+      ]);
+      toast.success('Đã cập nhật lý do trả hàng');
     },
     onError: (error) => {
-      toast.error(error.message)
-      setLocalValue(returnReason ?? "")
+      toast.error(error.message);
+      setLocalValue(returnReason ?? '');
     },
-  })
+  });
 
-  const hasChanged = localValue.trim() !== (returnReason ?? "").trim()
+  const hasChanged = localValue.trim() !== (returnReason ?? '').trim();
 
   const handleBlur = () => {
-    if (!hasChanged || isPending) return
-    save(localValue)
-  }
+    if (!hasChanged || isPending) return;
+    save(localValue);
+  };
 
   if (!editable) {
     return (
@@ -65,10 +65,10 @@ export function SupplierReturnReasonField({
           Lý do trả
         </p>
         <p className="text-sm whitespace-pre-wrap text-foreground">
-          {returnReason ?? "—"}
+          {returnReason ?? '—'}
         </p>
       </div>
-    )
+    );
   }
 
   return (
@@ -99,10 +99,10 @@ export function SupplierReturnReasonField({
           onChange={(event) => setLocalValue(event.target.value)}
           onBlur={handleBlur}
           onKeyDown={(event) => {
-            if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
-              event.preventDefault()
+            if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+              event.preventDefault();
               if (hasChanged && !isPending) {
-                save(localValue)
+                save(localValue);
               }
             }
           }}
@@ -129,5 +129,5 @@ export function SupplierReturnReasonField({
         )}
       </div>
     </div>
-  )
+  );
 }

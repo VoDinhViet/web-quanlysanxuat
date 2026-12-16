@@ -1,6 +1,6 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { IqcResult, IqcStatus } from "@/lib/types/iqc.type"
+import { IqcResult, IqcStatus } from '@/lib/types/iqc.type';
 
 // Mirrors the backend's GetIqcsReqDto (GET /api/iqc). Every optional field carries
 // `.catch(undefined)` so a hand-mangled URL degrades gracefully instead of taking the route down.
@@ -17,6 +17,6 @@ export const iqcSearchSchema = z.object({
   supplierId: z.string().trim().min(1).optional().catch(undefined),
   result: z.enum(IqcResult).optional().catch(undefined),
   status: z.enum(IqcStatus).optional().catch(undefined),
-})
+});
 
-export type IqcSearchSchema = z.infer<typeof iqcSearchSchema>
+export type IqcSearchSchema = z.infer<typeof iqcSearchSchema>;

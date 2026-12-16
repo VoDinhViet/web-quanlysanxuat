@@ -1,30 +1,29 @@
-import { useEffect } from "react"
-import { useField } from "@tanstack/react-form"
-
-import { ComboboxField } from "@/components/shared/composites/ComboboxField"
-import type { ComboboxOption } from "@/components/shared/composites/ComboboxField"
-import { withForm } from "@/hooks/use-app-form"
-import { useGetCustomerOptions } from "@/features/customers/api"
-import { useGetSupplierOptions } from "@/features/suppliers/api"
-import { PurchaseOrderLinks } from "@/features/inventory-receipts/components/primitives/InventoryReceiptTableCells"
-import { useGetProductionJobOptions } from "@/features/production-jobs/api"
-import { getReceiptDateRange } from "@/features/inventory-receipts/constants/receipt-date"
-import { updateInventoryReceiptFormDefaultValues } from "@/features/inventory-receipts/schemas/update-inventory-receipt.schema"
+import { useField } from '@tanstack/react-form';
+import { useEffect } from 'react';
+import type { ComboboxOption } from '@/components/shared/composites/ComboboxField';
+import { ComboboxField } from '@/components/shared/composites/ComboboxField';
+import { useGetCustomerOptions } from '@/features/customers/api';
+import { PurchaseOrderLinks } from '@/features/inventory-receipts/components/primitives/InventoryReceiptTableCells';
+import { getReceiptDateRange } from '@/features/inventory-receipts/constants/receipt-date';
+import { updateInventoryReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/update-inventory-receipt.schema';
+import { useGetProductionJobOptions } from '@/features/production-jobs/api';
+import { useGetSupplierOptions } from '@/features/suppliers/api';
+import { withForm } from '@/hooks/use-app-form';
+import type { InventoryReceiptPurchaseOrderRef } from '@/lib/types/inventory-receipt.type';
 import {
   InventoryReceiptType,
   inventoryReceiptTypeLabels,
-} from "@/lib/types/inventory-receipt.type"
-import type { InventoryReceiptPurchaseOrderRef } from "@/lib/types/inventory-receipt.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
+} from '@/lib/types/inventory-receipt.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-const receiptTypeOptions = buildOptionsFromLabels(inventoryReceiptTypeLabels)
+const receiptTypeOptions = buildOptionsFromLabels(inventoryReceiptTypeLabels);
 
 // Không có `code` — bất biến sau khi tạo phiếu, hiển thị read-only qua prop thay vì field.
 export const UpdateInventoryReceiptHeaderSection = withForm({
   defaultValues: updateInventoryReceiptFormDefaultValues,
   props: {
     disabled: false,
-    receiptCode: "",
+    receiptCode: '',
     initialSupplier: undefined as ComboboxOption | undefined,
     initialCustomer: undefined as ComboboxOption | undefined,
     purchaseOrders: [] as InventoryReceiptPurchaseOrderRef[],
@@ -39,33 +38,33 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
     purchaseOrders,
     initialProductionJob,
   }) {
-    const { min, max } = getReceiptDateRange()
-    const supplier = useGetSupplierOptions()
-    const customer = useGetCustomerOptions()
+    const { min, max } = getReceiptDateRange();
+    const supplier = useGetSupplierOptions();
+    const customer = useGetCustomerOptions();
     // `null` — mọi trạng thái Job: sửa phiếu nháp cũ vẫn cần thấy Job dù đã COMPLETED.
-    const productionJob = useGetProductionJobOptions(null)
-    const receiptType = useField({ form, name: "receiptType" }).state.value
-    const isOther = receiptType === InventoryReceiptType.OTHER
-    const isReturn = receiptType === InventoryReceiptType.RETURN
-    const hasReason = isOther || isReturn
+    const productionJob = useGetProductionJobOptions(null);
+    const receiptType = useField({ form, name: 'receiptType' }).state.value;
+    const isOther = receiptType === InventoryReceiptType.OTHER;
+    const isReturn = receiptType === InventoryReceiptType.RETURN;
+    const hasReason = isOther || isReturn;
 
     useEffect(() => {
       if (receiptType !== InventoryReceiptType.PURCHASE) {
-        form.setFieldValue("supplierId", "")
+        form.setFieldValue('supplierId', '');
       }
       if (!isReturn) {
-        form.setFieldValue("customerId", "")
+        form.setFieldValue('customerId', '');
       }
       if (receiptType !== InventoryReceiptType.PRODUCTION) {
-        form.setFieldValue("productionJobId", "")
+        form.setFieldValue('productionJobId', '');
       }
       if (!hasReason) {
-        form.setFieldValue("reason", "")
+        form.setFieldValue('reason', '');
       }
-    }, [receiptType, isReturn, hasReason, form])
+    }, [receiptType, isReturn, hasReason, form]);
 
-    const isPurchase = receiptType === InventoryReceiptType.PURCHASE
-    const isProduction = receiptType === InventoryReceiptType.PRODUCTION
+    const isPurchase = receiptType === InventoryReceiptType.PURCHASE;
+    const isProduction = receiptType === InventoryReceiptType.PRODUCTION;
 
     return (
       <div className="overflow-hidden rounded-lg bg-card shadow-card">
@@ -110,7 +109,7 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
                   label="Nhà cung cấp"
                   placeholder="Chọn nhà cung cấp"
                   value={field.state.value || undefined}
-                  onValueChange={(next) => field.handleChange(next ?? "")}
+                  onValueChange={(next) => field.handleChange(next ?? '')}
                   onBlur={field.handleBlur}
                   options={supplier.options}
                   onSearchChange={supplier.onSearchChange}
@@ -140,7 +139,7 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
                   label="Khách hàng cung cấp"
                   placeholder="Chọn khách hàng"
                   value={field.state.value || undefined}
-                  onValueChange={(next) => field.handleChange(next ?? "")}
+                  onValueChange={(next) => field.handleChange(next ?? '')}
                   onBlur={field.handleBlur}
                   options={customer.options}
                   onSearchChange={customer.onSearchChange}
@@ -181,7 +180,7 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
                   label="Lệnh sản xuất (Job)"
                   placeholder="Chọn Job cần nhập kho thành phẩm"
                   value={field.state.value || undefined}
-                  onValueChange={(next) => field.handleChange(next ?? "")}
+                  onValueChange={(next) => field.handleChange(next ?? '')}
                   onBlur={field.handleBlur}
                   options={productionJob.options}
                   onSearchChange={productionJob.onSearchChange}
@@ -202,8 +201,8 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
                   required={isOther}
                   placeholder={
                     isOther
-                      ? "Ví dụ: Trả vật tư dư từ LSX..., Thu hồi vật tư..."
-                      : "Ví dụ: PO khách số..., vật tư gia công cho đơn..."
+                      ? 'Ví dụ: Trả vật tư dư từ LSX..., Thu hồi vật tư...'
+                      : 'Ví dụ: PO khách số..., vật tư gia công cho đơn...'
                   }
                   disabled={disabled}
                   className="sm:col-span-2"
@@ -224,6 +223,6 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
           </form.AppField>
         </div>
       </div>
-    )
+    );
   },
-})
+});

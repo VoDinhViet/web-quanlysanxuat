@@ -1,43 +1,43 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useSuspenseQuery } from "@tanstack/react-query"
-import { useDebounceCallback } from "usehooks-ts"
-import { ListFilter, RotateCw, Search } from "lucide-react"
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { ListFilter, RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
 
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover"
+} from '@/components/ui/popover';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { supplierOptionsQueryOptions } from "@/features/suppliers/api"
-import type { InventoryDocumentStatus } from "@/lib/types/supplier-return.type"
-import { inventoryDocumentStatusLabels } from "@/lib/types/supplier-return.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-import type { SelectOption } from "@/lib/utils"
+} from '@/components/ui/select';
+import { supplierOptionsQueryOptions } from '@/features/suppliers/api';
+import type { InventoryDocumentStatus } from '@/lib/types/supplier-return.type';
+import { inventoryDocumentStatusLabels } from '@/lib/types/supplier-return.type';
+import type { SelectOption } from '@/lib/utils';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
 const statusOptions: SelectOption[] = [
-  { value: "all", label: "Tất cả" },
+  { value: 'all', label: 'Tất cả' },
   ...buildOptionsFromLabels(inventoryDocumentStatusLabels),
-]
+];
 
 export function SupplierReturnsTableFilter() {
-  const search = useSearch({ from: "/(authed)/manage_/supplier-returns/" })
-  const navigate = useNavigate({ from: "/manage/supplier-returns/" })
+  const search = useSearch({ from: '/(authed)/manage_/supplier-returns/' });
+  const navigate = useNavigate({ from: '/manage/supplier-returns/' });
 
   // The route loader already prefetches this — resolves synchronously off cache.
   const { data: supplierOptions } = useSuspenseQuery(
-    supplierOptionsQueryOptions()
-  )
+    supplierOptionsQueryOptions(),
+  );
 
   // Fields tucked behind the "Bộ lọc" popover — count so the trigger can hint they're active
   // even while the popover is closed.
@@ -46,17 +46,19 @@ export function SupplierReturnsTableFilter() {
     search.status,
     search.poCode,
     search.iqcCode,
-  ].filter(Boolean).length
+  ].filter(Boolean).length;
 
-  const [supplyKeyword, setSupplyKeyword] = useState(search.supplyKeyword ?? "")
-  const [poCode, setPoCode] = useState(search.poCode ?? "")
-  const [iqcCode, setIqcCode] = useState(search.iqcCode ?? "")
+  const [supplyKeyword, setSupplyKeyword] = useState(
+    search.supplyKeyword ?? '',
+  );
+  const [poCode, setPoCode] = useState(search.poCode ?? '');
+  const [iqcCode, setIqcCode] = useState(search.iqcCode ?? '');
 
   // Filters as the user types, 300ms after the last keystroke — same idiom as
   // IqcTableFilter.tsx. `replace: true` keeps rapid keystrokes from flooding history; discrete
   // Select changes below push instead so Back undoes them one at a time.
   const handleSupplyKeywordChange = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -64,11 +66,11 @@ export function SupplierReturnsTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handlePoCodeChange = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -76,11 +78,11 @@ export function SupplierReturnsTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleIqcCodeChange = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -88,29 +90,29 @@ export function SupplierReturnsTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleSupplierChange = (value: string) => {
-    const supplierId = value === "all" ? undefined : value
-    void navigate({ search: (prev) => ({ ...prev, supplierId, page: 1 }) })
-  }
+    const supplierId = value === 'all' ? undefined : value;
+    void navigate({ search: (prev) => ({ ...prev, supplierId, page: 1 }) });
+  };
 
   const handleStatusChange = (value: string) => {
     const status =
-      value === "all" ? undefined : (value as InventoryDocumentStatus)
-    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) })
-  }
+      value === 'all' ? undefined : (value as InventoryDocumentStatus);
+    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) });
+  };
 
   const resetFilters = () => {
     // Cancel every debounce first — a call still in flight would re-apply the term the user just
     // cleared, ~300ms after the box goes blank.
-    handleSupplyKeywordChange.cancel()
-    handlePoCodeChange.cancel()
-    handleIqcCodeChange.cancel()
-    setSupplyKeyword("")
-    setPoCode("")
-    setIqcCode("")
+    handleSupplyKeywordChange.cancel();
+    handlePoCodeChange.cancel();
+    handleIqcCodeChange.cancel();
+    setSupplyKeyword('');
+    setPoCode('');
+    setIqcCode('');
     void navigate({
       search: (prev) => {
         const {
@@ -120,11 +122,11 @@ export function SupplierReturnsTableFilter() {
           supplierId: _supplierId,
           status: _status,
           ...rest
-        } = prev
-        return { ...rest, page: 1 }
+        } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-col gap-3 bg-card px-4 py-3.5 lg:flex-row lg:items-center lg:px-5">
@@ -136,8 +138,8 @@ export function SupplierReturnsTableFilter() {
           placeholder="Nhập mã vật tư, tên vật tư..."
           value={supplyKeyword}
           onChange={(event) => {
-            setSupplyKeyword(event.target.value)
-            handleSupplyKeywordChange(event.target.value)
+            setSupplyKeyword(event.target.value);
+            handleSupplyKeywordChange(event.target.value);
           }}
         />
         <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -172,13 +174,13 @@ export function SupplierReturnsTableFilter() {
                 </Label>
                 <Select
                   items={[
-                    { value: "all", label: "Tất cả" },
+                    { value: 'all', label: 'Tất cả' },
                     ...supplierOptions.map((option) => ({
                       value: option.id,
                       label: option.name,
                     })),
                   ]}
-                  value={search.supplierId ?? "all"}
+                  value={search.supplierId ?? 'all'}
                   onValueChange={(value) =>
                     value !== null && handleSupplierChange(value)
                   }
@@ -210,7 +212,7 @@ export function SupplierReturnsTableFilter() {
                 </Label>
                 <Select
                   items={statusOptions}
-                  value={search.status ?? "all"}
+                  value={search.status ?? 'all'}
                   onValueChange={(value) =>
                     value !== null && handleStatusChange(value)
                   }
@@ -245,8 +247,8 @@ export function SupplierReturnsTableFilter() {
                   placeholder="Nhập mã PO"
                   value={poCode}
                   onChange={(event) => {
-                    setPoCode(event.target.value)
-                    handlePoCodeChange(event.target.value)
+                    setPoCode(event.target.value);
+                    handlePoCodeChange(event.target.value);
                   }}
                 />
               </div>
@@ -265,8 +267,8 @@ export function SupplierReturnsTableFilter() {
                   placeholder="Nhập mã IQC"
                   value={iqcCode}
                   onChange={(event) => {
-                    setIqcCode(event.target.value)
-                    handleIqcCodeChange(event.target.value)
+                    setIqcCode(event.target.value);
+                    handleIqcCodeChange(event.target.value);
                   }}
                 />
               </div>
@@ -285,5 +287,5 @@ export function SupplierReturnsTableFilter() {
         </Button>
       </div>
     </div>
-  )
+  );
 }

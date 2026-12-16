@@ -1,54 +1,53 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useSuspenseQuery } from "@tanstack/react-query"
-import { useDebounceCallback } from "usehooks-ts"
-import { Plus, RotateCw, Search } from "lucide-react"
-
-import { Button, LinkButton } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { Plus, RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
+import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
+import { UserCombobox } from '@/components/shared/composites/UserCombobox';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
-import { UserCombobox } from "@/components/shared/composites/UserCombobox"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { departmentOptionsQueryOptions } from "@/features/departments/api"
-import { purchaseRequestStatusLabels } from "@/lib/types/purchase-request.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-import type { PurchaseRequestStatus } from "@/lib/types/purchase-request.type"
+} from '@/components/ui/select';
+import { departmentOptionsQueryOptions } from '@/features/departments/api';
+import type { PurchaseRequestStatus } from '@/lib/types/purchase-request.type';
+import { purchaseRequestStatusLabels } from '@/lib/types/purchase-request.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
 const statusFilterOptions = [
-  { value: "all", label: "Tất cả" },
+  { value: 'all', label: 'Tất cả' },
   ...buildOptionsFromLabels(purchaseRequestStatusLabels),
-]
+];
 
 export function PurchaseRequestsTableFilter() {
-  const search = useSearch({ from: "/(authed)/manage_/purchase-requests/" })
-  const navigate = useNavigate({ from: "/manage/purchase-requests/" })
-  const [q, setQ] = useState(search.q ?? "")
+  const search = useSearch({ from: '/(authed)/manage_/purchase-requests/' });
+  const navigate = useNavigate({ from: '/manage/purchase-requests/' });
+  const [q, setQ] = useState(search.q ?? '');
 
   // Reference list with a fixed key — the loader already prefetched it, resolves synchronously.
   const { data: departments } = useSuspenseQuery(
-    departmentOptionsQueryOptions()
-  )
+    departmentOptionsQueryOptions(),
+  );
   const departmentOptions = [
-    { value: "all", label: "Tất cả" },
+    { value: 'all', label: 'Tất cả' },
     ...departments.map((department) => ({
       value: department.id,
       label: department.name,
     })),
-  ]
+  ];
 
   // Filters as the user types, 300ms after the last keystroke — same idiom as
   // ProductionJobsTableFilter.tsx. An empty term becomes `undefined` so the search
   // schema's `.optional()` drops `q` from the URL entirely.
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -56,18 +55,18 @@ export function PurchaseRequestsTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleStatusChange = (value: string) => {
     const status =
-      value === "all" ? undefined : (value as PurchaseRequestStatus)
-    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) })
-  }
+      value === 'all' ? undefined : (value as PurchaseRequestStatus);
+    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) });
+  };
 
   const handleDateRangeChange = (
     createdStartDate: string | undefined,
-    createdEndDate: string | undefined
+    createdEndDate: string | undefined,
   ) => {
     void navigate({
       search: (prev) => ({
@@ -76,23 +75,23 @@ export function PurchaseRequestsTableFilter() {
         createdEndDate,
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const handleDepartmentChange = (value: string) => {
-    const departmentId = value === "all" ? undefined : value
-    void navigate({ search: (prev) => ({ ...prev, departmentId, page: 1 }) })
-  }
+    const departmentId = value === 'all' ? undefined : value;
+    void navigate({ search: (prev) => ({ ...prev, departmentId, page: 1 }) });
+  };
 
   const handleRequesterChange = (requesterId?: string) => {
-    void navigate({ search: (prev) => ({ ...prev, requesterId, page: 1 }) })
-  }
+    void navigate({ search: (prev) => ({ ...prev, requesterId, page: 1 }) });
+  };
 
   const resetFilters = () => {
     // Cancel first: a debounced call still in flight would re-apply the term the
     // user just cleared, ~300ms after the box goes blank.
-    handleSearch.cancel()
-    setQ("")
+    handleSearch.cancel();
+    setQ('');
     void navigate({
       search: (prev) => {
         const {
@@ -103,11 +102,11 @@ export function PurchaseRequestsTableFilter() {
           createdStartDate: _createdStartDate,
           createdEndDate: _createdEndDate,
           ...rest
-        } = prev
-        return { ...rest, page: 1 }
+        } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
@@ -122,7 +121,7 @@ export function PurchaseRequestsTableFilter() {
             </Label>
             <Select
               items={statusFilterOptions}
-              value={search.status ?? "all"}
+              value={search.status ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleStatusChange(value)
               }
@@ -167,7 +166,7 @@ export function PurchaseRequestsTableFilter() {
             </Label>
             <Select
               items={departmentOptions}
-              value={search.departmentId ?? "all"}
+              value={search.departmentId ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleDepartmentChange(value)
               }
@@ -216,8 +215,8 @@ export function PurchaseRequestsTableFilter() {
                 placeholder="Tìm kiếm: Mã PR, PO, Job, Vật tư, Người đề xuất..."
                 value={q}
                 onChange={(event) => {
-                  setQ(event.target.value)
-                  handleSearch(event.target.value)
+                  setQ(event.target.value);
+                  handleSearch(event.target.value);
                 }}
               />
               <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -248,5 +247,5 @@ export function PurchaseRequestsTableFilter() {
         </div>
       </div>
     </div>
-  )
+  );
 }

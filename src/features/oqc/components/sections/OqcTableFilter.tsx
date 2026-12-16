@@ -1,75 +1,74 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation } from "@tanstack/react-query"
-import { useDebounceCallback } from "usehooks-ts"
-import { Download, RotateCw, Search } from "lucide-react"
-import { toast } from "sonner"
-
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useMutation } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { Download, RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { useDebounceCallback } from 'usehooks-ts';
+import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
-import { exportOqc } from "@/features/oqc/api/server-functions/export-oqc.api"
-import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
-import type { IqcResult } from "@/lib/types/iqc.type"
-import { iqcResultLabels } from "@/lib/types/iqc.type"
-import type { OqcDisposition, OqcStatus } from "@/lib/types/oqc.type"
-import { oqcDispositionLabels, oqcStatusLabels } from "@/lib/types/oqc.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-import type { SelectOption } from "@/lib/utils"
+} from '@/components/ui/select';
+import { exportOqc } from '@/features/oqc/api/server-functions/export-oqc.api';
+import { downloadBase64File, XLSX_MIME_TYPE } from '@/lib/download-file';
+import type { IqcResult } from '@/lib/types/iqc.type';
+import { iqcResultLabels } from '@/lib/types/iqc.type';
+import type { OqcDisposition, OqcStatus } from '@/lib/types/oqc.type';
+import { oqcDispositionLabels, oqcStatusLabels } from '@/lib/types/oqc.type';
+import type { SelectOption } from '@/lib/utils';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
 const resultOptions: SelectOption[] = [
-  { value: "all", label: "Tất cả kết quả" },
+  { value: 'all', label: 'Tất cả kết quả' },
   ...buildOptionsFromLabels(iqcResultLabels),
-]
+];
 
 const statusOptions: SelectOption[] = [
-  { value: "all", label: "Tất cả trạng thái" },
+  { value: 'all', label: 'Tất cả trạng thái' },
   ...buildOptionsFromLabels(oqcStatusLabels),
-]
+];
 
 const dispositionOptions: SelectOption[] = [
-  { value: "all", label: "Tất cả phương án xử lý" },
+  { value: 'all', label: 'Tất cả phương án xử lý' },
   ...buildOptionsFromLabels(oqcDispositionLabels),
-]
+];
 
 // Không còn nút/tác vụ tạo OQC thủ công trên danh sách nữa — lối vào duy nhất giờ là nút
 // "Yêu cầu OQC" ở header chi tiết Job (ProductionJobDetailHeader.tsx), gọi thẳng
 // POST /production-jobs/:jobId/qc, không điều hướng sang màn OQC.
 export function OqcTableFilter() {
-  const search = useSearch({ from: "/(authed)/manage_/oqc/" })
-  const navigate = useNavigate({ from: "/manage/oqc/" })
+  const search = useSearch({ from: '/(authed)/manage_/oqc/' });
+  const navigate = useNavigate({ from: '/manage/oqc/' });
 
-  const [q, setQ] = useState(search.q ?? "")
+  const [q, setQ] = useState(search.q ?? '');
 
-  const exportOqcFn = useServerFn(exportOqc)
+  const exportOqcFn = useServerFn(exportOqc);
   const { mutateAsync: exportExcel, isPending: isExporting } = useMutation({
     mutationFn: () => exportOqcFn({ data: search }),
-  })
+  });
 
   const handleExport = () => {
     toast.promise(
       exportExcel().then(({ base64, filename }) => {
-        downloadBase64File(base64, filename, XLSX_MIME_TYPE)
+        downloadBase64File(base64, filename, XLSX_MIME_TYPE);
       }),
       {
-        loading: "Đang xuất file Excel OQC...",
-        success: "Đã xuất file Excel OQC",
-        error: (error) => error.message || "Xuất file thất bại",
-      }
-    )
-  }
+        loading: 'Đang xuất file Excel OQC...',
+        success: 'Đã xuất file Excel OQC',
+        error: (error) => error.message || 'Xuất file thất bại',
+      },
+    );
+  };
 
   const handleQChange = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -77,27 +76,27 @@ export function OqcTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleResultChange = (value: string) => {
-    const result = value === "all" ? undefined : (value as IqcResult)
-    void navigate({ search: (prev) => ({ ...prev, result, page: 1 }) })
-  }
+    const result = value === 'all' ? undefined : (value as IqcResult);
+    void navigate({ search: (prev) => ({ ...prev, result, page: 1 }) });
+  };
 
   const handleStatusChange = (value: string) => {
-    const status = value === "all" ? undefined : (value as OqcStatus)
-    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) })
-  }
+    const status = value === 'all' ? undefined : (value as OqcStatus);
+    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) });
+  };
 
   const handleDispositionChange = (value: string) => {
-    const disposition = value === "all" ? undefined : (value as OqcDisposition)
-    void navigate({ search: (prev) => ({ ...prev, disposition, page: 1 }) })
-  }
+    const disposition = value === 'all' ? undefined : (value as OqcDisposition);
+    void navigate({ search: (prev) => ({ ...prev, disposition, page: 1 }) });
+  };
 
   const handleDateRangeChange = (
     startDate: string | undefined,
-    endDate: string | undefined
+    endDate: string | undefined,
   ) => {
     void navigate({
       search: (prev) => ({
@@ -106,12 +105,12 @@ export function OqcTableFilter() {
         endDate,
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const resetFilters = () => {
-    handleQChange.cancel()
-    setQ("")
+    handleQChange.cancel();
+    setQ('');
     void navigate({
       search: (prev) => {
         const {
@@ -122,11 +121,11 @@ export function OqcTableFilter() {
           startDate: _startDate,
           endDate: _endDate,
           ...rest
-        } = prev
-        return { ...rest, page: 1 }
+        } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-wrap items-end gap-3 bg-card px-4 py-4 lg:px-5">
@@ -144,8 +143,8 @@ export function OqcTableFilter() {
             placeholder="Nhập mã OQC..."
             value={q}
             onChange={(event) => {
-              setQ(event.target.value)
-              handleQChange(event.target.value)
+              setQ(event.target.value);
+              handleQChange(event.target.value);
             }}
           />
           <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -161,7 +160,7 @@ export function OqcTableFilter() {
         </Label>
         <Select
           items={resultOptions}
-          value={search.result ?? "all"}
+          value={search.result ?? 'all'}
           onValueChange={(value) => value !== null && handleResultChange(value)}
         >
           <SelectTrigger id="oqc-result" className="w-full text-xs">
@@ -186,7 +185,7 @@ export function OqcTableFilter() {
         </Label>
         <Select
           items={statusOptions}
-          value={search.status ?? "all"}
+          value={search.status ?? 'all'}
           onValueChange={(value) => value !== null && handleStatusChange(value)}
         >
           <SelectTrigger id="oqc-status" className="w-full text-xs">
@@ -211,7 +210,7 @@ export function OqcTableFilter() {
         </Label>
         <Select
           items={dispositionOptions}
-          value={search.disposition ?? "all"}
+          value={search.disposition ?? 'all'}
           onValueChange={(value) =>
             value !== null && handleDispositionChange(value)
           }
@@ -262,8 +261,8 @@ export function OqcTableFilter() {
         onClick={handleExport}
       >
         <Download className="size-3.5" />
-        {isExporting ? "Đang xuất..." : "Xuất Excel"}
+        {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
       </Button>
     </div>
-  )
+  );
 }

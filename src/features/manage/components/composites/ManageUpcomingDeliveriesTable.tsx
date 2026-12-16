@@ -1,8 +1,12 @@
-import { createColumnHelper, flexRender, useTable } from "@tanstack/react-table"
-import { format, parseISO } from "date-fns"
-import { appTableFeatures } from "@/lib/table-features"
-import { Badge } from "@/components/ui/badge"
-import { Skeleton } from "@/components/ui/skeleton"
+import {
+  createColumnHelper,
+  flexRender,
+  useTable,
+} from '@tanstack/react-table';
+import { format, parseISO } from 'date-fns';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Badge } from '@/components/ui/badge';
+import { Skeleton } from '@/components/ui/skeleton';
 import {
   Table,
   TableBody,
@@ -10,38 +14,38 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { ManageCardLink } from "@/features/manage/components/primitives/ManageCardLink"
-import { ManageCardTitle } from "@/features/manage/components/primitives/ManageCardTitle"
-import { useUpcomingDeliveries } from "@/features/manage/hooks/use-upcoming-deliveries"
-import { vnZone } from "@/lib/time"
-import { outboundOrderStatusLabels } from "@/lib/types/outbound-order.type"
-import type { OutboundOrder } from "@/lib/types/outbound-order.type"
+} from '@/components/ui/table';
+import { ManageCardLink } from '@/features/manage/components/primitives/ManageCardLink';
+import { ManageCardTitle } from '@/features/manage/components/primitives/ManageCardTitle';
+import { useUpcomingDeliveries } from '@/features/manage/hooks/use-upcoming-deliveries';
+import { appTableFeatures } from '@/lib/table-features';
+import { vnZone } from '@/lib/time';
+import type { OutboundOrder } from '@/lib/types/outbound-order.type';
+import { outboundOrderStatusLabels } from '@/lib/types/outbound-order.type';
 
 const columnHelper = createColumnHelper<
   typeof appTableFeatures,
   OutboundOrder
->()
+>();
 
 const columns = columnHelper.columns([
-  columnHelper.accessor("code", {
-    header: "DO",
-    meta: { cellClassName: "text-xs font-medium" },
+  columnHelper.accessor('code', {
+    header: 'DO',
+    meta: { cellClassName: 'text-xs font-medium' },
   }),
   columnHelper.accessor((row) => row.customer.name, {
-    id: "customer",
-    header: "Khách hàng",
-    meta: { cellClassName: "max-w-20 truncate text-xs" },
+    id: 'customer',
+    header: 'Khách hàng',
+    meta: { cellClassName: 'max-w-20 truncate text-xs' },
   }),
-  columnHelper.accessor("fulfillmentDate", {
-    header: "Ngày giao",
-    meta: { cellClassName: "text-xs" },
+  columnHelper.accessor('fulfillmentDate', {
+    header: 'Ngày giao',
+    meta: { cellClassName: 'text-xs' },
     cell: ({ getValue }) =>
-      format(parseISO(getValue(), { in: vnZone }), "dd/MM/yyyy"),
+      format(parseISO(getValue(), { in: vnZone }), 'dd/MM/yyyy'),
   }),
-  columnHelper.accessor("status", {
-    header: "Trạng thái",
+  columnHelper.accessor('status', {
+    header: 'Trạng thái',
     cell: ({ getValue }) => (
       <Badge
         variant="outline"
@@ -51,21 +55,21 @@ const columns = columnHelper.columns([
       </Badge>
     ),
   }),
-])
+]);
 
 export function ManageUpcomingDeliveriesTable() {
-  const upcomingDeliveries = useUpcomingDeliveries()
+  const upcomingDeliveries = useUpcomingDeliveries();
   const table = useTable({
     data: upcomingDeliveries.top5,
     columns,
     features: appTableFeatures,
-  })
+  });
 
   if (upcomingDeliveries.isPending) {
-    return <Skeleton className="h-64 rounded-lg" />
+    return <Skeleton className="h-64 rounded-lg" />;
   }
 
-  const rows = table.getRowModel().rows
+  const rows = table.getRowModel().rows;
 
   return (
     <div className="flex flex-col gap-3 rounded-lg bg-card p-4 shadow-card">
@@ -86,7 +90,7 @@ export function ManageUpcomingDeliveriesTable() {
                 {!header.isPlaceholder &&
                   flexRender(
                     header.column.columnDef.header,
-                    header.getContext()
+                    header.getContext(),
                   )}
               </TableHead>
             ))}
@@ -100,8 +104,8 @@ export function ManageUpcomingDeliveriesTable() {
                   colSpan={columns.length}
                   title={
                     upcomingDeliveries.isError
-                      ? "Không tải được dữ liệu"
-                      : "Chưa có dữ liệu"
+                      ? 'Không tải được dữ liệu'
+                      : 'Chưa có dữ liệu'
                   }
                 />
               </TableCell>
@@ -124,5 +128,5 @@ export function ManageUpcomingDeliveriesTable() {
       </Table>
       <ManageCardLink label="Xem tất cả →" to="/manage/outbound-orders" />
     </div>
-  )
+  );
 }

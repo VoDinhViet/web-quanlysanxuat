@@ -1,5 +1,3 @@
-import { useState } from "react"
-import prettyBytes from "pretty-bytes"
 import {
   Archive,
   Document,
@@ -7,80 +5,82 @@ import {
   Eye,
   SquareArrowRightUp,
   TrashBinTrash,
-} from "@solar-icons/react"
-import { ErrorCode } from "react-dropzone"
-import type { FileRejection } from "react-dropzone"
+} from '@solar-icons/react';
+import prettyBytes from 'pretty-bytes';
+import { useState } from 'react';
+import type { FileRejection } from 'react-dropzone';
+import { ErrorCode } from 'react-dropzone';
 
-import { Button, buttonVariants } from "@/components/ui/button"
-import { ImageLightbox } from "@/components/ui/image-lightbox"
+import { Button, buttonVariants } from '@/components/ui/button';
+import { ImageLightbox } from '@/components/ui/image-lightbox';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { resolveFileUrl, resolveThumbnailUrl } from "@/lib/file-url"
-import { cn } from "@/lib/utils"
-import type { FileFieldValue } from "@/lib/file-field.schema"
+} from '@/components/ui/tooltip';
+import type { FileFieldValue } from '@/lib/file-field.schema';
+import { resolveFileUrl, resolveThumbnailUrl } from '@/lib/file-url';
+import { cn } from '@/lib/utils';
 
 export function resolveDropRejectionMessage(
-  rejections: FileRejection[]
+  rejections: FileRejection[],
 ): string | null {
   switch (rejections[0]?.errors[0]?.code) {
     case ErrorCode.FileInvalidType:
-      return "Định dạng file không được hỗ trợ."
+      return 'Định dạng file không được hỗ trợ.';
     case ErrorCode.FileTooLarge:
-      return "Kích thước file vượt quá giới hạn cho phép."
+      return 'Kích thước file vượt quá giới hạn cho phép.';
     default:
-      return rejections.length > 0 ? "Không thể tải file lên." : null
+      return rejections.length > 0 ? 'Không thể tải file lên.' : null;
   }
 }
 
 // Tinted file-type tile for non-image evidence (ACCEPTED_EVIDENCE_TYPES mixes images with
 // PDF/Word/Excel).
 function DocTile({ mimetype }: { mimetype: string }) {
-  let Icon = DocumentText
-  let tint = "bg-muted text-muted-foreground"
+  let Icon = DocumentText;
+  let tint = 'bg-muted text-muted-foreground';
 
-  if (mimetype === "application/pdf") {
-    tint = "bg-destructive-soft text-destructive-ink"
-  } else if (mimetype.includes("word")) {
-    tint = "bg-info-soft text-info-ink"
+  if (mimetype === 'application/pdf') {
+    tint = 'bg-destructive-soft text-destructive-ink';
+  } else if (mimetype.includes('word')) {
+    tint = 'bg-info-soft text-info-ink';
   } else if (
-    mimetype.includes("spreadsheet") ||
-    mimetype.includes("excel") ||
-    mimetype.includes("csv")
+    mimetype.includes('spreadsheet') ||
+    mimetype.includes('excel') ||
+    mimetype.includes('csv')
   ) {
-    tint = "bg-success-soft text-success-ink"
-    Icon = Document
-  } else if (mimetype.includes("zip") || mimetype.includes("compressed")) {
-    tint = "bg-warning-soft text-warning-ink"
-    Icon = Archive
+    tint = 'bg-success-soft text-success-ink';
+    Icon = Document;
+  } else if (mimetype.includes('zip') || mimetype.includes('compressed')) {
+    tint = 'bg-warning-soft text-warning-ink';
+    Icon = Archive;
   }
 
   return (
     <span
       className={cn(
-        "flex size-full items-center justify-center rounded-md",
-        tint
+        'flex size-full items-center justify-center rounded-md',
+        tint,
       )}
     >
       <Icon className="size-5" />
     </span>
-  )
+  );
 }
 
 export function resolveExtension(fileName: string): string {
-  const dotIndex = fileName.lastIndexOf(".")
+  const dotIndex = fileName.lastIndexOf('.');
 
-  return dotIndex === -1 ? "" : fileName.slice(dotIndex + 1).toUpperCase()
+  return dotIndex === -1 ? '' : fileName.slice(dotIndex + 1).toUpperCase();
 }
 
 type QcEvidenceThumbnailProps = {
-  file: FileFieldValue
+  file: FileFieldValue;
   // Omit for a read-only row: the remove button is not rendered.
-  onRemove?: (id: string) => void
-  disabled?: boolean
-}
+  onRemove?: (id: string) => void;
+  disabled?: boolean;
+};
 
 // One flat row per file (separated by a bottom border): thumbnail (or a file icon), name, "PNG · 38.1 kB", and a remove button. The
 // whole row opens the file — an image in the lightbox (zoom/rotate), anything else in a new tab.
@@ -91,11 +91,11 @@ export function QcEvidenceThumbnail({
   onRemove,
   disabled,
 }: QcEvidenceThumbnailProps) {
-  const [isBroken, setIsBroken] = useState(false)
-  const [previewOpen, setPreviewOpen] = useState(false)
-  const canPreview = file.mimetype.startsWith("image/") && !isBroken
-  const fileUrl = resolveFileUrl(file.url)
-  const extension = resolveExtension(file.originalName)
+  const [isBroken, setIsBroken] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const canPreview = file.mimetype.startsWith('image/') && !isBroken;
+  const fileUrl = resolveFileUrl(file.url);
+  const extension = resolveExtension(file.originalName);
 
   const content = (
     <>
@@ -124,10 +124,10 @@ export function QcEvidenceThumbnail({
         </span>
       </span>
     </>
-  )
+  );
 
   const rowClassName =
-    "flex min-w-0 flex-1 items-center gap-3 px-3 py-2 text-left outline-none focus-visible:bg-muted/60"
+    'flex min-w-0 flex-1 items-center gap-3 px-3 py-2 text-left outline-none focus-visible:bg-muted/60';
 
   return (
     <li className="flex items-center border-b border-border pr-3 transition-colors hover:bg-muted/40">
@@ -181,8 +181,8 @@ export function QcEvidenceThumbnail({
                   rel="noreferrer"
                   aria-label={`Mở ${file.originalName}`}
                   className={cn(
-                    buttonVariants({ variant: "outline", size: "icon-sm" }),
-                    "text-muted-foreground hover:border-border hover:text-primary"
+                    buttonVariants({ variant: 'outline', size: 'icon-sm' }),
+                    'text-muted-foreground hover:border-border hover:text-primary',
                   )}
                 >
                   <SquareArrowRightUp className="size-3.5" />
@@ -190,7 +190,7 @@ export function QcEvidenceThumbnail({
               )
             }
           />
-          <TooltipContent>{canPreview ? "Xem ảnh" : "Mở tệp"}</TooltipContent>
+          <TooltipContent>{canPreview ? 'Xem ảnh' : 'Mở tệp'}</TooltipContent>
         </Tooltip>
         {onRemove && (
           <Tooltip>
@@ -214,5 +214,5 @@ export function QcEvidenceThumbnail({
         )}
       </div>
     </li>
-  )
+  );
 }

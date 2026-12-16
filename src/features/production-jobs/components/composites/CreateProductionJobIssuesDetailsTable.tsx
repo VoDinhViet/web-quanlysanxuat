@@ -1,5 +1,6 @@
-import { TrashBinTrash } from "@solar-icons/react"
-
+import { TrashBinTrash } from '@solar-icons/react';
+import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
+import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -7,28 +8,26 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Button } from "@/components/ui/button"
+} from '@/components/ui/table';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { NumericCellInput } from "@/components/shared/primitives/NumericCellInput"
-import { ItemCell } from "@/features/production-jobs/components/composites/ProductionJobItemPickerColumns"
-import type { ProductionJobItemPickerRow } from "@/features/production-jobs/components/composites/ProductionJobItemPickerColumns"
+} from '@/components/ui/tooltip';
+import type { ProductionJobItemPickerRow } from '@/features/production-jobs/components/composites/ProductionJobItemPickerColumns';
+import { ItemCell } from '@/features/production-jobs/components/composites/ProductionJobItemPickerColumns';
 
 export type ProductionJobIssueDraft = {
-  row: ProductionJobItemPickerRow
-  quantity: number | undefined
-}
+  row: ProductionJobItemPickerRow;
+  quantity: number | undefined;
+};
 
 type CreateProductionJobIssuesDetailsTableProps = {
-  items: ProductionJobIssueDraft[]
-  disabled: boolean
-  onQuantityChange: (itemId: string, quantity: number | undefined) => void
-  onRemove: (itemId: string) => void
-}
+  items: ProductionJobIssueDraft[];
+  disabled: boolean;
+  onQuantityChange: (itemId: string, quantity: number | undefined) => void;
+  onRemove: (itemId: string) => void;
+};
 
 // Step 2 (enter quantities) — flat list of exactly the rows picked in step 1. A row can be
 // dropped here without going back to step 1.
@@ -95,5 +94,5 @@ export function CreateProductionJobIssuesDetailsTable({
         </TableBody>
       </Table>
     </div>
-  )
+  );
 }

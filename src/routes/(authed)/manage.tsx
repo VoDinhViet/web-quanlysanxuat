@@ -1,11 +1,8 @@
-import { noop } from "@tanstack/react-query"
-import { createFileRoute, redirect } from "@tanstack/react-router"
-
-import { hasPermission } from "@/lib/permissions"
-import { firstReadableRoute } from "@/lib/route-permissions"
-import { ManagePage } from "@/features/manage/pages/ManagePage"
-import { upcomingDeliveriesQueryOptions } from "@/features/manage/hooks/use-upcoming-deliveries"
-import { manageSearchSchema } from "@/features/manage/schemas/manage-search.schema"
+import { noop } from '@tanstack/react-query';
+import { createFileRoute, redirect } from '@tanstack/react-router';
+import { upcomingDeliveriesQueryOptions } from '@/features/manage/hooks/use-upcoming-deliveries';
+import { ManagePage } from '@/features/manage/pages/ManagePage';
+import { manageSearchSchema } from '@/features/manage/schemas/manage-search.schema';
 import {
   jobDueDateQueryOptions,
   outsourcingOrderDueDateQueryOptions,
@@ -13,21 +10,23 @@ import {
   qcPassRateQueryOptions,
   reportAlertsQueryOptions,
   reportStatsQueryOptions,
-} from "@/features/reports/api"
+} from '@/features/reports/api';
+import { hasPermission } from '@/lib/permissions';
+import { firstReadableRoute } from '@/lib/route-permissions';
 
-export const Route = createFileRoute("/(authed)/manage")({
+export const Route = createFileRoute('/(authed)/manage')({
   validateSearch: manageSearchSchema,
   // Loader không chặn route nên server render skeleton, còn client hydrate đã có dữ liệu (dehydrate
   // sau đó) → lệch hydration (#418). Chỉ render component ở client.
-  ssr: "data-only",
+  ssr: 'data-only',
   // The dashboard is reports; a user without `reports:read` lands on the first page they can read.
   beforeLoad: ({ context }) => {
-    if (hasPermission(context.permissions, "reports:read")) {
-      return
+    if (hasPermission(context.permissions, 'reports:read')) {
+      return;
     }
-    const href = firstReadableRoute(context.permissions)
+    const href = firstReadableRoute(context.permissions);
     if (href) {
-      throw redirect({ href })
+      throw redirect({ href });
     }
   },
   // No loaderDeps: đổi khoảng ngày ở "Tiến độ sản xuất" không được re-trigger loader này (nó
@@ -40,21 +39,23 @@ export const Route = createFileRoute("/(authed)/manage")({
   // đây được các hook tương ứng (src/features/manage/hooks/) export lại nguyên bản — không tự
   // tính tham số ở loader, để không bao giờ lệch query key với hook thật sự đọc dữ liệu.
   loader: ({ context, location }) => {
-    void context.queryClient.query(reportStatsQueryOptions()).catch(noop)
-    void context.queryClient.query(reportAlertsQueryOptions()).catch(noop)
+    void context.queryClient.query(reportStatsQueryOptions()).catch(noop);
+    void context.queryClient.query(reportAlertsQueryOptions()).catch(noop);
     void context.queryClient
       .query(
         productionProgressQueryOptions(
-          manageSearchSchema.parse(location.search)
-        )
+          manageSearchSchema.parse(location.search),
+        ),
       )
-      .catch(noop)
-    void context.queryClient.query(upcomingDeliveriesQueryOptions()).catch(noop)
+      .catch(noop);
+    void context.queryClient
+      .query(upcomingDeliveriesQueryOptions())
+      .catch(noop);
     void context.queryClient
       .query(outsourcingOrderDueDateQueryOptions())
-      .catch(noop)
-    void context.queryClient.query(jobDueDateQueryOptions()).catch(noop)
-    void context.queryClient.query(qcPassRateQueryOptions()).catch(noop)
+      .catch(noop);
+    void context.queryClient.query(jobDueDateQueryOptions()).catch(noop);
+    void context.queryClient.query(qcPassRateQueryOptions()).catch(noop);
   },
   component: ManagePage,
-})
+});

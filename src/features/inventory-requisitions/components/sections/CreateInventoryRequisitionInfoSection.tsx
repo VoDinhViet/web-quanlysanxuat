@@ -1,10 +1,10 @@
-import { useField } from "@tanstack/react-form"
-import { useQuery } from "@tanstack/react-query"
+import { useField } from '@tanstack/react-form';
+import { useQuery } from '@tanstack/react-query';
 
-import { departmentOptionsQueryOptions } from "@/features/departments/api"
-import { createInventoryRequisitionFormDefaultValues } from "@/features/inventory-requisitions/schemas/create-inventory-requisition.schema"
-import { withForm } from "@/hooks/use-app-form"
-import { InventoryRequisitionType } from "@/lib/types/inventory-requisition.type"
+import { departmentOptionsQueryOptions } from '@/features/departments/api';
+import { createInventoryRequisitionFormDefaultValues } from '@/features/inventory-requisitions/schemas/create-inventory-requisition.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
 
 // Cụm field header của bước ③ — tách khỏi CreateInventoryRequisitionForm.tsx khi file đó vượt
 // ~150 dòng, cùng cách PurchaseRequestCreateHeaderSection.tsx tách khỏi
@@ -14,8 +14,10 @@ export const CreateInventoryRequisitionInfoSection = withForm({
   defaultValues: createInventoryRequisitionFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    const type = useField({ form, name: "type" }).state.value
-    const { data: departments = [] } = useQuery(departmentOptionsQueryOptions())
+    const type = useField({ form, name: 'type' }).state.value;
+    const { data: departments = [] } = useQuery(
+      departmentOptionsQueryOptions(),
+    );
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -79,6 +81,6 @@ export const CreateInventoryRequisitionInfoSection = withForm({
           </form.AppField>
         </div>
       </div>
-    )
+    );
   },
-})
+});

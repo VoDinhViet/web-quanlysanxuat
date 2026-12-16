@@ -1,10 +1,10 @@
-import { useField } from "@tanstack/react-form"
-import { useQuery } from "@tanstack/react-query"
+import { useField } from '@tanstack/react-form';
+import { useQuery } from '@tanstack/react-query';
 
-import { Switch } from "@/components/ui/switch"
-import { withForm } from "@/hooks/use-app-form"
-import { rolesQueryOptions } from "@/features/roles/api"
-import { createUserFormDefaultValues } from "@/features/users/schemas/create-user.schema"
+import { Switch } from '@/components/ui/switch';
+import { rolesQueryOptions } from '@/features/roles/api';
+import { createUserFormDefaultValues } from '@/features/users/schemas/create-user.schema';
+import { withForm } from '@/hooks/use-app-form';
 
 export const CreateUserCredentialSection = withForm({
   defaultValues: createUserFormDefaultValues,
@@ -15,19 +15,19 @@ export const CreateUserCredentialSection = withForm({
     // `GET /roles` đòi `roles:read`, còn trang này chỉ đòi `users:create` — không thể prefetch
     // ở loader (thiếu quyền sẽ làm sập cả trang qua errorComponent chung). `useQuery` để thiếu
     // quyền chỉ làm rỗng combobox Vai trò, vốn đã optional.
-    const rolesQuery = useQuery(rolesQueryOptions())
-    const roles = rolesQuery.data ?? []
+    const rolesQuery = useQuery(rolesQueryOptions());
+    const roles = rolesQuery.data ?? [];
     const roleOptions = roles.map((role) => ({
       value: role.id,
       label: role.name,
-    }))
+    }));
 
     // Fields stay on screen when the toggle is off so the section keeps its shape — they're
     // just inert. `credential` is undefined then, so an untoggled account still submits as "no
     // account".
     const credentialEnabled =
-      useField({ form, name: "credential" }).state.value != null
-    const fieldsDisabled = disabled || !credentialEnabled
+      useField({ form, name: 'credential' }).state.value != null;
+    const fieldsDisabled = disabled || !credentialEnabled;
 
     return (
       <div>
@@ -48,8 +48,8 @@ export const CreateUserCredentialSection = withForm({
                 onCheckedChange={(checked) =>
                   field.handleChange(
                     checked
-                      ? { username: "", email: "", password: "", roleId: "" }
-                      : undefined
+                      ? { username: '', email: '', password: '', roleId: '' }
+                      : undefined,
                   )
                 }
                 disabled={disabled}
@@ -105,6 +105,6 @@ export const CreateUserCredentialSection = withForm({
           </form.AppField>
         </div>
       </div>
-    )
+    );
   },
-})
+});

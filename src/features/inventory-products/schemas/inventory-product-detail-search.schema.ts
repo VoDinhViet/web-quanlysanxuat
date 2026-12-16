@@ -1,4 +1,4 @@
-import { z } from "zod"
+import { z } from 'zod';
 
 export const inventoryProductDetailSearchSchema = z.object({
   page: z.number().int().min(1).optional().catch(undefined),
@@ -8,8 +8,8 @@ export const inventoryProductDetailSearchSchema = z.object({
     .catch(undefined),
   startDate: z.iso.date().optional().catch(undefined),
   endDate: z.iso.date().optional().catch(undefined),
-})
+});
 
 export type InventoryProductDetailSearchSchema = z.infer<
   typeof inventoryProductDetailSearchSchema
->
+>;

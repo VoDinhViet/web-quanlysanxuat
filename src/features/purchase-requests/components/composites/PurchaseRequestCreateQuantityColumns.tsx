@@ -1,29 +1,28 @@
-import { createColumnHelper } from "@tanstack/react-table"
-import type { appTableFeatures } from "@/lib/table-features"
-import { Trash2 } from "lucide-react"
-import type { AnyFieldApi } from "@tanstack/react-form"
-
-import { Button } from "@/components/ui/button"
-import { NumericCellInput } from "@/components/shared/primitives/NumericCellInput"
+import type { AnyFieldApi } from '@tanstack/react-form';
+import { createColumnHelper } from '@tanstack/react-table';
+import { Trash2 } from 'lucide-react';
+import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
+import { PurchaseRequestItemImageCell } from '@/components/shared/primitives/PurchaseRequestItemImageCell';
+import { Button } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { PurchaseRequestItemImageCell } from "@/components/shared/primitives/PurchaseRequestItemImageCell"
-import type { PurchaseRequestItemFormValue } from "@/features/purchase-requests/schemas/purchase-request-item-form.schema"
+} from '@/components/ui/tooltip';
+import type { PurchaseRequestItemFormValue } from '@/features/purchase-requests/schemas/purchase-request-item-form.schema';
+import type { appTableFeatures } from '@/lib/table-features';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const purchaseRequestQuantityColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   PurchaseRequestItemFormValue
->()
+>();
 
 type BuildPurchaseRequestQuantityColumnsArgs = {
-  itemsField: AnyFieldApi
-  disabled: boolean
-}
+  itemsField: AnyFieldApi;
+  disabled: boolean;
+};
 
 // Own useReactTable columns for the tab-2 quantity table — each cell mutates `itemsField`
 // directly via `row.index`/`row.original`, same idiom as
@@ -34,19 +33,19 @@ export function buildPurchaseRequestQuantityColumns({
 }: BuildPurchaseRequestQuantityColumnsArgs) {
   return purchaseRequestQuantityColumnHelper.columns([
     purchaseRequestQuantityColumnHelper.display({
-      id: "index",
-      header: "STT",
-      meta: { headerClassName: "w-10" },
+      id: 'index',
+      header: 'STT',
+      meta: { headerClassName: 'w-10' },
       cell: ({ row }) => (
         <span className="text-muted-foreground">{row.index + 1}</span>
       ),
     }),
     purchaseRequestQuantityColumnHelper.display({
-      id: "image",
-      header: "Ảnh",
+      id: 'image',
+      header: 'Ảnh',
       meta: {
-        headerClassName: "w-14 text-center",
-        cellClassName: "text-center",
+        headerClassName: 'w-14 text-center',
+        cellClassName: 'text-center',
       },
       cell: ({ row }) => (
         <PurchaseRequestItemImageCell
@@ -55,44 +54,44 @@ export function buildPurchaseRequestQuantityColumns({
         />
       ),
     }),
-    purchaseRequestQuantityColumnHelper.accessor("itemCode", {
-      header: "Mã vật tư",
+    purchaseRequestQuantityColumnHelper.accessor('itemCode', {
+      header: 'Mã vật tư',
       meta: {
-        headerClassName: "w-32",
-        cellClassName: "font-mono text-primary",
+        headerClassName: 'w-32',
+        cellClassName: 'font-mono text-primary',
       },
     }),
-    purchaseRequestQuantityColumnHelper.accessor("itemName", {
-      header: "Tên vật tư",
+    purchaseRequestQuantityColumnHelper.accessor('itemName', {
+      header: 'Tên vật tư',
     }),
-    purchaseRequestQuantityColumnHelper.accessor("itemUnit", {
-      header: "ĐVT",
-      meta: { headerClassName: "w-16" },
+    purchaseRequestQuantityColumnHelper.accessor('itemUnit', {
+      header: 'ĐVT',
+      meta: { headerClassName: 'w-16' },
     }),
-    purchaseRequestQuantityColumnHelper.accessor("minStock", {
-      header: "Định mức tồn",
+    purchaseRequestQuantityColumnHelper.accessor('minStock', {
+      header: 'Định mức tồn',
       meta: {
-        headerClassName: "w-28 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'w-28 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
     purchaseRequestQuantityColumnHelper.display({
-      id: "quantity",
+      id: 'quantity',
       header: () => (
         <>
           Số lượng đề xuất <span className="text-destructive">*</span>
         </>
       ),
-      meta: { headerClassName: "w-40 text-right" },
+      meta: { headerClassName: 'w-40 text-right' },
       cell: ({ row }) => {
-        const item = row.original
-        const quantityNumber = item.quantity ?? 0
+        const item = row.original;
+        const quantityNumber = item.quantity ?? 0;
         // Reference-only gợi ý, not a validation error — a request below định mức tồn is a
         // valid business reason to buy less, so this never blocks submit (see the schema's own
         // positive-number check, the only rule that does).
         const isBelowMinStock =
-          quantityNumber > 0 && quantityNumber < item.minStock
+          quantityNumber > 0 && quantityNumber < item.minStock;
 
         return (
           <div>
@@ -111,15 +110,15 @@ export function buildPurchaseRequestQuantityColumns({
               </p>
             )}
           </div>
-        )
+        );
       },
     }),
     purchaseRequestQuantityColumnHelper.display({
-      id: "actions",
-      header: "Thao tác",
+      id: 'actions',
+      header: 'Thao tác',
       meta: {
-        headerClassName: "w-14 text-center",
-        cellClassName: "text-center",
+        headerClassName: 'w-14 text-center',
+        cellClassName: 'text-center',
       },
       cell: ({ row }) => (
         <Tooltip>
@@ -142,5 +141,5 @@ export function buildPurchaseRequestQuantityColumns({
         </Tooltip>
       ),
     }),
-  ])
+  ]);
 }

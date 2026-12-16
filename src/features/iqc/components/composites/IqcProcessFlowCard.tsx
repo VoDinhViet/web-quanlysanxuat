@@ -1,31 +1,31 @@
-import { Route } from "@solar-icons/react"
+import { Route } from '@solar-icons/react';
 
-import { IqcDetailSectionCard } from "@/features/iqc/components/layouts/IqcDetailSectionCard"
-import { cn } from "@/lib/utils"
+import { IqcDetailSectionCard } from '@/features/iqc/components/layouts/IqcDetailSectionCard';
+import { cn } from '@/lib/utils';
 
 type FlowNodeProps = {
-  label: string
-  note?: string
-  dot: string
-  indent?: 0 | 1 | 2
-}
+  label: string;
+  note?: string;
+  dot: string;
+  indent?: 0 | 1 | 2;
+};
 
 function FlowNode({ label, note, dot, indent = 0 }: FlowNodeProps) {
   return (
     <li
       className={cn(
-        "flex items-start gap-2",
-        indent === 1 && "ml-4 border-l-2 border-dashed border-border pl-3",
-        indent === 2 && "ml-7 border-l-2 border-dashed border-border pl-3"
+        'flex items-start gap-2',
+        indent === 1 && 'ml-4 border-l-2 border-dashed border-border pl-3',
+        indent === 2 && 'ml-7 border-l-2 border-dashed border-border pl-3',
       )}
     >
-      <span className={cn("mt-1 size-1.5 shrink-0 rounded-full", dot)} />
+      <span className={cn('mt-1 size-1.5 shrink-0 rounded-full', dot)} />
       <div className="min-w-0">
         <p className="font-medium text-foreground">{label}</p>
         {note ? <p className="text-muted-foreground">{note}</p> : null}
       </div>
     </li>
-  )
+  );
 }
 
 // LUỒNG XỬ LÝ — sơ đồ tĩnh của state machine thật (resolveIqcStatus ở backend), không đọc dữ
@@ -76,5 +76,5 @@ export function IqcProcessFlowCard() {
         />
       </ol>
     </IqcDetailSectionCard>
-  )
+  );
 }

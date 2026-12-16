@@ -1,77 +1,76 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation } from "@tanstack/react-query"
-import { useDebounceCallback } from "usehooks-ts"
-import { Download, RotateCw, Search } from "lucide-react"
-import { toast } from "sonner"
-
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useMutation } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { Download, RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { useDebounceCallback } from 'usehooks-ts';
+import { ComboboxField } from '@/components/shared/composites/ComboboxField';
+import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { ComboboxField } from "@/components/shared/composites/ComboboxField"
-import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
-import { useGetSupplierOptions } from "@/features/suppliers/api"
-import { exportPaymentRequests } from "@/features/payment-requests/api/server-functions/export-payment-requests.api"
-import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
-import type { PaymentRequestStatus } from "@/lib/types/payment-request.type"
-import { paymentRequestStatusLabels } from "@/lib/types/payment-request.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
+} from '@/components/ui/select';
+import { exportPaymentRequests } from '@/features/payment-requests/api/server-functions/export-payment-requests.api';
+import { useGetSupplierOptions } from '@/features/suppliers/api';
+import { downloadBase64File, XLSX_MIME_TYPE } from '@/lib/download-file';
+import type { PaymentRequestStatus } from '@/lib/types/payment-request.type';
+import { paymentRequestStatusLabels } from '@/lib/types/payment-request.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
 const statusOptions = [
-  { value: "all", label: "Tất cả" },
+  { value: 'all', label: 'Tất cả' },
   ...buildOptionsFromLabels(paymentRequestStatusLabels),
-]
+];
 
 const urgencyOptions = [
-  { value: "all", label: "Tất cả" },
-  { value: "urgent", label: "Gấp" },
-  { value: "normal", label: "Bình thường" },
-]
+  { value: 'all', label: 'Tất cả' },
+  { value: 'urgent', label: 'Gấp' },
+  { value: 'normal', label: 'Bình thường' },
+];
 
 function urgencyFilterValue(isUrgent: boolean | undefined): string {
-  if (isUrgent === undefined) return "all"
-  return isUrgent ? "urgent" : "normal"
+  if (isUrgent === undefined) return 'all';
+  return isUrgent ? 'urgent' : 'normal';
 }
 
 export function PaymentRequestsTableFilter() {
-  const search = useSearch({ from: "/(authed)/manage_/payment-requests/" })
-  const navigate = useNavigate({ from: "/manage/payment-requests/" })
-  const [q, setQ] = useState(search.q ?? "")
-  const [poCode, setPoCode] = useState(search.poCode ?? "")
+  const search = useSearch({ from: '/(authed)/manage_/payment-requests/' });
+  const navigate = useNavigate({ from: '/manage/payment-requests/' });
+  const [q, setQ] = useState(search.q ?? '');
+  const [poCode, setPoCode] = useState(search.poCode ?? '');
 
-  const exportPaymentRequestsFn = useServerFn(exportPaymentRequests)
+  const exportPaymentRequestsFn = useServerFn(exportPaymentRequests);
   const { mutateAsync: exportExcel, isPending: isExporting } = useMutation({
     mutationFn: () => exportPaymentRequestsFn({ data: search }),
-  })
+  });
 
   const handleExport = () => {
     toast.promise(
       exportExcel().then(({ base64, filename }) => {
-        downloadBase64File(base64, filename, XLSX_MIME_TYPE)
+        downloadBase64File(base64, filename, XLSX_MIME_TYPE);
       }),
       {
-        loading: "Đang xuất file Excel đề nghị thanh toán...",
-        success: "Đã xuất file Excel đề nghị thanh toán",
-        error: (error) => error.message || "Xuất file thất bại",
-      }
-    )
-  }
+        loading: 'Đang xuất file Excel đề nghị thanh toán...',
+        success: 'Đã xuất file Excel đề nghị thanh toán',
+        error: (error) => error.message || 'Xuất file thất bại',
+      },
+    );
+  };
 
-  const supplierSearch = useGetSupplierOptions()
+  const supplierSearch = useGetSupplierOptions();
 
   // Debounced search — 300ms after last keystroke, same idiom as OrdersTableFilter. Factored so
   // the q/poCode boxes (identical debounce/navigate shape, only the search key differs) share it.
-  const useDebouncedSearchNav = (key: "q" | "poCode") =>
+  const useDebouncedSearchNav = (key: 'q' | 'poCode') =>
     useDebounceCallback((term: string) => {
-      const trimmed = term.trim()
+      const trimmed = term.trim();
       void navigate({
         search: (prev) => ({
           ...prev,
@@ -79,25 +78,26 @@ export function PaymentRequestsTableFilter() {
           page: 1,
         }),
         replace: true,
-      })
-    }, 300)
+      });
+    }, 300);
 
-  const handleSearch = useDebouncedSearchNav("q")
-  const handlePoCodeSearch = useDebouncedSearchNav("poCode")
+  const handleSearch = useDebouncedSearchNav('q');
+  const handlePoCodeSearch = useDebouncedSearchNav('poCode');
 
   const handleStatusChange = (value: string) => {
-    const status = value === "all" ? undefined : (value as PaymentRequestStatus)
-    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) })
-  }
+    const status =
+      value === 'all' ? undefined : (value as PaymentRequestStatus);
+    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) });
+  };
 
   const handleUrgencyChange = (value: string) => {
-    const isUrgent = value === "all" ? undefined : value === "urgent"
-    void navigate({ search: (prev) => ({ ...prev, isUrgent, page: 1 }) })
-  }
+    const isUrgent = value === 'all' ? undefined : value === 'urgent';
+    void navigate({ search: (prev) => ({ ...prev, isUrgent, page: 1 }) });
+  };
 
   const handleDateRangeChange = (
     startDate: string | undefined,
-    endDate: string | undefined
+    endDate: string | undefined,
   ) => {
     void navigate({
       search: (prev) => ({
@@ -106,14 +106,14 @@ export function PaymentRequestsTableFilter() {
         endDate,
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const resetFilters = () => {
-    handleSearch.cancel()
-    handlePoCodeSearch.cancel()
-    setQ("")
-    setPoCode("")
+    handleSearch.cancel();
+    handlePoCodeSearch.cancel();
+    setQ('');
+    setPoCode('');
     void navigate({
       search: (prev) => {
         const {
@@ -125,11 +125,11 @@ export function PaymentRequestsTableFilter() {
           startDate: _startDate,
           endDate: _endDate,
           ...rest
-        } = prev
-        return { ...rest, page: 1 }
+        } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
@@ -165,7 +165,7 @@ export function PaymentRequestsTableFilter() {
               className="text-xs"
               value={search.supplierId}
               initialOption={supplierSearch.options.find(
-                (option) => option.value === search.supplierId
+                (option) => option.value === search.supplierId,
               )}
               options={supplierSearch.options}
               onSearchChange={supplierSearch.onSearchChange}
@@ -192,8 +192,8 @@ export function PaymentRequestsTableFilter() {
               placeholder="PO2405-012..."
               value={poCode}
               onChange={(event) => {
-                setPoCode(event.target.value)
-                handlePoCodeSearch(event.target.value)
+                setPoCode(event.target.value);
+                handlePoCodeSearch(event.target.value);
               }}
             />
           </div>
@@ -208,7 +208,7 @@ export function PaymentRequestsTableFilter() {
             </Label>
             <Select
               items={statusOptions}
-              value={search.status ?? "all"}
+              value={search.status ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleStatusChange(value)
               }
@@ -269,8 +269,8 @@ export function PaymentRequestsTableFilter() {
                 placeholder="Mã YCTT, Mã PO, Số hóa đơn..."
                 value={q}
                 onChange={(event) => {
-                  setQ(event.target.value)
-                  handleSearch(event.target.value)
+                  setQ(event.target.value);
+                  handleSearch(event.target.value);
                 }}
               />
               <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -287,7 +287,7 @@ export function PaymentRequestsTableFilter() {
             onClick={handleExport}
           >
             <Download className="size-4" />
-            {isExporting ? "Đang xuất..." : "Xuất Excel"}
+            {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
           </Button>
 
           <Button
@@ -302,5 +302,5 @@ export function PaymentRequestsTableFilter() {
         </div>
       </div>
     </div>
-  )
+  );
 }

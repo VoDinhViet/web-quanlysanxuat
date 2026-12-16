@@ -1,16 +1,16 @@
-import { Eye } from "lucide-react"
+import { Eye } from 'lucide-react';
 
-import { LinkButton } from "@/components/ui/button"
+import { LinkButton } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import type { Ncr } from "@/lib/types/ncr.type"
+} from '@/components/ui/tooltip';
+import type { Ncr } from '@/lib/types/ncr.type';
 
 type NcrActionsCellProps = {
-  ncr: Pick<Ncr, "id">
-}
+  ncr: Pick<Ncr, 'id'>;
+};
 
 // No delete here: the backend has no NCR delete — an NCR is closed or rejected from its detail.
 export function NcrActionsCell({ ncr }: NcrActionsCellProps) {
@@ -34,5 +34,5 @@ export function NcrActionsCell({ ncr }: NcrActionsCellProps) {
         <TooltipContent>Xem chi tiết</TooltipContent>
       </Tooltip>
     </div>
-  )
+  );
 }

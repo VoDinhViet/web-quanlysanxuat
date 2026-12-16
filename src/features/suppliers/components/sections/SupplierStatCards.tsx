@@ -1,78 +1,78 @@
+import type { IconProps } from '@solar-icons/react';
 import {
   Buildings2,
   CheckCircle,
   CloseCircle,
   PauseCircle,
-} from "@solar-icons/react"
-import { useQuery } from "@tanstack/react-query"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType } from "react"
+} from '@solar-icons/react';
+import { useQuery } from '@tanstack/react-query';
+import type { ComponentType } from 'react';
 
-import { Skeleton } from "@/components/ui/skeleton"
-import { supplierStatsQueryOptions } from "@/features/suppliers/api/options"
-import type { SupplierStats } from "@/lib/types/supplier.type"
-import { cn } from "@/lib/utils"
+import { Skeleton } from '@/components/ui/skeleton';
+import { supplierStatsQueryOptions } from '@/features/suppliers/api/options';
+import type { SupplierStats } from '@/lib/types/supplier.type';
+import { cn } from '@/lib/utils';
 
-const percentFormatter = new Intl.NumberFormat("vi-VN", {
-  style: "percent",
+const percentFormatter = new Intl.NumberFormat('vi-VN', {
+  style: 'percent',
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
-})
+});
 
 function formatPercent(count: number, total: number): string {
-  if (total === 0) return "0%"
+  if (total === 0) return '0%';
 
-  return percentFormatter.format(count / total)
+  return percentFormatter.format(count / total);
 }
 
 type StatTile = {
-  label: string
-  value: number
-  subtitle: string
-  icon: ComponentType<IconProps>
-  iconClassName: string
-}
+  label: string;
+  value: number;
+  subtitle: string;
+  icon: ComponentType<IconProps>;
+  iconClassName: string;
+};
 
 function buildStatTiles(stats: SupplierStats): StatTile[] {
   return [
     {
-      label: "Tổng nhà cung cấp",
+      label: 'Tổng nhà cung cấp',
       value: stats.total,
-      subtitle: "Tất cả",
+      subtitle: 'Tất cả',
       icon: Buildings2,
-      iconClassName: "bg-info/15 text-info",
+      iconClassName: 'bg-info/15 text-info',
     },
     {
-      label: "Đang hoạt động",
+      label: 'Đang hoạt động',
       value: stats.active,
       subtitle: formatPercent(stats.active, stats.total),
       icon: CheckCircle,
-      iconClassName: "bg-success/15 text-success",
+      iconClassName: 'bg-success/15 text-success',
     },
     {
-      label: "Tạm ngưng",
+      label: 'Tạm ngưng',
       value: stats.paused,
       subtitle: formatPercent(stats.paused, stats.total),
       icon: PauseCircle,
-      iconClassName: "bg-warning/15 text-warning",
+      iconClassName: 'bg-warning/15 text-warning',
     },
     {
-      label: "Đã ngừng hợp tác",
+      label: 'Đã ngừng hợp tác',
       value: stats.stopped,
       subtitle: formatPercent(stats.stopped, stats.total),
       icon: CloseCircle,
-      iconClassName: "bg-destructive/15 text-destructive",
+      iconClassName: 'bg-destructive/15 text-destructive',
     },
-  ]
+  ];
 }
 
-const gridClassName = "grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+const gridClassName = 'grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4';
 
 // Route loader only prefetches this (see manage_/suppliers.tsx) — it doesn't
 // block the route, so this component reads it itself via a plain useQuery
 // instead of useSuspenseQuery.
 export function SupplierStatCards() {
-  const statsQuery = useQuery(supplierStatsQueryOptions())
+  const statsQuery = useQuery(supplierStatsQueryOptions());
 
   if (statsQuery.isPending) {
     return (
@@ -91,16 +91,16 @@ export function SupplierStatCards() {
           </div>
         ))}
       </div>
-    )
+    );
   }
 
   // Stats are a secondary block on this page — a failed fetch hides the row
   // rather than replacing the whole page with an error screen.
   if (statsQuery.isError) {
-    return null
+    return null;
   }
 
-  const tiles = buildStatTiles(statsQuery.data)
+  const tiles = buildStatTiles(statsQuery.data);
 
   return (
     <div className={gridClassName}>
@@ -111,8 +111,8 @@ export function SupplierStatCards() {
         >
           <div
             className={cn(
-              "flex size-11 shrink-0 items-center justify-center rounded-xl",
-              tile.iconClassName
+              'flex size-11 shrink-0 items-center justify-center rounded-xl',
+              tile.iconClassName,
             )}
           >
             <tile.icon className="size-5" />
@@ -129,5 +129,5 @@ export function SupplierStatCards() {
         </div>
       ))}
     </div>
-  )
+  );
 }

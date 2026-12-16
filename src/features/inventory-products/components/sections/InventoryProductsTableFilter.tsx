@@ -1,27 +1,26 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useDebounceCallback } from "usehooks-ts"
-import { useMutation } from "@tanstack/react-query"
-import { useServerFn } from "@tanstack/react-start"
-import { toast } from "sonner"
-import { Download, RotateCw, Search } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { DatePicker } from "@/components/shared/composites/DatePicker"
-import { FilterLabel } from "@/components/shared/primitives/FilterLabel"
-import { exportInventoryProducts } from "@/features/inventory-products/api/server-functions/export-inventory-products.api"
-import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
+import { useMutation } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { Download, RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { useDebounceCallback } from 'usehooks-ts';
+import { DatePicker } from '@/components/shared/composites/DatePicker';
+import { FilterLabel } from '@/components/shared/primitives/FilterLabel';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { exportInventoryProducts } from '@/features/inventory-products/api/server-functions/export-inventory-products.api';
+import { downloadBase64File, XLSX_MIME_TYPE } from '@/lib/download-file';
 
 export function InventoryProductsTableFilter() {
-  const search = useSearch({ from: "/(authed)/manage_/inventory-products/" })
-  const navigate = useNavigate({ from: "/manage/inventory-products/" })
+  const search = useSearch({ from: '/(authed)/manage_/inventory-products/' });
+  const navigate = useNavigate({ from: '/manage/inventory-products/' });
 
-  const [q, setQ] = useState(search.q ?? "")
+  const [q, setQ] = useState(search.q ?? '');
 
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -29,43 +28,43 @@ export function InventoryProductsTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleAsOfDateChange = (value: string) => {
     void navigate({
       search: (prev) => ({ ...prev, asOfDate: value || undefined, page: 1 }),
-    })
-  }
+    });
+  };
 
-  const exportInventoryProductsFn = useServerFn(exportInventoryProducts)
+  const exportInventoryProductsFn = useServerFn(exportInventoryProducts);
   const { mutateAsync: exportExcel, isPending: isExporting } = useMutation({
     mutationFn: () => exportInventoryProductsFn({ data: search }),
-  })
+  });
 
   const handleExport = () => {
     toast.promise(
       exportExcel().then(({ base64, filename }) => {
-        downloadBase64File(base64, filename, XLSX_MIME_TYPE)
+        downloadBase64File(base64, filename, XLSX_MIME_TYPE);
       }),
       {
-        loading: "Đang xuất file Excel tồn kho thành phẩm...",
-        success: "Đã xuất file Excel tồn kho thành phẩm",
-        error: (error) => error.message || "Xuất file thất bại",
-      }
-    )
-  }
+        loading: 'Đang xuất file Excel tồn kho thành phẩm...',
+        success: 'Đã xuất file Excel tồn kho thành phẩm',
+        error: (error) => error.message || 'Xuất file thất bại',
+      },
+    );
+  };
 
   const resetFilters = () => {
-    handleSearch.cancel()
-    setQ("")
+    handleSearch.cancel();
+    setQ('');
     void navigate({
       search: (prev) => {
-        const { q: _q, asOfDate: _asOfDate, ...rest } = prev
-        return { ...rest, page: 1 }
+        const { q: _q, asOfDate: _asOfDate, ...rest } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
@@ -85,8 +84,8 @@ export function InventoryProductsTableFilter() {
               placeholder="Nhập mã hoặc tên thành phẩm"
               value={q}
               onChange={(e) => {
-                setQ(e.target.value)
-                handleSearch(e.target.value)
+                setQ(e.target.value);
+                handleSearch(e.target.value);
               }}
             />
             <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -99,7 +98,7 @@ export function InventoryProductsTableFilter() {
             tooltip="Tồn kho tại thời điểm 23:59 ngày đã chọn — để trống là xem tồn hiện tại"
           />
           <DatePicker
-            value={search.asOfDate ?? ""}
+            value={search.asOfDate ?? ''}
             onChange={handleAsOfDateChange}
           />
         </div>
@@ -112,7 +111,7 @@ export function InventoryProductsTableFilter() {
           onClick={handleExport}
         >
           <Download className="size-3.5" />
-          {isExporting ? "Đang xuất..." : "Xuất Excel"}
+          {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
         </Button>
 
         <Button
@@ -126,5 +125,5 @@ export function InventoryProductsTableFilter() {
         </Button>
       </div>
     </div>
-  )
+  );
 }

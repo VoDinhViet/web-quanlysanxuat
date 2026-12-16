@@ -1,6 +1,6 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { PurchaseQuotationStatus } from "@/lib/types/purchase-quotation.type"
+import { PurchaseQuotationStatus } from '@/lib/types/purchase-quotation.type';
 
 // `z.iso.date()` validates the URL's "yyyy-MM-dd" strictly (a stray datetime or garbage string
 // degrades to `undefined` via `.catch()`) but keeps the field a `string` — TanStack Router's
@@ -18,8 +18,8 @@ export const purchaseQuotationsSearchSchema = z.object({
   status: z.enum(PurchaseQuotationStatus).optional().catch(undefined),
   startDate: z.iso.date().optional().catch(undefined),
   endDate: z.iso.date().optional().catch(undefined),
-})
+});
 
 export type PurchaseQuotationsSearchSchema = z.infer<
   typeof purchaseQuotationsSearchSchema
->
+>;

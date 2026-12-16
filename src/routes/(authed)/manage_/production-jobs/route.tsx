@@ -1,6 +1,6 @@
-import { Outlet, createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, Outlet } from '@tanstack/react-router';
 
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
 
 // Layout route for /manage/production-jobs — renders the real header
 // immediately (no loader of its own, so it never enters a pending state) and
@@ -8,9 +8,9 @@ import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
 // pendingComponent. Pilot for the "per-route skeleton... swapped in one
 // route at a time" upgrade LayoutPagePending.tsx's own comment anticipates —
 // see index.tsx for the data-owning child.
-export const Route = createFileRoute("/(authed)/manage_/production-jobs")({
+export const Route = createFileRoute('/(authed)/manage_/production-jobs')({
   component: ProductionJobsLayout,
-})
+});
 
 function ProductionJobsLayout() {
   return (
@@ -18,13 +18,13 @@ function ProductionJobsLayout() {
       <PageTitleBar
         title="Quản lý sản xuất"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Quản lý sản xuất" },
-          { label: "Danh sách Job" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Quản lý sản xuất' },
+          { label: 'Danh sách Job' },
         ]}
       />
 
       <Outlet />
     </main>
-  )
+  );
 }

@@ -1,47 +1,47 @@
-import { useEffect, useRef } from "react"
-import { useNavigate } from "@tanstack/react-router"
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { ArrowRight, FileText, Loader2, RotateCcw } from "lucide-react"
-import { toast } from "sonner"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { ArrowRight, FileText, Loader2, RotateCcw } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
-import { useAppForm } from "@/hooks/use-app-form"
-import { useAutoFocusFirstField } from "@/hooks/use-autofocus-first-field"
-import { restoreFormDraft, useFormDraft } from "@/hooks/use-form-draft"
-import { CreateCustomerContactsSection } from "@/features/customers/components/sections/CreateCustomerContactsSection"
-import { CreateCustomerInfoSection } from "@/features/customers/components/sections/CreateCustomerInfoSection"
+import { Button } from '@/components/ui/button';
+import { createCustomer } from '@/features/customers/api/server-functions/create-customer.api';
+import { CreateCustomerContactsSection } from '@/features/customers/components/sections/CreateCustomerContactsSection';
+import { CreateCustomerInfoSection } from '@/features/customers/components/sections/CreateCustomerInfoSection';
+import type { CreateCustomerSchema } from '@/features/customers/schemas/create-customer.schema';
 import {
   createCustomerFormDefaultValues,
   createCustomerSchema,
-} from "@/features/customers/schemas/create-customer.schema"
-import { createCustomer } from "@/features/customers/api/server-functions/create-customer.api"
-import type { CreateCustomerSchema } from "@/features/customers/schemas/create-customer.schema"
+} from '@/features/customers/schemas/create-customer.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import { useAutoFocusFirstField } from '@/hooks/use-autofocus-first-field';
+import { restoreFormDraft, useFormDraft } from '@/hooks/use-form-draft';
 
 export function CreateCustomerForm() {
-  const navigate = useNavigate({ from: "/manage/customers/create/" })
-  const queryClient = useQueryClient()
-  const createCustomerFn = useServerFn(createCustomer)
+  const navigate = useNavigate({ from: '/manage/customers/create/' });
+  const queryClient = useQueryClient();
+  const createCustomerFn = useServerFn(createCustomer);
 
   const { draft, saveDraft, clearDraft } = useFormDraft<CreateCustomerSchema>(
-    "qlsx:draft:create-customer"
-  )
-  const draftRestoredRef = useRef(false)
+    'qlsx:draft:create-customer',
+  );
+  const draftRestoredRef = useRef(false);
 
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateCustomerSchema) =>
       createCustomerFn({ data: value }),
     onSuccess: async () => {
-      clearDraft()
-      await queryClient.invalidateQueries({ queryKey: ["customers"] })
+      clearDraft();
+      await queryClient.invalidateQueries({ queryKey: ['customers'] });
       await navigate({
-        to: "/manage/customers",
+        to: '/manage/customers',
         search: { page: 1, limit: 10 },
-      })
+      });
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: createCustomerFormDefaultValues,
@@ -50,26 +50,26 @@ export function CreateCustomerForm() {
       onDynamic: createCustomerSchema,
     },
     onSubmit: ({ value }) => create(value).catch(() => undefined),
-  })
+  });
 
   // Auto-restore a saved draft into the form once, after localStorage hydrates.
   useEffect(() => {
     if (!draftRestoredRef.current && draft) {
-      draftRestoredRef.current = true
-      restoreFormDraft(form, draft)
+      draftRestoredRef.current = true;
+      restoreFormDraft(form, draft);
     }
-  }, [draft, form])
+  }, [draft, form]);
 
-  const formRef = useAutoFocusFirstField<HTMLFormElement>()
+  const formRef = useAutoFocusFirstField<HTMLFormElement>();
 
   return (
     <form
       ref={formRef}
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="space-y-6"
@@ -87,7 +87,7 @@ export function CreateCustomerForm() {
             disabled={isPending}
             onClick={() =>
               void navigate({
-                to: "/manage/customers",
+                to: '/manage/customers',
                 search: { page: 1, limit: 10 },
               })
             }
@@ -100,9 +100,9 @@ export function CreateCustomerForm() {
               variant="ghost"
               disabled={isPending}
               onClick={() => {
-                form.reset()
-                restoreFormDraft(form, createCustomerFormDefaultValues)
-                clearDraft()
+                form.reset();
+                restoreFormDraft(form, createCustomerFormDefaultValues);
+                clearDraft();
               }}
             >
               <RotateCcw className="size-4" />
@@ -113,8 +113,8 @@ export function CreateCustomerForm() {
               variant="outline"
               disabled={isPending}
               onClick={() => {
-                saveDraft(form.state.values)
-                toast.success("Đã lưu nháp")
+                saveDraft(form.state.values);
+                toast.success('Đã lưu nháp');
               }}
             >
               <FileText className="size-4" />
@@ -146,5 +146,5 @@ export function CreateCustomerForm() {
         </div>
       </div>
     </form>
-  )
+  );
 }

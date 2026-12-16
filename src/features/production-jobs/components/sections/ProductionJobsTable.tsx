@@ -1,8 +1,8 @@
-import { useMemo } from "react"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { Factory } from "lucide-react"
-
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Factory } from 'lucide-react';
+import { useMemo } from 'react';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
   Table,
   TableBody,
@@ -10,24 +10,23 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { useRoutePagination } from "@/hooks/use-route-pagination"
-import { buildProductionJobColumns } from "@/features/production-jobs/components/composites/ProductionJobsTableColumns"
-import { cn } from "@/lib/utils"
-import type { ProductionJob } from "@/lib/types/production-job.type"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
+} from '@/components/ui/table';
+import { buildProductionJobColumns } from '@/features/production-jobs/components/composites/ProductionJobsTableColumns';
+import { useRoutePagination } from '@/hooks/use-route-pagination';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
+import type { ProductionJob } from '@/lib/types/production-job.type';
+import { cn } from '@/lib/utils';
 
 type ProductionJobsTableProps = {
-  rows: ProductionJob[]
-  pagination: PaginationMeta
-  isPending: boolean
-  selectedJobIds: Set<string>
-  selectedCustomerId: string | undefined
-  onToggleJob: (job: ProductionJob) => void
-  onToggleAll: (checked: boolean) => void
-}
+  rows: ProductionJob[];
+  pagination: PaginationMeta;
+  isPending: boolean;
+  selectedJobIds: Set<string>;
+  selectedCustomerId: string | undefined;
+  onToggleJob: (job: ProductionJob) => void;
+  onToggleAll: (checked: boolean) => void;
+};
 
 // Bảng danh sách Job — tự dựng useReactTable/flexRender thay vì qua một khung DataTable dùng
 // chung, để mỗi trang danh sách tự do tiến hoá riêng.
@@ -43,15 +42,15 @@ export function ProductionJobsTable({
   // Nút "chọn tất cả" áp cho khách hàng đang khoá, hoặc khách hàng của Job đầu tiên trên trang.
   const targetCustomerId =
     selectedCustomerId ??
-    rows.find((row) => row.customer !== null)?.customer?.id
+    rows.find((row) => row.customer !== null)?.customer?.id;
   const selectableRows = rows.filter(
-    (row) => row.customer?.id === targetCustomerId
-  )
+    (row) => row.customer?.id === targetCustomerId,
+  );
   const allChecked =
     selectableRows.length > 0 &&
-    selectableRows.every((row) => selectedJobIds.has(row.id))
+    selectableRows.every((row) => selectedJobIds.has(row.id));
   const isIndeterminate =
-    !allChecked && selectableRows.some((row) => selectedJobIds.has(row.id))
+    !allChecked && selectableRows.some((row) => selectedJobIds.has(row.id));
 
   const columns = useMemo(
     () =>
@@ -72,22 +71,22 @@ export function ProductionJobsTable({
       isIndeterminate,
       selectedCustomerId,
       selectableRows.length,
-    ]
-  )
+    ],
+  );
 
   const table = useTable({
     data: rows,
     columns,
     features: appTableFeatures,
-  })
+  });
 
-  const { onPageChange, onPageSizeChange } = useRoutePagination()
+  const { onPageChange, onPageSizeChange } = useRoutePagination();
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {rows.length === 0 ? (
@@ -111,7 +110,7 @@ export function ProductionJobsTable({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -122,14 +121,14 @@ export function ProductionJobsTable({
                 <TableRow
                   key={row.id}
                   className={cn(
-                    "h-14 bg-card transition-colors hover:bg-muted/25",
+                    'h-14 bg-card transition-colors hover:bg-muted/25',
                     row.original.ncrAction &&
-                      "[&>td:first-child]:shadow-[inset_3px_0_0_0_var(--color-destructive)]",
+                      '[&>td:first-child]:shadow-[inset_3px_0_0_0_var(--color-destructive)]',
                     selectedJobIds.has(row.original.id) &&
-                      "bg-primary/[0.04] hover:bg-primary/[0.08]",
+                      'bg-primary/[0.04] hover:bg-primary/[0.08]',
                     selectedCustomerId !== undefined &&
                       row.original.customer?.id !== selectedCustomerId &&
-                      "opacity-45"
+                      'opacity-45',
                   )}
                 >
                   {row.getVisibleCells().map((cell) => (
@@ -139,7 +138,7 @@ export function ProductionJobsTable({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -159,5 +158,5 @@ export function ProductionJobsTable({
         className="pt-4"
       />
     </div>
-  )
+  );
 }

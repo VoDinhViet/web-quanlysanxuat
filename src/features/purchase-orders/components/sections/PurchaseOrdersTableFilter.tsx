@@ -1,49 +1,48 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useSuspenseQuery } from "@tanstack/react-query"
-import { useDebounceCallback } from "usehooks-ts"
-import { RotateCw, Search } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
+import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
-import { supplierOptionsQueryOptions } from "@/features/suppliers/api"
-import { purchaseOrderProgressLabels } from "@/lib/types/purchase-order.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-import type { PurchaseOrderProgress } from "@/lib/types/purchase-order.type"
+} from '@/components/ui/select';
+import { supplierOptionsQueryOptions } from '@/features/suppliers/api';
+import type { PurchaseOrderProgress } from '@/lib/types/purchase-order.type';
+import { purchaseOrderProgressLabels } from '@/lib/types/purchase-order.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
 const statusFilterOptions = [
-  { value: "all", label: "Tất cả" },
+  { value: 'all', label: 'Tất cả' },
   ...buildOptionsFromLabels(purchaseOrderProgressLabels),
-]
+];
 
 export function PurchaseOrdersTableFilter() {
-  const search = useSearch({ from: "/(authed)/manage_/purchase-orders/" })
-  const navigate = useNavigate({ from: "/manage/purchase-orders/" })
-  const [q, setQ] = useState(search.q ?? "")
+  const search = useSearch({ from: '/(authed)/manage_/purchase-orders/' });
+  const navigate = useNavigate({ from: '/manage/purchase-orders/' });
+  const [q, setQ] = useState(search.q ?? '');
 
   // The route loader already prefetches this — resolves synchronously off cache.
-  const { data: suppliers } = useSuspenseQuery(supplierOptionsQueryOptions())
+  const { data: suppliers } = useSuspenseQuery(supplierOptionsQueryOptions());
   const supplierFilterOptions = [
-    { value: "all", label: "Tất cả" },
+    { value: 'all', label: 'Tất cả' },
     ...suppliers.map((supplier) => ({
       value: supplier.id,
       label: supplier.name,
     })),
-  ]
+  ];
 
   // Filters as the user types, 300ms after the last keystroke — same idiom as
   // PurchaseLedgerTableFilter.tsx.
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -51,23 +50,23 @@ export function PurchaseOrdersTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleProgressChange = (value: string) => {
     const progress =
-      value === "all" ? undefined : (value as PurchaseOrderProgress)
-    void navigate({ search: (prev) => ({ ...prev, progress, page: 1 }) })
-  }
+      value === 'all' ? undefined : (value as PurchaseOrderProgress);
+    void navigate({ search: (prev) => ({ ...prev, progress, page: 1 }) });
+  };
 
   const handleSupplierChange = (value: string) => {
-    const supplierId = value === "all" ? undefined : value
-    void navigate({ search: (prev) => ({ ...prev, supplierId, page: 1 }) })
-  }
+    const supplierId = value === 'all' ? undefined : value;
+    void navigate({ search: (prev) => ({ ...prev, supplierId, page: 1 }) });
+  };
 
   const handleOrderDateRangeChange = (
     startDate: string | undefined,
-    endDate: string | undefined
+    endDate: string | undefined,
   ) => {
     void navigate({
       search: (prev) => ({
@@ -76,14 +75,14 @@ export function PurchaseOrdersTableFilter() {
         endDate,
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const resetFilters = () => {
     // Cancel first: a debounced call still in flight would re-apply the term the user just
     // cleared, ~300ms after the box goes blank.
-    handleSearch.cancel()
-    setQ("")
+    handleSearch.cancel();
+    setQ('');
     void navigate({
       search: (prev) => {
         const {
@@ -93,11 +92,11 @@ export function PurchaseOrdersTableFilter() {
           startDate: _startDate,
           endDate: _endDate,
           ...rest
-        } = prev
-        return { ...rest, page: 1 }
+        } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
@@ -112,7 +111,7 @@ export function PurchaseOrdersTableFilter() {
             </Label>
             <Select
               items={statusFilterOptions}
-              value={search.progress ?? "all"}
+              value={search.progress ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleProgressChange(value)
               }
@@ -142,7 +141,7 @@ export function PurchaseOrdersTableFilter() {
             </Label>
             <Select
               items={supplierFilterOptions}
-              value={search.supplierId ?? "all"}
+              value={search.supplierId ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleSupplierChange(value)
               }
@@ -192,8 +191,8 @@ export function PurchaseOrdersTableFilter() {
                 placeholder="Tìm mã PO, mã/tên VT, PR nguồn..."
                 value={q}
                 onChange={(event) => {
-                  setQ(event.target.value)
-                  handleSearch(event.target.value)
+                  setQ(event.target.value);
+                  handleSearch(event.target.value);
                 }}
               />
               <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -214,5 +213,5 @@ export function PurchaseOrdersTableFilter() {
         </div>
       </div>
     </div>
-  )
+  );
 }

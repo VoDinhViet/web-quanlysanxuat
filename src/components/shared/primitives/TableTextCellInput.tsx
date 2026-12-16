@@ -1,19 +1,19 @@
-import { useState } from "react"
+import { useState } from 'react';
 
-import { Input } from "@/components/ui/input"
-import { cn } from "@/lib/utils"
+import { Input } from '@/components/ui/input';
+import { cn } from '@/lib/utils';
 
 type TableTextCellInputProps = {
-  value: string
-  onValueChange: (value: string) => void
-  disabled?: boolean
-  placeholder?: string
-  id?: string
+  value: string;
+  onValueChange: (value: string) => void;
+  disabled?: boolean;
+  placeholder?: string;
+  id?: string;
   // Chặn ngay lúc gõ: ô trong bảng không có chỗ hiện lỗi "tối đa N ký tự" của schema.
-  maxLength?: number
-  "aria-label"?: string
-  className?: string
-}
+  maxLength?: number;
+  'aria-label'?: string;
+  className?: string;
+};
 
 // Bare text input for a compare-grid or picker cell — same local-state-until-blur reasoning as
 // NumericCellInput.tsx in this folder (see its comment): every column using this cell rewrites
@@ -28,22 +28,22 @@ export function TableTextCellInput({
   placeholder,
   id,
   maxLength,
-  "aria-label": ariaLabel,
+  'aria-label': ariaLabel,
   className,
 }: TableTextCellInputProps) {
-  const [localValue, setLocalValue] = useState(value)
+  const [localValue, setLocalValue] = useState(value);
   // Re-sync local state from an external value change (draft restore, reset) without an effect —
   // adjusting state during render, per React's docs, avoids the extra commit an effect causes.
-  const [syncedValue, setSyncedValue] = useState(value)
+  const [syncedValue, setSyncedValue] = useState(value);
   if (value !== syncedValue) {
-    setSyncedValue(value)
-    setLocalValue(value)
+    setSyncedValue(value);
+    setLocalValue(value);
   }
 
   return (
     <Input
       id={id}
-      className={cn("h-8 bg-card text-xs", className)}
+      className={cn('h-8 bg-card text-xs', className)}
       placeholder={placeholder}
       maxLength={maxLength}
       aria-label={ariaLabel}
@@ -52,5 +52,5 @@ export function TableTextCellInput({
       onChange={(event) => setLocalValue(event.target.value)}
       onBlur={() => onValueChange(localValue)}
     />
-  )
+  );
 }

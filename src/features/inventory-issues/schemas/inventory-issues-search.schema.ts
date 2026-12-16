@@ -1,9 +1,9 @@
-import { z } from "zod"
+import { z } from 'zod';
 
 import {
   InventoryIssueStatus,
   InventoryIssueType,
-} from "@/lib/types/inventory-issue.type"
+} from '@/lib/types/inventory-issue.type';
 
 export const inventoryIssuesSearchSchema = z.object({
   page: z.number().int().min(1).catch(1),
@@ -16,8 +16,8 @@ export const inventoryIssuesSearchSchema = z.object({
   departmentId: z.string().trim().min(1).optional().catch(undefined),
   startDate: z.iso.date().optional().catch(undefined),
   endDate: z.iso.date().optional().catch(undefined),
-})
+});
 
 export type InventoryIssuesSearchSchema = z.infer<
   typeof inventoryIssuesSearchSchema
->
+>;

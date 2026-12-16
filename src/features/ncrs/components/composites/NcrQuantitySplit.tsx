@@ -1,27 +1,27 @@
-import { Badge } from "@/components/ui/badge"
-import { updateNcrFormDefaultValues } from "@/features/ncrs/schemas/update-ncr.schema"
-import { withForm } from "@/hooks/use-app-form"
+import { Badge } from '@/components/ui/badge';
+import { updateNcrFormDefaultValues } from '@/features/ncrs/schemas/update-ncr.schema';
+import { withForm } from '@/hooks/use-app-form';
 
 type NcrQuantitySplitProps = {
-  disabled: boolean
-  isNgQtyLocked: boolean
-  unitName: string | undefined
-}
+  disabled: boolean;
+  isNgQtyLocked: boolean;
+  unitName: string | undefined;
+};
 
 const defaultProps: NcrQuantitySplitProps = {
   disabled: false,
   isNgQtyLocked: false,
   unitName: undefined,
-}
+};
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // NG quantity split into repair / remake, with the rest shown as "chỉ ghi nhận".
 export const NcrQuantitySplit = withForm({
   defaultValues: updateNcrFormDefaultValues,
   props: defaultProps,
   render: function Render({ form, disabled, isNgQtyLocked, unitName }) {
-    const unitSuffix = unitName ? ` (${unitName})` : ""
+    const unitSuffix = unitName ? ` (${unitName})` : '';
 
     return (
       <div className="space-y-4">
@@ -33,8 +33,8 @@ export const NcrQuantitySplit = withForm({
                 placeholder="0"
                 description={
                   isNgQtyLocked
-                    ? "Lấy theo SL NG của phiếu OQC"
-                    : "Tổng số lượng không đạt"
+                    ? 'Lấy theo SL NG của phiếu OQC'
+                    : 'Tổng số lượng không đạt'
                 }
                 disabled={disabled || isNgQtyLocked}
               />
@@ -70,7 +70,7 @@ export const NcrQuantitySplit = withForm({
           })}
         >
           {({ ngQty, reworkQty, remakeQty }) => {
-            const recordOnlyQty = ngQty - reworkQty - remakeQty
+            const recordOnlyQty = ngQty - reworkQty - remakeQty;
 
             return (
               <div className="flex flex-wrap items-center gap-2 text-xs text-foreground/70">
@@ -91,10 +91,10 @@ export const NcrQuantitySplit = withForm({
                   </Badge>
                 )}
               </div>
-            )
+            );
           }}
         </form.Subscribe>
       </div>
-    )
+    );
   },
-})
+});

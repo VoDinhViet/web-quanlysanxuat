@@ -1,26 +1,25 @@
-import { createServerFn } from "@tanstack/react-start"
-import axios from "axios"
-import { z } from "zod"
+import { createServerFn } from '@tanstack/react-start';
+import axios from 'axios';
+import { z } from 'zod';
+import type { ApiErrorResponse } from '@/lib/http';
+import { http, logHttpError } from '@/lib/http';
 
-import { http, logHttpError } from "@/lib/http"
-import type { ApiErrorResponse } from "@/lib/http"
-
-const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
+const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveUpdatePurchaseOrderItemErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE
+    return GENERIC_ERROR_MESSAGE;
   }
 
   switch (error.response?.data.errorCode) {
-    case "purchase_order.error.not_found":
-      return "Không tìm thấy đơn đặt hàng NCC."
-    case "purchase_order.error.invalid_status_transition":
-      return "Đơn đặt hàng NCC đã đổi trạng thái. Vui lòng tải lại trang."
-    case "purchase_order_item.error.not_found":
-      return "Không tìm thấy dòng vật tư này trong đơn đặt hàng NCC."
+    case 'purchase_order.error.not_found':
+      return 'Không tìm thấy đơn đặt hàng NCC.';
+    case 'purchase_order.error.invalid_status_transition':
+      return 'Đơn đặt hàng NCC đã đổi trạng thái. Vui lòng tải lại trang.';
+    case 'purchase_order_item.error.not_found':
+      return 'Không tìm thấy dòng vật tư này trong đơn đặt hàng NCC.';
     default:
-      return GENERIC_ERROR_MESSAGE
+      return GENERIC_ERROR_MESSAGE;
   }
 }
 
@@ -28,7 +27,7 @@ function resolveUpdatePurchaseOrderItemErrorMessage(error: unknown): string {
 // `unitPrice`), and the Lý do điều chỉnh SL dialog (sends only `quantityAdjustmentReason`) —
 // mirror update-purchase-request-item.api.ts. `.refine()` rejects an all-undefined body before
 // it reaches the backend.
-export const updatePurchaseOrderItem = createServerFn({ method: "POST" })
+export const updatePurchaseOrderItem = createServerFn({ method: 'POST' })
   .validator(
     z
       .object({
@@ -48,8 +47,8 @@ export const updatePurchaseOrderItem = createServerFn({ method: "POST" })
           quantity !== undefined ||
           unitPrice !== undefined ||
           quantityAdjustmentReason !== undefined,
-        "Không có thay đổi nào để lưu."
-      )
+        'Không có thay đổi nào để lưu.',
+      ),
   )
   .handler(async ({ data }): Promise<void> => {
     try {
@@ -59,11 +58,11 @@ export const updatePurchaseOrderItem = createServerFn({ method: "POST" })
           quantity: data.quantity,
           unitPrice: data.unitPrice,
           quantityAdjustmentReason: data.quantityAdjustmentReason,
-        }
-      )
+        },
+      );
     } catch (error) {
-      logHttpError(error, "updatePurchaseOrderItem")
+      logHttpError(error, 'updatePurchaseOrderItem');
 
-      throw new Error(resolveUpdatePurchaseOrderItemErrorMessage(error))
+      throw new Error(resolveUpdatePurchaseOrderItemErrorMessage(error));
     }
-  })
+  });

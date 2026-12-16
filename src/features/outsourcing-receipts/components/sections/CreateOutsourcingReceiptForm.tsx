@@ -1,56 +1,56 @@
-import { useState } from "react"
-import { useNavigate } from "@tanstack/react-router"
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { AltArrowLeft, AltArrowRight, CheckCircle } from "@solar-icons/react"
-import { Loader2 } from "lucide-react"
-import { toast } from "sonner"
-import type { Key } from "react-aria-components"
+import { AltArrowLeft, AltArrowRight, CheckCircle } from '@solar-icons/react';
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { Loader2 } from 'lucide-react';
+import { useState } from 'react';
+import type { Key } from 'react-aria-components';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent } from "@/components/ui/tabs"
-import { CreateOutsourcingReceiptConfirmSection } from "@/features/outsourcing-receipts/components/sections/CreateOutsourcingReceiptConfirmSection"
-import { CreateOutsourcingReceiptItemsSection } from "@/features/outsourcing-receipts/components/sections/CreateOutsourcingReceiptItemsSection"
-import { CreateOutsourcingReceiptPickerSection } from "@/features/outsourcing-receipts/components/sections/CreateOutsourcingReceiptPickerSection"
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { createOutsourcingReceipt } from '@/features/outsourcing-receipts/api/server-functions/create-outsourcing-receipt.api';
+import { CreateOutsourcingReceiptConfirmSection } from '@/features/outsourcing-receipts/components/sections/CreateOutsourcingReceiptConfirmSection';
+import { CreateOutsourcingReceiptItemsSection } from '@/features/outsourcing-receipts/components/sections/CreateOutsourcingReceiptItemsSection';
+import { CreateOutsourcingReceiptPickerSection } from '@/features/outsourcing-receipts/components/sections/CreateOutsourcingReceiptPickerSection';
+import type { CreateOutsourcingReceiptWizardTab } from '@/features/outsourcing-receipts/components/sections/CreateOutsourcingReceiptTabs';
 import {
   CreateOutsourcingReceiptTabs,
   wizardTabs,
-} from "@/features/outsourcing-receipts/components/sections/CreateOutsourcingReceiptTabs"
-import { createOutsourcingReceipt } from "@/features/outsourcing-receipts/api/server-functions/create-outsourcing-receipt.api"
+} from '@/features/outsourcing-receipts/components/sections/CreateOutsourcingReceiptTabs';
 import {
   createOutsourcingReceiptFormDefaultValues,
   createOutsourcingReceiptSchema,
-} from "@/features/outsourcing-receipts/schemas/create-outsourcing-receipt.schema"
-import { useAppForm } from "@/hooks/use-app-form"
-import { useAutoFocusFirstField } from "@/hooks/use-autofocus-first-field"
-import type { CreateOutsourcingReceiptWizardTab } from "@/features/outsourcing-receipts/components/sections/CreateOutsourcingReceiptTabs"
+} from '@/features/outsourcing-receipts/schemas/create-outsourcing-receipt.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import { useAutoFocusFirstField } from '@/hooks/use-autofocus-first-field';
 
 // Vỏ wizard "Nhập hàng gia công về" (OS-IN) — rập khuôn OutsourcingOrderForm.tsx, 3 tab.
 // POST /outsourcing-receipts trả về void (không có mã phiếu để hiện lại), nên không có dialog
 // thành công — chỉ toast rồi điều hướng thẳng về danh sách, cùng pattern
 // CreateInventoryReceiptPurchaseForm.tsx (POST không trả dữ liệu hữu ích để dừng lại xem).
 export function CreateOutsourcingReceiptForm() {
-  const navigate = useNavigate({ from: "/manage/outsourcing-receipts/create" })
-  const queryClient = useQueryClient()
-  const createOutsourcingReceiptFn = useServerFn(createOutsourcingReceipt)
+  const navigate = useNavigate({ from: '/manage/outsourcing-receipts/create' });
+  const queryClient = useQueryClient();
+  const createOutsourcingReceiptFn = useServerFn(createOutsourcingReceipt);
 
-  const [tab, setTab] = useState<CreateOutsourcingReceiptWizardTab>("picker")
+  const [tab, setTab] = useState<CreateOutsourcingReceiptWizardTab>('picker');
 
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: createOutsourcingReceiptFn,
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: ["outsourcing-receipts"],
-      })
-      toast.success("Đã tạo phiếu nhập gia công ngoài (OS-IN)")
+        queryKey: ['outsourcing-receipts'],
+      });
+      toast.success('Đã tạo phiếu nhập gia công ngoài (OS-IN)');
       await navigate({
-        to: "/manage/outsourcing-receipts",
+        to: '/manage/outsourcing-receipts',
         search: { page: 1, limit: 10 },
-      })
+      });
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: createOutsourcingReceiptFormDefaultValues,
@@ -59,33 +59,33 @@ export function CreateOutsourcingReceiptForm() {
       onDynamic: createOutsourcingReceiptSchema,
     },
     onSubmit: ({ value }) => create({ data: value }).catch(() => undefined),
-  })
+  });
 
   // RAC's onSelectionChange returns a `Key` (string | number); `find` narrows it back
   // without a cast, and an unrecognised value simply doesn't switch tabs.
   function handleTabChange(key: Key) {
-    const nextTab = wizardTabs.find((item) => item.value === String(key))
+    const nextTab = wizardTabs.find((item) => item.value === String(key));
 
     if (nextTab) {
-      setTab(nextTab.value)
+      setTab(nextTab.value);
     }
   }
 
-  const tabIndex = wizardTabs.findIndex((t) => t.value === tab)
-  const prevTab = tabIndex > 0 ? wizardTabs[tabIndex - 1] : undefined
+  const tabIndex = wizardTabs.findIndex((t) => t.value === tab);
+  const prevTab = tabIndex > 0 ? wizardTabs[tabIndex - 1] : undefined;
   const nextTab =
-    tabIndex < wizardTabs.length - 1 ? wizardTabs[tabIndex + 1] : undefined
+    tabIndex < wizardTabs.length - 1 ? wizardTabs[tabIndex + 1] : undefined;
 
-  const formRef = useAutoFocusFirstField<HTMLFormElement>()
+  const formRef = useAutoFocusFirstField<HTMLFormElement>();
 
   return (
     <form
       ref={formRef}
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
     >
@@ -95,7 +95,7 @@ export function CreateOutsourcingReceiptForm() {
             selector={(state) => ({
               hasItems: state.values.items.length > 0,
               hasReceiptInfo: Boolean(
-                state.values.supplierId && state.values.receiptDate
+                state.values.supplierId && state.values.receiptDate,
               ),
             })}
           >
@@ -144,7 +144,7 @@ export function CreateOutsourcingReceiptForm() {
               disabled={isPending}
               onClick={() =>
                 void navigate({
-                  to: "/manage/outsourcing-receipts",
+                  to: '/manage/outsourcing-receipts',
                   search: { page: 1, limit: 10 },
                 })
               }
@@ -158,13 +158,13 @@ export function CreateOutsourcingReceiptForm() {
               selector={(state) => ({
                 hasItems: state.values.items.length > 0,
                 hasReceiptInfo: Boolean(
-                  state.values.supplierId && state.values.receiptDate
+                  state.values.supplierId && state.values.receiptDate,
                 ),
               })}
             >
               {({ hasItems, hasReceiptInfo }) => {
                 const canAdvance =
-                  tab === "picker" ? hasItems : hasItems && hasReceiptInfo
+                  tab === 'picker' ? hasItems : hasItems && hasReceiptInfo;
 
                 return (
                   <Button
@@ -175,7 +175,7 @@ export function CreateOutsourcingReceiptForm() {
                     Tiếp theo: {nextTab.label}
                     <AltArrowRight className="size-4" />
                   </Button>
-                )
+                );
               }}
             </form.Subscribe>
           ) : (
@@ -190,8 +190,8 @@ export function CreateOutsourcingReceiptForm() {
                   type="button"
                   disabled={!canSubmit || isSubmitting || isPending}
                   onClick={() => {
-                    if (form.state.isSubmitting) return
-                    form.handleSubmit()
+                    if (form.state.isSubmitting) return;
+                    form.handleSubmit();
                   }}
                 >
                   {isSubmitting || isPending ? (
@@ -212,5 +212,5 @@ export function CreateOutsourcingReceiptForm() {
         </div>
       </div>
     </form>
-  )
+  );
 }

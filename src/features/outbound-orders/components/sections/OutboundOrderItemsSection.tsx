@@ -1,7 +1,11 @@
-import { Link } from "@tanstack/react-router"
-import { PackageSearch } from "lucide-react"
-import { createColumnHelper, flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
+import { Link } from '@tanstack/react-router';
+import {
+  createColumnHelper,
+  flexRender,
+  useTable,
+} from '@tanstack/react-table';
+import { PackageSearch } from 'lucide-react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
 import {
   Table,
@@ -11,31 +15,31 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { UnfulfilledItemImageCell } from "@/features/outbound-orders/components/primitives/UnfulfilledOrderItemCells"
-import type { OutboundOrderItem } from "@/lib/types/outbound-order.type"
+} from '@/components/ui/table';
+import { UnfulfilledItemImageCell } from '@/features/outbound-orders/components/primitives/UnfulfilledOrderItemCells';
+import { appTableFeatures } from '@/lib/table-features';
+import type { OutboundOrderItem } from '@/lib/types/outbound-order.type';
 
-const col = createColumnHelper<typeof appTableFeatures, OutboundOrderItem>()
-const numberFmt = new Intl.NumberFormat("vi-VN")
+const col = createColumnHelper<typeof appTableFeatures, OutboundOrderItem>();
+const numberFmt = new Intl.NumberFormat('vi-VN');
 
 const itemColumns = col.columns([
   col.display({
-    id: "stt",
-    header: "STT",
+    id: 'stt',
+    header: 'STT',
     meta: {
-      headerClassName: "w-10 text-center",
-      cellClassName: "text-center text-muted-foreground",
+      headerClassName: 'w-10 text-center',
+      cellClassName: 'text-center text-muted-foreground',
     },
     cell: ({ row }) => row.index + 1,
   }),
 
   col.display({
-    id: "poJob",
-    header: "PO / Job",
-    meta: { headerClassName: "min-w-24" },
+    id: 'poJob',
+    header: 'PO / Job',
+    meta: { headerClassName: 'min-w-24' },
     cell: ({ row }) => {
-      const job = row.original.productionJob
+      const job = row.original.productionJob;
       return (
         <div className="flex flex-col gap-0.5">
           <Link
@@ -43,13 +47,13 @@ const itemColumns = col.columns([
             params={{ orderId: row.original.order.id }}
             className="font-mono text-xs font-medium text-primary hover:underline"
           >
-            {row.original.order.buyerPoNo ?? "—"}
+            {row.original.order.buyerPoNo ?? '—'}
           </Link>
           {job ? (
             <Link
               to="/manage/production-jobs/$productionJobId"
               params={{ productionJobId: job.id }}
-              search={{ tab: "info" }}
+              search={{ tab: 'info' }}
               className="font-mono text-xs text-muted-foreground hover:text-primary hover:underline"
             >
               {job.code}
@@ -58,14 +62,14 @@ const itemColumns = col.columns([
             <span className="text-xs text-muted-foreground">—</span>
           )}
         </div>
-      )
+      );
     },
   }),
 
   col.display({
-    id: "image",
-    header: "Hình ảnh",
-    meta: { headerClassName: "w-20 text-center" },
+    id: 'image',
+    header: 'Hình ảnh',
+    meta: { headerClassName: 'w-20 text-center' },
     cell: ({ row }) => (
       <UnfulfilledItemImageCell
         image={row.original.image}
@@ -75,9 +79,9 @@ const itemColumns = col.columns([
   }),
 
   col.display({
-    id: "product",
-    header: "Sản phẩm",
-    meta: { headerClassName: "min-w-44" },
+    id: 'product',
+    header: 'Sản phẩm',
+    meta: { headerClassName: 'min-w-44' },
     cell: ({ row }) => (
       <div className="flex flex-col gap-0.5">
         <span className="text-xs leading-tight font-medium text-foreground">
@@ -93,58 +97,58 @@ const itemColumns = col.columns([
   }),
 
   col.accessor((row) => row.item.revision, {
-    id: "revision",
-    header: "Rev",
+    id: 'revision',
+    header: 'Rev',
     meta: {
-      headerClassName: "w-16 text-center",
-      cellClassName: "text-center font-mono text-xs",
+      headerClassName: 'w-16 text-center',
+      cellClassName: 'text-center font-mono text-xs',
     },
   }),
 
-  col.accessor("orderedQuantity", {
-    header: "SL PO",
+  col.accessor('orderedQuantity', {
+    header: 'SL PO',
     meta: {
-      headerClassName: "w-20 text-right",
-      cellClassName: "text-right tabular-nums",
+      headerClassName: 'w-20 text-right',
+      cellClassName: 'text-right tabular-nums',
     },
     cell: ({ getValue }) => numberFmt.format(getValue()),
   }),
 
-  col.accessor("issuedQuantity", {
-    header: "Đã giao",
+  col.accessor('issuedQuantity', {
+    header: 'Đã giao',
     meta: {
-      headerClassName: "w-20 text-right",
-      cellClassName: "text-right tabular-nums text-muted-foreground",
+      headerClassName: 'w-20 text-right',
+      cellClassName: 'text-right tabular-nums text-muted-foreground',
     },
     cell: ({ getValue }) => numberFmt.format(getValue()),
   }),
 
   col.display({
-    id: "remainingQuantity",
-    header: "Còn lại",
+    id: 'remainingQuantity',
+    header: 'Còn lại',
     meta: {
-      headerClassName: "w-20 text-right",
-      cellClassName: "text-right tabular-nums font-medium",
+      headerClassName: 'w-20 text-right',
+      cellClassName: 'text-right tabular-nums font-medium',
     },
     cell: ({ row }) => {
       const remaining = Math.max(
         0,
-        row.original.orderedQuantity - row.original.issuedQuantity
-      )
-      return numberFmt.format(remaining)
+        row.original.orderedQuantity - row.original.issuedQuantity,
+      );
+      return numberFmt.format(remaining);
     },
   }),
 
   col.display({
-    id: "onHandQuantity",
-    header: "Tồn TP",
+    id: 'onHandQuantity',
+    header: 'Tồn TP',
     meta: {
-      headerClassName: "w-20 text-right",
-      cellClassName: "text-right tabular-nums",
+      headerClassName: 'w-20 text-right',
+      cellClassName: 'text-right tabular-nums',
     },
     cell: ({ row }) => {
-      const onHand = row.original.onHandQuantity
-      const held = row.original.heldQuantity
+      const onHand = row.original.onHandQuantity;
+      const held = row.original.heldQuantity;
       return (
         <div className="flex flex-col items-end gap-0.5">
           <span>{numberFmt.format(onHand)}</span>
@@ -154,25 +158,25 @@ const itemColumns = col.columns([
             </span>
           ) : null}
         </div>
-      )
+      );
     },
   }),
 
-  col.accessor("availableQuantity", {
-    header: "Có thể giao",
+  col.accessor('availableQuantity', {
+    header: 'Có thể giao',
     meta: {
-      headerClassName: "w-24 text-right",
+      headerClassName: 'w-24 text-right',
       cellClassName:
-        "text-right tabular-nums font-medium text-emerald-600 dark:text-emerald-400",
+        'text-right tabular-nums font-medium text-emerald-600 dark:text-emerald-400',
     },
     cell: ({ getValue }) => numberFmt.format(getValue()),
   }),
 
-  col.accessor("quantity", {
-    header: "SL giao",
+  col.accessor('quantity', {
+    header: 'SL giao',
     meta: {
-      headerClassName: "w-24 text-right",
-      cellClassName: "text-right tabular-nums",
+      headerClassName: 'w-24 text-right',
+      cellClassName: 'text-right tabular-nums',
     },
     cell: ({ getValue }) => (
       <span className="inline-block rounded-md bg-primary/10 px-2 py-0.5 font-semibold text-primary dark:bg-primary/20">
@@ -181,16 +185,16 @@ const itemColumns = col.columns([
     ),
   }),
 
-  col.accessor("note", {
-    header: "Ghi chú",
-    meta: { headerClassName: "min-w-28" },
-    cell: ({ getValue }) => getValue() || "—",
+  col.accessor('note', {
+    header: 'Ghi chú',
+    meta: { headerClassName: 'min-w-28' },
+    cell: ({ getValue }) => getValue() || '—',
   }),
-])
+]);
 
 type OutboundOrderItemsSectionProps = {
-  items: OutboundOrderItem[]
-}
+  items: OutboundOrderItem[];
+};
 
 // `totalQuantity` tự tính từ items (không có nguồn BE-computed nào ở cấp header — xem
 // outbound-order.type.ts's OutboundOrderDetail comment).
@@ -201,9 +205,9 @@ export function OutboundOrderItemsSection({
     data: items,
     columns: itemColumns,
     features: appTableFeatures,
-  })
+  });
 
-  const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0)
+  const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <div className="border-b border-border not-first:border-t">
@@ -230,7 +234,7 @@ export function OutboundOrderItemsSection({
                   {!header.isPlaceholder &&
                     flexRender(
                       header.column.columnDef.header,
-                      header.getContext()
+                      header.getContext(),
                     )}
                 </TableHead>
               ))}
@@ -264,5 +268,5 @@ export function OutboundOrderItemsSection({
         </Table>
       )}
     </div>
-  )
+  );
 }

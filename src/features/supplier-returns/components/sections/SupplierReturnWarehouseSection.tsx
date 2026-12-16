@@ -1,17 +1,17 @@
-import { format, parseISO } from "date-fns"
-import { FileText, PackageCheck } from "lucide-react"
-import type { ReactNode } from "react"
+import { format, parseISO } from 'date-fns';
+import { FileText, PackageCheck } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-import { SupplierReturnDetailSectionCard } from "@/features/supplier-returns/components/layouts/SupplierReturnDetailSectionCard"
-import { resolveFileUrl, resolveThumbnailUrl } from "@/lib/file-url"
-import { vnZone } from "@/lib/time"
-import { InventoryDocumentStatus } from "@/lib/types/supplier-return.type"
-import type { SupplierReturnDetail } from "@/lib/types/supplier-return.type"
-import type { FileResource } from "@/lib/types/file.type"
+import { SupplierReturnDetailSectionCard } from '@/features/supplier-returns/components/layouts/SupplierReturnDetailSectionCard';
+import { resolveFileUrl, resolveThumbnailUrl } from '@/lib/file-url';
+import { vnZone } from '@/lib/time';
+import type { FileResource } from '@/lib/types/file.type';
+import type { SupplierReturnDetail } from '@/lib/types/supplier-return.type';
+import { InventoryDocumentStatus } from '@/lib/types/supplier-return.type';
 
 type SupplierReturnWarehouseSectionProps = {
-  supplierReturn: SupplierReturnDetail
-}
+  supplierReturn: SupplierReturnDetail;
+};
 
 // "Kho xuất trả" now lives in the header's meta grid. This card is about the export event
 // itself: `posterBy`/`postedAt`/`postNote`/`files` are all only real once `status` reaches
@@ -20,26 +20,26 @@ type SupplierReturnWarehouseSectionProps = {
 export function SupplierReturnWarehouseSection({
   supplierReturn,
 }: SupplierReturnWarehouseSectionProps) {
-  const isPosted = supplierReturn.status === InventoryDocumentStatus.POSTED
+  const isPosted = supplierReturn.status === InventoryDocumentStatus.POSTED;
 
   return (
     <SupplierReturnDetailSectionCard
       icon={PackageCheck}
       title="Xác nhận xuất trả"
-      description={isPosted ? "Đã xuất trả kho" : "Chờ kho xác nhận xuất trả"}
+      description={isPosted ? 'Đã xuất trả kho' : 'Chờ kho xác nhận xuất trả'}
     >
       <div className="space-y-4">
         {isPosted && supplierReturn.postedAt ? (
           <dl className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
             <InfoField
               label="Người xuất trả"
-              value={supplierReturn.posterBy?.fullName ?? "—"}
+              value={supplierReturn.posterBy?.fullName ?? '—'}
             />
             <InfoField
               label="Ngày xuất trả"
               value={format(
                 parseISO(supplierReturn.postedAt, { in: vnZone }),
-                "dd/MM/yyyy HH:mm"
+                'dd/MM/yyyy HH:mm',
               )}
             />
           </dl>
@@ -55,7 +55,7 @@ export function SupplierReturnWarehouseSection({
             <dl>
               <InfoField
                 label="Ghi chú xuất trả"
-                value={supplierReturn.postNote ?? "Không có ghi chú."}
+                value={supplierReturn.postNote ?? 'Không có ghi chú.'}
               />
             </dl>
 
@@ -70,12 +70,12 @@ export function SupplierReturnWarehouseSection({
         )}
       </div>
     </SupplierReturnDetailSectionCard>
-  )
+  );
 }
 
 type EvidenceGalleryProps = {
-  files: FileResource[]
-}
+  files: FileResource[];
+};
 
 function EvidenceGallery({ files }: EvidenceGalleryProps) {
   return (
@@ -88,7 +88,7 @@ function EvidenceGallery({ files }: EvidenceGalleryProps) {
             rel="noreferrer"
             className="flex flex-col items-center gap-1 rounded-md border border-border bg-muted/30 p-1.5"
           >
-            {file.mimetype.startsWith("image/") ? (
+            {file.mimetype.startsWith('image/') ? (
               <img
                 src={resolveThumbnailUrl(file)}
                 alt={file.originalName}
@@ -106,13 +106,13 @@ function EvidenceGallery({ files }: EvidenceGalleryProps) {
         </li>
       ))}
     </ul>
-  )
+  );
 }
 
 type InfoFieldProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 function InfoField({ label, value }: InfoFieldProps) {
   return (
@@ -122,5 +122,5 @@ function InfoField({ label, value }: InfoFieldProps) {
         {value}
       </dd>
     </div>
-  )
+  );
 }

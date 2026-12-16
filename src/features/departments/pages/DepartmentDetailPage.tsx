@@ -1,43 +1,42 @@
-import { useNavigate, useParams } from "@tanstack/react-router"
-import { useSuspenseQuery } from "@tanstack/react-query"
 import {
   AltArrowLeft,
   PenNewSquare,
   TrashBinTrash,
   UsersGroupRounded,
-} from "@solar-icons/react"
-
-import { Badge } from "@/components/ui/badge"
-import { Button, LinkButton } from "@/components/ui/button"
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { Surface } from "@/components/shared/layouts/Surface"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { DeleteDepartmentDialog } from "@/features/departments/components/composites/DeleteDepartmentDialog"
-import { UpdateDepartmentDialog } from "@/features/departments/components/composites/UpdateDepartmentDialog"
-import { DepartmentOverviewSection } from "@/features/departments/components/sections/DepartmentOverviewSection"
-import { DepartmentPositionsSection } from "@/features/departments/components/sections/DepartmentPositionsSection"
-import { departmentQueryOptions } from "@/features/departments/api/options"
-import { cn } from "@/lib/utils"
+} from '@solar-icons/react';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useNavigate, useParams } from '@tanstack/react-router';
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
+import { Surface } from '@/components/shared/layouts/Surface';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Badge } from '@/components/ui/badge';
+import { Button, LinkButton } from '@/components/ui/button';
+import { departmentQueryOptions } from '@/features/departments/api/options';
+import { DeleteDepartmentDialog } from '@/features/departments/components/composites/DeleteDepartmentDialog';
+import { UpdateDepartmentDialog } from '@/features/departments/components/composites/UpdateDepartmentDialog';
+import { DepartmentOverviewSection } from '@/features/departments/components/sections/DepartmentOverviewSection';
+import { DepartmentPositionsSection } from '@/features/departments/components/sections/DepartmentPositionsSection';
+import { cn } from '@/lib/utils';
 
 export function DepartmentDetailPage() {
   const { departmentId } = useParams({
-    from: "/(authed)/manage_/departments_/$departmentId",
-  })
-  const navigate = useNavigate({ from: "/manage/departments/$departmentId" })
+    from: '/(authed)/manage_/departments_/$departmentId',
+  });
+  const navigate = useNavigate({ from: '/manage/departments/$departmentId' });
 
   // The route loader prefetches this with staleTime: "static", so it resolves synchronously.
   const { data: department } = useSuspenseQuery(
-    departmentQueryOptions(departmentId)
-  )
+    departmentQueryOptions(departmentId),
+  );
 
   return (
     <main className="min-h-svh bg-background text-foreground">
       <PageTitleBar
         title={department.name}
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Hệ thống" },
-          { label: "Phòng ban", href: "/manage/departments" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Hệ thống' },
+          { label: 'Phòng ban', href: '/manage/departments' },
           { label: department.code },
         ]}
       />
@@ -67,21 +66,21 @@ export function DepartmentDetailPage() {
                   <Badge
                     variant="outline"
                     className={cn(
-                      "gap-1.5 text-xs font-medium",
+                      'gap-1.5 text-xs font-medium',
                       department.isActive
-                        ? "bg-success/10 text-success"
-                        : "bg-muted text-muted-foreground"
+                        ? 'bg-success/10 text-success'
+                        : 'bg-muted text-muted-foreground',
                     )}
                   >
                     <span
                       className={cn(
-                        "size-1.5 rounded-full",
+                        'size-1.5 rounded-full',
                         department.isActive
-                          ? "bg-success"
-                          : "bg-muted-foreground/50"
+                          ? 'bg-success'
+                          : 'bg-muted-foreground/50',
                       )}
                     />
-                    {department.isActive ? "Đang hoạt động" : "Ngừng hoạt động"}
+                    {department.isActive ? 'Đang hoạt động' : 'Ngừng hoạt động'}
                   </Badge>
                 </div>
 
@@ -121,7 +120,7 @@ export function DepartmentDetailPage() {
                       department={department}
                       onSuccess={() =>
                         void navigate({
-                          to: "/manage/departments",
+                          to: '/manage/departments',
                           search: { page: 1, limit: 10 },
                         })
                       }
@@ -150,5 +149,5 @@ export function DepartmentDetailPage() {
         </div>
       </div>
     </main>
-  )
+  );
 }

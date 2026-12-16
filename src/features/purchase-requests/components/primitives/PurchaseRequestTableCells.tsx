@@ -1,21 +1,19 @@
-import { CircleCheck, CircleX, Eye, Send } from "lucide-react"
-
-import { Button, LinkButton } from "@/components/ui/button"
+import { CircleCheck, CircleX, Eye, Send } from 'lucide-react';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { ApprovePurchaseRequestDialog } from "@/features/purchase-requests/components/composites/ApprovePurchaseRequestDialog"
-import { RejectPurchaseRequestDialog } from "@/features/purchase-requests/components/composites/RejectPurchaseRequestDialog"
-import { SendPurchaseRequestDialog } from "@/features/purchase-requests/components/composites/SendPurchaseRequestDialog"
-
-import { PurchaseRequestStatus } from "@/lib/types/purchase-request.type"
+} from '@/components/ui/tooltip';
+import { ApprovePurchaseRequestDialog } from '@/features/purchase-requests/components/composites/ApprovePurchaseRequestDialog';
+import { RejectPurchaseRequestDialog } from '@/features/purchase-requests/components/composites/RejectPurchaseRequestDialog';
+import { SendPurchaseRequestDialog } from '@/features/purchase-requests/components/composites/SendPurchaseRequestDialog';
 import type {
   PurchaseRequest,
   PurchaseRequestProductionOrderRef,
-} from "@/lib/types/purchase-request.type"
+} from '@/lib/types/purchase-request.type';
+import { PurchaseRequestStatus } from '@/lib/types/purchase-request.type';
 
 // "PO liên quan / Lý do": ưu tiên giá trị người dùng nhập/sửa (note); chưa có note thì hiện số PO
 // khách hàng (buyerPoNo, qua LSX gắn với đề xuất); không có cả hai thì "—". Không bao giờ hiện cả hai.
@@ -23,29 +21,29 @@ export function PurchaseRequestSourceCell({
   productionOrder,
   note,
 }: {
-  productionOrder: PurchaseRequestProductionOrderRef | null
-  note: string | null
+  productionOrder: PurchaseRequestProductionOrderRef | null;
+  note: string | null;
 }) {
   if (note) {
     return (
       <span className="line-clamp-2 max-w-64 text-wrap" title={note}>
         {note}
       </span>
-    )
+    );
   }
 
-  const buyerPoNo = productionOrder?.buyerPoNo ?? null
+  const buyerPoNo = productionOrder?.buyerPoNo ?? null;
 
   return buyerPoNo ? (
     <span className="font-mono font-medium text-primary">{buyerPoNo}</span>
   ) : (
     <span>—</span>
-  )
+  );
 }
 
 type PurchaseRequestActionsCellProps = {
-  purchaseRequest: PurchaseRequest
-}
+  purchaseRequest: PurchaseRequest;
+};
 
 // "Xem chi tiết" links to the real detail route; Gửi duyệt/Duyệt/Từ chối follow the same
 // status/permission rules as PurchaseRequestApprovalActions.tsx.
@@ -126,5 +124,5 @@ export function PurchaseRequestActionsCell({
         </PermissionGate>
       )}
     </div>
-  )
+  );
 }

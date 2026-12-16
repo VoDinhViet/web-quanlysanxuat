@@ -1,6 +1,6 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { NcrStatus, NcrType } from "@/lib/types/ncr.type"
+import { NcrStatus, NcrType } from '@/lib/types/ncr.type';
 
 // Mirrors the backend's GetNcrsReqDto (GET /api/ncrs); every optional field carries
 // `.catch(undefined)` so a hand-mangled URL degrades gracefully. `q` searches the NCR code.
@@ -16,6 +16,6 @@ export const ncrsSearchSchema = z.object({
   productionJobId: z.uuid().optional().catch(undefined),
   createdStartDate: z.iso.date().optional().catch(undefined),
   createdEndDate: z.iso.date().optional().catch(undefined),
-})
+});
 
-export type NcrsSearchSchema = z.infer<typeof ncrsSearchSchema>
+export type NcrsSearchSchema = z.infer<typeof ncrsSearchSchema>;

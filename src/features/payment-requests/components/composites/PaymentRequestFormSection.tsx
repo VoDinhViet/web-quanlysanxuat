@@ -1,10 +1,10 @@
-import type { ReactNode } from "react"
+import type { ReactNode } from 'react';
 
 type PaymentRequestFormSectionProps = {
-  title: string
-  description: string
-  children: ReactNode
-}
+  title: string;
+  description: string;
+  children: ReactNode;
+};
 
 // Mục nhập liệu trong chi tiết YCTT: tiêu đề + mô tả ngắn, các mục cách nhau bằng đường kẻ
 // (không dùng khung viền để tránh card lồng card).
@@ -24,5 +24,5 @@ export function PaymentRequestFormSection({
       </header>
       {children}
     </section>
-  )
+  );
 }

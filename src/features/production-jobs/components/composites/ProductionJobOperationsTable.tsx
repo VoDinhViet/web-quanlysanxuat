@@ -1,12 +1,23 @@
-import { format, parseISO } from "date-fns"
-import { Fragment, useMemo } from "react"
-import { useParams } from "@tanstack/react-router"
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { ClipboardCheck, SendSquare } from "@solar-icons/react"
-import { Package } from "lucide-react"
-
-import { Badge } from "@/components/ui/badge"
-import { Button, LinkButton } from "@/components/ui/button"
+import { ClipboardCheck, SendSquare } from '@solar-icons/react';
+import { useParams } from '@tanstack/react-router';
+import { format, parseISO } from 'date-fns';
+import { Package } from 'lucide-react';
+import { Fragment, useMemo } from 'react';
+import {
+  formatJobOperationDueDate,
+  JobOperationDueDateCell,
+  resolveJobOperationDueDateDisabledReason,
+} from '@/components/shared/composites/JobOperationDueDateCell';
+import {
+  JobOperationReportDialog,
+  resolveJobOperationReportDisabledReason,
+} from '@/components/shared/composites/JobOperationReportDialog';
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Badge } from '@/components/ui/badge';
+import { Button, LinkButton } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -14,47 +25,35 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
+} from '@/components/ui/table';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import {
-  JobOperationReportDialog,
-  resolveJobOperationReportDisabledReason,
-} from "@/components/shared/composites/JobOperationReportDialog"
-import {
-  JobOperationDueDateCell,
-  formatJobOperationDueDate,
-  resolveJobOperationDueDateDisabledReason,
-} from "@/components/shared/composites/JobOperationDueDateCell"
-import { vnZone } from "@/lib/time"
+} from '@/components/ui/tooltip';
+import { vnZone } from '@/lib/time';
+import { OperationType } from '@/lib/types/operation.type';
+import type { OutsourceableOperation } from '@/lib/types/outsourcing-order.type';
 import type {
   ProductionJobBomItem,
   ProductionJobOperation,
   ProductionJobStatus,
-} from "@/lib/types/production-job.type"
-import { OperationType } from "@/lib/types/operation.type"
-import type { OutsourceableOperation } from "@/lib/types/outsourcing-order.type"
-import { cn } from "@/lib/utils"
+} from '@/lib/types/production-job.type';
+import { cn } from '@/lib/utils';
 
-const columnCount = 9
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const columnCount = 9;
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 export type OperationProgressStatus =
-  | "NOT_STARTED"
-  | "IN_PROGRESS"
-  | "COMPLETED"
+  | 'NOT_STARTED'
+  | 'IN_PROGRESS'
+  | 'COMPLETED';
 
 type OperationProgressStatusStyle = {
-  label: string
-  badge: string
-  dot: string
-}
+  label: string;
+  badge: string;
+  dot: string;
+};
 
 // Exported alongside the label/description maps below so ProductionJobOperationsLegend.tsx can
 // reuse the exact same colors/threshold wording instead of re-deriving them — the legend must
@@ -64,21 +63,21 @@ export const operationProgressStatusStyles: Record<
   OperationProgressStatusStyle
 > = {
   NOT_STARTED: {
-    label: "Chưa bắt đầu",
-    badge: "text-muted-foreground",
-    dot: "bg-muted-foreground/60",
+    label: 'Chưa bắt đầu',
+    badge: 'text-muted-foreground',
+    dot: 'bg-muted-foreground/60',
   },
   IN_PROGRESS: {
-    label: "Đang thực hiện",
-    badge: "bg-info/10 text-info",
-    dot: "bg-info",
+    label: 'Đang thực hiện',
+    badge: 'bg-info/10 text-info',
+    dot: 'bg-info',
   },
   COMPLETED: {
-    label: "Hoàn thành",
-    badge: "bg-success/10 text-success",
-    dot: "bg-success",
+    label: 'Hoàn thành',
+    badge: 'bg-success/10 text-success',
+    dot: 'bg-success',
   },
-}
+};
 
 // The numeric threshold each status above actually maps to — spelled out for the legend, not
 // shown on the badge itself (the badge only has room for `label`).
@@ -86,67 +85,67 @@ export const operationProgressStatusDescriptions: Record<
   OperationProgressStatus,
   string
 > = {
-  NOT_STARTED: "SL hoàn thành = 0",
-  IN_PROGRESS: "SL hoàn thành lớn hơn 0 và nhỏ hơn SL kế hoạch",
-  COMPLETED: "SL hoàn thành đạt đủ SL kế hoạch",
-}
+  NOT_STARTED: 'SL hoàn thành = 0',
+  IN_PROGRESS: 'SL hoàn thành lớn hơn 0 và nhỏ hơn SL kế hoạch',
+  COMPLETED: 'SL hoàn thành đạt đủ SL kế hoạch',
+};
 
 // `completedDate` được server set đúng lúc `completedQuantity` đạt `plannedQuantity` (chốt E088)
 // nên dùng thẳng nó cho trạng thái "Hoàn thành" thay vì so sánh lại 2 số.
 function resolveOperationProgressStatus(
-  operation: ProductionJobOperation
+  operation: ProductionJobOperation,
 ): OperationProgressStatus {
-  if (operation.completedDate !== null) return "COMPLETED"
-  if (operation.completedQuantity > 0) return "IN_PROGRESS"
-  return "NOT_STARTED"
+  if (operation.completedDate !== null) return 'COMPLETED';
+  if (operation.completedQuantity > 0) return 'IN_PROGRESS';
+  return 'NOT_STARTED';
 }
 
 function OperationStatusBadge({
   operation,
 }: {
-  operation: ProductionJobOperation
+  operation: ProductionJobOperation;
 }) {
   const { label, badge, dot } =
-    operationProgressStatusStyles[resolveOperationProgressStatus(operation)]
+    operationProgressStatusStyles[resolveOperationProgressStatus(operation)];
 
   return (
-    <Badge variant="outline" className={cn("whitespace-nowrap", badge)}>
-      <span className={cn("size-1.5 rounded-full", dot)} />
+    <Badge variant="outline" className={cn('whitespace-nowrap', badge)}>
+      <span className={cn('size-1.5 rounded-full', dot)} />
       {label}
     </Badge>
-  )
+  );
 }
 
 type ProductionJobOperationsTableProps = {
-  groups: ProductionJobBomItem[]
-  jobStatus: ProductionJobStatus
-  outsourceableByOperationId: Map<string, OutsourceableOperation>
-}
+  groups: ProductionJobBomItem[];
+  jobStatus: ProductionJobStatus;
+  outsourceableByOperationId: Map<string, OutsourceableOperation>;
+};
 
 export function OperationTypeBadge({ type }: { type: OperationType }) {
-  const isInhouse = type === OperationType.INHOUSE
+  const isInhouse = type === OperationType.INHOUSE;
 
   return (
     <Badge
       variant="outline"
       className={cn(
-        "whitespace-nowrap",
+        'whitespace-nowrap',
         isInhouse
-          ? "bg-info-soft text-info-ink"
-          : "bg-warning-soft text-warning-ink"
+          ? 'bg-info-soft text-info-ink'
+          : 'bg-warning-soft text-warning-ink',
       )}
     >
       <span
         className={cn(
-          "size-1.5 rounded-full",
+          'size-1.5 rounded-full',
           isInhouse
-            ? "bg-blue-500 dark:bg-blue-400"
-            : "bg-amber-500 dark:bg-amber-400"
+            ? 'bg-blue-500 dark:bg-blue-400'
+            : 'bg-amber-500 dark:bg-amber-400',
         )}
       />
-      {isInhouse ? "Trong xưởng" : "Gia công ngoài"}
+      {isInhouse ? 'Trong xưởng' : 'Gia công ngoài'}
     </Badge>
-  )
+  );
 }
 
 // SL hoàn thành/không đạt chỉ đọc — nhập qua nút "Nhập báo cáo" ở cột THAO TÁC (cộng dồn, kèm
@@ -154,7 +153,7 @@ export function OperationTypeBadge({ type }: { type: OperationType }) {
 function OperationCompletedQuantityCell({
   operation,
 }: {
-  operation: ProductionJobOperation
+  operation: ProductionJobOperation;
 }) {
   return (
     <div className="flex items-center justify-center gap-3 text-center tabular-nums">
@@ -167,7 +166,7 @@ function OperationCompletedQuantityCell({
         </span>
       )}
     </div>
-  )
+  );
 }
 
 // SL đã gửi/còn được phép gửi gia công ngoài — không có trên chính DTO này (Production không
@@ -178,20 +177,20 @@ function OperationSentQuantityCell({
   operation,
   outsourceableByOperationId,
 }: {
-  operation: ProductionJobOperation
-  outsourceableByOperationId: Map<string, OutsourceableOperation>
+  operation: ProductionJobOperation;
+  outsourceableByOperationId: Map<string, OutsourceableOperation>;
 }) {
-  if (operation.type !== OperationType.OUTSOURCE) return null
+  if (operation.type !== OperationType.OUTSOURCE) return null;
 
-  const outsourceable = outsourceableByOperationId.get(operation.id)
-  if (!outsourceable) return null
+  const outsourceable = outsourceableByOperationId.get(operation.id);
+  if (!outsourceable) return null;
 
   return (
     <span className="tabular-nums">
       {quantityFormatter.format(outsourceable.sentQuantity)}/
       {quantityFormatter.format(operation.plannedQuantity)}
     </span>
-  )
+  );
 }
 
 // Điều hướng thật sang wizard tạo OS-OUT có sẵn (/manage/outsourcing-orders/create), lọc sẵn
@@ -206,25 +205,25 @@ function OperationSendActionCell({
   operation,
   outsourceableByOperationId,
 }: {
-  operation: ProductionJobOperation
-  outsourceableByOperationId: Map<string, OutsourceableOperation>
+  operation: ProductionJobOperation;
+  outsourceableByOperationId: Map<string, OutsourceableOperation>;
 }) {
   const { productionJobId } = useParams({
-    from: "/(authed)/manage_/production-jobs_/$productionJobId",
-  })
+    from: '/(authed)/manage_/production-jobs_/$productionJobId',
+  });
 
-  if (operation.type !== OperationType.OUTSOURCE) return null
+  if (operation.type !== OperationType.OUTSOURCE) return null;
 
-  const outsourceable = outsourceableByOperationId.get(operation.id)
+  const outsourceable = outsourceableByOperationId.get(operation.id);
   const isFullySent =
-    outsourceable !== undefined && outsourceable.remainingQuantity <= 0
+    outsourceable !== undefined && outsourceable.remainingQuantity <= 0;
 
   // Đồng bộ màu amber với badge LOẠI "Gia công ngoài" ở trên — nhận ra ngay nút này thuộc về
   // đúng loại công đoạn nào, thay vì màu mặc định như mọi nút khác.
   const amberClassName = cn(
     !isFullySent &&
-      "border-amber-200 bg-amber-50 text-amber-700 hover:border-amber-300 hover:bg-amber-100 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-400 dark:hover:bg-amber-500/20"
-  )
+      'border-amber-200 bg-amber-50 text-amber-700 hover:border-amber-300 hover:bg-amber-100 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-400 dark:hover:bg-amber-500/20',
+  );
 
   const button = isFullySent ? (
     <Button type="button" disabled className={amberClassName}>
@@ -244,7 +243,7 @@ function OperationSendActionCell({
       <SendSquare className="size-3.5" />
       Gửi gia công ngoài
     </LinkButton>
-  )
+  );
 
   return (
     <RoutePermissionGate route="/manage/outsourcing-orders/create">
@@ -259,7 +258,7 @@ function OperationSendActionCell({
         button
       )}
     </RoutePermissionGate>
-  )
+  );
 }
 
 // One BOM item's group header — part image (generic icon when it has none) + code/name, ahead of
@@ -271,8 +270,8 @@ export function BomItemHeaderRow({
   bomItem,
   columnSpan = columnCount,
 }: {
-  bomItem: Omit<ProductionJobBomItem, "operations">
-  columnSpan?: number
+  bomItem: Omit<ProductionJobBomItem, 'operations'>;
+  columnSpan?: number;
 }) {
   return (
     <TableRow
@@ -293,7 +292,7 @@ export function BomItemHeaderRow({
           </span>
           <span className="text-muted-foreground">-</span>
           <span className="font-medium text-foreground">{bomItem.name}</span>
-          {bomItem.itemType === "FG" && (
+          {bomItem.itemType === 'FG' && (
             <Badge
               variant="outline"
               className="bg-violet-50 whitespace-nowrap text-violet-700 dark:bg-violet-500/10 dark:text-violet-400"
@@ -305,18 +304,18 @@ export function BomItemHeaderRow({
         </div>
       </TableCell>
     </TableRow>
-  )
+  );
 }
 
 type OperationRowProps = {
-  bomItem: ProductionJobBomItem
-  operation: ProductionJobOperation
-  groupIndex: number
-  operationIndex: number
-  jobStatus: ProductionJobStatus
-  isAssemblyBlocked?: boolean
-  outsourceableByOperationId: Map<string, OutsourceableOperation>
-}
+  bomItem: ProductionJobBomItem;
+  operation: ProductionJobOperation;
+  groupIndex: number;
+  operationIndex: number;
+  jobStatus: ProductionJobStatus;
+  isAssemblyBlocked?: boolean;
+  outsourceableByOperationId: Map<string, OutsourceableOperation>;
+};
 
 // One operation row — split out of ProductionJobOperationsTable's render (code-quality.md: split
 // over ~150 lines), mirror BomItemHeaderRow being its own component for the group header above
@@ -332,15 +331,15 @@ function OperationRow({
   outsourceableByOperationId,
 }: OperationRowProps) {
   const { productionJobId } = useParams({
-    from: "/(authed)/manage_/production-jobs_/$productionJobId",
-  })
+    from: '/(authed)/manage_/production-jobs_/$productionJobId',
+  });
   const reportDisabledReason = resolveJobOperationReportDisabledReason(
     jobStatus,
     operation.type,
-    isAssemblyBlocked
-  )
+    isAssemblyBlocked,
+  );
   const dueDateDisabledReason =
-    resolveJobOperationDueDateDisabledReason(jobStatus)
+    resolveJobOperationDueDateDisabledReason(jobStatus);
 
   return (
     <TableRow id={operation.id} className="h-16 bg-card hover:bg-muted/20">
@@ -403,10 +402,10 @@ function OperationRow({
       </TableCell>
       <TableCell className="text-center text-muted-foreground">
         {operation.lastReportedAt === null
-          ? "—"
+          ? '—'
           : format(
               parseISO(operation.lastReportedAt, { in: vnZone }),
-              "dd/MM/yyyy HH:mm"
+              'dd/MM/yyyy HH:mm',
             )}
       </TableCell>
       <TableCell className="text-center">
@@ -428,7 +427,7 @@ function OperationRow({
                   }
                 />
                 <TooltipContent>
-                  {reportDisabledReason ?? "Nhập báo cáo hoàn thành"}
+                  {reportDisabledReason ?? 'Nhập báo cáo hoàn thành'}
                 </TooltipContent>
               </Tooltip>
             </PermissionGate>
@@ -440,7 +439,7 @@ function OperationRow({
         </div>
       </TableCell>
     </TableRow>
-  )
+  );
 }
 
 // Công đoạn as-used của Job (GET /production-jobs/:jobId/operations) — backend đã nhóm sẵn theo
@@ -473,11 +472,11 @@ export function ProductionJobOperationsTable({
     () =>
       groups.some(
         (item) =>
-          item.itemType !== "FG" &&
-          item.operations.some((op) => op.completedDate === null)
+          item.itemType !== 'FG' &&
+          item.operations.some((op) => op.completedDate === null),
       ),
-    [groups]
-  )
+    [groups],
+  );
 
   return (
     <div className="p-4 sm:p-5">
@@ -564,7 +563,7 @@ export function ProductionJobOperationsTable({
                       operationIndex={operationIndex}
                       jobStatus={jobStatus}
                       isAssemblyBlocked={
-                        bomItem.itemType === "FG" && hasPendingNonFgOperations
+                        bomItem.itemType === 'FG' && hasPendingNonFgOperations
                       }
                       outsourceableByOperationId={outsourceableByOperationId}
                     />
@@ -576,5 +575,5 @@ export function ProductionJobOperationsTable({
         </Table>
       </div>
     </div>
-  )
+  );
 }

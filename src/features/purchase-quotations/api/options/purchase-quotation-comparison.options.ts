@@ -1,17 +1,17 @@
-import { queryOptions } from "@tanstack/react-query"
+import { queryOptions } from '@tanstack/react-query';
 
-import { getPurchaseQuotationComparison } from "@/features/purchase-quotations/api/server-functions/get-purchase-quotation-comparison.api"
+import { getPurchaseQuotationComparison } from '@/features/purchase-quotations/api/server-functions/get-purchase-quotation-comparison.api';
 
 export const purchaseQuotationComparisonQueryOptions = (
-  purchaseQuotationId: string
+  purchaseQuotationId: string,
 ) =>
   queryOptions({
     queryKey: [
-      "purchase-quotations",
-      "detail",
+      'purchase-quotations',
+      'detail',
       purchaseQuotationId,
-      "comparison",
+      'comparison',
     ],
     queryFn: () =>
       getPurchaseQuotationComparison({ data: { purchaseQuotationId } }),
-  })
+  });

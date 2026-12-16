@@ -1,8 +1,7 @@
-import { useQuery } from "@tanstack/react-query"
-
-import { withForm } from "@/hooks/use-app-form"
-import { departmentOptionsQueryOptions } from "@/features/departments/api"
-import { createPurchaseRequestFormDefaultValues } from "@/features/purchase-requests/schemas/create-purchase-request.schema"
+import { useQuery } from '@tanstack/react-query';
+import { departmentOptionsQueryOptions } from '@/features/departments/api';
+import { createPurchaseRequestFormDefaultValues } from '@/features/purchase-requests/schemas/create-purchase-request.schema';
+import { withForm } from '@/hooks/use-app-form';
 
 export const PurchaseRequestCreateHeaderSection = withForm({
   defaultValues: createPurchaseRequestFormDefaultValues,
@@ -10,7 +9,9 @@ export const PurchaseRequestCreateHeaderSection = withForm({
   render: function Render({ form, disabled }) {
     // Không loader ở route create — danh sách phòng ban là 1 useQuery nhỏ ngay trong
     // component, cùng lý do CreateInventoryReceiptHeaderSection.tsx không prefetch kho/NCC.
-    const { data: departments = [] } = useQuery(departmentOptionsQueryOptions())
+    const { data: departments = [] } = useQuery(
+      departmentOptionsQueryOptions(),
+    );
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -67,6 +68,6 @@ export const PurchaseRequestCreateHeaderSection = withForm({
           </p>
         </div>
       </div>
-    )
+    );
   },
-})
+});

@@ -1,25 +1,25 @@
-import { Link } from "@tanstack/react-router"
-import { AltArrowLeft } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
-import type { ReactNode } from "react"
+import { AltArrowLeft } from '@solar-icons/react';
+import { Link } from '@tanstack/react-router';
+import { format, parseISO } from 'date-fns';
+import type { ReactNode } from 'react';
 
-import { LinkButton } from "@/components/ui/button"
-import { vnZone } from "@/lib/time"
-import { PaymentRequestStatus } from "@/lib/types/payment-request.type"
-import { PaymentRequestStatusBadge } from "@/features/payment-requests/components/primitives/PaymentRequestBadges"
-import { PaymentRequestUrgencyToggle } from "@/features/payment-requests/components/composites/PaymentRequestUrgencyToggle"
-import { PaymentRequestAmountStrip } from "@/features/payment-requests/components/composites/PaymentRequestAmountStrip"
-import { PaymentRequestDetailActions } from "@/features/payment-requests/components/layouts/PaymentRequestDetailActions"
-import { vndFormatter } from "@/lib/currency"
-import type { PaymentRequestDetail } from "@/lib/types/payment-request.type"
+import { LinkButton } from '@/components/ui/button';
+import { PaymentRequestAmountStrip } from '@/features/payment-requests/components/composites/PaymentRequestAmountStrip';
+import { PaymentRequestUrgencyToggle } from '@/features/payment-requests/components/composites/PaymentRequestUrgencyToggle';
+import { PaymentRequestDetailActions } from '@/features/payment-requests/components/layouts/PaymentRequestDetailActions';
+import { PaymentRequestStatusBadge } from '@/features/payment-requests/components/primitives/PaymentRequestBadges';
+import { vndFormatter } from '@/lib/currency';
+import { vnZone } from '@/lib/time';
+import type { PaymentRequestDetail } from '@/lib/types/payment-request.type';
+import { PaymentRequestStatus } from '@/lib/types/payment-request.type';
 
 type PaymentRequestDetailHeaderProps = {
-  paymentRequest: PaymentRequestDetail
-  hasUnsavedChanges?: boolean
-  isSaving?: boolean
-  onSave?: () => void
-  onRevert?: () => void
-}
+  paymentRequest: PaymentRequestDetail;
+  hasUnsavedChanges?: boolean;
+  isSaving?: boolean;
+  onSave?: () => void;
+  onRevert?: () => void;
+};
 
 // Nhà cung cấp đã dời sang PaymentRequestSupplierCard.tsx (sidebar) — header giờ chỉ còn 4 ô về
 // *chứng từ*: PO / Ngày PO / Giá trị PO / Ngày tạo YCTT. Số tiền đề nghị chi + hạn thanh toán lên
@@ -93,7 +93,7 @@ export function PaymentRequestDetailHeader({
           label="Ngày PO"
           value={format(
             parseISO(paymentRequest.purchaseOrder.orderDate, { in: vnZone }),
-            "dd/MM/yyyy"
+            'dd/MM/yyyy',
           )}
         />
         <MetaField
@@ -104,18 +104,18 @@ export function PaymentRequestDetailHeader({
           label="Ngày tạo YCTT"
           value={format(
             parseISO(paymentRequest.createdAt, { in: vnZone }),
-            "dd/MM/yyyy"
+            'dd/MM/yyyy',
           )}
         />
       </div>
     </div>
-  )
+  );
 }
 
 type MetaFieldProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 function MetaField({ label, value }: MetaFieldProps) {
   return (
@@ -125,5 +125,5 @@ function MetaField({ label, value }: MetaFieldProps) {
       </p>
       <p className="truncate text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }

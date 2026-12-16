@@ -1,21 +1,21 @@
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Loader2, Save } from "lucide-react"
-import { toast } from "sonner"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Loader2, Save } from 'lucide-react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { useAppForm } from "@/hooks/use-app-form"
-import { updatePosition } from "@/features/departments/api/server-functions/update-position.api"
-import { updatePositionSchema } from "@/features/departments/schemas/update-position.schema"
-import type { UpdatePositionSchema } from "@/features/departments/schemas/update-position.schema"
-import type { Position } from "@/lib/types/position.type"
+} from '@/components/ui/dialog';
+import { updatePosition } from '@/features/departments/api/server-functions/update-position.api';
+import type { UpdatePositionSchema } from '@/features/departments/schemas/update-position.schema';
+import { updatePositionSchema } from '@/features/departments/schemas/update-position.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import type { Position } from '@/lib/types/position.type';
 
 function getPositionDefaultValues(position: Position): UpdatePositionSchema {
   return {
@@ -23,35 +23,35 @@ function getPositionDefaultValues(position: Position): UpdatePositionSchema {
     departmentId: position.department.id,
     code: position.code,
     name: position.name,
-  }
+  };
 }
 
 type UpdatePositionFormProps = {
-  position: Position
-  onSuccess: () => void
-  onCancel: () => void
-}
+  position: Position;
+  onSuccess: () => void;
+  onCancel: () => void;
+};
 
 export function UpdatePositionForm({
   position,
   onSuccess,
   onCancel,
 }: UpdatePositionFormProps) {
-  const queryClient = useQueryClient()
-  const updatePositionFn = useServerFn(updatePosition)
+  const queryClient = useQueryClient();
+  const updatePositionFn = useServerFn(updatePosition);
 
   const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdatePositionSchema) =>
       updatePositionFn({ data: value }),
     onSuccess: async () => {
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["departments"] }),
-        queryClient.invalidateQueries({ queryKey: ["positions"] }),
-      ])
-      onSuccess()
+        queryClient.invalidateQueries({ queryKey: ['departments'] }),
+        queryClient.invalidateQueries({ queryKey: ['positions'] }),
+      ]);
+      onSuccess();
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: getPositionDefaultValues(position),
@@ -60,15 +60,15 @@ export function UpdatePositionForm({
       onDynamic: updatePositionSchema,
     },
     onSubmit: ({ value }) => update(value).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
@@ -139,5 +139,5 @@ export function UpdatePositionForm({
         </form.Subscribe>
       </DialogFooter>
     </form>
-  )
+  );
 }

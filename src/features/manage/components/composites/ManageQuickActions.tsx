@@ -1,3 +1,4 @@
+import type { IconProps } from '@solar-icons/react';
 import {
   Bill,
   BillList,
@@ -8,70 +9,68 @@ import {
   InboxIn,
   InboxOut,
   Settings,
-} from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType } from "react"
-
-import { LinkButton } from "@/components/ui/button"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import type { ManageRoutePath } from "@/lib/route-permissions"
+} from '@solar-icons/react';
+import type { ComponentType } from 'react';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { LinkButton } from '@/components/ui/button';
+import type { ManageRoutePath } from '@/lib/route-permissions';
 
 type QuickAction = {
-  label: string
-  icon: ComponentType<IconProps>
-  to: ManageRoutePath
-}
+  label: string;
+  icon: ComponentType<IconProps>;
+  to: ManageRoutePath;
+};
 
 const tileClassName =
-  "h-auto flex-col gap-1.5 px-2 py-4 text-center text-xs whitespace-normal"
+  'h-auto flex-col gap-1.5 px-2 py-4 text-center text-xs whitespace-normal';
 
 const quickActions: QuickAction[] = [
   {
-    label: "Quản lý Job",
+    label: 'Quản lý Job',
     icon: Settings,
-    to: "/manage/production-jobs",
+    to: '/manage/production-jobs',
   },
   {
-    label: "Tạo DO",
+    label: 'Tạo DO',
     icon: InboxOut,
-    to: "/manage/outbound-orders/create",
+    to: '/manage/outbound-orders/create',
   },
   {
-    label: "Tạo NCR",
+    label: 'Tạo NCR',
     icon: DocumentAdd,
-    to: "/manage/ncrs/create",
+    to: '/manage/ncrs/create',
   },
   {
-    label: "Đề xuất mua",
+    label: 'Đề xuất mua',
     icon: CartLarge2,
-    to: "/manage/purchase-requests/create",
+    to: '/manage/purchase-requests/create',
   },
   {
-    label: "Nhập OS về",
+    label: 'Nhập OS về',
     icon: InboxIn,
-    to: "/manage/outsourcing-receipts/create",
+    to: '/manage/outsourcing-receipts/create',
   },
   {
-    label: "Nhập kho vật tư",
+    label: 'Nhập kho vật tư',
     icon: Box,
-    to: "/manage/inventory-receipts/create-receipt",
+    to: '/manage/inventory-receipts/create-receipt',
   },
   {
-    label: "Xuất kho vật tư",
+    label: 'Xuất kho vật tư',
     icon: Export,
-    to: "/manage/inventory-issues",
+    to: '/manage/inventory-issues',
   },
   {
-    label: "Báo giá (RFQ)",
+    label: 'Báo giá (RFQ)',
     icon: BillList,
-    to: "/manage/purchase-quotations/create",
+    to: '/manage/purchase-quotations/create',
   },
   {
-    label: "PO mua hàng",
+    label: 'PO mua hàng',
     icon: Bill,
-    to: "/manage/purchase-orders",
+    to: '/manage/purchase-orders',
   },
-]
+];
 
 export function ManageQuickActions() {
   return (
@@ -89,5 +88,5 @@ export function ManageQuickActions() {
         </RoutePermissionGate>
       ))}
     </div>
-  )
+  );
 }

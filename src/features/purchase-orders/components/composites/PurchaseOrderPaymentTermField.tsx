@@ -1,7 +1,7 @@
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useEffect, useState } from "react"
-import { toast } from "sonner"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { useEffect, useState } from 'react';
+import { toast } from 'sonner';
 
 import {
   Select,
@@ -9,16 +9,16 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { updatePurchaseOrder } from "@/features/purchase-orders/api/server-functions/update-purchase-order.api"
-import { paymentTermLabels, PaymentTerm } from "@/lib/types/payment-term.type"
-import type { PaymentTerm as PaymentTermType } from "@/lib/types/payment-term.type"
+} from '@/components/ui/select';
+import { updatePurchaseOrder } from '@/features/purchase-orders/api/server-functions/update-purchase-order.api';
+import type { PaymentTerm as PaymentTermType } from '@/lib/types/payment-term.type';
+import { PaymentTerm, paymentTermLabels } from '@/lib/types/payment-term.type';
 
 type PurchaseOrderPaymentTermFieldProps = {
-  purchaseOrderId: string
-  paymentTerm: PaymentTermType | null
-  editable: boolean
-}
+  purchaseOrderId: string;
+  paymentTerm: PaymentTermType | null;
+  editable: boolean;
+};
 
 // Mirror PurchaseOrderExpectedDateField.tsx's shape — a plain <Select> (static 4-value enum, no
 // search needed, unlike PurchaseOrderAssigneeField.tsx), commit on change. Bắt buộc — không còn
@@ -29,9 +29,9 @@ export function PurchaseOrderPaymentTermField({
   paymentTerm,
   editable,
 }: PurchaseOrderPaymentTermFieldProps) {
-  const queryClient = useQueryClient()
-  const updatePurchaseOrderFn = useServerFn(updatePurchaseOrder)
-  const [value, setValue] = useState(paymentTerm ?? PaymentTerm.IMMEDIATE)
+  const queryClient = useQueryClient();
+  const updatePurchaseOrderFn = useServerFn(updatePurchaseOrder);
+  const [value, setValue] = useState(paymentTerm ?? PaymentTerm.IMMEDIATE);
 
   const { mutate: save } = useMutation({
     mutationFn: (nextPaymentTerm: PaymentTermType) =>
@@ -39,21 +39,21 @@ export function PurchaseOrderPaymentTermField({
         data: { purchaseOrderId, paymentTerm: nextPaymentTerm },
       }),
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ["purchase-orders"] }),
+      queryClient.invalidateQueries({ queryKey: ['purchase-orders'] }),
     onError: (error) => {
-      toast.error(error.message)
-      setValue(paymentTerm ?? PaymentTerm.IMMEDIATE)
+      toast.error(error.message);
+      setValue(paymentTerm ?? PaymentTerm.IMMEDIATE);
     },
-  })
+  });
 
   // paymentTerm null only ever means "never committed" (e.g. a PO generated from an old RFQ) —
   // the select already shows IMMEDIATE as its default, so persist that default for real instead
   // of leaving the backend field null until the user happens to touch the dropdown themselves.
   useEffect(() => {
     if (editable && paymentTerm === null) {
-      save(PaymentTerm.IMMEDIATE)
+      save(PaymentTerm.IMMEDIATE);
     }
-  }, [editable, paymentTerm, save])
+  }, [editable, paymentTerm, save]);
 
   if (!editable) {
     return (
@@ -65,7 +65,7 @@ export function PurchaseOrderPaymentTermField({
           {paymentTermLabels[paymentTerm ?? PaymentTerm.IMMEDIATE]}
         </p>
       </div>
-    )
+    );
   }
 
   return (
@@ -80,9 +80,9 @@ export function PurchaseOrderPaymentTermField({
         items={paymentTermLabels}
         value={value}
         onValueChange={(nextValue) => {
-          if (nextValue === null) return
-          setValue(nextValue)
-          save(nextValue)
+          if (nextValue === null) return;
+          setValue(nextValue);
+          save(nextValue);
         }}
       >
         <SelectTrigger
@@ -100,5 +100,5 @@ export function PurchaseOrderPaymentTermField({
         </SelectContent>
       </Select>
     </div>
-  )
+  );
 }

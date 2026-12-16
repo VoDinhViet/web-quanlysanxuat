@@ -1,63 +1,62 @@
-import { createColumnHelper } from "@tanstack/react-table"
-import { format, parseISO } from "date-fns"
-import type { appTableFeatures } from "@/lib/table-features"
-
-import { PurchaseRequestStatusBadge } from "@/features/purchase-requests/components/primitives/PurchaseRequestBadges"
+import { createColumnHelper } from '@tanstack/react-table';
+import { format, parseISO } from 'date-fns';
+import { PurchaseRequestStatusBadge } from '@/features/purchase-requests/components/primitives/PurchaseRequestBadges';
 import {
   PurchaseRequestActionsCell,
   PurchaseRequestSourceCell,
-} from "@/features/purchase-requests/components/primitives/PurchaseRequestTableCells"
-import { vnZone } from "@/lib/time"
-import type { PurchaseRequest } from "@/lib/types/purchase-request.type"
+} from '@/features/purchase-requests/components/primitives/PurchaseRequestTableCells';
+import type { appTableFeatures } from '@/lib/table-features';
+import { vnZone } from '@/lib/time';
+import type { PurchaseRequest } from '@/lib/types/purchase-request.type';
 
 const purchaseRequestColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   PurchaseRequest
->()
+>();
 
 export const purchaseRequestColumns = purchaseRequestColumnHelper.columns([
-  purchaseRequestColumnHelper.accessor("code", {
-    header: "Mã phiếu",
-    meta: { headerClassName: "min-w-28" },
+  purchaseRequestColumnHelper.accessor('code', {
+    header: 'Mã phiếu',
+    meta: { headerClassName: 'min-w-28' },
     cell: ({ getValue }) => (
       <span className="font-mono font-medium text-primary">{getValue()}</span>
     ),
   }),
-  purchaseRequestColumnHelper.accessor("createdAt", {
-    header: "Ngày tạo",
+  purchaseRequestColumnHelper.accessor('createdAt', {
+    header: 'Ngày tạo',
     meta: {
-      headerClassName: "min-w-28 text-center",
-      cellClassName: "text-center",
+      headerClassName: 'min-w-28 text-center',
+      cellClassName: 'text-center',
     },
     cell: ({ getValue }) =>
-      format(parseISO(getValue(), { in: vnZone }), "dd/MM/yyyy"),
+      format(parseISO(getValue(), { in: vnZone }), 'dd/MM/yyyy'),
   }),
-  purchaseRequestColumnHelper.accessor("neededDate", {
-    header: "Ngày cần",
+  purchaseRequestColumnHelper.accessor('neededDate', {
+    header: 'Ngày cần',
     meta: {
-      headerClassName: "min-w-28 text-center",
-      cellClassName: "text-center",
+      headerClassName: 'min-w-28 text-center',
+      cellClassName: 'text-center',
     },
     cell: ({ getValue }) =>
-      format(parseISO(getValue(), { in: vnZone }), "dd/MM/yyyy"),
+      format(parseISO(getValue(), { in: vnZone }), 'dd/MM/yyyy'),
   }),
   purchaseRequestColumnHelper.accessor(
-    (row) => row.requesterBy?.fullName ?? "—",
+    (row) => row.requesterBy?.fullName ?? '—',
     {
-      id: "requester",
-      header: "Người đề xuất",
-      meta: { headerClassName: "min-w-32" },
-    }
+      id: 'requester',
+      header: 'Người đề xuất',
+      meta: { headerClassName: 'min-w-32' },
+    },
   ),
   purchaseRequestColumnHelper.accessor((row) => row.department.name, {
-    id: "department",
-    header: "Bộ phận",
-    meta: { headerClassName: "min-w-32" },
+    id: 'department',
+    header: 'Bộ phận',
+    meta: { headerClassName: 'min-w-32' },
   }),
   purchaseRequestColumnHelper.display({
-    id: "source",
-    header: "PO liên quan / Lý do",
-    meta: { headerClassName: "min-w-32" },
+    id: 'source',
+    header: 'PO liên quan / Lý do',
+    meta: { headerClassName: 'min-w-32' },
     cell: ({ row }) => (
       <PurchaseRequestSourceCell
         productionOrder={row.original.productionOrder}
@@ -65,23 +64,23 @@ export const purchaseRequestColumns = purchaseRequestColumnHelper.columns([
       />
     ),
   }),
-  purchaseRequestColumnHelper.accessor("status", {
-    header: "Trạng thái",
+  purchaseRequestColumnHelper.accessor('status', {
+    header: 'Trạng thái',
     meta: {
-      headerClassName: "min-w-28 text-center",
-      cellClassName: "text-center",
+      headerClassName: 'min-w-28 text-center',
+      cellClassName: 'text-center',
     },
     cell: ({ getValue }) => <PurchaseRequestStatusBadge status={getValue()} />,
   }),
   purchaseRequestColumnHelper.display({
-    id: "actions",
-    header: "Thao tác",
+    id: 'actions',
+    header: 'Thao tác',
     meta: {
-      headerClassName: "min-w-24 text-center",
-      cellClassName: "font-normal",
+      headerClassName: 'min-w-24 text-center',
+      cellClassName: 'font-normal',
     },
     cell: ({ row }) => (
       <PurchaseRequestActionsCell purchaseRequest={row.original} />
     ),
   }),
-])
+]);

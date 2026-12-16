@@ -1,17 +1,17 @@
-import type { ReactNode } from "react"
+import type { ReactNode } from 'react';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
+} from '@/components/ui/tooltip';
 
 type DisabledActionProps = {
-  label: string
-  hint?: string
-  children: ReactNode
-}
+  label: string;
+  hint?: string;
+  children: ReactNode;
+};
 
 // Disabled icon-button + tooltip for a table row action that has no route/API yet. The
 // <span tabIndex={0}> wrapper is required — a disabled button swallows pointer events and the
@@ -20,7 +20,7 @@ type DisabledActionProps = {
 // use (see .claude/rules/code-quality.md, "no abstraction until the third use").
 export function DisabledAction({
   label,
-  hint = "tính năng sắp có",
+  hint = 'tính năng sắp có',
   children,
 }: DisabledActionProps) {
   return (
@@ -43,5 +43,5 @@ export function DisabledAction({
       />
       <TooltipContent>{`${label} — ${hint}`}</TooltipContent>
     </Tooltip>
-  )
+  );
 }

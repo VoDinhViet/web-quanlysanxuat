@@ -1,22 +1,22 @@
-import { InfoCircle } from "@solar-icons/react"
+import { InfoCircle } from '@solar-icons/react';
 
-import { LinkButton } from "@/components/ui/button"
-import { IqcDetailSectionCard } from "@/features/iqc/components/layouts/IqcDetailSectionCard"
-import { iqcStatusStyles } from "@/features/iqc/components/primitives/IqcBadges"
+import { LinkButton } from '@/components/ui/button';
+import { IqcDetailSectionCard } from '@/features/iqc/components/layouts/IqcDetailSectionCard';
+import { iqcStatusStyles } from '@/features/iqc/components/primitives/IqcBadges';
+import type { IqcDetail } from '@/lib/types/iqc.type';
 import {
+  IqcStatus,
   iqcStatusDescriptions,
   iqcStatusLabels,
-  IqcStatus,
-} from "@/lib/types/iqc.type"
-import type { IqcDetail } from "@/lib/types/iqc.type"
-import { cn } from "@/lib/utils"
+} from '@/lib/types/iqc.type';
+import { cn } from '@/lib/utils';
 
-const statuses = Object.values(IqcStatus)
+const statuses = Object.values(IqcStatus);
 
 type IqcStatusLegendProps = {
-  current: IqcStatus
-  supplierReturn: IqcDetail["supplierReturn"]
-}
+  current: IqcStatus;
+  supplierReturn: IqcDetail['supplierReturn'];
+};
 
 // Modeled on PurchaseOrderStatusLegend.tsx — lists all 4 IqcStatus values, highlighting the row
 // matching this record's own status. PENDING now has a real inline action (IqcDispositionCard on
@@ -37,15 +37,15 @@ export function IqcStatusLegend({
           <div
             key={status}
             className={cn(
-              "min-w-0 space-y-1 rounded-md",
-              status === current && "-mx-2 bg-muted/50 px-2 py-1.5"
+              'min-w-0 space-y-1 rounded-md',
+              status === current && '-mx-2 bg-muted/50 px-2 py-1.5',
             )}
           >
             <dt className="flex items-center gap-1.5 text-xs font-medium text-foreground">
               <span
                 className={cn(
-                  "size-2 shrink-0 rounded-full",
-                  iqcStatusStyles[status].dot
+                  'size-2 shrink-0 rounded-full',
+                  iqcStatusStyles[status].dot,
                 )}
               />
               {iqcStatusLabels[status]}
@@ -67,5 +67,5 @@ export function IqcStatusLegend({
         ))}
       </dl>
     </IqcDetailSectionCard>
-  )
+  );
 }

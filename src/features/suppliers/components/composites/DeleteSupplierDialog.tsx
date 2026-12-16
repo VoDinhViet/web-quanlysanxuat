@@ -1,49 +1,49 @@
-import { useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Trash2 } from "lucide-react"
-import { toast } from "sonner"
-import type { ReactElement } from "react"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Trash2 } from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
 import {
   AlertDialog,
-  AlertDialogContent,
   AlertDialogAction,
   AlertDialogCancel,
+  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { deleteSupplier } from "@/features/suppliers/api/server-functions/delete-supplier.api"
-import type { Supplier } from "@/lib/types/supplier.type"
+} from '@/components/ui/alert-dialog';
+import { deleteSupplier } from '@/features/suppliers/api/server-functions/delete-supplier.api';
+import type { Supplier } from '@/lib/types/supplier.type';
 
 type DeleteSupplierDialogProps = {
-  supplier: Supplier
-  trigger: ReactElement
-}
+  supplier: Supplier;
+  trigger: ReactElement;
+};
 
 export function DeleteSupplierDialog({
   supplier,
   trigger,
 }: DeleteSupplierDialogProps) {
-  const [open, setOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const deleteSupplierFn = useServerFn(deleteSupplier)
+  const [open, setOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const deleteSupplierFn = useServerFn(deleteSupplier);
 
   const mutation = useMutation({
     mutationFn: () => deleteSupplierFn({ data: { supplierId: supplier.id } }),
     onSuccess: async () => {
-      setOpen(false)
-      await queryClient.invalidateQueries({ queryKey: ["suppliers"] })
+      setOpen(false);
+      await queryClient.invalidateQueries({ queryKey: ['suppliers'] });
     },
     onError: (error) => {
-      setOpen(false)
-      toast.error(error.message)
+      setOpen(false);
+      toast.error(error.message);
     },
-  })
+  });
 
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
@@ -68,10 +68,10 @@ export function DeleteSupplierDialog({
             disabled={mutation.isPending}
             onClick={() => mutation.mutate()}
           >
-            {mutation.isPending ? "Đang xử lý..." : "Xác nhận"}
+            {mutation.isPending ? 'Đang xử lý...' : 'Xác nhận'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

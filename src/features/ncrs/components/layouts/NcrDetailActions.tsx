@@ -1,74 +1,74 @@
-import { useServerFn } from "@tanstack/react-start"
+import { useServerFn } from '@tanstack/react-start';
 
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { Button } from "@/components/ui/button"
-import { approveNcr } from "@/features/ncrs/api/server-functions/approve-ncr.api"
-import { closeNcr } from "@/features/ncrs/api/server-functions/close-ncr.api"
-import { createNcrProductionOrder } from "@/features/ncrs/api/server-functions/create-ncr-production-order.api"
-import { skipNcrProductionOrder } from "@/features/ncrs/api/server-functions/skip-ncr-production-order.api"
-import { submitNcr } from "@/features/ncrs/api/server-functions/submit-ncr.api"
-import { RejectNcrDialog } from "@/features/ncrs/components/composites/RejectNcrDialog"
-import { RequestNcrOqcDialog } from "@/features/ncrs/components/composites/RequestNcrOqcDialog"
-import { useNcrAction } from "@/features/ncrs/hooks/use-ncr-action"
-import { NcrProductionAction, NcrStatus } from "@/lib/types/ncr.type"
-import type { NcrDetail } from "@/lib/types/ncr.type"
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
+import { approveNcr } from '@/features/ncrs/api/server-functions/approve-ncr.api';
+import { closeNcr } from '@/features/ncrs/api/server-functions/close-ncr.api';
+import { createNcrProductionOrder } from '@/features/ncrs/api/server-functions/create-ncr-production-order.api';
+import { skipNcrProductionOrder } from '@/features/ncrs/api/server-functions/skip-ncr-production-order.api';
+import { submitNcr } from '@/features/ncrs/api/server-functions/submit-ncr.api';
+import { RejectNcrDialog } from '@/features/ncrs/components/composites/RejectNcrDialog';
+import { RequestNcrOqcDialog } from '@/features/ncrs/components/composites/RequestNcrOqcDialog';
+import { useNcrAction } from '@/features/ncrs/hooks/use-ncr-action';
+import type { NcrDetail } from '@/lib/types/ncr.type';
+import { NcrProductionAction, NcrStatus } from '@/lib/types/ncr.type';
 
 type NcrDetailActionsProps = {
-  ncr: NcrDetail
-}
+  ncr: NcrDetail;
+};
 
 // Header actions by status. `Gửi duyệt` uses the saved analysis (the form's own "Lưu" runs first);
 // after approval an NCR with no repair/remake quantity can only be closed, otherwise the user
 // picks LSX sửa chữa / LSX làm mới / không tạo LSX, then QC re-checks via OQC.
 export function NcrDetailActions({ ncr }: NcrDetailActionsProps) {
-  const submitNcrFn = useServerFn(submitNcr)
-  const approveNcrFn = useServerFn(approveNcr)
-  const closeNcrFn = useServerFn(closeNcr)
-  const skipNcrProductionOrderFn = useServerFn(skipNcrProductionOrder)
-  const createProductionOrderFn = useServerFn(createNcrProductionOrder)
+  const submitNcrFn = useServerFn(submitNcr);
+  const approveNcrFn = useServerFn(approveNcr);
+  const closeNcrFn = useServerFn(closeNcr);
+  const skipNcrProductionOrderFn = useServerFn(skipNcrProductionOrder);
+  const createProductionOrderFn = useServerFn(createNcrProductionOrder);
 
   const submit = useNcrAction({
     mutationFn: (ncrId) => submitNcrFn({ data: { ncrId } }),
-    successMessage: "Đã gửi duyệt NCR",
-  })
+    successMessage: 'Đã gửi duyệt NCR',
+  });
   const approve = useNcrAction({
     mutationFn: (ncrId) => approveNcrFn({ data: { ncrId } }),
-    successMessage: "Đã duyệt NCR",
-  })
+    successMessage: 'Đã duyệt NCR',
+  });
   const close = useNcrAction({
     mutationFn: (ncrId) => closeNcrFn({ data: { ncrId } }),
-    successMessage: "Đã đóng NCR",
-  })
+    successMessage: 'Đã đóng NCR',
+  });
   const skipProductionOrder = useNcrAction({
     mutationFn: (ncrId) => skipNcrProductionOrderFn({ data: { ncrId } }),
-    successMessage: "NCR chuyển sang chờ OQC lại",
-  })
+    successMessage: 'NCR chuyển sang chờ OQC lại',
+  });
   const createReworkOrder = useNcrAction({
     mutationFn: (ncrId) =>
       createProductionOrderFn({
         data: { ncrId, action: NcrProductionAction.REWORK },
       }),
-    successMessage: "Đã tạo LSX sửa chữa",
-  })
+    successMessage: 'Đã tạo LSX sửa chữa',
+  });
   const createRemakeOrder = useNcrAction({
     mutationFn: (ncrId) =>
       createProductionOrderFn({
         data: { ncrId, action: NcrProductionAction.REMAKE },
       }),
-    successMessage: "Đã tạo LSX làm mới",
-  })
+    successMessage: 'Đã tạo LSX làm mới',
+  });
 
   const hasProductionOrder = (action: NcrProductionAction) =>
     ncr.productionOrders.some(
-      (productionOrder) => productionOrder.ncrAction === action
-    )
-  const processingQty = ncr.reworkQty + ncr.remakeQty
+      (productionOrder) => productionOrder.ncrAction === action,
+    );
+  const processingQty = ncr.reworkQty + ncr.remakeQty;
   const canCreateRework =
-    ncr.reworkQty > 0 && !hasProductionOrder(NcrProductionAction.REWORK)
+    ncr.reworkQty > 0 && !hasProductionOrder(NcrProductionAction.REWORK);
   const canCreateRemake =
-    ncr.remakeQty > 0 && !hasProductionOrder(NcrProductionAction.REMAKE)
+    ncr.remakeQty > 0 && !hasProductionOrder(NcrProductionAction.REMAKE);
   const isDecidingProduction =
-    ncr.status === NcrStatus.APPROVED || ncr.status === NcrStatus.IN_PROGRESS
+    ncr.status === NcrStatus.APPROVED || ncr.status === NcrStatus.IN_PROGRESS;
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -79,7 +79,7 @@ export function NcrDetailActions({ ncr }: NcrDetailActionsProps) {
             disabled={submit.isPending}
             onClick={() => submit.mutate(ncr.id)}
           >
-            {submit.isPending ? "Đang gửi..." : "Gửi duyệt"}
+            {submit.isPending ? 'Đang gửi...' : 'Gửi duyệt'}
           </Button>
         </PermissionGate>
       )}
@@ -99,7 +99,7 @@ export function NcrDetailActions({ ncr }: NcrDetailActionsProps) {
             disabled={approve.isPending}
             onClick={() => approve.mutate(ncr.id)}
           >
-            {approve.isPending ? "Đang duyệt..." : "Duyệt"}
+            {approve.isPending ? 'Đang duyệt...' : 'Duyệt'}
           </Button>
         </PermissionGate>
       )}
@@ -111,7 +111,7 @@ export function NcrDetailActions({ ncr }: NcrDetailActionsProps) {
             disabled={close.isPending}
             onClick={() => close.mutate(ncr.id)}
           >
-            {close.isPending ? "Đang đóng..." : "Đóng NCR"}
+            {close.isPending ? 'Đang đóng...' : 'Đóng NCR'}
           </Button>
         </PermissionGate>
       )}
@@ -150,7 +150,7 @@ export function NcrDetailActions({ ncr }: NcrDetailActionsProps) {
       )}
 
       {ncr.status === NcrStatus.PENDING_QC && ncr.productionJob && (
-        <PermissionGate permission={["ncr:update", "oqc:create"]}>
+        <PermissionGate permission={['ncr:update', 'oqc:create']}>
           <RequestNcrOqcDialog
             ncr={ncr}
             trigger={<Button type="button">Yêu cầu OQC lại</Button>}
@@ -158,5 +158,5 @@ export function NcrDetailActions({ ncr }: NcrDetailActionsProps) {
         </PermissionGate>
       )}
     </div>
-  )
+  );
 }

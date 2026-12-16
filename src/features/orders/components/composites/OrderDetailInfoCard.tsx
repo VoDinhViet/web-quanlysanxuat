@@ -1,19 +1,19 @@
-import { InfoCircle } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
-import type { ReactNode } from "react"
+import { InfoCircle } from '@solar-icons/react';
+import { format, parseISO } from 'date-fns';
+import type { ReactNode } from 'react';
 
-import { OrderBuyerPoInlineEdit } from "@/features/orders/components/composites/OrderBuyerPoInlineEdit"
-import { OrderDetailSectionCard } from "@/features/orders/components/layouts/OrderDetailSectionCard"
-import { OrderStatusBadge } from "@/features/orders/components/primitives/OrderBadges"
-import { currencyFormatter } from "@/lib/currency"
-import { vnZone } from "@/lib/time"
-import { OrderDiscountType } from "@/lib/types/order.type"
-import { paymentTermShortLabels } from "@/lib/types/payment-term.type"
-import type { OrderDetail } from "@/lib/types/order.type"
+import { OrderBuyerPoInlineEdit } from '@/features/orders/components/composites/OrderBuyerPoInlineEdit';
+import { OrderDetailSectionCard } from '@/features/orders/components/layouts/OrderDetailSectionCard';
+import { OrderStatusBadge } from '@/features/orders/components/primitives/OrderBadges';
+import { currencyFormatter } from '@/lib/currency';
+import { vnZone } from '@/lib/time';
+import type { OrderDetail } from '@/lib/types/order.type';
+import { OrderDiscountType } from '@/lib/types/order.type';
+import { paymentTermShortLabels } from '@/lib/types/payment-term.type';
 
 type OrderDetailInfoCardProps = {
-  order: OrderDetail
-}
+  order: OrderDetail;
+};
 
 // A dense 2-column record of order facts, matching the reference layout —
 // "Điều khoản giao hàng" has no backing field on `OrderDetail` yet, so it
@@ -30,22 +30,22 @@ export function OrderDetailInfoCard({ order }: OrderDetailInfoCardProps) {
             label="PO"
             value={<OrderBuyerPoInlineEdit order={order} />}
           />
-          <InfoRow label="Khách hàng" value={order.customer?.name ?? "--"} />
+          <InfoRow label="Khách hàng" value={order.customer?.name ?? '--'} />
           <InfoRow
             label="Người liên hệ"
-            value={order.customerContact?.name ?? "--"}
+            value={order.customerContact?.name ?? '--'}
           />
-          <InfoRow label="Địa chỉ" value={order.customer?.address ?? "--"} />
-          <InfoRow label="Mã số thuế" value={order.customer?.taxCode ?? "--"} />
+          <InfoRow label="Địa chỉ" value={order.customer?.address ?? '--'} />
+          <InfoRow label="Mã số thuế" value={order.customer?.taxCode ?? '--'} />
           <InfoRow
             label="Điện thoại"
             value={
               order.customerContact?.phoneNumber ??
               order.customer?.phoneNumber ??
-              "--"
+              '--'
             }
           />
-          <InfoRow label="Email" value={order.customer?.email ?? "--"} />
+          <InfoRow label="Email" value={order.customer?.email ?? '--'} />
         </div>
 
         <div className="space-y-3">
@@ -53,15 +53,15 @@ export function OrderDetailInfoCard({ order }: OrderDetailInfoCardProps) {
             label="Ngày đặt hàng"
             value={format(
               parseISO(order.orderDate, { in: vnZone }),
-              "dd/MM/yyyy"
+              'dd/MM/yyyy',
             )}
           />
           <InfoRow
             label="Ngày giao hàng"
             value={
               order.dueDate
-                ? format(parseISO(order.dueDate, { in: vnZone }), "dd/MM/yyyy")
-                : "--"
+                ? format(parseISO(order.dueDate, { in: vnZone }), 'dd/MM/yyyy')
+                : '--'
             }
           />
           <InfoRow label="Điều khoản giao hàng" value="--" />
@@ -70,7 +70,7 @@ export function OrderDetailInfoCard({ order }: OrderDetailInfoCardProps) {
             value={
               order.paymentTerm
                 ? paymentTermShortLabels[order.paymentTerm]
-                : "--"
+                : '--'
             }
           />
           <InfoRow
@@ -87,23 +87,23 @@ export function OrderDetailInfoCard({ order }: OrderDetailInfoCardProps) {
           />
           <InfoRow
             label="Nhân viên kinh doanh"
-            value={order.assignedUser?.fullName ?? "--"}
+            value={order.assignedUser?.fullName ?? '--'}
           />
           <InfoRow
             label="Trạng thái"
             value={<OrderStatusBadge tone={order.status} />}
           />
-          <InfoRow label="Ghi chú" value={order.note || "--"} />
+          <InfoRow label="Ghi chú" value={order.note || '--'} />
         </div>
       </div>
     </OrderDetailSectionCard>
-  )
+  );
 }
 
 type InfoRowProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 function InfoRow({ label, value }: InfoRowProps) {
   return (
@@ -113,5 +113,5 @@ function InfoRow({ label, value }: InfoRowProps) {
         {value}
       </dd>
     </div>
-  )
+  );
 }

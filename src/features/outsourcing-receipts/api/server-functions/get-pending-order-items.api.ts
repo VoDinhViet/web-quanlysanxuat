@@ -1,25 +1,24 @@
-import { createServerFn } from "@tanstack/react-start"
-import axios from "axios"
-import { z } from "zod"
+import { createServerFn } from '@tanstack/react-start';
+import axios from 'axios';
+import { z } from 'zod';
+import type { ApiErrorResponse } from '@/lib/http';
+import { http, logHttpError } from '@/lib/http';
+import type { PendingOrderItem } from '@/lib/types/outsourcing-receipt.type';
+import type { PaginatedResponse } from '@/lib/types/pagination.type';
+import { optional } from '@/lib/zod-transforms';
 
-import { http, logHttpError } from "@/lib/http"
-import type { ApiErrorResponse } from "@/lib/http"
-import type { PendingOrderItem } from "@/lib/types/outsourcing-receipt.type"
-import type { PaginatedResponse } from "@/lib/types/pagination.type"
-import { optional } from "@/lib/zod-transforms"
-
-const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
+const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveGetPendingOrderItemsErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE
+    return GENERIC_ERROR_MESSAGE;
   }
 
   switch (error.response?.data.errorCode) {
-    case "auth.error.forbidden":
-      return "Bạn không có quyền xem danh sách hàng cần nhận."
+    case 'auth.error.forbidden':
+      return 'Bạn không có quyền xem danh sách hàng cần nhận.';
     default:
-      return GENERIC_ERROR_MESSAGE
+      return GENERIC_ERROR_MESSAGE;
   }
 }
 
@@ -30,21 +29,21 @@ const getPendingOrderItemsSchema = z.object({
   limit: z.number().int().min(1).optional(),
   q: optional(z.string().trim()),
   operationId: optional(z.string().trim()),
-})
+});
 
-export const getPendingOrderItems = createServerFn({ method: "GET" })
+export const getPendingOrderItems = createServerFn({ method: 'GET' })
   .validator(getPendingOrderItemsSchema)
   .handler(async ({ data }): Promise<PaginatedResponse<PendingOrderItem>> => {
     try {
       const response = await http.get<PaginatedResponse<PendingOrderItem>>(
-        "/api/outsourcing-receipts/pending-order-items",
-        { params: data }
-      )
+        '/api/outsourcing-receipts/pending-order-items',
+        { params: data },
+      );
 
-      return response.data
+      return response.data;
     } catch (error) {
-      logHttpError(error, "getPendingOrderItems")
+      logHttpError(error, 'getPendingOrderItems');
 
-      throw new Error(resolveGetPendingOrderItemsErrorMessage(error))
+      throw new Error(resolveGetPendingOrderItemsErrorMessage(error));
     }
-  })
+  });

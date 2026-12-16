@@ -1,7 +1,7 @@
-import { revalidateLogic } from "@tanstack/react-form"
-import { Check } from "lucide-react"
+import { revalidateLogic } from '@tanstack/react-form';
+import { Check } from 'lucide-react';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -9,26 +9,26 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { useAppForm } from "@/hooks/use-app-form"
-import { customerContactFormSchema } from "@/features/customers/schemas/customer-contact.schema"
-import type { CustomerContactInput } from "@/features/customers/schemas/customer-contact.schema"
+} from '@/components/ui/dialog';
+import type { CustomerContactInput } from '@/features/customers/schemas/customer-contact.schema';
+import { customerContactFormSchema } from '@/features/customers/schemas/customer-contact.schema';
+import { useAppForm } from '@/hooks/use-app-form';
 
 export const emptyContact: CustomerContactInput = {
-  name: "",
-  position: "",
-  phoneNumber: "",
-  email: "",
-  note: "",
-}
+  name: '',
+  position: '',
+  phoneNumber: '',
+  email: '',
+  note: '',
+};
 
 type CustomerContactDialogProps = {
-  open: boolean
-  onOpenChange: (open: boolean) => void
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
   // `null` = add mode; a contact value = edit mode.
-  initialValue: CustomerContactInput | null
-  onSubmit: (value: CustomerContactInput) => void
-}
+  initialValue: CustomerContactInput | null;
+  onSubmit: (value: CustomerContactInput) => void;
+};
 
 export function CustomerContactDialog({
   open,
@@ -48,21 +48,21 @@ export function CustomerContactDialog({
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 type CustomerContactDialogFormProps = {
-  initialValue: CustomerContactInput | null
-  onSubmit: (value: CustomerContactInput) => void
-  onCancel: () => void
-}
+  initialValue: CustomerContactInput | null;
+  onSubmit: (value: CustomerContactInput) => void;
+  onCancel: () => void;
+};
 
 function CustomerContactDialogForm({
   initialValue,
   onSubmit,
   onCancel,
 }: CustomerContactDialogFormProps) {
-  const isEditing = initialValue !== null
+  const isEditing = initialValue !== null;
 
   const form = useAppForm({
     defaultValues: initialValue ?? emptyContact,
@@ -71,22 +71,22 @@ function CustomerContactDialogForm({
       onDynamic: customerContactFormSchema,
     },
     onSubmit: ({ value }) => onSubmit(value),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
     >
       <DialogHeader className="gap-1">
         <DialogTitle className="text-base font-medium">
-          {isEditing ? "Sửa người liên hệ" : "Thêm người liên hệ"}
+          {isEditing ? 'Sửa người liên hệ' : 'Thêm người liên hệ'}
         </DialogTitle>
         <DialogDescription className="text-xs leading-normal">
           Thông tin người liên hệ của khách hàng
@@ -155,5 +155,5 @@ function CustomerContactDialogForm({
         </Button>
       </DialogFooter>
     </form>
-  )
+  );
 }

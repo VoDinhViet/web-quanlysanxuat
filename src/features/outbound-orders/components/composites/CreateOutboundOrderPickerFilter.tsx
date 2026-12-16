@@ -1,48 +1,48 @@
-import { useState } from "react"
-import { Delivery } from "@solar-icons/react"
-import { ListFilter, RotateCw, Search } from "lucide-react"
-import { useDebounceCallback } from "usehooks-ts"
+import { Delivery } from '@solar-icons/react';
+import { ListFilter, RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
 
-import { CustomerCombobox } from "@/components/shared/composites/CustomerCombobox"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { CustomerCombobox } from '@/components/shared/composites/CustomerCombobox';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover"
-import { Switch } from "@/components/ui/switch"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/popover';
+import { Switch } from '@/components/ui/switch';
+import { cn } from '@/lib/utils';
 
 export type CreateOutboundOrderPickerFilters = {
-  customerId?: string
-  poNo?: string
-  jobCode?: string
-  itemKeyword?: string
-  deliverableOnly?: boolean
-}
+  customerId?: string;
+  poNo?: string;
+  jobCode?: string;
+  itemKeyword?: string;
+  deliverableOnly?: boolean;
+};
 
 type CreateOutboundOrderPickerFilterProps = {
-  filters: CreateOutboundOrderPickerFilters
-  onChange: (filters: CreateOutboundOrderPickerFilters) => void
-}
+  filters: CreateOutboundOrderPickerFilters;
+  onChange: (filters: CreateOutboundOrderPickerFilters) => void;
+};
 
-type TextFilterKey = "poNo" | "jobCode" | "itemKeyword"
+type TextFilterKey = 'poNo' | 'jobCode' | 'itemKeyword';
 
 const textFilterFields: {
-  key: TextFilterKey
-  label: string
-  placeholder: string
+  key: TextFilterKey;
+  label: string;
+  placeholder: string;
 }[] = [
-  { key: "poNo", label: "PO", placeholder: "Nhập mã PO" },
-  { key: "jobCode", label: "Job", placeholder: "Nhập mã Job" },
+  { key: 'poNo', label: 'PO', placeholder: 'Nhập mã PO' },
+  { key: 'jobCode', label: 'Job', placeholder: 'Nhập mã Job' },
   {
-    key: "itemKeyword",
-    label: "Mã / Tên thành phẩm",
-    placeholder: "Nhập mã hoặc tên thành phẩm",
+    key: 'itemKeyword',
+    label: 'Mã / Tên thành phẩm',
+    placeholder: 'Nhập mã hoặc tên thành phẩm',
   },
-]
+];
 
 // Khung lọc của bước ① "Chọn PO/Job cần giao": Khách hàng, PO (số PO khách hoặc mã SO), Job, Mã/Tên
 // thành phẩm; "Bộ lọc khác" gom công tắc chỉ hiện dòng còn có thể giao. Ô chữ giữ giá trị gõ ở
@@ -53,10 +53,10 @@ export function CreateOutboundOrderPickerFilter({
   onChange,
 }: CreateOutboundOrderPickerFilterProps) {
   const [textValues, setTextValues] = useState({
-    poNo: filters.poNo ?? "",
-    jobCode: filters.jobCode ?? "",
-    itemKeyword: filters.itemKeyword ?? "",
-  })
+    poNo: filters.poNo ?? '',
+    jobCode: filters.jobCode ?? '',
+    itemKeyword: filters.itemKeyword ?? '',
+  });
 
   const emitText = useDebounceCallback(
     (next: Record<TextFilterKey, string>) => {
@@ -65,21 +65,21 @@ export function CreateOutboundOrderPickerFilter({
         poNo: next.poNo.trim() || undefined,
         jobCode: next.jobCode.trim() || undefined,
         itemKeyword: next.itemKeyword.trim() || undefined,
-      })
+      });
     },
-    300
-  )
+    300,
+  );
 
   const handleTextChange = (key: TextFilterKey, value: string) => {
-    setTextValues({ ...textValues, [key]: value })
-    emitText({ ...textValues, [key]: value })
-  }
+    setTextValues({ ...textValues, [key]: value });
+    emitText({ ...textValues, [key]: value });
+  };
 
   const resetFilters = () => {
-    emitText.cancel()
-    setTextValues({ poNo: "", jobCode: "", itemKeyword: "" })
-    onChange({})
-  }
+    emitText.cancel();
+    setTextValues({ poNo: '', jobCode: '', itemKeyword: '' });
+    onChange({});
+  };
 
   return (
     <div className="mt-4 grid grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(12rem,1.2fr)_repeat(3,minmax(10rem,1fr))_auto]">
@@ -129,9 +129,9 @@ export function CreateOutboundOrderPickerFilter({
                 type="button"
                 variant="outline"
                 className={cn(
-                  "gap-1.5 text-xs",
+                  'gap-1.5 text-xs',
                   filters.deliverableOnly &&
-                    "border-primary/40 bg-primary/5 text-primary hover:bg-muted"
+                    'border-primary/40 bg-primary/5 text-primary hover:bg-muted',
                 )}
               >
                 <ListFilter className="size-4" />
@@ -148,10 +148,10 @@ export function CreateOutboundOrderPickerFilter({
             <div className="flex items-start gap-3">
               <Delivery
                 className={cn(
-                  "mt-0.5 size-5 shrink-0",
+                  'mt-0.5 size-5 shrink-0',
                   filters.deliverableOnly
-                    ? "text-success"
-                    : "text-muted-foreground"
+                    ? 'text-success'
+                    : 'text-muted-foreground',
                 )}
               />
               <Label
@@ -190,5 +190,5 @@ export function CreateOutboundOrderPickerFilter({
         </Button>
       </div>
     </div>
-  )
+  );
 }

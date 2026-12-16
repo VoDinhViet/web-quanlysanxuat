@@ -1,7 +1,7 @@
-import { useMemo } from "react"
-import { useField } from "@tanstack/react-form"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
+import { useField } from '@tanstack/react-form';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { useMemo } from 'react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
 import {
   Table,
@@ -10,11 +10,11 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { buildUpdateOrderQuantitiesColumns } from "@/features/orders/components/composites/UpdateOrderQuantitiesColumns"
-import { updateOrderFormDefaultValues } from "@/features/orders/schemas/update-order.schema"
-import { withForm } from "@/hooks/use-app-form"
+} from '@/components/ui/table';
+import { buildUpdateOrderQuantitiesColumns } from '@/features/orders/components/composites/UpdateOrderQuantitiesColumns';
+import { updateOrderFormDefaultValues } from '@/features/orders/schemas/update-order.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
 
 // Bước ③ của wizard: đúng những sản phẩm đã tick ở bước ② (UpdateOrderSelectItemsStep.tsx), mọi
 // field nhập tay đều inline ngay trong bảng — cùng khuôn CreateOrderQuantitiesStep.tsx, CỘNG
@@ -24,21 +24,21 @@ export const UpdateOrderQuantitiesStep = withForm({
   defaultValues: updateOrderFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    const itemsField = useField({ form, name: "items" })
-    const items = itemsField.state.value
-    const currency = useField({ form, name: "currency" }).state.value
+    const itemsField = useField({ form, name: 'items' });
+    const items = itemsField.state.value;
+    const currency = useField({ form, name: 'currency' }).state.value;
 
     const columns = useMemo(
       () =>
         buildUpdateOrderQuantitiesColumns({ itemsField, disabled, currency }),
-      [itemsField, disabled, currency]
-    )
+      [itemsField, disabled, currency],
+    );
 
     const table = useTable({
       data: items,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -63,7 +63,7 @@ export const UpdateOrderQuantitiesStep = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -90,7 +90,7 @@ export const UpdateOrderQuantitiesStep = withForm({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
@@ -101,6 +101,6 @@ export const UpdateOrderQuantitiesStep = withForm({
           </Table>
         </div>
       </div>
-    )
+    );
   },
-})
+});

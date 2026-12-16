@@ -1,11 +1,11 @@
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
-import { CircleX } from "lucide-react"
-import type { ReactElement } from "react"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { CircleX } from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -14,16 +14,16 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { useAppForm } from "@/hooks/use-app-form"
-import { rejectPurchaseRequest } from "@/features/purchase-requests/api/server-functions/reject-purchase-request.api"
-import { rejectPurchaseRequestSchema } from "@/features/purchase-requests/schemas/reject-purchase-request.schema"
-import type { PurchaseRequestRef } from "@/lib/types/purchase-request.type"
+} from '@/components/ui/dialog';
+import { rejectPurchaseRequest } from '@/features/purchase-requests/api/server-functions/reject-purchase-request.api';
+import { rejectPurchaseRequestSchema } from '@/features/purchase-requests/schemas/reject-purchase-request.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import type { PurchaseRequestRef } from '@/lib/types/purchase-request.type';
 
 type RejectPurchaseRequestDialogProps = {
-  purchaseRequest: PurchaseRequestRef
-  trigger: ReactElement
-}
+  purchaseRequest: PurchaseRequestRef;
+  trigger: ReactElement;
+};
 
 // PENDING_APPROVAL → REJECTED, reason required — director-level (purchase-requests:approve). A
 // Dialog (not AlertDialog) because it needs an input field, not just a confirm/cancel choice —
@@ -32,7 +32,7 @@ export function RejectPurchaseRequestDialog({
   purchaseRequest,
   trigger,
 }: RejectPurchaseRequestDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -46,20 +46,20 @@ export function RejectPurchaseRequestDialog({
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 type RejectPurchaseRequestFormProps = {
-  purchaseRequest: PurchaseRequestRef
-  onClose: () => void
-}
+  purchaseRequest: PurchaseRequestRef;
+  onClose: () => void;
+};
 
 function RejectPurchaseRequestForm({
   purchaseRequest,
   onClose,
 }: RejectPurchaseRequestFormProps) {
-  const queryClient = useQueryClient()
-  const rejectPurchaseRequestFn = useServerFn(rejectPurchaseRequest)
+  const queryClient = useQueryClient();
+  const rejectPurchaseRequestFn = useServerFn(rejectPurchaseRequest);
 
   const mutation = useMutation({
     mutationFn: (reason: string) =>
@@ -67,31 +67,31 @@ function RejectPurchaseRequestForm({
         data: { purchaseRequestId: purchaseRequest.id, reason },
       }),
     onSuccess: async () => {
-      onClose()
+      onClose();
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["purchase-requests"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
-      ])
+        queryClient.invalidateQueries({ queryKey: ['purchase-requests'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
+      ]);
     },
-  })
+  });
 
   const form = useAppForm({
-    defaultValues: { reason: "" },
+    defaultValues: { reason: '' },
     validationLogic: revalidateLogic(),
     validators: {
       onDynamic: rejectPurchaseRequestSchema.pick({ reason: true }),
     },
     onSubmit: ({ value }) =>
       mutation.mutateAsync(value.reason).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
@@ -135,9 +135,9 @@ function RejectPurchaseRequestForm({
           variant="destructive"
           disabled={mutation.isPending}
         >
-          {mutation.isPending ? "Đang xử lý..." : "Từ chối"}
+          {mutation.isPending ? 'Đang xử lý...' : 'Từ chối'}
         </Button>
       </DialogFooter>
     </form>
-  )
+  );
 }

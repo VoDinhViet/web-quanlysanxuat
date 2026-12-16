@@ -1,6 +1,6 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { ProductionOrderStatus } from "@/lib/types/production-order.type"
+import { ProductionOrderStatus } from '@/lib/types/production-order.type';
 
 export const productionOrdersSearchSchema = z.object({
   page: z.number().int().min(1).catch(1),
@@ -9,8 +9,8 @@ export const productionOrdersSearchSchema = z.object({
   status: z.enum(ProductionOrderStatus).optional().catch(undefined),
   dueDateFrom: z.iso.date().optional().catch(undefined),
   dueDateTo: z.iso.date().optional().catch(undefined),
-})
+});
 
 export type ProductionOrdersSearchSchema = z.infer<
   typeof productionOrdersSearchSchema
->
+>;

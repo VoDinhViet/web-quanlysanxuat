@@ -1,20 +1,20 @@
-import { useState } from "react"
-import type { ReactElement } from "react"
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"
-import { UpdatePositionForm } from "@/features/departments/components/composites/UpdatePositionForm"
-import type { Position } from "@/lib/types/position.type"
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
+import { UpdatePositionForm } from '@/features/departments/components/composites/UpdatePositionForm';
+import type { Position } from '@/lib/types/position.type';
 
 type UpdatePositionDialogProps = {
-  position: Position
-  trigger: ReactElement
-}
+  position: Position;
+  trigger: ReactElement;
+};
 
 export function UpdatePositionDialog({
   position,
   trigger,
 }: UpdatePositionDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -29,5 +29,5 @@ export function UpdatePositionDialog({
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }

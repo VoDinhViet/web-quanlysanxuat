@@ -1,26 +1,26 @@
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Diskette } from "@solar-icons/react"
-import { Loader2 } from "lucide-react"
-import { toast } from "sonner"
+import { Diskette } from '@solar-icons/react';
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { Field, FieldError, FieldLabel } from "@/components/ui/field"
-import { useAppForm } from "@/hooks/use-app-form"
-import { UnitTypeSelect } from "@/features/units/components/primitives/UnitTypeSelect"
-import { unitStatusLabels } from "@/lib/types/unit.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-import { updateUnit } from "@/features/units/api/server-functions/update-unit.api"
-import { updateUnitSchema } from "@/features/units/schemas/update-unit.schema"
-import type { UpdateUnitSchema } from "@/features/units/schemas/update-unit.schema"
-import type { Unit } from "@/lib/types/unit.type"
+} from '@/components/ui/dialog';
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
+import { updateUnit } from '@/features/units/api/server-functions/update-unit.api';
+import { UnitTypeSelect } from '@/features/units/components/primitives/UnitTypeSelect';
+import type { UpdateUnitSchema } from '@/features/units/schemas/update-unit.schema';
+import { updateUnitSchema } from '@/features/units/schemas/update-unit.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import type { Unit } from '@/lib/types/unit.type';
+import { unitStatusLabels } from '@/lib/types/unit.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
 function getUnitDefaultValues(unit: Unit): UpdateUnitSchema {
   return {
@@ -29,33 +29,33 @@ function getUnitDefaultValues(unit: Unit): UpdateUnitSchema {
     name: unit.name,
     type: unit.type,
     status: unit.status,
-  }
+  };
 }
 
-const statusOptions = buildOptionsFromLabels(unitStatusLabels)
+const statusOptions = buildOptionsFromLabels(unitStatusLabels);
 
 type UpdateUnitFormProps = {
-  unit: Unit
-  onSuccess: () => void
-  onCancel: () => void
-}
+  unit: Unit;
+  onSuccess: () => void;
+  onCancel: () => void;
+};
 
 export function UpdateUnitForm({
   unit,
   onSuccess,
   onCancel,
 }: UpdateUnitFormProps) {
-  const queryClient = useQueryClient()
-  const updateUnitFn = useServerFn(updateUnit)
+  const queryClient = useQueryClient();
+  const updateUnitFn = useServerFn(updateUnit);
 
   const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateUnitSchema) => updateUnitFn({ data: value }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["units"] })
-      onSuccess()
+      await queryClient.invalidateQueries({ queryKey: ['units'] });
+      onSuccess();
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: getUnitDefaultValues(unit),
@@ -64,15 +64,15 @@ export function UpdateUnitForm({
       onDynamic: updateUnitSchema,
     },
     onSubmit: ({ value }) => update(value).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
@@ -113,7 +113,7 @@ export function UpdateUnitForm({
       <form.Field name="type">
         {(field) => {
           const isInvalid =
-            field.state.meta.isTouched && field.state.meta.errors.length > 0
+            field.state.meta.isTouched && field.state.meta.errors.length > 0;
 
           return (
             <Field data-invalid={isInvalid}>
@@ -133,7 +133,7 @@ export function UpdateUnitForm({
               />
               <FieldError errors={field.state.meta.errors} />
             </Field>
-          )
+          );
         }}
       </form.Field>
 
@@ -181,5 +181,5 @@ export function UpdateUnitForm({
         </form.Subscribe>
       </DialogFooter>
     </form>
-  )
+  );
 }

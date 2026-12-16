@@ -1,19 +1,19 @@
-import { Info } from "lucide-react"
+import { Info } from 'lucide-react';
 
-import { outsourcingReceiptDocStatusStyles } from "@/features/outsourcing-receipts/components/primitives/OutsourcingReceiptBadges"
+import { outsourcingReceiptDocStatusStyles } from '@/features/outsourcing-receipts/components/primitives/OutsourcingReceiptBadges';
 import {
   InventoryDocumentStatus,
   outsourcingReceiptStatusDescriptions,
   outsourcingReceiptStatusLabels,
-} from "@/lib/types/outsourcing-receipt.type"
-import { cn } from "@/lib/utils"
+} from '@/lib/types/outsourcing-receipt.type';
+import { cn } from '@/lib/utils';
 
 // Chỉ POSTED/CANCELLED — DRAFT không còn phát sinh (docs/decisions/outsourcing-no-draft.md phía
 // be-quanlysanxuat), không liệt kê ở đây dù type `InventoryDocumentStatus` vẫn giữ 3 giá trị.
 const docStatuses = [
   InventoryDocumentStatus.POSTED,
   InventoryDocumentStatus.CANCELLED,
-]
+];
 
 export function OutsourcingReceiptLegend() {
   return (
@@ -29,8 +29,8 @@ export function OutsourcingReceiptLegend() {
             <dt className="flex items-center gap-1.5 text-xs font-medium text-foreground">
               <span
                 className={cn(
-                  "size-2 shrink-0 rounded-full",
-                  outsourcingReceiptDocStatusStyles[status].dot
+                  'size-2 shrink-0 rounded-full',
+                  outsourcingReceiptDocStatusStyles[status].dot,
                 )}
               />
               {outsourcingReceiptStatusLabels[status]}
@@ -42,5 +42,5 @@ export function OutsourcingReceiptLegend() {
         ))}
       </dl>
     </section>
-  )
+  );
 }

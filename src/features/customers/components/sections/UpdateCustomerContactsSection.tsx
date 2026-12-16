@@ -1,7 +1,7 @@
-import { useState } from "react"
-import { Pencil, Plus, Trash2 } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
+import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -9,50 +9,49 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
+} from '@/components/ui/table';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { withForm } from "@/hooks/use-app-form"
-import { CustomerContactDialog } from "@/features/customers/components/composites/CustomerContactDialog"
-import { updateCustomerFormDefaultValues } from "@/features/customers/schemas/update-customer.schema"
-import type { CustomerContactInput } from "@/features/customers/schemas/customer-contact.schema"
+} from '@/components/ui/tooltip';
+import { CustomerContactDialog } from '@/features/customers/components/composites/CustomerContactDialog';
+import type { CustomerContactInput } from '@/features/customers/schemas/customer-contact.schema';
+import { updateCustomerFormDefaultValues } from '@/features/customers/schemas/update-customer.schema';
+import { withForm } from '@/hooks/use-app-form';
 
 export const UpdateCustomerContactsSection = withForm({
   defaultValues: updateCustomerFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    const [dialogOpen, setDialogOpen] = useState(false)
-    const [editingIndex, setEditingIndex] = useState<number | null>(null)
+    const [dialogOpen, setDialogOpen] = useState(false);
+    const [editingIndex, setEditingIndex] = useState<number | null>(null);
 
     return (
       <form.Field name="contacts" mode="array">
         {(contactsField) => {
-          const contacts = contactsField.state.value
+          const contacts = contactsField.state.value;
           const editingContact =
-            editingIndex !== null ? (contacts[editingIndex] ?? null) : null
+            editingIndex !== null ? (contacts[editingIndex] ?? null) : null;
 
           const openAdd = () => {
-            setEditingIndex(null)
-            setDialogOpen(true)
-          }
+            setEditingIndex(null);
+            setDialogOpen(true);
+          };
 
           const openEdit = (index: number) => {
-            setEditingIndex(index)
-            setDialogOpen(true)
-          }
+            setEditingIndex(index);
+            setDialogOpen(true);
+          };
 
           const handleSubmit = (value: CustomerContactInput) => {
             if (editingIndex === null) {
-              contactsField.pushValue(value)
+              contactsField.pushValue(value);
             } else {
-              contactsField.replaceValue(editingIndex, value)
+              contactsField.replaceValue(editingIndex, value);
             }
-            setDialogOpen(false)
-          }
+            setDialogOpen(false);
+          };
 
           return (
             <div className="px-4 py-5 sm:px-5">
@@ -115,11 +114,11 @@ export const UpdateCustomerContactsSection = withForm({
                             {index + 1}
                           </TableCell>
                           <TableCell>{contact.name}</TableCell>
-                          <TableCell>{contact.position || "—"}</TableCell>
-                          <TableCell>{contact.phoneNumber || "—"}</TableCell>
-                          <TableCell>{contact.email || "—"}</TableCell>
+                          <TableCell>{contact.position || '—'}</TableCell>
+                          <TableCell>{contact.phoneNumber || '—'}</TableCell>
+                          <TableCell>{contact.email || '—'}</TableCell>
                           <TableCell className="max-w-48 truncate">
-                            {contact.note || "—"}
+                            {contact.note || '—'}
                           </TableCell>
                           <TableCell className="text-right">
                             <div className="flex justify-end gap-1.5">
@@ -177,9 +176,9 @@ export const UpdateCustomerContactsSection = withForm({
                 onSubmit={handleSubmit}
               />
             </div>
-          )
+          );
         }}
       </form.Field>
-    )
+    );
   },
-})
+});

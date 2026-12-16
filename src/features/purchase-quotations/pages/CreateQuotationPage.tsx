@@ -1,5 +1,5 @@
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { CreateQuotationForm } from "@/features/purchase-quotations/components/sections/CreateQuotationForm"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
+import { CreateQuotationForm } from '@/features/purchase-quotations/components/sections/CreateQuotationForm';
 
 export function CreateQuotationPage() {
   return (
@@ -7,10 +7,10 @@ export function CreateQuotationPage() {
       <PageTitleBar
         title="Tạo RFQ"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Quản lý mua hàng" },
-          { label: "Báo giá NCC", href: "/manage/purchase-quotations" },
-          { label: "Tạo RFQ" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Quản lý mua hàng' },
+          { label: 'Báo giá NCC', href: '/manage/purchase-quotations' },
+          { label: 'Tạo RFQ' },
         ]}
       />
 
@@ -18,5 +18,5 @@ export function CreateQuotationPage() {
         <CreateQuotationForm />
       </div>
     </main>
-  )
+  );
 }

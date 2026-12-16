@@ -1,10 +1,10 @@
-import { API_BASE_URL } from "@/lib/constants"
+import { API_BASE_URL } from '@/lib/constants';
 
 export type ImageFile = {
-  url: string
+  url: string;
   // Missing on images uploaded before thumbnails.
-  thumbnailUrl?: string | null
-}
+  thumbnailUrl?: string | null;
+};
 
 /**
  * The backend mints `FileResDto.url` host-relative (e.g. `/2026/07/20/<uuid>.png`, served
@@ -15,10 +15,10 @@ export type ImageFile = {
  * A no-op when API_BASE_URL is "" — i.e. when the two are same-origin.
  */
 export function resolveFileUrl(url: string): string {
-  return `${API_BASE_URL}${url}`
+  return `${API_BASE_URL}${url}`;
 }
 
 /** For lists and preview boxes; a click or a link still opens the original `url`. */
 export function resolveThumbnailUrl({ url, thumbnailUrl }: ImageFile): string {
-  return resolveFileUrl(thumbnailUrl ?? url)
+  return resolveFileUrl(thumbnailUrl ?? url);
 }

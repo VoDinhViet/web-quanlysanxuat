@@ -1,6 +1,6 @@
 name: Production
 
-# Push to main -> typecheck (+ eslint as a warning) in parallel with building the image and pushing it to
+# Push to main -> typecheck (+ Biome lint as a warning) in parallel with building the image and pushing it to
 # GHCR -> deploy to the VPS. Deploy only runs when both jobs succeed. The Docker build runs `vite build`, so
 # a broken build also blocks the deploy. pull_request_target is deliberately not used: the repo is public
 # and the secrets must never reach a fork.
@@ -37,13 +37,12 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # Typecheck blocks the deploy. ESLint still has known errors in the codebase, so it only reports
-      # a warning for now; remove the `|| echo` once the backlog is cleared to make it blocking.
-      - name: Typecheck (blocking) and eslint (warning only), in parallel
+      # Typecheck blocks the deploy. Lint only reports a warning; remove the `|| echo` to make it blocking.
+      - name: Typecheck (blocking) and lint (warning only), in parallel
         run: |
           pnpm typecheck &
           typecheck_pid=$!
-          (pnpm lint || echo "::warning::ESLint reported errors (not blocking the deploy yet)") &
+          (pnpm lint || echo "::warning::Biome reported problems (not blocking the deploy)") &
           lint_pid=$!
           status=0
           wait "$typecheck_pid" || status=1

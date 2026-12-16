@@ -3,19 +3,18 @@ import {
   DangerTriangle,
   Delivery,
   Layers,
-} from "@solar-icons/react"
-
-import { RadioCardField } from "@/components/shared/composites/RadioCardField"
-import type { RadioCardOption } from "@/components/shared/composites/RadioCardField"
-import { IqcDetailSectionCard } from "@/features/iqc/components/layouts/IqcDetailSectionCard"
-import { IqcSortSplitFields } from "@/features/iqc/components/composites/IqcSortSplitFields"
-import type { IqcDetailFormApi } from "@/features/iqc/hooks/use-iqc-detail-form"
+} from '@solar-icons/react';
+import type { RadioCardOption } from '@/components/shared/composites/RadioCardField';
+import { RadioCardField } from '@/components/shared/composites/RadioCardField';
+import { IqcSortSplitFields } from '@/features/iqc/components/composites/IqcSortSplitFields';
+import { IqcDetailSectionCard } from '@/features/iqc/components/layouts/IqcDetailSectionCard';
+import type { IqcDetailFormApi } from '@/features/iqc/hooks/use-iqc-detail-form';
+import type { IqcDetail } from '@/lib/types/iqc.type';
 import {
+  IqcDisposition,
   iqcDispositionDescriptions,
   iqcDispositionLabels,
-  IqcDisposition,
-} from "@/lib/types/iqc.type"
-import type { IqcDetail } from "@/lib/types/iqc.type"
+} from '@/lib/types/iqc.type';
 
 const dispositionOptions: RadioCardOption<IqcDisposition>[] = [
   {
@@ -23,35 +22,35 @@ const dispositionOptions: RadioCardOption<IqcDisposition>[] = [
     label: iqcDispositionLabels[IqcDisposition.CONCESSION],
     description: iqcDispositionDescriptions[IqcDisposition.CONCESSION],
     icon: DangerTriangle,
-    activeClassName: "border-amber-500",
-    chipClassName: "bg-warning-soft text-warning-ink",
-    badgeClassName: "bg-amber-500 text-white",
+    activeClassName: 'border-amber-500',
+    chipClassName: 'bg-warning-soft text-warning-ink',
+    badgeClassName: 'bg-amber-500 text-white',
   },
   {
     value: IqcDisposition.SORT,
     label: iqcDispositionLabels[IqcDisposition.SORT],
     description: iqcDispositionDescriptions[IqcDisposition.SORT],
     icon: Layers,
-    activeClassName: "border-violet-500",
-    chipClassName: "bg-violet-soft text-violet-ink",
-    badgeClassName: "bg-violet-500 text-white",
+    activeClassName: 'border-violet-500',
+    chipClassName: 'bg-violet-soft text-violet-ink',
+    badgeClassName: 'bg-violet-500 text-white',
   },
   {
     value: IqcDisposition.RETURN,
     label: iqcDispositionLabels[IqcDisposition.RETURN],
     description: iqcDispositionDescriptions[IqcDisposition.RETURN],
     icon: Delivery,
-    activeClassName: "border-foreground/40",
-    chipClassName: "bg-foreground/10 text-foreground",
-    badgeClassName: "bg-foreground text-background",
+    activeClassName: 'border-foreground/40',
+    chipClassName: 'bg-foreground/10 text-foreground',
+    badgeClassName: 'bg-foreground text-background',
   },
-]
+];
 
 type IqcDispositionCardProps = {
-  form: IqcDetailFormApi
-  iqc: IqcDetail
-  disabled?: boolean
-}
+  form: IqcDetailFormApi;
+  iqc: IqcDetail;
+  disabled?: boolean;
+};
 
 // QUYẾT ĐỊNH XỬ LÝ — chỉ được render khi `result` (live) = FAIL, IqcDetailForm quyết định việc
 // đó (1 useField duy nhất dùng chung với cả bằng chứng quyết định, tránh 2 subscription trùng
@@ -65,12 +64,12 @@ export function IqcDispositionCard({
   iqc,
   disabled,
 }: IqcDispositionCardProps) {
-  const canReturnToSupplier = iqc.supplier !== null
+  const canReturnToSupplier = iqc.supplier !== null;
   const options = canReturnToSupplier
     ? dispositionOptions
     : dispositionOptions.filter(
-        (option) => option.value === IqcDisposition.CONCESSION
-      )
+        (option) => option.value === IqcDisposition.CONCESSION,
+      );
 
   return (
     <IqcDetailSectionCard
@@ -107,7 +106,7 @@ export function IqcDispositionCard({
                   unitName={iqc.item?.unit.name ?? null}
                   disabled={disabled}
                 />
-              )
+              );
             }
 
             if (disposition === IqcDisposition.CONCESSION) {
@@ -115,7 +114,7 @@ export function IqcDispositionCard({
                 <p className="rounded-lg bg-amber-50 px-3 py-2.5 text-xs font-medium text-amber-700 dark:bg-amber-500/10 dark:text-amber-400">
                   ⚠ Hoàn thành ngay — không cần xuất trả hàng.
                 </p>
-              )
+              );
             }
 
             if (disposition === IqcDisposition.RETURN) {
@@ -124,10 +123,10 @@ export function IqcDispositionCard({
                   → Chuyển "Chờ trả NCC" — hệ thống tự sinh phiếu trả NCC cho
                   toàn bộ lô sau khi lưu.
                 </p>
-              )
+              );
             }
 
-            return null
+            return null;
           }}
         </form.Subscribe>
 
@@ -143,5 +142,5 @@ export function IqcDispositionCard({
         </form.AppField>
       </div>
     </IqcDetailSectionCard>
-  )
+  );
 }

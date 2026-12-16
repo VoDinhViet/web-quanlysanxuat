@@ -1,27 +1,27 @@
-import { useState } from "react"
-import { useDebounceCallback } from "usehooks-ts"
-import { Search } from "lucide-react"
+import { Search } from 'lucide-react';
+import { useState } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
 
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 type ProductIssuesTableFilterProps = {
-  q: string | undefined
-  onSearchChange: (q: string | undefined) => void
-}
+  q: string | undefined;
+  onSearchChange: (q: string | undefined) => void;
+};
 
 export function ProductIssuesTableFilter({
   q,
   onSearchChange,
 }: ProductIssuesTableFilterProps) {
-  const [value, setValue] = useState(q ?? "")
+  const [value, setValue] = useState(q ?? '');
 
   // Filters as the user types, 300ms after the last keystroke — same delay as
   // the other list filters in this app.
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
-    onSearchChange(trimmed.length > 0 ? trimmed : undefined)
-  }, 300)
+    const trimmed = term.trim();
+    onSearchChange(trimmed.length > 0 ? trimmed : undefined);
+  }, 300);
 
   return (
     <div className="bg-card px-4 py-4 lg:px-5">
@@ -39,13 +39,13 @@ export function ProductIssuesTableFilter({
             placeholder="Tìm kiếm theo mã, tên vật tư..."
             value={value}
             onChange={(event) => {
-              setValue(event.target.value)
-              handleSearch(event.target.value)
+              setValue(event.target.value);
+              handleSearch(event.target.value);
             }}
           />
           <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
         </div>
       </div>
     </div>
-  )
+  );
 }

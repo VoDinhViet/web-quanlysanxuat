@@ -1,18 +1,18 @@
-import { Info } from "lucide-react"
-import type { ComponentProps, ReactNode } from "react"
+import { Info } from 'lucide-react';
+import type { ComponentProps, ReactNode } from 'react';
 
-import { Label } from "@/components/ui/label"
+import { Label } from '@/components/ui/label';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
+} from '@/components/ui/tooltip';
 
 type FilterLabelProps = {
-  label: string
-  htmlFor?: ComponentProps<typeof Label>["htmlFor"]
-  tooltip?: ReactNode
-}
+  label: string;
+  htmlFor?: ComponentProps<typeof Label>['htmlFor'];
+  tooltip?: ReactNode;
+};
 
 // A label + optional info tooltip for the plain controlled inputs a table
 // filter bar uses — not a form Field, so it carries none of TanStack Form's
@@ -47,5 +47,5 @@ export function FilterLabel({ label, htmlFor, tooltip }: FilterLabelProps) {
         </Tooltip>
       )}
     </div>
-  )
+  );
 }

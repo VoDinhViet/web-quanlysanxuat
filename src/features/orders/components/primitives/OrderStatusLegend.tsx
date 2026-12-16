@@ -1,17 +1,16 @@
-import { Info } from "lucide-react"
-
+import { Info } from 'lucide-react';
+import type { OrderBadgeTone } from '@/features/orders/components/primitives/OrderBadges';
 import {
   orderBadgeLabels,
   orderBadgeStyles,
-} from "@/features/orders/components/primitives/OrderBadges"
+} from '@/features/orders/components/primitives/OrderBadges';
 import {
+  OrderStatus,
   orderStatusDescriptions,
   overdueDescription,
   overdueTone,
-  OrderStatus,
-} from "@/lib/types/order.type"
-import { cn } from "@/lib/utils"
-import type { OrderBadgeTone } from "@/features/orders/components/primitives/OrderBadges"
+} from '@/lib/types/order.type';
+import { cn } from '@/lib/utils';
 
 // Display order follows the table's typical flow rather than the enum order:
 // active states first, then the waiting states, then the exception.
@@ -24,12 +23,12 @@ const legendTones: OrderBadgeTone[] = [
   OrderStatus.COMPLETED,
   OrderStatus.CANCELLED,
   overdueTone,
-]
+];
 
 const legendDescriptions: Record<OrderBadgeTone, string> = {
   ...orderStatusDescriptions,
   [overdueTone]: overdueDescription,
-}
+};
 
 export function OrderStatusLegend() {
   return (
@@ -45,8 +44,8 @@ export function OrderStatusLegend() {
             <dt className="flex items-center gap-1.5 text-xs font-medium text-foreground">
               <span
                 className={cn(
-                  "size-2 shrink-0 rounded-full",
-                  orderBadgeStyles[tone].dot
+                  'size-2 shrink-0 rounded-full',
+                  orderBadgeStyles[tone].dot,
                 )}
               />
               {orderBadgeLabels[tone]}
@@ -58,5 +57,5 @@ export function OrderStatusLegend() {
         ))}
       </dl>
     </section>
-  )
+  );
 }

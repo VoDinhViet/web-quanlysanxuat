@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import type { IconProps } from '@solar-icons/react';
 import {
   AltArrowLeft,
   CalendarDate,
@@ -7,29 +7,28 @@ import {
   Diskette,
   UserRounded,
   UsersGroupRounded,
-} from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
-import { Loader2 } from "lucide-react"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType, ReactNode } from "react"
-
-import { Badge } from "@/components/ui/badge"
-import { Button, LinkButton } from "@/components/ui/button"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { operationAssignmentIdsQueryOptions } from "@/features/operations/api/options"
-import { vnZone } from "@/lib/time"
+} from '@solar-icons/react';
+import { useQuery } from '@tanstack/react-query';
+import { format, parseISO } from 'date-fns';
+import { Loader2 } from 'lucide-react';
+import type { ComponentType, ReactNode } from 'react';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Badge } from '@/components/ui/badge';
+import { Button, LinkButton } from '@/components/ui/button';
+import { operationAssignmentIdsQueryOptions } from '@/features/operations/api/options';
+import { vnZone } from '@/lib/time';
+import type { Operation } from '@/lib/types/operation.type';
 import {
   OperationStatus,
   operationStatusLabels,
-} from "@/lib/types/operation.type"
-import { cn } from "@/lib/utils"
-import type { Operation } from "@/lib/types/operation.type"
+} from '@/lib/types/operation.type';
+import { cn } from '@/lib/utils';
 
 type OperationDetailHeaderProps = {
-  operation: Operation
-  isSaving: boolean
-  onSave: () => void
-}
+  operation: Operation;
+  isSaving: boolean;
+  onSave: () => void;
+};
 
 // Identity + save on the first line, the read-only facts as one quiet line under it — a single
 // compact block instead of separate bands.
@@ -38,13 +37,13 @@ export function OperationDetailHeader({
   isSaving,
   onSave,
 }: OperationDetailHeaderProps) {
-  const isActive = operation.status === OperationStatus.ACTIVE
+  const isActive = operation.status === OperationStatus.ACTIVE;
 
   // Reads the unpaginated id list, so the count is the true total, not one page. A failed read (no
   // operations:read) just shows a dash instead of a number.
   const { data: assignmentIds } = useQuery(
-    operationAssignmentIdsQueryOptions(operation.id)
-  )
+    operationAssignmentIdsQueryOptions(operation.id),
+  );
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-4 py-4 sm:px-5">
@@ -75,16 +74,16 @@ export function OperationDetailHeader({
             <Badge
               variant="outline"
               className={cn(
-                "gap-1.5",
+                'gap-1.5',
                 isActive
-                  ? "bg-success/15 text-success"
-                  : "bg-muted text-muted-foreground"
+                  ? 'bg-success/15 text-success'
+                  : 'bg-muted text-muted-foreground',
               )}
             >
               <span
                 className={cn(
-                  "size-1.5 rounded-full",
-                  isActive ? "bg-success" : "bg-muted-foreground/50"
+                  'size-1.5 rounded-full',
+                  isActive ? 'bg-success' : 'bg-muted-foreground/50',
                 )}
               />
               {operationStatusLabels[operation.status]}
@@ -94,25 +93,25 @@ export function OperationDetailHeader({
           <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
             <MetaItem icon={UsersGroupRounded}>
               <strong className="font-medium text-foreground tabular-nums">
-                {assignmentIds?.length ?? "—"}
-              </strong>{" "}
+                {assignmentIds?.length ?? '—'}
+              </strong>{' '}
               nhân sự
             </MetaItem>
             <MetaItem icon={UserRounded}>
-              {operation.creatorBy?.fullName ?? "—"}
+              {operation.creatorBy?.fullName ?? '—'}
             </MetaItem>
             <MetaItem icon={CalendarDate}>
-              Tạo{" "}
+              Tạo{' '}
               {format(
                 parseISO(operation.createdAt, { in: vnZone }),
-                "dd/MM/yyyy HH:mm"
+                'dd/MM/yyyy HH:mm',
               )}
             </MetaItem>
             <MetaItem icon={ClockCircle}>
-              Cập nhật{" "}
+              Cập nhật{' '}
               {format(
                 parseISO(operation.updatedAt, { in: vnZone }),
-                "dd/MM/yyyy HH:mm"
+                'dd/MM/yyyy HH:mm',
               )}
             </MetaItem>
           </div>
@@ -135,13 +134,13 @@ export function OperationDetailHeader({
         </Button>
       </PermissionGate>
     </div>
-  )
+  );
 }
 
 type MetaItemProps = {
-  icon: ComponentType<IconProps>
-  children: ReactNode
-}
+  icon: ComponentType<IconProps>;
+  children: ReactNode;
+};
 
 function MetaItem({ icon: Icon, children }: MetaItemProps) {
   return (
@@ -149,5 +148,5 @@ function MetaItem({ icon: Icon, children }: MetaItemProps) {
       <Icon className="size-3.5" />
       <span>{children}</span>
     </span>
-  )
+  );
 }

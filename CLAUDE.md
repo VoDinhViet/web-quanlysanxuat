@@ -7,7 +7,7 @@ UI work reads `PRODUCT.md` (users, purpose) and `DESIGN.md` (the visual system; 
 ## Commands that differ from the obvious
 
 - `pnpm typecheck` after every TypeScript change.
-- Check your own change with `pnpm exec eslint <files>` and `pnpm exec prettier --check <files>` (`--write` to fix). `pnpm lint` also reports old issues in the generated `src/components/ui/`, and `pnpm format` rewrites every file.
+- Lint and format are Biome (`biome.json`, no ESLint or Prettier): `pnpm lint` must stay clean, warnings included; `pnpm format` applies the safe fixes. One file: `pnpm exec biome check <files>`.
 - Start the dev server (`pnpm dev`, port 3000) after `unset AI_AGENT CLAUDECODE`, otherwise vite's console forwarding loops and the server dies.
 - Vitest covers only a few specs in `src/lib/`; single file: `pnpm exec vitest run src/lib/<file>.test.ts`.
 - `VITE_API_URL` is baked in at build time and must point at the backend's `PORT`.

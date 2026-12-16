@@ -1,49 +1,49 @@
-import { useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Trash2 } from "lucide-react"
-import { toast } from "sonner"
-import type { ReactElement } from "react"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Trash2 } from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
 import {
   AlertDialog,
-  AlertDialogContent,
   AlertDialogAction,
   AlertDialogCancel,
+  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { deleteCustomer } from "@/features/customers/api/server-functions/delete-customer.api"
-import type { Customer } from "@/lib/types/customer.type"
+} from '@/components/ui/alert-dialog';
+import { deleteCustomer } from '@/features/customers/api/server-functions/delete-customer.api';
+import type { Customer } from '@/lib/types/customer.type';
 
 type DeleteCustomerDialogProps = {
-  customer: Customer
-  trigger: ReactElement
-}
+  customer: Customer;
+  trigger: ReactElement;
+};
 
 export function DeleteCustomerDialog({
   customer,
   trigger,
 }: DeleteCustomerDialogProps) {
-  const [open, setOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const deleteCustomerFn = useServerFn(deleteCustomer)
+  const [open, setOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const deleteCustomerFn = useServerFn(deleteCustomer);
 
   const mutation = useMutation({
     mutationFn: () => deleteCustomerFn({ data: { customerId: customer.id } }),
     onSuccess: async () => {
-      setOpen(false)
-      await queryClient.invalidateQueries({ queryKey: ["customers"] })
+      setOpen(false);
+      await queryClient.invalidateQueries({ queryKey: ['customers'] });
     },
     onError: (error) => {
-      setOpen(false)
-      toast.error(error.message)
+      setOpen(false);
+      toast.error(error.message);
     },
-  })
+  });
 
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
@@ -68,10 +68,10 @@ export function DeleteCustomerDialog({
             disabled={mutation.isPending}
             onClick={() => mutation.mutate()}
           >
-            {mutation.isPending ? "Đang xử lý..." : "Xác nhận"}
+            {mutation.isPending ? 'Đang xử lý...' : 'Xác nhận'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

@@ -1,6 +1,6 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { InventoryDocumentStatus } from "@/lib/types/outsourcing-receipt.type"
+import { InventoryDocumentStatus } from '@/lib/types/outsourcing-receipt.type';
 
 // Mirrors the backend's GetOutsourcingReceiptsReqDto (GET /api/outsourcing-receipts). Every
 // optional field carries `.catch(undefined)` so a hand-mangled URL degrades gracefully instead of
@@ -24,8 +24,8 @@ export const outsourcingReceiptsSearchSchema = z.object({
   requiresIqc: z.boolean().optional().catch(undefined),
   startDate: z.iso.date().optional().catch(undefined),
   endDate: z.iso.date().optional().catch(undefined),
-})
+});
 
 export type OutsourcingReceiptsSearchSchema = z.infer<
   typeof outsourcingReceiptsSearchSchema
->
+>;

@@ -1,65 +1,64 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation } from "@tanstack/react-query"
-import { useDebounceCallback } from "usehooks-ts"
-import { Download, RotateCw, Search } from "lucide-react"
-import { toast } from "sonner"
-
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useMutation } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { Download, RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { useDebounceCallback } from 'usehooks-ts';
+import { ComboboxField } from '@/components/shared/composites/ComboboxField';
+import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
+import { UserCombobox } from '@/components/shared/composites/UserCombobox';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { ComboboxField } from "@/components/shared/composites/ComboboxField"
-import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
-import { UserCombobox } from "@/components/shared/composites/UserCombobox"
-import { exportPurchaseLedger } from "@/features/purchase-ledger/api/server-functions/export-purchase-ledger.api"
-import { useGetSupplierOptions } from "@/features/suppliers/api"
-import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
-import { purchaseLedgerStatusLabels } from "@/lib/types/purchase-ledger.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-import type { PurchaseLedgerStatus } from "@/lib/types/purchase-ledger.type"
+} from '@/components/ui/select';
+import { exportPurchaseLedger } from '@/features/purchase-ledger/api/server-functions/export-purchase-ledger.api';
+import { useGetSupplierOptions } from '@/features/suppliers/api';
+import { downloadBase64File, XLSX_MIME_TYPE } from '@/lib/download-file';
+import type { PurchaseLedgerStatus } from '@/lib/types/purchase-ledger.type';
+import { purchaseLedgerStatusLabels } from '@/lib/types/purchase-ledger.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
 const statusFilterOptions = [
-  { value: "all", label: "Tất cả" },
+  { value: 'all', label: 'Tất cả' },
   ...buildOptionsFromLabels(purchaseLedgerStatusLabels),
-]
+];
 
 export function PurchaseLedgerTableFilter() {
-  const search = useSearch({ from: "/(authed)/manage_/purchase-ledger/" })
-  const navigate = useNavigate({ from: "/manage/purchase-ledger/" })
-  const [q, setQ] = useState(search.q ?? "")
+  const search = useSearch({ from: '/(authed)/manage_/purchase-ledger/' });
+  const navigate = useNavigate({ from: '/manage/purchase-ledger/' });
+  const [q, setQ] = useState(search.q ?? '');
 
-  const supplierSearch = useGetSupplierOptions()
+  const supplierSearch = useGetSupplierOptions();
 
-  const exportPurchaseLedgerFn = useServerFn(exportPurchaseLedger)
+  const exportPurchaseLedgerFn = useServerFn(exportPurchaseLedger);
   const { mutateAsync: exportExcel, isPending: isExporting } = useMutation({
     mutationFn: () => exportPurchaseLedgerFn({ data: search }),
-  })
+  });
 
   const handleExport = () => {
     toast.promise(
       exportExcel().then(({ base64, filename }) => {
-        downloadBase64File(base64, filename, XLSX_MIME_TYPE)
+        downloadBase64File(base64, filename, XLSX_MIME_TYPE);
       }),
       {
-        loading: "Đang xuất file Excel sổ theo dõi mua hàng...",
-        success: "Đã xuất file Excel sổ theo dõi mua hàng",
-        error: (error) => error.message || "Xuất file thất bại",
-      }
-    )
-  }
+        loading: 'Đang xuất file Excel sổ theo dõi mua hàng...',
+        success: 'Đã xuất file Excel sổ theo dõi mua hàng',
+        error: (error) => error.message || 'Xuất file thất bại',
+      },
+    );
+  };
 
   // Filters as the user types, 300ms after the last keystroke — same idiom as
   // PurchaseRequestsTableFilter.tsx.
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -67,21 +66,22 @@ export function PurchaseLedgerTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleStatusChange = (value: string) => {
-    const status = value === "all" ? undefined : (value as PurchaseLedgerStatus)
-    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) })
-  }
+    const status =
+      value === 'all' ? undefined : (value as PurchaseLedgerStatus);
+    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) });
+  };
 
   const handleRequesterChange = (requesterId?: string) => {
-    void navigate({ search: (prev) => ({ ...prev, requesterId, page: 1 }) })
-  }
+    void navigate({ search: (prev) => ({ ...prev, requesterId, page: 1 }) });
+  };
 
   const handleCreatedDateRangeChange = (
     createdStartDate: string | undefined,
-    createdEndDate: string | undefined
+    createdEndDate: string | undefined,
   ) => {
     void navigate({
       search: (prev) => ({
@@ -90,12 +90,12 @@ export function PurchaseLedgerTableFilter() {
         createdEndDate,
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const handleNeededDateRangeChange = (
     neededStartDate: string | undefined,
-    neededEndDate: string | undefined
+    neededEndDate: string | undefined,
   ) => {
     void navigate({
       search: (prev) => ({
@@ -104,14 +104,14 @@ export function PurchaseLedgerTableFilter() {
         neededEndDate,
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const resetFilters = () => {
     // Cancel first: a debounced call still in flight would re-apply the term the user just
     // cleared, ~300ms after the box goes blank.
-    handleSearch.cancel()
-    setQ("")
+    handleSearch.cancel();
+    setQ('');
     void navigate({
       search: (prev) => {
         const {
@@ -124,11 +124,11 @@ export function PurchaseLedgerTableFilter() {
           neededStartDate: _neededStartDate,
           neededEndDate: _neededEndDate,
           ...rest
-        } = prev
-        return { ...rest, page: 1 }
+        } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
@@ -143,7 +143,7 @@ export function PurchaseLedgerTableFilter() {
             </Label>
             <Select
               items={statusFilterOptions}
-              value={search.status ?? "all"}
+              value={search.status ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleStatusChange(value)
               }
@@ -221,7 +221,7 @@ export function PurchaseLedgerTableFilter() {
               className="text-xs"
               value={search.supplierId}
               initialOption={supplierSearch.options.find(
-                (option) => option.value === search.supplierId
+                (option) => option.value === search.supplierId,
               )}
               options={supplierSearch.options}
               onSearchChange={supplierSearch.onSearchChange}
@@ -248,8 +248,8 @@ export function PurchaseLedgerTableFilter() {
                 placeholder="Tìm theo Mã PR, mã/tên vật tư..."
                 value={q}
                 onChange={(event) => {
-                  setQ(event.target.value)
-                  handleSearch(event.target.value)
+                  setQ(event.target.value);
+                  handleSearch(event.target.value);
                 }}
               />
               <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -276,10 +276,10 @@ export function PurchaseLedgerTableFilter() {
             onClick={handleExport}
           >
             <Download className="size-4" />
-            {isExporting ? "Đang xuất..." : "Xuất Excel"}
+            {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
           </Button>
         </div>
       </div>
     </div>
-  )
+  );
 }

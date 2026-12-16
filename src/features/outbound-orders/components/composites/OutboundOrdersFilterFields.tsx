@@ -1,23 +1,23 @@
-import { Search } from "lucide-react"
-import type { ReactNode } from "react"
+import { Search } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
+} from '@/components/ui/select';
 
-const ALL_OPTION_VALUE = "all"
+const ALL_OPTION_VALUE = 'all';
 
 type FilterFieldProps = {
-  label: string
-  htmlFor?: string
-  children: ReactNode
-}
+  label: string;
+  htmlFor?: string;
+  children: ReactNode;
+};
 
 export function FilterField({ label, htmlFor, children }: FilterFieldProps) {
   return (
@@ -27,16 +27,16 @@ export function FilterField({ label, htmlFor, children }: FilterFieldProps) {
       </Label>
       {children}
     </div>
-  )
+  );
 }
 
 type TextFilterFieldProps = {
-  id: string
-  label: string
-  placeholder: string
-  value: string
-  onValueChange: (value: string) => void
-}
+  id: string;
+  label: string;
+  placeholder: string;
+  value: string;
+  onValueChange: (value: string) => void;
+};
 
 export function TextFilterField({
   id,
@@ -58,17 +58,17 @@ export function TextFilterField({
         <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
       </div>
     </FilterField>
-  )
+  );
 }
 
 type SelectFilterFieldProps = {
-  id: string
-  label: string
-  options: { value: string; label: string }[]
+  id: string;
+  label: string;
+  options: { value: string; label: string }[];
   // `undefined` = "Tất cả" (không lọc) — ô tự thêm lựa chọn này nên cha không phải giữ chuỗi "all".
-  value: string | undefined
-  onValueChange: (value: string | undefined) => void
-}
+  value: string | undefined;
+  onValueChange: (value: string | undefined) => void;
+};
 
 export function SelectFilterField({
   id,
@@ -77,7 +77,7 @@ export function SelectFilterField({
   value,
   onValueChange,
 }: SelectFilterFieldProps) {
-  const items = [{ value: ALL_OPTION_VALUE, label: "Tất cả" }, ...options]
+  const items = [{ value: ALL_OPTION_VALUE, label: 'Tất cả' }, ...options];
 
   return (
     <FilterField label={label} htmlFor={id}>
@@ -101,5 +101,5 @@ export function SelectFilterField({
         </SelectContent>
       </Select>
     </FilterField>
-  )
+  );
 }

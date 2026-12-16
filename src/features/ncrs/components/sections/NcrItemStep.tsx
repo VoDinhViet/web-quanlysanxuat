@@ -1,15 +1,15 @@
-import { useState } from "react"
-import { useField } from "@tanstack/react-form"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { Magnifer } from "@solar-icons/react"
-import { useDebounceValue } from "usehooks-ts"
+import { Magnifer } from '@solar-icons/react';
+import { useField } from '@tanstack/react-form';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { useState } from 'react';
+import { useDebounceValue } from 'usehooks-ts';
 
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { FieldError } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { RadioGroup } from "@/components/ui/radio-group"
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { FieldError } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { RadioGroup } from '@/components/ui/radio-group';
 import {
   Table,
   TableBody,
@@ -17,30 +17,30 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { buildNcrItemPickerColumns } from "@/features/ncrs/components/composites/NcrItemPickerColumns"
-import { NcrCreateStepCard } from "@/features/ncrs/components/layouts/NcrCreateStepCard"
-import { createNcrFormDefaultValues } from "@/features/ncrs/schemas/create-ncr.schema"
-import { itemsQueryOptions } from "@/features/products/api"
-import { withForm } from "@/hooks/use-app-form"
-import { appTableFeatures } from "@/lib/table-features"
-import { ItemStatus } from "@/lib/types/item.type"
-import type { Item } from "@/lib/types/item.type"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/table';
+import { buildNcrItemPickerColumns } from '@/features/ncrs/components/composites/NcrItemPickerColumns';
+import { NcrCreateStepCard } from '@/features/ncrs/components/layouts/NcrCreateStepCard';
+import { createNcrFormDefaultValues } from '@/features/ncrs/schemas/create-ncr.schema';
+import { itemsQueryOptions } from '@/features/products/api';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Item } from '@/lib/types/item.type';
+import { ItemStatus } from '@/lib/types/item.type';
+import { cn } from '@/lib/utils';
 
-const columns = buildNcrItemPickerColumns()
+const columns = buildNcrItemPickerColumns();
 
 type NcrItemStepProps = {
-  disabled: boolean
-  selectedItem: Item | undefined
-  onItemChange: (item: Item | undefined) => void
-}
+  disabled: boolean;
+  selectedItem: Item | undefined;
+  onItemChange: (item: Item | undefined) => void;
+};
 
 const defaultProps: NcrItemStepProps = {
   disabled: false,
   selectedItem: undefined,
   onItemChange: () => undefined,
-}
+};
 
 // Step 2: searchable single-pick table of active FG products. `onItemChange` hands the full
 // Item up so the order step, unit label and summary can read it.
@@ -48,10 +48,10 @@ export const NcrItemStep = withForm({
   defaultValues: createNcrFormDefaultValues,
   props: defaultProps,
   render: function Render({ form, disabled, selectedItem, onItemChange }) {
-    const [page, setPage] = useState(1)
-    const [q, setQ] = useState("")
-    const [debouncedQ] = useDebounceValue(q, 300)
-    const itemIdField = useField({ form, name: "itemId" })
+    const [page, setPage] = useState(1);
+    const [q, setQ] = useState('');
+    const [debouncedQ] = useDebounceValue(q, 300);
+    const itemIdField = useField({ form, name: 'itemId' });
 
     const itemsQuery = useQuery({
       ...itemsQueryOptions({
@@ -61,22 +61,22 @@ export const NcrItemStep = withForm({
         status: ItemStatus.ACTIVE,
       }),
       placeholderData: keepPreviousData,
-    })
-    const items = itemsQuery.data?.data ?? []
-    const pagination = itemsQuery.data?.pagination
+    });
+    const items = itemsQuery.data?.data ?? [];
+    const pagination = itemsQuery.data?.pagination;
 
     const reactTable = useTable({
       data: items,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     function handleSelect(itemId: string) {
       // Re-clicking the picked product must not reset the order chosen under it.
-      if (disabled || itemId === selectedItem?.id) return
-      const item = items.find((candidate) => candidate.id === itemId)
-      itemIdField.handleChange(itemId)
-      onItemChange(item)
+      if (disabled || itemId === selectedItem?.id) return;
+      const item = items.find((candidate) => candidate.id === itemId);
+      itemIdField.handleChange(itemId);
+      onItemChange(item);
     }
 
     return (
@@ -96,11 +96,11 @@ export const NcrItemStep = withForm({
               disabled={disabled}
               // Enter would otherwise submit the whole create form.
               onKeyDown={(event) => {
-                if (event.key === "Enter") event.preventDefault()
+                if (event.key === 'Enter') event.preventDefault();
               }}
               onChange={(event) => {
-                setQ(event.target.value)
-                setPage(1)
+                setQ(event.target.value);
+                setPage(1);
               }}
             />
             <Magnifer className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -123,7 +123,7 @@ export const NcrItemStep = withForm({
                       {!header.isPlaceholder &&
                         flexRender(
                           header.column.columnDef.header,
-                          header.getContext()
+                          header.getContext(),
                         )}
                     </TableHead>
                   ))}
@@ -137,8 +137,8 @@ export const NcrItemStep = withForm({
                         colSpan={columns.length}
                         title={
                           itemsQuery.isPending
-                            ? "Đang tải..."
-                            : "Không tìm thấy sản phẩm"
+                            ? 'Đang tải...'
+                            : 'Không tìm thấy sản phẩm'
                         }
                       />
                     </TableCell>
@@ -148,10 +148,10 @@ export const NcrItemStep = withForm({
                     <TableRow
                       key={row.id}
                       className={cn(
-                        "h-12 bg-card hover:bg-muted/25",
-                        !disabled && "cursor-pointer",
+                        'h-12 bg-card hover:bg-muted/25',
+                        !disabled && 'cursor-pointer',
                         row.original.id === selectedItem?.id &&
-                          "bg-primary/[0.04] hover:bg-primary/[0.08]"
+                          'bg-primary/[0.04] hover:bg-primary/[0.08]',
                       )}
                       onClick={() => handleSelect(row.original.id)}
                     >
@@ -162,7 +162,7 @@ export const NcrItemStep = withForm({
                         >
                           {flexRender(
                             cell.column.columnDef.cell,
-                            cell.getContext()
+                            cell.getContext(),
                           )}
                         </TableCell>
                       ))}
@@ -188,6 +188,6 @@ export const NcrItemStep = withForm({
           )}
         </div>
       </NcrCreateStepCard>
-    )
+    );
   },
-})
+});

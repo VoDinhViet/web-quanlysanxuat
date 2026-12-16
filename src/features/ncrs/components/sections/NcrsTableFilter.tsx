@@ -1,50 +1,50 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useQuery } from "@tanstack/react-query"
-import { useDebounceCallback, useDebounceValue } from "usehooks-ts"
-import { ListFilter, Plus, RotateCw, Search } from "lucide-react"
+import { useQuery } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { ListFilter, Plus, RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { useDebounceCallback, useDebounceValue } from 'usehooks-ts';
 
-import { ComboboxField } from "@/components/shared/composites/ComboboxField"
-import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { Button, LinkButton } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { ComboboxField } from '@/components/shared/composites/ComboboxField';
+import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover"
+} from '@/components/ui/popover';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { departmentOptionsQueryOptions } from "@/features/departments/api"
-import { useGetProductionJobOptions } from "@/features/production-jobs/api"
-import { productionOrdersQueryOptions } from "@/features/production-orders/api"
-import { ncrStatusLabels, ncrTypeLabels } from "@/lib/types/ncr.type"
-import type { NcrStatus, NcrType } from "@/lib/types/ncr.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-import type { SelectOption } from "@/lib/utils"
+} from '@/components/ui/select';
+import { departmentOptionsQueryOptions } from '@/features/departments/api';
+import { useGetProductionJobOptions } from '@/features/production-jobs/api';
+import { productionOrdersQueryOptions } from '@/features/production-orders/api';
+import type { NcrStatus, NcrType } from '@/lib/types/ncr.type';
+import { ncrStatusLabels, ncrTypeLabels } from '@/lib/types/ncr.type';
+import type { SelectOption } from '@/lib/utils';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
 const statusOptions: SelectOption[] = [
-  { value: "all", label: "Tất cả trạng thái" },
+  { value: 'all', label: 'Tất cả trạng thái' },
   ...buildOptionsFromLabels(ncrStatusLabels),
-]
+];
 
 const typeOptions: SelectOption[] = [
-  { value: "all", label: "Tất cả loại" },
+  { value: 'all', label: 'Tất cả loại' },
   ...buildOptionsFromLabels(ncrTypeLabels),
-]
+];
 
 export function NcrsTableFilter() {
-  const search = useSearch({ from: "/(authed)/manage_/ncrs/" })
-  const navigate = useNavigate({ from: "/manage/ncrs/" })
+  const search = useSearch({ from: '/(authed)/manage_/ncrs/' });
+  const navigate = useNavigate({ from: '/manage/ncrs/' });
 
-  const [q, setQ] = useState(search.q ?? "")
+  const [q, setQ] = useState(search.q ?? '');
 
   // Filters inside the "Bộ lọc" popover, counted so the closed button shows they are active.
   const activeFilterCount = [
@@ -52,21 +52,21 @@ export function NcrsTableFilter() {
     search.departmentId,
     search.productionOrderId,
     search.productionJobId,
-  ].filter(Boolean).length
+  ].filter(Boolean).length;
 
-  const { data: departments = [] } = useQuery(departmentOptionsQueryOptions())
+  const { data: departments = [] } = useQuery(departmentOptionsQueryOptions());
   const departmentOptions: SelectOption[] = [
-    { value: "all", label: "Tất cả bộ phận" },
+    { value: 'all', label: 'Tất cả bộ phận' },
     ...departments.map((department) => ({
       value: department.id,
       label: department.name,
     })),
-  ]
+  ];
 
   const [productionOrderKeyword, setProductionOrderKeyword] = useDebounceValue(
-    "",
-    300
-  )
+    '',
+    300,
+  );
   const { data: productionOrderOptions = [], isFetching: isOrdersFetching } =
     useQuery({
       ...productionOrdersQueryOptions({
@@ -80,12 +80,12 @@ export function NcrsTableFilter() {
           // Only an unapproved order can lack a code.
           label: productionOrder.code ?? productionOrder.order.code,
         })),
-    })
+    });
   // Every status: an NCR often belongs to a Job that has already finished.
-  const jobSearch = useGetProductionJobOptions(null)
+  const jobSearch = useGetProductionJobOptions(null);
 
   const handleQChange = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -93,14 +93,14 @@ export function NcrsTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const resetFilters = () => {
-    handleQChange.cancel()
-    setQ("")
-    void navigate({ search: () => ({ page: 1, limit: search.limit }) })
-  }
+    handleQChange.cancel();
+    setQ('');
+    void navigate({ search: () => ({ page: 1, limit: search.limit }) });
+  };
 
   return (
     <div className="flex flex-wrap items-end gap-3 bg-card px-4 py-4 lg:px-5">
@@ -118,8 +118,8 @@ export function NcrsTableFilter() {
             placeholder="Nhập mã NCR..."
             value={q}
             onChange={(event) => {
-              setQ(event.target.value)
-              handleQChange(event.target.value)
+              setQ(event.target.value);
+              handleQChange(event.target.value);
             }}
           />
           <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -135,13 +135,13 @@ export function NcrsTableFilter() {
         </Label>
         <Select
           items={statusOptions}
-          value={search.status ?? "all"}
+          value={search.status ?? 'all'}
           onValueChange={(value) =>
             value !== null &&
             void navigate({
               search: (prev) => ({
                 ...prev,
-                status: value === "all" ? undefined : (value as NcrStatus),
+                status: value === 'all' ? undefined : (value as NcrStatus),
                 page: 1,
               }),
             })
@@ -211,13 +211,13 @@ export function NcrsTableFilter() {
               </Label>
               <Select
                 items={typeOptions}
-                value={search.type ?? "all"}
+                value={search.type ?? 'all'}
                 onValueChange={(value) =>
                   value !== null &&
                   void navigate({
                     search: (prev) => ({
                       ...prev,
-                      type: value === "all" ? undefined : (value as NcrType),
+                      type: value === 'all' ? undefined : (value as NcrType),
                       page: 1,
                     }),
                   })
@@ -245,13 +245,13 @@ export function NcrsTableFilter() {
               </Label>
               <Select
                 items={departmentOptions}
-                value={search.departmentId ?? "all"}
+                value={search.departmentId ?? 'all'}
                 onValueChange={(value) =>
                   value !== null &&
                   void navigate({
                     search: (prev) => ({
                       ...prev,
-                      departmentId: value === "all" ? undefined : value,
+                      departmentId: value === 'all' ? undefined : value,
                       page: 1,
                     }),
                   })
@@ -283,7 +283,7 @@ export function NcrsTableFilter() {
                 className="text-xs"
                 value={search.productionOrderId}
                 initialOption={productionOrderOptions.find(
-                  (option) => option.value === search.productionOrderId
+                  (option) => option.value === search.productionOrderId,
                 )}
                 options={productionOrderOptions}
                 onSearchChange={setProductionOrderKeyword}
@@ -309,7 +309,7 @@ export function NcrsTableFilter() {
                 className="text-xs"
                 value={search.productionJobId}
                 initialOption={jobSearch.options.find(
-                  (option) => option.value === search.productionJobId
+                  (option) => option.value === search.productionJobId,
                 )}
                 options={jobSearch.options}
                 onSearchChange={jobSearch.onSearchChange}
@@ -345,5 +345,5 @@ export function NcrsTableFilter() {
         </LinkButton>
       </PermissionGate>
     </div>
-  )
+  );
 }

@@ -1,39 +1,39 @@
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { Gallery } from "@solar-icons/react"
-import { ArrowRight } from "lucide-react"
+import { Gallery } from '@solar-icons/react';
+import { ArrowRight } from 'lucide-react';
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
 
-import { Badge } from "@/components/ui/badge"
-import { LinkButton } from "@/components/ui/button"
+import { Badge } from '@/components/ui/badge';
+import { LinkButton } from '@/components/ui/button';
+import type { FileResource } from '@/lib/types/file.type';
+import type {
+  ProductionOperationEvaluation,
+  ProductionOperationProgressStatus,
+} from '@/lib/types/production-job.type';
 import {
   ProductionJobStatus,
   productionJobStatusLabels,
   productionOperationEvaluationLabels,
   productionOperationProgressStatusBadgeClassNames,
   productionOperationProgressStatusLabels,
-} from "@/lib/types/production-job.type"
-import type { FileResource } from "@/lib/types/file.type"
-import type {
-  ProductionOperationEvaluation,
-  ProductionOperationProgressStatus,
-} from "@/lib/types/production-job.type"
-import { cn } from "@/lib/utils"
+} from '@/lib/types/production-job.type';
+import { cn } from '@/lib/utils';
 
 type ProductionExecutionImageCellProps = {
-  image: FileResource | null
-  fit?: "cover" | "contain"
-  className?: string
-}
+  image: FileResource | null;
+  fit?: 'cover' | 'contain';
+  className?: string;
+};
 
 export function ProductionExecutionImageCell({
   image,
-  fit = "cover",
+  fit = 'cover',
   className,
 }: ProductionExecutionImageCellProps) {
   return (
     <div
       className={cn(
-        "flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40",
-        className
+        'flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40',
+        className,
       )}
     >
       {image ? (
@@ -42,62 +42,62 @@ export function ProductionExecutionImageCell({
         <Gallery className="size-4 text-muted-foreground/50" />
       )}
     </div>
-  )
+  );
 }
 
 export function ProductionExecutionJobStatusBadge({
   status,
 }: {
-  status: ProductionOperationProgressStatus
+  status: ProductionOperationProgressStatus;
 }) {
   return (
     <Badge
       variant="outline"
       className={cn(
-        "border-transparent whitespace-nowrap",
-        productionOperationProgressStatusBadgeClassNames[status]
+        'border-transparent whitespace-nowrap',
+        productionOperationProgressStatusBadgeClassNames[status],
       )}
     >
       {productionOperationProgressStatusLabels[status]}
     </Badge>
-  )
+  );
 }
 
 const evaluationBadgeClassNames: Record<ProductionOperationEvaluation, string> =
   {
-    ON_TIME: "bg-success/10 text-success",
-    LATE: "bg-destructive/10 text-destructive",
-  }
+    ON_TIME: 'bg-success/10 text-success',
+    LATE: 'bg-destructive/10 text-destructive',
+  };
 
 export function ProductionExecutionEvaluationBadge({
   evaluation,
 }: {
-  evaluation: ProductionOperationEvaluation | null
+  evaluation: ProductionOperationEvaluation | null;
 }) {
   if (evaluation === null) {
-    return <span className="text-muted-foreground">-</span>
+    return <span className="text-muted-foreground">-</span>;
   }
 
   return (
     <Badge
       variant="outline"
       className={cn(
-        "border-transparent whitespace-nowrap",
-        evaluationBadgeClassNames[evaluation]
+        'border-transparent whitespace-nowrap',
+        evaluationBadgeClassNames[evaluation],
       )}
     >
       {productionOperationEvaluationLabels[evaluation]}
     </Badge>
-  )
+  );
 }
 
 type ProductionExecutionJobActionsCellProps = {
-  productionJobId: string
+  productionJobId: string;
   // Công đoạn của chính dòng này — khi xem "Tất cả công đoạn" mỗi dòng một công đoạn khác nhau nên
   // không đọc từ route search. Trang chi tiết cần đúng operationId này để BE lọc bảng Part
   // (GET .../operations?operationId=...).
-  operationId: string
-}
+  operationId: string;
+};
 
 export function ProductionExecutionJobActionsCell({
   productionJobId,
@@ -114,33 +114,33 @@ export function ProductionExecutionJobActionsCell({
       Xem chi tiết
       <ArrowRight className="size-3.5" />
     </LinkButton>
-  )
+  );
 }
 
 const lifecycleBadgeClassNames: Record<ProductionJobStatus, string> = {
-  [ProductionJobStatus.PENDING]: "bg-muted text-muted-foreground",
-  [ProductionJobStatus.IN_PROGRESS]: "bg-success/10 text-success",
-  [ProductionJobStatus.WAITING_QC]: "bg-info/10 text-info",
-  [ProductionJobStatus.WAITING_DELIVERY]: "bg-info/10 text-info",
-  [ProductionJobStatus.COMPLETED]: "bg-success/10 text-success",
-}
+  [ProductionJobStatus.PENDING]: 'bg-muted text-muted-foreground',
+  [ProductionJobStatus.IN_PROGRESS]: 'bg-success/10 text-success',
+  [ProductionJobStatus.WAITING_QC]: 'bg-info/10 text-info',
+  [ProductionJobStatus.WAITING_DELIVERY]: 'bg-info/10 text-info',
+  [ProductionJobStatus.COMPLETED]: 'bg-success/10 text-success',
+};
 
 // Trạng thái vòng đời của cả Job (PENDING → … → COMPLETED) — khác badge "Trạng thái" phía trên là
 // tiến độ của MỘT công đoạn trên Job.
 export function ProductionExecutionJobLifecycleBadge({
   status,
 }: {
-  status: ProductionJobStatus
+  status: ProductionJobStatus;
 }) {
   return (
     <Badge
       variant="outline"
       className={cn(
-        "border-transparent px-3 py-1 text-xs whitespace-nowrap",
-        lifecycleBadgeClassNames[status]
+        'border-transparent px-3 py-1 text-xs whitespace-nowrap',
+        lifecycleBadgeClassNames[status],
       )}
     >
       {productionJobStatusLabels[status]}
     </Badge>
-  )
+  );
 }

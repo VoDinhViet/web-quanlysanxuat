@@ -1,6 +1,6 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { ItemStatus } from "@/lib/types/item.type"
+import { ItemStatus } from '@/lib/types/item.type';
 
 // Mirrors the backend's GetItemsReqDto (page, limit, q, order inherited from PageOptionsDto;
 // customerId/status are the item filters this feature exposes) — `type` isn't part of this schema,
@@ -13,7 +13,7 @@ export const suppliesSearchSchema = z.object({
   customerId: z.string().trim().min(1).optional().catch(undefined),
   itemCategoryId: z.string().trim().min(1).optional().catch(undefined),
   status: z.enum(ItemStatus).optional().catch(undefined),
-  order: z.enum(["ASC", "DESC"]).optional().catch(undefined),
-})
+  order: z.enum(['ASC', 'DESC']).optional().catch(undefined),
+});
 
-export type SuppliesSearchSchema = z.infer<typeof suppliesSearchSchema>
+export type SuppliesSearchSchema = z.infer<typeof suppliesSearchSchema>;

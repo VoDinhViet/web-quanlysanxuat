@@ -1,6 +1,5 @@
-import { useEffect, useRef } from "react"
-import { useField } from "@tanstack/react-form"
-import { useQuery } from "@tanstack/react-query"
+import { useField } from '@tanstack/react-form';
+import { useQuery } from '@tanstack/react-query';
 import {
   Building2,
   CalendarDays,
@@ -11,34 +10,34 @@ import {
   MapPin,
   Phone,
   RotateCcw,
-} from "lucide-react"
-import { toast } from "sonner"
-
-import { ComboboxField } from "@/components/shared/composites/ComboboxField"
-import type { ComboboxOption } from "@/components/shared/composites/ComboboxField"
-import { Button } from "@/components/ui/button"
-import { Field, FieldError, FieldLabel } from "@/components/ui/field"
-import { Textarea } from "@/components/ui/textarea"
-import { customerQueryOptions } from "@/features/customers/api"
-import { exchangeRateQueryOptions } from "@/features/orders/api/options"
-import { CustomerPicker } from "@/features/orders/components/composites/CustomerPicker"
-import { pickDefaultContactId } from "@/features/orders/constants/pick-default-contact-id"
-import { resolveExchangeRatePlaceholder } from "@/features/orders/constants/resolve-exchange-rate-placeholder"
-import { useCustomerContactOptions } from "@/features/orders/hooks/use-customer-contact-options"
-import { updateOrderFormDefaultValues } from "@/features/orders/schemas/update-order.schema"
-import { useGetUserOptions } from "@/features/users/api"
-import { withForm } from "@/hooks/use-app-form"
+} from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { toast } from 'sonner';
+import type { ComboboxOption } from '@/components/shared/composites/ComboboxField';
+import { ComboboxField } from '@/components/shared/composites/ComboboxField';
+import { Button } from '@/components/ui/button';
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
+import { Textarea } from '@/components/ui/textarea';
+import { customerQueryOptions } from '@/features/customers/api';
+import { exchangeRateQueryOptions } from '@/features/orders/api/options';
+import { CustomerPicker } from '@/features/orders/components/composites/CustomerPicker';
+import { pickDefaultContactId } from '@/features/orders/constants/pick-default-contact-id';
+import { resolveExchangeRatePlaceholder } from '@/features/orders/constants/resolve-exchange-rate-placeholder';
+import { useCustomerContactOptions } from '@/features/orders/hooks/use-customer-contact-options';
+import { updateOrderFormDefaultValues } from '@/features/orders/schemas/update-order.schema';
+import { useGetUserOptions } from '@/features/users/api';
+import { withForm } from '@/hooks/use-app-form';
 import {
   Currency,
   currencyLabels,
   OrderStatus,
   orderStatusLabels,
-} from "@/lib/types/order.type"
-import { paymentTermShortLabels } from "@/lib/types/payment-term.type"
-import { buildOptionsFromLabels, cn } from "@/lib/utils"
+} from '@/lib/types/order.type';
+import { paymentTermShortLabels } from '@/lib/types/payment-term.type';
+import { buildOptionsFromLabels, cn } from '@/lib/utils';
 
-const currencyOptions = buildOptionsFromLabels(currencyLabels)
-const paymentTermOptions = buildOptionsFromLabels(paymentTermShortLabels)
+const currencyOptions = buildOptionsFromLabels(currencyLabels);
+const paymentTermOptions = buildOptionsFromLabels(paymentTermShortLabels);
 // Only the current status and "Đã hủy" are selectable: every other transition goes through the
 // "Gửi duyệt"/"Duyệt"/"Từ chối" actions, the production order or delivery (the backend rejects a
 // PATCH that sets them: order.error.status_not_settable_directly).
@@ -46,22 +45,22 @@ function buildStatusOptions(currentStatus: OrderStatus) {
   const selectableStatuses =
     currentStatus === OrderStatus.CANCELLED
       ? [currentStatus]
-      : [currentStatus, OrderStatus.CANCELLED]
+      : [currentStatus, OrderStatus.CANCELLED];
   return buildOptionsFromLabels(
     Object.fromEntries(
-      selectableStatuses.map((status) => [status, orderStatusLabels[status]])
-    )
-  )
+      selectableStatuses.map((status) => [status, orderStatusLabels[status]]),
+    ),
+  );
 }
 
 type OrderFormSectionProps = {
-  icon?: React.ComponentType<{ className?: string }>
-  title: string
-  description?: string
-  badge?: React.ReactNode
-  children: React.ReactNode
-  className?: string
-}
+  icon?: React.ComponentType<{ className?: string }>;
+  title: string;
+  description?: string;
+  badge?: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
+};
 
 function OrderFormSection({
   icon: Icon,
@@ -72,7 +71,7 @@ function OrderFormSection({
   className,
 }: OrderFormSectionProps) {
   return (
-    <section className={cn("px-4 py-5 sm:px-6 sm:py-6", className)}>
+    <section className={cn('px-4 py-5 sm:px-6 sm:py-6', className)}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 sm:mb-5">
         <div>
           <div className="flex items-center gap-2">
@@ -84,8 +83,8 @@ function OrderFormSection({
           {description ? (
             <p
               className={cn(
-                "mt-0.5 text-xs text-muted-foreground",
-                Icon && "pl-6"
+                'mt-0.5 text-xs text-muted-foreground',
+                Icon && 'pl-6',
               )}
             >
               {description}
@@ -96,7 +95,7 @@ function OrderFormSection({
       </div>
       {children}
     </section>
-  )
+  );
 }
 
 // Bước ① của wizard Cập nhật đơn hàng. Giao diện được cấu trúc theo 4 phân vùng trực quan rõ ràng.
@@ -104,7 +103,7 @@ export const UpdateOrderInfoSection = withForm({
   defaultValues: updateOrderFormDefaultValues,
   props: {
     disabled: false,
-    orderCode: "",
+    orderCode: '',
     currentStatus: OrderStatus.DRAFT as OrderStatus,
     initialAssigneeOption: undefined as ComboboxOption | undefined,
   },
@@ -115,60 +114,60 @@ export const UpdateOrderInfoSection = withForm({
     currentStatus,
     initialAssigneeOption,
   }) {
-    const user = useGetUserOptions()
+    const user = useGetUserOptions();
 
-    const currency = useField({ form, name: "currency" }).state.value
-    const customerContactField = useField({ form, name: "customerContactId" })
-    const customerId = useField({ form, name: "customerId" }).state.value
-    const contactOptions = useCustomerContactOptions(customerId || undefined)
+    const currency = useField({ form, name: 'currency' }).state.value;
+    const customerContactField = useField({ form, name: 'customerContactId' });
+    const customerId = useField({ form, name: 'customerId' }).state.value;
+    const contactOptions = useCustomerContactOptions(customerId || undefined);
     const { data: selectedCustomer } = useQuery({
-      ...customerQueryOptions(customerId || ""),
+      ...customerQueryOptions(customerId || ''),
       enabled: !!customerId,
-    })
+    });
     const { data: rate, isFetching } = useQuery({
       ...exchangeRateQueryOptions(currency),
       enabled: currency !== Currency.VND,
-    })
+    });
 
     const appliedRef = useRef({
       currency,
-      rate: form.getFieldValue("exchangeRate"),
-    })
+      rate: form.getFieldValue('exchangeRate'),
+    });
 
     useEffect(() => {
-      if (currency === appliedRef.current.currency) return
+      if (currency === appliedRef.current.currency) return;
 
-      const current = form.getFieldValue("exchangeRate")
+      const current = form.getFieldValue('exchangeRate');
 
       // Field no longer holds what we last wrote — someone else (the order's own saved
       // rate, a manual edit) owns it now. Adopt it and stop auto-filling until the
       // currency changes again.
       if (current !== appliedRef.current.rate) {
-        appliedRef.current = { currency, rate: current }
-        return
+        appliedRef.current = { currency, rate: current };
+        return;
       }
 
       if (currency === Currency.VND) {
-        form.setFieldValue("exchangeRate", 1)
-        appliedRef.current = { currency, rate: 1 }
-        return
+        form.setFieldValue('exchangeRate', 1);
+        appliedRef.current = { currency, rate: 1 };
+        return;
       }
 
       if (current !== undefined) {
-        form.setFieldValue("exchangeRate", undefined)
-        appliedRef.current = { ...appliedRef.current, rate: undefined }
+        form.setFieldValue('exchangeRate', undefined);
+        appliedRef.current = { ...appliedRef.current, rate: undefined };
       }
 
       if (rate) {
-        form.setFieldValue("exchangeRate", rate)
-        appliedRef.current = { currency, rate }
+        form.setFieldValue('exchangeRate', rate);
+        appliedRef.current = { currency, rate };
       }
-    }, [currency, rate, form])
+    }, [currency, rate, form]);
 
     const exchangeRatePlaceholder = resolveExchangeRatePlaceholder(
       isFetching,
-      rate
-    )
+      rate,
+    );
 
     return (
       <div>
@@ -211,7 +210,7 @@ export const UpdateOrderInfoSection = withForm({
                 {(field) => {
                   const isInvalid =
                     field.state.meta.isTouched &&
-                    field.state.meta.errors.length > 0
+                    field.state.meta.errors.length > 0;
 
                   return (
                     <Field data-invalid={isInvalid}>
@@ -220,10 +219,10 @@ export const UpdateOrderInfoSection = withForm({
                       </FieldLabel>
                       <CustomerPicker
                         value={field.state.value || undefined}
-                        onValueChange={(next) => field.handleChange(next ?? "")}
+                        onValueChange={(next) => field.handleChange(next ?? '')}
                         onCustomerSelect={(customer) =>
                           customerContactField.handleChange(
-                            pickDefaultContactId(customer)
+                            pickDefaultContactId(customer),
                           )
                         }
                         onBlur={field.handleBlur}
@@ -232,7 +231,7 @@ export const UpdateOrderInfoSection = withForm({
                       />
                       <FieldError errors={field.state.meta.errors} />
                     </Field>
-                  )
+                  );
                 }}
               </form.Field>
 
@@ -242,8 +241,8 @@ export const UpdateOrderInfoSection = withForm({
                     label="Người liên hệ"
                     placeholder={
                       customerId
-                        ? "Chọn người liên hệ"
-                        : "Vui lòng chọn khách hàng trước"
+                        ? 'Chọn người liên hệ'
+                        : 'Vui lòng chọn khách hàng trước'
                     }
                     options={contactOptions.options}
                     isPending={contactOptions.isPending}
@@ -259,7 +258,7 @@ export const UpdateOrderInfoSection = withForm({
                     label="Nhân viên kinh doanh"
                     placeholder="Chọn nhân viên kinh doanh"
                     value={field.state.value || undefined}
-                    onValueChange={(next) => field.handleChange(next ?? "")}
+                    onValueChange={(next) => field.handleChange(next ?? '')}
                     onBlur={field.handleBlur}
                     isInvalid={
                       field.state.meta.isTouched &&
@@ -391,10 +390,10 @@ export const UpdateOrderInfoSection = withForm({
                           variant="ghost"
                           size="xs"
                           onClick={() => {
-                            field.handleChange(selectedCustomer.address!)
+                            field.handleChange(selectedCustomer.address!);
                             toast.success(
-                              "Đã cập nhật Địa chỉ giao hàng theo khách hàng"
-                            )
+                              'Đã cập nhật Địa chỉ giao hàng theo khách hàng',
+                            );
                           }}
                           className="h-6 gap-1 px-1.5 text-xs text-primary hover:text-primary"
                         >
@@ -454,8 +453,8 @@ export const UpdateOrderInfoSection = withForm({
                   <field.NumberField
                     label={`Tỷ giá quy đổi (${
                       currency === Currency.VND
-                        ? "so với VND"
-                        : "1 " + currency + " = ? VND"
+                        ? 'so với VND'
+                        : '1 ' + currency + ' = ? VND'
                     })`}
                     required
                     placeholder={exchangeRatePlaceholder}
@@ -510,6 +509,6 @@ export const UpdateOrderInfoSection = withForm({
           </OrderFormSection>
         </div>
       </div>
-    )
+    );
   },
-})
+});

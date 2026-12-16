@@ -1,16 +1,16 @@
-import { AltArrowLeft } from "@solar-icons/react"
+import { AltArrowLeft } from '@solar-icons/react';
 
-import { LinkButton } from "@/components/ui/button"
-import { NcrDetailActions } from "@/features/ncrs/components/layouts/NcrDetailActions"
+import { LinkButton } from '@/components/ui/button';
+import { NcrDetailActions } from '@/features/ncrs/components/layouts/NcrDetailActions';
 import {
   NcrStatusBadge,
   NcrTypeBadge,
-} from "@/features/ncrs/components/primitives/NcrBadges"
-import type { NcrDetail } from "@/lib/types/ncr.type"
+} from '@/features/ncrs/components/primitives/NcrBadges';
+import type { NcrDetail } from '@/lib/types/ncr.type';
 
 type NcrDetailHeaderProps = {
-  ncr: NcrDetail
-}
+  ncr: NcrDetail;
+};
 
 export function NcrDetailHeader({ ncr }: NcrDetailHeaderProps) {
   return (
@@ -36,5 +36,5 @@ export function NcrDetailHeader({ ncr }: NcrDetailHeaderProps) {
 
       <NcrDetailActions ncr={ncr} />
     </div>
-  )
+  );
 }

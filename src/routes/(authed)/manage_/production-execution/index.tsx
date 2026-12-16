@@ -1,22 +1,22 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute } from '@tanstack/react-router';
 
-import { PagePending } from "@/components/shared/layouts/PagePending"
-import { customersQueryOptions } from "@/features/customers/api"
+import { PagePending } from '@/components/shared/layouts/PagePending';
+import { customersQueryOptions } from '@/features/customers/api';
 import {
-  productionJobsByOperationQueryOptions,
   productionExecutionOperationsQueryOptions,
-} from "@/features/production-execution/api/options"
-import { ProductionExecutionPage } from "@/features/production-execution/pages/ProductionExecutionPage"
-import { productionExecutionSearchSchema } from "@/features/production-execution/schemas/production-execution-search.schema"
+  productionJobsByOperationQueryOptions,
+} from '@/features/production-execution/api/options';
+import { ProductionExecutionPage } from '@/features/production-execution/pages/ProductionExecutionPage';
+import { productionExecutionSearchSchema } from '@/features/production-execution/schemas/production-execution-search.schema';
 
 // No loaderDeps, same reasoning as manage_/production-jobs/index.tsx: a filter/pagination
 // navigation must not create a new route match, which would re-trigger this loader and blank
 // the outlet. Both queries are read client-side in ProductionExecutionPage via useQuery instead.
-export const Route = createFileRoute("/(authed)/manage_/production-execution/")(
+export const Route = createFileRoute('/(authed)/manage_/production-execution/')(
   {
     validateSearch: productionExecutionSearchSchema,
     loader: ({ context, location }) => {
-      const search = productionExecutionSearchSchema.parse(location.search)
+      const search = productionExecutionSearchSchema.parse(location.search);
 
       return Promise.all([
         context.queryClient.query({
@@ -26,21 +26,21 @@ export const Route = createFileRoute("/(authed)/manage_/production-execution/")(
             dueDateFrom: search.dueDateFrom,
             dueDateTo: search.dueDateTo,
           }),
-          staleTime: "static",
+          staleTime: 'static',
         }),
         // Chỉ khi URL đã mang sẵn operationId (link chia sẻ/bookmark) — lần vào đầu không có, trang
         // tự chọn thẻ đầu tiên phía client sau khi operations về (ProductionExecutionPage.tsx).
         search.operationId
           ? context.queryClient.query({
               ...productionJobsByOperationQueryOptions(search),
-              staleTime: "static",
+              staleTime: 'static',
             })
           : Promise.resolve(),
         context.queryClient.query({
           ...customersQueryOptions({ page: 1, limit: 20 }),
-          staleTime: "static",
+          staleTime: 'static',
         }),
-      ])
+      ]);
     },
     component: ProductionExecutionPage,
     // The parent route.tsx already renders the real PageTitleBar and never
@@ -48,5 +48,5 @@ export const Route = createFileRoute("/(authed)/manage_/production-execution/")(
     // LayoutPagePending's full-page header placeholder, which would stack
     // under the real one.
     pendingComponent: PagePending,
-  }
-)
+  },
+);

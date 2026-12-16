@@ -3,12 +3,12 @@ import {
   DocumentText,
   FileDownload,
   Printer,
-} from "@solar-icons/react"
-import { useMutation } from "@tanstack/react-query"
-import { Loader2 } from "lucide-react"
-import { toast } from "sonner"
-
-import { Button } from "@/components/ui/button"
+} from '@solar-icons/react';
+import { useMutation } from '@tanstack/react-query';
+import { Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,23 +16,22 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
+} from '@/components/ui/dropdown-menu';
 import {
   downloadBase64File,
   PDF_MIME_TYPE,
   printBase64Pdf,
-} from "@/lib/download-file"
-import type { PermissionCode } from "@/lib/types/permission.type"
+} from '@/lib/download-file';
+import type { PermissionCode } from '@/lib/types/permission.type';
 
 type PdfExportActionsProps = {
-  fetchPdf: () => Promise<{ base64: string; filename: string }>
-  permission: PermissionCode
+  fetchPdf: () => Promise<{ base64: string; filename: string }>;
+  permission: PermissionCode;
   /** Tên tài liệu viết thường, vd "phiếu xuất kho"; dùng cho thông báo và nhãn menu. */
-  documentName: string
+  documentName: string;
   /** Mã biểu mẫu, vd "BM 09-02"; chỉ hiện trong thông báo xuất file. */
-  formCode?: string
-}
+  formCode?: string;
+};
 
 export function PdfExportActions({
   fetchPdf,
@@ -42,33 +41,33 @@ export function PdfExportActions({
 }: PdfExportActionsProps) {
   const { mutateAsync: requestPdf, isPending: isFetchingPdf } = useMutation({
     mutationFn: fetchPdf,
-  })
+  });
 
   const handlePrint = () => {
     toast.promise(
       requestPdf().then(({ base64 }) => {
-        printBase64Pdf(base64)
+        printBase64Pdf(base64);
       }),
       {
-        loading: "Đang tải dữ liệu in...",
+        loading: 'Đang tải dữ liệu in...',
         success: `Đã mở bản in ${documentName}`,
-        error: (error) => error.message || "In thất bại",
-      }
-    )
-  }
+        error: (error) => error.message || 'In thất bại',
+      },
+    );
+  };
 
   const handleExportPdf = () => {
     toast.promise(
       requestPdf().then(({ base64, filename }) => {
-        downloadBase64File(base64, filename, PDF_MIME_TYPE)
+        downloadBase64File(base64, filename, PDF_MIME_TYPE);
       }),
       {
         loading: `Đang tạo ${documentName}...`,
-        success: `Đã xuất ${documentName}${formCode ? ` (${formCode})` : ""}`,
-        error: (error) => error.message || "Xuất file thất bại",
-      }
-    )
-  }
+        success: `Đã xuất ${documentName}${formCode ? ` (${formCode})` : ''}`,
+        error: (error) => error.message || 'Xuất file thất bại',
+      },
+    );
+  };
 
   return (
     <PermissionGate permission={permission}>
@@ -118,5 +117,5 @@ export function PdfExportActions({
         </DropdownMenuContent>
       </DropdownMenu>
     </PermissionGate>
-  )
+  );
 }

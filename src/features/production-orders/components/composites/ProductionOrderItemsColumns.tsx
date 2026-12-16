@@ -1,29 +1,27 @@
-import { Link } from "@tanstack/react-router"
-import { createColumnHelper } from "@tanstack/react-table"
-import type { appTableFeatures } from "@/lib/table-features"
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { FileText, Gallery } from "@solar-icons/react"
-import { ArrowUpRight, ChevronDown } from "lucide-react"
-import type { ReactNode } from "react"
-import prettyBytes from "pretty-bytes"
-
-import { LinkButton } from "@/components/ui/button"
-
+import { FileText, Gallery } from '@solar-icons/react';
+import { Link } from '@tanstack/react-router';
+import { createColumnHelper } from '@tanstack/react-table';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import prettyBytes from 'pretty-bytes';
+import type { ReactNode } from 'react';
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { LinkButton } from '@/components/ui/button';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover"
-import { resolveFileUrl } from "@/lib/file-url"
-import type { OrderItemRef } from "@/lib/types/order.type"
-import type { ProductionOrderDetailItem } from "@/lib/types/production-order.type"
+} from '@/components/ui/popover';
+import { resolveFileUrl } from '@/lib/file-url';
+import type { appTableFeatures } from '@/lib/table-features';
+import type { OrderItemRef } from '@/lib/types/order.type';
+import type { ProductionOrderDetailItem } from '@/lib/types/production-order.type';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const productionOrderItemsColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   ProductionOrderDetailItem
->()
+>();
 
 type BuildProductionOrderItemsColumnsArgs = {
   // Rendered by the caller (where `form` is fully typed via `withForm`) rather than taking
@@ -31,29 +29,29 @@ type BuildProductionOrderItemsColumnsArgs = {
   // concrete `useAppForm`/`withForm` instance does.
   renderQuantityCell: (
     item: ProductionOrderDetailItem,
-    index: number
-  ) => ReactNode
-}
+    index: number,
+  ) => ReactNode;
+};
 
 export function buildProductionOrderItemsColumns({
   renderQuantityCell,
 }: BuildProductionOrderItemsColumnsArgs) {
   return productionOrderItemsColumnHelper.columns([
     productionOrderItemsColumnHelper.display({
-      id: "index",
-      header: "#",
+      id: 'index',
+      header: '#',
       meta: {
-        headerClassName: "w-10 text-center",
-        cellClassName: "text-center text-muted-foreground",
+        headerClassName: 'w-10 text-center',
+        cellClassName: 'text-center text-muted-foreground',
       },
       cell: ({ row }) => row.index + 1,
     }),
     productionOrderItemsColumnHelper.display({
-      id: "product",
-      header: "Sản phẩm",
-      meta: { headerClassName: "min-w-64" },
+      id: 'product',
+      header: 'Sản phẩm',
+      meta: { headerClassName: 'min-w-64' },
       cell: ({ row }) => {
-        const { item } = row.original
+        const { item } = row.original;
 
         return (
           <div className="flex min-w-0 items-center gap-3 py-1">
@@ -68,7 +66,7 @@ export function buildProductionOrderItemsColumns({
               <Link
                 to="/manage/products/$productId"
                 params={{ productId: item.id }}
-                search={{ tab: "info" }}
+                search={{ tab: 'info' }}
                 className="block truncate font-medium text-foreground hover:text-primary hover:underline"
                 title="Nhấn để xem chi tiết sản phẩm"
               >
@@ -79,85 +77,87 @@ export function buildProductionOrderItemsColumns({
               </p>
             </div>
           </div>
-        )
+        );
       },
     }),
     productionOrderItemsColumnHelper.accessor((row) => row.item.revision, {
-      id: "revision",
-      header: "Rev",
+      id: 'revision',
+      header: 'Rev',
       meta: {
-        headerClassName: "w-16 text-center",
-        cellClassName: "text-center font-mono",
+        headerClassName: 'w-16 text-center',
+        cellClassName: 'text-center font-mono',
       },
     }),
     productionOrderItemsColumnHelper.accessor((item) => item.item.unit.name, {
-      id: "unit",
-      header: "ĐVT",
+      id: 'unit',
+      header: 'ĐVT',
       meta: {
-        headerClassName: "w-20 text-center",
-        cellClassName: "text-center text-muted-foreground",
+        headerClassName: 'w-20 text-center',
+        cellClassName: 'text-center text-muted-foreground',
       },
     }),
     productionOrderItemsColumnHelper.display({
-      id: "drawings",
-      header: "Bản vẽ",
-      meta: { headerClassName: "min-w-44" },
+      id: 'drawings',
+      header: 'Bản vẽ',
+      meta: { headerClassName: 'min-w-44' },
       cell: ({ row }) => <ProductDrawingsCell item={row.original.item} />,
     }),
-    productionOrderItemsColumnHelper.accessor("orderQty", {
-      header: "SL theo đơn hàng",
+    productionOrderItemsColumnHelper.accessor('orderQty', {
+      header: 'SL theo đơn hàng',
       meta: {
-        headerClassName: "text-right",
-        cellClassName: "text-right tabular-nums",
+        headerClassName: 'text-right',
+        cellClassName: 'text-right tabular-nums',
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
-    productionOrderItemsColumnHelper.accessor("onHandQty", {
-      header: "Tồn kho TP (Hiện có)",
+    productionOrderItemsColumnHelper.accessor('onHandQty', {
+      header: 'Tồn kho TP (Hiện có)',
       meta: {
-        headerClassName: "text-right",
-        cellClassName: "text-right font-medium text-info tabular-nums",
+        headerClassName: 'text-right',
+        cellClassName: 'text-right font-medium text-info tabular-nums',
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
-    productionOrderItemsColumnHelper.accessor("availableQty", {
-      header: "Tồn kho TP (Khả dụng)",
+    productionOrderItemsColumnHelper.accessor('availableQty', {
+      header: 'Tồn kho TP (Khả dụng)',
       meta: {
-        headerClassName: "text-right",
-        cellClassName: "text-right font-medium text-info tabular-nums",
+        headerClassName: 'text-right',
+        cellClassName: 'text-right font-medium text-info tabular-nums',
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
     productionOrderItemsColumnHelper.display({
-      id: "quantity",
-      header: "Số lượng sản xuất",
-      meta: { headerClassName: "text-right", cellClassName: "text-right" },
+      id: 'quantity',
+      header: 'Số lượng sản xuất',
+      meta: { headerClassName: 'text-right', cellClassName: 'text-right' },
       cell: ({ row }) => renderQuantityCell(row.original, row.index),
     }),
-    productionOrderItemsColumnHelper.accessor("fromStockQty", {
-      header: "Lấy từ tồn",
+    productionOrderItemsColumnHelper.accessor('fromStockQty', {
+      header: 'Lấy từ tồn',
       meta: {
-        headerClassName: "text-right",
-        cellClassName: "text-right text-muted-foreground tabular-nums",
+        headerClassName: 'text-right',
+        cellClassName: 'text-right text-muted-foreground tabular-nums',
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
-  ])
+  ]);
 }
 
 type ProductDrawingsCellProps = {
-  item: OrderItemRef
-}
+  item: OrderItemRef;
+};
 
 function ProductDrawingsCell({ item }: ProductDrawingsCellProps) {
-  const files = item.files ?? []
+  const files = item.files ?? [];
 
   if (files.length === 0) {
-    return <span className="font-mono text-xs text-muted-foreground/40">—</span>
+    return (
+      <span className="font-mono text-xs text-muted-foreground/40">—</span>
+    );
   }
 
-  const firstFile = files[0]
-  const extraCount = files.length - 1
+  const firstFile = files[0];
+  const extraCount = files.length - 1;
 
   if (files.length === 1) {
     return (
@@ -172,7 +172,7 @@ function ProductDrawingsCell({ item }: ProductDrawingsCellProps) {
         <span className="truncate">{firstFile.file.originalName}</span>
         <ArrowUpRight className="size-3 shrink-0 text-muted-foreground/60 transition-colors group-hover:text-primary" />
       </a>
-    )
+    );
   }
 
   return (
@@ -252,7 +252,7 @@ function ProductDrawingsCell({ item }: ProductDrawingsCellProps) {
             <LinkButton
               to="/manage/products/$productId"
               params={{ productId: item.id }}
-              search={{ tab: "info" }}
+              search={{ tab: 'info' }}
               className="w-full"
             >
               <span>Xem chi tiết sản phẩm</span>
@@ -262,5 +262,5 @@ function ProductDrawingsCell({ item }: ProductDrawingsCellProps) {
         </PopoverContent>
       </Popover>
     </div>
-  )
+  );
 }

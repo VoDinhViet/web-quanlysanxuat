@@ -1,8 +1,8 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { useDebounceValue } from "usehooks-ts"
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useDebounceValue } from 'usehooks-ts';
 
-import { operationOptionsQueryOptions } from "@/features/operations/api/options"
-import type { OperationType } from "@/lib/types/operation.type"
+import { operationOptionsQueryOptions } from '@/features/operations/api/options';
+import type { OperationType } from '@/lib/types/operation.type';
 
 // Server-searched options for the "add step" combobox: debounces the typed
 // term and reads operationOptionsQueryOptions (GET /api/operations/options?q=...)
@@ -11,7 +11,7 @@ import type { OperationType } from "@/lib/types/operation.type"
 // catalog type of each so a picker can show it; `onSearchChange` is the
 // debounced setter.
 export function useGetOperationOptions(type?: OperationType) {
-  const [q, setQ] = useDebounceValue("", 300)
+  const [q, setQ] = useDebounceValue('', 300);
 
   const { data, isFetching } = useQuery({
     ...operationOptionsQueryOptions(q, type),
@@ -21,16 +21,16 @@ export function useGetOperationOptions(type?: OperationType) {
         label: operation.name,
       })),
       typeByOperationId: new Map(
-        operations.map((operation) => [operation.id, operation.type])
+        operations.map((operation) => [operation.id, operation.type]),
       ),
     }),
     placeholderData: keepPreviousData,
-  })
+  });
 
   return {
     options: data?.options ?? [],
     typeByOperationId: data?.typeByOperationId,
     isFetching,
     onSearchChange: setQ,
-  }
+  };
 }

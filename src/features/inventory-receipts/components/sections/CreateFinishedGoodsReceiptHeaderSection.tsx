@@ -1,6 +1,6 @@
-import { withForm } from "@/hooks/use-app-form"
-import { getReceiptDateRange } from "@/features/inventory-receipts/constants/receipt-date"
-import { createFinishedGoodsReceiptFormDefaultValues } from "@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema"
+import { getReceiptDateRange } from '@/features/inventory-receipts/constants/receipt-date';
+import { createFinishedGoodsReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema';
+import { withForm } from '@/hooks/use-app-form';
 
 // Phần ① của form nhập kho thành phẩm — phiếu không có PO/NCC/khách/Job và không qua IQC, nên chỉ
 // cần ngày nhập, lý do và ghi chú.
@@ -8,7 +8,7 @@ export const CreateFinishedGoodsReceiptHeaderSection = withForm({
   defaultValues: createFinishedGoodsReceiptFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    const { min, max } = getReceiptDateRange()
+    const { min, max } = getReceiptDateRange();
     return (
       <div className="px-4 py-5 sm:px-5">
         <div>
@@ -57,6 +57,6 @@ export const CreateFinishedGoodsReceiptHeaderSection = withForm({
           </form.AppField>
         </div>
       </div>
-    )
+    );
   },
-})
+});

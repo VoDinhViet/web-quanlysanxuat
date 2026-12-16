@@ -1,23 +1,23 @@
-import { Bill, DangerTriangle, WalletMoney } from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType } from "react"
+import type { IconProps } from '@solar-icons/react';
+import { Bill, DangerTriangle, WalletMoney } from '@solar-icons/react';
+import type { ComponentType } from 'react';
 
-import { vndFormatter } from "@/lib/currency"
-import { cn } from "@/lib/utils"
+import { vndFormatter } from '@/lib/currency';
+import { cn } from '@/lib/utils';
 
-type SummaryTone = "info" | "success" | "warning"
+type SummaryTone = 'info' | 'success' | 'warning';
 
 const toneStyles: Record<SummaryTone, string> = {
-  info: "bg-info/10 text-info",
-  success: "bg-success/10 text-success",
-  warning: "bg-warning/15 text-warning",
-}
+  info: 'bg-info/10 text-info',
+  success: 'bg-success/10 text-success',
+  warning: 'bg-warning/15 text-warning',
+};
 
 type PurchaseOrderCloseSummaryProps = {
-  originalAmount: number
-  closedAmount: number
-  shortCount: number
-}
+  originalAmount: number;
+  closedAmount: number;
+  shortCount: number;
+};
 
 export function PurchaseOrderCloseSummary({
   originalAmount,
@@ -45,23 +45,23 @@ export function PurchaseOrderCloseSummary({
         value={`${shortCount} dòng`}
       />
     </div>
-  )
+  );
 }
 
 type SummaryTileProps = {
-  icon: ComponentType<IconProps>
-  tone: SummaryTone
-  label: string
-  value: string
-}
+  icon: ComponentType<IconProps>;
+  tone: SummaryTone;
+  label: string;
+  value: string;
+};
 
 function SummaryTile({ icon: Icon, tone, label, value }: SummaryTileProps) {
   return (
     <div className="flex items-center gap-3 rounded-lg border p-3">
       <span
         className={cn(
-          "flex size-9 shrink-0 items-center justify-center rounded-md",
-          toneStyles[tone]
+          'flex size-9 shrink-0 items-center justify-center rounded-md',
+          toneStyles[tone],
         )}
       >
         <Icon weight="Bold" className="size-5" />
@@ -73,5 +73,5 @@ function SummaryTile({ icon: Icon, tone, label, value }: SummaryTileProps) {
         </span>
       </span>
     </div>
-  )
+  );
 }

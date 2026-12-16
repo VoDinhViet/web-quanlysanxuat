@@ -1,7 +1,9 @@
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { Building, Plus } from "lucide-react"
-
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Building, Plus } from 'lucide-react';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -9,23 +11,20 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { useRoutePagination } from "@/hooks/use-route-pagination"
-import { CreateDepartmentDialog } from "@/features/departments/components/composites/CreateDepartmentDialog"
-import { departmentColumns } from "@/features/departments/components/composites/DepartmentsTableColumns"
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import type { Department } from "@/lib/types/department.type"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
+} from '@/components/ui/table';
+import { CreateDepartmentDialog } from '@/features/departments/components/composites/CreateDepartmentDialog';
+import { departmentColumns } from '@/features/departments/components/composites/DepartmentsTableColumns';
+import { useRoutePagination } from '@/hooks/use-route-pagination';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Department } from '@/lib/types/department.type';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
+import { cn } from '@/lib/utils';
 
 type DepartmentsTableProps = {
-  departments: Department[]
-  pagination: PaginationMeta
-  isPending: boolean
-}
+  departments: Department[];
+  pagination: PaginationMeta;
+  isPending: boolean;
+};
 
 export function DepartmentsTable({
   departments,
@@ -37,15 +36,15 @@ export function DepartmentsTable({
     columns: departmentColumns,
     getRowId: (department) => department.id,
     features: appTableFeatures,
-  })
+  });
 
-  const { onPageChange, onPageSizeChange } = useRoutePagination()
+  const { onPageChange, onPageSizeChange } = useRoutePagination();
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {departments.length === 0 ? (
@@ -79,7 +78,7 @@ export function DepartmentsTable({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -98,7 +97,7 @@ export function DepartmentsTable({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -118,5 +117,5 @@ export function DepartmentsTable({
         className="pt-4"
       />
     </div>
-  )
+  );
 }

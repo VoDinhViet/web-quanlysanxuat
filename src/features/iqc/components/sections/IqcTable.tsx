@@ -1,7 +1,7 @@
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { ClipboardCheck } from "lucide-react"
-
+import { flexRender, useTable } from '@tanstack/react-table';
+import { ClipboardCheck } from 'lucide-react';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
   Table,
   TableBody,
@@ -9,20 +9,19 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { useRoutePagination } from "@/hooks/use-route-pagination"
-import { iqcColumns } from "@/features/iqc/components/composites/IqcTableColumns"
-import { cn } from "@/lib/utils"
-import type { Iqc } from "@/lib/types/iqc.type"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
+} from '@/components/ui/table';
+import { iqcColumns } from '@/features/iqc/components/composites/IqcTableColumns';
+import { useRoutePagination } from '@/hooks/use-route-pagination';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Iqc } from '@/lib/types/iqc.type';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
+import { cn } from '@/lib/utils';
 
 type IqcTableProps = {
-  rows: Iqc[]
-  pagination: PaginationMeta
-  isPending: boolean
-}
+  rows: Iqc[];
+  pagination: PaginationMeta;
+  isPending: boolean;
+};
 
 // Bảng danh sách IQC — tự dựng useReactTable/flexRender thay vì qua một khung DataTable dùng
 // chung, để mỗi trang danh sách tự do tiến hoá riêng.
@@ -31,15 +30,15 @@ export function IqcTable({ rows, pagination, isPending }: IqcTableProps) {
     data: rows,
     columns: iqcColumns,
     features: appTableFeatures,
-  })
+  });
 
-  const { onPageChange, onPageSizeChange } = useRoutePagination()
+  const { onPageChange, onPageSizeChange } = useRoutePagination();
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {rows.length === 0 ? (
@@ -61,7 +60,7 @@ export function IqcTable({ rows, pagination, isPending }: IqcTableProps) {
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -80,7 +79,7 @@ export function IqcTable({ rows, pagination, isPending }: IqcTableProps) {
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -100,5 +99,5 @@ export function IqcTable({ rows, pagination, isPending }: IqcTableProps) {
         className="pt-4"
       />
     </div>
-  )
+  );
 }

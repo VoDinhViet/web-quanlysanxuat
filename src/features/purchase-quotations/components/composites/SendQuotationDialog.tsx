@@ -1,29 +1,29 @@
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
-import { SendSquare } from "@solar-icons/react"
-import type { ReactElement } from "react"
+import { SendSquare } from '@solar-icons/react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
 import {
   AlertDialog,
-  AlertDialogContent,
   AlertDialogAction,
   AlertDialogCancel,
+  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { sendPurchaseQuotation } from "@/features/purchase-quotations/api/server-functions/send-purchase-quotation.api"
-import { PurchaseQuotationStatus } from "@/lib/types/purchase-quotation.type"
-import type { PurchaseQuotationDetail } from "@/lib/types/purchase-quotation.type"
+} from '@/components/ui/alert-dialog';
+import { sendPurchaseQuotation } from '@/features/purchase-quotations/api/server-functions/send-purchase-quotation.api';
+import type { PurchaseQuotationDetail } from '@/lib/types/purchase-quotation.type';
+import { PurchaseQuotationStatus } from '@/lib/types/purchase-quotation.type';
 
 type SendQuotationDialogProps = {
-  purchaseQuotation: PurchaseQuotationDetail
-  trigger: ReactElement
-}
+  purchaseQuotation: PurchaseQuotationDetail;
+  trigger: ReactElement;
+};
 
 // DRAFT or REJECTED (resend) → PENDING_APPROVAL — the backend validates every vật tư has ≥1 NCC and every NCC has a
 // non-null unitPrice (purchase_quotation.error.item_without_supplier/missing_unit_price); this
@@ -33,10 +33,11 @@ export function SendQuotationDialog({
   purchaseQuotation,
   trigger,
 }: SendQuotationDialogProps) {
-  const [open, setOpen] = useState(false)
-  const isResend = purchaseQuotation.status === PurchaseQuotationStatus.REJECTED
-  const queryClient = useQueryClient()
-  const sendPurchaseQuotationFn = useServerFn(sendPurchaseQuotation)
+  const [open, setOpen] = useState(false);
+  const isResend =
+    purchaseQuotation.status === PurchaseQuotationStatus.REJECTED;
+  const queryClient = useQueryClient();
+  const sendPurchaseQuotationFn = useServerFn(sendPurchaseQuotation);
 
   const mutation = useMutation({
     mutationFn: () =>
@@ -44,21 +45,21 @@ export function SendQuotationDialog({
         data: { purchaseQuotationId: purchaseQuotation.id },
       }),
     onSuccess: async () => {
-      setOpen(false)
+      setOpen(false);
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["purchase-quotations"] }),
-        queryClient.invalidateQueries({ queryKey: ["purchase-ledger"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
-      ])
+        queryClient.invalidateQueries({ queryKey: ['purchase-quotations'] }),
+        queryClient.invalidateQueries({ queryKey: ['purchase-ledger'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
+      ]);
     },
-  })
+  });
 
   return (
     <AlertDialog
       open={open}
       onOpenChange={(next) => {
-        setOpen(next)
-        if (next) mutation.reset()
+        setOpen(next);
+        if (next) mutation.reset();
       }}
     >
       <AlertDialogTrigger render={trigger} />
@@ -68,7 +69,7 @@ export function SendQuotationDialog({
             <SendSquare />
           </AlertDialogMedia>
           <AlertDialogTitle>
-            {isResend ? "Gửi duyệt lại báo giá này?" : "Gửi duyệt báo giá này?"}
+            {isResend ? 'Gửi duyệt lại báo giá này?' : 'Gửi duyệt báo giá này?'}
           </AlertDialogTitle>
           <AlertDialogDescription>
             {`Báo giá ${purchaseQuotation.code} sẽ chuyển sang trạng thái "Chờ duyệt" và không sửa được nữa.`}
@@ -88,13 +89,13 @@ export function SendQuotationDialog({
             onClick={() => mutation.mutate()}
           >
             {mutation.isPending
-              ? "Đang xử lý..."
+              ? 'Đang xử lý...'
               : isResend
-                ? "Gửi duyệt lại"
-                : "Gửi duyệt"}
+                ? 'Gửi duyệt lại'
+                : 'Gửi duyệt'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

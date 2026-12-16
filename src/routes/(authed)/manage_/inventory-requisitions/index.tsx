@@ -1,12 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute } from '@tanstack/react-router';
 
-import { PagePending } from "@/components/shared/layouts/PagePending"
-import { inventoryRequisitionsQueryOptions } from "@/features/inventory-requisitions/api/options"
-import { InventoryRequisitionsPage } from "@/features/inventory-requisitions/pages/InventoryRequisitionsPage"
-import { inventoryRequisitionsSearchSchema } from "@/features/inventory-requisitions/schemas/inventory-requisitions-search.schema"
+import { PagePending } from '@/components/shared/layouts/PagePending';
+import { inventoryRequisitionsQueryOptions } from '@/features/inventory-requisitions/api/options';
+import { InventoryRequisitionsPage } from '@/features/inventory-requisitions/pages/InventoryRequisitionsPage';
+import { inventoryRequisitionsSearchSchema } from '@/features/inventory-requisitions/schemas/inventory-requisitions-search.schema';
 
 export const Route = createFileRoute(
-  "/(authed)/manage_/inventory-requisitions/"
+  '/(authed)/manage_/inventory-requisitions/',
 )({
   validateSearch: inventoryRequisitionsSearchSchema,
   // No loaderDeps: a filter/pagination navigation must not create a new route match (that would
@@ -15,9 +15,9 @@ export const Route = createFileRoute(
   loader: ({ context, location }) =>
     context.queryClient.query({
       ...inventoryRequisitionsQueryOptions(
-        inventoryRequisitionsSearchSchema.parse(location.search)
+        inventoryRequisitionsSearchSchema.parse(location.search),
       ),
-      staleTime: "static",
+      staleTime: 'static',
     }),
   component: InventoryRequisitionsPage,
   // The parent route.tsx already renders the real PageTitleBar and never
@@ -25,4 +25,4 @@ export const Route = createFileRoute(
   // LayoutPagePending's full-page header placeholder, which would stack
   // under the real one.
   pendingComponent: PagePending,
-})
+});

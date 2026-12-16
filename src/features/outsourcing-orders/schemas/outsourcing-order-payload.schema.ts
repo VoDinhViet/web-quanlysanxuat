@@ -1,9 +1,9 @@
-import { createOutsourcingOrderSchema } from "@/features/outsourcing-orders/schemas/create-outsourcing-order.schema"
+import { createOutsourcingOrderSchema } from '@/features/outsourcing-orders/schemas/create-outsourcing-order.schema';
 import {
   emptyToUndefined,
   emptyToUndefinedIsoDate,
   toIsoDate,
-} from "@/lib/zod-transforms"
+} from '@/lib/zod-transforms';
 
 // Mirrors CreateOutsourcingOrderReqDto — chained onto the form's own schema (not a hand-written
 // parallel one) so `data` inside `.handler()` is already wire-ready, same pattern as
@@ -33,5 +33,5 @@ export const outsourcingOrderPayloadSchema =
         area: item.area,
         note: emptyToUndefined(item.note),
       })),
-    })
-  )
+    }),
+  );

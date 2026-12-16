@@ -1,37 +1,37 @@
-import { useEffect, useRef, useState } from "react"
-import { revalidateLogic, useField } from "@tanstack/react-form"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { format } from "date-fns"
-import { ArrowLeft, ArrowRight, Loader2, Save } from "lucide-react"
-import { toast } from "sonner"
-import type { Key } from "react-aria-components"
+import { revalidateLogic, useField } from '@tanstack/react-form';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { format } from 'date-fns';
+import { ArrowLeft, ArrowRight, Loader2, Save } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import type { Key } from 'react-aria-components';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent } from "@/components/ui/tabs"
-import { CreateInventoryRequisitionInfoSection } from "@/features/inventory-requisitions/components/sections/CreateInventoryRequisitionInfoSection"
-import { CreateInventoryRequisitionItemsSection } from "@/features/inventory-requisitions/components/sections/CreateInventoryRequisitionItemsSection"
-import { CreateInventoryRequisitionPickerSection } from "@/features/inventory-requisitions/components/sections/CreateInventoryRequisitionPickerSection"
-import { CreateInventoryRequisitionSourceSection } from "@/features/inventory-requisitions/components/sections/CreateInventoryRequisitionSourceSection"
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { currentUserQueryOptions } from '@/features/auth/api';
+import { createInventoryRequisition } from '@/features/inventory-requisitions/api/server-functions/create-inventory-requisition.api';
+import { CreateInventoryRequisitionInfoSection } from '@/features/inventory-requisitions/components/sections/CreateInventoryRequisitionInfoSection';
+import { CreateInventoryRequisitionItemsSection } from '@/features/inventory-requisitions/components/sections/CreateInventoryRequisitionItemsSection';
+import { CreateInventoryRequisitionPickerSection } from '@/features/inventory-requisitions/components/sections/CreateInventoryRequisitionPickerSection';
+import { CreateInventoryRequisitionSourceSection } from '@/features/inventory-requisitions/components/sections/CreateInventoryRequisitionSourceSection';
+import type { CreateInventoryRequisitionWizardStep } from '@/features/inventory-requisitions/components/sections/CreateInventoryRequisitionStepsTabs';
 import {
   CreateInventoryRequisitionStepsTabs,
   createInventoryRequisitionStepItems,
-} from "@/features/inventory-requisitions/components/sections/CreateInventoryRequisitionStepsTabs"
-import { currentUserQueryOptions } from "@/features/auth/api"
-import { createInventoryRequisition } from "@/features/inventory-requisitions/api/server-functions/create-inventory-requisition.api"
+} from '@/features/inventory-requisitions/components/sections/CreateInventoryRequisitionStepsTabs';
+import type { CreateInventoryRequisitionSchema } from '@/features/inventory-requisitions/schemas/create-inventory-requisition.schema';
 import {
   createInventoryRequisitionFormDefaultValues,
   createInventoryRequisitionSchema,
-} from "@/features/inventory-requisitions/schemas/create-inventory-requisition.schema"
-import { productionJobQueryOptions } from "@/features/production-jobs/api"
-import { useAppForm } from "@/hooks/use-app-form"
-import { useAutoFocusFirstField } from "@/hooks/use-autofocus-first-field"
-import { vnZone } from "@/lib/time"
-import { InventoryRequisitionType } from "@/lib/types/inventory-requisition.type"
-import { getStepNav } from "@/lib/wizard-steps"
-import type { CreateInventoryRequisitionWizardStep } from "@/features/inventory-requisitions/components/sections/CreateInventoryRequisitionStepsTabs"
-import type { CreateInventoryRequisitionSchema } from "@/features/inventory-requisitions/schemas/create-inventory-requisition.schema"
+} from '@/features/inventory-requisitions/schemas/create-inventory-requisition.schema';
+import { productionJobQueryOptions } from '@/features/production-jobs/api';
+import { useAppForm } from '@/hooks/use-app-form';
+import { useAutoFocusFirstField } from '@/hooks/use-autofocus-first-field';
+import { vnZone } from '@/lib/time';
+import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
+import { getStepNav } from '@/lib/wizard-steps';
 
 // Vỏ wizard "Lãnh vật tư" — 1 route/form duy nhất cho cả 2 nguồn lãnh, chọn bằng radio ở bước ①
 // (CreateInventoryRequisitionSourceSection.tsx, field `type`). Không dùng useFormDraft
@@ -39,39 +39,39 @@ import type { CreateInventoryRequisitionSchema } from "@/features/inventory-requ
 // một "nháp" cục bộ song song sẽ gây nhầm lẫn, không phải giúp ích.
 export function CreateInventoryRequisitionForm() {
   const navigate = useNavigate({
-    from: "/manage/inventory-requisitions/create",
-  })
+    from: '/manage/inventory-requisitions/create',
+  });
   const search = useSearch({
-    from: "/(authed)/manage_/inventory-requisitions_/create",
-  })
-  const queryClient = useQueryClient()
-  const createInventoryRequisitionFn = useServerFn(createInventoryRequisition)
+    from: '/(authed)/manage_/inventory-requisitions_/create',
+  });
+  const queryClient = useQueryClient();
+  const createInventoryRequisitionFn = useServerFn(createInventoryRequisition);
 
   const initialType =
-    search.type ?? createInventoryRequisitionFormDefaultValues.type
+    search.type ?? createInventoryRequisitionFormDefaultValues.type;
   const initialJobId =
     search.productionJobId ??
-    createInventoryRequisitionFormDefaultValues.productionJobId
+    createInventoryRequisitionFormDefaultValues.productionJobId;
 
   // Bộ phận mặc định = bộ phận của người đang đăng nhập (hồ sơ đã được nạp sẵn ở layout
   // `(authed)`), vẫn đổi được ở ô Bộ phận.
-  const { data: currentUser } = useQuery(currentUserQueryOptions)
+  const { data: currentUser } = useQuery(currentUserQueryOptions);
 
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateInventoryRequisitionSchema) =>
       createInventoryRequisitionFn({ data: value }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: ["inventory-requisitions"],
-      })
-      toast.success("Đã tạo phiếu lãnh vật tư")
+        queryKey: ['inventory-requisitions'],
+      });
+      toast.success('Đã tạo phiếu lãnh vật tư');
       await navigate({
-        to: "/manage/inventory-requisitions",
+        to: '/manage/inventory-requisitions',
         search: { page: 1, limit: 10 },
-      })
+      });
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: {
@@ -80,7 +80,7 @@ export function CreateInventoryRequisitionForm() {
         in: vnZone,
       }),
       type: initialType,
-      departmentId: currentUser?.departmentId ?? "",
+      departmentId: currentUser?.departmentId ?? '',
       productionJobId: initialJobId,
     },
     validationLogic: revalidateLogic(),
@@ -88,81 +88,81 @@ export function CreateInventoryRequisitionForm() {
       onDynamic: createInventoryRequisitionSchema,
     },
     onSubmit: ({ value }) => create(value).catch(() => undefined),
-  })
+  });
 
   const [step, setStep] = useState<CreateInventoryRequisitionWizardStep>(
-    initialJobId ? "items" : "source"
-  )
+    initialJobId ? 'items' : 'source',
+  );
 
-  const type = useField({ form, name: "type" }).state.value
-  const isJobFlow = type === InventoryRequisitionType.PRODUCTION
-  const productionJobId = useField({ form, name: "productionJobId" }).state
-    .value
-  const items = useField({ form, name: "items" }).state.value
+  const type = useField({ form, name: 'type' }).state.value;
+  const isJobFlow = type === InventoryRequisitionType.PRODUCTION;
+  const productionJobId = useField({ form, name: 'productionJobId' }).state
+    .value;
+  const items = useField({ form, name: 'items' }).state.value;
 
   // Đổi nguồn lãnh hoặc Job thì xoá sạch dòng đã chọn — "6 số" trong snapshot mỗi dòng được tính
   // theo đúng nguồn/Job lúc chọn, giữ dòng cũ là submit số đã hỏng. Đổi sang thủ công thì xoá luôn
   // `productionJobId` để payload không mang Job cũ theo. Ref-guard để không reset ngay lần render
   // đầu.
-  const prevSourceRef = useRef({ type, productionJobId })
+  const prevSourceRef = useRef({ type, productionJobId });
   useEffect(() => {
-    const prev = prevSourceRef.current
-    prevSourceRef.current = { type, productionJobId }
-    if (prev.type === type && prev.productionJobId === productionJobId) return
-    form.setFieldValue("items", [])
+    const prev = prevSourceRef.current;
+    prevSourceRef.current = { type, productionJobId };
+    if (prev.type === type && prev.productionJobId === productionJobId) return;
+    form.setFieldValue('items', []);
     if (type !== InventoryRequisitionType.PRODUCTION) {
-      form.setFieldValue("productionJobId", "")
+      form.setFieldValue('productionJobId', '');
     }
-  }, [type, productionJobId, form])
+  }, [type, productionJobId, form]);
 
   // Backend không tự suy ra LSX từ Job — cột "PO / Lý do" ở danh sách/chi tiết đọc thẳng
   // productionOrderId nên phải tự điền ngay khi chọn Job (appliedJobIdRef bên dưới).
   const jobQuery = useQuery({
     ...productionJobQueryOptions(productionJobId),
     enabled: isJobFlow && Boolean(productionJobId),
-  })
-  const appliedJobIdRef = useRef<string | null>(null)
+  });
+  const appliedJobIdRef = useRef<string | null>(null);
   useEffect(() => {
     if (!productionJobId) {
-      appliedJobIdRef.current = null
-      form.setFieldValue("productionOrderId", "")
-      return
+      appliedJobIdRef.current = null;
+      form.setFieldValue('productionOrderId', '');
+      return;
     }
-    const job = jobQuery.data
-    if (!job || appliedJobIdRef.current === job.id) return
-    appliedJobIdRef.current = job.id
-    form.setFieldValue("productionOrderId", job.productionOrderId)
-  }, [productionJobId, jobQuery.data, form])
+    const job = jobQuery.data;
+    if (!job || appliedJobIdRef.current === job.id) return;
+    appliedJobIdRef.current = job.id;
+    form.setFieldValue('productionOrderId', job.productionOrderId);
+  }, [productionJobId, jobQuery.data, form]);
 
-  const canGoToItems = !isJobFlow || Boolean(productionJobId)
-  const canGoToInfo = items.length > 0
+  const canGoToItems = !isJobFlow || Boolean(productionJobId);
+  const canGoToInfo = items.length > 0;
 
-  const canAdvance = step === "source" ? canGoToItems : canGoToInfo
+  const canAdvance = step === 'source' ? canGoToItems : canGoToInfo;
 
   // RAC's onSelectionChange returns a `Key` (string | number); `find` narrows it back
   // without a cast.
   function handleStepChange(key: Key) {
     const nextStep = createInventoryRequisitionStepItems.find(
-      (item) => item.value === String(key)
-    )
-    if (nextStep) setStep(nextStep.value)
+      (item) => item.value === String(key),
+    );
+    if (nextStep) setStep(nextStep.value);
   }
 
   const { prevStep, prevLabel, nextStep, nextLabel } = getStepNav(
     createInventoryRequisitionStepItems,
-    step
-  )
+    step,
+  );
 
-  const formRef = useAutoFocusFirstField<HTMLFormElement>()
+  const formRef = useAutoFocusFirstField<HTMLFormElement>();
 
   return (
     <form
       ref={formRef}
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="overflow-hidden rounded-lg bg-card shadow-card"
@@ -217,7 +217,7 @@ export function CreateInventoryRequisitionForm() {
             disabled={isPending}
             onClick={() =>
               void navigate({
-                to: "/manage/inventory-requisitions",
+                to: '/manage/inventory-requisitions',
                 search: { page: 1, limit: 10 },
               })
             }
@@ -261,5 +261,5 @@ export function CreateInventoryRequisitionForm() {
         )}
       </div>
     </form>
-  )
+  );
 }

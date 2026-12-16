@@ -1,12 +1,12 @@
-import axios from "axios"
+import axios from 'axios';
 
-import { API_BASE_URL, HTTP_TIMEOUT_MS } from "@/lib/constants"
-import { decodeJwtExpiry } from "@/lib/jwt.server"
-import { getAppSession, isSessionExpired } from "@/lib/session.server"
+import { API_BASE_URL, HTTP_TIMEOUT_MS } from '@/lib/constants';
+import { decodeJwtExpiry } from '@/lib/jwt.server';
+import { getAppSession, isSessionExpired } from '@/lib/session.server';
 
 // Refresh this long before the access token actually lapses, so a token with
 // only seconds left doesn't pass the guard and then 401 on the very next call.
-const TOKEN_EXPIRY_SKEW_MS = 60_000
+const TOKEN_EXPIRY_SKEW_MS = 60_000;
 
 // Deliberately interceptor-free: the shared `http` client attaches an
 // Authorization header to every request and retries 401s by calling back into
@@ -15,31 +15,31 @@ const TOKEN_EXPIRY_SKEW_MS = 60_000
 const refreshClient = axios.create({
   baseURL: API_BASE_URL,
   timeout: HTTP_TIMEOUT_MS,
-  headers: { Accept: "application/json" },
-})
+  headers: { Accept: 'application/json' },
+});
 
 type RefreshResponse = {
-  accessToken: string
-  refreshToken: string
-}
+  accessToken: string;
+  refreshToken: string;
+};
 
 // Keyed by the refresh token being spent, NOT a single module-level promise: this module is a
 // singleton for the whole server process, so one shared promise would hand user A's refreshed
 // session to user B. A successful entry is kept for a short while — see `refreshAccessToken`.
-const inFlightRefreshes = new Map<string, Promise<RefreshResponse>>()
+const inFlightRefreshes = new Map<string, Promise<RefreshResponse>>();
 
 export function isAccessTokenExpired(tokenExpires?: number): boolean {
-  return !tokenExpires || tokenExpires - TOKEN_EXPIRY_SKEW_MS <= Date.now()
+  return !tokenExpires || tokenExpires - TOKEN_EXPIRY_SKEW_MS <= Date.now();
 }
 
 async function requestRefresh(refreshToken: string): Promise<RefreshResponse> {
   try {
     const response = await refreshClient.post<RefreshResponse>(
-      "/api/auth/refresh",
-      { refreshToken }
-    )
+      '/api/auth/refresh',
+      { refreshToken },
+    );
 
-    return response.data
+    return response.data;
   } catch (error) {
     // The session is dead and must be dropped, otherwise the guard keeps trusting the cookie and
     // the user is stuck on error pages while `/login` bounces them back. Two cases:
@@ -49,17 +49,17 @@ async function requestRefresh(refreshToken: string): Promise<RefreshResponse> {
     //   token, a parallel request or tab rotated it first — a normal race, so the healthy session
     //   stays. Network/5xx errors may be transient and also keep the session.
     if (axios.isAxiosError(error)) {
-      const status = error.response?.status
-      const staleSession = await getAppSession()
+      const status = error.response?.status;
+      const staleSession = await getAppSession();
 
       if (
         status === 403 ||
         (status === 401 && staleSession.refreshToken === refreshToken)
       ) {
-        staleSession.destroy()
+        staleSession.destroy();
       }
     }
-    throw error
+    throw error;
   }
 }
 
@@ -73,28 +73,28 @@ async function requestRefresh(refreshToken: string): Promise<RefreshResponse> {
  * there is no refresh token or the backend rejects it.
  */
 export async function refreshAccessToken(): Promise<void> {
-  const session = await getAppSession()
-  const { refreshToken } = session
+  const session = await getAppSession();
+  const { refreshToken } = session;
 
   if (!refreshToken || isSessionExpired(session)) {
-    throw new Error("Phiên đăng nhập không hợp lệ.")
+    throw new Error('Phiên đăng nhập không hợp lệ.');
   }
 
-  let refresh = inFlightRefreshes.get(refreshToken)
+  let refresh = inFlightRefreshes.get(refreshToken);
 
   if (!refresh) {
-    refresh = requestRefresh(refreshToken)
-    inFlightRefreshes.set(refreshToken, refresh)
+    refresh = requestRefresh(refreshToken);
+    inFlightRefreshes.set(refreshToken, refresh);
     void refresh.then(
       () => setTimeout(() => inFlightRefreshes.delete(refreshToken), 30_000),
-      () => inFlightRefreshes.delete(refreshToken)
-    )
+      () => inFlightRefreshes.delete(refreshToken),
+    );
   }
 
-  const refreshed = await refresh
+  const refreshed = await refresh;
 
-  session.accessToken = refreshed.accessToken
-  session.refreshToken = refreshed.refreshToken
-  session.tokenExpires = decodeJwtExpiry(refreshed.accessToken) ?? Date.now()
-  await session.save()
+  session.accessToken = refreshed.accessToken;
+  session.refreshToken = refreshed.refreshToken;
+  session.tokenExpires = decodeJwtExpiry(refreshed.accessToken) ?? Date.now();
+  await session.save();
 }

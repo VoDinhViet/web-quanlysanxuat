@@ -1,52 +1,55 @@
-import { useState } from "react"
-import { useNavigate } from "@tanstack/react-router"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Trash2 } from "lucide-react"
-import { toast } from "sonner"
-import type { ReactElement } from "react"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { Trash2 } from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
 import {
   AlertDialog,
-  AlertDialogContent,
   AlertDialogAction,
   AlertDialogCancel,
+  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { deleteItem } from "@/features/products/api/server-functions/delete-item.api"
-import type { Item } from "@/lib/types/item.type"
+} from '@/components/ui/alert-dialog';
+import { deleteItem } from '@/features/products/api/server-functions/delete-item.api';
+import type { Item } from '@/lib/types/item.type';
 
 type DeleteProductDialogProps = {
-  product: Item
-  trigger: ReactElement
-}
+  product: Item;
+  trigger: ReactElement;
+};
 
 export function DeleteProductDialog({
   product,
   trigger,
 }: DeleteProductDialogProps) {
-  const [open, setOpen] = useState(false)
-  const navigate = useNavigate()
-  const queryClient = useQueryClient()
-  const deleteItemFn = useServerFn(deleteItem)
+  const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const deleteItemFn = useServerFn(deleteItem);
 
   const mutation = useMutation({
     mutationFn: () => deleteItemFn({ data: { itemId: product.id } }),
     onSuccess: async () => {
-      setOpen(false)
-      await queryClient.invalidateQueries({ queryKey: ["items"] })
-      await navigate({ to: "/manage/products", search: { page: 1, limit: 10 } })
+      setOpen(false);
+      await queryClient.invalidateQueries({ queryKey: ['items'] });
+      await navigate({
+        to: '/manage/products',
+        search: { page: 1, limit: 10 },
+      });
     },
     onError: (error) => {
-      setOpen(false)
-      toast.error(error.message)
+      setOpen(false);
+      toast.error(error.message);
     },
-  })
+  });
 
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
@@ -70,13 +73,13 @@ export function DeleteProductDialog({
             variant="destructive"
             disabled={mutation.isPending}
             onClick={() => {
-              mutation.mutate()
+              mutation.mutate();
             }}
           >
-            {mutation.isPending ? "Đang xử lý..." : "Xác nhận"}
+            {mutation.isPending ? 'Đang xử lý...' : 'Xác nhận'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

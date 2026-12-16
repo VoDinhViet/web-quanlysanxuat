@@ -1,15 +1,15 @@
-import { Documents, FileText, Paperclip } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
-import prettyBytes from "pretty-bytes"
+import { Documents, FileText, Paperclip } from '@solar-icons/react';
+import { format, parseISO } from 'date-fns';
+import prettyBytes from 'pretty-bytes';
 
-import { OrderDetailSectionCard } from "@/features/orders/components/layouts/OrderDetailSectionCard"
-import { resolveFileUrl } from "@/lib/file-url"
-import { vnZone } from "@/lib/time"
-import type { OrderDetail } from "@/lib/types/order.type"
+import { OrderDetailSectionCard } from '@/features/orders/components/layouts/OrderDetailSectionCard';
+import { resolveFileUrl } from '@/lib/file-url';
+import { vnZone } from '@/lib/time';
+import type { OrderDetail } from '@/lib/types/order.type';
 
 type OrderDetailFilesCardProps = {
-  order: OrderDetail
-}
+  order: OrderDetail;
+};
 
 export function OrderDetailFilesCard({ order }: OrderDetailFilesCardProps) {
   return (
@@ -37,7 +37,7 @@ export function OrderDetailFilesCard({ order }: OrderDetailFilesCardProps) {
                 <span className="hidden shrink-0 text-muted-foreground sm:inline">
                   {format(
                     parseISO(orderFile.file.createdAt, { in: vnZone }),
-                    "dd/MM/yyyy"
+                    'dd/MM/yyyy',
                   )}
                 </span>
               </a>
@@ -53,5 +53,5 @@ export function OrderDetailFilesCard({ order }: OrderDetailFilesCardProps) {
         </div>
       )}
     </OrderDetailSectionCard>
-  )
+  );
 }

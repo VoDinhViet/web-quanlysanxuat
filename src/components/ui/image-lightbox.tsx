@@ -1,6 +1,3 @@
-import { useEffect, useState } from "react"
-import type { PointerEvent, ReactNode, WheelEvent } from "react"
-import { createPortal } from "react-dom"
 import {
   ExternalLink,
   RefreshCw,
@@ -9,31 +6,34 @@ import {
   X,
   ZoomIn,
   ZoomOut,
-} from "lucide-react"
+} from 'lucide-react';
+import type { PointerEvent, ReactNode, WheelEvent } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 
-import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
-const MIN_SCALE = 0.5
-const MAX_SCALE = 4
-const SCALE_STEP = 0.25
+const MIN_SCALE = 0.5;
+const MAX_SCALE = 4;
+const SCALE_STEP = 0.25;
 
-type Offset = { x: number; y: number }
+type Offset = { x: number; y: number };
 
-const origin: Offset = { x: 0, y: 0 }
+const origin: Offset = { x: 0, y: 0 };
 
 type LightboxViewerProps = {
-  src: string
-  alt: string
-  onClose: () => void
-}
+  src: string;
+  alt: string;
+  onClose: () => void;
+};
 
 type LightboxToolButtonProps = {
-  label: string
-  disabled?: boolean
-  onClick: () => void
-  children: ReactNode
-}
+  label: string;
+  disabled?: boolean;
+  onClick: () => void;
+  children: ReactNode;
+};
 
 function LightboxToolButton({
   label,
@@ -54,11 +54,11 @@ function LightboxToolButton({
     >
       {children}
     </Button>
-  )
+  );
 }
 
 function LightboxDivider() {
-  return <span aria-hidden className="mx-1 h-4 w-px bg-white/20" />
+  return <span aria-hidden className="mx-1 h-4 w-px bg-white/20" />;
 }
 
 // Zoom/rotation/pan state lives here, not in ImageLightbox itself — the dialog unmounts its
@@ -66,51 +66,53 @@ function LightboxDivider() {
 // resets for free. The image floats straight on the dark backdrop (no card): wheel or +/- zooms,
 // dragging pans, double-click toggles 100%/200%, and a floating pill holds the tools.
 function LightboxViewer({ src, alt, onClose }: LightboxViewerProps) {
-  const [scale, setScale] = useState(1)
-  const [rotation, setRotation] = useState(0)
-  const [offset, setOffset] = useState<Offset>(origin)
-  const [dragStart, setDragStart] = useState<Offset | null>(null)
+  const [scale, setScale] = useState(1);
+  const [rotation, setRotation] = useState(0);
+  const [offset, setOffset] = useState<Offset>(origin);
+  const [dragStart, setDragStart] = useState<Offset | null>(null);
 
   const zoomBy = (delta: number) =>
-    setScale((value) => Math.min(MAX_SCALE, Math.max(MIN_SCALE, value + delta)))
+    setScale((value) =>
+      Math.min(MAX_SCALE, Math.max(MIN_SCALE, value + delta)),
+    );
 
   const reset = () => {
-    setScale(1)
-    setRotation(0)
-    setOffset(origin)
-  }
+    setScale(1);
+    setRotation(0);
+    setOffset(origin);
+  };
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "+" || event.key === "=") {
-        zoomBy(SCALE_STEP)
-      } else if (event.key === "-") {
-        zoomBy(-SCALE_STEP)
-      } else if (event.key === "0") {
-        reset()
+      if (event.key === '+' || event.key === '=') {
+        zoomBy(SCALE_STEP);
+      } else if (event.key === '-') {
+        zoomBy(-SCALE_STEP);
+      } else if (event.key === '0') {
+        reset();
       }
-    }
-    document.addEventListener("keydown", handleKeyDown)
-    return () => document.removeEventListener("keydown", handleKeyDown)
-  }, [])
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const handleWheel = (event: WheelEvent<HTMLDivElement>) => {
-    zoomBy(event.deltaY < 0 ? SCALE_STEP : -SCALE_STEP)
-  }
+    zoomBy(event.deltaY < 0 ? SCALE_STEP : -SCALE_STEP);
+  };
 
   const handlePointerDown = (event: PointerEvent<HTMLImageElement>) => {
-    event.currentTarget.setPointerCapture(event.pointerId)
-    setDragStart({ x: event.clientX - offset.x, y: event.clientY - offset.y })
-  }
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setDragStart({ x: event.clientX - offset.x, y: event.clientY - offset.y });
+  };
 
   const handlePointerMove = (event: PointerEvent<HTMLImageElement>) => {
     if (dragStart) {
       setOffset({
         x: event.clientX - dragStart.x,
         y: event.clientY - dragStart.y,
-      })
+      });
     }
-  }
+  };
 
   return (
     <>
@@ -120,7 +122,7 @@ function LightboxViewer({ src, alt, onClose }: LightboxViewerProps) {
         onWheel={handleWheel}
         onClick={(event) => {
           if (event.target === event.currentTarget) {
-            onClose()
+            onClose();
           }
         }}
       >
@@ -129,10 +131,10 @@ function LightboxViewer({ src, alt, onClose }: LightboxViewerProps) {
           alt={alt}
           draggable={false}
           className={cn(
-            "max-h-[88vh] max-w-[92vw] rounded-md object-contain shadow-2xl select-none",
+            'max-h-[88vh] max-w-[92vw] rounded-md object-contain shadow-2xl select-none',
             dragStart
-              ? "cursor-grabbing"
-              : "cursor-grab transition-transform duration-150 ease-out"
+              ? 'cursor-grabbing'
+              : 'cursor-grab transition-transform duration-150 ease-out',
           )}
           style={{
             transform: `translate(${offset.x}px, ${offset.y}px) scale(${scale}) rotate(${rotation}deg)`,
@@ -142,8 +144,8 @@ function LightboxViewer({ src, alt, onClose }: LightboxViewerProps) {
           onPointerUp={() => setDragStart(null)}
           onPointerCancel={() => setDragStart(null)}
           onDoubleClick={() => {
-            setScale((value) => (value > 1 ? 1 : 2))
-            setOffset(origin)
+            setScale((value) => (value > 1 ? 1 : 2));
+            setOffset(origin);
           }}
         />
       </div>
@@ -189,21 +191,21 @@ function LightboxViewer({ src, alt, onClose }: LightboxViewerProps) {
 
         <LightboxToolButton
           label="Mở ảnh gốc trong tab mới"
-          onClick={() => window.open(src, "_blank", "noopener,noreferrer")}
+          onClick={() => window.open(src, '_blank', 'noopener,noreferrer')}
         >
           <ExternalLink className="size-4" />
         </LightboxToolButton>
       </div>
     </>
-  )
+  );
 }
 
 type ImageLightboxProps = {
-  src: string
-  alt: string
-  open: boolean
-  onOpenChange: (open: boolean) => void
-}
+  src: string;
+  alt: string;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+};
 
 // Full-screen preview for a single image (zoom/rotate/pan, no card chrome) — pure display, no upload/business logic,
 // so it lives here (like Dialog/Button) rather than duplicated per feature. Deliberately not
@@ -220,27 +222,27 @@ export function ImageLightbox({
 }: ImageLightboxProps) {
   useEffect(() => {
     if (!open) {
-      return
+      return;
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onOpenChange(false)
+      if (event.key === 'Escape') {
+        onOpenChange(false);
       }
-    }
+    };
 
-    document.addEventListener("keydown", handleKeyDown)
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = "hidden"
+    document.addEventListener('keydown', handleKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
     return () => {
-      document.removeEventListener("keydown", handleKeyDown)
-      document.body.style.overflow = previousOverflow
-    }
-  }, [open, onOpenChange])
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open, onOpenChange]);
 
   if (!open) {
-    return null
+    return null;
   }
 
   return createPortal(
@@ -263,6 +265,6 @@ export function ImageLightbox({
         <X className="size-5" />
       </Button>
     </div>,
-    document.body
-  )
+    document.body,
+  );
 }

@@ -1,12 +1,11 @@
-import { redirect } from "@tanstack/react-router"
-
-import { currentSessionQueryOptions } from "@/features/auth/api/options"
-import { hasPermission } from "@/lib/permissions"
-import { resolveInternalRedirect } from "@/lib/redirect"
-import { requiredPermissionForPath } from "@/lib/route-permissions"
-import type { CurrentSession } from "@/lib/types/login.type"
-import type { QueryClient } from "@tanstack/react-query"
-import type { MakeRouteMatchUnion } from "@tanstack/react-router"
+import type { QueryClient } from '@tanstack/react-query';
+import type { MakeRouteMatchUnion } from '@tanstack/react-router';
+import { redirect } from '@tanstack/react-router';
+import { currentSessionQueryOptions } from '@/features/auth/api/options';
+import { hasPermission } from '@/lib/permissions';
+import { resolveInternalRedirect } from '@/lib/redirect';
+import { requiredPermissionForPath } from '@/lib/route-permissions';
+import type { CurrentSession } from '@/lib/types/login.type';
 
 /**
  * The single place that decides whether a protected route may render. Called from the
@@ -20,18 +19,18 @@ import type { MakeRouteMatchUnion } from "@tanstack/react-router"
  */
 export async function requireSession(
   location: { href: string },
-  queryClient: QueryClient
+  queryClient: QueryClient,
 ): Promise<CurrentSession> {
   try {
     return await queryClient.query({
       ...currentSessionQueryOptions,
-      staleTime: "static",
-    })
+      staleTime: 'static',
+    });
   } catch {
     throw redirect({
-      to: "/login",
+      to: '/login',
       search: { redirectTo: location.href },
-    })
+    });
   }
 }
 
@@ -43,19 +42,19 @@ export async function requireSession(
  */
 export async function redirectIfAuthenticated(
   redirectTo: string | undefined,
-  queryClient: QueryClient
+  queryClient: QueryClient,
 ): Promise<void> {
   try {
     await queryClient.query({
       ...currentSessionQueryOptions,
       staleTime: 0,
       retry: false,
-    })
+    });
   } catch {
-    return
+    return;
   }
 
-  throw redirect({ href: resolveInternalRedirect(redirectTo) })
+  throw redirect({ href: resolveInternalRedirect(redirectTo) });
 }
 
 /**
@@ -67,13 +66,13 @@ export async function redirectIfAuthenticated(
  */
 export function requireRoutePermissions(
   permissions: string[],
-  matches: ReadonlyArray<MakeRouteMatchUnion>
+  matches: ReadonlyArray<MakeRouteMatchUnion>,
 ): void {
   const required = matches
     .map((match) => requiredPermissionForPath(match.fullPath))
-    .filter((code) => code !== null)
+    .filter((code) => code !== null);
 
   if (!hasPermission(permissions, required)) {
-    throw redirect({ to: "/manage" })
+    throw redirect({ to: '/manage' });
   }
 }

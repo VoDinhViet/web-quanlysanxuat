@@ -1,13 +1,13 @@
-import { format, parseISO } from "date-fns"
-import { TriangleAlert } from "lucide-react"
+import { format, parseISO } from 'date-fns';
+import { TriangleAlert } from 'lucide-react';
 
-import { vnZone } from "@/lib/time"
-import { PurchaseQuotationStatus } from "@/lib/types/purchase-quotation.type"
-import type { PurchaseQuotationDetail } from "@/lib/types/purchase-quotation.type"
+import { vnZone } from '@/lib/time';
+import type { PurchaseQuotationDetail } from '@/lib/types/purchase-quotation.type';
+import { PurchaseQuotationStatus } from '@/lib/types/purchase-quotation.type';
 
 type PurchaseQuotationRejectionNoticeProps = {
-  purchaseQuotation: PurchaseQuotationDetail
-}
+  purchaseQuotation: PurchaseQuotationDetail;
+};
 
 // Mirrors PurchaseRequestRejectionNotice.tsx. A REJECTED quotation that was edited goes back to
 // DRAFT and keeps its reason until the next send clears it, so DRAFT shows the notice too.
@@ -20,7 +20,7 @@ export function PurchaseQuotationRejectionNotice({
       purchaseQuotation.status !== PurchaseQuotationStatus.DRAFT) ||
     !purchaseQuotation.cancellationReason
   ) {
-    return null
+    return null;
   }
 
   return (
@@ -29,24 +29,24 @@ export function PurchaseQuotationRejectionNotice({
       <div className="min-w-0 space-y-1">
         <p className="text-sm font-medium text-destructive">
           {purchaseQuotation.status === PurchaseQuotationStatus.CANCELLED
-            ? "Báo giá đã bị huỷ"
+            ? 'Báo giá đã bị huỷ'
             : purchaseQuotation.status === PurchaseQuotationStatus.DRAFT
-              ? "Lần gửi duyệt trước không được duyệt"
-              : "Báo giá không được duyệt"}
+              ? 'Lần gửi duyệt trước không được duyệt'
+              : 'Báo giá không được duyệt'}
         </p>
         <p className="text-sm text-foreground">
           {purchaseQuotation.cancellationReason}
         </p>
         {purchaseQuotation.cancellerBy && purchaseQuotation.cancelledAt ? (
           <p className="text-xs text-muted-foreground">
-            {purchaseQuotation.cancellerBy.fullName} ·{" "}
+            {purchaseQuotation.cancellerBy.fullName} ·{' '}
             {format(
               parseISO(purchaseQuotation.cancelledAt, { in: vnZone }),
-              "dd/MM/yyyy HH:mm"
+              'dd/MM/yyyy HH:mm',
             )}
           </p>
         ) : null}
       </div>
     </div>
-  )
+  );
 }

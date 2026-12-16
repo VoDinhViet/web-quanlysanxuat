@@ -1,28 +1,28 @@
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
-import { CheckCircle } from "@solar-icons/react"
-import type { ReactElement } from "react"
+import { CheckCircle } from '@solar-icons/react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
 import {
   AlertDialog,
-  AlertDialogContent,
   AlertDialogAction,
   AlertDialogCancel,
+  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { approveOutboundOrder } from "@/features/outbound-orders/api/server-functions/approve-outbound-order.api"
-import type { OutboundOrderDetail } from "@/lib/types/outbound-order.type"
+} from '@/components/ui/alert-dialog';
+import { approveOutboundOrder } from '@/features/outbound-orders/api/server-functions/approve-outbound-order.api';
+import type { OutboundOrderDetail } from '@/lib/types/outbound-order.type';
 
 type OutboundOrderApproveDialogProps = {
-  order: OutboundOrderDetail
-  trigger: ReactElement
-}
+  order: OutboundOrderDetail;
+  trigger: ReactElement;
+};
 
 // PENDING_APPROVAL → PENDING_DELIVERY ("Chờ xuất kho") — director-level, cần outbound:approve. BE sinh
 // phiếu xuất kho SALES nháp; chưa trừ tồn kho, thủ kho ghi sổ phiếu đó mới trừ tồn và giao xong DO.
@@ -30,29 +30,29 @@ export function OutboundOrderApproveDialog({
   order,
   trigger,
 }: OutboundOrderApproveDialogProps) {
-  const [open, setOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const approveOutboundOrderFn = useServerFn(approveOutboundOrder)
+  const [open, setOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const approveOutboundOrderFn = useServerFn(approveOutboundOrder);
 
   const mutation = useMutation({
     mutationFn: () =>
       approveOutboundOrderFn({ data: { outboundOrderId: order.id } }),
     onSuccess: async () => {
-      setOpen(false)
+      setOpen(false);
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["outbound-orders"] }),
-        queryClient.invalidateQueries({ queryKey: ["inventory-issues"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
-      ])
+        queryClient.invalidateQueries({ queryKey: ['outbound-orders'] }),
+        queryClient.invalidateQueries({ queryKey: ['inventory-issues'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
+      ]);
     },
-  })
+  });
 
   return (
     <AlertDialog
       open={open}
       onOpenChange={(next) => {
-        setOpen(next)
-        if (next) mutation.reset()
+        setOpen(next);
+        if (next) mutation.reset();
       }}
     >
       <AlertDialogTrigger render={trigger} />
@@ -79,10 +79,10 @@ export function OutboundOrderApproveDialog({
             disabled={mutation.isPending}
             onClick={() => mutation.mutate()}
           >
-            {mutation.isPending ? "Đang xử lý..." : "Duyệt"}
+            {mutation.isPending ? 'Đang xử lý...' : 'Duyệt'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

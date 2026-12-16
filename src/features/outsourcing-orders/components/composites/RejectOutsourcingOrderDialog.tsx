@@ -1,11 +1,11 @@
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
-import { Undo2 } from "lucide-react"
-import type { ReactElement } from "react"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Undo2 } from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -14,16 +14,16 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { rejectOutsourcingOrder } from "@/features/outsourcing-orders/api/server-functions/reject-outsourcing-order.api"
-import { rejectOutsourcingOrderSchema } from "@/features/outsourcing-orders/schemas/reject-outsourcing-order.schema"
-import { useAppForm } from "@/hooks/use-app-form"
-import type { OutsourcingOrderDetail } from "@/lib/types/outsourcing-order.type"
+} from '@/components/ui/dialog';
+import { rejectOutsourcingOrder } from '@/features/outsourcing-orders/api/server-functions/reject-outsourcing-order.api';
+import { rejectOutsourcingOrderSchema } from '@/features/outsourcing-orders/schemas/reject-outsourcing-order.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import type { OutsourcingOrderDetail } from '@/lib/types/outsourcing-order.type';
 
 type RejectOutsourcingOrderDialogProps = {
-  order: OutsourcingOrderDetail
-  trigger: ReactElement
-}
+  order: OutsourcingOrderDetail;
+  trigger: ReactElement;
+};
 
 // PENDING_APPROVAL → REJECTED, reason required — người lập sửa rồi gửi duyệt lại, khác Hủy (kết thúc
 // hẳn). A Dialog (not AlertDialog) because it needs a text field.
@@ -31,7 +31,7 @@ export function RejectOutsourcingOrderDialog({
   order,
   trigger,
 }: RejectOutsourcingOrderDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -45,20 +45,20 @@ export function RejectOutsourcingOrderDialog({
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 type RejectOutsourcingOrderFormProps = {
-  order: OutsourcingOrderDetail
-  onClose: () => void
-}
+  order: OutsourcingOrderDetail;
+  onClose: () => void;
+};
 
 function RejectOutsourcingOrderForm({
   order,
   onClose,
 }: RejectOutsourcingOrderFormProps) {
-  const queryClient = useQueryClient()
-  const rejectOutsourcingOrderFn = useServerFn(rejectOutsourcingOrder)
+  const queryClient = useQueryClient();
+  const rejectOutsourcingOrderFn = useServerFn(rejectOutsourcingOrder);
 
   const mutation = useMutation({
     mutationFn: (reason: string) =>
@@ -66,35 +66,35 @@ function RejectOutsourcingOrderForm({
         data: { outsourcingOrderId: order.id, reason },
       }),
     onSuccess: async () => {
-      onClose()
+      onClose();
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["outsourcing-orders"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
-      ])
+        queryClient.invalidateQueries({ queryKey: ['outsourcing-orders'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
+      ]);
     },
     // A conflicting transition (someone else already approved / rejected it) leaves the page on a
     // stale status — refetch so the buttons match the real one while the error stays visible.
     onError: () =>
-      queryClient.invalidateQueries({ queryKey: ["outsourcing-orders"] }),
-  })
+      queryClient.invalidateQueries({ queryKey: ['outsourcing-orders'] }),
+  });
 
   const form = useAppForm({
-    defaultValues: { reason: "" },
+    defaultValues: { reason: '' },
     validationLogic: revalidateLogic(),
     validators: {
       onDynamic: rejectOutsourcingOrderSchema.pick({ reason: true }),
     },
     onSubmit: ({ value }) =>
       mutation.mutateAsync(value.reason).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
@@ -139,9 +139,9 @@ function RejectOutsourcingOrderForm({
           variant="destructive"
           disabled={mutation.isPending}
         >
-          {mutation.isPending ? "Đang xử lý..." : "Từ chối phiếu"}
+          {mutation.isPending ? 'Đang xử lý...' : 'Từ chối phiếu'}
         </Button>
       </DialogFooter>
     </form>
-  )
+  );
 }

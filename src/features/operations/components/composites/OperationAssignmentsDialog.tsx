@@ -1,20 +1,20 @@
-import { useMemo, useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
+import { Diskette, Magnifier, UsersGroupRounded } from '@solar-icons/react';
 import {
   keepPreviousData,
   useMutation,
   useQuery,
   useQueryClient,
-} from "@tanstack/react-query"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { Diskette, Magnifier, UsersGroupRounded } from "@solar-icons/react"
-import { Loader2 } from "lucide-react"
-import { useDebounceValue } from "usehooks-ts"
-import { toast } from "sonner"
-import type { ReactElement } from "react"
-
-import { Button } from "@/components/ui/button"
+} from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Loader2 } from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useMemo, useState } from 'react';
+import { toast } from 'sonner';
+import { useDebounceValue } from 'usehooks-ts';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -23,8 +23,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { Input } from "@/components/ui/input"
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
 import {
   Table,
   TableBody,
@@ -32,30 +32,29 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { operationAssignmentIdsQueryOptions } from "@/features/operations/api/options"
-import { setOperationAssignments } from "@/features/operations/api/server-functions/set-operation-assignments.api"
-import { buildAssignableUserColumns } from "@/features/operations/components/composites/AssignableUsersTableColumns"
-import { usersQueryOptions } from "@/features/users/api"
+} from '@/components/ui/table';
+import { operationAssignmentIdsQueryOptions } from '@/features/operations/api/options';
+import { setOperationAssignments } from '@/features/operations/api/server-functions/set-operation-assignments.api';
+import { buildAssignableUserColumns } from '@/features/operations/components/composites/AssignableUsersTableColumns';
+import { usersQueryOptions } from '@/features/users/api';
+import { appTableFeatures } from '@/lib/table-features';
 
 // Cỡ trang cố định cho bảng trong dialog — không có selector đổi cỡ trang (Pagination ẩn selector
 // khi bỏ qua `onPageSizeChange`).
-const PAGE_SIZE = 10
+const PAGE_SIZE = 10;
 
 type OperationAssignmentsDialogProps = {
-  operationId: string
-  operationName: string
-  trigger: ReactElement
-}
+  operationId: string;
+  operationName: string;
+  trigger: ReactElement;
+};
 
 export function OperationAssignmentsDialog({
   operationId,
   operationName,
   trigger,
 }: OperationAssignmentsDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -69,14 +68,14 @@ export function OperationAssignmentsDialog({
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 type OperationAssignmentsEditorProps = {
-  operationId: string
-  operationName: string
-  onClose: () => void
-}
+  operationId: string;
+  operationName: string;
+  onClose: () => void;
+};
 
 // Add-only picker: staff already assigned to this operation are filtered out server-side, so the
 // selection is just who to add; removing someone is the row action on the detail page's table.
@@ -85,13 +84,13 @@ function OperationAssignmentsEditor({
   operationName,
   onClose,
 }: OperationAssignmentsEditorProps) {
-  const queryClient = useQueryClient()
-  const setOperationAssignmentsFn = useServerFn(setOperationAssignments)
+  const queryClient = useQueryClient();
+  const setOperationAssignmentsFn = useServerFn(setOperationAssignments);
 
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set())
-  const [page, setPage] = useState(1)
-  const [q, setQ] = useState("")
-  const [debouncedQ] = useDebounceValue(q, 300)
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
+  const [page, setPage] = useState(1);
+  const [q, setQ] = useState('');
+  const [debouncedQ] = useDebounceValue(q, 300);
 
   // Only staff still working and not yet on this operation are listed; the selection persists
   // across pages and searches.
@@ -100,16 +99,16 @@ function OperationAssignmentsEditor({
       page,
       limit: PAGE_SIZE,
       q: debouncedQ.trim() || undefined,
-      status: "WORKING",
+      status: 'WORKING',
       excludeOperationId: operationId,
     }),
     placeholderData: keepPreviousData,
-  })
+  });
   const pageUsers = useMemo(
     () => usersQuery.data?.data ?? [],
-    [usersQuery.data]
-  )
-  const pagination = usersQuery.data?.pagination
+    [usersQuery.data],
+  );
+  const pagination = usersQuery.data?.pagination;
 
   const { mutate: save, isPending } = useMutation({
     mutationFn: async () => {
@@ -118,23 +117,23 @@ function OperationAssignmentsEditor({
       const currentIds = await queryClient.query({
         ...operationAssignmentIdsQueryOptions(operationId),
         staleTime: 0,
-      })
+      });
 
       await setOperationAssignmentsFn({
         data: {
           operationId,
           userIds: [...new Set([...currentIds, ...selectedIds])],
         },
-      })
+      });
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: ["operations", "assignments"],
-      })
-      onClose()
+        queryKey: ['operations', 'assignments'],
+      });
+      onClose();
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const columns = useMemo(
     () =>
@@ -143,35 +142,35 @@ function OperationAssignmentsEditor({
         pageUsers,
         onToggle: (userId) =>
           setSelectedIds((prev) => {
-            const next = new Set(prev)
+            const next = new Set(prev);
             if (next.has(userId)) {
-              next.delete(userId)
+              next.delete(userId);
             } else {
-              next.add(userId)
+              next.add(userId);
             }
-            return next
+            return next;
           }),
         onTogglePage: (checked) =>
           setSelectedIds((prev) => {
-            const next = new Set(prev)
+            const next = new Set(prev);
             for (const user of pageUsers) {
               if (checked) {
-                next.add(user.id)
+                next.add(user.id);
               } else {
-                next.delete(user.id)
+                next.delete(user.id);
               }
             }
-            return next
+            return next;
           }),
       }),
-    [selectedIds, pageUsers]
-  )
+    [selectedIds, pageUsers],
+  );
 
   const table = useTable({
     data: pageUsers,
     columns,
     features: appTableFeatures,
-  })
+  });
 
   return (
     <>
@@ -194,8 +193,8 @@ function OperationAssignmentsEditor({
             value={q}
             disabled={isPending}
             onChange={(event) => {
-              setQ(event.target.value)
-              setPage(1)
+              setQ(event.target.value);
+              setPage(1);
             }}
           />
           <Magnifier className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -213,7 +212,7 @@ function OperationAssignmentsEditor({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -228,15 +227,15 @@ function OperationAssignmentsEditor({
                       colSpan={columns.length}
                       title={
                         usersQuery.isPending
-                          ? "Đang tải..."
+                          ? 'Đang tải...'
                           : usersQuery.isError
                             ? usersQuery.error.message
-                            : "Không tìm thấy kết quả"
+                            : 'Không tìm thấy kết quả'
                       }
                       description={
                         usersQuery.isPending || usersQuery.isError
                           ? undefined
-                          : "Thử một từ khoá khác hoặc kiểm tra lại chính tả."
+                          : 'Thử một từ khoá khác hoặc kiểm tra lại chính tả.'
                       }
                     />
                   </TableCell>
@@ -254,7 +253,7 @@ function OperationAssignmentsEditor({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
@@ -322,5 +321,5 @@ function OperationAssignmentsEditor({
         </Button>
       </DialogFooter>
     </>
-  )
+  );
 }

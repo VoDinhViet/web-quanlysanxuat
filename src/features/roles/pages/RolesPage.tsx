@@ -1,16 +1,15 @@
-import { useQuery } from "@tanstack/react-query"
-import { Plus } from "lucide-react"
-
-import { LinkButton } from "@/components/ui/button"
-import { Surface } from "@/components/shared/layouts/Surface"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
-import { TableQueryLoading } from "@/components/shared/primitives/TableQueryLoading"
-import { RolesTable } from "@/features/roles/components/sections/RolesTable"
-import { rolesQueryOptions } from "@/features/roles/api/options"
+import { useQuery } from '@tanstack/react-query';
+import { Plus } from 'lucide-react';
+import { Surface } from '@/components/shared/layouts/Surface';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { TableQueryError } from '@/components/shared/primitives/TableQueryError';
+import { TableQueryLoading } from '@/components/shared/primitives/TableQueryLoading';
+import { LinkButton } from '@/components/ui/button';
+import { rolesQueryOptions } from '@/features/roles/api/options';
+import { RolesTable } from '@/features/roles/components/sections/RolesTable';
 
 export function RolesPage() {
-  const rolesQuery = useQuery(rolesQueryOptions())
+  const rolesQuery = useQuery(rolesQueryOptions());
 
   return (
     <div className="flex w-full flex-col gap-4 p-4 sm:p-5 lg:p-6">
@@ -39,5 +38,5 @@ export function RolesPage() {
         )}
       </Surface>
     </div>
-  )
+  );
 }

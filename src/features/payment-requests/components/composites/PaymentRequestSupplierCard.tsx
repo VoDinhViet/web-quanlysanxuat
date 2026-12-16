@@ -1,12 +1,12 @@
-import { Link } from "@tanstack/react-router"
-import { Building2 } from "lucide-react"
+import { Link } from '@tanstack/react-router';
+import { Building2 } from 'lucide-react';
 
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import type { PaymentRequestDetail } from "@/lib/types/payment-request.type"
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import type { PaymentRequestDetail } from '@/lib/types/payment-request.type';
 
 type PaymentRequestSupplierCardProps = {
-  paymentRequest: PaymentRequestDetail
-}
+  paymentRequest: PaymentRequestDetail;
+};
 
 // Sidebar card — "Nhà cung cấp". Dời ra khỏi PaymentRequestDetailHeader.tsx's meta grid (đã chật
 // 9 ô) và bổ sung mã NCC + email vốn có trên wire nhưng trước đây không hiện ở đâu. Cùng
@@ -16,7 +16,7 @@ type PaymentRequestSupplierCardProps = {
 export function PaymentRequestSupplierCard({
   paymentRequest,
 }: PaymentRequestSupplierCardProps) {
-  const { supplier } = paymentRequest
+  const { supplier } = paymentRequest;
 
   return (
     <section className="overflow-hidden rounded-lg bg-card shadow-card">
@@ -71,9 +71,9 @@ export function PaymentRequestSupplierCard({
           <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
             Email
           </p>
-          <p className="text-sm text-foreground">{supplier.email ?? "—"}</p>
+          <p className="text-sm text-foreground">{supplier.email ?? '—'}</p>
         </div>
       </div>
     </section>
-  )
+  );
 }

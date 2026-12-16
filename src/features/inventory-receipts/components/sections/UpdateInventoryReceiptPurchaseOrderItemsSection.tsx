@@ -1,9 +1,9 @@
-import { useQueries } from "@tanstack/react-query"
-import type { UseQueryResult } from "@tanstack/react-query"
-import { NumericFormat } from "react-number-format"
-
-import { Checkbox } from "@/components/ui/checkbox"
-import { Input } from "@/components/ui/input"
+import type { UseQueryResult } from '@tanstack/react-query';
+import { useQueries } from '@tanstack/react-query';
+import { NumericFormat } from 'react-number-format';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
 import {
   Table,
   TableBody,
@@ -11,38 +11,37 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { withForm } from "@/hooks/use-app-form"
-import { purchaseOrderQueryOptions } from "@/features/purchase-orders/api"
-import { updateInventoryReceiptFormDefaultValues } from "@/features/inventory-receipts/schemas/update-inventory-receipt.schema"
-import type { InventoryReceiptItemFormValue } from "@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema"
-import { vndFormatter } from "@/lib/currency"
-import type { InventoryReceiptPurchaseOrderRef } from "@/lib/types/inventory-receipt.type"
-import type { PurchaseOrderDetail } from "@/lib/types/purchase-order.type"
+} from '@/components/ui/table';
+import type { InventoryReceiptItemFormValue } from '@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema';
+import { updateInventoryReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/update-inventory-receipt.schema';
+import { purchaseOrderQueryOptions } from '@/features/purchase-orders/api';
+import { withForm } from '@/hooks/use-app-form';
+import { vndFormatter } from '@/lib/currency';
+import type { InventoryReceiptPurchaseOrderRef } from '@/lib/types/inventory-receipt.type';
+import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 
-type PurchaseOrderLine = PurchaseOrderDetail["items"][number]
+type PurchaseOrderLine = PurchaseOrderDetail['items'][number];
 type PurchaseOrderLineRow = {
-  line: PurchaseOrderLine
-  purchaseOrderCode: string
-}
+  line: PurchaseOrderLine;
+  purchaseOrderCode: string;
+};
 
 function combinePurchaseOrderLines(
-  queryResults: UseQueryResult<PurchaseOrderDetail>[]
+  queryResults: UseQueryResult<PurchaseOrderDetail>[],
 ) {
   return {
     purchaseOrderLines: queryResults.flatMap(
       (queryResult): PurchaseOrderLineRow[] => {
-        const purchaseOrder = queryResult.data
-        if (!purchaseOrder) return []
+        const purchaseOrder = queryResult.data;
+        if (!purchaseOrder) return [];
         return purchaseOrder.items.map((line) => ({
           line,
           purchaseOrderCode: purchaseOrder.code,
-        }))
-      }
+        }));
+      },
     ),
     isFetching: queryResults.some((queryResult) => queryResult.isFetching),
-  }
+  };
 }
 
 // Bản update của InventoryReceiptPurchaseOrderItemsSection.tsx — cùng lý do tách file như
@@ -57,29 +56,29 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
   render: function Render({ form, disabled, purchaseOrders }) {
     const { purchaseOrderLines, isFetching } = useQueries({
       queries: purchaseOrders.map((purchaseOrder) =>
-        purchaseOrderQueryOptions(purchaseOrder.id)
+        purchaseOrderQueryOptions(purchaseOrder.id),
       ),
       combine: combinePurchaseOrderLines,
-    })
+    });
 
     return (
       <form.Field name="items" mode="array">
         {(itemsField) => {
-          const items = itemsField.state.value
+          const items = itemsField.state.value;
 
           const findIndex = (purchaseOrderItemId: string) =>
             items.findIndex(
-              (row) => row.purchaseOrderItemId === purchaseOrderItemId
-            )
+              (row) => row.purchaseOrderItemId === purchaseOrderItemId,
+            );
 
           const toggle = (line: PurchaseOrderLine) => {
-            const index = findIndex(line.id)
+            const index = findIndex(line.id);
             if (index >= 0) {
-              itemsField.removeValue(index)
-              return
+              itemsField.removeValue(index);
+              return;
             }
 
-            const { item } = line.purchaseRequestItem
+            const { item } = line.purchaseRequestItem;
             const value: InventoryReceiptItemFormValue = {
               itemId: item.id,
               itemLabel: `${item.code} — ${item.name}`,
@@ -87,19 +86,19 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
               purchaseOrderItemId: line.id,
               quantity: line.quantity,
               unitPrice: line.unitPrice ?? undefined,
-              note: line.purchaseRequestItem.note ?? "",
-            }
-            itemsField.pushValue(value)
-          }
+              note: line.purchaseRequestItem.note ?? '',
+            };
+            itemsField.pushValue(value);
+          };
 
           const updateQuantity = (
             purchaseOrderItemId: string,
-            quantity: number | undefined
+            quantity: number | undefined,
           ) => {
-            const index = findIndex(purchaseOrderItemId)
-            if (index < 0) return
-            itemsField.replaceValue(index, { ...items[index], quantity })
-          }
+            const index = findIndex(purchaseOrderItemId);
+            if (index < 0) return;
+            itemsField.replaceValue(index, { ...items[index], quantity });
+          };
 
           return (
             <div className="px-4 py-5 sm:px-5">
@@ -134,18 +133,18 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
                             colSpan={6}
                             title={
                               isFetching
-                                ? "Đang tải dòng đơn đặt hàng NCC..."
-                                : "Đơn đặt hàng NCC không có dòng nào"
+                                ? 'Đang tải dòng đơn đặt hàng NCC...'
+                                : 'Đơn đặt hàng NCC không có dòng nào'
                             }
                           />
                         </TableCell>
                       </TableRow>
                     ) : (
                       purchaseOrderLines.map(({ line, purchaseOrderCode }) => {
-                        const index = findIndex(line.id)
-                        const isSelected = index >= 0
-                        const row = isSelected ? items[index] : null
-                        const { item } = line.purchaseRequestItem
+                        const index = findIndex(line.id);
+                        const isSelected = index >= 0;
+                        const row = isSelected ? items[index] : null;
+                        const { item } = line.purchaseRequestItem;
 
                         return (
                           <TableRow
@@ -174,7 +173,7 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
                               <NumericFormat
                                 customInput={Input}
                                 className="ml-auto h-8 w-28 text-right text-xs"
-                                value={row?.quantity ?? ""}
+                                value={row?.quantity ?? ''}
                                 disabled={!isSelected || disabled}
                                 thousandSeparator="."
                                 decimalSeparator=","
@@ -187,19 +186,19 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
                             <TableCell className="text-right tabular-nums">
                               {line.unitPrice !== null
                                 ? vndFormatter.format(line.unitPrice)
-                                : "—"}
+                                : '—'}
                             </TableCell>
                           </TableRow>
-                        )
+                        );
                       })
                     )}
                   </TableBody>
                 </Table>
               </div>
             </div>
-          )
+          );
         }}
       </form.Field>
-    )
+    );
   },
-})
+});

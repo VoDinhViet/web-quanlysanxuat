@@ -1,35 +1,35 @@
-import { useParams } from "@tanstack/react-router"
-import { useSuspenseQuery } from "@tanstack/react-query"
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useParams } from '@tanstack/react-router';
 
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { Surface } from "@/components/shared/layouts/Surface"
-import { inventoryReceiptQueryOptions } from "@/features/inventory-receipts/api/options"
-import { InventoryReceiptDetailHeader } from "@/features/inventory-receipts/components/layouts/InventoryReceiptDetailHeader"
-import { InventoryReceiptDetailItemsSection } from "@/features/inventory-receipts/components/sections/InventoryReceiptDetailItemsSection"
-import { InventoryReceiptDetailInfoCard } from "@/features/inventory-receipts/components/composites/InventoryReceiptDetailInfoCard"
-import { InventoryReceiptFilesCard } from "@/features/inventory-receipts/components/composites/InventoryReceiptFilesCard"
-import { InventoryReceiptRelatedNotesCard } from "@/features/inventory-receipts/components/composites/InventoryReceiptRelatedNotesCard"
-import { ReceiptStockKind } from "@/lib/types/inventory-receipt.type"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
+import { Surface } from '@/components/shared/layouts/Surface';
+import { inventoryReceiptQueryOptions } from '@/features/inventory-receipts/api/options';
+import { InventoryReceiptDetailInfoCard } from '@/features/inventory-receipts/components/composites/InventoryReceiptDetailInfoCard';
+import { InventoryReceiptFilesCard } from '@/features/inventory-receipts/components/composites/InventoryReceiptFilesCard';
+import { InventoryReceiptRelatedNotesCard } from '@/features/inventory-receipts/components/composites/InventoryReceiptRelatedNotesCard';
+import { InventoryReceiptDetailHeader } from '@/features/inventory-receipts/components/layouts/InventoryReceiptDetailHeader';
+import { InventoryReceiptDetailItemsSection } from '@/features/inventory-receipts/components/sections/InventoryReceiptDetailItemsSection';
+import { ReceiptStockKind } from '@/lib/types/inventory-receipt.type';
 
 export function InventoryReceiptDetailPage() {
   const { inventoryReceiptId } = useParams({
-    from: "/(authed)/manage_/inventory-receipts_/$inventoryReceiptId",
-  })
+    from: '/(authed)/manage_/inventory-receipts_/$inventoryReceiptId',
+  });
 
   const { data: inventoryReceipt } = useSuspenseQuery(
-    inventoryReceiptQueryOptions(inventoryReceiptId, ReceiptStockKind.MATERIAL)
-  )
+    inventoryReceiptQueryOptions(inventoryReceiptId, ReceiptStockKind.MATERIAL),
+  );
 
   return (
     <main className="min-h-svh bg-background text-foreground">
       <PageTitleBar
         title="Chi tiết phiếu nhập kho"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Quản lý kho" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Quản lý kho' },
           {
-            label: "Nhập kho vật tư",
-            href: "/manage/inventory-receipts",
+            label: 'Nhập kho vật tư',
+            href: '/manage/inventory-receipts',
           },
           { label: inventoryReceipt.code },
         ]}
@@ -59,5 +59,5 @@ export function InventoryReceiptDetailPage() {
         </div>
       </div>
     </main>
-  )
+  );
 }

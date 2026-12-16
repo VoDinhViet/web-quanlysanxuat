@@ -1,6 +1,6 @@
-import { queryOptions } from "@tanstack/react-query"
+import { queryOptions } from '@tanstack/react-query';
 
-import { getCurrentSession } from "@/features/auth/api/server-functions/get-current-session.api"
+import { getCurrentSession } from '@/features/auth/api/server-functions/get-current-session.api';
 
 /**
  * Session validity + userId, read from the httpOnly cookie (and proactively refreshed when the
@@ -12,6 +12,6 @@ import { getCurrentSession } from "@/features/auth/api/server-functions/get-curr
  * idle-tab expiry detection is unaffected by this cache window.
  */
 export const currentSessionQueryOptions = queryOptions({
-  queryKey: ["auth", "current-session"],
+  queryKey: ['auth', 'current-session'],
   queryFn: () => getCurrentSession(),
-})
+});

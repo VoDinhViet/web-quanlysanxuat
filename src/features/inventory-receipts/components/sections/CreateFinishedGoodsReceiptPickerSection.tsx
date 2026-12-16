@@ -1,12 +1,14 @@
-import { useCallback, useMemo, useState } from "react"
-import { useField } from "@tanstack/react-form"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { Search } from "lucide-react"
-import { useDebounceValue } from "usehooks-ts"
-
-import { Input } from "@/components/ui/input"
+import { useField } from '@tanstack/react-form';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Search } from 'lucide-react';
+import { useCallback, useMemo, useState } from 'react';
+import { useDebounceValue } from 'usehooks-ts';
+import type { PageSize } from '@/components/shared/composites/Pagination';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Table,
   TableBody,
@@ -14,29 +16,26 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Label } from "@/components/ui/label"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { inventoryProductsQueryOptions } from "@/features/inventory-products/api"
-import { buildCreateInventoryReceiptReturnPickerColumns } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptReturnPickerColumns"
-import { createFinishedGoodsReceiptFormDefaultValues } from "@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema"
-import { withForm } from "@/hooks/use-app-form"
-import { inventoryReceiptItemDefaultValue } from "@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema"
-import { cn } from "@/lib/utils"
-import type { InventoryReceiptItemFormValue } from "@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema"
-import type { InventoryReceiptPickerItem } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptReturnPickerColumns"
-import type { PageSize } from "@/components/shared/composites/Pagination"
+} from '@/components/ui/table';
+import { inventoryProductsQueryOptions } from '@/features/inventory-products/api';
+import type { InventoryReceiptPickerItem } from '@/features/inventory-receipts/components/composites/CreateInventoryReceiptReturnPickerColumns';
+import { buildCreateInventoryReceiptReturnPickerColumns } from '@/features/inventory-receipts/components/composites/CreateInventoryReceiptReturnPickerColumns';
+import { createFinishedGoodsReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema';
+import type { InventoryReceiptItemFormValue } from '@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema';
+import { inventoryReceiptItemDefaultValue } from '@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
+import { cn } from '@/lib/utils';
 
 function buildPickedFinishedGoodsItem(
-  finishedGood: InventoryReceiptPickerItem
+  finishedGood: InventoryReceiptPickerItem,
 ): InventoryReceiptItemFormValue {
   return {
     ...inventoryReceiptItemDefaultValue,
     itemId: finishedGood.id,
     itemLabel: `${finishedGood.code} — ${finishedGood.name}`,
     itemUnit: finishedGood.unit.name,
-  }
+  };
 }
 
 // Phần ② của form nhập kho thành phẩm — checkbox picker rập khuôn CreateInventoryReceiptOtherPickerSection.tsx,
@@ -45,13 +44,13 @@ export const CreateFinishedGoodsReceiptPickerSection = withForm({
   defaultValues: createFinishedGoodsReceiptFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    const [page, setPage] = useState(1)
-    const [pageSize, setPageSize] = useState<PageSize>(10)
-    const [q, setQ] = useState("")
-    const [debouncedQ] = useDebounceValue(q, 300)
+    const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState<PageSize>(10);
+    const [q, setQ] = useState('');
+    const [debouncedQ] = useDebounceValue(q, 300);
 
-    const itemsField = useField({ form, name: "items" })
-    const items = itemsField.state.value
+    const itemsField = useField({ form, name: 'items' });
+    const items = itemsField.state.value;
 
     const finishedGoodsQuery = useQuery({
       ...inventoryProductsQueryOptions({
@@ -60,38 +59,40 @@ export const CreateFinishedGoodsReceiptPickerSection = withForm({
         q: debouncedQ.trim() || undefined,
       }),
       placeholderData: keepPreviousData,
-    })
+    });
 
     const toggleRow = useCallback(
       (finishedGood: InventoryReceiptPickerItem) => {
-        const index = items.findIndex((item) => item.itemId === finishedGood.id)
+        const index = items.findIndex(
+          (item) => item.itemId === finishedGood.id,
+        );
         if (index >= 0) {
-          itemsField.removeValue(index)
+          itemsField.removeValue(index);
         } else {
-          itemsField.pushValue(buildPickedFinishedGoodsItem(finishedGood))
+          itemsField.pushValue(buildPickedFinishedGoodsItem(finishedGood));
         }
       },
-      [items, itemsField]
-    )
+      [items, itemsField],
+    );
 
     const finishedGoods = useMemo(
       () => finishedGoodsQuery.data?.data ?? [],
-      [finishedGoodsQuery.data]
-    )
-    const pagination = finishedGoodsQuery.data?.pagination
+      [finishedGoodsQuery.data],
+    );
+    const pagination = finishedGoodsQuery.data?.pagination;
     const pickedIds = useMemo(
       () => new Set(items.map((item) => item.itemId)),
-      [items]
-    )
+      [items],
+    );
     const allChecked =
       finishedGoods.length > 0 &&
-      finishedGoods.every((finishedGood) => pickedIds.has(finishedGood.id))
+      finishedGoods.every((finishedGood) => pickedIds.has(finishedGood.id));
 
     const toggleAll = useCallback(
       (checked: boolean) => {
         const pageIds = new Set(
-          finishedGoods.map((finishedGood) => finishedGood.id)
-        )
+          finishedGoods.map((finishedGood) => finishedGood.id),
+        );
         itemsField.setValue(
           checked
             ? [
@@ -100,11 +101,11 @@ export const CreateFinishedGoodsReceiptPickerSection = withForm({
                   .filter((finishedGood) => !pickedIds.has(finishedGood.id))
                   .map(buildPickedFinishedGoodsItem),
               ]
-            : items.filter((item) => !pageIds.has(item.itemId))
-        )
+            : items.filter((item) => !pageIds.has(item.itemId)),
+        );
       },
-      [finishedGoods, pickedIds, items, itemsField]
-    )
+      [finishedGoods, pickedIds, items, itemsField],
+    );
 
     const columns = useMemo(
       () =>
@@ -112,18 +113,18 @@ export const CreateFinishedGoodsReceiptPickerSection = withForm({
           pickedIds,
           disabled,
           allChecked,
-          itemHeader: "Thành phẩm",
+          itemHeader: 'Thành phẩm',
           onToggleRow: toggleRow,
           onToggleAll: toggleAll,
         }),
-      [pickedIds, disabled, allChecked, toggleRow, toggleAll]
-    )
+      [pickedIds, disabled, allChecked, toggleRow, toggleAll],
+    );
 
     const table = useTable({
       data: finishedGoods,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -156,8 +157,8 @@ export const CreateFinishedGoodsReceiptPickerSection = withForm({
               value={q}
               disabled={disabled}
               onChange={(event) => {
-                setQ(event.target.value)
-                setPage(1)
+                setQ(event.target.value);
+                setPage(1);
               }}
             />
             <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -176,7 +177,7 @@ export const CreateFinishedGoodsReceiptPickerSection = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -190,8 +191,8 @@ export const CreateFinishedGoodsReceiptPickerSection = withForm({
                       colSpan={columns.length}
                       title={
                         finishedGoodsQuery.isPending
-                          ? "Đang tải..."
-                          : "Không tìm thấy thành phẩm nào"
+                          ? 'Đang tải...'
+                          : 'Không tìm thấy thành phẩm nào'
                       }
                     />
                   </TableCell>
@@ -201,8 +202,8 @@ export const CreateFinishedGoodsReceiptPickerSection = withForm({
                   <TableRow
                     key={tableRow.original.id}
                     className={cn(
-                      "h-14 cursor-pointer bg-card hover:bg-muted/25",
-                      pickedIds.has(tableRow.original.id) && "bg-primary/5"
+                      'h-14 cursor-pointer bg-card hover:bg-muted/25',
+                      pickedIds.has(tableRow.original.id) && 'bg-primary/5',
                     )}
                   >
                     {tableRow.getVisibleCells().map((cell) => (
@@ -212,7 +213,7 @@ export const CreateFinishedGoodsReceiptPickerSection = withForm({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
@@ -230,14 +231,14 @@ export const CreateFinishedGoodsReceiptPickerSection = withForm({
             total={pagination.totalRecords}
             onPageChange={setPage}
             onPageSizeChange={(nextPageSize) => {
-              setPageSize(nextPageSize)
-              setPage(1)
+              setPageSize(nextPageSize);
+              setPage(1);
             }}
             disabled={disabled}
             className="mt-3"
           />
         )}
       </div>
-    )
+    );
   },
-})
+});

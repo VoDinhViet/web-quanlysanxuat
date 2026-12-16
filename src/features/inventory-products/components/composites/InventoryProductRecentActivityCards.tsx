@@ -1,31 +1,30 @@
-import { Link } from "@tanstack/react-router"
-import { useQuery } from "@tanstack/react-query"
-import { Bill, Checklist, ClipboardText, Delivery } from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
-import type { ComponentType, ReactNode } from "react"
+import type { IconProps } from '@solar-icons/react';
+import { Bill, Checklist, ClipboardText, Delivery } from '@solar-icons/react';
+import { useQuery } from '@tanstack/react-query';
+import { Link } from '@tanstack/react-router';
+import { format, parseISO } from 'date-fns';
+import type { ComponentType, ReactNode } from 'react';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { Skeleton } from '@/components/ui/skeleton';
+import { oqcsQueryOptions } from '@/features/oqc/api';
+import { ordersQueryOptions } from '@/features/orders/api';
+import { outboundOrdersQueryOptions } from '@/features/outbound-orders/api';
+import { productionJobsQueryOptions } from '@/features/production-jobs/api';
+import { vnZone } from '@/lib/time';
+import { IqcResult } from '@/lib/types/iqc.type';
+import { cn } from '@/lib/utils';
 
-import { Skeleton } from "@/components/ui/skeleton"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { oqcsQueryOptions } from "@/features/oqc/api"
-import { outboundOrdersQueryOptions } from "@/features/outbound-orders/api"
-import { productionJobsQueryOptions } from "@/features/production-jobs/api"
-import { ordersQueryOptions } from "@/features/orders/api"
-import { vnZone } from "@/lib/time"
-import { IqcResult } from "@/lib/types/iqc.type"
-import { cn } from "@/lib/utils"
-
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type ActivityCardShellProps = {
-  icon: ComponentType<IconProps>
-  iconClassName: string
-  label: string
-  isPending: boolean
-  isEmpty: boolean
-  code: ReactNode
-  lines: { label: string; value: string }[]
-}
+  icon: ComponentType<IconProps>;
+  iconClassName: string;
+  label: string;
+  isPending: boolean;
+  isEmpty: boolean;
+  code: ReactNode;
+  lines: { label: string; value: string }[];
+};
 
 // Shared chrome for the 4 "latest related document" mini-cards — a colored icon (no chip
 // background) so each card reads at a glance, reusing the app's existing semantic tones rather
@@ -43,7 +42,7 @@ function ActivityCardShell({
 }: ActivityCardShellProps) {
   return (
     <div className="flex gap-3 p-3">
-      <Icon className={cn("size-5 shrink-0", iconClassName)} />
+      <Icon className={cn('size-5 shrink-0', iconClassName)} />
 
       <div className="min-w-0 flex-1">
         <p className="truncate text-xs font-medium tracking-wide text-muted-foreground uppercase">
@@ -68,7 +67,7 @@ function ActivityCardShell({
                   key={line.label}
                   className="truncate text-xs text-muted-foreground"
                 >
-                  {line.label}:{" "}
+                  {line.label}:{' '}
                   <span className="text-foreground">{line.value}</span>
                 </p>
               ))}
@@ -77,10 +76,10 @@ function ActivityCardShell({
         )}
       </div>
     </div>
-  )
+  );
 }
 
-type CardProps = { itemId: string }
+type CardProps = { itemId: string };
 
 // Backend prerequisite on every card below: none of the 4 list endpoints (GET /api/oqc,
 // /api/outbound-orders, /api/production-jobs, /api/orders) accept an `itemId` filter yet — see
@@ -96,9 +95,9 @@ function QcPassActivityCard({ itemId }: CardProps) {
       limit: 10,
       itemId,
       result: IqcResult.PASS,
-    })
-  )
-  const oqc = query.data?.data[0]
+    }),
+  );
+  const oqc = query.data?.data[0];
 
   return (
     <ActivityCardShell
@@ -124,28 +123,28 @@ function QcPassActivityCard({ itemId }: CardProps) {
         oqc
           ? [
               {
-                label: "Ngày",
+                label: 'Ngày',
                 value: format(
                   parseISO(oqc.inspectionDate, { in: vnZone }),
-                  "dd/MM/yyyy"
+                  'dd/MM/yyyy',
                 ),
               },
               {
-                label: "SL PASS",
+                label: 'SL PASS',
                 value: `${quantityFormatter.format(oqc.quantity)} ${oqc.unit.name}`,
               },
             ]
           : []
       }
     />
-  )
+  );
 }
 
 function DeliveryActivityCard({ itemId }: CardProps) {
   const query = useQuery(
-    outboundOrdersQueryOptions({ page: 1, limit: 10, itemId })
-  )
-  const outboundOrder = query.data?.data[0]
+    outboundOrdersQueryOptions({ page: 1, limit: 10, itemId }),
+  );
+  const outboundOrder = query.data?.data[0];
 
   return (
     <ActivityCardShell
@@ -163,7 +162,7 @@ function DeliveryActivityCard({ itemId }: CardProps) {
             <Link
               to="/manage/outbound-orders/$outboundOrderId"
               params={{ outboundOrderId: outboundOrder.id }}
-              search={{ mode: "view" }}
+              search={{ mode: 'view' }}
               className="text-primary hover:underline"
             >
               {outboundOrder.code}
@@ -175,28 +174,28 @@ function DeliveryActivityCard({ itemId }: CardProps) {
         outboundOrder
           ? [
               {
-                label: "Ngày giao",
+                label: 'Ngày giao',
                 value: format(
                   parseISO(outboundOrder.fulfillmentDate, { in: vnZone }),
-                  "dd/MM/yyyy"
+                  'dd/MM/yyyy',
                 ),
               },
               {
-                label: "Khách hàng",
+                label: 'Khách hàng',
                 value: outboundOrder.customer.name,
               },
             ]
           : []
       }
     />
-  )
+  );
 }
 
 function ProductionJobActivityCard({ itemId }: CardProps) {
   const query = useQuery(
-    productionJobsQueryOptions({ page: 1, limit: 10, itemId })
-  )
-  const job = query.data?.data[0]
+    productionJobsQueryOptions({ page: 1, limit: 10, itemId }),
+  );
+  const job = query.data?.data[0];
 
   return (
     <ActivityCardShell
@@ -214,7 +213,7 @@ function ProductionJobActivityCard({ itemId }: CardProps) {
             <Link
               to="/manage/production-jobs/$productionJobId"
               params={{ productionJobId: job.id }}
-              search={{ tab: "info" }}
+              search={{ tab: 'info' }}
               className="text-primary hover:underline"
             >
               {job.code}
@@ -226,26 +225,26 @@ function ProductionJobActivityCard({ itemId }: CardProps) {
         job
           ? [
               {
-                label: "Ngày sản xuất",
+                label: 'Ngày sản xuất',
                 value: format(
                   parseISO(job.orderDate, { in: vnZone }),
-                  "dd/MM/yyyy"
+                  'dd/MM/yyyy',
                 ),
               },
               {
-                label: "SL LSX",
+                label: 'SL LSX',
                 value: quantityFormatter.format(job.quantity),
               },
             ]
           : []
       }
     />
-  )
+  );
 }
 
 function OrderActivityCard({ itemId }: CardProps) {
-  const query = useQuery(ordersQueryOptions({ page: 1, limit: 10, itemId }))
-  const order = query.data?.data[0]
+  const query = useQuery(ordersQueryOptions({ page: 1, limit: 10, itemId }));
+  const order = query.data?.data[0];
 
   return (
     <ActivityCardShell
@@ -274,26 +273,26 @@ function OrderActivityCard({ itemId }: CardProps) {
         order
           ? [
               {
-                label: "Khách hàng",
-                value: order.customer?.name ?? "—",
+                label: 'Khách hàng',
+                value: order.customer?.name ?? '—',
               },
               {
-                label: "Ngày đặt",
+                label: 'Ngày đặt',
                 value: format(
                   parseISO(order.orderDate, { in: vnZone }),
-                  "dd/MM/yyyy"
+                  'dd/MM/yyyy',
                 ),
               },
             ]
           : []
       }
     />
-  )
+  );
 }
 
 type InventoryProductRecentActivityCardsProps = {
-  itemId: string
-}
+  itemId: string;
+};
 
 export function InventoryProductRecentActivityCards({
   itemId,
@@ -305,5 +304,5 @@ export function InventoryProductRecentActivityCards({
       <ProductionJobActivityCard itemId={itemId} />
       <OrderActivityCard itemId={itemId} />
     </div>
-  )
+  );
 }

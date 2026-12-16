@@ -1,22 +1,22 @@
-import { CheckCircle, CloseCircle, Lock } from "@solar-icons/react"
+import { CheckCircle, CloseCircle, Lock } from '@solar-icons/react';
 
-import { useServerFn } from "@tanstack/react-start"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { Button } from "@/components/ui/button"
-import { PurchaseOrderCancelDialog } from "@/features/purchase-orders/components/composites/PurchaseOrderCancelDialog"
-import { PurchaseOrderCloseDialog } from "@/features/purchase-orders/components/composites/PurchaseOrderCloseDialog"
-import { PurchaseOrderConfirmDialog } from "@/features/purchase-orders/components/composites/PurchaseOrderConfirmDialog"
-import { PdfExportActions } from "@/components/shared/composites/PdfExportActions"
-import { exportPurchaseOrderPdf } from "@/features/purchase-orders/api/server-functions/export-purchase-order-pdf.api"
+import { useServerFn } from '@tanstack/react-start';
+import { PdfExportActions } from '@/components/shared/composites/PdfExportActions';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
+import { exportPurchaseOrderPdf } from '@/features/purchase-orders/api/server-functions/export-purchase-order-pdf.api';
+import { PurchaseOrderCancelDialog } from '@/features/purchase-orders/components/composites/PurchaseOrderCancelDialog';
+import { PurchaseOrderCloseDialog } from '@/features/purchase-orders/components/composites/PurchaseOrderCloseDialog';
+import { PurchaseOrderConfirmDialog } from '@/features/purchase-orders/components/composites/PurchaseOrderConfirmDialog';
+import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 import {
   PurchaseOrderProgress,
   PurchaseOrderStatus,
-} from "@/lib/types/purchase-order.type"
-import type { PurchaseOrderDetail } from "@/lib/types/purchase-order.type"
+} from '@/lib/types/purchase-order.type';
 
 type PurchaseOrderDetailActionsProps = {
-  purchaseOrder: PurchaseOrderDetail
-}
+  purchaseOrder: PurchaseOrderDetail;
+};
 
 // Header-level status actions. Xác nhận đặt hàng dùng `purchasing:update` (cùng quyền sửa PO);
 // Huỷ PO dùng `purchasing:approve` (khác quyền sửa — backend đòi rõ ràng), nên 2 nút đứng cạnh
@@ -24,11 +24,11 @@ type PurchaseOrderDetailActionsProps = {
 export function PurchaseOrderDetailActions({
   purchaseOrder,
 }: PurchaseOrderDetailActionsProps) {
-  const exportPurchaseOrderPdfFn = useServerFn(exportPurchaseOrderPdf)
+  const exportPurchaseOrderPdfFn = useServerFn(exportPurchaseOrderPdf);
   const isConfirmable =
     purchaseOrder.status === PurchaseOrderStatus.PENDING_CONFIRMATION &&
     purchaseOrder.expectedDate !== null &&
-    purchaseOrder.items.every((item) => item.unitPrice !== null)
+    purchaseOrder.items.every((item) => item.unitPrice !== null);
 
   return (
     <div className="flex shrink-0 flex-col items-end gap-1.5">
@@ -70,10 +70,10 @@ export function PurchaseOrderDetailActions({
                   disabled={!purchaseOrder.canClose}
                   title={
                     purchaseOrder.canClose
-                      ? "Chốt phần đã nhập, bỏ phần chưa về"
+                      ? 'Chốt phần đã nhập, bỏ phần chưa về'
                       : `Còn phiếu nhập chưa ghi sổ: ${purchaseOrder.closeBlockedBy
                           .map((receipt) => receipt.code)
-                          .join(", ")}`
+                          .join(', ')}`
                   }
                 >
                   <Lock className="size-4" />
@@ -112,5 +112,5 @@ export function PurchaseOrderDetailActions({
           </p>
         )}
     </div>
-  )
+  );
 }

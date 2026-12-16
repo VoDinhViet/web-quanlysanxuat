@@ -1,33 +1,33 @@
-import { useState } from "react"
-import { ArrowLeft, ArrowRight, CheckCircle, Box } from "@solar-icons/react"
+import { ArrowLeft, ArrowRight, Box, CheckCircle } from '@solar-icons/react';
+import { useState } from 'react';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { Tabs, TabsContent } from "@/components/ui/tabs"
-import { SuppliesPickerTable } from "@/features/products/components/composites/SuppliesPickerTable"
-import type { SupplyPickerRow } from "@/features/products/components/composites/SupplyPickerColumns"
-import { CreateSupplyDetailsTable } from "@/features/products/components/composites/CreateSupplyDetailsTable"
-import type { SupplyDraftItem } from "@/features/products/components/composites/CreateSupplyDetailsTable"
+} from '@/components/ui/dialog';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
+import type { SupplyDraftItem } from '@/features/products/components/composites/CreateSupplyDetailsTable';
+import { CreateSupplyDetailsTable } from '@/features/products/components/composites/CreateSupplyDetailsTable';
+import type { CreateSupplyWizardStep } from '@/features/products/components/composites/CreateSupplyStepsTabs';
 import {
   CreateSupplyStepsTabs,
   createSupplyStepItems,
-} from "@/features/products/components/composites/CreateSupplyStepsTabs"
-import type { CreateSupplyWizardStep } from "@/features/products/components/composites/CreateSupplyStepsTabs"
-import { getStepNav } from "@/lib/wizard-steps"
-import type { CreateSupplyItemSchema } from "@/features/products/schemas/create-bom-item.schema"
+} from '@/features/products/components/composites/CreateSupplyStepsTabs';
+import { SuppliesPickerTable } from '@/features/products/components/composites/SuppliesPickerTable';
+import type { SupplyPickerRow } from '@/features/products/components/composites/SupplyPickerColumns';
+import type { CreateSupplyItemSchema } from '@/features/products/schemas/create-bom-item.schema';
+import { getStepNav } from '@/lib/wizard-steps';
 
 type CreateSupplyDialogProps = {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  onSubmit: (values: CreateSupplyItemSchema[]) => void
-  isSaving: boolean
-}
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSubmit: (values: CreateSupplyItemSchema[]) => void;
+  isSaving: boolean;
+};
 
 // Cùng khuôn với CreateComponentItemDialog (dialog thuần, mutation gọi ở nơi render nó) — thêm vật
 // tư (SUPPLY) giờ tách 2 bước: ① chọn từ danh sách (SuppliesPickerTable), ② nhập số
@@ -46,107 +46,107 @@ export function CreateSupplyDialog({
         {/* `key` buộc remount mỗi lần dialog mở lại — reset cả bước đang đứng lẫn lựa chọn/
             số lượng/ghi chú còn dở của lượt mở trước. */}
         <CreateSupplyWizard
-          key={open ? "open" : "closed"}
+          key={open ? 'open' : 'closed'}
           onSubmit={onSubmit}
           onCancel={() => onOpenChange(false)}
           isSaving={isSaving}
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 type CreateSupplyWizardProps = {
-  onSubmit: (values: CreateSupplyItemSchema[]) => void
-  onCancel: () => void
-  isSaving: boolean
-}
+  onSubmit: (values: CreateSupplyItemSchema[]) => void;
+  onCancel: () => void;
+  isSaving: boolean;
+};
 
 function CreateSupplyWizard({
   onSubmit,
   onCancel,
   isSaving,
 }: CreateSupplyWizardProps) {
-  const [step, setStep] = useState<CreateSupplyWizardStep>("select")
+  const [step, setStep] = useState<CreateSupplyWizardStep>('select');
   // Nguồn duy nhất cho cả lựa chọn lẫn số lượng/ghi chú — bước 1 (tích/bỏ tích) và bước 2 (sửa số
   // lượng/ghi chú, hoặc bỏ chọn ngay tại dòng) đều đọc/ghi chung Map này, khoá theo itemId.
-  const [picked, setPicked] = useState<Map<string, SupplyDraftItem>>(new Map())
+  const [picked, setPicked] = useState<Map<string, SupplyDraftItem>>(new Map());
 
-  const canGoToDetails = picked.size > 0
+  const canGoToDetails = picked.size > 0;
   const canSubmit =
     picked.size > 0 &&
     Array.from(picked.values()).every(
-      (item) => item.quantity !== undefined && item.quantity > 0
-    )
+      (item) => item.quantity !== undefined && item.quantity > 0,
+    );
 
   const { prevStep, prevLabel, nextStep, nextLabel } = getStepNav(
     createSupplyStepItems,
-    step
-  )
+    step,
+  );
 
   function toggleRow(row: SupplyPickerRow) {
     setPicked((prev) => {
-      const next = new Map(prev)
+      const next = new Map(prev);
       if (next.has(row.id)) {
-        next.delete(row.id)
+        next.delete(row.id);
       } else {
-        next.set(row.id, { row, quantity: 1, note: "" })
+        next.set(row.id, { row, quantity: 1, note: '' });
       }
-      return next
-    })
+      return next;
+    });
   }
 
   function toggleAllRows(rows: SupplyPickerRow[], checked: boolean) {
     setPicked((prev) => {
-      const next = new Map(prev)
+      const next = new Map(prev);
       rows.forEach((row) => {
         if (checked) {
           if (!next.has(row.id))
-            next.set(row.id, { row, quantity: 1, note: "" })
+            next.set(row.id, { row, quantity: 1, note: '' });
         } else {
-          next.delete(row.id)
+          next.delete(row.id);
         }
-      })
-      return next
-    })
+      });
+      return next;
+    });
   }
 
   function removeRow(itemId: string) {
     setPicked((prev) => {
-      const next = new Map(prev)
-      next.delete(itemId)
-      return next
-    })
+      const next = new Map(prev);
+      next.delete(itemId);
+      return next;
+    });
   }
 
   function patchItem(
     itemId: string,
-    patch: Partial<Pick<SupplyDraftItem, "quantity" | "note">>
+    patch: Partial<Pick<SupplyDraftItem, 'quantity' | 'note'>>,
   ) {
     setPicked((prev) => {
-      const current = prev.get(itemId)
-      if (!current) return prev
-      const next = new Map(prev)
-      next.set(itemId, { ...current, ...patch })
-      return next
-    })
+      const current = prev.get(itemId);
+      if (!current) return prev;
+      const next = new Map(prev);
+      next.set(itemId, { ...current, ...patch });
+      return next;
+    });
   }
 
   function handleSubmit() {
-    if (isSaving || !canSubmit) return
+    if (isSaving || !canSubmit) return;
     onSubmit(
       Array.from(picked.values())
         .filter(
           (item): item is SupplyDraftItem & { quantity: number } =>
-            item.quantity !== undefined && item.quantity > 0
+            item.quantity !== undefined && item.quantity > 0,
         )
         .map((item) => ({
-          type: "SUPPLY",
+          type: 'SUPPLY',
           itemId: item.row.id,
           quantity: item.quantity,
           note: item.note,
-        }))
-    )
+        })),
+    );
   }
 
   return (
@@ -166,9 +166,9 @@ function CreateSupplyWizard({
         value={step}
         onValueChange={(value) => {
           const nextValue = createSupplyStepItems.find(
-            (item) => item.value === value
-          )
-          if (nextValue) setStep(nextValue.value)
+            (item) => item.value === value,
+          );
+          if (nextValue) setStep(nextValue.value);
         }}
         className="gap-0"
       >
@@ -245,10 +245,10 @@ function CreateSupplyWizard({
             onClick={handleSubmit}
           >
             <CheckCircle className="size-4" />
-            {picked.size > 0 ? `Thêm ${picked.size} vật tư` : "Thêm vật tư"}
+            {picked.size > 0 ? `Thêm ${picked.size} vật tư` : 'Thêm vật tư'}
           </Button>
         )}
       </div>
     </div>
-  )
+  );
 }

@@ -1,7 +1,11 @@
-import { useMemo } from "react"
-import { PackageSearch } from "lucide-react"
-import { createColumnHelper, flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
+import {
+  createColumnHelper,
+  flexRender,
+  useTable,
+} from '@tanstack/react-table';
+import { PackageSearch } from 'lucide-react';
+import { useMemo } from 'react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
 import {
   Table,
@@ -10,15 +14,15 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
+} from '@/components/ui/table';
+import { appTableFeatures } from '@/lib/table-features';
 import type {
   InventoryIssueDetail,
   InventoryIssueItem,
-} from "@/lib/types/inventory-issue.type"
+} from '@/lib/types/inventory-issue.type';
 
-const col = createColumnHelper<typeof appTableFeatures, InventoryIssueItem>()
-const numberFmt = new Intl.NumberFormat("vi-VN")
+const col = createColumnHelper<typeof appTableFeatures, InventoryIssueItem>();
+const numberFmt = new Intl.NumberFormat('vi-VN');
 
 // Không tách "vật tư"/"thành phẩm" theo issueType như InventoryReceiptDetailItemsSection —
 // backend không ràng buộc loại kho ↔ loại hàng trên dòng phiếu xuất (cố ý, xem
@@ -26,52 +30,52 @@ const numberFmt = new Intl.NumberFormat("vi-VN")
 // mọi issueType.
 const columns = col.columns([
   col.display({
-    id: "stt",
-    header: "STT",
+    id: 'stt',
+    header: 'STT',
     meta: {
-      headerClassName: "w-12 text-center",
-      cellClassName: "text-center text-muted-foreground",
+      headerClassName: 'w-12 text-center',
+      cellClassName: 'text-center text-muted-foreground',
     },
     cell: ({ row }) => row.index + 1,
   }),
 
-  col.accessor("item.code", {
-    header: "Mã hàng",
-    meta: { headerClassName: "min-w-28" },
+  col.accessor('item.code', {
+    header: 'Mã hàng',
+    meta: { headerClassName: 'min-w-28' },
     cell: ({ getValue }) => (
       <span className="font-mono text-xs font-medium">{getValue()}</span>
     ),
   }),
 
-  col.accessor("item.name", {
-    header: "Tên hàng",
-    meta: { headerClassName: "min-w-48" },
+  col.accessor('item.name', {
+    header: 'Tên hàng',
+    meta: { headerClassName: 'min-w-48' },
   }),
 
-  col.accessor("quantity", {
-    header: "Số lượng",
+  col.accessor('quantity', {
+    header: 'Số lượng',
     meta: {
-      headerClassName: "min-w-24 text-right",
-      cellClassName: "text-right tabular-nums font-medium",
+      headerClassName: 'min-w-24 text-right',
+      cellClassName: 'text-right tabular-nums font-medium',
     },
     cell: ({ getValue }) => numberFmt.format(getValue()),
   }),
 
-  col.accessor("unit.name", {
-    header: "ĐVT",
-    meta: { headerClassName: "min-w-20" },
+  col.accessor('unit.name', {
+    header: 'ĐVT',
+    meta: { headerClassName: 'min-w-20' },
   }),
 
-  col.accessor("note", {
-    header: "Ghi chú",
-    meta: { headerClassName: "min-w-36" },
-    cell: ({ getValue }) => getValue() ?? "—",
+  col.accessor('note', {
+    header: 'Ghi chú',
+    meta: { headerClassName: 'min-w-36' },
+    cell: ({ getValue }) => getValue() ?? '—',
   }),
-])
+]);
 
 type InventoryIssueDetailItemsSectionProps = {
-  inventoryIssue: InventoryIssueDetail
-}
+  inventoryIssue: InventoryIssueDetail;
+};
 
 export function InventoryIssueDetailItemsSection({
   inventoryIssue,
@@ -80,12 +84,12 @@ export function InventoryIssueDetailItemsSection({
     data: inventoryIssue.items,
     columns,
     features: appTableFeatures,
-  })
+  });
 
   const totalQuantity = useMemo(
     () => inventoryIssue.items.reduce((sum, item) => sum + item.quantity, 0),
-    [inventoryIssue.items]
-  )
+    [inventoryIssue.items],
+  );
 
   return (
     <div className="border-b border-border not-first:border-t">
@@ -112,7 +116,7 @@ export function InventoryIssueDetailItemsSection({
                   {!header.isPlaceholder &&
                     flexRender(
                       header.column.columnDef.header,
-                      header.getContext()
+                      header.getContext(),
                     )}
                 </TableHead>
               ))}
@@ -148,5 +152,5 @@ export function InventoryIssueDetailItemsSection({
         </div>
       )}
     </div>
-  )
+  );
 }

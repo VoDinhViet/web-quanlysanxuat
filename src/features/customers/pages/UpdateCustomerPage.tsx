@@ -1,25 +1,25 @@
-import { useParams } from "@tanstack/react-router"
-import { useSuspenseQuery } from "@tanstack/react-query"
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useParams } from '@tanstack/react-router';
 
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { UpdateCustomerForm } from "@/features/customers/components/sections/UpdateCustomerForm"
-import { customerQueryOptions } from "@/features/customers/api/options"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
+import { customerQueryOptions } from '@/features/customers/api/options';
+import { UpdateCustomerForm } from '@/features/customers/components/sections/UpdateCustomerForm';
 
 export function UpdateCustomerPage() {
   const { customerId } = useParams({
-    from: "/(authed)/manage_/customers_/$customerId/update",
-  })
+    from: '/(authed)/manage_/customers_/$customerId/update',
+  });
 
-  const { data: customer } = useSuspenseQuery(customerQueryOptions(customerId))
+  const { data: customer } = useSuspenseQuery(customerQueryOptions(customerId));
 
   return (
     <main className="min-h-svh bg-background text-foreground">
       <PageTitleBar
         title="Chỉnh sửa khách hàng"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Khách hàng", href: "/manage/customers" },
-          { label: "Chỉnh sửa khách hàng" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Khách hàng', href: '/manage/customers' },
+          { label: 'Chỉnh sửa khách hàng' },
         ]}
       />
 
@@ -27,5 +27,5 @@ export function UpdateCustomerPage() {
         <UpdateCustomerForm customer={customer} />
       </div>
     </main>
-  )
+  );
 }

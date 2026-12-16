@@ -1,22 +1,22 @@
-import { useState } from "react"
-import { useQuery } from "@tanstack/react-query"
-import { ChevronDown, X } from "lucide-react"
+import { useQuery } from '@tanstack/react-query';
+import { ChevronDown, X } from 'lucide-react';
+import { useState } from 'react';
 
-import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
-import { customerQueryOptions } from "@/features/customers/api"
-import { CustomerPickerDialog } from "@/features/orders/components/composites/CustomerPickerDialog"
-import type { Customer } from "@/lib/types/customer.type"
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
+import { customerQueryOptions } from '@/features/customers/api';
+import { CustomerPickerDialog } from '@/features/orders/components/composites/CustomerPickerDialog';
+import type { Customer } from '@/lib/types/customer.type';
 
 export type CustomerPickerProps = {
-  value: string | undefined
-  onValueChange: (value: string | undefined) => void
-  onCustomerSelect?: (customer: Customer | undefined) => void
-  onBlur?: () => void
-  isInvalid?: boolean
-  disabled?: boolean
-  onApplyAddress?: (address: string) => void
-}
+  value: string | undefined;
+  onValueChange: (value: string | undefined) => void;
+  onCustomerSelect?: (customer: Customer | undefined) => void;
+  onBlur?: () => void;
+  isInvalid?: boolean;
+  disabled?: boolean;
+  onApplyAddress?: (address: string) => void;
+};
 
 export function CustomerPicker({
   value,
@@ -26,25 +26,25 @@ export function CustomerPicker({
   isInvalid,
   disabled,
 }: CustomerPickerProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   const customerDetailQuery = useQuery({
     ...customerQueryOptions(value!),
     enabled: !!value,
-  })
+  });
 
-  const selectedCustomer = customerDetailQuery.data
+  const selectedCustomer = customerDetailQuery.data;
 
   function handleSelectCustomer(customer: Customer) {
-    onValueChange(customer.id)
-    onCustomerSelect?.(customer)
-    setOpen(false)
+    onValueChange(customer.id);
+    onCustomerSelect?.(customer);
+    setOpen(false);
   }
 
   function handleClear(e: React.MouseEvent) {
-    e.stopPropagation()
-    onValueChange(undefined)
-    onCustomerSelect?.(undefined)
+    e.stopPropagation();
+    onValueChange(undefined);
+    onCustomerSelect?.(undefined);
   }
 
   return (
@@ -110,5 +110,5 @@ export function CustomerPicker({
         onSelect={handleSelectCustomer}
       />
     </>
-  )
+  );
 }

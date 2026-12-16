@@ -1,19 +1,19 @@
-import { AddCircle, CheckCircle } from "@solar-icons/react"
+import { AddCircle, CheckCircle } from '@solar-icons/react';
 
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/tooltip';
+import { cn } from '@/lib/utils';
 
 type SpecialPermissionChipProps = {
-  label: string
-  description?: string | null
-  checked: boolean
-  disabled?: boolean
-  onCheckedChange: (checked: boolean) => void
-}
+  label: string;
+  description?: string | null;
+  checked: boolean;
+  disabled?: boolean;
+  onCheckedChange: (checked: boolean) => void;
+};
 
 /** A permission whose action isn't one of the matrix's 5 CRUD columns (`items:copy`,
  *  `items:bom-manage`, `production-execution:report`, …) — rendered as a toggle chip on its
@@ -34,11 +34,11 @@ export function SpecialPermissionChip({
       disabled={disabled}
       onClick={() => onCheckedChange(!checked)}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors select-none",
+        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors select-none',
         checked
-          ? "border-primary/30 bg-primary/10 text-primary"
-          : "border-border bg-muted/40 text-muted-foreground hover:border-border hover:text-foreground",
-        disabled && "cursor-not-allowed opacity-50"
+          ? 'border-primary/30 bg-primary/10 text-primary'
+          : 'border-border bg-muted/40 text-muted-foreground hover:border-border hover:text-foreground',
+        disabled && 'cursor-not-allowed opacity-50',
       )}
     >
       {checked ? (
@@ -48,10 +48,10 @@ export function SpecialPermissionChip({
       )}
       {label}
     </button>
-  )
+  );
 
   if (!description) {
-    return chip
+    return chip;
   }
 
   return (
@@ -59,5 +59,5 @@ export function SpecialPermissionChip({
       <TooltipTrigger render={chip} />
       <TooltipContent>{description}</TooltipContent>
     </Tooltip>
-  )
+  );
 }

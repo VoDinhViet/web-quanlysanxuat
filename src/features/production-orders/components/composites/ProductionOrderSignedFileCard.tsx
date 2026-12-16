@@ -1,9 +1,6 @@
-import { format, parseISO } from "date-fns"
-import { useState } from "react"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useServerFn } from "@tanstack/react-start"
-import prettyBytes from "pretty-bytes"
-import { ErrorCode, useDropzone } from "react-dropzone"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { format, parseISO } from 'date-fns';
 import {
   Download,
   ExternalLink,
@@ -14,63 +11,65 @@ import {
   RefreshCw,
   Trash2,
   UploadCloud,
-} from "lucide-react"
-import { toast } from "sonner"
-
-import { Button } from "@/components/ui/button"
-import { FileUploadProgress } from "@/components/shared/composites/FileUploadProgress"
+} from 'lucide-react';
+import prettyBytes from 'pretty-bytes';
+import { useState } from 'react';
+import type { FileRejection } from 'react-dropzone';
+import { ErrorCode, useDropzone } from 'react-dropzone';
+import { toast } from 'sonner';
+import { FileUploadProgress } from '@/components/shared/composites/FileUploadProgress';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { updateProductionOrderSignedFile } from "@/features/production-orders/api/server-functions/update-production-order-signed-file.api"
-import { resolveFileUrl } from "@/lib/file-url"
-import { vnZone } from "@/lib/time"
+} from '@/components/ui/tooltip';
+import { updateProductionOrderSignedFile } from '@/features/production-orders/api/server-functions/update-production-order-signed-file.api';
+import { useFileUploads } from '@/hooks/use-file-uploads';
+import { resolveFileUrl } from '@/lib/file-url';
+import { vnZone } from '@/lib/time';
 import {
   MAX_DOCUMENT_SIZE_BYTES,
   MAX_DOCUMENT_SIZE_MB,
   UploadType,
-} from "@/lib/types/file.type"
-import { useFileUploads } from "@/hooks/use-file-uploads"
-import { cn } from "@/lib/utils"
-import type { ProductionOrderDetail } from "@/lib/types/production-order.type"
-import type { FileRejection } from "react-dropzone"
+} from '@/lib/types/file.type';
+import type { ProductionOrderDetail } from '@/lib/types/production-order.type';
+import { cn } from '@/lib/utils';
 
 const ACCEPTED_SIGNED_FILE_TYPES = {
-  "application/pdf": [".pdf"],
-  "image/png": [".png"],
-  "image/jpeg": [".jpg", ".jpeg"],
-  "image/webp": [".webp"],
-}
+  'application/pdf': ['.pdf'],
+  'image/png': ['.png'],
+  'image/jpeg': ['.jpg', '.jpeg'],
+  'image/webp': ['.webp'],
+};
 
-const SIGNED_FILE_FORMAT_LABELS = ["PDF", "PNG", "JPG", "WEBP"]
+const SIGNED_FILE_FORMAT_LABELS = ['PDF', 'PNG', 'JPG', 'WEBP'];
 
 function resolveDropRejectionMessage(rejections: FileRejection[]): string {
-  const firstError = rejections.at(0)?.errors.at(0)
+  const firstError = rejections.at(0)?.errors.at(0);
   switch (firstError?.code) {
     case ErrorCode.FileInvalidType:
-      return "Định dạng tệp không được hỗ trợ. Vui lòng chọn file PDF hoặc ảnh (PNG, JPG, WEBP)."
+      return 'Định dạng tệp không được hỗ trợ. Vui lòng chọn file PDF hoặc ảnh (PNG, JPG, WEBP).';
     case ErrorCode.FileTooLarge:
-      return `Kích thước tệp vượt quá giới hạn cho phép (tối đa ${MAX_DOCUMENT_SIZE_MB}MB).`
+      return `Kích thước tệp vượt quá giới hạn cho phép (tối đa ${MAX_DOCUMENT_SIZE_MB}MB).`;
     case ErrorCode.TooManyFiles:
-      return "Chỉ được tải lên 1 tệp LSX đã ký."
+      return 'Chỉ được tải lên 1 tệp LSX đã ký.';
     default:
-      return firstError?.message || "Không thể tải tệp lên. Vui lòng thử lại."
+      return firstError?.message || 'Không thể tải tệp lên. Vui lòng thử lại.';
   }
 }
 
 type ProductionOrderSignedFileCardProps = {
-  production: ProductionOrderDetail
-}
+  production: ProductionOrderDetail;
+};
 
 export function ProductionOrderSignedFileCard({
   production,
 }: ProductionOrderSignedFileCardProps) {
-  const queryClient = useQueryClient()
-  const updateSignedFileFn = useServerFn(updateProductionOrderSignedFile)
-  const [isDeleting, setIsDeleting] = useState(false)
+  const queryClient = useQueryClient();
+  const updateSignedFileFn = useServerFn(updateProductionOrderSignedFile);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const { mutate: linkSignedFile, isPending: isLinking } = useMutation({
     mutationFn: (signedFileId: string) =>
@@ -78,9 +77,9 @@ export function ProductionOrderSignedFileCard({
         data: { productionOrderId: production.id, signedFileId },
       }),
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ["production-orders"] }),
+      queryClient.invalidateQueries({ queryKey: ['production-orders'] }),
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const {
     uploads,
@@ -89,9 +88,9 @@ export function ProductionOrderSignedFileCard({
     retry,
     cancel,
   } = useFileUploads(UploadType.PRODUCTION_ORDER_SIGNED_DOCUMENT, ([file]) =>
-    linkSignedFile(file.id)
-  )
-  const isUploading = isSending || isLinking
+    linkSignedFile(file.id),
+  );
+  const isUploading = isSending || isLinking;
 
   const { mutateAsync: removeSignedFile, isPending: isRemoving } = useMutation({
     mutationFn: async () => {
@@ -100,20 +99,20 @@ export function ProductionOrderSignedFileCard({
           productionOrderId: production.id,
           signedFileId: null,
         },
-      })
+      });
     },
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["production-orders"] })
-      toast.success("Đã gỡ file LSX đã ký")
-      setIsDeleting(false)
+      await queryClient.invalidateQueries({ queryKey: ['production-orders'] });
+      toast.success('Đã gỡ file LSX đã ký');
+      setIsDeleting(false);
     },
     onError: (error) => {
-      toast.error(error.message)
-      setIsDeleting(false)
+      toast.error(error.message);
+      setIsDeleting(false);
     },
-  })
+  });
 
-  const isBusy = isUploading || isRemoving || isDeleting
+  const isBusy = isUploading || isRemoving || isDeleting;
 
   const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
     accept: ACCEPTED_SIGNED_FILE_TYPES,
@@ -123,14 +122,14 @@ export function ProductionOrderSignedFileCard({
     noClick: Boolean(production.signedFile), // If file exists, click on dropzone doesn't trigger; user uses buttons
     onDropAccepted: (files) => upload(files),
     onDropRejected: (rejections) => {
-      toast.error(resolveDropRejectionMessage(rejections))
+      toast.error(resolveDropRejectionMessage(rejections));
     },
-  })
+  });
 
-  const signedFile = production.signedFile
+  const signedFile = production.signedFile;
   const isPdf =
-    signedFile?.mimetype === "application/pdf" ||
-    signedFile?.originalName.toLowerCase().endsWith(".pdf")
+    signedFile?.mimetype === 'application/pdf' ||
+    signedFile?.originalName.toLowerCase().endsWith('.pdf');
 
   return (
     <section className="overflow-hidden rounded-lg bg-card shadow-card">
@@ -163,10 +162,10 @@ export function ProductionOrderSignedFileCard({
             <div className="flex min-w-0 items-center gap-3">
               <div
                 className={cn(
-                  "flex size-10 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-semibold",
+                  'flex size-10 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-semibold',
                   isPdf
-                    ? "bg-rose-500/10 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400"
-                    : "bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400"
+                    ? 'bg-rose-500/10 text-rose-600 dark:bg-rose-500/20 dark:text-rose-400'
+                    : 'bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400',
                 )}
               >
                 {isPdf ? (
@@ -187,10 +186,10 @@ export function ProductionOrderSignedFileCard({
                   <span>{prettyBytes(signedFile.size)}</span>
                   <span>•</span>
                   <span>
-                    Đã tải lên{" "}
+                    Đã tải lên{' '}
                     {format(
                       parseISO(signedFile.createdAt, { in: vnZone }),
-                      "dd/MM/yyyy HH:mm"
+                      'dd/MM/yyyy HH:mm',
                     )}
                   </span>
                 </div>
@@ -207,7 +206,7 @@ export function ProductionOrderSignedFileCard({
                       size="sm"
                       className="h-8 gap-1.5 text-xs"
                       onClick={() =>
-                        window.open(resolveFileUrl(signedFile.url), "_blank")
+                        window.open(resolveFileUrl(signedFile.url), '_blank')
                       }
                     >
                       <ExternalLink className="size-3.5" />
@@ -279,11 +278,11 @@ export function ProductionOrderSignedFileCard({
                         onClick={() => {
                           if (
                             window.confirm(
-                              "Bạn có chắc chắn muốn gỡ bỏ file LSX đã ký này?"
+                              'Bạn có chắc chắn muốn gỡ bỏ file LSX đã ký này?',
                             )
                           ) {
-                            setIsDeleting(true)
-                            void removeSignedFile()
+                            setIsDeleting(true);
+                            void removeSignedFile();
                           }
                         }}
                       >
@@ -316,9 +315,9 @@ export function ProductionOrderSignedFileCard({
             <div
               {...getRootProps()}
               className={cn(
-                "group flex cursor-pointer flex-col items-center gap-3 rounded-lg border border-dashed border-border bg-muted/20 px-4 py-5 text-center transition-colors hover:border-border hover:bg-muted sm:flex-row sm:text-left",
-                isDragActive && "border-primary bg-primary/5",
-                isBusy && "pointer-events-none opacity-60"
+                'group flex cursor-pointer flex-col items-center gap-3 rounded-lg border border-dashed border-border bg-muted/20 px-4 py-5 text-center transition-colors hover:border-border hover:bg-muted sm:flex-row sm:text-left',
+                isDragActive && 'border-primary bg-primary/5',
+                isBusy && 'pointer-events-none opacity-60',
               )}
             >
               <input {...getInputProps()} />
@@ -332,10 +331,10 @@ export function ProductionOrderSignedFileCard({
               <div className="min-w-0 flex-1 space-y-1.5">
                 <p className="text-sm font-medium text-foreground">
                   {isUploading
-                    ? "Đang tải lên và lưu file..."
+                    ? 'Đang tải lên và lưu file...'
                     : isDragActive
-                      ? "Thả tệp vào đây..."
-                      : "Kéo thả bản scan hoặc PDF LSX đã ký vào đây"}
+                      ? 'Thả tệp vào đây...'
+                      : 'Kéo thả bản scan hoặc PDF LSX đã ký vào đây'}
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs text-muted-foreground sm:justify-start">
                   {SIGNED_FILE_FORMAT_LABELS.map((format) => (
@@ -371,5 +370,5 @@ export function ProductionOrderSignedFileCard({
         />
       </div>
     </section>
-  )
+  );
 }

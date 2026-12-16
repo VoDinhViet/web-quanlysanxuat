@@ -1,4 +1,4 @@
-import { z } from "zod"
+import { z } from 'zod';
 
 // Search schema for the payment-requests list page.
 // Field names follow the same conventions as purchase-orders-search.schema.ts.
@@ -13,7 +13,7 @@ export const paymentRequestsSearchSchema = z.object({
   poCode: z.string().trim().min(1).optional().catch(undefined),
   // Status filter
   status: z
-    .enum(["DRAFT", "PENDING", "REJECTED", "PAID", "CANCELLED"])
+    .enum(['DRAFT', 'PENDING', 'REJECTED', 'PAID', 'CANCELLED'])
     .optional()
     .catch(undefined),
   // Urgency filter: true = gấp, false = bình thường
@@ -21,8 +21,8 @@ export const paymentRequestsSearchSchema = z.object({
   // Date range (ISO yyyy-MM-dd) — matches the "Từ ngày / Đến ngày" DateRangePicker pair
   startDate: z.iso.date().optional().catch(undefined),
   endDate: z.iso.date().optional().catch(undefined),
-})
+});
 
 export type PaymentRequestsSearchSchema = z.infer<
   typeof paymentRequestsSearchSchema
->
+>;

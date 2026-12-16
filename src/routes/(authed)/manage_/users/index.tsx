@@ -1,11 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute } from '@tanstack/react-router';
 
-import { PagePending } from "@/components/shared/layouts/PagePending"
-import { UsersPage } from "@/features/users/pages/UsersPage"
-import { usersSearchSchema } from "@/features/users/schemas/users-search.schema"
-import { usersQueryOptions } from "@/features/users/api/options"
+import { PagePending } from '@/components/shared/layouts/PagePending';
+import { usersQueryOptions } from '@/features/users/api/options';
+import { UsersPage } from '@/features/users/pages/UsersPage';
+import { usersSearchSchema } from '@/features/users/schemas/users-search.schema';
 
-export const Route = createFileRoute("/(authed)/manage_/users/")({
+export const Route = createFileRoute('/(authed)/manage_/users/')({
   validateSearch: usersSearchSchema,
   // No loaderDeps: a filter/pagination navigation must not create a new route
   // match (that would re-trigger this loader and blank the outlet). The list
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/(authed)/manage_/users/")({
   loader: ({ context, location }) =>
     context.queryClient.query({
       ...usersQueryOptions(usersSearchSchema.parse(location.search)),
-      staleTime: "static",
+      staleTime: 'static',
     }),
   component: UsersPage,
   // The parent route.tsx already renders the real PageTitleBar and never
@@ -26,4 +26,4 @@ export const Route = createFileRoute("/(authed)/manage_/users/")({
   // LayoutPagePending's full-page header placeholder, which would stack
   // under the real one.
   pendingComponent: PagePending,
-})
+});

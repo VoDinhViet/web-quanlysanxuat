@@ -1,15 +1,15 @@
-import { queryOptions } from "@tanstack/react-query"
+import { queryOptions } from '@tanstack/react-query';
 
-import { getProductionExecutionJobOperations } from "@/features/production-execution/api/server-functions/get-production-execution-job-operations.api"
+import { getProductionExecutionJobOperations } from '@/features/production-execution/api/server-functions/get-production-execution-job-operations.api';
 
 export const productionExecutionJobOperationsQueryOptions = (
   productionJobId: string,
-  operationId: string
+  operationId: string,
 ) =>
   queryOptions({
     queryKey: [
-      "production-execution",
-      "job-operations",
+      'production-execution',
+      'job-operations',
       productionJobId,
       operationId,
     ],
@@ -17,4 +17,4 @@ export const productionExecutionJobOperationsQueryOptions = (
       getProductionExecutionJobOperations({
         data: { productionJobId, operationId },
       }),
-  })
+  });

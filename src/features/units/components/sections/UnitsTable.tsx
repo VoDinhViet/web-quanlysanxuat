@@ -1,8 +1,11 @@
-import { useState } from "react"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { AddCircle, Ruler } from "@solar-icons/react"
-
+import { AddCircle, Ruler } from '@solar-icons/react';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { useState } from 'react';
+import type { PageSize } from '@/components/shared/composites/Pagination';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -10,48 +13,44 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import type { PageSize } from "@/components/shared/composites/Pagination"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { CreateUnitDialog } from "@/features/units/components/composites/CreateUnitDialog"
-import { unitColumns } from "@/features/units/components/composites/UnitsTableColumns"
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import type { Unit } from "@/lib/types/unit.type"
+} from '@/components/ui/table';
+import { CreateUnitDialog } from '@/features/units/components/composites/CreateUnitDialog';
+import { unitColumns } from '@/features/units/components/composites/UnitsTableColumns';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Unit } from '@/lib/types/unit.type';
+import { cn } from '@/lib/utils';
 
 type UnitsTableProps = {
-  units: Unit[]
-  isPending: boolean
-}
+  units: Unit[];
+  isPending: boolean;
+};
 
 // Bảng danh sách đơn vị tính — không phân trang, vì GET /units trả cả danh mục (không quá vài chục
 // dòng) chứ không phải offset/limit như các danh sách khác.
 export function UnitsTable({ units, isPending }: UnitsTableProps) {
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState<PageSize>(10)
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState<PageSize>(10);
 
   // Clamp so deleting the last row of the last page (or a narrower filter) doesn't strand the
   // user on an empty page.
-  const lastPage = Math.max(1, Math.ceil(units.length / pageSize))
-  const currentPage = Math.min(page, lastPage)
+  const lastPage = Math.max(1, Math.ceil(units.length / pageSize));
+  const currentPage = Math.min(page, lastPage);
   const pageUnits = units.slice(
     (currentPage - 1) * pageSize,
-    currentPage * pageSize
-  )
+    currentPage * pageSize,
+  );
 
   const table = useTable({
     data: pageUnits,
     columns: unitColumns,
     features: appTableFeatures,
-  })
+  });
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 transition-opacity",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 transition-opacity',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {units.length === 0 ? (
@@ -87,7 +86,7 @@ export function UnitsTable({ units, isPending }: UnitsTableProps) {
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -106,7 +105,7 @@ export function UnitsTable({ units, isPending }: UnitsTableProps) {
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -124,13 +123,13 @@ export function UnitsTable({ units, isPending }: UnitsTableProps) {
               total={units.length}
               onPageChange={setPage}
               onPageSizeChange={(size) => {
-                setPageSize(size)
-                setPage(1)
+                setPageSize(size);
+                setPage(1);
               }}
             />
           </div>
         </div>
       )}
     </div>
-  )
+  );
 }

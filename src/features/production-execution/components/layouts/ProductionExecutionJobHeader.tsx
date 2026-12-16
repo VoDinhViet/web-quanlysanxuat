@@ -1,3 +1,4 @@
+import type { IconProps } from '@solar-icons/react';
 import {
   AltArrowLeft,
   Buildings2,
@@ -5,33 +6,31 @@ import {
   Delivery,
   Document,
   Flag,
-} from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
-import type { ComponentType } from "react"
-
-import { LinkButton } from "@/components/ui/button"
-import { formatJobOperationDueDate } from "@/components/shared/composites/JobOperationDueDateCell"
+} from '@solar-icons/react';
+import { format, parseISO } from 'date-fns';
+import type { ComponentType } from 'react';
+import { formatJobOperationDueDate } from '@/components/shared/composites/JobOperationDueDateCell';
+import { LinkButton } from '@/components/ui/button';
 import {
   ProductionExecutionImageCell,
   ProductionExecutionJobLifecycleBadge,
-} from "@/features/production-execution/components/primitives/ProductionExecutionJobTableCells"
-import { vnZone } from "@/lib/time"
-import type { ProductionJobDetail } from "@/lib/types/production-job.type"
-import type { FileResource } from "@/lib/types/file.type"
-import { cn } from "@/lib/utils"
+} from '@/features/production-execution/components/primitives/ProductionExecutionJobTableCells';
+import { vnZone } from '@/lib/time';
+import type { FileResource } from '@/lib/types/file.type';
+import type { ProductionJobDetail } from '@/lib/types/production-job.type';
+import { cn } from '@/lib/utils';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type ProductionExecutionJobHeaderProps = {
-  job: ProductionJobDetail
-  image: FileResource | null
-  revision: string | undefined
-  operationId: string | undefined
+  job: ProductionJobDetail;
+  image: FileResource | null;
+  revision: string | undefined;
+  operationId: string | undefined;
   // Hạn hoàn thành của công đoạn đang chọn (muộn nhất qua các Part) — null khi chưa đặt hạn.
-  dueDate: string | null
-  isDueDateOverdue: boolean
-}
+  dueDate: string | null;
+  isDueDateOverdue: boolean;
+};
 
 // Khối định danh của Job — cùng khuôn ProductDetailHeader.tsx (nút quay lại, ảnh nhỏ, mã + badge
 // trạng thái, dòng meta ngăn bằng dấu chấm) rồi một dải 5 ô thông tin ngăn bằng đường kẻ.
@@ -57,8 +56,8 @@ export function ProductionExecutionJobHeader({
           Quay lại
         </LinkButton>
         <span className="text-xs text-muted-foreground">
-          Cập nhật lần cuối:{" "}
-          {format(parseISO(job.updatedAt, { in: vnZone }), "dd/MM/yyyy HH:mm")}
+          Cập nhật lần cuối:{' '}
+          {format(parseISO(job.updatedAt, { in: vnZone }), 'dd/MM/yyyy HH:mm')}
         </span>
       </div>
 
@@ -93,7 +92,7 @@ export function ProductionExecutionJobHeader({
             <HeaderField label="Tên sản phẩm" value={job.item.name} />
             <HeaderField
               label="Revision"
-              value={revision ?? "—"}
+              value={revision ?? '—'}
               className="lg:border-l lg:pl-6"
             />
             <HeaderField
@@ -113,7 +112,7 @@ export function ProductionExecutionJobHeader({
             <InfoCell
               icon={Buildings2}
               label="Khách hàng"
-              value={job.customer?.name ?? "—"}
+              value={job.customer?.name ?? '—'}
             />
             <InfoCell
               icon={CalendarAdd}
@@ -135,55 +134,55 @@ export function ProductionExecutionJobHeader({
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 type HeaderFieldProps = {
-  label: string
-  value: string
-  mono?: boolean
-  className?: string
-}
+  label: string;
+  value: string;
+  mono?: boolean;
+  className?: string;
+};
 
 function HeaderField({ label, value, mono, className }: HeaderFieldProps) {
   return (
-    <div className={cn("min-w-0", className)}>
+    <div className={cn('min-w-0', className)}>
       <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd
         title={value}
         className={cn(
-          "mt-0.5 truncate text-base font-medium text-foreground",
-          mono && "font-mono"
+          'mt-0.5 truncate text-base font-medium text-foreground',
+          mono && 'font-mono',
         )}
       >
         {value}
       </dd>
     </div>
-  )
+  );
 }
 
 type InfoCellProps = {
-  icon: ComponentType<IconProps>
-  label: string
-  value: string
-  mono?: boolean
-  isDanger?: boolean
-}
+  icon: ComponentType<IconProps>;
+  label: string;
+  value: string;
+  mono?: boolean;
+  isDanger?: boolean;
+};
 
 function InfoCell({ icon: Icon, label, value, mono, isDanger }: InfoCellProps) {
   return (
     <div
       className={cn(
-        "flex min-w-0 items-center gap-3 rounded-xl p-3",
-        isDanger ? "bg-destructive/10" : "bg-muted/50"
+        'flex min-w-0 items-center gap-3 rounded-xl p-3',
+        isDanger ? 'bg-destructive/10' : 'bg-muted/50',
       )}
     >
       <span
         className={cn(
-          "flex size-9 shrink-0 items-center justify-center rounded-lg",
+          'flex size-9 shrink-0 items-center justify-center rounded-lg',
           isDanger
-            ? "bg-destructive/15 text-destructive"
-            : "bg-background text-primary"
+            ? 'bg-destructive/15 text-destructive'
+            : 'bg-background text-primary',
         )}
       >
         <Icon className="size-4.5" />
@@ -191,8 +190,8 @@ function InfoCell({ icon: Icon, label, value, mono, isDanger }: InfoCellProps) {
       <div className="min-w-0">
         <p
           className={cn(
-            "truncate text-xs",
-            isDanger ? "text-destructive" : "text-muted-foreground"
+            'truncate text-xs',
+            isDanger ? 'text-destructive' : 'text-muted-foreground',
           )}
         >
           {label}
@@ -200,14 +199,14 @@ function InfoCell({ icon: Icon, label, value, mono, isDanger }: InfoCellProps) {
         <p
           title={value}
           className={cn(
-            "truncate text-sm font-medium",
-            mono && "font-mono",
-            isDanger ? "text-destructive" : "text-foreground"
+            'truncate text-sm font-medium',
+            mono && 'font-mono',
+            isDanger ? 'text-destructive' : 'text-foreground',
           )}
         >
           {value}
         </p>
       </div>
     </div>
-  )
+  );
 }

@@ -1,69 +1,69 @@
-import { useEffect, useRef, useState } from "react"
-import { useNavigate } from "@tanstack/react-router"
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
 import {
   AltArrowLeft,
   AltArrowRight,
   Diskette,
   FileText,
   Restart,
-} from "@solar-icons/react"
-import { Loader2 } from "lucide-react"
-import { toast } from "sonner"
-import type { Key } from "react-aria-components"
+} from '@solar-icons/react';
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { Loader2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import type { Key } from 'react-aria-components';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent } from "@/components/ui/tabs"
-import { CreateQuotationItemsPickerSection } from "@/features/purchase-quotations/components/sections/CreateQuotationItemsPickerSection"
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { createPurchaseQuotation } from '@/features/purchase-quotations/api/server-functions/create-purchase-quotation.api';
+import { CreateQuotationItemsPickerSection } from '@/features/purchase-quotations/components/sections/CreateQuotationItemsPickerSection';
+import type { CreateQuotationWizardStep } from '@/features/purchase-quotations/components/sections/CreateQuotationStepsTabs';
 import {
   CreateQuotationStepsTabs,
   createQuotationStepItems,
-} from "@/features/purchase-quotations/components/sections/CreateQuotationStepsTabs"
-import { CreateQuotationSuppliersSection } from "@/features/purchase-quotations/components/sections/CreateQuotationSuppliersSection"
-import { createPurchaseQuotation } from "@/features/purchase-quotations/api/server-functions/create-purchase-quotation.api"
+} from '@/features/purchase-quotations/components/sections/CreateQuotationStepsTabs';
+import { CreateQuotationSuppliersSection } from '@/features/purchase-quotations/components/sections/CreateQuotationSuppliersSection';
+import type { CreateQuotationFormSchema } from '@/features/purchase-quotations/schemas/create-purchase-quotation.schema';
 import {
   createQuotationFormDefaultValues,
   createQuotationFormSchema,
-} from "@/features/purchase-quotations/schemas/create-purchase-quotation.schema"
-import { useAppForm } from "@/hooks/use-app-form"
-import { useAutoFocusFirstField } from "@/hooks/use-autofocus-first-field"
-import { restoreFormDraft, useFormDraft } from "@/hooks/use-form-draft"
-import { getStepNav } from "@/lib/wizard-steps"
-import type { CreateQuotationWizardStep } from "@/features/purchase-quotations/components/sections/CreateQuotationStepsTabs"
-import type { CreateQuotationFormSchema } from "@/features/purchase-quotations/schemas/create-purchase-quotation.schema"
+} from '@/features/purchase-quotations/schemas/create-purchase-quotation.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import { useAutoFocusFirstField } from '@/hooks/use-autofocus-first-field';
+import { restoreFormDraft, useFormDraft } from '@/hooks/use-form-draft';
+import { getStepNav } from '@/lib/wizard-steps';
 
 export function CreateQuotationForm() {
-  const navigate = useNavigate({ from: "/manage/purchase-quotations/create" })
-  const queryClient = useQueryClient()
-  const createQuotationFn = useServerFn(createPurchaseQuotation)
+  const navigate = useNavigate({ from: '/manage/purchase-quotations/create' });
+  const queryClient = useQueryClient();
+  const createQuotationFn = useServerFn(createPurchaseQuotation);
 
   const { draft, saveDraft, clearDraft } =
     useFormDraft<CreateQuotationFormSchema>(
-      "qlsx:draft:create-purchase-quotation-v4"
-    )
-  const draftRestoredRef = useRef(false)
+      'qlsx:draft:create-purchase-quotation-v4',
+    );
+  const draftRestoredRef = useRef(false);
 
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateQuotationFormSchema) =>
       createQuotationFn({ data: value }),
     onSuccess: async () => {
-      clearDraft()
+      clearDraft();
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["purchase-quotations"] }),
-        queryClient.invalidateQueries({ queryKey: ["purchase-requests"] }),
-        queryClient.invalidateQueries({ queryKey: ["purchase-ledger"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
-      ])
-      toast.success("Đã tạo RFQ")
+        queryClient.invalidateQueries({ queryKey: ['purchase-quotations'] }),
+        queryClient.invalidateQueries({ queryKey: ['purchase-requests'] }),
+        queryClient.invalidateQueries({ queryKey: ['purchase-ledger'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
+      ]);
+      toast.success('Đã tạo RFQ');
       await navigate({
-        to: "/manage/purchase-quotations",
+        to: '/manage/purchase-quotations',
         search: { page: 1, limit: 10 },
-      })
+      });
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: createQuotationFormDefaultValues,
@@ -73,20 +73,20 @@ export function CreateQuotationForm() {
     },
     onSubmit: ({ value }) => create(value).catch(() => undefined),
     onSubmitInvalid: () =>
-      toast.error("Vui lòng kiểm tra lại thông tin đã nhập trước khi tạo RFQ."),
-  })
+      toast.error('Vui lòng kiểm tra lại thông tin đã nhập trước khi tạo RFQ.'),
+  });
 
-  const [step, setStep] = useState<CreateQuotationWizardStep>("items")
+  const [step, setStep] = useState<CreateQuotationWizardStep>('items');
 
   // RAC's onSelectionChange returns a `Key` (string | number); `find` narrows it back
   // without a cast, and an unrecognised value simply doesn't switch steps.
   function handleStepChange(key: Key) {
     const nextStep = createQuotationStepItems.find(
-      (item) => item.value === String(key)
-    )
+      (item) => item.value === String(key),
+    );
 
     if (nextStep) {
-      setStep(nextStep.value)
+      setStep(nextStep.value);
     }
   }
 
@@ -96,26 +96,26 @@ export function CreateQuotationForm() {
   // form goes through.
   useEffect(() => {
     if (!draftRestoredRef.current && draft) {
-      draftRestoredRef.current = true
-      restoreFormDraft(form, draft)
+      draftRestoredRef.current = true;
+      restoreFormDraft(form, draft);
     }
-  }, [draft, form])
+  }, [draft, form]);
 
   const { prevStep, prevLabel, nextStep, nextLabel } = getStepNav(
     createQuotationStepItems,
-    step
-  )
+    step,
+  );
 
-  const formRef = useAutoFocusFirstField<HTMLFormElement>()
+  const formRef = useAutoFocusFirstField<HTMLFormElement>();
 
   return (
     <form
       ref={formRef}
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="space-y-6"
@@ -158,7 +158,7 @@ export function CreateQuotationForm() {
               className="text-muted-foreground hover:text-foreground"
               onClick={() =>
                 void navigate({
-                  to: "/manage/purchase-quotations",
+                  to: '/manage/purchase-quotations',
                   search: { page: 1, limit: 10 },
                 })
               }
@@ -187,10 +187,10 @@ export function CreateQuotationForm() {
                 variant="ghost"
                 disabled={isPending}
                 onClick={() => {
-                  form.reset()
-                  restoreFormDraft(form, createQuotationFormDefaultValues)
-                  clearDraft()
-                  setStep("items")
+                  form.reset();
+                  restoreFormDraft(form, createQuotationFormDefaultValues);
+                  clearDraft();
+                  setStep('items');
                 }}
               >
                 <Restart className="size-4" />
@@ -201,8 +201,8 @@ export function CreateQuotationForm() {
                 variant="outline"
                 disabled={isPending}
                 onClick={() => {
-                  saveDraft(form.state.values)
-                  toast.success("Đã lưu nháp")
+                  saveDraft(form.state.values);
+                  toast.success('Đã lưu nháp');
                 }}
               >
                 <FileText className="size-4" />
@@ -235,5 +235,5 @@ export function CreateQuotationForm() {
         </div>
       </div>
     </form>
-  )
+  );
 }

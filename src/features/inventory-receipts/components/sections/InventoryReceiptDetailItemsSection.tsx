@@ -1,9 +1,13 @@
-import { useMemo } from "react"
-import { AlertTriangle, PackageSearch } from "lucide-react"
-import { Gallery } from "@solar-icons/react"
-import { createColumnHelper, flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-
+import { Gallery } from '@solar-icons/react';
+import {
+  createColumnHelper,
+  flexRender,
+  useTable,
+} from '@tanstack/react-table';
+import { AlertTriangle, PackageSearch } from 'lucide-react';
+import { useMemo } from 'react';
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
   Table,
   TableBody,
@@ -11,52 +15,51 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { PurchaseOrderLinks } from "@/features/inventory-receipts/components/primitives/InventoryReceiptTableCells"
+} from '@/components/ui/table';
+import { PurchaseOrderLinks } from '@/features/inventory-receipts/components/primitives/InventoryReceiptTableCells';
+import { vndFormatter } from '@/lib/currency';
+import { appTableFeatures } from '@/lib/table-features';
 import type {
   InventoryReceiptDetail,
   InventoryReceiptItemDetail,
-} from "@/lib/types/inventory-receipt.type"
-import { ReceiptStockKind } from "@/lib/types/inventory-receipt.type"
-import { vndFormatter } from "@/lib/currency"
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { cn } from "@/lib/utils"
+} from '@/lib/types/inventory-receipt.type';
+import { ReceiptStockKind } from '@/lib/types/inventory-receipt.type';
+import { cn } from '@/lib/utils';
 
 const col = createColumnHelper<
   typeof appTableFeatures,
   InventoryReceiptItemDetail
->()
-const numberFmt = new Intl.NumberFormat("vi-VN")
+>();
+const numberFmt = new Intl.NumberFormat('vi-VN');
 
 // itemNoun: "vật tư" (stockKind MATERIAL) hay "thành phẩm" (FINISHED_GOODS).
 function buildInventoryReceiptDetailItemColumns({
   itemNoun,
   hasQuotation,
 }: {
-  itemNoun: string
-  hasQuotation: boolean
+  itemNoun: string;
+  hasQuotation: boolean;
 }) {
   return col.columns([
     col.display({
-      id: "stt",
-      header: "STT",
+      id: 'stt',
+      header: 'STT',
       meta: {
-        headerClassName: "w-12 text-center",
-        cellClassName: "text-center text-muted-foreground",
+        headerClassName: 'w-12 text-center',
+        cellClassName: 'text-center text-muted-foreground',
       },
       cell: ({ row }) => row.index + 1,
     }),
 
     col.display({
-      id: "image",
-      header: "Hình ảnh",
+      id: 'image',
+      header: 'Hình ảnh',
       meta: {
-        headerClassName: "w-20 text-center",
-        cellClassName: "py-2 text-center",
+        headerClassName: 'w-20 text-center',
+        cellClassName: 'py-2 text-center',
       },
       cell: ({ row }) => {
-        const { image, name } = row.original.item
+        const { image, name } = row.original.item;
         return (
           <div className="mx-auto flex size-10 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40">
             {image ? (
@@ -65,14 +68,14 @@ function buildInventoryReceiptDetailItemColumns({
               <Gallery className="size-4 text-muted-foreground/50" />
             )}
           </div>
-        )
+        );
       },
     }),
 
     col.display({
-      id: "purchaseOrder",
-      header: "PO",
-      meta: { headerClassName: "min-w-28" },
+      id: 'purchaseOrder',
+      header: 'PO',
+      meta: { headerClassName: 'min-w-28' },
       cell: ({ row }) =>
         row.original.purchaseOrder ? (
           <PurchaseOrderLinks purchaseOrders={[row.original.purchaseOrder]} />
@@ -82,36 +85,36 @@ function buildInventoryReceiptDetailItemColumns({
     }),
 
     col.display({
-      id: "item",
-      header: itemNoun === "thành phẩm" ? "Thành phẩm" : "Vật tư",
-      meta: { headerClassName: "min-w-44" },
+      id: 'item',
+      header: itemNoun === 'thành phẩm' ? 'Thành phẩm' : 'Vật tư',
+      meta: { headerClassName: 'min-w-44' },
       cell: ({ row }) => {
-        const { name, code } = row.original.item
+        const { name, code } = row.original.item;
         return (
           <div className="space-y-0.5">
             <p className="font-medium text-foreground">{name}</p>
             <p className="font-mono text-xs text-muted-foreground">{code}</p>
           </div>
-        )
+        );
       },
     }),
 
     col.display({
-      id: "purchaseOrderQuantity",
-      header: "SL đặt (PO)",
+      id: 'purchaseOrderQuantity',
+      header: 'SL đặt (PO)',
       meta: {
-        headerClassName: "min-w-28 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'min-w-28 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ row }) => {
-        const item = row.original
-        if (!item.purchaseOrderItem) return "—"
+        const item = row.original;
+        if (!item.purchaseOrderItem) return '—';
         return (
           <div className="space-y-0.5">
             <div>
               <span className="font-medium text-foreground">
                 {numberFmt.format(item.purchaseOrderItem.quantity)}
-              </span>{" "}
+              </span>{' '}
               <span className="text-xs text-muted-foreground">
                 {item.unit.name}
               </span>
@@ -120,42 +123,42 @@ function buildInventoryReceiptDetailItemColumns({
               item.orderedQuotationQuantity !== null &&
               item.orderedQuotationQuantity !== undefined && (
                 <div className="text-[11px] text-muted-foreground">
-                  ({numberFmt.format(item.orderedQuotationQuantity)}{" "}
+                  ({numberFmt.format(item.orderedQuotationQuantity)}{' '}
                   {item.quotationUnit})
                 </div>
               )}
           </div>
-        )
+        );
       },
     }),
 
     col.display({
-      id: "actualQuantity",
-      header: "SL thực nhập",
+      id: 'actualQuantity',
+      header: 'SL thực nhập',
       meta: {
-        headerClassName: "min-w-28 text-right",
-        cellClassName: "text-right tabular-nums",
+        headerClassName: 'min-w-28 text-right',
+        cellClassName: 'text-right tabular-nums',
       },
       cell: ({ row }) => {
-        const item = row.original
-        const returned = item.returnedQuantity ?? 0
+        const item = row.original;
+        const returned = item.returnedQuantity ?? 0;
         const actual =
-          item.actualQuantity ?? Math.max(item.quantity - returned, 0)
-        const hasDifference = returned > 0 || actual !== item.quantity
+          item.actualQuantity ?? Math.max(item.quantity - returned, 0);
+        const hasDifference = returned > 0 || actual !== item.quantity;
 
         return (
           <div className="space-y-0.5">
             <div>
               <span
                 className={cn(
-                  "font-semibold",
+                  'font-semibold',
                   actual === 0 && returned > 0
-                    ? "text-destructive line-through"
-                    : "text-foreground"
+                    ? 'text-destructive line-through'
+                    : 'text-foreground',
                 )}
               >
                 {numberFmt.format(actual)}
-              </span>{" "}
+              </span>{' '}
               <span className="text-xs text-muted-foreground">
                 {item.unit.name}
               </span>
@@ -176,43 +179,47 @@ function buildInventoryReceiptDetailItemColumns({
               </div>
             )}
           </div>
-        )
+        );
       },
     }),
 
     ...(hasQuotation
       ? [
           col.display({
-            id: "quotationQuantity",
-            header: "Qty BG",
+            id: 'quotationQuantity',
+            header: 'Qty BG',
             meta: {
-              headerClassName: "min-w-24 text-right",
-              cellClassName: "text-right tabular-nums",
+              headerClassName: 'min-w-24 text-right',
+              cellClassName: 'text-right tabular-nums',
             },
             cell: ({ row }) => {
-              const item = row.original
+              const item = row.original;
               if (!item.quotationUnit?.trim()) {
-                return <span className="text-muted-foreground">—</span>
+                return <span className="text-muted-foreground">—</span>;
               }
-              const actual = item.quotationQuantity
-              const expected = item.orderedQuotationQuantity
+              const actual = item.quotationQuantity;
+              const expected = item.orderedQuotationQuantity;
               if (actual === null || actual === undefined) {
-                return <span className="text-muted-foreground">—</span>
+                return <span className="text-muted-foreground">—</span>;
               }
 
               const isShortage =
-                expected !== null && expected !== undefined && actual < expected
+                expected !== null &&
+                expected !== undefined &&
+                actual < expected;
               const isExcess =
-                expected !== null && expected !== undefined && actual > expected
+                expected !== null &&
+                expected !== undefined &&
+                actual > expected;
 
               return (
                 <div className="space-y-0.5">
                   <div
                     className={cn(
-                      "font-semibold",
-                      isShortage && "text-amber-600 dark:text-amber-400",
-                      isExcess && "text-blue-600 dark:text-blue-400",
-                      !isShortage && !isExcess && "text-foreground"
+                      'font-semibold',
+                      isShortage && 'text-amber-600 dark:text-amber-400',
+                      isExcess && 'text-blue-600 dark:text-blue-400',
+                      !isShortage && !isExcess && 'text-foreground',
                     )}
                   >
                     {numberFmt.format(actual)}
@@ -228,122 +235,122 @@ function buildInventoryReceiptDetailItemColumns({
                     </div>
                   )}
                 </div>
-              )
+              );
             },
           }),
-          col.accessor((row) => row.quotationUnit || "—", {
-            id: "quotationUnit",
-            header: "ĐVBG",
+          col.accessor((row) => row.quotationUnit || '—', {
+            id: 'quotationUnit',
+            header: 'ĐVBG',
             meta: {
-              headerClassName: "w-20",
-              cellClassName: "text-muted-foreground",
+              headerClassName: 'w-20',
+              cellClassName: 'text-muted-foreground',
             },
           }),
         ]
       : []),
 
-    col.accessor("unitPrice", {
-      header: "Đơn giá",
+    col.accessor('unitPrice', {
+      header: 'Đơn giá',
       meta: {
-        headerClassName: "min-w-28 text-right",
-        cellClassName: "text-right tabular-nums",
+        headerClassName: 'min-w-28 text-right',
+        cellClassName: 'text-right tabular-nums',
       },
       cell: ({ getValue }) => {
-        const unitPrice = getValue()
-        return unitPrice !== null ? vndFormatter.format(unitPrice) : "—"
+        const unitPrice = getValue();
+        return unitPrice !== null ? vndFormatter.format(unitPrice) : '—';
       },
     }),
 
     col.display({
-      id: "lineTotal",
-      header: "Thành tiền",
+      id: 'lineTotal',
+      header: 'Thành tiền',
       meta: {
-        headerClassName: "min-w-28 text-right",
-        cellClassName: "text-right tabular-nums font-medium",
+        headerClassName: 'min-w-28 text-right',
+        cellClassName: 'text-right tabular-nums font-medium',
       },
       cell: ({ row }) => {
-        const item = row.original
-        const returned = item.returnedQuantity ?? 0
+        const item = row.original;
+        const returned = item.returnedQuantity ?? 0;
         const actual =
-          item.actualQuantity ?? Math.max(item.quantity - returned, 0)
+          item.actualQuantity ?? Math.max(item.quantity - returned, 0);
         const qtyForAmount =
           item.quotationUnit &&
           item.quotationQuantity !== null &&
           item.quotationQuantity !== undefined
             ? item.quotationQuantity
-            : actual
+            : actual;
         return item.unitPrice !== null
           ? vndFormatter.format(qtyForAmount * item.unitPrice)
-          : "—"
+          : '—';
       },
     }),
 
-    col.accessor("note", {
-      header: "Ghi chú",
-      meta: { headerClassName: "min-w-36" },
-      cell: ({ getValue }) => getValue() ?? "—",
+    col.accessor('note', {
+      header: 'Ghi chú',
+      meta: { headerClassName: 'min-w-36' },
+      cell: ({ getValue }) => getValue() ?? '—',
     }),
-  ])
+  ]);
 }
 
 type InventoryReceiptDetailItemsSectionProps = {
-  inventoryReceipt: InventoryReceiptDetail
-}
+  inventoryReceipt: InventoryReceiptDetail;
+};
 
 export function InventoryReceiptDetailItemsSection({
   inventoryReceipt,
 }: InventoryReceiptDetailItemsSectionProps) {
   const itemNoun =
     inventoryReceipt.stockKind === ReceiptStockKind.FINISHED_GOODS
-      ? "thành phẩm"
-      : "vật tư"
+      ? 'thành phẩm'
+      : 'vật tư';
 
   const hasQuotation = useMemo(
     () =>
       inventoryReceipt.items.some((item) =>
-        Boolean(item.quotationUnit?.trim())
+        Boolean(item.quotationUnit?.trim()),
       ),
-    [inventoryReceipt.items]
-  )
+    [inventoryReceipt.items],
+  );
 
   const columns = useMemo(
     () => buildInventoryReceiptDetailItemColumns({ itemNoun, hasQuotation }),
-    [itemNoun, hasQuotation]
-  )
+    [itemNoun, hasQuotation],
+  );
 
   const table = useTable({
     data: inventoryReceipt.items,
     columns,
     features: appTableFeatures,
-  })
+  });
 
   const totalQuantity = inventoryReceipt.items.reduce(
     (sum, item) => sum + item.quantity,
-    0
-  )
+    0,
+  );
   const totalReturned = inventoryReceipt.items.reduce(
     (sum, item) => sum + (item.returnedQuantity ?? 0),
-    0
-  )
+    0,
+  );
   const totalActual = inventoryReceipt.items.reduce(
     (sum, item) =>
       sum +
       (item.actualQuantity ??
         Math.max(item.quantity - (item.returnedQuantity ?? 0), 0)),
-    0
-  )
+    0,
+  );
   const totalAmount = inventoryReceipt.items.reduce((sum, item) => {
     const actual =
       item.actualQuantity ??
-      Math.max(item.quantity - (item.returnedQuantity ?? 0), 0)
+      Math.max(item.quantity - (item.returnedQuantity ?? 0), 0);
     const qtyForAmount =
       item.quotationUnit &&
       item.quotationQuantity !== null &&
       item.quotationQuantity !== undefined
         ? item.quotationQuantity
-        : actual
-    return sum + (item.unitPrice !== null ? qtyForAmount * item.unitPrice : 0)
-  }, 0)
+        : actual;
+    return sum + (item.unitPrice !== null ? qtyForAmount * item.unitPrice : 0);
+  }, 0);
 
   return (
     <div className="border-b border-border not-first:border-t">
@@ -356,7 +363,7 @@ export function InventoryReceiptDetailItemsSection({
         <div className="flex items-center gap-2 border-b border-destructive/20 bg-destructive/10 px-4 py-2.5 text-xs text-destructive sm:px-5">
           <AlertTriangle className="size-4 shrink-0" />
           <span>
-            Phiếu nhập kho này có{" "}
+            Phiếu nhập kho này có{' '}
             <strong>{numberFmt.format(totalReturned)}</strong> {itemNoun} bị từ
             chối qua kiểm tra chất lượng (IQC) và đã xuất trả lại nhà cung cấp.
           </span>
@@ -381,7 +388,7 @@ export function InventoryReceiptDetailItemsSection({
                   {!header.isPlaceholder &&
                     flexRender(
                       header.column.columnDef.header,
-                      header.getContext()
+                      header.getContext(),
                     )}
                 </TableHead>
               ))}
@@ -443,5 +450,5 @@ export function InventoryReceiptDetailItemsSection({
         </div>
       )}
     </div>
-  )
+  );
 }

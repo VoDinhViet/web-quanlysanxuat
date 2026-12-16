@@ -1,40 +1,40 @@
-import { CheckCircle, Info } from "lucide-react"
+import { CheckCircle, Info } from 'lucide-react';
 
 type HelpStep = {
-  title: string
-  tips: string[]
-}
+  title: string;
+  tips: string[];
+};
 
 const helpSteps: HelpStep[] = [
   {
-    title: "1. Nhập thông tin chung",
-    tips: ["Nhập “PO / Lý do” (bắt buộc) để truy vết vì sao nhập kho."],
+    title: '1. Nhập thông tin chung',
+    tips: ['Nhập “PO / Lý do” (bắt buộc) để truy vết vì sao nhập kho.'],
   },
   {
-    title: "2. Chọn vật tư",
+    title: '2. Chọn vật tư',
     tips: [
-      "Tích chọn một hoặc nhiều vật tư cần nhập trong danh mục.",
-      "Có thể tìm theo tên hoặc mã vật tư, chọn qua nhiều trang.",
+      'Tích chọn một hoặc nhiều vật tư cần nhập trong danh mục.',
+      'Có thể tìm theo tên hoặc mã vật tư, chọn qua nhiều trang.',
     ],
   },
   {
-    title: "3. Nhập số lượng & xác nhận",
+    title: '3. Nhập số lượng & xác nhận',
     tips: [
-      "Nhập số lượng thực tế nhận được cho từng vật tư đã chọn.",
-      "Lưu nháp: phiếu ở trạng thái Draft.",
-      "Xác nhận (Chờ IQC): chuyển sang bước kiểm tra chất lượng.",
-      "Xác nhận (Chờ nhập kho): kho bấm “Xác nhận nhập kho” ở trang chi tiết để cộng tồn.",
+      'Nhập số lượng thực tế nhận được cho từng vật tư đã chọn.',
+      'Lưu nháp: phiếu ở trạng thái Draft.',
+      'Xác nhận (Chờ IQC): chuyển sang bước kiểm tra chất lượng.',
+      'Xác nhận (Chờ nhập kho): kho bấm “Xác nhận nhập kho” ở trang chi tiết để cộng tồn.',
     ],
   },
-]
+];
 
 const processingLogic = [
-  "Không dùng cho hàng mua theo PO (dùng làn “Nhập mua hàng”) hay vật tư khách cung cấp (làn “Nhập từ khách hàng”).",
-  "Kiểm kê thừa không nhập ở đây — dùng phiếu Điều chỉnh tồn (lý do Kiểm kê).",
-  "Phiếu đã nhập kho không huỷ được; muốn đảo thì lập phiếu Điều chỉnh tồn giảm.",
-  "Không cho lưu nếu chưa có ít nhất 1 dòng vật tư.",
-  "Số lượng nhập được phép là số dương (> 0).",
-]
+  'Không dùng cho hàng mua theo PO (dùng làn “Nhập mua hàng”) hay vật tư khách cung cấp (làn “Nhập từ khách hàng”).',
+  'Kiểm kê thừa không nhập ở đây — dùng phiếu Điều chỉnh tồn (lý do Kiểm kê).',
+  'Phiếu đã nhập kho không huỷ được; muốn đảo thì lập phiếu Điều chỉnh tồn giảm.',
+  'Không cho lưu nếu chưa có ít nhất 1 dòng vật tư.',
+  'Số lượng nhập được phép là số dương (> 0).',
+];
 
 // Sidebar tĩnh cạnh form "Nhập từ khác", cùng khuôn CreateInventoryReceiptReturnHelpPanel.tsx.
 export function CreateInventoryReceiptOtherHelpPanel() {
@@ -74,5 +74,5 @@ export function CreateInventoryReceiptOtherHelpPanel() {
         </ul>
       </div>
     </div>
-  )
+  );
 }

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import type { IconProps } from '@solar-icons/react';
 import {
   AddSquare,
   AltArrowDown,
@@ -6,16 +6,17 @@ import {
   Export,
   Home,
   TrashBinTrash,
-} from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType } from "react"
-
-import { ClipboardList } from "lucide-react"
-
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Spinner } from "@/components/ui/spinner"
+} from '@solar-icons/react';
+import { ClipboardList } from 'lucide-react';
+import type { ComponentType } from 'react';
+import { useState } from 'react';
+import { ComboboxField } from '@/components/shared/composites/ComboboxField';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Spinner } from '@/components/ui/spinner';
 import {
   Table,
   TableBody,
@@ -23,35 +24,32 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
+} from '@/components/ui/table';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { ComboboxField } from "@/components/shared/composites/ComboboxField"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { useGetOperationOptions } from "@/features/operations/api"
-import { useProductOperations } from "@/features/products/hooks/use-product-operations"
-import type { OperationsTarget } from "@/features/products/hooks/use-product-operations"
-import { OperationType, operationTypeLabels } from "@/lib/types/operation.type"
-import type { ProductOperation } from "@/lib/types/operation.type"
-import { useHasPermission } from "@/hooks/use-permissions"
+} from '@/components/ui/tooltip';
+import { useGetOperationOptions } from '@/features/operations/api';
+import type { OperationsTarget } from '@/features/products/hooks/use-product-operations';
+import { useProductOperations } from '@/features/products/hooks/use-product-operations';
+import { useHasPermission } from '@/hooks/use-permissions';
+import type { ProductOperation } from '@/lib/types/operation.type';
+import { OperationType, operationTypeLabels } from '@/lib/types/operation.type';
 
 type OperationTypeContent = {
-  label: string
-  icon: ComponentType<IconProps>
-}
+  label: string;
+  icon: ComponentType<IconProps>;
+};
 
 // Tint recipe mirrors SuppliersTableColumns' status badges: shadcn Badge
 // (variant="outline") + a bg-<token>/15 text-<token> tint. The backend copies a step's
 // `type` from the operation catalog when the step is added, so it is read-only here.
 const operationTypeStyles: Record<OperationType, string> = {
-  [OperationType.INHOUSE]: "bg-primary/15 text-primary",
+  [OperationType.INHOUSE]: 'bg-primary/15 text-primary',
   [OperationType.OUTSOURCE]:
-    "bg-amber-500/15 text-amber-700 dark:text-amber-400",
-}
+    'bg-amber-500/15 text-amber-700 dark:text-amber-400',
+};
 
 // Label and icon aren't badge styling, so they stay a plain map rather than
 // being folded into the style map above.
@@ -64,16 +62,16 @@ const operationTypeContent: Record<OperationType, OperationTypeContent> = {
     label: operationTypeLabels[OperationType.OUTSOURCE],
     icon: Export,
   },
-}
+};
 
 export function OperationTypeBadge({ type }: { type: OperationType }) {
-  const { label, icon: IconComponent } = operationTypeContent[type]
+  const { label, icon: IconComponent } = operationTypeContent[type];
   return (
     <Badge variant="outline" className={operationTypeStyles[type]}>
       <IconComponent className="size-3" />
       {label}
     </Badge>
-  )
+  );
 }
 
 // The expanded panel beneath a row: a table of that row's own routing steps
@@ -88,29 +86,29 @@ export function ProductOperationsPanel({
   productOperations,
   isPending,
 }: {
-  target: OperationsTarget
-  productOperations: ProductOperation[]
-  isPending: boolean
+  target: OperationsTarget;
+  productOperations: ProductOperation[];
+  isPending: boolean;
 }) {
-  const canEditBom = useHasPermission("items:bom-manage")
+  const canEditBom = useHasPermission('items:bom-manage');
   const { create, move, remove } = useProductOperations(
     target,
-    productOperations
-  )
-  const operationPicker = useGetOperationOptions()
+    productOperations,
+  );
+  const operationPicker = useGetOperationOptions();
   const [selectedOperationId, setSelectedOperationId] = useState<
     string | undefined
-  >(undefined)
-  const [note, setNote] = useState("")
+  >(undefined);
+  const [note, setNote] = useState('');
   const selectedCatalogType = selectedOperationId
     ? operationPicker.typeByOperationId?.get(selectedOperationId)
-    : undefined
+    : undefined;
 
   function handleAdd() {
-    if (!selectedOperationId) return
-    create(selectedOperationId, note.trim() || undefined)
-    setSelectedOperationId(undefined)
-    setNote("")
+    if (!selectedOperationId) return;
+    create(selectedOperationId, note.trim() || undefined);
+    setSelectedOperationId(undefined);
+    setNote('');
   }
 
   if (isPending) {
@@ -118,10 +116,10 @@ export function ProductOperationsPanel({
       <div className="flex items-center justify-center py-6">
         <Spinner className="size-5" />
       </div>
-    )
+    );
   }
 
-  const columnCount = canEditBom ? 5 : 4
+  const columnCount = canEditBom ? 5 : 4;
 
   return (
     <div className="overflow-x-auto rounded-md border border-border/50 bg-card">
@@ -161,7 +159,7 @@ export function ProductOperationsPanel({
                   <OperationTypeBadge type={step.type} />
                 </TableCell>
                 <TableCell className="font-medium text-muted-foreground">
-                  {step.note ?? "—"}
+                  {step.note ?? '—'}
                 </TableCell>
                 <PermissionGate permission="items:bom-manage">
                   <TableCell className="text-right">
@@ -175,7 +173,7 @@ export function ProductOperationsPanel({
                               size="icon-sm"
                               aria-label="Di chuyển lên"
                               disabled={idx === 0}
-                              onClick={() => move(idx, "up")}
+                              onClick={() => move(idx, 'up')}
                               className="border border-border/60 hover:bg-muted"
                             >
                               <AltArrowUp className="size-3.5" />
@@ -193,7 +191,7 @@ export function ProductOperationsPanel({
                               size="icon-sm"
                               aria-label="Di chuyển xuống"
                               disabled={idx === productOperations.length - 1}
-                              onClick={() => move(idx, "down")}
+                              onClick={() => move(idx, 'down')}
                               className="border border-border/60 hover:bg-muted"
                             >
                               <AltArrowDown className="size-3.5" />
@@ -247,7 +245,7 @@ export function ProductOperationsPanel({
                 {selectedCatalogType ? (
                   <OperationTypeBadge type={selectedCatalogType} />
                 ) : (
-                  "—"
+                  '—'
                 )}
               </TableCell>
               <TableCell>
@@ -276,5 +274,5 @@ export function ProductOperationsPanel({
         </TableBody>
       </Table>
     </div>
-  )
+  );
 }

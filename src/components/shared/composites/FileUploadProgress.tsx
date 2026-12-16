@@ -1,88 +1,87 @@
-import { useCallback } from "react"
-import type { ReactNode } from "react"
-import prettyBytes from "pretty-bytes"
-import { FileText, RotateCw, X } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
-import { resolveExtension } from "@/components/shared/composites/QcEvidenceThumbnail"
-import { cn } from "@/lib/utils"
-import type { FileUpload } from "@/hooks/use-file-uploads"
+import { FileText, RotateCw, X } from 'lucide-react';
+import prettyBytes from 'pretty-bytes';
+import type { ReactNode } from 'react';
+import { useCallback } from 'react';
+import { resolveExtension } from '@/components/shared/composites/QcEvidenceThumbnail';
+import { Button } from '@/components/ui/button';
+import type { FileUpload } from '@/hooks/use-file-uploads';
+import { cn } from '@/lib/utils';
 
 type UploadActions = {
-  onRetry: (upload: FileUpload) => void
-  onCancel: (upload: FileUpload) => void
-}
+  onRetry: (upload: FileUpload) => void;
+  onCancel: (upload: FileUpload) => void;
+};
 
 type UploadRowProps = UploadActions & {
-  upload: FileUpload
-  compact?: boolean
-}
+  upload: FileUpload;
+  compact?: boolean;
+};
 
 type FileUploadProgressProps = UploadActions & {
-  uploads: FileUpload[]
-  className?: string
+  uploads: FileUpload[];
+  className?: string;
   // Bordered small rows, like the document lists; the default is the flat evidence row.
-  compact?: boolean
-}
+  compact?: boolean;
+};
 
 type ImageUploadPreviewProps = UploadActions & {
-  upload: FileUpload | undefined
+  upload: FileUpload | undefined;
   // The image box itself: the dropzone and its remove button.
-  children: ReactNode
-  className?: string
+  children: ReactNode;
+  className?: string;
   // Shape of the box being covered.
-  overlayClassName?: string
-}
+  overlayClassName?: string;
+};
 
 // The object URL lives exactly as long as the <img> that shows it.
 function useFilePreviewRef(file: File) {
   return useCallback(
     (image: HTMLImageElement) => {
-      const url = URL.createObjectURL(file)
-      image.src = url
-      return () => URL.revokeObjectURL(url)
+      const url = URL.createObjectURL(file);
+      image.src = url;
+      return () => URL.revokeObjectURL(url);
     },
-    [file]
-  )
+    [file],
+  );
 }
 
 function resolveStatusLabel(progress: number): string {
-  if (progress === 0) return "Đang chờ"
-  return progress < 100 ? `Đang tải ${progress}%` : "Đang hoàn tất"
+  if (progress === 0) return 'Đang chờ';
+  return progress < 100 ? `Đang tải ${progress}%` : 'Đang hoàn tất';
 }
 
 // Same shape as the uploaded row beside it, with the progress on its bottom edge.
 function UploadRow({ upload, onRetry, onCancel, compact }: UploadRowProps) {
-  const { file, progress, error } = upload
-  const previewRef = useFilePreviewRef(file)
-  const extension = resolveExtension(file.name)
+  const { file, progress, error } = upload;
+  const previewRef = useFilePreviewRef(file);
+  const extension = resolveExtension(file.name);
 
   return (
     <li
       className={cn(
-        "relative flex items-center gap-3 overflow-hidden border-b border-border px-3 py-2",
-        compact && "gap-2.5 rounded-lg border border-border/60 bg-background",
-        error && "bg-destructive-soft"
+        'relative flex items-center gap-3 overflow-hidden border-b border-border px-3 py-2',
+        compact && 'gap-2.5 rounded-lg border border-border/60 bg-background',
+        error && 'bg-destructive-soft',
       )}
     >
       <span
         className={cn(
-          "flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted text-muted-foreground",
-          compact && "size-7 border border-border/60 bg-muted/50"
+          'flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted text-muted-foreground',
+          compact && 'size-7 border border-border/60 bg-muted/50',
         )}
       >
-        {file.type.startsWith("image/") ? (
+        {file.type.startsWith('image/') ? (
           <img ref={previewRef} alt="" className="size-full object-cover" />
         ) : (
-          <FileText className={compact ? "size-3.5" : "size-5"} />
+          <FileText className={compact ? 'size-3.5' : 'size-5'} />
         )}
       </span>
 
       <span className="min-w-0 flex-1">
         <span
           className={cn(
-            "block truncate text-sm font-medium text-foreground",
-            compact && "text-xs"
+            'block truncate text-sm font-medium text-foreground',
+            compact && 'text-xs',
           )}
           title={file.name}
         >
@@ -103,7 +102,7 @@ function UploadRow({ upload, onRetry, onCancel, compact }: UploadRowProps) {
           <Button
             type="button"
             variant="outline"
-            size={compact ? "xs" : "sm"}
+            size={compact ? 'xs' : 'sm'}
             className="gap-1.5 text-xs"
             aria-label={`Thử lại ${file.name}`}
             onClick={() => onRetry(upload)}
@@ -114,13 +113,13 @@ function UploadRow({ upload, onRetry, onCancel, compact }: UploadRowProps) {
         )}
         <Button
           type="button"
-          variant={compact ? "ghost" : "outline"}
-          size={compact ? "icon-xs" : "icon-sm"}
+          variant={compact ? 'ghost' : 'outline'}
+          size={compact ? 'icon-xs' : 'icon-sm'}
           aria-label={`Huỷ ${file.name}`}
           className="text-muted-foreground hover:border-destructive/30 hover:text-destructive"
           onClick={() => onCancel(upload)}
         >
-          <X className={compact ? "size-3" : "size-3.5"} />
+          <X className={compact ? 'size-3' : 'size-3.5'} />
         </Button>
       </span>
 
@@ -141,7 +140,7 @@ function UploadRow({ upload, onRetry, onCancel, compact }: UploadRowProps) {
         </span>
       )}
     </li>
-  )
+  );
 }
 
 // One row per file still uploading or failed; uploaded files leave this list.
@@ -153,11 +152,11 @@ export function FileUploadProgress({
   compact,
 }: FileUploadProgressProps) {
   if (uploads.length === 0) {
-    return null
+    return null;
   }
 
   return (
-    <ul className={cn("w-full text-left", className)} aria-live="polite">
+    <ul className={cn('w-full text-left', className)} aria-live="polite">
       {uploads.map((upload) => (
         <UploadRow
           key={upload.id}
@@ -168,7 +167,7 @@ export function FileUploadProgress({
         />
       ))}
     </ul>
-  )
+  );
 }
 
 /**
@@ -186,7 +185,7 @@ export function ImageUploadPreview({
 }: ImageUploadPreviewProps) {
   return (
     <>
-      <div className={cn("relative", className)}>
+      <div className={cn('relative', className)}>
         {children}
         {upload && (
           <ImageUploadCover
@@ -216,30 +215,30 @@ export function ImageUploadPreview({
         </div>
       )}
     </>
-  )
+  );
 }
 
 type ImageUploadCoverProps = {
-  upload: FileUpload
-  onCancel: (upload: FileUpload) => void
-  className?: string
-}
+  upload: FileUpload;
+  onCancel: (upload: FileUpload) => void;
+  className?: string;
+};
 
 function ImageUploadCover({
   upload,
   onCancel,
   className,
 }: ImageUploadCoverProps) {
-  const { file, progress, error } = upload
-  const previewRef = useFilePreviewRef(file)
+  const { file, progress, error } = upload;
+  const previewRef = useFilePreviewRef(file);
 
   return (
     <div className="pointer-events-none absolute inset-0">
       <div
         className={cn(
-          "relative size-full overflow-hidden",
+          'relative size-full overflow-hidden',
           className,
-          error && "ring-2 ring-destructive/60 ring-inset"
+          error && 'ring-2 ring-destructive/60 ring-inset',
         )}
       >
         <img ref={previewRef} alt="" className="size-full object-cover" />
@@ -289,5 +288,5 @@ function ImageUploadCover({
         <X className="size-3.5" />
       </button>
     </div>
-  )
+  );
 }

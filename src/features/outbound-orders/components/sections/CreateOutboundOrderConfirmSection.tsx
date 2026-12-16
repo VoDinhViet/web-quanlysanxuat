@@ -1,11 +1,11 @@
-import { format, parseISO } from "date-fns"
-import { useMemo } from "react"
-import { useField } from "@tanstack/react-form"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { FileText } from "lucide-react"
+import { useField } from '@tanstack/react-form';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { format, parseISO } from 'date-fns';
+import { FileText } from 'lucide-react';
+import { useMemo } from 'react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
-import { Badge } from "@/components/ui/badge"
+import { Badge } from '@/components/ui/badge';
 import {
   Table,
   TableBody,
@@ -14,22 +14,22 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { buildCreateOutboundOrderConfirmColumns } from "@/features/outbound-orders/components/composites/CreateOutboundOrderConfirmColumns"
-import { useUnfulfilledOrderItemLookup } from "@/features/outbound-orders/hooks/use-unfulfilled-order-item-lookup"
-import { createOutboundOrderFormDefaultValues } from "@/features/outbound-orders/schemas/create-outbound-order.schema"
-import { withForm } from "@/hooks/use-app-form"
-import { vnZone } from "@/lib/time"
-import { fulfillmentTypeLabels } from "@/lib/types/outbound-order.type"
+} from '@/components/ui/table';
+import { buildCreateOutboundOrderConfirmColumns } from '@/features/outbound-orders/components/composites/CreateOutboundOrderConfirmColumns';
+import { useUnfulfilledOrderItemLookup } from '@/features/outbound-orders/hooks/use-unfulfilled-order-item-lookup';
+import { createOutboundOrderFormDefaultValues } from '@/features/outbound-orders/schemas/create-outbound-order.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
+import { vnZone } from '@/lib/time';
+import { fulfillmentTypeLabels } from '@/lib/types/outbound-order.type';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type PreviewFieldProps = {
-  label: string
-  value: string
-  className?: string
-}
+  label: string;
+  value: string;
+  className?: string;
+};
 
 function PreviewField({ label, value, className }: PreviewFieldProps) {
   return (
@@ -37,7 +37,7 @@ function PreviewField({ label, value, className }: PreviewFieldProps) {
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }
 
 // Bước ③ — xem lại toàn bộ phiếu trước khi tạo, cùng aesthetic "phiếu kho" của
@@ -50,36 +50,36 @@ export const CreateOutboundOrderConfirmSection = withForm({
   render: function Render({ form }) {
     const fulfillmentDate = useField({
       form,
-      name: "fulfillmentDate",
-    }).state.value
+      name: 'fulfillmentDate',
+    }).state.value;
     const fulfillmentType = useField({
       form,
-      name: "fulfillmentType",
-    }).state.value
-    const items = useField({ form, name: "items" }).state.value
-    const lookupUnfulfilledOrderItem = useUnfulfilledOrderItemLookup()
+      name: 'fulfillmentType',
+    }).state.value;
+    const items = useField({ form, name: 'items' }).state.value;
+    const lookupUnfulfilledOrderItem = useUnfulfilledOrderItemLookup();
 
     const customerName =
       items.length > 0
         ? lookupUnfulfilledOrderItem(items[0].orderItemId)?.customer.name
-        : undefined
+        : undefined;
 
     const totalQuantity = items.reduce(
       (sum, item) => sum + (item.quantity ?? 0),
-      0
-    )
-    const today = format(new Date(), "dd/MM/yyyy HH:mm", { in: vnZone })
+      0,
+    );
+    const today = format(new Date(), 'dd/MM/yyyy HH:mm', { in: vnZone });
 
     const columns = useMemo(
       () => buildCreateOutboundOrderConfirmColumns(lookupUnfulfilledOrderItem),
-      [lookupUnfulfilledOrderItem]
-    )
+      [lookupUnfulfilledOrderItem],
+    );
 
     const table = useTable({
       data: items,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -111,16 +111,16 @@ export const CreateOutboundOrderConfirmSection = withForm({
           </div>
 
           <div className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-3">
-            <PreviewField label="Khách hàng" value={customerName ?? "—"} />
+            <PreviewField label="Khách hàng" value={customerName ?? '—'} />
             <PreviewField
               label="Ngày giao"
               value={
                 fulfillmentDate
                   ? format(
                       parseISO(fulfillmentDate, { in: vnZone }),
-                      "dd/MM/yyyy"
+                      'dd/MM/yyyy',
                     )
-                  : "—"
+                  : '—'
               }
             />
             <PreviewField
@@ -131,9 +131,9 @@ export const CreateOutboundOrderConfirmSection = withForm({
 
           <div className="grid grid-cols-2 divide-x divide-border/50 border-y border-border/50 bg-muted/20">
             {[
-              { label: "Số dòng", value: String(items.length) },
+              { label: 'Số dòng', value: String(items.length) },
               {
-                label: "Tổng SL giao",
+                label: 'Tổng SL giao',
                 value: quantityFormatter.format(totalQuantity),
               },
             ].map((stat) => (
@@ -161,7 +161,7 @@ export const CreateOutboundOrderConfirmSection = withForm({
                       {!header.isPlaceholder &&
                         flexRender(
                           header.column.columnDef.header,
-                          header.getContext()
+                          header.getContext(),
                         )}
                     </TableHead>
                   ))}
@@ -184,7 +184,7 @@ export const CreateOutboundOrderConfirmSection = withForm({
                         >
                           {flexRender(
                             cell.column.columnDef.cell,
-                            cell.getContext()
+                            cell.getContext(),
                           )}
                         </TableCell>
                       ))}
@@ -224,6 +224,6 @@ export const CreateOutboundOrderConfirmSection = withForm({
           }
         </form.Subscribe>
       </div>
-    )
+    );
   },
-})
+});

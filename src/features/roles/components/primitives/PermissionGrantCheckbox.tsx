@@ -1,14 +1,14 @@
-import { Checkbox } from "@/components/ui/checkbox"
-import { cn } from "@/lib/utils"
+import { Checkbox } from '@/components/ui/checkbox';
+import { cn } from '@/lib/utils';
 
 type PermissionGrantCheckboxProps = {
-  checked: boolean
-  indeterminate?: boolean
-  disabled?: boolean
-  onCheckedChange: (checked: boolean) => void
-  label: string
-  className?: string
-}
+  checked: boolean;
+  indeterminate?: boolean;
+  disabled?: boolean;
+  onCheckedChange: (checked: boolean) => void;
+  label: string;
+  className?: string;
+};
 
 /** Tri-state checkbox used at every level a role's permissions are granted in bulk (one
  *  action column, a whole business block, one feature row), so the gesture is the same
@@ -28,7 +28,7 @@ export function PermissionGrantCheckbox({
       disabled={disabled}
       onCheckedChange={onCheckedChange}
       aria-label={label}
-      className={cn("size-4.5", className)}
+      className={cn('size-4.5', className)}
     />
-  )
+  );
 }

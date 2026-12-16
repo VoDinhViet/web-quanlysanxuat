@@ -1,46 +1,50 @@
-import { useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Plus } from "lucide-react"
-import { Wallet } from "@solar-icons/react"
-import { toast } from "sonner"
+import { Wallet } from '@solar-icons/react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Plus } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { saveNcrCostLines } from "@/features/ncrs/api/server-functions/save-ncr-cost-lines.api"
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { saveNcrCostLines } from '@/features/ncrs/api/server-functions/save-ncr-cost-lines.api';
+import type { NcrCostLineDraft } from '@/features/ncrs/components/composites/NcrCostLineRow';
 import {
   costLineGridClass,
   NcrCostLineRow,
-} from "@/features/ncrs/components/composites/NcrCostLineRow"
-import type { NcrCostLineDraft } from "@/features/ncrs/components/composites/NcrCostLineRow"
-import { NcrSectionCard } from "@/features/ncrs/components/layouts/NcrSectionCard"
-import { ncrCostKindLabels, NcrCostKind, NcrStatus } from "@/lib/types/ncr.type"
-import type { NcrDetail } from "@/lib/types/ncr.type"
-import { cn } from "@/lib/utils"
+} from '@/features/ncrs/components/composites/NcrCostLineRow';
+import { NcrSectionCard } from '@/features/ncrs/components/layouts/NcrSectionCard';
+import type { NcrDetail } from '@/lib/types/ncr.type';
+import {
+  NcrCostKind,
+  NcrStatus,
+  ncrCostKindLabels,
+} from '@/lib/types/ncr.type';
+import { cn } from '@/lib/utils';
 
 type NcrCostLinesCardProps = {
-  ncr: NcrDetail
-}
+  ncr: NcrDetail;
+};
 
-const currencyFormatter = new Intl.NumberFormat("vi-VN")
+const currencyFormatter = new Intl.NumberFormat('vi-VN');
 const kindBadgeVariants: Record<
   NcrCostKind,
-  "info" | "success" | "violet" | "neutral"
+  'info' | 'success' | 'violet' | 'neutral'
 > = {
-  [NcrCostKind.MATERIAL]: "info",
-  [NcrCostKind.LABOR]: "success",
-  [NcrCostKind.OUTSOURCING]: "violet",
-  [NcrCostKind.OTHER]: "neutral",
-}
+  [NcrCostKind.MATERIAL]: 'info',
+  [NcrCostKind.LABOR]: 'success',
+  [NcrCostKind.OUTSOURCING]: 'violet',
+  [NcrCostKind.OTHER]: 'neutral',
+};
 
 const columnHeaders = [
-  { label: "Loại chi phí", className: "" },
-  { label: "Diễn giải", className: "" },
-  { label: "Số lượng", className: "text-right" },
-  { label: "Đơn giá (đ)", className: "text-right" },
-  { label: "Thành tiền (đ)", className: "text-right" },
-]
+  { label: 'Loại chi phí', className: '' },
+  { label: 'Diễn giải', className: '' },
+  { label: 'Số lượng', className: 'text-right' },
+  { label: 'Đơn giá (đ)', className: 'text-right' },
+  { label: 'Thành tiền (đ)', className: 'text-right' },
+];
 
 function toDrafts(ncr: NcrDetail): NcrCostLineDraft[] {
   return ncr.costLines.map((line) => ({
@@ -50,16 +54,16 @@ function toDrafts(ncr: NcrDetail): NcrCostLineDraft[] {
     itemId: line.itemId,
     quantity: line.quantity,
     unitPrice: line.unitPrice,
-  }))
+  }));
 }
 
 // Estimated cost lines (dự toán chi phí): the server recomputes `amount = quantity × unitPrice`
 // on save, so the figures shown here are only a live preview.
 export function NcrCostLinesCard({ ncr }: NcrCostLinesCardProps) {
-  const queryClient = useQueryClient()
-  const saveCostLinesFn = useServerFn(saveNcrCostLines)
-  const [drafts, setDrafts] = useState(() => toDrafts(ncr))
-  const isLocked = ncr.status === NcrStatus.CLOSED
+  const queryClient = useQueryClient();
+  const saveCostLinesFn = useServerFn(saveNcrCostLines);
+  const [drafts, setDrafts] = useState(() => toDrafts(ncr));
+  const isLocked = ncr.status === NcrStatus.CLOSED;
 
   const { mutate: save, isPending } = useMutation({
     mutationFn: () =>
@@ -76,18 +80,18 @@ export function NcrCostLinesCard({ ncr }: NcrCostLinesCardProps) {
         },
       }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["ncrs"] })
-      toast.success("Đã lưu dự toán chi phí")
+      await queryClient.invalidateQueries({ queryKey: ['ncrs'] });
+      toast.success('Đã lưu dự toán chi phí');
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const updateDraft = (key: string, patch: Partial<NcrCostLineDraft>) =>
     setDrafts((current) =>
       current.map((draft) =>
-        draft.key === key ? { ...draft, ...patch } : draft
-      )
-    )
+        draft.key === key ? { ...draft, ...patch } : draft,
+      ),
+    );
 
   const addDraft = () =>
     setDrafts((current) => [
@@ -95,28 +99,28 @@ export function NcrCostLinesCard({ ncr }: NcrCostLinesCardProps) {
       {
         key: crypto.randomUUID(),
         kind: NcrCostKind.OTHER,
-        description: "",
+        description: '',
         itemId: null,
         quantity: 1,
         unitPrice: 0,
       },
-    ])
+    ]);
 
   const totalCost = drafts.reduce(
     (sum, draft) => sum + draft.quantity * draft.unitPrice,
-    0
-  )
+    0,
+  );
   const subtotalByKind = drafts.reduce<Partial<Record<NcrCostKind, number>>>(
     (subtotals, draft) => ({
       ...subtotals,
       [draft.kind]:
         (subtotals[draft.kind] ?? 0) + draft.quantity * draft.unitPrice,
     }),
-    {}
-  )
+    {},
+  );
   const usedKinds = Object.values(NcrCostKind).filter(
-    (kind) => (subtotalByKind[kind] ?? 0) > 0
-  )
+    (kind) => (subtotalByKind[kind] ?? 0) > 0,
+  );
 
   return (
     <NcrSectionCard
@@ -145,8 +149,8 @@ export function NcrCostLinesCard({ ncr }: NcrCostLinesCardProps) {
           <div className="space-y-3">
             <div
               className={cn(
-                "hidden gap-x-2 px-0 text-xs font-medium text-foreground/70 sm:grid",
-                costLineGridClass
+                'hidden gap-x-2 px-0 text-xs font-medium text-foreground/70 sm:grid',
+                costLineGridClass,
               )}
             >
               {columnHeaders.map((column) => (
@@ -164,7 +168,7 @@ export function NcrCostLinesCard({ ncr }: NcrCostLinesCardProps) {
                 onChange={(patch) => updateDraft(draft.key, patch)}
                 onRemove={() =>
                   setDrafts((current) =>
-                    current.filter((item) => item.key !== draft.key)
+                    current.filter((item) => item.key !== draft.key),
                   )
                 }
               />
@@ -176,14 +180,14 @@ export function NcrCostLinesCard({ ncr }: NcrCostLinesCardProps) {
           <div className="flex flex-wrap items-center gap-2">
             {usedKinds.map((kind) => (
               <Badge key={kind} variant={kindBadgeVariants[kind]}>
-                {ncrCostKindLabels[kind]}{" "}
+                {ncrCostKindLabels[kind]}{' '}
                 {currencyFormatter.format(subtotalByKind[kind] ?? 0)}
               </Badge>
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <p className="text-sm text-foreground/70">
-              Tổng dự toán:{" "}
+              Tổng dự toán:{' '}
               <span className="text-base font-semibold text-foreground tabular-nums">
                 {currencyFormatter.format(totalCost)} đ
               </span>
@@ -195,7 +199,7 @@ export function NcrCostLinesCard({ ncr }: NcrCostLinesCardProps) {
                   disabled={isPending}
                   onClick={() => save()}
                 >
-                  {isPending ? "Đang lưu..." : "Lưu dự toán"}
+                  {isPending ? 'Đang lưu...' : 'Lưu dự toán'}
                 </Button>
               </PermissionGate>
             )}
@@ -203,5 +207,5 @@ export function NcrCostLinesCard({ ncr }: NcrCostLinesCardProps) {
         </div>
       </div>
     </NcrSectionCard>
-  )
+  );
 }

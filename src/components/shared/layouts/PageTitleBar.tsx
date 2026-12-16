@@ -1,10 +1,10 @@
-import { Fragment } from "react"
-import { useQuery } from "@tanstack/react-query"
-import { ChevronDown, LogOut, Menu } from "lucide-react"
-import { Gallery } from "@solar-icons/react"
-
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Badge } from "@/components/ui/badge"
+import { Gallery } from '@solar-icons/react';
+import { useQuery } from '@tanstack/react-query';
+import { ChevronDown, LogOut, Menu } from 'lucide-react';
+import { Fragment } from 'react';
+import { ThemeToggle } from '@/components/shared/layouts/ThemeToggle';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -12,45 +12,44 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
-import { Button } from "@/components/ui/button"
+} from '@/components/ui/breadcrumb';
+import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { useSidebar } from "@/components/ui/sidebar"
-import { Skeleton } from "@/components/ui/skeleton"
-import { ThemeToggle } from "@/components/shared/layouts/ThemeToggle"
-import { currentUserQueryOptions, useLogout } from "@/features/auth/api"
-import { resolveThumbnailUrl } from "@/lib/file-url"
-import type { FileRouteTypes } from "@/routeTree.gen"
+} from '@/components/ui/dropdown-menu';
+import { useSidebar } from '@/components/ui/sidebar';
+import { Skeleton } from '@/components/ui/skeleton';
+import { currentUserQueryOptions, useLogout } from '@/features/auth/api';
+import { resolveThumbnailUrl } from '@/lib/file-url';
+import type { FileRouteTypes } from '@/routeTree.gen';
 
 export type PageTitleBreadcrumb = {
-  label: string
+  label: string;
   // Typed against the generated route tree — see AppSidebar.tsx's MenuItem.href for why. A
   // href-less, non-last crumb renders as plain text (a group label, not a link) below.
-  href?: FileRouteTypes["to"]
-  params?: Record<string, string>
-}
+  href?: FileRouteTypes['to'];
+  params?: Record<string, string>;
+};
 
 type PageTitleBarProps = {
-  title: string
-  breadcrumbs: PageTitleBreadcrumb[]
-}
+  title: string;
+  breadcrumbs: PageTitleBreadcrumb[];
+};
 
 type PageBreadcrumbsProps = {
-  breadcrumbs: PageTitleBreadcrumb[]
-}
+  breadcrumbs: PageTitleBreadcrumb[];
+};
 
 function PageBreadcrumbs({ breadcrumbs }: PageBreadcrumbsProps) {
   return (
     <Breadcrumb>
       <BreadcrumbList>
         {breadcrumbs.map((breadcrumb, index) => {
-          const isLast = index === breadcrumbs.length - 1
+          const isLast = index === breadcrumbs.length - 1;
 
           return (
             <Fragment key={`${breadcrumb.label}-${index}`}>
@@ -70,21 +69,21 @@ function PageBreadcrumbs({ breadcrumbs }: PageBreadcrumbsProps) {
               </BreadcrumbItem>
               {!isLast && <BreadcrumbSeparator />}
             </Fragment>
-          )
+          );
         })}
       </BreadcrumbList>
     </Breadcrumb>
-  )
+  );
 }
 
 type UserMenuProps = {
-  isLoggingOut: boolean
-  onLogout: () => void
-}
+  isLoggingOut: boolean;
+  onLogout: () => void;
+};
 
 export function UserMenu({ isLoggingOut, onLogout }: UserMenuProps) {
   // Reads the profile the `(authed)` beforeLoad already cached — no extra fetch.
-  const profileQuery = useQuery(currentUserQueryOptions)
+  const profileQuery = useQuery(currentUserQueryOptions);
 
   if (profileQuery.isPending) {
     return (
@@ -95,10 +94,10 @@ export function UserMenu({ isLoggingOut, onLogout }: UserMenuProps) {
           <Skeleton className="h-3 w-16" />
         </span>
       </div>
-    )
+    );
   }
 
-  const profile = profileQuery.data
+  const profile = profileQuery.data;
 
   return (
     <DropdownMenu>
@@ -114,7 +113,7 @@ export function UserMenu({ isLoggingOut, onLogout }: UserMenuProps) {
               {profile?.avatar && (
                 <AvatarImage
                   src={resolveThumbnailUrl(profile.avatar)}
-                  alt={profile.fullName ?? "--"}
+                  alt={profile.fullName ?? '--'}
                 />
               )}
               <AvatarFallback className="bg-muted">
@@ -124,7 +123,7 @@ export function UserMenu({ isLoggingOut, onLogout }: UserMenuProps) {
 
             <span className="hidden min-w-0 text-left lg:block">
               <span className="block truncate text-sm leading-tight font-medium">
-                {profile?.fullName ?? "--"}
+                {profile?.fullName ?? '--'}
               </span>
               {profile?.role?.name && (
                 <span className="block truncate text-xs leading-tight text-muted-foreground">
@@ -143,7 +142,7 @@ export function UserMenu({ isLoggingOut, onLogout }: UserMenuProps) {
             {profile?.avatar && (
               <AvatarImage
                 src={resolveThumbnailUrl(profile.avatar)}
-                alt={profile.fullName ?? "--"}
+                alt={profile.fullName ?? '--'}
               />
             )}
             <AvatarFallback className="bg-muted">
@@ -153,7 +152,7 @@ export function UserMenu({ isLoggingOut, onLogout }: UserMenuProps) {
 
           <div className="min-w-0 space-y-1">
             <p className="truncate text-sm leading-tight font-medium">
-              {profile?.fullName ?? "--"}
+              {profile?.fullName ?? '--'}
             </p>
             {profile?.username && (
               <p className="truncate text-xs leading-tight text-muted-foreground">
@@ -183,12 +182,12 @@ export function UserMenu({ isLoggingOut, onLogout }: UserMenuProps) {
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
-  )
+  );
 }
 
 export function PageTitleBar({ title, breadcrumbs }: PageTitleBarProps) {
-  const { toggleSidebar } = useSidebar()
-  const { mutate: logout, isPending: isLoggingOut } = useLogout()
+  const { toggleSidebar } = useSidebar();
+  const { mutate: logout, isPending: isLoggingOut } = useLogout();
 
   return (
     <header className="flex min-h-22 w-full items-center justify-between gap-4 bg-card px-4 py-4 text-card-foreground shadow-card sm:px-6">
@@ -218,5 +217,5 @@ export function PageTitleBar({ title, breadcrumbs }: PageTitleBarProps) {
         <UserMenu isLoggingOut={isLoggingOut} onLogout={() => logout()} />
       </div>
     </header>
-  )
+  );
 }

@@ -3,26 +3,26 @@ import {
   CloseCircle,
   PenNewSquare,
   SendSquare,
-} from "@solar-icons/react"
+} from '@solar-icons/react';
 
-import { useServerFn } from "@tanstack/react-start"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { Button, LinkButton } from "@/components/ui/button"
-import { OutboundOrderApproveDialog } from "@/features/outbound-orders/components/composites/OutboundOrderApproveDialog"
-import { OutboundOrderCancelDialog } from "@/features/outbound-orders/components/composites/OutboundOrderCancelDialog"
-import { PdfExportActions } from "@/components/shared/composites/PdfExportActions"
-import { exportOutboundOrderPdf } from "@/features/outbound-orders/api/server-functions/export-outbound-order-pdf.api"
-import { OutboundOrderRejectDialog } from "@/features/outbound-orders/components/composites/OutboundOrderRejectDialog"
-import { OutboundOrderSendDialog } from "@/features/outbound-orders/components/composites/OutboundOrderSendDialog"
+import { useServerFn } from '@tanstack/react-start';
+import { PdfExportActions } from '@/components/shared/composites/PdfExportActions';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
+import { exportOutboundOrderPdf } from '@/features/outbound-orders/api/server-functions/export-outbound-order-pdf.api';
+import { OutboundOrderApproveDialog } from '@/features/outbound-orders/components/composites/OutboundOrderApproveDialog';
+import { OutboundOrderCancelDialog } from '@/features/outbound-orders/components/composites/OutboundOrderCancelDialog';
+import { OutboundOrderRejectDialog } from '@/features/outbound-orders/components/composites/OutboundOrderRejectDialog';
+import { OutboundOrderSendDialog } from '@/features/outbound-orders/components/composites/OutboundOrderSendDialog';
+import type { OutboundOrderDetail } from '@/lib/types/outbound-order.type';
 import {
   canUpdateOutboundOrder,
   OutboundOrderStatus,
-} from "@/lib/types/outbound-order.type"
-import type { OutboundOrderDetail } from "@/lib/types/outbound-order.type"
+} from '@/lib/types/outbound-order.type';
 
 type OutboundOrderDetailActionsProps = {
-  order: OutboundOrderDetail
-}
+  order: OutboundOrderDetail;
+};
 
 // BE outbound-orders có 3 route chuyển trạng thái: POST :id/send (DRAFT/REJECTED →
 // PENDING_APPROVAL, gate OQC E205), POST :id/approve (PENDING_APPROVAL → PENDING_DELIVERY, cũng
@@ -34,8 +34,8 @@ type OutboundOrderDetailActionsProps = {
 export function OutboundOrderDetailActions({
   order,
 }: OutboundOrderDetailActionsProps) {
-  const exportOutboundOrderPdfFn = useServerFn(exportOutboundOrderPdf)
-  const { status } = order
+  const exportOutboundOrderPdfFn = useServerFn(exportOutboundOrderPdf);
+  const { status } = order;
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -44,7 +44,7 @@ export function OutboundOrderDetailActions({
           <LinkButton
             to="/manage/outbound-orders/$outboundOrderId"
             params={{ outboundOrderId: order.id }}
-            search={{ mode: "edit" }}
+            search={{ mode: 'edit' }}
             variant="outline"
           >
             <PenNewSquare className="size-4" />
@@ -115,5 +115,5 @@ export function OutboundOrderDetailActions({
         documentName="phiếu giao hàng"
       />
     </div>
-  )
+  );
 }

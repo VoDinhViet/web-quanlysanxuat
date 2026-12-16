@@ -1,26 +1,26 @@
-import { AltArrowLeft } from "@solar-icons/react"
-import { useSuspenseQuery } from "@tanstack/react-query"
-import { format, parseISO } from "date-fns"
-import type { ReactNode } from "react"
+import { AltArrowLeft } from '@solar-icons/react';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { format, parseISO } from 'date-fns';
+import type { ReactNode } from 'react';
 
-import { LinkButton } from "@/components/ui/button"
-import { PurchaseQuotationStatusBadge } from "@/features/purchase-quotations/components/primitives/PurchaseQuotationBadges"
-import { purchaseQuotationComparisonQueryOptions } from "@/features/purchase-quotations/api/options"
-import { PurchaseQuotationDetailActions } from "@/features/purchase-quotations/components/layouts/PurchaseQuotationDetailActions"
-import { vnZone } from "@/lib/time"
-import type { PurchaseQuotationDetail } from "@/lib/types/purchase-quotation.type"
+import { LinkButton } from '@/components/ui/button';
+import { purchaseQuotationComparisonQueryOptions } from '@/features/purchase-quotations/api/options';
+import { PurchaseQuotationDetailActions } from '@/features/purchase-quotations/components/layouts/PurchaseQuotationDetailActions';
+import { PurchaseQuotationStatusBadge } from '@/features/purchase-quotations/components/primitives/PurchaseQuotationBadges';
+import { vnZone } from '@/lib/time';
+import type { PurchaseQuotationDetail } from '@/lib/types/purchase-quotation.type';
 
 type PurchaseQuotationDetailHeaderProps = {
-  purchaseQuotation: PurchaseQuotationDetail
-}
+  purchaseQuotation: PurchaseQuotationDetail;
+};
 
 // Identity + info row, same single-block idiom as PurchaseRequestDetailHeader.tsx.
 export function PurchaseQuotationDetailHeader({
   purchaseQuotation,
 }: PurchaseQuotationDetailHeaderProps) {
   const { data: comparisonItems = [] } = useSuspenseQuery(
-    purchaseQuotationComparisonQueryOptions(purchaseQuotation.id)
-  )
+    purchaseQuotationComparisonQueryOptions(purchaseQuotation.id),
+  );
   return (
     <div className="flex flex-wrap items-start justify-between gap-4 px-4 py-4 sm:px-5 print:hidden">
       <div className="flex min-w-0 flex-col gap-3">
@@ -45,34 +45,34 @@ export function PurchaseQuotationDetailHeader({
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <MetaField
             label="Người tạo"
-            value={purchaseQuotation.creatorBy?.fullName ?? "—"}
+            value={purchaseQuotation.creatorBy?.fullName ?? '—'}
           />
           <MetaField
             label="Ngày tạo"
             value={format(
               parseISO(purchaseQuotation.createdAt, { in: vnZone }),
-              "dd/MM/yyyy HH:mm"
+              'dd/MM/yyyy HH:mm',
             )}
           />
           <MetaField
             label="Số vật tư"
             value={String(
-              purchaseQuotation.items?.length ?? comparisonItems.length
+              purchaseQuotation.items?.length ?? comparisonItems.length,
             )}
           />
-          <MetaField label="Ghi chú" value={purchaseQuotation.note ?? "—"} />
+          <MetaField label="Ghi chú" value={purchaseQuotation.note ?? '—'} />
         </div>
       </div>
 
       <PurchaseQuotationDetailActions purchaseQuotation={purchaseQuotation} />
     </div>
-  )
+  );
 }
 
 type MetaFieldProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 function MetaField({ label, value }: MetaFieldProps) {
   return (
@@ -82,5 +82,5 @@ function MetaField({ label, value }: MetaFieldProps) {
       </p>
       <p className="truncate text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }

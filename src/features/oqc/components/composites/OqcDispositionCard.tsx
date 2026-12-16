@@ -4,28 +4,27 @@ import {
   Filter,
   Sledgehammer,
   TrashBinTrash,
-} from "@solar-icons/react"
-
-import { RadioCardField } from "@/components/shared/composites/RadioCardField"
-import type { RadioCardOption } from "@/components/shared/composites/RadioCardField"
-import { OqcDetailSectionCard } from "@/features/oqc/components/layouts/OqcDetailSectionCard"
+} from '@solar-icons/react';
+import type { RadioCardOption } from '@/components/shared/composites/RadioCardField';
+import { RadioCardField } from '@/components/shared/composites/RadioCardField';
+import { OqcDetailSectionCard } from '@/features/oqc/components/layouts/OqcDetailSectionCard';
 import {
   confirmOqcFormDefaultValues,
   confirmOqcSchema,
-} from "@/features/oqc/schemas/confirm-oqc.schema"
-import { withForm } from "@/hooks/use-app-form"
+} from '@/features/oqc/schemas/confirm-oqc.schema';
+import { withForm } from '@/hooks/use-app-form';
 import {
+  OqcDisposition,
   oqcDispositionDescriptions,
   oqcDispositionLabels,
-  OqcDisposition,
-} from "@/lib/types/oqc.type"
-import { cn } from "@/lib/utils"
+} from '@/lib/types/oqc.type';
+import { cn } from '@/lib/utils';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // numeric(18,3) on the backend — same rounding as confirm-oqc.schema.ts's `scale`.
 function roundToScale(value: number): number {
-  return Math.round(value * 1000) / 1000
+  return Math.round(value * 1000) / 1000;
 }
 
 const sortOption: RadioCardOption<OqcDisposition> = {
@@ -33,20 +32,20 @@ const sortOption: RadioCardOption<OqcDisposition> = {
   label: oqcDispositionLabels[OqcDisposition.SORT],
   description: oqcDispositionDescriptions[OqcDisposition.SORT],
   icon: Filter,
-  activeClassName: "border-primary",
-  chipClassName: "bg-info-soft text-info-ink",
-  badgeClassName: "bg-primary text-primary-foreground",
-}
+  activeClassName: 'border-primary',
+  chipClassName: 'bg-info-soft text-info-ink',
+  badgeClassName: 'bg-primary text-primary-foreground',
+};
 
 const acceptOption: RadioCardOption<OqcDisposition> = {
   value: OqcDisposition.ACCEPT,
   label: oqcDispositionLabels[OqcDisposition.ACCEPT],
   description: oqcDispositionDescriptions[OqcDisposition.ACCEPT],
   icon: DangerTriangle,
-  activeClassName: "border-primary",
-  chipClassName: "bg-warning-soft text-warning-ink",
-  badgeClassName: "bg-primary text-primary-foreground",
-}
+  activeClassName: 'border-primary',
+  chipClassName: 'bg-warning-soft text-warning-ink',
+  badgeClassName: 'bg-primary text-primary-foreground',
+};
 
 // REWORK/SCRAP only exist for lots confirmed before the SORT flow — new lots pick ACCEPT or SORT.
 const legacyOptions: RadioCardOption<OqcDisposition>[] = [
@@ -55,49 +54,49 @@ const legacyOptions: RadioCardOption<OqcDisposition>[] = [
     label: oqcDispositionLabels[OqcDisposition.REWORK],
     description: oqcDispositionDescriptions[OqcDisposition.REWORK],
     icon: Sledgehammer,
-    activeClassName: "border-primary",
-    chipClassName: "bg-info-soft text-info-ink",
-    badgeClassName: "bg-primary text-primary-foreground",
+    activeClassName: 'border-primary',
+    chipClassName: 'bg-info-soft text-info-ink',
+    badgeClassName: 'bg-primary text-primary-foreground',
   },
   {
     value: OqcDisposition.SCRAP,
     label: oqcDispositionLabels[OqcDisposition.SCRAP],
     description: oqcDispositionDescriptions[OqcDisposition.SCRAP],
     icon: TrashBinTrash,
-    activeClassName: "border-destructive",
-    chipClassName: "bg-destructive-soft text-destructive-ink",
-    badgeClassName: "bg-destructive text-destructive-foreground",
+    activeClassName: 'border-destructive',
+    chipClassName: 'bg-destructive-soft text-destructive-ink',
+    badgeClassName: 'bg-destructive text-destructive-foreground',
   },
-]
+];
 
 type SortSplitProps = {
-  quantity: number
-  unitName: string
-  sortNgQty: number | undefined
-}
+  quantity: number;
+  unitName: string;
+  sortNgQty: number | undefined;
+};
 
 // NG hợp lệ khi nằm trong [0, SL lô]; ngoài khoảng đó (hoặc chưa nhập) thì không có phần OK để hiển thị.
 function resolveSortSplit({ quantity, sortNgQty }: SortSplitProps) {
   if (sortNgQty === undefined || sortNgQty < 0 || sortNgQty > quantity) {
-    return null
+    return null;
   }
-  const okQty = roundToScale(quantity - sortNgQty)
-  return { okQty, ngQty: sortNgQty }
+  const okQty = roundToScale(quantity - sortNgQty);
+  return { okQty, ngQty: sortNgQty };
 }
 
 // Gợi ý dưới ô SL NG: hai chip OK (tự tính, nhập kho) / NG (sinh NCR). Render trong
 // FieldDescription (đã là <p>) nên chỉ trả về inline.
 function SortSplitPreview(props: SortSplitProps) {
-  const split = resolveSortSplit(props)
-  const { quantity, unitName } = props
+  const split = resolveSortSplit(props);
+  const { quantity, unitName } = props;
 
   if (!split) {
     return (
-      <span className={cn(props.sortNgQty !== undefined && "text-destructive")}>
+      <span className={cn(props.sortNgQty !== undefined && 'text-destructive')}>
         SL NG phải từ 0 đến {quantityFormatter.format(quantity)} {unitName} (SL
         lô).
       </span>
-    )
+    );
   }
 
   return (
@@ -106,30 +105,30 @@ function SortSplitPreview(props: SortSplitProps) {
         <span className="size-1.5 rounded-full bg-success" />
         <span className="font-semibold">
           {quantityFormatter.format(split.okQty)}
-        </span>{" "}
+        </span>{' '}
         {unitName} OK nhập kho
       </span>
       <span
         className={cn(
-          "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1",
+          'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1',
           split.ngQty > 0
-            ? "bg-destructive-soft text-destructive-ink"
-            : "bg-muted text-muted-foreground"
+            ? 'bg-destructive-soft text-destructive-ink'
+            : 'bg-muted text-muted-foreground',
         )}
       >
         <span
           className={cn(
-            "size-1.5 rounded-full",
-            split.ngQty > 0 ? "bg-destructive" : "bg-muted-foreground/50"
+            'size-1.5 rounded-full',
+            split.ngQty > 0 ? 'bg-destructive' : 'bg-muted-foreground/50',
           )}
         />
         <span className="font-semibold">
           {quantityFormatter.format(split.ngQty)}
-        </span>{" "}
-        {unitName} NG {split.ngQty > 0 ? "sinh NCR nội bộ" : "không sinh NCR"}
+        </span>{' '}
+        {unitName} NG {split.ngQty > 0 ? 'sinh NCR nội bộ' : 'không sinh NCR'}
       </span>
     </span>
-  )
+  );
 }
 
 // QUYẾT ĐỊNH XỬ LÝ — chỉ được render khi `result` (live) = FAIL, OqcDetailForm.tsx quyết định
@@ -141,7 +140,7 @@ export const OqcDispositionCard = withForm({
   props: {
     disabled: false,
     quantity: 0,
-    unitName: "",
+    unitName: '',
     showLegacyDispositions: false,
   },
   render: function Render({
@@ -155,7 +154,7 @@ export const OqcDispositionCard = withForm({
       acceptOption,
       sortOption,
       ...(showLegacyDispositions ? legacyOptions : []),
-    ]
+    ];
 
     return (
       <OqcDetailSectionCard
@@ -182,7 +181,7 @@ export const OqcDispositionCard = withForm({
                   <p className="rounded-lg bg-warning-soft px-3 py-2.5 text-xs font-medium text-warning-ink">
                     Hoàn thành ngay — không cần kiểm lại.
                   </p>
-                )
+                );
               }
 
               if (disposition === OqcDisposition.SORT) {
@@ -192,10 +191,10 @@ export const OqcDispositionCard = withForm({
                     listeners={{
                       onChange: ({ value }) =>
                         form.setFieldValue(
-                          "sortOkQty",
+                          'sortOkQty',
                           value === undefined
                             ? undefined
-                            : roundToScale(quantity - value)
+                            : roundToScale(quantity - value),
                         ),
                     }}
                   >
@@ -217,7 +216,7 @@ export const OqcDispositionCard = withForm({
                       />
                     )}
                   </form.AppField>
-                )
+                );
               }
 
               if (disposition === OqcDisposition.REWORK) {
@@ -226,7 +225,7 @@ export const OqcDispositionCard = withForm({
                     Chuyển "Đang rework" — trả xưởng sửa lại, QC lấy mẫu và xác
                     nhận lại trên cùng phiếu này tới khi PASS.
                   </p>
-                )
+                );
               }
 
               if (disposition === OqcDisposition.SCRAP) {
@@ -235,10 +234,10 @@ export const OqcDispositionCard = withForm({
                     Hoàn thành ngay — loại bỏ hẳn lô hàng, giải phóng lại quota
                     lô của công đoạn.
                   </p>
-                )
+                );
               }
 
-              return null
+              return null;
             }}
           </form.Subscribe>
 
@@ -254,6 +253,6 @@ export const OqcDispositionCard = withForm({
           </form.AppField>
         </div>
       </OqcDetailSectionCard>
-    )
+    );
   },
-})
+});

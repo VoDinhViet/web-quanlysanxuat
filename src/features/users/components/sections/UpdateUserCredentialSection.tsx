@@ -1,10 +1,10 @@
-import { useField } from "@tanstack/react-form"
-import { useQuery } from "@tanstack/react-query"
+import { useField } from '@tanstack/react-form';
+import { useQuery } from '@tanstack/react-query';
 
-import { Switch } from "@/components/ui/switch"
-import { withForm } from "@/hooks/use-app-form"
-import { rolesQueryOptions } from "@/features/roles/api"
-import { updateUserFormDefaultValues } from "@/features/users/schemas/update-user.schema"
+import { Switch } from '@/components/ui/switch';
+import { rolesQueryOptions } from '@/features/roles/api';
+import { updateUserFormDefaultValues } from '@/features/users/schemas/update-user.schema';
+import { withForm } from '@/hooks/use-app-form';
 
 export const UpdateUserCredentialSection = withForm({
   defaultValues: updateUserFormDefaultValues,
@@ -19,19 +19,19 @@ export const UpdateUserCredentialSection = withForm({
     // `GET /roles` đòi `roles:read`, còn trang này chỉ đòi `users:update` — không thể prefetch
     // ở loader (thiếu quyền sẽ làm sập cả trang qua errorComponent chung). `useQuery` để thiếu
     // quyền chỉ làm rỗng combobox Vai trò, vốn đã optional.
-    const rolesQuery = useQuery(rolesQueryOptions())
-    const roles = rolesQuery.data ?? []
+    const rolesQuery = useQuery(rolesQueryOptions());
+    const roles = rolesQuery.data ?? [];
     const roleOptions = roles.map((role) => ({
       value: role.id,
       label: role.name,
-    }))
+    }));
 
     // Fields stay on screen when the toggle is off so the section keeps its shape — they're
     // just inert. `credential` is undefined then, so an untoggled account still submits as "no
     // account".
-    const credential = useField({ form, name: "credential" }).state.value
-    const hasCredential = hasExistingCredential || credential != null
-    const credentialFieldsDisabled = disabled || !hasCredential
+    const credential = useField({ form, name: 'credential' }).state.value;
+    const hasCredential = hasExistingCredential || credential != null;
+    const credentialFieldsDisabled = disabled || !hasCredential;
 
     return (
       <div>
@@ -42,8 +42,8 @@ export const UpdateUserCredentialSection = withForm({
             </h2>
             <p className="text-sm text-muted-foreground">
               {hasExistingCredential
-                ? "Nhân viên này đã có quyền đăng nhập hệ thống"
-                : "Tùy chọn — cho phép nhân viên đăng nhập hệ thống"}
+                ? 'Nhân viên này đã có quyền đăng nhập hệ thống'
+                : 'Tùy chọn — cho phép nhân viên đăng nhập hệ thống'}
             </p>
           </div>
 
@@ -68,13 +68,13 @@ export const UpdateUserCredentialSection = withForm({
                     field.handleChange(
                       checked
                         ? {
-                            username: "",
-                            email: "",
-                            password: "",
-                            roleId: "",
+                            username: '',
+                            email: '',
+                            password: '',
+                            roleId: '',
                             credentialEnabled: true,
                           }
-                        : undefined
+                        : undefined,
                     )
                   }
                   disabled={disabled}
@@ -111,11 +111,11 @@ export const UpdateUserCredentialSection = withForm({
           <form.AppField name="credential.password">
             {(field) => (
               <field.PasswordField
-                label={hasExistingCredential ? "Mật khẩu mới" : "Mật khẩu"}
+                label={hasExistingCredential ? 'Mật khẩu mới' : 'Mật khẩu'}
                 placeholder={
                   hasExistingCredential
-                    ? "Để trống nếu không đổi mật khẩu"
-                    : "Nhập mật khẩu"
+                    ? 'Để trống nếu không đổi mật khẩu'
+                    : 'Nhập mật khẩu'
                 }
                 disabled={credentialFieldsDisabled}
               />
@@ -135,6 +135,6 @@ export const UpdateUserCredentialSection = withForm({
           </form.AppField>
         </div>
       </div>
-    )
+    );
   },
-})
+});

@@ -1,12 +1,11 @@
-import { Info, Lightbulb } from "lucide-react"
-
+import { Info, Lightbulb } from 'lucide-react';
+import { InventoryReceiptStatusBadge } from '@/features/inventory-receipts/components/primitives/InventoryReceiptBadges';
 import {
   InventoryReceiptStatus,
   inventoryReceiptStatusDescriptions,
-} from "@/lib/types/inventory-receipt.type"
-import { InventoryReceiptStatusBadge } from "@/features/inventory-receipts/components/primitives/InventoryReceiptBadges"
+} from '@/lib/types/inventory-receipt.type';
 
-const statuses = Object.values(InventoryReceiptStatus)
+const statuses = Object.values(InventoryReceiptStatus);
 
 export function InventoryReceiptLegend() {
   return (
@@ -44,19 +43,19 @@ export function InventoryReceiptLegend() {
             kho.
           </p>
           <p>
-            • Chỉ phiếu ở trạng thái{" "}
+            • Chỉ phiếu ở trạng thái{' '}
             <strong className="font-medium text-foreground">Nháp</strong> mới
             cho phép sửa hoặc xóa.
           </p>
           <p>
-            • Đã hỗ trợ tính năng{" "}
+            • Đã hỗ trợ tính năng{' '}
             <strong className="font-medium text-foreground">
               In phiếu nhập kho
-            </strong>{" "}
+            </strong>{' '}
             trực tiếp từ danh sách và trang chi tiết.
           </p>
         </div>
       </div>
     </div>
-  )
+  );
 }

@@ -1,15 +1,15 @@
-import { AltArrowLeft } from "@solar-icons/react"
+import { AltArrowLeft } from '@solar-icons/react';
 
-import { LinkButton } from "@/components/ui/button"
-import { ProductionJobHeaderActions } from "@/features/production-jobs/components/composites/ProductionJobHeaderActions"
-import { ProductionJobHeaderFacts } from "@/features/production-jobs/components/composites/ProductionJobHeaderFacts"
-import { ProductionJobStatusBadge } from "@/features/production-jobs/components/primitives/ProductionJobBadges"
-import { ProductionJobDetailTabs } from "@/features/production-jobs/components/layouts/ProductionJobDetailTabs"
-import type { ProductionJobDetail } from "@/lib/types/production-job.type"
+import { LinkButton } from '@/components/ui/button';
+import { ProductionJobHeaderActions } from '@/features/production-jobs/components/composites/ProductionJobHeaderActions';
+import { ProductionJobHeaderFacts } from '@/features/production-jobs/components/composites/ProductionJobHeaderFacts';
+import { ProductionJobDetailTabs } from '@/features/production-jobs/components/layouts/ProductionJobDetailTabs';
+import { ProductionJobStatusBadge } from '@/features/production-jobs/components/primitives/ProductionJobBadges';
+import type { ProductionJobDetail } from '@/lib/types/production-job.type';
 
 type ProductionJobDetailHeaderProps = {
-  productionJob: ProductionJobDetail
-}
+  productionJob: ProductionJobDetail;
+};
 
 // Back link, then title + status on the left with the lifecycle actions on the right, the facts
 // card below, and the tab strip closing the block (same shape as ProductDetailHeader.tsx).
@@ -47,5 +47,5 @@ export function ProductionJobDetailHeader({
 
       <ProductionJobDetailTabs />
     </>
-  )
+  );
 }

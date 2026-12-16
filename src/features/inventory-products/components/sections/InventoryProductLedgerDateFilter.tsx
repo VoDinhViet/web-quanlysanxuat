@@ -1,6 +1,6 @@
-import { useNavigate, useSearch } from "@tanstack/react-router"
+import { useNavigate, useSearch } from '@tanstack/react-router';
 
-import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
+import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
 
 // Lives beside the "Thẻ kho thành phẩm" section label in InventoryProductDetailPage.tsx, not
 // inside the ledger panel itself. Applies immediately on change — same immediate-apply
@@ -8,15 +8,15 @@ import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
 // exists anywhere).
 export function InventoryProductLedgerDateFilter() {
   const search = useSearch({
-    from: "/(authed)/manage_/inventory-products_/$itemId",
-  })
+    from: '/(authed)/manage_/inventory-products_/$itemId',
+  });
   const navigate = useNavigate({
-    from: "/manage/inventory-products/$itemId",
-  })
+    from: '/manage/inventory-products/$itemId',
+  });
 
   const handleChange = (
     startDate: string | undefined,
-    endDate: string | undefined
+    endDate: string | undefined,
   ) => {
     void navigate({
       search: (prev) => ({
@@ -25,8 +25,8 @@ export function InventoryProductLedgerDateFilter() {
         endDate,
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   return (
     <div className="w-full max-w-72 py-2">
@@ -37,5 +37,5 @@ export function InventoryProductLedgerDateFilter() {
         onChange={handleChange}
       />
     </div>
-  )
+  );
 }

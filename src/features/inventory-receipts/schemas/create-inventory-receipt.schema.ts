@@ -1,17 +1,16 @@
-import { z } from "zod"
+import { z } from 'zod';
 
 import {
   getReceiptDateRange,
   RECEIPT_DATE_OUT_OF_RANGE_MESSAGE,
-} from "@/features/inventory-receipts/constants/receipt-date"
+} from '@/features/inventory-receipts/constants/receipt-date';
 
-import { inventoryReceiptItemFormSchema } from "@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema"
-import { emptyToUndefined, toIsoDate } from "@/lib/zod-transforms"
-
+import { inventoryReceiptItemFormSchema } from '@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema';
 import {
   InventoryReceiptAssetType,
   InventoryReceiptType,
-} from "@/lib/types/inventory-receipt.type"
+} from '@/lib/types/inventory-receipt.type';
+import { emptyToUndefined, toIsoDate } from '@/lib/zod-transforms';
 
 // Wire contract for POST /api/inventory-receipts — also the client-side onSubmit
 // validator for CreateInventoryReceiptForm. `code` bỏ trống để BE tự sinh
@@ -23,7 +22,7 @@ export const createInventoryReceiptSchema = z.object({
   code: z
     .string()
     .trim()
-    .max(50, "Mã tối đa 50 ký tự")
+    .max(50, 'Mã tối đa 50 ký tự')
     .transform(emptyToUndefined),
   receiptType: z.enum(InventoryReceiptType),
   // Optional cùng lý do requiresIqc bên dưới — mọi làn tạo phiếu đều có select thật cho field
@@ -32,10 +31,10 @@ export const createInventoryReceiptSchema = z.object({
   assetType: z.enum(InventoryReceiptAssetType).optional(),
   receiptDate: z
     .string()
-    .min(1, "Vui lòng chọn ngày chứng từ")
+    .min(1, 'Vui lòng chọn ngày chứng từ')
     .refine((value) => {
-      const { min, max } = getReceiptDateRange()
-      return value >= min && value <= max
+      const { min, max } = getReceiptDateRange();
+      return value >= min && value <= max;
     }, RECEIPT_DATE_OUT_OF_RANGE_MESSAGE)
     .transform(toIsoDate),
   supplierId: z.string().trim().transform(emptyToUndefined),
@@ -50,34 +49,34 @@ export const createInventoryReceiptSchema = z.object({
   note: z
     .string()
     .trim()
-    .max(1000, "Ghi chú tối đa 1000 ký tự")
+    .max(1000, 'Ghi chú tối đa 1000 ký tự')
     .transform(emptyToUndefined),
   // PO / Lý do nhập — BE bắt buộc khi receiptType = OTHER; làn "Nhập từ khác" và "Khách hàng" tự refine bắt buộc.
   reason: z
     .string()
     .trim()
-    .max(500, "Lý do tối đa 500 ký tự")
+    .max(500, 'Lý do tối đa 500 ký tự')
     .transform(emptyToUndefined),
   items: z
     .array(inventoryReceiptItemFormSchema)
-    .min(1, "Phiếu cần ít nhất một dòng vật tư"),
-})
+    .min(1, 'Phiếu cần ít nhất một dòng vật tư'),
+});
 
 export type CreateInventoryReceiptSchema = z.input<
   typeof createInventoryReceiptSchema
->
+>;
 
 export const createInventoryReceiptFormDefaultValues: CreateInventoryReceiptSchema =
   {
-    code: "",
+    code: '',
     receiptType: InventoryReceiptType.PURCHASE,
-    receiptDate: "",
-    supplierId: "",
-    customerId: "",
-    purchaseRequestId: "",
-    productionOrderId: "",
-    productionJobId: "",
-    note: "",
-    reason: "",
+    receiptDate: '',
+    supplierId: '',
+    customerId: '',
+    purchaseRequestId: '',
+    productionOrderId: '',
+    productionJobId: '',
+    note: '',
+    reason: '',
     items: [],
-  }
+  };

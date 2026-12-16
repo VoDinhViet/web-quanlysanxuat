@@ -1,39 +1,38 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useDebounceCallback } from "usehooks-ts"
-import { Plus, RotateCw, Search } from "lucide-react"
-
-import { Button, LinkButton } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { Plus, RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
+import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
+import { Button, LinkButton } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
-import { purchaseQuotationStatusLabels } from "@/lib/types/purchase-quotation.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-import type { PurchaseQuotationStatus } from "@/lib/types/purchase-quotation.type"
+} from '@/components/ui/select';
+import type { PurchaseQuotationStatus } from '@/lib/types/purchase-quotation.type';
+import { purchaseQuotationStatusLabels } from '@/lib/types/purchase-quotation.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
 const statusFilterOptions = [
-  { value: "all", label: "Tất cả" },
+  { value: 'all', label: 'Tất cả' },
   ...buildOptionsFromLabels(purchaseQuotationStatusLabels),
-]
+];
 
 export function PurchaseQuotationsTableFilter() {
   const search = useSearch({
-    from: "/(authed)/manage_/purchase-quotations/",
-  })
-  const navigate = useNavigate({ from: "/manage/purchase-quotations/" })
-  const [q, setQ] = useState(search.q ?? "")
+    from: '/(authed)/manage_/purchase-quotations/',
+  });
+  const navigate = useNavigate({ from: '/manage/purchase-quotations/' });
+  const [q, setQ] = useState(search.q ?? '');
 
   // Filters as the user types, 300ms after the last keystroke — same idiom as
   // PurchaseOrdersTableFilter.tsx.
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -41,18 +40,18 @@ export function PurchaseQuotationsTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleStatusChange = (value: string) => {
     const status =
-      value === "all" ? undefined : (value as PurchaseQuotationStatus)
-    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) })
-  }
+      value === 'all' ? undefined : (value as PurchaseQuotationStatus);
+    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) });
+  };
 
   const handleQuotationDateRangeChange = (
     startDate: string | undefined,
-    endDate: string | undefined
+    endDate: string | undefined,
   ) => {
     void navigate({
       search: (prev) => ({
@@ -61,14 +60,14 @@ export function PurchaseQuotationsTableFilter() {
         endDate,
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const resetFilters = () => {
     // Cancel first: a debounced call still in flight would re-apply the term the user just
     // cleared, ~300ms after the box goes blank.
-    handleSearch.cancel()
-    setQ("")
+    handleSearch.cancel();
+    setQ('');
     void navigate({
       search: (prev) => {
         const {
@@ -77,11 +76,11 @@ export function PurchaseQuotationsTableFilter() {
           startDate: _startDate,
           endDate: _endDate,
           ...rest
-        } = prev
-        return { ...rest, page: 1 }
+        } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
@@ -96,7 +95,7 @@ export function PurchaseQuotationsTableFilter() {
             </Label>
             <Select
               items={statusFilterOptions}
-              value={search.status ?? "all"}
+              value={search.status ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleStatusChange(value)
               }
@@ -146,8 +145,8 @@ export function PurchaseQuotationsTableFilter() {
                 placeholder="Tìm theo mã RFQ, mã PR, vật tư..."
                 value={q}
                 onChange={(event) => {
-                  setQ(event.target.value)
-                  handleSearch(event.target.value)
+                  setQ(event.target.value);
+                  handleSearch(event.target.value);
                 }}
               />
               <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -176,5 +175,5 @@ export function PurchaseQuotationsTableFilter() {
         </div>
       </div>
     </div>
-  )
+  );
 }

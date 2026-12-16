@@ -1,49 +1,48 @@
-import { useState } from "react"
-import { ErrorCode, useDropzone } from "react-dropzone"
-import { FileText, Paperclip, X } from "lucide-react"
-
-import { FileUploadProgress } from "@/components/shared/composites/FileUploadProgress"
-import { Button } from "@/components/ui/button"
+import { FileText, Paperclip, X } from 'lucide-react';
+import { useState } from 'react';
+import type { FileRejection } from 'react-dropzone';
+import { ErrorCode, useDropzone } from 'react-dropzone';
+import { FileUploadProgress } from '@/components/shared/composites/FileUploadProgress';
+import { Button } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { resolveFileUrl } from "@/lib/file-url"
+} from '@/components/ui/tooltip';
+import { useFileUploads } from '@/hooks/use-file-uploads';
+import type { FileFieldValue } from '@/lib/file-field.schema';
+import { resolveFileUrl } from '@/lib/file-url';
 import {
   ACCEPTED_DOCUMENT_TYPES,
   MAX_DOCUMENT_SIZE_BYTES,
   MAX_DOCUMENT_SIZE_MB,
   UploadType,
-} from "@/lib/types/file.type"
-import { useFileUploads } from "@/hooks/use-file-uploads"
-import { cn } from "@/lib/utils"
-import type { FileFieldValue } from "@/lib/file-field.schema"
-import type { FileRejection } from "react-dropzone"
+} from '@/lib/types/file.type';
+import { cn } from '@/lib/utils';
 
 function resolveDropRejectionMessage(
-  rejections: FileRejection[]
+  rejections: FileRejection[],
 ): string | null {
   switch (rejections[0]?.errors[0]?.code) {
     case ErrorCode.FileInvalidType:
-      return "Định dạng file không được hỗ trợ."
+      return 'Định dạng file không được hỗ trợ.';
     case ErrorCode.FileTooLarge:
-      return "Kích thước file vượt quá giới hạn cho phép."
+      return 'Kích thước file vượt quá giới hạn cho phép.';
     default:
-      return rejections.length > 0 ? "Không thể tải file lên." : null
+      return rejections.length > 0 ? 'Không thể tải file lên.' : null;
   }
 }
 
 type SupplierDocumentsFieldProps = {
-  value: FileFieldValue[]
+  value: FileFieldValue[];
   // Chấp nhận cả updater function (không chỉ giá trị) — bắt buộc để tránh race khi thả nhiều
   // file liên tiếp (xem onDropAccepted bên dưới): `field.handleChange` của TanStack Form vốn đã
   // hỗ trợ dạng này (`Updater<TData>`).
   onChange: (
-    value: FileFieldValue[] | ((prev: FileFieldValue[]) => FileFieldValue[])
-  ) => void
-  disabled?: boolean
-}
+    value: FileFieldValue[] | ((prev: FileFieldValue[]) => FileFieldValue[]),
+  ) => void;
+  disabled?: boolean;
+};
 
 // Tài liệu đính kèm NCC (hợp đồng, báo giá, chứng nhận chất lượng) — component riêng của feature
 // suppliers, không dùng chung với orders/iqc/oqc.
@@ -52,11 +51,11 @@ export function SupplierDocumentsField({
   onChange,
   disabled,
 }: SupplierDocumentsFieldProps) {
-  const [clientError, setClientError] = useState<string | null>(null)
+  const [clientError, setClientError] = useState<string | null>(null);
   const { uploads, upload, retry, cancel } = useFileUploads(
     UploadType.SUPPLIER_DOCUMENT,
-    (uploaded) => onChange((prev) => [...prev, ...uploaded])
-  )
+    (uploaded) => onChange((prev) => [...prev, ...uploaded]),
+  );
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     accept: ACCEPTED_DOCUMENT_TYPES,
@@ -64,16 +63,16 @@ export function SupplierDocumentsField({
     multiple: true,
     disabled,
     onDropAccepted: (files) => {
-      setClientError(null)
-      upload(files)
+      setClientError(null);
+      upload(files);
     },
     onDropRejected: (rejections) =>
       setClientError(resolveDropRejectionMessage(rejections)),
-  })
+  });
 
   const removeFile = (id: string) => {
-    onChange((prev) => prev.filter((file) => file.id !== id))
-  }
+    onChange((prev) => prev.filter((file) => file.id !== id));
+  };
 
   return (
     <div className="space-y-3">
@@ -93,11 +92,11 @@ export function SupplierDocumentsField({
 
       <div
         {...getRootProps({
-          role: "button",
-          "aria-label": "Tải tài liệu đính kèm lên",
+          role: 'button',
+          'aria-label': 'Tải tài liệu đính kèm lên',
           className: cn(
-            "relative w-full outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            disabled && "pointer-events-none opacity-50"
+            'relative w-full outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            disabled && 'pointer-events-none opacity-50',
           ),
         })}
       >
@@ -105,18 +104,18 @@ export function SupplierDocumentsField({
 
         <div
           className={cn(
-            "flex min-h-28 w-full flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed border-input bg-muted/40 px-4 py-4 text-center transition-colors",
-            isDragActive && "border-primary bg-primary/5"
+            'flex min-h-28 w-full flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed border-input bg-muted/40 px-4 py-4 text-center transition-colors',
+            isDragActive && 'border-primary bg-primary/5',
           )}
         >
           <Paperclip className="size-5 text-muted-foreground/60" />
           <div className="min-w-0">
             <p className="text-xs text-muted-foreground">
-              Kéo thả file vào đây hoặc{" "}
+              Kéo thả file vào đây hoặc{' '}
               <span className="font-medium text-primary">chọn file</span>
             </p>
             <p className="text-xs text-muted-foreground">
-              Hỗ trợ: PDF, Word, Excel, PowerPoint, Bản vẽ, File nén... (tối đa{" "}
+              Hỗ trợ: PDF, Word, Excel, PowerPoint, Bản vẽ, File nén... (tối đa{' '}
               {MAX_DOCUMENT_SIZE_MB}MB)
             </p>
           </div>
@@ -171,5 +170,5 @@ export function SupplierDocumentsField({
         compact
       />
     </div>
-  )
+  );
 }

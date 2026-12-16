@@ -1,35 +1,35 @@
-import { createFileRoute, notFound } from "@tanstack/react-router"
-import { z } from "zod"
+import { createFileRoute, notFound } from '@tanstack/react-router';
+import { z } from 'zod';
 
-import { LayoutPagePending } from "@/components/shared/layouts/LayoutPagePending"
-import { SupplierDetailPage } from "@/features/suppliers/pages/SupplierDetailPage"
+import { LayoutPagePending } from '@/components/shared/layouts/LayoutPagePending';
+import { countryOptionsQueryOptions } from '@/features/countries/api';
 import {
   supplierGroupOptionsQueryOptions,
   supplierQueryOptions,
-} from "@/features/suppliers/api/options"
-import { countryOptionsQueryOptions } from "@/features/countries/api"
+} from '@/features/suppliers/api/options';
+import { SupplierDetailPage } from '@/features/suppliers/pages/SupplierDetailPage';
 
 export const Route = createFileRoute(
-  "/(authed)/manage_/suppliers_/$supplierId"
+  '/(authed)/manage_/suppliers_/$supplierId',
 )({
   beforeLoad: ({ params }) => {
-    if (!z.uuid().safeParse(params.supplierId).success) throw notFound()
+    if (!z.uuid().safeParse(params.supplierId).success) throw notFound();
   },
   loader: ({ context, params }) =>
     Promise.all([
       context.queryClient.query({
         ...supplierQueryOptions(params.supplierId),
-        staleTime: "static",
+        staleTime: 'static',
       }),
       context.queryClient.query({
         ...supplierGroupOptionsQueryOptions(),
-        staleTime: "static",
+        staleTime: 'static',
       }),
       context.queryClient.query({
         ...countryOptionsQueryOptions(),
-        staleTime: "static",
+        staleTime: 'static',
       }),
     ]),
   component: SupplierDetailPage,
   pendingComponent: LayoutPagePending,
-})
+});

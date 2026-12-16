@@ -1,6 +1,11 @@
-import { useMemo } from "react"
-import { PackageSearch, TriangleAlert } from "lucide-react"
-
+import {
+  createColumnHelper,
+  flexRender,
+  useTable,
+} from '@tanstack/react-table';
+import { PackageSearch, TriangleAlert } from 'lucide-react';
+import { useMemo } from 'react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
   Table,
   TableBody,
@@ -8,44 +13,42 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { createColumnHelper, flexRender, useTable } from "@tanstack/react-table"
-import { PaymentRequestInvoiceField } from "@/features/payment-requests/components/composites/PaymentRequestInvoiceField"
-import { PaymentRequestFormSection } from "@/features/payment-requests/components/composites/PaymentRequestFormSection"
-import { PaymentRequestNoteField } from "@/features/payment-requests/components/composites/PaymentRequestNoteField"
-import { PaymentRequestExtraCostField } from "@/features/payment-requests/components/composites/PaymentRequestExtraCostField"
-import { currencyFormatter, formatSignedAmount } from "@/lib/currency"
-import { appTableFeatures } from "@/lib/table-features"
-import { cn } from "@/lib/utils"
-import { PaymentRequestStatus } from "@/lib/types/payment-request.type"
-import { toVietnameseCurrencyWords } from "@/lib/vietnamese-number-words"
+} from '@/components/ui/table';
+import { PaymentRequestExtraCostField } from '@/features/payment-requests/components/composites/PaymentRequestExtraCostField';
+import { PaymentRequestFormSection } from '@/features/payment-requests/components/composites/PaymentRequestFormSection';
+import { PaymentRequestInvoiceField } from '@/features/payment-requests/components/composites/PaymentRequestInvoiceField';
+import { PaymentRequestNoteField } from '@/features/payment-requests/components/composites/PaymentRequestNoteField';
+import { currencyFormatter, formatSignedAmount } from '@/lib/currency';
+import { appTableFeatures } from '@/lib/table-features';
 import type {
   PaymentRequestDetail,
   PaymentRequestItem,
-} from "@/lib/types/payment-request.type"
+} from '@/lib/types/payment-request.type';
+import { PaymentRequestStatus } from '@/lib/types/payment-request.type';
+import { cn } from '@/lib/utils';
+import { toVietnameseCurrencyWords } from '@/lib/vietnamese-number-words';
 
-const col = createColumnHelper<typeof appTableFeatures, PaymentRequestItem>()
-const numberFmt = new Intl.NumberFormat("vi-VN")
+const col = createColumnHelper<typeof appTableFeatures, PaymentRequestItem>();
+const numberFmt = new Intl.NumberFormat('vi-VN');
 
 function buildItemColumns(hasQuotation: boolean) {
   return col.columns([
     col.display({
-      id: "stt",
-      header: "STT",
+      id: 'stt',
+      header: 'STT',
       meta: {
-        headerClassName: "w-12 text-center",
-        cellClassName: "text-center text-muted-foreground",
+        headerClassName: 'w-12 text-center',
+        cellClassName: 'text-center text-muted-foreground',
       },
       cell: ({ row }) => row.index + 1,
     }),
 
     col.display({
-      id: "item",
-      header: "Vật tư / Hàng hóa",
-      meta: { headerClassName: "min-w-44" },
+      id: 'item',
+      header: 'Vật tư / Hàng hóa',
+      meta: { headerClassName: 'min-w-44' },
       cell: ({ row }) => {
-        const { supplyName, supplyCode } = row.original
+        const { supplyName, supplyCode } = row.original;
         return (
           <div className="space-y-0.5">
             <p className="font-medium text-foreground">{supplyName}</p>
@@ -53,101 +56,105 @@ function buildItemColumns(hasQuotation: boolean) {
               {supplyCode}
             </p>
           </div>
-        )
+        );
       },
     }),
 
     col.display({
-      id: "orderedQty",
-      header: "SL đặt mua",
+      id: 'orderedQty',
+      header: 'SL đặt mua',
       meta: {
-        headerClassName: "min-w-28 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'min-w-28 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ row }) => {
-        const item = row.original
+        const item = row.original;
         return (
           <div className="space-y-0.5">
             <div>
               <span className="font-medium text-foreground">
                 {numberFmt.format(item.orderedQty)}
-              </span>{" "}
+              </span>{' '}
               <span className="text-xs text-muted-foreground">{item.unit}</span>
             </div>
             {item.quotationUnit &&
               item.orderedQuotationQty !== null &&
               item.orderedQuotationQty !== undefined && (
                 <div className="text-[11px] text-muted-foreground">
-                  ({numberFmt.format(item.orderedQuotationQty)}{" "}
+                  ({numberFmt.format(item.orderedQuotationQty)}{' '}
                   {item.quotationUnit})
                 </div>
               )}
           </div>
-        )
+        );
       },
     }),
 
     col.display({
-      id: "receivedQty",
-      header: "SL đã nhập (OK)",
+      id: 'receivedQty',
+      header: 'SL đã nhập (OK)',
       meta: {
-        headerClassName: "min-w-28 text-right",
-        cellClassName: "text-right tabular-nums",
+        headerClassName: 'min-w-28 text-right',
+        cellClassName: 'text-right tabular-nums',
       },
       cell: ({ row }) => {
-        const item = row.original
-        const isShortage = item.receivedQty < item.orderedQty
+        const item = row.original;
+        const isShortage = item.receivedQty < item.orderedQty;
         return (
           <div className="space-y-0.5">
             <div>
               <span
                 className={cn(
-                  "font-semibold",
-                  isShortage ? "text-destructive" : "text-foreground"
+                  'font-semibold',
+                  isShortage ? 'text-destructive' : 'text-foreground',
                 )}
               >
                 {numberFmt.format(item.receivedQty)}
-              </span>{" "}
+              </span>{' '}
               <span className="text-xs text-muted-foreground">{item.unit}</span>
             </div>
           </div>
-        )
+        );
       },
     }),
 
     ...(hasQuotation
       ? [
           col.display({
-            id: "receivedQuotationQty",
-            header: "Qty BG",
+            id: 'receivedQuotationQty',
+            header: 'Qty BG',
             meta: {
-              headerClassName: "min-w-24 text-right",
-              cellClassName: "text-right tabular-nums",
+              headerClassName: 'min-w-24 text-right',
+              cellClassName: 'text-right tabular-nums',
             },
             cell: ({ row }) => {
-              const item = row.original
+              const item = row.original;
               if (!item.quotationUnit?.trim()) {
-                return <span className="text-muted-foreground">—</span>
+                return <span className="text-muted-foreground">—</span>;
               }
-              const actual = item.receivedQuotationQty
-              const expected = item.orderedQuotationQty
+              const actual = item.receivedQuotationQty;
+              const expected = item.orderedQuotationQty;
               if (actual === null || actual === undefined) {
-                return <span className="text-muted-foreground">—</span>
+                return <span className="text-muted-foreground">—</span>;
               }
 
               const isShortage =
-                expected !== null && expected !== undefined && actual < expected
+                expected !== null &&
+                expected !== undefined &&
+                actual < expected;
               const isExcess =
-                expected !== null && expected !== undefined && actual > expected
+                expected !== null &&
+                expected !== undefined &&
+                actual > expected;
 
               return (
                 <div className="space-y-0.5">
                   <div
                     className={cn(
-                      "font-semibold",
-                      isShortage && "text-amber-600 dark:text-amber-400",
-                      isExcess && "text-blue-600 dark:text-blue-400",
-                      !isShortage && !isExcess && "text-foreground"
+                      'font-semibold',
+                      isShortage && 'text-amber-600 dark:text-amber-400',
+                      isExcess && 'text-blue-600 dark:text-blue-400',
+                      !isShortage && !isExcess && 'text-foreground',
                     )}
                   >
                     {numberFmt.format(actual)}
@@ -163,30 +170,30 @@ function buildItemColumns(hasQuotation: boolean) {
                     </div>
                   )}
                 </div>
-              )
+              );
             },
           }),
-          col.accessor((row) => row.quotationUnit || "—", {
-            id: "quotationUnit",
-            header: "ĐVBG",
+          col.accessor((row) => row.quotationUnit || '—', {
+            id: 'quotationUnit',
+            header: 'ĐVBG',
             meta: {
-              headerClassName: "w-20",
-              cellClassName: "text-muted-foreground",
+              headerClassName: 'w-20',
+              cellClassName: 'text-muted-foreground',
             },
           }),
         ]
       : []),
 
     col.display({
-      id: "unitPrice",
-      header: "Đơn giá",
+      id: 'unitPrice',
+      header: 'Đơn giá',
       meta: {
-        headerClassName: "min-w-28 text-right",
-        cellClassName: "text-right tabular-nums",
+        headerClassName: 'min-w-28 text-right',
+        cellClassName: 'text-right tabular-nums',
       },
       cell: ({ row }) => {
-        const item = row.original
-        const quoteUnit = item.quotationUnit || item.unit
+        const item = row.original;
+        const quoteUnit = item.quotationUnit || item.unit;
         return (
           <div className="space-y-0.5">
             <p className="font-medium text-foreground">
@@ -194,19 +201,19 @@ function buildItemColumns(hasQuotation: boolean) {
             </p>
             <p className="text-[11px] text-muted-foreground">/ {quoteUnit}</p>
           </div>
-        )
+        );
       },
     }),
 
     col.display({
-      id: "lineTotal",
-      header: "Thành tiền",
+      id: 'lineTotal',
+      header: 'Thành tiền',
       meta: {
-        headerClassName: "min-w-32 text-right",
-        cellClassName: "text-right font-medium tabular-nums",
+        headerClassName: 'min-w-32 text-right',
+        cellClassName: 'text-right font-medium tabular-nums',
       },
       cell: ({ row }) => {
-        const item = row.original
+        const item = row.original;
         return (
           <div className="space-y-0.5">
             <p className="font-bold text-primary">
@@ -216,22 +223,22 @@ function buildItemColumns(hasQuotation: boolean) {
               item.receivedQuotationQty !== null &&
               item.receivedQuotationQty !== undefined && (
                 <p className="text-[10.5px] text-muted-foreground">
-                  = {numberFmt.format(item.receivedQuotationQty)}{" "}
-                  {item.quotationUnit} ×{" "}
+                  = {numberFmt.format(item.receivedQuotationQty)}{' '}
+                  {item.quotationUnit} ×{' '}
                   {currencyFormatter.format(item.unitPrice)}
                 </p>
               )}
           </div>
-        )
+        );
       },
     }),
-  ])
+  ]);
 }
 
 type FooterRowProps = {
-  label: string
-  value: number
-}
+  label: string;
+  value: number;
+};
 
 function FooterRow({ label, value }: FooterRowProps) {
   return (
@@ -241,13 +248,13 @@ function FooterRow({ label, value }: FooterRowProps) {
         {currencyFormatter.format(value)} VND
       </dd>
     </div>
-  )
+  );
 }
 
 type ExtraCostRowProps = {
-  extraCost: number
-  extraCostNote?: string | null
-}
+  extraCost: number;
+  extraCostNote?: string | null;
+};
 
 function ExtraCostRow({ extraCost, extraCostNote }: ExtraCostRowProps) {
   return (
@@ -264,22 +271,22 @@ function ExtraCostRow({ extraCost, extraCostNote }: ExtraCostRowProps) {
         {formatSignedAmount(extraCost)} VND
       </dd>
     </div>
-  )
+  );
 }
 
 type PaymentRequestItemsSectionProps = {
-  paymentRequest: PaymentRequestDetail
-  currentExtraCost: number
-  currentExtraCostNote: string
-  hasUnsavedChanges?: boolean
-  isSaving?: boolean
+  paymentRequest: PaymentRequestDetail;
+  currentExtraCost: number;
+  currentExtraCostNote: string;
+  hasUnsavedChanges?: boolean;
+  isSaving?: boolean;
   onExtraCostChange?: (next: {
-    extraCost: number
-    extraCostNote: string | null
-  }) => void
-  onSave?: () => void
-  onRevert?: () => void
-}
+    extraCost: number;
+    extraCostNote: string | null;
+  }) => void;
+  onSave?: () => void;
+  onRevert?: () => void;
+};
 
 // Section header + table — no pagination; PO line counts are small. Same "tiêu đề dải" idiom as
 // PurchaseOrderItemsSection.tsx.
@@ -296,19 +303,19 @@ export function PaymentRequestItemsSection({
   const hasQuotation = useMemo(
     () =>
       paymentRequest.items.some((item) => Boolean(item.quotationUnit?.trim())),
-    [paymentRequest.items]
-  )
-  const columns = useMemo(() => buildItemColumns(hasQuotation), [hasQuotation])
+    [paymentRequest.items],
+  );
+  const columns = useMemo(() => buildItemColumns(hasQuotation), [hasQuotation]);
 
   const table = useTable({
     data: paymentRequest.items,
     columns,
     features: appTableFeatures,
-  })
+  });
 
   const shortageCount = paymentRequest.items.filter(
-    (item) => item.receivedQty < item.orderedQty
-  ).length
+    (item) => item.receivedQty < item.orderedQty,
+  ).length;
 
   return (
     <div className="border-b border-border not-first:border-t">
@@ -335,7 +342,7 @@ export function PaymentRequestItemsSection({
                   {!header.isPlaceholder &&
                     flexRender(
                       header.column.columnDef.header,
-                      header.getContext()
+                      header.getContext(),
                     )}
                 </TableHead>
               ))}
@@ -401,7 +408,7 @@ export function PaymentRequestItemsSection({
                 isSaving={isSaving}
                 errorMessage={
                   paymentRequest.requestedAmount < 0
-                    ? "Số đề nghị thanh toán không được âm. Giảm số tiền giảm trừ."
+                    ? 'Số đề nghị thanh toán không được âm. Giảm số tiền giảm trừ.'
                     : null
                 }
                 onExtraCostChange={onExtraCostChange ?? (() => {})}
@@ -412,7 +419,7 @@ export function PaymentRequestItemsSection({
               {shortageCount > 0 && (
                 <p className="flex items-start gap-2 rounded-lg bg-warning/10 px-3 py-2 font-medium text-warning">
                   <TriangleAlert className="mt-0.5 size-3.5 shrink-0" />
-                  Đã nhận thiếu {shortageCount}/{paymentRequest.items.length}{" "}
+                  Đã nhận thiếu {shortageCount}/{paymentRequest.items.length}{' '}
                   dòng so với đơn đặt.
                 </p>
               )}
@@ -420,7 +427,7 @@ export function PaymentRequestItemsSection({
                 <p className="text-muted-foreground">
                   <span className="font-medium text-foreground">
                     Chi phí khác:
-                  </span>{" "}
+                  </span>{' '}
                   {paymentRequest.otherCostNote}
                 </p>
               )}
@@ -428,7 +435,7 @@ export function PaymentRequestItemsSection({
                 <p className="text-muted-foreground">
                   <span className="font-medium text-foreground">
                     Tạm ứng NCC:
-                  </span>{" "}
+                  </span>{' '}
                   {paymentRequest.advancePaymentNote}
                 </p>
               )}
@@ -436,7 +443,7 @@ export function PaymentRequestItemsSection({
 
             <p className="border-t border-border/40 pt-3">
               <span className="text-muted-foreground">
-                Số tiền viết bằng chữ:{" "}
+                Số tiền viết bằng chữ:{' '}
               </span>
               <span className="font-medium text-foreground italic">
                 {toVietnameseCurrencyWords(paymentRequest.requestedAmount)}
@@ -494,5 +501,5 @@ export function PaymentRequestItemsSection({
         </div>
       )}
     </div>
-  )
+  );
 }

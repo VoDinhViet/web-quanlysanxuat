@@ -1,41 +1,41 @@
-import { Box, Ruler } from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType } from "react"
+import type { IconProps } from '@solar-icons/react';
+import { Box, Ruler } from '@solar-icons/react';
+import type { ComponentType } from 'react';
 
-import { Badge } from "@/components/ui/badge"
-import { TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { cn } from "@/lib/utils"
-import type { WizardStepNavItem } from "@/lib/wizard-steps"
+import { Badge } from '@/components/ui/badge';
+import { TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { cn } from '@/lib/utils';
+import type { WizardStepNavItem } from '@/lib/wizard-steps';
 
-export type CreateSupplyWizardStep = "select" | "details"
+export type CreateSupplyWizardStep = 'select' | 'details';
 
 type CreateSupplyStepItem = WizardStepNavItem<CreateSupplyWizardStep> & {
-  label: string
-  icon: ComponentType<IconProps>
-}
+  label: string;
+  icon: ComponentType<IconProps>;
+};
 
 export const createSupplyStepItems: CreateSupplyStepItem[] = [
   {
-    value: "select",
-    label: "1. Chọn vật tư",
+    value: 'select',
+    label: '1. Chọn vật tư',
     icon: Box,
-    nextLabel: "Tiếp theo: Số lượng & ghi chú",
+    nextLabel: 'Tiếp theo: Số lượng & ghi chú',
   },
   {
-    value: "details",
-    label: "2. Số lượng & ghi chú",
+    value: 'details',
+    label: '2. Số lượng & ghi chú',
     icon: Ruler,
-    prevLabel: "Quay lại chọn vật tư",
+    prevLabel: 'Quay lại chọn vật tư',
   },
-]
+];
 
 type CreateSupplyStepsTabsProps = {
   // Bước ② chỉ mở khi đã chọn ít nhất 1 vật tư — xem CreateSupplyDialog.tsx's `picked.size`.
-  canGoToDetails: boolean
+  canGoToDetails: boolean;
   // Hiện badge số lượng đã chọn ngay trên tab ② — chỉ chỗ này cần con số này, không lặp lại ở
   // thanh tìm kiếm của bước ① (SuppliesPickerTable.tsx) nữa.
-  pickedCount: number
-}
+  pickedCount: number;
+};
 
 // Chỉ vẽ dải trigger — Tabs root + TabsContent panel sống ở CreateSupplyDialog.tsx, cùng cách
 // CreateInventoryReceiptPurchaseStepsTabs.tsx tách (dùng @solar-icons/react nên không qua
@@ -51,7 +51,7 @@ export function CreateSupplyStepsTabs({
         className="w-full justify-start gap-1 rounded-none p-0 group-data-horizontal/tabs:h-auto"
       >
         {createSupplyStepItems.map((item) => {
-          const disabled = item.value === "details" && !canGoToDetails
+          const disabled = item.value === 'details' && !canGoToDetails;
 
           return (
             <TabsTrigger
@@ -59,25 +59,25 @@ export function CreateSupplyStepsTabs({
               value={item.value}
               disabled={disabled}
               className={cn(
-                "h-12 flex-none gap-2 rounded-none px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/40 hover:text-foreground",
-                "data-selected:bg-primary/5 data-selected:text-primary",
-                "group-data-[variant=line]/tabs-list:data-selected:bg-primary/5",
-                "data-selected:hover:bg-muted",
-                "after:bg-primary group-data-horizontal/tabs:after:-bottom-px group-data-horizontal/tabs:after:h-0.5",
-                disabled && "cursor-not-allowed opacity-60"
+                'h-12 flex-none gap-2 rounded-none px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/40 hover:text-foreground',
+                'data-selected:bg-primary/5 data-selected:text-primary',
+                'group-data-[variant=line]/tabs-list:data-selected:bg-primary/5',
+                'data-selected:hover:bg-muted',
+                'after:bg-primary group-data-horizontal/tabs:after:-bottom-px group-data-horizontal/tabs:after:h-0.5',
+                disabled && 'cursor-not-allowed opacity-60',
               )}
             >
               <item.icon className="size-3.5" />
               {item.label}
-              {item.value === "details" && pickedCount > 0 && (
+              {item.value === 'details' && pickedCount > 0 && (
                 <Badge variant="secondary" className="h-5 px-1.5">
                   {pickedCount}
                 </Badge>
               )}
             </TabsTrigger>
-          )
+          );
         })}
       </TabsList>
     </div>
-  )
+  );
 }

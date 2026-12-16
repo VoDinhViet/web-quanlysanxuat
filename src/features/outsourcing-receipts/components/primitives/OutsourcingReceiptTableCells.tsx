@@ -1,16 +1,16 @@
-import { Eye } from "lucide-react"
+import { Eye } from 'lucide-react';
 
-import { LinkButton } from "@/components/ui/button"
+import { LinkButton } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import type { OutsourcingReceipt } from "@/lib/types/outsourcing-receipt.type"
+} from '@/components/ui/tooltip';
+import type { OutsourcingReceipt } from '@/lib/types/outsourcing-receipt.type';
 
 type OutsourcingReceiptActionsCellProps = {
-  outsourcingReceipt: OutsourcingReceipt
-}
+  outsourcingReceipt: OutsourcingReceipt;
+};
 
 // Chỉ có "Xem chi tiết" — module chưa có API sửa/xoá/in riêng (post/cancel nằm ở trang chi tiết,
 // không phải hành động ở dòng danh sách).
@@ -37,5 +37,5 @@ export function OutsourcingReceiptActionsCell({
         <TooltipContent>Xem chi tiết</TooltipContent>
       </Tooltip>
     </div>
-  )
+  );
 }

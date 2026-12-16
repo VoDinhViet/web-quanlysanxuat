@@ -1,10 +1,10 @@
-import { z } from "zod"
+import { z } from 'zod';
 
 import {
   FulfillmentType,
   OutboundOrderInvoiceStatus,
   OutboundOrderStatus,
-} from "@/lib/types/outbound-order.type"
+} from '@/lib/types/outbound-order.type';
 
 // Mirrors the backend's GetOutboundOrdersReqDto (GET /api/outbound-orders). `itemId` isn't a
 // filter on this screen's own filter bar — it's used programmatically by the finished-goods
@@ -28,8 +28,8 @@ export const outboundOrdersSearchSchema = z.object({
   invoiceStatus: z.enum(OutboundOrderInvoiceStatus).optional().catch(undefined),
   startDate: z.iso.date().optional().catch(undefined),
   endDate: z.iso.date().optional().catch(undefined),
-})
+});
 
 export type OutboundOrdersSearchSchema = z.infer<
   typeof outboundOrdersSearchSchema
->
+>;

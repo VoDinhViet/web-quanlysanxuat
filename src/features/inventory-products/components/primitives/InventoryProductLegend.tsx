@@ -25,5 +25,5 @@ export function InventoryProductLegend() {
         </span>
       </div>
     </div>
-  )
+  );
 }

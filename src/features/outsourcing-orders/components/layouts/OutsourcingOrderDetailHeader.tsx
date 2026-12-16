@@ -1,16 +1,16 @@
-import { format, parseISO } from "date-fns"
-import { ArrowLeft } from "lucide-react"
-import type { ReactNode } from "react"
+import { format, parseISO } from 'date-fns';
+import { ArrowLeft } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-import { LinkButton } from "@/components/ui/button"
-import { OutsourcingOrderDetailActions } from "@/features/outsourcing-orders/components/layouts/OutsourcingOrderDetailActions"
-import { OutsourcingOrderStatusBadge } from "@/features/outsourcing-orders/components/primitives/OutsourcingOrderBadges"
-import { vnZone } from "@/lib/time"
-import type { OutsourcingOrderDetail } from "@/lib/types/outsourcing-order.type"
+import { LinkButton } from '@/components/ui/button';
+import { OutsourcingOrderDetailActions } from '@/features/outsourcing-orders/components/layouts/OutsourcingOrderDetailActions';
+import { OutsourcingOrderStatusBadge } from '@/features/outsourcing-orders/components/primitives/OutsourcingOrderBadges';
+import { vnZone } from '@/lib/time';
+import type { OutsourcingOrderDetail } from '@/lib/types/outsourcing-order.type';
 
 type OutsourcingOrderDetailHeaderProps = {
-  order: OutsourcingOrderDetail
-}
+  order: OutsourcingOrderDetail;
+};
 
 // Identity row + at-a-glance meta grid + header-level actions — same shell as
 // OutsourcingReceiptDetailHeader.tsx. Badge dùng `status` (đã gộp tiến độ nhận hàng), cùng badge
@@ -45,7 +45,7 @@ export function OutsourcingOrderDetailHeader({
             label="Ngày gửi"
             value={format(
               parseISO(order.sendDate, { in: vnZone }),
-              "dd/MM/yyyy"
+              'dd/MM/yyyy',
             )}
           />
           <MetaField
@@ -54,9 +54,9 @@ export function OutsourcingOrderDetailHeader({
               order.expectedReturnDate
                 ? format(
                     parseISO(order.expectedReturnDate, { in: vnZone }),
-                    "dd/MM/yyyy"
+                    'dd/MM/yyyy',
                   )
-                : "—"
+                : '—'
             }
           />
         </div>
@@ -64,13 +64,13 @@ export function OutsourcingOrderDetailHeader({
 
       <OutsourcingOrderDetailActions order={order} />
     </div>
-  )
+  );
 }
 
 type MetaFieldProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 function MetaField({ label, value }: MetaFieldProps) {
   return (
@@ -80,5 +80,5 @@ function MetaField({ label, value }: MetaFieldProps) {
       </p>
       <p className="truncate text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }

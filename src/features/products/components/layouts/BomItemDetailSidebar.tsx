@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router"
+import type { IconProps } from '@solar-icons/react';
 import {
   Box,
   ClipboardList,
@@ -11,27 +11,27 @@ import {
   Notes,
   Ruler,
   SortVertical,
-} from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType, ReactNode } from "react"
+} from '@solar-icons/react';
+import { Link } from '@tanstack/react-router';
+import type { ComponentType, ReactNode } from 'react';
 
-import { useBrokenImage } from "@/features/products/hooks/use-broken-image"
-import { resolveFileUrl, resolveThumbnailUrl } from "@/lib/file-url"
-import { bomItemTypeLabels } from "@/lib/types/bom-item.type"
-import type { BomItem } from "@/lib/types/bom-item.type"
-import type { FileResource } from "@/lib/types/file.type"
-import type { Item } from "@/lib/types/item.type"
+import { useBrokenImage } from '@/features/products/hooks/use-broken-image';
+import { resolveFileUrl, resolveThumbnailUrl } from '@/lib/file-url';
+import type { BomItem } from '@/lib/types/bom-item.type';
+import { bomItemTypeLabels } from '@/lib/types/bom-item.type';
+import type { FileResource } from '@/lib/types/file.type';
+import type { Item } from '@/lib/types/item.type';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type BomItemDetailSidebarProps = {
-  product: Item
-  bomItem: BomItem
+  product: Item;
+  bomItem: BomItem;
   // Cha trực tiếp trong cây (null nghĩa là ngay dưới Cấp 0) — tra sẵn ở page, nơi giữ cả cây.
-  parent: BomItem | null
-  suppliesCount: number
-  operationsCount: number
-}
+  parent: BomItem | null;
+  suppliesCount: number;
+  operationsCount: number;
+};
 
 // Keeps the node's key facts and image in view while the user works in the
 // info form. The Vật tư/Công đoạn tabs (BomItemDetailPage) hide this column
@@ -67,7 +67,7 @@ export function BomItemDetailSidebar({
           <SummaryRow
             icon={Ruler}
             label="Đơn vị tính"
-            value={bomItem.unit?.name ?? "—"}
+            value={bomItem.unit?.name ?? '—'}
           />
           <SummaryRow
             icon={LayersMinimalistic}
@@ -90,7 +90,7 @@ export function BomItemDetailSidebar({
             Ghi chú
           </p>
           <p className="mt-1.5 text-xs font-medium break-words text-foreground">
-            {bomItem.note || "Chưa có ghi chú"}
+            {bomItem.note || 'Chưa có ghi chú'}
           </p>
         </div>
       </SidebarSection>
@@ -101,13 +101,13 @@ export function BomItemDetailSidebar({
         <BomItemImagePreview image={bomItem.image} name={bomItem.name} />
       </SidebarSection>
     </>
-  )
+  );
 }
 
 type ParentLinkProps = {
-  product: Item
-  parent: BomItem | null
-}
+  product: Item;
+  parent: BomItem | null;
+};
 
 // `parent === null` nghĩa là node nằm ngay dưới Cấp 0 (BomItem.parentId, không phải "chưa tìm
 // thấy cha" — mọi node đều có cha, kể cả Cấp 0) — link về tab cấu trúc của sản phẩm thay vì trang
@@ -119,33 +119,33 @@ function ParentLink({ product, parent }: ParentLinkProps) {
       <Link
         to="/manage/products/$productId"
         params={{ productId: product.id }}
-        search={{ tab: "boms" }}
+        search={{ tab: 'boms' }}
         className="font-mono text-primary hover:underline"
       >
         {product.code} · {product.revision}
       </Link>
-    )
+    );
   }
 
   return (
     <Link
       to="/manage/products/$productId/bom/$bomItemId"
       params={{ productId: product.id, bomItemId: parent.id }}
-      search={{ tab: "info" }}
+      search={{ tab: 'info' }}
       className="font-mono text-primary hover:underline"
     >
       {parent.code}
     </Link>
-  )
+  );
 }
 
 type SidebarSectionProps = {
-  title: string
-  icon: ComponentType<IconProps>
-  children: ReactNode
+  title: string;
+  icon: ComponentType<IconProps>;
+  children: ReactNode;
   // The summary list draws its own row padding; other sections need the box.
-  padded?: boolean
-}
+  padded?: boolean;
+};
 
 function SidebarSection({
   title,
@@ -161,16 +161,16 @@ function SidebarSection({
         <IconComponent className="size-4 text-muted-foreground" />
         {title}
       </h2>
-      <div className={padded ? "p-4" : "py-1"}>{children}</div>
+      <div className={padded ? 'p-4' : 'py-1'}>{children}</div>
     </div>
-  )
+  );
 }
 
 type SummaryRowProps = {
-  icon: ComponentType<IconProps>
-  label: string
-  value: ReactNode
-}
+  icon: ComponentType<IconProps>;
+  label: string;
+  value: ReactNode;
+};
 
 function SummaryRow({ icon: IconComponent, label, value }: SummaryRowProps) {
   return (
@@ -183,18 +183,18 @@ function SummaryRow({ icon: IconComponent, label, value }: SummaryRowProps) {
         {value}
       </dd>
     </div>
-  )
+  );
 }
 
 type BomItemImagePreviewProps = {
-  image: FileResource | null
-  name: string
-}
+  image: FileResource | null;
+  name: string;
+};
 
 function BomItemImagePreview({ image, name }: BomItemImagePreviewProps) {
   // "Xem ảnh gốc" cũng vô nghĩa nếu ảnh đã mất — isBroken gộp luôn vào điều kiện rơi về fallback
   // bên dưới.
-  const [isBroken, markBroken] = useBrokenImage(image?.id)
+  const [isBroken, markBroken] = useBrokenImage(image?.id);
 
   if (!image || isBroken) {
     return (
@@ -204,7 +204,7 @@ function BomItemImagePreview({ image, name }: BomItemImagePreviewProps) {
           Chưa có hình ảnh
         </p>
       </div>
-    )
+    );
   }
 
   return (
@@ -235,5 +235,5 @@ function BomItemImagePreview({ image, name }: BomItemImagePreviewProps) {
         {image.originalName}
       </p>
     </div>
-  )
+  );
 }

@@ -1,17 +1,17 @@
-import type { LucideIcon } from "lucide-react"
-import type { ReactNode } from "react"
+import type { LucideIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-import { cn } from "@/lib/utils"
+import { cn } from '@/lib/utils';
 
 type OutsourcingOrderDetailSectionCardProps = {
-  icon: LucideIcon
-  title: string
-  description?: string
-  action?: ReactNode
-  className?: string
-  contentClassName?: string
-  children: ReactNode
-}
+  icon: LucideIcon;
+  title: string;
+  description?: string;
+  action?: ReactNode;
+  className?: string;
+  contentClassName?: string;
+  children: ReactNode;
+};
 
 // Shared shell for every content card on this detail page — icon chip + title (+ optional
 // subtitle/action), same idiom as OutsourcingReceiptDetailSectionCard.tsx.
@@ -27,8 +27,8 @@ export function OutsourcingOrderDetailSectionCard({
   return (
     <section
       className={cn(
-        "h-fit overflow-hidden rounded-lg bg-card shadow-card",
-        className
+        'h-fit overflow-hidden rounded-lg bg-card shadow-card',
+        className,
       )}
     >
       <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-4 sm:px-5">
@@ -47,7 +47,7 @@ export function OutsourcingOrderDetailSectionCard({
         </div>
         {action}
       </div>
-      <div className={cn("p-4 sm:p-5", contentClassName)}>{children}</div>
+      <div className={cn('p-4 sm:p-5', contentClassName)}>{children}</div>
     </section>
-  )
+  );
 }

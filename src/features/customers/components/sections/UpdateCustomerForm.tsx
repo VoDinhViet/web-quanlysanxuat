@@ -1,18 +1,18 @@
-import { useNavigate } from "@tanstack/react-router"
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Loader2, Save } from "lucide-react"
-import { toast } from "sonner"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { Loader2, Save } from 'lucide-react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
-import { useAppForm } from "@/hooks/use-app-form"
-import { UpdateCustomerContactsSection } from "@/features/customers/components/sections/UpdateCustomerContactsSection"
-import { UpdateCustomerInfoSection } from "@/features/customers/components/sections/UpdateCustomerInfoSection"
-import { updateCustomerSchema } from "@/features/customers/schemas/update-customer.schema"
-import { updateCustomer } from "@/features/customers/api/server-functions/update-customer.api"
-import type { UpdateCustomerSchema } from "@/features/customers/schemas/update-customer.schema"
-import type { Customer } from "@/lib/types/customer.type"
+import { Button } from '@/components/ui/button';
+import { updateCustomer } from '@/features/customers/api/server-functions/update-customer.api';
+import { UpdateCustomerContactsSection } from '@/features/customers/components/sections/UpdateCustomerContactsSection';
+import { UpdateCustomerInfoSection } from '@/features/customers/components/sections/UpdateCustomerInfoSection';
+import type { UpdateCustomerSchema } from '@/features/customers/schemas/update-customer.schema';
+import { updateCustomerSchema } from '@/features/customers/schemas/update-customer.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import type { Customer } from '@/lib/types/customer.type';
 
 // Customer → raw form values: nullable fields become "", contacts drop the
 // server-assigned id/isPrimary back down to the editable shape (isPrimary is
@@ -23,44 +23,46 @@ function getCustomerDefaultValues(customer: Customer): UpdateCustomerSchema {
     code: customer.code,
     name: customer.name,
     customerGroupId: customer.group.id,
-    taxCode: customer.taxCode ?? "",
-    phoneNumber: customer.phoneNumber ?? "",
-    email: customer.email ?? "",
-    address: customer.address ?? "",
-    note: customer.note ?? "",
+    taxCode: customer.taxCode ?? '',
+    phoneNumber: customer.phoneNumber ?? '',
+    email: customer.email ?? '',
+    address: customer.address ?? '',
+    note: customer.note ?? '',
     status: customer.status,
     contacts: customer.contacts.map((contact) => ({
       id: contact.id,
       name: contact.name,
-      position: contact.position ?? "",
-      phoneNumber: contact.phoneNumber ?? "",
-      email: contact.email ?? "",
-      note: contact.note ?? "",
+      position: contact.position ?? '',
+      phoneNumber: contact.phoneNumber ?? '',
+      email: contact.email ?? '',
+      note: contact.note ?? '',
     })),
-  }
+  };
 }
 
 type UpdateCustomerFormProps = {
-  customer: Customer
-}
+  customer: Customer;
+};
 
 export function UpdateCustomerForm({ customer }: UpdateCustomerFormProps) {
-  const navigate = useNavigate({ from: "/manage/customers/$customerId/update" })
-  const queryClient = useQueryClient()
-  const updateCustomerFn = useServerFn(updateCustomer)
+  const navigate = useNavigate({
+    from: '/manage/customers/$customerId/update',
+  });
+  const queryClient = useQueryClient();
+  const updateCustomerFn = useServerFn(updateCustomer);
 
   const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateCustomerSchema) =>
       updateCustomerFn({ data: value }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["customers"] })
+      await queryClient.invalidateQueries({ queryKey: ['customers'] });
       await navigate({
-        to: "/manage/customers",
+        to: '/manage/customers',
         search: { page: 1, limit: 10 },
-      })
+      });
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: getCustomerDefaultValues(customer),
@@ -69,15 +71,15 @@ export function UpdateCustomerForm({ customer }: UpdateCustomerFormProps) {
       onDynamic: updateCustomerSchema,
     },
     onSubmit: ({ value }) => update(value).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="space-y-6"
@@ -94,7 +96,7 @@ export function UpdateCustomerForm({ customer }: UpdateCustomerFormProps) {
             disabled={isPending}
             onClick={() =>
               void navigate({
-                to: "/manage/customers",
+                to: '/manage/customers',
                 search: { page: 1, limit: 10 },
               })
             }
@@ -126,5 +128,5 @@ export function UpdateCustomerForm({ customer }: UpdateCustomerFormProps) {
         </div>
       </div>
     </form>
-  )
+  );
 }

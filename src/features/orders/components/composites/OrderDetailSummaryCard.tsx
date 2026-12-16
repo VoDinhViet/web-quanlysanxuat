@@ -1,29 +1,28 @@
-import { Link } from "@tanstack/react-router"
-import { differenceInCalendarDays, format, parseISO } from "date-fns"
-import { AltArrowLeft } from "@solar-icons/react"
-import type { ReactNode } from "react"
-
-import { OrderDetailActions } from "@/features/orders/components/layouts/OrderDetailActions"
-import { OrderDetailStatTiles } from "@/features/orders/components/composites/OrderDetailStatTiles"
-import { OrderStatusBadge } from "@/features/orders/components/primitives/OrderBadges"
-import { vnZone } from "@/lib/time"
-import {
-  overdueTone,
-  OrderStatus,
-  resolveDeliveryTone,
-} from "@/lib/types/order.type"
-import { paymentTermShortLabels } from "@/lib/types/payment-term.type"
+import { AltArrowLeft } from '@solar-icons/react';
+import { Link } from '@tanstack/react-router';
+import { differenceInCalendarDays, format, parseISO } from 'date-fns';
+import type { ReactNode } from 'react';
+import { OrderDetailStatTiles } from '@/features/orders/components/composites/OrderDetailStatTiles';
+import { OrderDetailActions } from '@/features/orders/components/layouts/OrderDetailActions';
+import { OrderStatusBadge } from '@/features/orders/components/primitives/OrderBadges';
+import { vnZone } from '@/lib/time';
 import type {
   DeliveryTone,
   OrderDetail,
   OrderItem,
-} from "@/lib/types/order.type"
+} from '@/lib/types/order.type';
+import {
+  OrderStatus,
+  overdueTone,
+  resolveDeliveryTone,
+} from '@/lib/types/order.type';
+import { paymentTermShortLabels } from '@/lib/types/payment-term.type';
 
 const deliveryToneClassName: Record<DeliveryTone, string> = {
-  overdue: "text-destructive",
-  "near-due": "text-warning",
-  normal: "text-foreground",
-}
+  overdue: 'text-destructive',
+  'near-due': 'text-warning',
+  normal: 'text-foreground',
+};
 
 function formatDueDateNote(order: OrderDetail): string | null {
   if (
@@ -31,25 +30,25 @@ function formatDueDateNote(order: OrderDetail): string | null {
     order.status === OrderStatus.COMPLETED ||
     order.status === OrderStatus.CANCELLED
   ) {
-    return null
+    return null;
   }
 
   const daysLeft = differenceInCalendarDays(
     parseISO(order.dueDate, { in: vnZone }),
-    new Date()
-  )
+    new Date(),
+  );
 
   if (daysLeft < 0) {
-    return `Trễ ${Math.abs(daysLeft)} ngày`
+    return `Trễ ${Math.abs(daysLeft)} ngày`;
   }
 
-  return daysLeft === 0 ? "Hôm nay" : `Còn ${daysLeft} ngày`
+  return daysLeft === 0 ? 'Hôm nay' : `Còn ${daysLeft} ngày`;
 }
 
 type OrderDetailSummaryCardProps = {
-  order: OrderDetail
-  items: OrderItem[]
-}
+  order: OrderDetail;
+  items: OrderItem[];
+};
 
 // Identity + action buttons + a 2x3 meta grid beside the 4 stat tiles — the
 // block a reader scans first. A plain <section> (same shell as
@@ -60,8 +59,8 @@ export function OrderDetailSummaryCard({
   order,
   items,
 }: OrderDetailSummaryCardProps) {
-  const dueDateNote = formatDueDateNote(order)
-  const deliveryTone = resolveDeliveryTone(order)
+  const dueDateNote = formatDueDateNote(order);
+  const deliveryTone = resolveDeliveryTone(order);
 
   return (
     <section className="overflow-hidden rounded-lg bg-card shadow-card">
@@ -86,14 +85,14 @@ export function OrderDetailSummaryCard({
                 {order.expired ? <OrderStatusBadge tone={overdueTone} /> : null}
               </div>
               <p className="text-xs text-muted-foreground">
-                Tạo bởi{" "}
+                Tạo bởi{' '}
                 <span className="font-medium text-foreground">
-                  {order.creatorBy?.fullName ?? "Hệ thống"}
-                </span>{" "}
-                ·{" "}
+                  {order.creatorBy?.fullName ?? 'Hệ thống'}
+                </span>{' '}
+                ·{' '}
                 {format(
                   parseISO(order.createdAt, { in: vnZone }),
-                  "dd/MM/yyyy HH:mm"
+                  'dd/MM/yyyy HH:mm',
                 )}
               </p>
             </div>
@@ -106,17 +105,17 @@ export function OrderDetailSummaryCard({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <MetaField
               label="Khách hàng"
-              value={order.customer?.name ?? "--"}
+              value={order.customer?.name ?? '--'}
             />
             <MetaField
               label="Điện thoại KH"
-              value={order.customer?.phoneNumber ?? "—"}
+              value={order.customer?.phoneNumber ?? '—'}
             />
             <MetaField
               label="Ngày đặt hàng"
               value={format(
                 parseISO(order.orderDate, { in: vnZone }),
-                "dd/MM/yyyy"
+                'dd/MM/yyyy',
               )}
             />
             <MetaField
@@ -126,12 +125,12 @@ export function OrderDetailSummaryCard({
                   <span className={deliveryToneClassName[deliveryTone]}>
                     {format(
                       parseISO(order.dueDate, { in: vnZone }),
-                      "dd/MM/yyyy"
+                      'dd/MM/yyyy',
                     )}
-                    {dueDateNote ? ` (${dueDateNote})` : ""}
+                    {dueDateNote ? ` (${dueDateNote})` : ''}
                   </span>
                 ) : (
-                  "Chưa xác định"
+                  'Chưa xác định'
                 )
               }
             />
@@ -140,7 +139,7 @@ export function OrderDetailSummaryCard({
               value={
                 order.paymentTerm
                   ? paymentTermShortLabels[order.paymentTerm]
-                  : "—"
+                  : '—'
               }
             />
           </div>
@@ -149,13 +148,13 @@ export function OrderDetailSummaryCard({
         </div>
       </div>
     </section>
-  )
+  );
 }
 
 type MetaFieldProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 function MetaField({ label, value }: MetaFieldProps) {
   return (
@@ -165,5 +164,5 @@ function MetaField({ label, value }: MetaFieldProps) {
       </p>
       <p className="text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }

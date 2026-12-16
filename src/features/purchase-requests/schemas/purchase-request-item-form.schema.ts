@@ -1,7 +1,7 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import type { FileResource } from "@/lib/types/file.type"
-import { emptyToUndefined } from "@/lib/zod-transforms"
+import type { FileResource } from '@/lib/types/file.type';
+import { emptyToUndefined } from '@/lib/zod-transforms';
 
 // One dòng vật tư của đề xuất mua hàng. Không có unitPrice/status như order-item-form.schema.ts
 // hay inventory-receipt-item-form.schema.ts — PR không có khái niệm giá. itemCode/itemName/
@@ -10,7 +10,7 @@ import { emptyToUndefined } from "@/lib/zod-transforms"
 // không cần fetch lại; dropped by purchaseRequestItemFormSchema's own transform below before the
 // payload reaches the create server function.
 export const purchaseRequestItemFormFields = {
-  itemId: z.string().trim().min(1, "Vui lòng chọn vật tư"),
+  itemId: z.string().trim().min(1, 'Vui lòng chọn vật tư'),
   itemCode: z.string(),
   itemName: z.string(),
   itemUnit: z.string(),
@@ -20,24 +20,24 @@ export const purchaseRequestItemFormFields = {
   // CreatePurchaseRequestItemReqDto.
   minStock: z.number(),
   quantity: z
-    .number("Số lượng phải lớn hơn 0")
-    .positive("Số lượng phải lớn hơn 0")
+    .number('Số lượng phải lớn hơn 0')
+    .positive('Số lượng phải lớn hơn 0')
     .optional()
-    .pipe(z.number("Số lượng phải lớn hơn 0")),
+    .pipe(z.number('Số lượng phải lớn hơn 0')),
   note: z
     .string()
     .trim()
-    .max(500, "Ghi chú tối đa 500 ký tự")
+    .max(500, 'Ghi chú tối đa 500 ký tự')
     .transform(emptyToUndefined)
     .optional(),
-}
+};
 
 export const purchaseRequestItemFormSchema = z
   .object(purchaseRequestItemFormFields)
   .transform(
-    ({ itemCode, itemName, itemUnit, itemImage, minStock, ...item }) => item
-  )
+    ({ itemCode, itemName, itemUnit, itemImage, minStock, ...item }) => item,
+  );
 
 export type PurchaseRequestItemFormValue = z.input<
   typeof purchaseRequestItemFormSchema
->
+>;

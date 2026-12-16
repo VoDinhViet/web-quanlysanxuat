@@ -1,26 +1,25 @@
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import * as RechartsPrimitive from "recharts"
-
-import { ChartContainer } from "@/components/ui/chart"
-import type { ChartConfig } from "@/components/ui/chart"
-import { Skeleton } from "@/components/ui/skeleton"
-import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
-import { ManageCardLink } from "@/features/manage/components/primitives/ManageCardLink"
-import { ManageCardTitle } from "@/features/manage/components/primitives/ManageCardTitle"
-import { useProductionProgress } from "@/features/manage/hooks/use-production-progress"
-import { cn } from "@/lib/utils"
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import * as RechartsPrimitive from 'recharts';
+import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
+import type { ChartConfig } from '@/components/ui/chart';
+import { ChartContainer } from '@/components/ui/chart';
+import { Skeleton } from '@/components/ui/skeleton';
+import { ManageCardLink } from '@/features/manage/components/primitives/ManageCardLink';
+import { ManageCardTitle } from '@/features/manage/components/primitives/ManageCardTitle';
+import { useProductionProgress } from '@/features/manage/hooks/use-production-progress';
+import { cn } from '@/lib/utils';
 
 type DonutSlice = {
-  label: string
-  value: number
-  colorVar: string
-}
+  label: string;
+  value: number;
+  colorVar: string;
+};
 
 type ManageDonutChartProps = {
-  slices: DonutSlice[]
-  total: number
-  totalLabel: string
-}
+  slices: DonutSlice[];
+  total: number;
+  totalLabel: string;
+};
 
 /** Shared donut-with-legend rendering — used by both the production-progress
  *  and NCR-by-type charts, which are visually identical aside from data. */
@@ -33,8 +32,8 @@ export function ManageDonutChart({
     slices.map((slice) => [
       slice.label,
       { label: slice.label, color: slice.colorVar },
-    ])
-  )
+    ]),
+  );
 
   return (
     <div className="flex flex-wrap items-center gap-6">
@@ -70,7 +69,7 @@ export function ManageDonutChart({
       <ul className="min-w-0 flex-1 space-y-2 text-xs">
         {slices.map((slice) => {
           const percent =
-            total > 0 ? Math.round((slice.value / total) * 100) : 0
+            total > 0 ? Math.round((slice.value / total) * 100) : 0;
 
           return (
             <li
@@ -93,22 +92,22 @@ export function ManageDonutChart({
                 </span>
               </span>
             </li>
-          )
+          );
         })}
       </ul>
     </div>
-  )
+  );
 }
 
 export function ManageProductionChart() {
   const { slices, total, isPending, isFetching, isError } =
-    useProductionProgress()
-  const search = useSearch({ from: "/(authed)/manage" })
-  const navigate = useNavigate({ from: "/manage" })
+    useProductionProgress();
+  const search = useSearch({ from: '/(authed)/manage' });
+  const navigate = useNavigate({ from: '/manage' });
 
   const handleDateChange = (
     startDate: string | undefined,
-    endDate: string | undefined
+    endDate: string | undefined,
   ) => {
     void navigate({
       search: (prev) => ({
@@ -116,11 +115,11 @@ export function ManageProductionChart() {
         startDate,
         endDate,
       }),
-    })
-  }
+    });
+  };
 
   if (isPending) {
-    return <Skeleton className="h-64 rounded-lg" />
+    return <Skeleton className="h-64 rounded-lg" />;
   }
 
   return (
@@ -136,7 +135,7 @@ export function ManageProductionChart() {
           />
         </div>
       </div>
-      <div className={cn(isFetching && "opacity-60 transition-opacity")}>
+      <div className={cn(isFetching && 'opacity-60 transition-opacity')}>
         {isError ? (
           <p className="py-8 text-center text-xs text-muted-foreground">
             Không tải được dữ liệu tiến độ sản xuất.
@@ -147,5 +146,5 @@ export function ManageProductionChart() {
       </div>
       <ManageCardLink to="/manage/production-jobs" />
     </div>
-  )
+  );
 }

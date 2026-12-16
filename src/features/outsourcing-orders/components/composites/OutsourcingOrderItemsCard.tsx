@@ -1,6 +1,6 @@
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { ListChecks, PackageSearch } from "lucide-react"
+import { flexRender, useTable } from '@tanstack/react-table';
+import { ListChecks, PackageSearch } from 'lucide-react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
 import {
   Table,
@@ -10,20 +10,20 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { OutsourcingOrderDetailSectionCard } from "@/features/outsourcing-orders/components/layouts/OutsourcingOrderDetailSectionCard"
-import { outsourcingOrderItemsColumns } from "@/features/outsourcing-orders/components/composites/OutsourcingOrderItemsColumns"
-import type { OutsourcingOrderItem } from "@/lib/types/outsourcing-order.type"
+} from '@/components/ui/table';
+import { outsourcingOrderItemsColumns } from '@/features/outsourcing-orders/components/composites/OutsourcingOrderItemsColumns';
+import { OutsourcingOrderDetailSectionCard } from '@/features/outsourcing-orders/components/layouts/OutsourcingOrderDetailSectionCard';
+import { appTableFeatures } from '@/lib/table-features';
+import type { OutsourcingOrderItem } from '@/lib/types/outsourcing-order.type';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
-const decimalFormatter = new Intl.NumberFormat("vi-VN", {
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
+const decimalFormatter = new Intl.NumberFormat('vi-VN', {
   maximumFractionDigits: 2,
-})
+});
 
 type OutsourcingOrderItemsCardProps = {
-  items: OutsourcingOrderItem[]
-}
+  items: OutsourcingOrderItem[];
+};
 
 // Bảng chi tiết từng dòng — không có ở OutsourcingReceiptDetailPage.tsx (OS-IN chỉ 1 dòng vật tư
 // mỗi phiếu), cùng khuôn bảng bước ③ của wizard (CreateOutsourcingOrderConfirmSection.tsx). Nhận
@@ -36,17 +36,17 @@ export function OutsourcingOrderItemsCard({
     data: items,
     columns: outsourcingOrderItemsColumns,
     features: appTableFeatures,
-  })
+  });
 
   // totalQuantity tự tính từ items (không lấy detail.totalQuantity — endpoint chi tiết hiện
   // không trả field này) để tổng ở footer luôn khớp đúng các dòng đang hiển thị.
-  const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0)
+  const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalReceivedQuantity = items.reduce(
     (sum, item) => sum + item.receivedQuantity,
-    0
-  )
-  const totalWeight = items.reduce((sum, item) => sum + (item.weight ?? 0), 0)
-  const totalArea = items.reduce((sum, item) => sum + (item.area ?? 0), 0)
+    0,
+  );
+  const totalWeight = items.reduce((sum, item) => sum + (item.weight ?? 0), 0);
+  const totalArea = items.reduce((sum, item) => sum + (item.area ?? 0), 0);
 
   return (
     <OutsourcingOrderDetailSectionCard
@@ -77,7 +77,7 @@ export function OutsourcingOrderItemsCard({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -93,7 +93,7 @@ export function OutsourcingOrderItemsCard({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -113,7 +113,7 @@ export function OutsourcingOrderItemsCard({
                 </TableCell>
                 <TableCell className="text-right font-medium tabular-nums">
                   {quantityFormatter.format(
-                    totalQuantity - totalReceivedQuantity
+                    totalQuantity - totalReceivedQuantity,
                   )}
                 </TableCell>
                 <TableCell className="text-right font-medium tabular-nums">
@@ -129,5 +129,5 @@ export function OutsourcingOrderItemsCard({
         )}
       </div>
     </OutsourcingOrderDetailSectionCard>
-  )
+  );
 }

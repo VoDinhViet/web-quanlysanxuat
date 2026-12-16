@@ -1,79 +1,78 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { RotateCw, Search } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
-import { CustomerCombobox } from "@/components/shared/composites/CustomerCombobox"
-import { DatePicker } from "@/components/shared/composites/DatePicker"
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { CustomerCombobox } from '@/components/shared/composites/CustomerCombobox';
+import { DatePicker } from '@/components/shared/composites/DatePicker';
+import { Button } from '@/components/ui/button';
 import {
   FilterField,
   SelectFilterField,
   TextFilterField,
-} from "@/features/outbound-orders/components/composites/OutboundOrdersFilterFields"
-import { OutboundOrdersTableActions } from "@/features/outbound-orders/components/composites/OutboundOrdersTableActions"
-import { outboundOrdersSearchSchema } from "@/features/outbound-orders/schemas/outbound-orders-search.schema"
-import type { OutboundOrdersSearchSchema } from "@/features/outbound-orders/schemas/outbound-orders-search.schema"
+} from '@/features/outbound-orders/components/composites/OutboundOrdersFilterFields';
+import { OutboundOrdersTableActions } from '@/features/outbound-orders/components/composites/OutboundOrdersTableActions';
+import type { OutboundOrdersSearchSchema } from '@/features/outbound-orders/schemas/outbound-orders-search.schema';
+import { outboundOrdersSearchSchema } from '@/features/outbound-orders/schemas/outbound-orders-search.schema';
 import {
-  OutboundOrderStatus,
   fulfillmentTypeLabels,
+  OutboundOrderStatus,
   outboundOrderInvoiceStatusLabels,
   outboundOrderStatusLabels,
-} from "@/lib/types/outbound-order.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
+} from '@/lib/types/outbound-order.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-const statusFilterOptions = buildOptionsFromLabels(outboundOrderStatusLabels)
+const statusFilterOptions = buildOptionsFromLabels(outboundOrderStatusLabels);
 const invoiceStatusFilterOptions = buildOptionsFromLabels(
-  outboundOrderInvoiceStatusLabels
-)
+  outboundOrderInvoiceStatusLabels,
+);
 const fulfillmentTypeFilterOptions = buildOptionsFromLabels(
-  fulfillmentTypeLabels
-)
+  fulfillmentTypeLabels,
+);
 
 // Giá trị các ô lọc trên form: ô chữ giữ chuỗi (rỗng = chưa nhập), ô chọn giữ `undefined` = "Tất cả".
 type OutboundOrdersFilters = {
-  q: string
-  customerId?: string
-  poNo: string
-  status?: string
-  invoiceStatus?: string
-  fulfillmentType?: string
-  itemCode: string
-  itemName: string
-  startDate: string
-  endDate: string
-}
+  q: string;
+  customerId?: string;
+  poNo: string;
+  status?: string;
+  invoiceStatus?: string;
+  fulfillmentType?: string;
+  itemCode: string;
+  itemName: string;
+  startDate: string;
+  endDate: string;
+};
 
 const getFiltersFromSearch = (
-  search: Partial<OutboundOrdersSearchSchema>
+  search: Partial<OutboundOrdersSearchSchema>,
 ): OutboundOrdersFilters => ({
-  q: search.q ?? "",
+  q: search.q ?? '',
   customerId: search.customerId,
-  poNo: search.poNo ?? "",
+  poNo: search.poNo ?? '',
   status: search.status,
   invoiceStatus: search.invoiceStatus,
   fulfillmentType: search.fulfillmentType,
-  itemCode: search.itemCode ?? "",
-  itemName: search.itemName ?? "",
-  startDate: search.startDate ?? "",
-  endDate: search.endDate ?? "",
-})
+  itemCode: search.itemCode ?? '',
+  itemName: search.itemName ?? '',
+  startDate: search.startDate ?? '',
+  endDate: search.endDate ?? '',
+});
 
-const emptyFilters = getFiltersFromSearch({})
+const emptyFilters = getFiltersFromSearch({});
 
 // Sửa các ô xong bấm "Tìm kiếm" (hoặc Enter) mới đẩy lên URL và tải lại danh sách.
 export function OutboundOrdersTableFilter() {
-  const search = useSearch({ from: "/(authed)/manage_/outbound-orders/" })
-  const navigate = useNavigate({ from: "/manage/outbound-orders/" })
+  const search = useSearch({ from: '/(authed)/manage_/outbound-orders/' });
+  const navigate = useNavigate({ from: '/manage/outbound-orders/' });
 
-  const [filters, setFilters] = useState(() => getFiltersFromSearch(search))
+  const [filters, setFilters] = useState(() => getFiltersFromSearch(search));
 
   const patchFilters = (patch: Partial<OutboundOrdersFilters>) =>
-    setFilters((prev) => ({ ...prev, ...patch }))
+    setFilters((prev) => ({ ...prev, ...patch }));
 
   // Đi qua chính schema search của route: chuỗi rỗng/giá trị lạ tự thành `undefined` (`.catch`), nên
   // không cần ép kiểu enum hay tự trim từng ô.
   const applyFilters = (values: OutboundOrdersFilters) => {
-    const parsed = outboundOrdersSearchSchema.parse(values)
+    const parsed = outboundOrdersSearchSchema.parse(values);
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -93,13 +92,13 @@ export function OutboundOrdersTableFilter() {
         endDate: parsed.endDate,
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const resetFilters = () => {
-    setFilters(emptyFilters)
-    applyFilters(emptyFilters)
-  }
+    setFilters(emptyFilters);
+    applyFilters(emptyFilters);
+  };
 
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
@@ -109,9 +108,9 @@ export function OutboundOrdersTableFilter() {
         noValidate
         className="flex flex-col gap-4"
         onSubmit={(event) => {
-          event.preventDefault()
-          event.stopPropagation()
-          applyFilters(filters)
+          event.preventDefault();
+          event.stopPropagation();
+          applyFilters(filters);
         }}
       >
         <div className="grid grid-cols-1 items-end gap-x-4 gap-y-3 sm:grid-cols-2 xl:grid-cols-5">
@@ -212,5 +211,5 @@ export function OutboundOrdersTableFilter() {
         </div>
       </form>
     </div>
-  )
+  );
 }

@@ -1,19 +1,19 @@
-import { Link } from "@tanstack/react-router"
-import { useQuery } from "@tanstack/react-query"
-import { format, parseISO } from "date-fns"
-import type { ReactNode } from "react"
+import { useQuery } from '@tanstack/react-query';
+import { Link } from '@tanstack/react-router';
+import { format, parseISO } from 'date-fns';
+import type { ReactNode } from 'react';
 
-import { ProductDocumentList } from "@/components/shared/composites/ProductDocumentList"
-import { productionOrderQueryOptions } from "@/features/production-orders/api"
-import { ProductionJobLogSection } from "@/features/production-jobs/components/sections/ProductionJobLogSection"
-import { ProductionJobNotesSection } from "@/features/production-jobs/components/sections/ProductionJobNotesSection"
-import { vnZone } from "@/lib/time"
-import type { ProductionJobDetail } from "@/lib/types/production-job.type"
-import { cn } from "@/lib/utils"
+import { ProductDocumentList } from '@/components/shared/composites/ProductDocumentList';
+import { ProductionJobLogSection } from '@/features/production-jobs/components/sections/ProductionJobLogSection';
+import { ProductionJobNotesSection } from '@/features/production-jobs/components/sections/ProductionJobNotesSection';
+import { productionOrderQueryOptions } from '@/features/production-orders/api';
+import { vnZone } from '@/lib/time';
+import type { ProductionJobDetail } from '@/lib/types/production-job.type';
+import { cn } from '@/lib/utils';
 
 type ProductionJobInfoTabProps = {
-  productionJob: ProductionJobDetail
-}
+  productionJob: ProductionJobDetail;
+};
 
 // "Thông tin chung" tab — main column of flat sections split by rules (no card-in-card: the page
 // already sits in one `Surface`, see ProductionJobDetailPage.tsx), notes aside on the right.
@@ -25,9 +25,9 @@ export function ProductionJobInfoTab({
   // Mã LSX không có trên GET /production-jobs/:jobId (chỉ có productionOrderId dạng UUID) — đọc
   // riêng qua production-orders, client-side, không chặn paint của tab.
   const productionOrderQuery = useQuery(
-    productionOrderQueryOptions(productionJob.productionOrderId)
-  )
-  const { customer, order } = productionJob
+    productionOrderQueryOptions(productionJob.productionOrderId),
+  );
+  const { customer, order } = productionJob;
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_340px]">
@@ -43,8 +43,8 @@ export function ProductionJobInfoTab({
                 className="text-primary hover:underline"
               >
                 {productionOrderQuery.isPending
-                  ? "…"
-                  : (productionOrderQuery.data?.code ?? "—")}
+                  ? '…'
+                  : (productionOrderQuery.data?.code ?? '—')}
               </Link>
             }
           />
@@ -80,21 +80,21 @@ export function ProductionJobInfoTab({
             label="Ngày đặt hàng"
             value={format(
               parseISO(order.orderDate, { in: vnZone }),
-              "dd/MM/yyyy"
+              'dd/MM/yyyy',
             )}
           />
           <InfoField
             label="Cập nhật lần cuối"
             value={format(
               parseISO(productionJob.updatedAt, { in: vnZone }),
-              "dd/MM/yyyy HH:mm"
+              'dd/MM/yyyy HH:mm',
             )}
           />
           <InfoField
             className="col-span-full"
             label="Ghi chú đơn hàng"
             wrap
-            value={order.note || "Chưa có ghi chú"}
+            value={order.note || 'Chưa có ghi chú'}
           />
         </InfoSection>
 
@@ -108,23 +108,23 @@ export function ProductionJobInfoTab({
             <InfoField
               label="Mã số thuế"
               mono
-              value={customer.taxCode ?? "—"}
+              value={customer.taxCode ?? '—'}
             />
             <InfoField
               label="Điện thoại"
               mono
-              value={customer.phoneNumber ?? "—"}
+              value={customer.phoneNumber ?? '—'}
             />
             <InfoField
               className="col-span-2"
               label="Email"
-              value={customer.email ?? "—"}
+              value={customer.email ?? '—'}
             />
             <InfoField
               className="col-span-full"
               label="Địa chỉ"
               wrap
-              value={customer.address ?? "—"}
+              value={customer.address ?? '—'}
             />
           </InfoSection>
         )}
@@ -142,34 +142,34 @@ export function ProductionJobInfoTab({
         </div>
       </aside>
     </div>
-  )
+  );
 }
 
 function SectionTitle({
   className,
   children,
 }: {
-  className?: string
-  children: ReactNode
+  className?: string;
+  children: ReactNode;
 }) {
   return (
     <h3
       className={cn(
-        "mb-4 text-xs font-medium tracking-wide text-muted-foreground uppercase",
-        className
+        'mb-4 text-xs font-medium tracking-wide text-muted-foreground uppercase',
+        className,
       )}
     >
       {children}
     </h3>
-  )
+  );
 }
 
 function InfoSection({
   title,
   children,
 }: {
-  title: string
-  children: ReactNode
+  title: string;
+  children: ReactNode;
 }) {
   return (
     <section className="px-4 py-5 sm:px-5">
@@ -178,30 +178,30 @@ function InfoSection({
         {children}
       </dl>
     </section>
-  )
+  );
 }
 
 type InfoFieldProps = {
-  label: string
-  value: ReactNode
-  mono?: boolean
-  wrap?: boolean
-  className?: string
-}
+  label: string;
+  value: ReactNode;
+  mono?: boolean;
+  wrap?: boolean;
+  className?: string;
+};
 
 function InfoField({ label, value, mono, wrap, className }: InfoFieldProps) {
   return (
-    <div className={cn("flex min-w-0 flex-col gap-0.5", className)}>
+    <div className={cn('flex min-w-0 flex-col gap-0.5', className)}>
       <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
       <dd
         className={cn(
-          "text-sm font-medium text-foreground",
-          wrap ? "break-words" : "truncate",
-          mono && "font-mono"
+          'text-sm font-medium text-foreground',
+          wrap ? 'break-words' : 'truncate',
+          mono && 'font-mono',
         )}
       >
         {value}
       </dd>
     </div>
-  )
+  );
 }

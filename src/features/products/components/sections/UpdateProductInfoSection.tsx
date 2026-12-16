@@ -1,18 +1,17 @@
-import { useSuspenseQuery } from "@tanstack/react-query"
-import { PackageSearch } from "lucide-react"
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { PackageSearch } from 'lucide-react';
+import type { ComboboxOption } from '@/components/shared/composites/ComboboxField';
+import { ComboboxField } from '@/components/shared/composites/ComboboxField';
+import { useGetCustomerOptions } from '@/features/customers/api';
+import { ProductImageField } from '@/features/products/components/composites/ProductImageField';
+import { UploadProductDocuments } from '@/features/products/components/composites/UploadProductDocuments';
+import { updateProductFormDefaultValues } from '@/features/products/schemas/update-product.schema';
+import { unitOptionsQueryOptions } from '@/features/units/api';
+import { withForm } from '@/hooks/use-app-form';
+import { itemStatusLabels } from '@/lib/types/item.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-import { withForm } from "@/hooks/use-app-form"
-import { ComboboxField } from "@/components/shared/composites/ComboboxField"
-import { UploadProductDocuments } from "@/features/products/components/composites/UploadProductDocuments"
-import { ProductImageField } from "@/features/products/components/composites/ProductImageField"
-import { updateProductFormDefaultValues } from "@/features/products/schemas/update-product.schema"
-import { useGetCustomerOptions } from "@/features/customers/api"
-import { unitOptionsQueryOptions } from "@/features/units/api"
-import { itemStatusLabels } from "@/lib/types/item.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-import type { ComboboxOption } from "@/components/shared/composites/ComboboxField"
-
-const statusOptions = buildOptionsFromLabels(itemStatusLabels)
+const statusOptions = buildOptionsFromLabels(itemStatusLabels);
 
 export const UpdateProductInfoSection = withForm({
   defaultValues: updateProductFormDefaultValues,
@@ -21,13 +20,13 @@ export const UpdateProductInfoSection = withForm({
     selectedCustomer: undefined as ComboboxOption | undefined,
   },
   render: function Render({ form, disabled, selectedCustomer }) {
-    const customer = useGetCustomerOptions()
+    const customer = useGetCustomerOptions();
     // The route loader already prefetches this — resolves synchronously off cache.
     const { data: unitSelectOptions } = useSuspenseQuery({
       ...unitOptionsQueryOptions(),
       select: (unitOptions) =>
         unitOptions.map((unit) => ({ value: unit.id, label: unit.name })),
-    })
+    });
 
     return (
       <div>
@@ -98,7 +97,7 @@ export const UpdateProductInfoSection = withForm({
                     label="Khách hàng"
                     placeholder="Chọn khách hàng"
                     value={field.state.value || undefined}
-                    onValueChange={(next) => field.handleChange(next ?? "")}
+                    onValueChange={(next) => field.handleChange(next ?? '')}
                     onBlur={field.handleBlur}
                     isInvalid={
                       field.state.meta.isTouched &&
@@ -162,6 +161,6 @@ export const UpdateProductInfoSection = withForm({
           </div>
         </div>
       </div>
-    )
+    );
   },
-})
+});

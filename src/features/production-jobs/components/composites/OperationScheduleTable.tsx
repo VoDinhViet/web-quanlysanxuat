@@ -1,3 +1,4 @@
+import type { DragEndEvent } from '@dnd-kit/core';
 import {
   closestCenter,
   DndContext,
@@ -5,19 +6,19 @@ import {
   PointerSensor,
   useSensor,
   useSensors,
-} from "@dnd-kit/core"
-import type { DragEndEvent } from "@dnd-kit/core"
-import { restrictToVerticalAxis } from "@dnd-kit/modifiers"
+} from '@dnd-kit/core';
+import { restrictToVerticalAxis } from '@dnd-kit/modifiers';
 import {
   SortableContext,
   sortableKeyboardCoordinates,
   useSortable,
   verticalListSortingStrategy,
-} from "@dnd-kit/sortable"
-import { CSS } from "@dnd-kit/utilities"
-import { AlertTriangle, GripVertical, RotateCcw } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
+} from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+import { AlertTriangle, GripVertical, RotateCcw } from 'lucide-react';
+import { DatePicker } from '@/components/shared/composites/DatePicker';
+import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
+import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -25,33 +26,31 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
+} from '@/components/ui/table';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { DatePicker } from "@/components/shared/composites/DatePicker"
-import { NumericCellInput } from "@/components/shared/primitives/NumericCellInput"
-import type { OperationScheduleRow } from "@/features/production-jobs/hooks/use-operation-schedule"
-import { findSequenceConflicts } from "@/features/production-jobs/utils/plan-schedule"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/tooltip';
+import type { OperationScheduleRow } from '@/features/production-jobs/hooks/use-operation-schedule';
+import { findSequenceConflicts } from '@/features/production-jobs/utils/plan-schedule';
+import { cn } from '@/lib/utils';
 
 type OperationScheduleTableProps = {
-  schedule: OperationScheduleRow[]
-  onLeadtimeChange: (index: number, val: number) => void
-  onDueDateChange: (index: number, dateStr: string) => void
-  onReorder: (fromIndex: number, toIndex: number) => void
-  onApplySuggestedSequence: () => void
-}
+  schedule: OperationScheduleRow[];
+  onLeadtimeChange: (index: number, val: number) => void;
+  onDueDateChange: (index: number, dateStr: string) => void;
+  onReorder: (fromIndex: number, toIndex: number) => void;
+  onApplySuggestedSequence: () => void;
+};
 
 type SortableScheduleRowProps = {
-  row: OperationScheduleRow
-  index: number
-  hasConflict: boolean
-  onLeadtimeChange: (index: number, val: number) => void
-  onDueDateChange: (index: number, dateStr: string) => void
-}
+  row: OperationScheduleRow;
+  index: number;
+  hasConflict: boolean;
+  onLeadtimeChange: (index: number, val: number) => void;
+  onDueDateChange: (index: number, dateStr: string) => void;
+};
 
 function SortableScheduleRow({
   row,
@@ -67,21 +66,22 @@ function SortableScheduleRow({
     transform,
     transition,
     isDragging,
-  } = useSortable({ id: row.key })
+  } = useSortable({ id: row.key });
 
   const style: React.CSSProperties = {
     transform: CSS.Translate.toString(transform),
     transition,
-    ...(isDragging ? { position: "relative", zIndex: 30 } : {}),
-  }
+    ...(isDragging ? { position: 'relative', zIndex: 30 } : {}),
+  };
 
   return (
     <TableRow
       ref={setNodeRef}
       style={style}
       className={cn(
-        "h-14 bg-card transition-colors hover:bg-muted/20",
-        isDragging && "bg-accent/30 opacity-75 shadow-md ring-1 ring-primary/40"
+        'h-14 bg-card transition-colors hover:bg-muted/20',
+        isDragging &&
+          'bg-accent/30 opacity-75 shadow-md ring-1 ring-primary/40',
       )}
     >
       <TableCell className="text-center font-mono text-xs text-muted-foreground tabular-nums">
@@ -94,8 +94,8 @@ function SortableScheduleRow({
             variant="ghost"
             size="icon-xs"
             className={cn(
-              "size-7 touch-none text-muted-foreground transition-colors hover:bg-muted hover:text-foreground active:cursor-grabbing",
-              isDragging ? "cursor-grabbing text-primary" : "cursor-grab"
+              'size-7 touch-none text-muted-foreground transition-colors hover:bg-muted hover:text-foreground active:cursor-grabbing',
+              isDragging ? 'cursor-grabbing text-primary' : 'cursor-grab',
             )}
             title="Kéo thả để sắp xếp thứ tự"
             aria-label={`Kéo thả để đổi thứ tự công đoạn ${row.name}`}
@@ -140,7 +140,7 @@ function SortableScheduleRow({
             min={1}
             onValueChange={(val) => {
               if (val !== undefined && val >= 1) {
-                onLeadtimeChange(index, val)
+                onLeadtimeChange(index, val);
               }
             }}
             className="h-8 w-18 text-center text-xs font-medium tabular-nums"
@@ -158,7 +158,7 @@ function SortableScheduleRow({
         </div>
       </TableCell>
     </TableRow>
-  )
+  );
 }
 
 // Operations run in chain (each due date starts from the previous one), so the row order IS the
@@ -172,7 +172,7 @@ export function OperationScheduleTable({
   onReorder,
   onApplySuggestedSequence,
 }: OperationScheduleTableProps) {
-  const conflicts = findSequenceConflicts(schedule)
+  const conflicts = findSequenceConflicts(schedule);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -182,20 +182,20 @@ export function OperationScheduleTable({
     }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
-    })
-  )
+    }),
+  );
 
   const handleDragEnd = (event: DragEndEvent) => {
-    const { active, over } = event
-    if (!over || active.id === over.id) return
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
 
-    const oldIndex = schedule.findIndex((item) => item.key === active.id)
-    const newIndex = schedule.findIndex((item) => item.key === over.id)
+    const oldIndex = schedule.findIndex((item) => item.key === active.id);
+    const newIndex = schedule.findIndex((item) => item.key === over.id);
 
     if (oldIndex !== -1 && newIndex !== -1 && oldIndex !== newIndex) {
-      onReorder(oldIndex, newIndex)
+      onReorder(oldIndex, newIndex);
     }
-  }
+  };
 
   return (
     <div className="space-y-2">
@@ -271,5 +271,5 @@ export function OperationScheduleTable({
         </DndContext>
       </div>
     </div>
-  )
+  );
 }

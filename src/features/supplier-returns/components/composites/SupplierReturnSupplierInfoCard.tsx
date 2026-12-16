@@ -1,13 +1,13 @@
-import { useSuspenseQuery } from "@tanstack/react-query"
-import { Building2 } from "lucide-react"
-import type { ReactNode } from "react"
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { Building2 } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-import { SupplierReturnDetailSectionCard } from "@/features/supplier-returns/components/layouts/SupplierReturnDetailSectionCard"
-import { supplierQueryOptions } from "@/features/suppliers/api"
+import { SupplierReturnDetailSectionCard } from '@/features/supplier-returns/components/layouts/SupplierReturnDetailSectionCard';
+import { supplierQueryOptions } from '@/features/suppliers/api';
 
 type SupplierReturnSupplierInfoCardProps = {
-  supplierId: string
-}
+  supplierId: string;
+};
 
 // Name/address/contact/phone all come from GET /api/suppliers/:id — the phiếu trả response
 // only carries a {id, code, name} ref, not the full supplier the mockup shows. The route loader
@@ -17,11 +17,11 @@ type SupplierReturnSupplierInfoCardProps = {
 export function SupplierReturnSupplierInfoCard({
   supplierId,
 }: SupplierReturnSupplierInfoCardProps) {
-  const { data: supplier } = useSuspenseQuery(supplierQueryOptions(supplierId))
+  const { data: supplier } = useSuspenseQuery(supplierQueryOptions(supplierId));
 
   const primaryRepresentative =
     supplier.representatives.find((rep) => rep.isPrimary) ??
-    supplier.representatives.at(0)
+    supplier.representatives.at(0);
 
   return (
     <SupplierReturnDetailSectionCard
@@ -33,19 +33,19 @@ export function SupplierReturnSupplierInfoCard({
         <InfoField label="Tên NCC" value={supplier.name} />
         <InfoField
           label="Người liên hệ"
-          value={primaryRepresentative?.name ?? "—"}
+          value={primaryRepresentative?.name ?? '—'}
         />
         <InfoField label="Địa chỉ" value={supplier.address} />
         <InfoField label="Điện thoại" value={supplier.phoneNumber} />
       </dl>
     </SupplierReturnDetailSectionCard>
-  )
+  );
 }
 
 type InfoFieldProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 function InfoField({ label, value }: InfoFieldProps) {
   return (
@@ -55,5 +55,5 @@ function InfoField({ label, value }: InfoFieldProps) {
         {value}
       </dd>
     </div>
-  )
+  );
 }

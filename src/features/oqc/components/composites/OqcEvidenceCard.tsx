@@ -1,27 +1,27 @@
-import { useState } from "react"
-import { useDropzone } from "react-dropzone"
-import { Documents } from "@solar-icons/react"
-import { Paperclip } from "lucide-react"
+import { Documents } from '@solar-icons/react';
+import { Paperclip } from 'lucide-react';
+import { useState } from 'react';
+import { useDropzone } from 'react-dropzone';
 
-import { FileUploadProgress } from "@/components/shared/composites/FileUploadProgress"
+import { FileUploadProgress } from '@/components/shared/composites/FileUploadProgress';
 import {
   QcEvidenceThumbnail,
   resolveDropRejectionMessage,
-} from "@/components/shared/composites/QcEvidenceThumbnail"
-import { OqcDetailSectionCard } from "@/features/oqc/components/layouts/OqcDetailSectionCard"
+} from '@/components/shared/composites/QcEvidenceThumbnail';
+import { OqcDetailSectionCard } from '@/features/oqc/components/layouts/OqcDetailSectionCard';
 import {
   confirmOqcFormDefaultValues,
   confirmOqcSchema,
-} from "@/features/oqc/schemas/confirm-oqc.schema"
-import { withForm } from "@/hooks/use-app-form"
+} from '@/features/oqc/schemas/confirm-oqc.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { useFileUploads } from '@/hooks/use-file-uploads';
+import { usePasteToDropzone } from '@/hooks/use-paste-to-dropzone';
 import {
   ACCEPTED_EVIDENCE_TYPES,
   MAX_DOCUMENT_SIZE_BYTES,
   UploadType,
-} from "@/lib/types/file.type"
-import { useFileUploads } from "@/hooks/use-file-uploads"
-import { usePasteToDropzone } from "@/hooks/use-paste-to-dropzone"
-import { cn } from "@/lib/utils"
+} from '@/lib/types/file.type';
+import { cn } from '@/lib/utils';
 
 // Bằng chứng kiểm tra/quyết định xử lý OQC — component riêng của feature oqc, không dùng chung
 // với orders/suppliers/iqc (mỗi feature một cách upload/hiển thị riêng, tránh đụng logic nhau
@@ -32,11 +32,11 @@ export const OqcEvidenceCard = withForm({
   defaultValues: confirmOqcFormDefaultValues,
   validators: { onDynamic: confirmOqcSchema },
   props: {
-    name: "qcEvidence" as "qcEvidence" | "dispositionEvidence",
-    title: "",
-    description: "",
+    name: 'qcEvidence' as 'qcEvidence' | 'dispositionEvidence',
+    title: '',
+    description: '',
     icon: Documents,
-    hint: "",
+    hint: '',
     uploadType: UploadType.OQC_EVIDENCE,
     disabled: false,
   },
@@ -50,11 +50,11 @@ export const OqcEvidenceCard = withForm({
     uploadType,
     disabled,
   }) {
-    const [clientError, setClientError] = useState<string | null>(null)
+    const [clientError, setClientError] = useState<string | null>(null);
     const { uploads, upload, retry, cancel } = useFileUploads(
       uploadType,
-      (uploaded) => form.setFieldValue(name, (prev) => [...prev, ...uploaded])
-    )
+      (uploaded) => form.setFieldValue(name, (prev) => [...prev, ...uploaded]),
+    );
 
     const { getRootProps, getInputProps, isDragActive, rootRef, inputRef } =
       useDropzone({
@@ -63,18 +63,18 @@ export const OqcEvidenceCard = withForm({
         multiple: true,
         disabled,
         onDropAccepted: (files) => {
-          setClientError(null)
-          upload(files)
+          setClientError(null);
+          upload(files);
         },
         onDropRejected: (rejections) =>
           setClientError(resolveDropRejectionMessage(rejections)),
-      })
+      });
 
     const { isPasteTarget } = usePasteToDropzone({
       rootRef,
       inputRef,
       disabled,
-    })
+    });
 
     return (
       <OqcDetailSectionCard icon={Icon} title={title} description={description}>
@@ -83,11 +83,11 @@ export const OqcEvidenceCard = withForm({
             <div className="space-y-3">
               <div
                 {...getRootProps({
-                  role: "button",
-                  "aria-label": "Tải tệp đính kèm lên",
+                  role: 'button',
+                  'aria-label': 'Tải tệp đính kèm lên',
                   className: cn(
-                    "relative w-full outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                    disabled && "pointer-events-none opacity-50"
+                    'relative w-full outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    disabled && 'pointer-events-none opacity-50',
                   ),
                 })}
               >
@@ -95,9 +95,9 @@ export const OqcEvidenceCard = withForm({
 
                 <div
                   className={cn(
-                    "flex min-h-16 w-full items-center gap-3 rounded-lg border-2 border-dashed border-input bg-muted/40 px-4 py-3 transition-colors hover:border-border hover:bg-muted",
-                    isDragActive && "border-primary bg-primary/5",
-                    isPasteTarget && "border-primary bg-primary/5"
+                    'flex min-h-16 w-full items-center gap-3 rounded-lg border-2 border-dashed border-input bg-muted/40 px-4 py-3 transition-colors hover:border-border hover:bg-muted',
+                    isDragActive && 'border-primary bg-primary/5',
+                    isPasteTarget && 'border-primary bg-primary/5',
                   )}
                 >
                   <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
@@ -105,7 +105,7 @@ export const OqcEvidenceCard = withForm({
                   </div>
                   <div className="min-w-0 space-y-0.5">
                     <p className="text-xs text-muted-foreground">
-                      Kéo thả, dán (Ctrl+V) file vào đây hoặc{" "}
+                      Kéo thả, dán (Ctrl+V) file vào đây hoặc{' '}
                       <span className="font-medium text-primary">
                         chọn file
                       </span>
@@ -133,7 +133,7 @@ export const OqcEvidenceCard = withForm({
                       disabled={disabled}
                       onRemove={(id) =>
                         field.handleChange(
-                          field.state.value.filter((item) => item.id !== id)
+                          field.state.value.filter((item) => item.id !== id),
                         )
                       }
                     />
@@ -150,6 +150,6 @@ export const OqcEvidenceCard = withForm({
           )}
         </form.Field>
       </OqcDetailSectionCard>
-    )
+    );
   },
-})
+});

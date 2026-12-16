@@ -1,9 +1,9 @@
-import { useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { TrashBinTrash } from "@solar-icons/react"
-import { toast } from "sonner"
-import type { ReactElement } from "react"
+import { TrashBinTrash } from '@solar-icons/react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
 import {
   AlertDialog,
@@ -16,24 +16,24 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { deletePurchaseQuotation } from "@/features/purchase-quotations/api/server-functions/delete-purchase-quotation.api"
-import type { PurchaseQuotationRow } from "@/lib/types/purchase-quotation.type"
+} from '@/components/ui/alert-dialog';
+import { deletePurchaseQuotation } from '@/features/purchase-quotations/api/server-functions/delete-purchase-quotation.api';
+import type { PurchaseQuotationRow } from '@/lib/types/purchase-quotation.type';
 
 type DeleteQuotationDialogProps = {
-  purchaseQuotation: Pick<PurchaseQuotationRow, "id" | "code">
-  trigger: ReactElement
-  onDeleted?: () => void
-}
+  purchaseQuotation: Pick<PurchaseQuotationRow, 'id' | 'code'>;
+  trigger: ReactElement;
+  onDeleted?: () => void;
+};
 
 export function DeleteQuotationDialog({
   purchaseQuotation,
   trigger,
   onDeleted,
 }: DeleteQuotationDialogProps) {
-  const [open, setOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const deleteQuotationFn = useServerFn(deletePurchaseQuotation)
+  const [open, setOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const deleteQuotationFn = useServerFn(deletePurchaseQuotation);
 
   const mutation = useMutation({
     mutationFn: () =>
@@ -41,21 +41,21 @@ export function DeleteQuotationDialog({
         data: { purchaseQuotationId: purchaseQuotation.id },
       }),
     onSuccess: async () => {
-      setOpen(false)
-      toast.success(`Đã xoá báo giá "${purchaseQuotation.code}".`)
+      setOpen(false);
+      toast.success(`Đã xoá báo giá "${purchaseQuotation.code}".`);
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["purchase-quotations"] }),
-        queryClient.invalidateQueries({ queryKey: ["purchase-requests"] }),
-        queryClient.invalidateQueries({ queryKey: ["purchase-ledger"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
-      ])
-      onDeleted?.()
+        queryClient.invalidateQueries({ queryKey: ['purchase-quotations'] }),
+        queryClient.invalidateQueries({ queryKey: ['purchase-requests'] }),
+        queryClient.invalidateQueries({ queryKey: ['purchase-ledger'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
+      ]);
+      onDeleted?.();
     },
     onError: (error) => {
-      setOpen(false)
-      toast.error(error.message)
+      setOpen(false);
+      toast.error(error.message);
     },
-  })
+  });
 
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
@@ -80,10 +80,10 @@ export function DeleteQuotationDialog({
             disabled={mutation.isPending}
             onClick={() => mutation.mutate()}
           >
-            {mutation.isPending ? "Đang xoá…" : "Xoá báo giá"}
+            {mutation.isPending ? 'Đang xoá…' : 'Xoá báo giá'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

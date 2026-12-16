@@ -1,24 +1,23 @@
-import { createServerFn } from "@tanstack/react-start"
-import axios from "axios"
-import { z } from "zod"
+import { createServerFn } from '@tanstack/react-start';
+import axios from 'axios';
+import { z } from 'zod';
+import type { ApiErrorResponse } from '@/lib/http';
+import { http, logHttpError } from '@/lib/http';
+import type { UnfulfilledOrderItem } from '@/lib/types/outbound-order.type';
+import type { PaginatedResponse } from '@/lib/types/pagination.type';
 
-import { http, logHttpError } from "@/lib/http"
-import type { ApiErrorResponse } from "@/lib/http"
-import type { UnfulfilledOrderItem } from "@/lib/types/outbound-order.type"
-import type { PaginatedResponse } from "@/lib/types/pagination.type"
-
-const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
+const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveGetUnfulfilledOrderItemsErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE
+    return GENERIC_ERROR_MESSAGE;
   }
 
   switch (error.response?.data.errorCode) {
-    case "auth.error.forbidden":
-      return "Bạn không có quyền xem danh sách PO/Job cần giao."
+    case 'auth.error.forbidden':
+      return 'Bạn không có quyền xem danh sách PO/Job cần giao.';
     default:
-      return GENERIC_ERROR_MESSAGE
+      return GENERIC_ERROR_MESSAGE;
   }
 }
 
@@ -35,22 +34,22 @@ const getUnfulfilledOrderItemsSchema = z.object({
   itemKeyword: z.string().optional(),
   deliverableOnly: z.boolean().optional(),
   excludeOutboundOrderId: z.uuid().optional(),
-})
+});
 
-export const getUnfulfilledOrderItems = createServerFn({ method: "GET" })
+export const getUnfulfilledOrderItems = createServerFn({ method: 'GET' })
   .validator(getUnfulfilledOrderItemsSchema)
   .handler(
     async ({ data }): Promise<PaginatedResponse<UnfulfilledOrderItem>> => {
       try {
         const response = await http.get<
           PaginatedResponse<UnfulfilledOrderItem>
-        >("/api/outbound-orders/unfulfilled-order-items", { params: data })
+        >('/api/outbound-orders/unfulfilled-order-items', { params: data });
 
-        return response.data
+        return response.data;
       } catch (error) {
-        logHttpError(error, "getUnfulfilledOrderItems")
+        logHttpError(error, 'getUnfulfilledOrderItems');
 
-        throw new Error(resolveGetUnfulfilledOrderItemsErrorMessage(error))
+        throw new Error(resolveGetUnfulfilledOrderItemsErrorMessage(error));
       }
-    }
-  )
+    },
+  );

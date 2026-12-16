@@ -4,10 +4,10 @@ import {
   DocumentText,
   File,
   FileDownload,
-} from "@solar-icons/react"
-import { Loader2 } from "lucide-react"
+} from '@solar-icons/react';
+import { Loader2 } from 'lucide-react';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,22 +15,22 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from '@/components/ui/dropdown-menu';
 
 type OrdersTableBulkActionsProps = {
-  selectedCount: number
-  allPageChecked: boolean
-  currentPageCount: number
-  totalMatching: number
-  isAllMatchingSelected: boolean
-  isExportingForm?: boolean
-  isExportingExcel?: boolean
-  onSelectAllPage: () => void
-  onSelectAllMatching: () => void
-  onClearSelection: () => void
-  onExportForm: () => void
-  onExportExcel: () => void
-}
+  selectedCount: number;
+  allPageChecked: boolean;
+  currentPageCount: number;
+  totalMatching: number;
+  isAllMatchingSelected: boolean;
+  isExportingForm?: boolean;
+  isExportingExcel?: boolean;
+  onSelectAllPage: () => void;
+  onSelectAllMatching: () => void;
+  onClearSelection: () => void;
+  onExportForm: () => void;
+  onExportExcel: () => void;
+};
 
 export function OrdersTableBulkActions({
   selectedCount,
@@ -46,19 +46,19 @@ export function OrdersTableBulkActions({
   onExportForm,
   onExportExcel,
 }: OrdersTableBulkActionsProps) {
-  if (selectedCount === 0) return null
+  if (selectedCount === 0) return null;
 
-  const isExporting = isExportingForm || isExportingExcel
+  const isExporting = isExportingForm || isExportingExcel;
 
   return (
     <div className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 animate-in duration-150 fade-in slide-in-from-bottom-2">
       <div className="flex items-center gap-2 rounded-full border border-border/80 bg-card/95 px-3 py-1.5 shadow-lg shadow-black/10 backdrop-blur-md">
         <span className="px-1 text-xs text-muted-foreground">
-          Đã chọn{" "}
+          Đã chọn{' '}
           <strong className="font-medium text-foreground">
             {selectedCount}
           </strong>
-          {isAllMatchingSelected && " (theo bộ lọc)"}
+          {isAllMatchingSelected && ' (theo bộ lọc)'}
         </span>
 
         {!allPageChecked && currentPageCount > 0 && (
@@ -158,5 +158,5 @@ export function OrdersTableBulkActions({
         </button>
       </div>
     </div>
-  )
+  );
 }

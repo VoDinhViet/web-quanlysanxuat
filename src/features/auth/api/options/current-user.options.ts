@@ -1,6 +1,6 @@
-import { queryOptions } from "@tanstack/react-query"
+import { queryOptions } from '@tanstack/react-query';
 
-import { getCurrentProfile } from "@/features/auth/api/server-functions/get-current-profile.api"
+import { getCurrentProfile } from '@/features/auth/api/server-functions/get-current-profile.api';
 
 /**
  * The signed-in user's profile + RBAC (role, permissions), fetched once from
@@ -10,6 +10,6 @@ import { getCurrentProfile } from "@/features/auth/api/server-functions/get-curr
  * refetching.
  */
 export const currentUserQueryOptions = queryOptions({
-  queryKey: ["auth", "current-user"],
+  queryKey: ['auth', 'current-user'],
   queryFn: () => getCurrentProfile(),
-})
+});

@@ -1,16 +1,15 @@
-import { ArrowDown, ArrowUp } from "lucide-react"
 import {
   Box,
   Buildings2,
   ClockCircle,
   Delivery,
   Magnifer,
-} from "@solar-icons/react"
+} from '@solar-icons/react';
+import { ArrowDown, ArrowUp } from 'lucide-react';
+import type { StatCard, TrendDirection } from '@/lib/types/manage.type';
+import type { ReportStats } from '@/lib/types/report.type';
 
-import type { ReportStats } from "@/lib/types/report.type"
-import type { StatCard, TrendDirection } from "@/lib/types/manage.type"
-
-const countFormatter = new Intl.NumberFormat("vi-VN")
+const countFormatter = new Intl.NumberFormat('vi-VN');
 
 // diff = null → không đủ dữ liệu để so sánh (filter đang bật, hoặc chưa có kỳ trước) → ẩn hẳn
 // dòng trend. diff = 0 → "Không đổi". Khác 0 → dấu (lên/xuống) + độ lớn đã format. `formatMagnitude`
@@ -19,34 +18,34 @@ const countFormatter = new Intl.NumberFormat("vi-VN")
 function formatTrend(
   diff: number | null,
   period: string,
-  formatMagnitude: (absValue: number) => string
-): StatCard["trend"] {
+  formatMagnitude: (absValue: number) => string,
+): StatCard['trend'] {
   if (diff === null) {
-    return null
+    return null;
   }
 
   if (diff === 0) {
-    return { text: `Không đổi so với ${period}` }
+    return { text: `Không đổi so với ${period}` };
   }
 
   return {
-    direction: diff > 0 ? "up" : "down",
+    direction: diff > 0 ? 'up' : 'down',
     text: `${formatMagnitude(Math.abs(diff))} so với ${period}`,
-  }
+  };
 }
 
 function formatCount(value: number): string {
-  return countFormatter.format(value)
+  return countFormatter.format(value);
 }
 
 function formatPercent(value: number): string {
-  return `${countFormatter.format(value)}%`
+  return `${countFormatter.format(value)}%`;
 }
 
 export function getTrendIcon(direction: TrendDirection | undefined) {
-  if (direction === "up") return ArrowUp
-  if (direction === "down") return ArrowDown
-  return null
+  if (direction === 'up') return ArrowUp;
+  if (direction === 'down') return ArrowDown;
+  return null;
 }
 
 // Icon + màu thuần thị giác, giữ y hệt 6 thẻ mock cũ (manage-dashboard.mock.ts) — không đổi khi
@@ -56,31 +55,31 @@ export function getTrendIcon(direction: TrendDirection | undefined) {
 export function buildReportStatsTiles(stats: ReportStats): StatCard[] {
   return [
     {
-      label: "SO đang chạy",
+      label: 'SO đang chạy',
       value: stats.runningOrders,
-      unit: "đơn",
+      unit: 'đơn',
       icon: Delivery,
-      iconClassName: "bg-info-soft text-info-ink",
+      iconClassName: 'bg-info-soft text-info-ink',
       trend: formatTrend(
         stats.runningOrdersTrendPercent,
-        "tuần trước",
-        formatPercent
+        'tuần trước',
+        formatPercent,
       ),
     },
     {
-      label: "SO trễ hạn",
+      label: 'SO trễ hạn',
       value: stats.orderDueDate,
-      unit: "đơn",
+      unit: 'đơn',
       icon: ClockCircle,
-      iconClassName: "bg-destructive/15 text-destructive",
-      trend: formatTrend(stats.orderDueDateTrendCount, "hôm qua", formatCount),
+      iconClassName: 'bg-destructive/15 text-destructive',
+      trend: formatTrend(stats.orderDueDateTrendCount, 'hôm qua', formatCount),
     },
     {
-      label: "SO sắp giao",
+      label: 'SO sắp giao',
       value: stats.upcomingDueOrders,
-      unit: "đơn",
+      unit: 'đơn',
       icon: Box,
-      iconClassName: "bg-warning-soft text-warning-ink",
+      iconClassName: 'bg-warning-soft text-warning-ink',
       // upcomingDueWindowDays null khi có filter (endDate của filter thay cho cửa sổ cố định) —
       // FE đã tự biết khoảng ngày nó gửi lên nên không cần BE echo lại để hiện subtitle, chỉ ẩn
       // dòng này đi giống 5 thẻ kia.
@@ -90,20 +89,20 @@ export function buildReportStatsTiles(stats: ReportStats): StatCard[] {
           : { text: `Trong ${stats.upcomingDueWindowDays} ngày tới` },
     },
     {
-      label: "Job đang sản xuất",
+      label: 'Job đang sản xuất',
       value: stats.runningJobs,
-      unit: "job",
+      unit: 'job',
       icon: Buildings2,
-      iconClassName: "bg-success/15 text-success",
-      trend: formatTrend(stats.runningJobsTrendCount, "hôm qua", formatCount),
+      iconClassName: 'bg-success/15 text-success',
+      trend: formatTrend(stats.runningJobsTrendCount, 'hôm qua', formatCount),
     },
     {
-      label: "Yêu cầu QC",
+      label: 'Yêu cầu QC',
       value: stats.jobsWaitingQc,
-      unit: "job",
+      unit: 'job',
       icon: Magnifer,
-      iconClassName: "bg-violet-soft text-violet-ink",
-      trend: formatTrend(stats.jobsWaitingQcTrendCount, "hôm qua", formatCount),
+      iconClassName: 'bg-violet-soft text-violet-ink',
+      trend: formatTrend(stats.jobsWaitingQcTrendCount, 'hôm qua', formatCount),
     },
-  ]
+  ];
 }

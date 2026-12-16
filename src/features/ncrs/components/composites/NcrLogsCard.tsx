@@ -1,12 +1,12 @@
-import { format, parseISO } from "date-fns"
+import { format, parseISO } from 'date-fns';
 
-import { NcrSectionCard } from "@/features/ncrs/components/layouts/NcrSectionCard"
-import { vnZone } from "@/lib/time"
-import type { NcrLog } from "@/lib/types/ncr.type"
+import { NcrSectionCard } from '@/features/ncrs/components/layouts/NcrSectionCard';
+import { vnZone } from '@/lib/time';
+import type { NcrLog } from '@/lib/types/ncr.type';
 
 type NcrLogsCardProps = {
-  logs: NcrLog[]
-}
+  logs: NcrLog[];
+};
 
 export function NcrLogsCard({ logs }: NcrLogsCardProps) {
   return (
@@ -19,10 +19,10 @@ export function NcrLogsCard({ logs }: NcrLogsCardProps) {
             <li key={log.id} className="space-y-0.5 text-xs">
               <p className="font-medium text-foreground">{log.content}</p>
               <p className="text-muted-foreground">
-                {log.performerBy?.fullName ?? "Hệ thống"} ·{" "}
+                {log.performerBy?.fullName ?? 'Hệ thống'} ·{' '}
                 {format(
                   parseISO(log.createdAt, { in: vnZone }),
-                  "dd/MM/yyyy HH:mm"
+                  'dd/MM/yyyy HH:mm',
                 )}
               </p>
             </li>
@@ -30,5 +30,5 @@ export function NcrLogsCard({ logs }: NcrLogsCardProps) {
         </ol>
       )}
     </NcrSectionCard>
-  )
+  );
 }

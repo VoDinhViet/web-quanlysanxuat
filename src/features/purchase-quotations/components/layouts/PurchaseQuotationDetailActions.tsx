@@ -1,16 +1,16 @@
-import { useNavigate } from "@tanstack/react-router"
-import { PenNewSquare, SendSquare, TrashBinTrash } from "@solar-icons/react"
+import { PenNewSquare, SendSquare, TrashBinTrash } from '@solar-icons/react';
+import { useNavigate } from '@tanstack/react-router';
 
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { Button, LinkButton } from "@/components/ui/button"
-import { DeleteQuotationDialog } from "@/features/purchase-quotations/components/composites/DeleteQuotationDialog"
-import { SendQuotationDialog } from "@/features/purchase-quotations/components/composites/SendQuotationDialog"
-import { PurchaseQuotationStatus } from "@/lib/types/purchase-quotation.type"
-import type { PurchaseQuotationDetail } from "@/lib/types/purchase-quotation.type"
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
+import { DeleteQuotationDialog } from '@/features/purchase-quotations/components/composites/DeleteQuotationDialog';
+import { SendQuotationDialog } from '@/features/purchase-quotations/components/composites/SendQuotationDialog';
+import type { PurchaseQuotationDetail } from '@/lib/types/purchase-quotation.type';
+import { PurchaseQuotationStatus } from '@/lib/types/purchase-quotation.type';
 
 type PurchaseQuotationDetailActionsProps = {
-  purchaseQuotation: PurchaseQuotationDetail
-}
+  purchaseQuotation: PurchaseQuotationDetail;
+};
 
 // Header-level status actions. Duyệt/Từ chối are deliberately NOT here — PENDING_APPROVAL
 // selects a winning NCC per vật tư inline in the compare table, so those two actions live in
@@ -18,11 +18,11 @@ type PurchaseQuotationDetailActionsProps = {
 export function PurchaseQuotationDetailActions({
   purchaseQuotation,
 }: PurchaseQuotationDetailActionsProps) {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-  const isDraft = purchaseQuotation.status === PurchaseQuotationStatus.DRAFT
+  const isDraft = purchaseQuotation.status === PurchaseQuotationStatus.DRAFT;
   const isRejected =
-    purchaseQuotation.status === PurchaseQuotationStatus.REJECTED
+    purchaseQuotation.status === PurchaseQuotationStatus.REJECTED;
 
   if (isDraft || isRejected) {
     return (
@@ -33,9 +33,9 @@ export function PurchaseQuotationDetailActions({
               purchaseQuotation={purchaseQuotation}
               onDeleted={() => {
                 void navigate({
-                  to: "/manage/purchase-quotations",
+                  to: '/manage/purchase-quotations',
                   search: { page: 1, limit: 10 },
-                })
+                });
               }}
               trigger={
                 <Button
@@ -67,14 +67,14 @@ export function PurchaseQuotationDetailActions({
             trigger={
               <Button type="button">
                 <SendSquare className="size-4" />
-                {isRejected ? "Gửi duyệt lại" : "Gửi duyệt"}
+                {isRejected ? 'Gửi duyệt lại' : 'Gửi duyệt'}
               </Button>
             }
           />
         </PermissionGate>
       </div>
-    )
+    );
   }
 
-  return null
+  return null;
 }

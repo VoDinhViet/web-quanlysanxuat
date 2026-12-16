@@ -1,14 +1,13 @@
-import { createColumnHelper } from "@tanstack/react-table"
-import type { appTableFeatures } from "@/lib/table-features"
-
+import { createColumnHelper } from '@tanstack/react-table';
 import {
   InventoryProductActionsCell,
   ProductImageCell,
   QuantityCell,
-} from "@/features/inventory-products/components/primitives/InventoryProductTableCells"
-import type { ProductInventoryItem } from "@/lib/types/inventory-product.type"
+} from '@/features/inventory-products/components/primitives/InventoryProductTableCells';
+import type { appTableFeatures } from '@/lib/table-features';
+import type { ProductInventoryItem } from '@/lib/types/inventory-product.type';
 
-const col = createColumnHelper<typeof appTableFeatures, ProductInventoryItem>()
+const col = createColumnHelper<typeof appTableFeatures, ProductInventoryItem>();
 
 // A right-aligned header with a static formula sub-line — same shape inventory-supplies uses for
 // its own quantity columns.
@@ -16,8 +15,8 @@ function QuantityColumnHeader({
   label,
   formula,
 }: {
-  label: string
-  formula: string
+  label: string;
+  formula: string;
 }) {
   return (
     <div className="flex flex-col items-end text-right">
@@ -26,33 +25,33 @@ function QuantityColumnHeader({
         ({formula})
       </span>
     </div>
-  )
+  );
 }
 
 export const inventoryProductsColumns = col.columns([
   col.display({
-    id: "stt",
-    header: "STT",
+    id: 'stt',
+    header: 'STT',
     meta: {
-      headerClassName: "w-11 min-w-11 text-center",
-      cellClassName: "text-center text-muted-foreground font-mono text-xs",
+      headerClassName: 'w-11 min-w-11 text-center',
+      cellClassName: 'text-center text-muted-foreground font-mono text-xs',
     },
     cell: ({ row }) => row.index + 1,
   }),
 
   col.display({
-    id: "image",
-    header: "Ảnh",
+    id: 'image',
+    header: 'Ảnh',
     meta: {
-      headerClassName: "w-14 min-w-14 text-center",
-      cellClassName: "text-center",
+      headerClassName: 'w-14 min-w-14 text-center',
+      cellClassName: 'text-center',
     },
     cell: ({ row }) => <ProductImageCell product={row.original} />,
   }),
 
-  col.accessor("code", {
-    header: "Mã thành phẩm",
-    meta: { headerClassName: "min-w-32" },
+  col.accessor('code', {
+    header: 'Mã thành phẩm',
+    meta: { headerClassName: 'min-w-32' },
     cell: ({ getValue }) => (
       <span className="font-mono text-xs font-medium text-primary">
         {getValue()}
@@ -60,40 +59,40 @@ export const inventoryProductsColumns = col.columns([
     ),
   }),
 
-  col.accessor("name", {
-    header: "Tên thành phẩm",
-    meta: { headerClassName: "min-w-36" },
+  col.accessor('name', {
+    header: 'Tên thành phẩm',
+    meta: { headerClassName: 'min-w-36' },
   }),
 
-  col.accessor("revision", {
-    header: "Rev",
+  col.accessor('revision', {
+    header: 'Rev',
     meta: {
-      headerClassName: "min-w-16 text-center",
-      cellClassName: "text-center font-mono text-xs",
+      headerClassName: 'min-w-16 text-center',
+      cellClassName: 'text-center font-mono text-xs',
     },
   }),
 
   col.accessor((row) => row.unit.name, {
-    id: "unit",
-    header: "ĐVT",
+    id: 'unit',
+    header: 'ĐVT',
     meta: {
-      headerClassName: "min-w-16 text-center",
-      cellClassName: "text-center text-xs",
+      headerClassName: 'min-w-16 text-center',
+      cellClassName: 'text-center text-xs',
     },
   }),
 
-  col.accessor("onHand", {
+  col.accessor('onHand', {
     header: () => (
       <QuantityColumnHeader label="Tồn thực tế" formula="Σ nhập - Σ xuất" />
     ),
     meta: {
-      headerClassName: "min-w-36 text-right",
-      cellClassName: "text-right",
+      headerClassName: 'min-w-36 text-right',
+      cellClassName: 'text-right',
     },
     cell: ({ getValue }) => <QuantityCell value={getValue()} variant="blue" />,
   }),
 
-  col.accessor("reserved", {
+  col.accessor('reserved', {
     header: () => (
       <QuantityColumnHeader
         label="Đã giữ"
@@ -101,15 +100,15 @@ export const inventoryProductsColumns = col.columns([
       />
     ),
     meta: {
-      headerClassName: "min-w-32 text-right",
-      cellClassName: "text-right",
+      headerClassName: 'min-w-32 text-right',
+      cellClassName: 'text-right',
     },
     cell: ({ getValue }) => (
       <QuantityCell value={getValue()} variant="orange" />
     ),
   }),
 
-  col.accessor("available", {
+  col.accessor('available', {
     header: () => (
       <QuantityColumnHeader
         label="Tồn TP khả dụng"
@@ -117,8 +116,8 @@ export const inventoryProductsColumns = col.columns([
       />
     ),
     meta: {
-      headerClassName: "min-w-44 text-right",
-      cellClassName: "text-right",
+      headerClassName: 'min-w-44 text-right',
+      cellClassName: 'text-right',
     },
     cell: ({ getValue }) => (
       <QuantityCell value={getValue()} variant="available" />
@@ -126,12 +125,12 @@ export const inventoryProductsColumns = col.columns([
   }),
 
   col.display({
-    id: "actions",
-    header: "Thao tác",
+    id: 'actions',
+    header: 'Thao tác',
     meta: {
-      headerClassName: "min-w-20 text-center",
-      cellClassName: "text-center font-normal",
+      headerClassName: 'min-w-20 text-center',
+      cellClassName: 'text-center font-normal',
     },
     cell: ({ row }) => <InventoryProductActionsCell product={row.original} />,
   }),
-])
+]);

@@ -1,35 +1,35 @@
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
-import { CheckCircle } from "@solar-icons/react"
-import type { ReactElement } from "react"
+import { CheckCircle } from '@solar-icons/react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
 import {
   AlertDialog,
-  AlertDialogContent,
   AlertDialogAction,
   AlertDialogCancel,
+  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { approvePurchaseQuotation } from "@/features/purchase-quotations/api/server-functions/approve-purchase-quotation.api"
+} from '@/components/ui/alert-dialog';
+import { approvePurchaseQuotation } from '@/features/purchase-quotations/api/server-functions/approve-purchase-quotation.api';
 import type {
   PurchaseQuotationDetail,
   PurchaseQuotationSupplierSelection,
-} from "@/lib/types/purchase-quotation.type"
+} from '@/lib/types/purchase-quotation.type';
 
 type ApproveQuotationDialogProps = {
-  purchaseQuotation: PurchaseQuotationDetail
+  purchaseQuotation: PurchaseQuotationDetail;
   // quotationItemId -> quotationItemSupplierId, one entry per vật tư — collected by
   // PurchaseQuotationDetailQuotesSection's inline radio selection, passed down here only to be
   // confirmed and sent as-is.
-  selectedSuppliers: PurchaseQuotationSupplierSelection
-  trigger: ReactElement
-}
+  selectedSuppliers: PurchaseQuotationSupplierSelection;
+  trigger: ReactElement;
+};
 
 // PENDING_APPROVAL → APPROVED (terminal short of a cancel/reopen) — the final confirm step after
 // picking a winning NCC for every vật tư inline in the compare table (PurchaseQuotationApprovalBar
@@ -39,11 +39,11 @@ export function ApproveQuotationDialog({
   selectedSuppliers,
   trigger,
 }: ApproveQuotationDialogProps) {
-  const [open, setOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const approvePurchaseQuotationFn = useServerFn(approvePurchaseQuotation)
+  const [open, setOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const approvePurchaseQuotationFn = useServerFn(approvePurchaseQuotation);
 
-  const distinctSupplierCount = new Set(Object.values(selectedSuppliers)).size
+  const distinctSupplierCount = new Set(Object.values(selectedSuppliers)).size;
 
   const mutation = useMutation({
     mutationFn: () =>
@@ -54,28 +54,28 @@ export function ApproveQuotationDialog({
             ([quotationItemId, quotationItemSupplierId]) => ({
               quotationItemId,
               quotationItemSupplierId,
-            })
+            }),
           ),
         },
       }),
     onSuccess: async () => {
-      setOpen(false)
+      setOpen(false);
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["purchase-quotations"] }),
-        queryClient.invalidateQueries({ queryKey: ["purchase-orders"] }),
-        queryClient.invalidateQueries({ queryKey: ["purchase-requests"] }),
-        queryClient.invalidateQueries({ queryKey: ["purchase-ledger"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
-      ])
+        queryClient.invalidateQueries({ queryKey: ['purchase-quotations'] }),
+        queryClient.invalidateQueries({ queryKey: ['purchase-orders'] }),
+        queryClient.invalidateQueries({ queryKey: ['purchase-requests'] }),
+        queryClient.invalidateQueries({ queryKey: ['purchase-ledger'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
+      ]);
     },
-  })
+  });
 
   return (
     <AlertDialog
       open={open}
       onOpenChange={(next) => {
-        setOpen(next)
-        if (next) mutation.reset()
+        setOpen(next);
+        if (next) mutation.reset();
       }}
     >
       <AlertDialogTrigger render={trigger} />
@@ -103,11 +103,11 @@ export function ApproveQuotationDialog({
             onClick={() => mutation.mutate()}
           >
             {mutation.isPending
-              ? "Đang xử lý..."
-              : "Duyệt & tạo đơn đặt hàng NCC"}
+              ? 'Đang xử lý...'
+              : 'Duyệt & tạo đơn đặt hàng NCC'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

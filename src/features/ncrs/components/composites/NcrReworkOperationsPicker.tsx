@@ -1,18 +1,18 @@
-import { useQuery } from "@tanstack/react-query"
+import { useQuery } from '@tanstack/react-query';
 
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
-import { Skeleton } from "@/components/ui/skeleton"
-import { ncrOperationsQueryOptions } from "@/features/ncrs/api/options"
-import { cn } from "@/lib/utils"
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Skeleton } from '@/components/ui/skeleton';
+import { ncrOperationsQueryOptions } from '@/features/ncrs/api/options';
+import { cn } from '@/lib/utils';
 
 type NcrReworkOperationsPickerProps = {
-  ncrId: string
-  selectedIds: string[]
-  disabled: boolean
-  onChange: (operationIds: string[]) => void
-}
+  ncrId: string;
+  selectedIds: string[];
+  disabled: boolean;
+  onChange: (operationIds: string[]) => void;
+};
 
 // Routing operations a REWORK production order can be restricted to, listed in routing order.
 export function NcrReworkOperationsPicker({
@@ -22,15 +22,15 @@ export function NcrReworkOperationsPicker({
   onChange,
 }: NcrReworkOperationsPickerProps) {
   const { data: operations = [], isPending } = useQuery(
-    ncrOperationsQueryOptions(ncrId)
-  )
+    ncrOperationsQueryOptions(ncrId),
+  );
 
   const toggle = (operationId: string, checked: boolean) =>
     onChange(
       checked
         ? [...selectedIds, operationId]
-        : selectedIds.filter((selectedId) => selectedId !== operationId)
-    )
+        : selectedIds.filter((selectedId) => selectedId !== operationId),
+    );
 
   if (isPending) {
     return (
@@ -39,7 +39,7 @@ export function NcrReworkOperationsPicker({
           <Skeleton key={placeholder} className="h-14" />
         ))}
       </div>
-    )
+    );
   }
 
   if (operations.length === 0) {
@@ -47,26 +47,26 @@ export function NcrReworkOperationsPicker({
       <p className="rounded-lg border border-dashed border-border px-3 py-4 text-center text-xs text-foreground/70">
         Sản phẩm chưa có công đoạn nào trong quy trình sản xuất
       </p>
-    )
+    );
   }
 
-  const allIds = operations.map((operation) => operation.operationId)
+  const allIds = operations.map((operation) => operation.operationId);
   const isAllSelected = allIds.every((operationId) =>
-    selectedIds.includes(operationId)
-  )
+    selectedIds.includes(operationId),
+  );
 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-foreground/70">
-          Đã chọn{" "}
+          Đã chọn{' '}
           <span className="font-medium text-foreground">
             {selectedIds.length}/{operations.length}
-          </span>{" "}
+          </span>{' '}
           công đoạn
           {selectedIds.length === 0 && (
             <span className="text-warning-ink">
-              {" "}
+              {' '}
               — chọn ít nhất một công đoạn
             </span>
           )}
@@ -78,23 +78,23 @@ export function NcrReworkOperationsPicker({
           disabled={disabled}
           onClick={() => onChange(isAllSelected ? [] : allIds)}
         >
-          {isAllSelected ? "Bỏ chọn tất cả" : "Chọn tất cả"}
+          {isAllSelected ? 'Bỏ chọn tất cả' : 'Chọn tất cả'}
         </Button>
       </div>
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         {operations.map((operation, index) => {
-          const isSelected = selectedIds.includes(operation.operationId)
+          const isSelected = selectedIds.includes(operation.operationId);
 
           return (
             <label
               key={operation.operationId}
               className={cn(
-                "flex items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors",
+                'flex items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors',
                 isSelected
-                  ? "border-primary/40 bg-primary/5"
-                  : "border-border hover:bg-muted/40",
-                disabled ? "cursor-not-allowed opacity-70" : "cursor-pointer"
+                  ? 'border-primary/40 bg-primary/5'
+                  : 'border-border hover:bg-muted/40',
+                disabled ? 'cursor-not-allowed opacity-70' : 'cursor-pointer',
               )}
             >
               <Checkbox
@@ -116,9 +116,9 @@ export function NcrReworkOperationsPicker({
                 {operation.code}
               </Badge>
             </label>
-          )
+          );
         })}
       </div>
     </div>
-  )
+  );
 }

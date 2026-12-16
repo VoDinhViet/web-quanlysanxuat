@@ -1,7 +1,7 @@
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { ClipboardList } from "lucide-react"
-
+import { flexRender, useTable } from '@tanstack/react-table';
+import { ClipboardList } from 'lucide-react';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
   Table,
   TableBody,
@@ -9,22 +9,21 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { useRoutePagination } from "@/hooks/use-route-pagination"
-import { productionExecutionJobColumns } from "@/features/production-execution/components/composites/ProductionExecutionJobsTableColumns"
-import { cn } from "@/lib/utils"
-import type { ProductionJobByOperation } from "@/lib/types/production-job.type"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
+} from '@/components/ui/table';
+import { productionExecutionJobColumns } from '@/features/production-execution/components/composites/ProductionExecutionJobsTableColumns';
+import { useRoutePagination } from '@/hooks/use-route-pagination';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
+import type { ProductionJobByOperation } from '@/lib/types/production-job.type';
+import { cn } from '@/lib/utils';
 
 type ProductionExecutionJobsTableProps = {
-  rows: ProductionJobByOperation[]
-  pagination: PaginationMeta
-  isPending: boolean
+  rows: ProductionJobByOperation[];
+  pagination: PaginationMeta;
+  isPending: boolean;
   // "Tất cả công đoạn": mỗi dòng một công đoạn khác nhau nên hiện thêm cột "Công đoạn".
-  showOperation: boolean
-}
+  showOperation: boolean;
+};
 
 // Bảng "DANH SÁCH CÔNG VIỆC" — cùng khuôn ProductionJobsTable.tsx (tự dựng useReactTable/
 // flexRender, không qua khung DataTable dùng chung).
@@ -39,15 +38,15 @@ export function ProductionExecutionJobsTable({
     columns: productionExecutionJobColumns,
     features: appTableFeatures,
     state: { columnVisibility: { operation: showOperation } },
-  })
+  });
 
-  const { onPageChange, onPageSizeChange } = useRoutePagination()
+  const { onPageChange, onPageSizeChange } = useRoutePagination();
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {rows.length === 0 ? (
@@ -69,7 +68,7 @@ export function ProductionExecutionJobsTable({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -80,9 +79,9 @@ export function ProductionExecutionJobsTable({
                 <TableRow
                   key={row.id}
                   className={cn(
-                    "h-14 bg-card hover:bg-muted/25",
+                    'h-14 bg-card hover:bg-muted/25',
                     row.original.ncrAction &&
-                      "[&>td:first-child]:shadow-[inset_3px_0_0_0_var(--color-destructive)]"
+                      '[&>td:first-child]:shadow-[inset_3px_0_0_0_var(--color-destructive)]',
                   )}
                 >
                   {row.getVisibleCells().map((cell) => (
@@ -92,7 +91,7 @@ export function ProductionExecutionJobsTable({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -112,5 +111,5 @@ export function ProductionExecutionJobsTable({
         className="pt-4"
       />
     </div>
-  )
+  );
 }

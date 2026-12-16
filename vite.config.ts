@@ -1,8 +1,8 @@
-import { defineConfig } from "vite"
-import { devtools } from "@tanstack/devtools-vite"
-import { tanstackStart } from "@tanstack/react-start/plugin/vite"
-import viteReact from "@vitejs/plugin-react"
-import tailwindcss from "@tailwindcss/vite"
+import tailwindcss from '@tailwindcss/vite';
+import { devtools } from '@tanstack/devtools-vite';
+import { tanstackStart } from '@tanstack/react-start/plugin/vite';
+import viteReact from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
@@ -11,16 +11,16 @@ const config = defineConfig({
   // invisible to it and would be discovered late, forcing a re-optimize + full reload.
   optimizeDeps: {
     include: [
-      "@tanstack/react-form",
-      "react-number-format",
-      "zustand",
-      "zustand/vanilla",
-      "zustand/middleware",
-      "@base-ui/react",
-      "pretty-bytes",
+      '@tanstack/react-form',
+      'react-number-format',
+      'zustand',
+      'zustand/vanilla',
+      'zustand/middleware',
+      '@base-ui/react',
+      'pretty-bytes',
     ],
   },
   plugins: [devtools(), tailwindcss(), tanstackStart(), viteReact()],
-})
+});
 
-export default config
+export default config;

@@ -1,9 +1,8 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { imageFieldSchema } from "@/lib/file-field.schema"
-import { emptyToUndefined } from "@/lib/zod-transforms"
-
-import { ItemStatus } from "@/lib/types/item.type"
+import { imageFieldSchema } from '@/lib/file-field.schema';
+import { ItemStatus } from '@/lib/types/item.type';
+import { emptyToUndefined } from '@/lib/zod-transforms';
 
 // Wire contract for POST /api/items (`type` fixed to "SUPPLY" by the server function, not a form
 // field) — also the client-side onSubmit validator for CreateSupplyForm (`code` is
@@ -17,14 +16,14 @@ export const createSupplySchema = z.object({
   code: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập mã vật tư")
-    .max(50, "Mã vật tư tối đa 50 ký tự"),
+    .min(1, 'Vui lòng nhập mã vật tư')
+    .max(50, 'Mã vật tư tối đa 50 ký tự'),
   name: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập tên vật tư")
-    .max(255, "Tên vật tư tối đa 255 ký tự"),
-  unitId: z.string().trim().min(1, "Vui lòng chọn đơn vị tính"),
+    .min(1, 'Vui lòng nhập tên vật tư')
+    .max(255, 'Tên vật tư tối đa 255 ký tự'),
+  unitId: z.string().trim().min(1, 'Vui lòng chọn đơn vị tính'),
   customerId: z.string().trim().transform(emptyToUndefined),
   itemCategoryId: z.string().trim().transform(emptyToUndefined),
   image: imageFieldSchema,
@@ -32,75 +31,75 @@ export const createSupplySchema = z.object({
   note: z
     .string()
     .trim()
-    .max(1000, "Ghi chú tối đa 1000 ký tự")
+    .max(1000, 'Ghi chú tối đa 1000 ký tự')
     .transform(emptyToUndefined),
 
   // Extended information (all optional)
   supplierId: z.string().trim().transform(emptyToUndefined),
   minStock: z
-    .number("Định mức tồn tối thiểu phải là số không âm")
-    .min(0, "Định mức tồn tối thiểu phải là số không âm")
+    .number('Định mức tồn tối thiểu phải là số không âm')
+    .min(0, 'Định mức tồn tối thiểu phải là số không âm')
     .optional(),
   supplyGrade: z
     .string()
     .trim()
-    .max(255, "Mác vật liệu tối đa 255 ký tự")
+    .max(255, 'Mác vật liệu tối đa 255 ký tự')
     .transform(emptyToUndefined),
   technicalStandard: z
     .string()
     .trim()
-    .max(255, "Tiêu chuẩn kỹ thuật tối đa 255 ký tự")
+    .max(255, 'Tiêu chuẩn kỹ thuật tối đa 255 ký tự')
     .transform(emptyToUndefined),
   dimensions: z
     .string()
     .trim()
-    .max(255, "Kích thước / độ dày tối đa 255 ký tự")
+    .max(255, 'Kích thước / độ dày tối đa 255 ký tự')
     .transform(emptyToUndefined),
   specificWeight: z
-    .number("Trọng lượng riêng phải là số không âm")
-    .min(0, "Trọng lượng riêng phải là số không âm")
+    .number('Trọng lượng riêng phải là số không âm')
+    .min(0, 'Trọng lượng riêng phải là số không âm')
     .optional(),
   colorSurface: z
     .string()
     .trim()
-    .max(255, "Màu sắc / bề mặt tối đa 255 ký tự")
+    .max(255, 'Màu sắc / bề mặt tối đa 255 ký tự')
     .transform(emptyToUndefined),
   description: z
     .string()
     .trim()
-    .max(2000, "Mô tả chi tiết tối đa 2000 ký tự")
+    .max(2000, 'Mô tả chi tiết tối đa 2000 ký tự')
     .transform(emptyToUndefined),
   origin: z
     .string()
     .trim()
-    .max(255, "Xuất xứ tối đa 255 ký tự")
+    .max(255, 'Xuất xứ tối đa 255 ký tự')
     .transform(emptyToUndefined),
   leadTime: z
     .string()
     .trim()
-    .max(100, "Thời gian giao hàng tối đa 100 ký tự")
+    .max(100, 'Thời gian giao hàng tối đa 100 ký tự')
     .transform(emptyToUndefined),
-})
+});
 
-export type CreateSupplySchema = z.input<typeof createSupplySchema>
+export type CreateSupplySchema = z.input<typeof createSupplySchema>;
 
 export const createSupplyFormDefaultValues: CreateSupplySchema = {
-  code: "",
-  name: "",
-  unitId: "",
-  customerId: "",
-  itemCategoryId: "",
+  code: '',
+  name: '',
+  unitId: '',
+  customerId: '',
+  itemCategoryId: '',
   image: null,
   status: ItemStatus.ACTIVE,
-  note: "",
-  supplierId: "",
+  note: '',
+  supplierId: '',
   minStock: undefined,
-  supplyGrade: "",
-  technicalStandard: "",
-  dimensions: "",
+  supplyGrade: '',
+  technicalStandard: '',
+  dimensions: '',
   specificWeight: undefined,
-  colorSurface: "",
-  description: "",
-  origin: "",
-  leadTime: "",
-}
+  colorSurface: '',
+  description: '',
+  origin: '',
+  leadTime: '',
+};

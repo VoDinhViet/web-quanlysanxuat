@@ -1,11 +1,11 @@
-import { useCallback, useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { ArrowLeft, ArrowRight, Box, CheckCircle } from "@solar-icons/react"
-import { toast } from "sonner"
-import type { ReactElement } from "react"
+import { ArrowLeft, ArrowRight, Box, CheckCircle } from '@solar-icons/react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import type { ReactElement } from 'react';
+import { useCallback, useState } from 'react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -13,24 +13,24 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { Tabs, TabsContent } from "@/components/ui/tabs"
-import { createProductionJobIssues } from "@/features/production-jobs/api/server-functions/create-production-job-issues.api"
-import { CreateProductionJobIssuesDetailsTable } from "@/features/production-jobs/components/composites/CreateProductionJobIssuesDetailsTable"
-import type { ProductionJobIssueDraft } from "@/features/production-jobs/components/composites/CreateProductionJobIssuesDetailsTable"
+} from '@/components/ui/dialog';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { createProductionJobIssues } from '@/features/production-jobs/api/server-functions/create-production-job-issues.api';
+import type { ProductionJobIssueDraft } from '@/features/production-jobs/components/composites/CreateProductionJobIssuesDetailsTable';
+import { CreateProductionJobIssuesDetailsTable } from '@/features/production-jobs/components/composites/CreateProductionJobIssuesDetailsTable';
+import type { CreateProductionJobIssuesStep } from '@/features/production-jobs/components/composites/CreateProductionJobIssuesStepsTabs';
 import {
   CreateProductionJobIssuesStepsTabs,
   createProductionJobIssuesStepItems,
-} from "@/features/production-jobs/components/composites/CreateProductionJobIssuesStepsTabs"
-import type { CreateProductionJobIssuesStep } from "@/features/production-jobs/components/composites/CreateProductionJobIssuesStepsTabs"
-import { ProductionJobItemPickerTable } from "@/features/production-jobs/components/composites/ProductionJobItemPickerTable"
-import type { ProductionJobItemPickerRow } from "@/features/production-jobs/components/composites/ProductionJobItemPickerColumns"
-import { getStepNav } from "@/lib/wizard-steps"
+} from '@/features/production-jobs/components/composites/CreateProductionJobIssuesStepsTabs';
+import type { ProductionJobItemPickerRow } from '@/features/production-jobs/components/composites/ProductionJobItemPickerColumns';
+import { ProductionJobItemPickerTable } from '@/features/production-jobs/components/composites/ProductionJobItemPickerTable';
+import { getStepNav } from '@/lib/wizard-steps';
 
 type CreateProductionJobIssuesDialogProps = {
-  productionJobId: string
-  trigger: ReactElement
-}
+  productionJobId: string;
+  trigger: ReactElement;
+};
 
 // Adds one or many items to this Job only (PENDING), same 2-step flow as the product BOM's
 // "Thêm vật tư": ① pick from a searchable table, ② enter quantities. A item already on the
@@ -39,9 +39,9 @@ export function CreateProductionJobIssuesDialog({
   productionJobId,
   trigger,
 }: CreateProductionJobIssuesDialogProps) {
-  const [open, setOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const createLinesFn = useServerFn(createProductionJobIssues)
+  const [open, setOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const createLinesFn = useServerFn(createProductionJobIssues);
 
   const { mutate: createLines, isPending } = useMutation({
     mutationFn: (drafts: ProductionJobIssueDraft[]) =>
@@ -55,12 +55,12 @@ export function CreateProductionJobIssuesDialog({
         },
       }),
     onSuccess: async (_data, drafts) => {
-      setOpen(false)
-      await queryClient.invalidateQueries({ queryKey: ["production-jobs"] })
-      toast.success(`Đã thêm ${drafts.length} vật tư vào Job`)
+      setOpen(false);
+      await queryClient.invalidateQueries({ queryKey: ['production-jobs'] });
+      toast.success(`Đã thêm ${drafts.length} vật tư vào Job`);
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -68,90 +68,90 @@ export function CreateProductionJobIssuesDialog({
       <DialogContent className="max-h-[88vh] overflow-y-auto shadow-lg ring-0 sm:max-w-4xl">
         {/* `key` remounts on every open — resets the step and any half-done selection. */}
         <CreateProductionJobIssuesWizard
-          key={open ? "open" : "closed"}
+          key={open ? 'open' : 'closed'}
           onSubmit={createLines}
           onCancel={() => setOpen(false)}
           isSaving={isPending}
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 type CreateProductionJobIssuesWizardProps = {
-  onSubmit: (drafts: ProductionJobIssueDraft[]) => void
-  onCancel: () => void
-  isSaving: boolean
-}
+  onSubmit: (drafts: ProductionJobIssueDraft[]) => void;
+  onCancel: () => void;
+  isSaving: boolean;
+};
 
 function CreateProductionJobIssuesWizard({
   onSubmit,
   onCancel,
   isSaving,
 }: CreateProductionJobIssuesWizardProps) {
-  const [step, setStep] = useState<CreateProductionJobIssuesStep>("select")
+  const [step, setStep] = useState<CreateProductionJobIssuesStep>('select');
   // Single source for both the selection (step 1) and the quantities (step 2), keyed by itemId.
   const [picked, setPicked] = useState<Map<string, ProductionJobIssueDraft>>(
-    new Map()
-  )
+    new Map(),
+  );
 
-  const canGoToDetails = picked.size > 0
+  const canGoToDetails = picked.size > 0;
   const canSubmit =
     picked.size > 0 &&
     Array.from(picked.values()).every(
-      (draft) => draft.quantity !== undefined && draft.quantity > 0
-    )
+      (draft) => draft.quantity !== undefined && draft.quantity > 0,
+    );
 
   const { prevStep, prevLabel, nextStep, nextLabel } = getStepNav(
     createProductionJobIssuesStepItems,
-    step
-  )
+    step,
+  );
 
   const toggleRow = useCallback((row: ProductionJobItemPickerRow) => {
     setPicked((prev) => {
-      const next = new Map(prev)
+      const next = new Map(prev);
       if (next.has(row.id)) {
-        next.delete(row.id)
+        next.delete(row.id);
       } else {
-        next.set(row.id, { row, quantity: 1 })
+        next.set(row.id, { row, quantity: 1 });
       }
-      return next
-    })
-  }, [])
+      return next;
+    });
+  }, []);
 
   const toggleAllRows = useCallback(
     (rows: ProductionJobItemPickerRow[], checked: boolean) => {
       setPicked((prev) => {
-        const next = new Map(prev)
+        const next = new Map(prev);
         rows.forEach((row) => {
           if (!checked) {
-            next.delete(row.id)
+            next.delete(row.id);
           } else if (!next.has(row.id)) {
-            next.set(row.id, { row, quantity: 1 })
+            next.set(row.id, { row, quantity: 1 });
           }
-        })
-        return next
-      })
+        });
+        return next;
+      });
     },
-    []
-  )
+    [],
+  );
 
   function removeRow(itemId: string) {
     setPicked((prev) => {
-      const next = new Map(prev)
-      next.delete(itemId)
-      return next
-    })
+      const next = new Map(prev);
+      next.delete(itemId);
+      return next;
+    });
   }
 
   function changeQuantity(itemId: string, quantity: number | undefined) {
     setPicked((prev) => {
-      const current = prev.get(itemId)
-      if (!current) return prev
-      const next = new Map(prev)
-      next.set(itemId, { ...current, quantity })
-      return next
-    })
+      const current = prev.get(itemId);
+      if (!current) return prev;
+      const next = new Map(prev);
+      next.set(itemId, { ...current, quantity });
+      return next;
+    });
   }
 
   return (
@@ -171,9 +171,9 @@ function CreateProductionJobIssuesWizard({
         value={step}
         onValueChange={(value) => {
           const target = createProductionJobIssuesStepItems.find(
-            (item) => item.value === value
-          )
-          if (target) setStep(target.value)
+            (item) => item.value === value,
+          );
+          if (target) setStep(target.value);
         }}
         className="gap-0"
       >
@@ -245,10 +245,10 @@ function CreateProductionJobIssuesWizard({
             onClick={() => onSubmit(Array.from(picked.values()))}
           >
             <CheckCircle className="size-4" />
-            {picked.size > 0 ? `Thêm ${picked.size} vật tư` : "Thêm vật tư"}
+            {picked.size > 0 ? `Thêm ${picked.size} vật tư` : 'Thêm vật tư'}
           </Button>
         )}
       </div>
     </div>
-  )
+  );
 }

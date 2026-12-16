@@ -1,16 +1,16 @@
-import { format, parseISO } from "date-fns"
+import { format, parseISO } from 'date-fns';
 
-import { CreateOrderTotalsSummary } from "@/features/orders/components/composites/CreateOrderTotalsSummary"
-import { UploadOrderDocuments } from "@/features/orders/components/composites/UploadOrderDocuments"
-import { createOrderFormDefaultValues } from "@/features/orders/schemas/create-order.schema"
-import { withForm } from "@/hooks/use-app-form"
-import { vnZone } from "@/lib/time"
-import { paymentTermShortLabels } from "@/lib/types/payment-term.type"
+import { CreateOrderTotalsSummary } from '@/features/orders/components/composites/CreateOrderTotalsSummary';
+import { UploadOrderDocuments } from '@/features/orders/components/composites/UploadOrderDocuments';
+import { createOrderFormDefaultValues } from '@/features/orders/schemas/create-order.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { vnZone } from '@/lib/time';
+import { paymentTermShortLabels } from '@/lib/types/payment-term.type';
 
 type RecapFieldProps = {
-  label: string
-  value: string
-}
+  label: string;
+  value: string;
+};
 
 function RecapField({ label, value }: RecapFieldProps) {
   return (
@@ -18,7 +18,7 @@ function RecapField({ label, value }: RecapFieldProps) {
       <span className="block text-xs text-muted-foreground">{label}</span>
       <span className="text-sm font-medium text-foreground">{value}</span>
     </div>
-  )
+  );
 }
 
 // Nửa sau bước ③ đã gộp (CreateOrderStepsTabs.tsx): nhắc lại vài mốc chính đã chọn ở ①/② (không
@@ -53,21 +53,21 @@ export const CreateOrderConfirmSection = withForm({
                 label="Ngày đặt hàng"
                 value={
                   orderDate
-                    ? format(parseISO(orderDate, { in: vnZone }), "dd/MM/yyyy")
-                    : "—"
+                    ? format(parseISO(orderDate, { in: vnZone }), 'dd/MM/yyyy')
+                    : '—'
                 }
               />
               <RecapField
                 label="Ngày giao hàng yêu cầu"
                 value={
                   dueDate
-                    ? format(parseISO(dueDate, { in: vnZone }), "dd/MM/yyyy")
-                    : "—"
+                    ? format(parseISO(dueDate, { in: vnZone }), 'dd/MM/yyyy')
+                    : '—'
                 }
               />
               <RecapField
                 label="Điều khoản thanh toán"
-                value={paymentTerm ? paymentTermShortLabels[paymentTerm] : "—"}
+                value={paymentTerm ? paymentTermShortLabels[paymentTerm] : '—'}
               />
               <RecapField label="Sản phẩm" value={`${items.length} sản phẩm`} />
             </div>
@@ -90,6 +90,6 @@ export const CreateOrderConfirmSection = withForm({
           <CreateOrderTotalsSummary form={form} disabled={disabled} />
         </div>
       </div>
-    )
+    );
   },
-})
+});

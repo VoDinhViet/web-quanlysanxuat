@@ -1,12 +1,12 @@
-import { History } from "lucide-react"
+import { History } from 'lucide-react';
 
-import { TimelineCard } from "@/components/shared/composites/TimelineCard"
-import { buildPaymentRequestTimeline } from "@/features/payment-requests/constants/payment-request-timeline"
-import type { PaymentRequestDetail } from "@/lib/types/payment-request.type"
+import { TimelineCard } from '@/components/shared/composites/TimelineCard';
+import { buildPaymentRequestTimeline } from '@/features/payment-requests/constants/payment-request-timeline';
+import type { PaymentRequestDetail } from '@/lib/types/payment-request.type';
 
 type PaymentRequestStatusHistoryCardProps = {
-  paymentRequest: PaymentRequestDetail
-}
+  paymentRequest: PaymentRequestDetail;
+};
 
 // Vertical timeline sidebar card, driven by buildPaymentRequestTimeline(). Uses the "dot"
 // variant — smaller nodes, denser spacing, no note row — same idiom as the "circle" variant
@@ -21,5 +21,5 @@ export function PaymentRequestStatusHistoryCard({
       steps={buildPaymentRequestTimeline(paymentRequest)}
       variant="dot"
     />
-  )
+  );
 }

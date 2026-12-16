@@ -1,14 +1,14 @@
-import { useState } from "react"
-import { AltArrowLeft, Box } from "@solar-icons/react"
+import { AltArrowLeft, Box } from '@solar-icons/react';
+import { useState } from 'react';
 
-import { LinkButton } from "@/components/ui/button"
-import { resolveThumbnailUrl } from "@/lib/file-url"
-import type { Item } from "@/lib/types/item.type"
-import type { FileResource } from "@/lib/types/file.type"
+import { LinkButton } from '@/components/ui/button';
+import { resolveThumbnailUrl } from '@/lib/file-url';
+import type { FileResource } from '@/lib/types/file.type';
+import type { Item } from '@/lib/types/item.type';
 
 type InventoryProductDetailHeaderProps = {
-  item: Item
-}
+  item: Item;
+};
 
 // Back link + thumbnail + title/code row — page-level chrome, same shape as
 // ProductDetailHeader.tsx's own top row. The facts grid (Mã/ĐVT/Khách hàng/Ghi chú) lives in its
@@ -45,27 +45,27 @@ export function InventoryProductDetailHeader({
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 function Dot() {
-  return <span className="text-border">•</span>
+  return <span className="text-border">•</span>;
 }
 
 type ItemHeaderThumbnailProps = {
-  image: FileResource | null
-  name: string
-}
+  image: FileResource | null;
+  name: string;
+};
 
 // Same broken-image-fallback idiom as ProductDetailHeader.tsx's own ProductHeaderThumbnail —
 // resets in-render on image change instead of an effect (React Compiler blocks a synchronous
 // setState inside an effect).
 function ItemHeaderThumbnail({ image, name }: ItemHeaderThumbnailProps) {
-  const [isBroken, setIsBroken] = useState(false)
-  const [prevImageId, setPrevImageId] = useState(image?.id)
+  const [isBroken, setIsBroken] = useState(false);
+  const [prevImageId, setPrevImageId] = useState(image?.id);
   if (image?.id !== prevImageId) {
-    setPrevImageId(image?.id)
-    setIsBroken(false)
+    setPrevImageId(image?.id);
+    setIsBroken(false);
   }
 
   if (!image || isBroken) {
@@ -73,7 +73,7 @@ function ItemHeaderThumbnail({ image, name }: ItemHeaderThumbnailProps) {
       <div className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
         <Box className="size-5" />
       </div>
-    )
+    );
   }
 
   return (
@@ -85,5 +85,5 @@ function ItemHeaderThumbnail({ image, name }: ItemHeaderThumbnailProps) {
         onError={() => setIsBroken(true)}
       />
     </div>
-  )
+  );
 }

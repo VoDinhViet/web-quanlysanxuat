@@ -1,18 +1,18 @@
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { format, parseISO } from "date-fns"
-import { useState } from "react"
-import { toast } from "sonner"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { format, parseISO } from 'date-fns';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
-import { DatePicker } from "@/components/shared/composites/DatePicker"
-import { updatePurchaseOrder } from "@/features/purchase-orders/api/server-functions/update-purchase-order.api"
-import { vnZone } from "@/lib/time"
+import { DatePicker } from '@/components/shared/composites/DatePicker';
+import { updatePurchaseOrder } from '@/features/purchase-orders/api/server-functions/update-purchase-order.api';
+import { vnZone } from '@/lib/time';
 
 type PurchaseOrderExpectedDateFieldProps = {
-  purchaseOrderId: string
-  expectedDate: string | null
-  editable: boolean
-}
+  purchaseOrderId: string;
+  expectedDate: string | null;
+  editable: boolean;
+};
 
 // Only field editable on the PO header — mirror PurchaseRequestItemQuantityCell.tsx's shape
 // (own mutation, purchaseOrderId read via prop since the header already has it, no need for
@@ -23,9 +23,9 @@ export function PurchaseOrderExpectedDateField({
   expectedDate,
   editable,
 }: PurchaseOrderExpectedDateFieldProps) {
-  const queryClient = useQueryClient()
-  const updatePurchaseOrderFn = useServerFn(updatePurchaseOrder)
-  const [value, setValue] = useState(expectedDate ?? "")
+  const queryClient = useQueryClient();
+  const updatePurchaseOrderFn = useServerFn(updatePurchaseOrder);
+  const [value, setValue] = useState(expectedDate ?? '');
 
   const { mutate: save } = useMutation({
     mutationFn: (nextExpectedDate: string) =>
@@ -33,12 +33,12 @@ export function PurchaseOrderExpectedDateField({
         data: { purchaseOrderId, expectedDate: nextExpectedDate },
       }),
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ["purchase-orders"] }),
+      queryClient.invalidateQueries({ queryKey: ['purchase-orders'] }),
     onError: (error) => {
-      toast.error(error.message)
-      setValue(expectedDate ?? "")
+      toast.error(error.message);
+      setValue(expectedDate ?? '');
     },
-  })
+  });
 
   if (!editable) {
     return (
@@ -48,11 +48,11 @@ export function PurchaseOrderExpectedDateField({
         </p>
         <p className="truncate text-sm font-medium text-foreground">
           {expectedDate
-            ? format(parseISO(expectedDate, { in: vnZone }), "dd/MM/yyyy")
-            : "—"}
+            ? format(parseISO(expectedDate, { in: vnZone }), 'dd/MM/yyyy')
+            : '—'}
         </p>
       </div>
-    )
+    );
   }
 
   return (
@@ -63,10 +63,10 @@ export function PurchaseOrderExpectedDateField({
       <DatePicker
         value={value}
         onChange={(nextValue) => {
-          setValue(nextValue)
-          if (nextValue.length > 0) save(nextValue)
+          setValue(nextValue);
+          if (nextValue.length > 0) save(nextValue);
         }}
       />
     </div>
-  )
+  );
 }

@@ -1,5 +1,5 @@
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Pagination } from '@/components/shared/composites/Pagination';
 
 import {
   Table,
@@ -8,26 +8,26 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { useRoutePagination } from "@/hooks/use-route-pagination"
-import { ProductionOrdersEmptyState } from "@/features/production-orders/components/layouts/ProductionOrdersEmptyState"
-import { productionOrderColumns } from "@/features/production-orders/components/composites/ProductionOrdersTableColumns"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/table';
+import { productionOrderColumns } from '@/features/production-orders/components/composites/ProductionOrdersTableColumns';
+import { ProductionOrdersEmptyState } from '@/features/production-orders/components/layouts/ProductionOrdersEmptyState';
+import { useRoutePagination } from '@/hooks/use-route-pagination';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
 import type {
   ProductionOrder,
   ProductionOrderStatus,
-} from "@/lib/types/production-order.type"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
+} from '@/lib/types/production-order.type';
+import { cn } from '@/lib/utils';
 
 type ProductionOrdersTableProps = {
-  rows: ProductionOrder[]
-  pagination: PaginationMeta
-  isPending: boolean
+  rows: ProductionOrder[];
+  pagination: PaginationMeta;
+  isPending: boolean;
   // Empty-state copy depends on the active status filter — passed through rather than read via
   // useSearch, so this component doesn't get tied to one specific route.
-  status: ProductionOrderStatus | undefined
-}
+  status: ProductionOrderStatus | undefined;
+};
 
 // Bảng danh sách LSX — tự dựng useReactTable/flexRender thay vì qua một khung DataTable dùng
 // chung, để mỗi trang danh sách tự do tiến hoá riêng.
@@ -41,15 +41,15 @@ export function ProductionOrdersTable({
     data: rows,
     columns: productionOrderColumns,
     features: appTableFeatures,
-  })
+  });
 
-  const { onPageChange, onPageSizeChange } = useRoutePagination()
+  const { onPageChange, onPageSizeChange } = useRoutePagination();
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {rows.length === 0 ? (
@@ -67,7 +67,7 @@ export function ProductionOrdersTable({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -86,7 +86,7 @@ export function ProductionOrdersTable({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -106,5 +106,5 @@ export function ProductionOrdersTable({
         className="pt-4"
       />
     </div>
-  )
+  );
 }

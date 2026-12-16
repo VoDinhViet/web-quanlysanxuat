@@ -1,12 +1,11 @@
-import { Info, Lightbulb } from "lucide-react"
-
+import { Info, Lightbulb } from 'lucide-react';
+import { InventoryIssueStatusBadge } from '@/features/inventory-issues/components/primitives/InventoryIssueBadges';
 import {
   InventoryIssueStatus,
   inventoryIssueStatusDescriptions,
-} from "@/lib/types/inventory-issue.type"
-import { InventoryIssueStatusBadge } from "@/features/inventory-issues/components/primitives/InventoryIssueBadges"
+} from '@/lib/types/inventory-issue.type';
 
-const statuses = Object.values(InventoryIssueStatus)
+const statuses = Object.values(InventoryIssueStatus);
 
 export function InventoryIssuesLegend() {
   return (
@@ -40,17 +39,17 @@ export function InventoryIssuesLegend() {
         </div>
         <div className="space-y-1.5 text-muted-foreground">
           <p>
-            • Chỉ phiếu ở trạng thái{" "}
+            • Chỉ phiếu ở trạng thái{' '}
             <strong className="font-medium text-foreground">Nháp</strong> mới có
             thể chỉnh sửa hoặc xóa.
           </p>
           <p>
-            • Phiếu ở trạng thái{" "}
-            <strong className="font-medium text-foreground">Đã xuất kho</strong>{" "}
+            • Phiếu ở trạng thái{' '}
+            <strong className="font-medium text-foreground">Đã xuất kho</strong>{' '}
             đã trừ tồn kho và không thể sửa đổi.
           </p>
         </div>
       </div>
     </div>
-  )
+  );
 }

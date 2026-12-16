@@ -1,12 +1,11 @@
-import { useQuery } from "@tanstack/react-query"
+import { useQuery } from '@tanstack/react-query';
+import { customerGroupOptionsQueryOptions } from '@/features/customers/api/options';
+import { updateCustomerFormDefaultValues } from '@/features/customers/schemas/update-customer.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { customerStatusLabels } from '@/lib/types/customer.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-import { withForm } from "@/hooks/use-app-form"
-import { customerGroupOptionsQueryOptions } from "@/features/customers/api/options"
-import { updateCustomerFormDefaultValues } from "@/features/customers/schemas/update-customer.schema"
-import { customerStatusLabels } from "@/lib/types/customer.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-
-const customerStatusOptions = buildOptionsFromLabels(customerStatusLabels)
+const customerStatusOptions = buildOptionsFromLabels(customerStatusLabels);
 
 export const UpdateCustomerInfoSection = withForm({
   defaultValues: updateCustomerFormDefaultValues,
@@ -15,11 +14,11 @@ export const UpdateCustomerInfoSection = withForm({
   },
   render: function Render({ form, disabled }) {
     const customerGroupOptionsQuery = useQuery(
-      customerGroupOptionsQueryOptions()
-    )
+      customerGroupOptionsQueryOptions(),
+    );
     const customerGroupSelectOptions = (
       customerGroupOptionsQuery.data ?? []
-    ).map((group) => ({ value: group.id, label: group.name }))
+    ).map((group) => ({ value: group.id, label: group.name }));
 
     return (
       <div>
@@ -136,6 +135,6 @@ export const UpdateCustomerInfoSection = withForm({
           </div>
         </div>
       </div>
-    )
+    );
   },
-})
+});

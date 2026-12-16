@@ -1,12 +1,14 @@
-import { useCallback, useMemo, useState } from "react"
-import { useField } from "@tanstack/react-form"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { Search } from "lucide-react"
-import { useDebounceValue } from "usehooks-ts"
-
-import { Input } from "@/components/ui/input"
+import { useField } from '@tanstack/react-form';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Search } from 'lucide-react';
+import { useCallback, useMemo, useState } from 'react';
+import { useDebounceValue } from 'usehooks-ts';
+import type { PageSize } from '@/components/shared/composites/Pagination';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Table,
   TableBody,
@@ -14,30 +16,27 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Label } from "@/components/ui/label"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { suppliesQueryOptions } from "@/features/supplies/api"
-import { buildCreateInventoryReceiptReturnPickerColumns } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptReturnPickerColumns"
-import { createInventoryReceiptOtherFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-other.schema"
-import { withForm } from "@/hooks/use-app-form"
-import { ItemStatus } from "@/lib/types/item.type"
-import { inventoryReceiptItemDefaultValue } from "@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema"
-import { cn } from "@/lib/utils"
-import type { InventoryReceiptItemFormValue } from "@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema"
-import type { InventoryReceiptPickerItem } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptReturnPickerColumns"
-import type { PageSize } from "@/components/shared/composites/Pagination"
+} from '@/components/ui/table';
+import type { InventoryReceiptPickerItem } from '@/features/inventory-receipts/components/composites/CreateInventoryReceiptReturnPickerColumns';
+import { buildCreateInventoryReceiptReturnPickerColumns } from '@/features/inventory-receipts/components/composites/CreateInventoryReceiptReturnPickerColumns';
+import { createInventoryReceiptOtherFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-other.schema';
+import type { InventoryReceiptItemFormValue } from '@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema';
+import { inventoryReceiptItemDefaultValue } from '@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema';
+import { suppliesQueryOptions } from '@/features/supplies/api';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
+import { ItemStatus } from '@/lib/types/item.type';
+import { cn } from '@/lib/utils';
 
 function buildPickedReturnItem(
-  supply: InventoryReceiptPickerItem
+  supply: InventoryReceiptPickerItem,
 ): InventoryReceiptItemFormValue {
   return {
     ...inventoryReceiptItemDefaultValue,
     itemId: supply.id,
     itemLabel: `${supply.code} — ${supply.name}`,
     itemUnit: supply.unit.name,
-  }
+  };
 }
 
 // Bước ② của wizard "Nhập từ khác" — checkbox picker rập khuôn CreateInventoryReceiptReturnPickerSection.tsx,
@@ -46,13 +45,13 @@ export const CreateInventoryReceiptOtherPickerSection = withForm({
   defaultValues: createInventoryReceiptOtherFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    const [page, setPage] = useState(1)
-    const [pageSize, setPageSize] = useState<PageSize>(10)
-    const [q, setQ] = useState("")
-    const [debouncedQ] = useDebounceValue(q, 300)
+    const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState<PageSize>(10);
+    const [q, setQ] = useState('');
+    const [debouncedQ] = useDebounceValue(q, 300);
 
-    const itemsField = useField({ form, name: "items" })
-    const items = itemsField.state.value
+    const itemsField = useField({ form, name: 'items' });
+    const items = itemsField.state.value;
 
     const suppliesQuery = useQuery({
       ...suppliesQueryOptions({
@@ -63,35 +62,35 @@ export const CreateInventoryReceiptOtherPickerSection = withForm({
         withOnHand: true,
       }),
       placeholderData: keepPreviousData,
-    })
+    });
 
     const toggleRow = useCallback(
       (supply: InventoryReceiptPickerItem) => {
-        const index = items.findIndex((item) => item.itemId === supply.id)
+        const index = items.findIndex((item) => item.itemId === supply.id);
         if (index >= 0) {
-          itemsField.removeValue(index)
+          itemsField.removeValue(index);
         } else {
-          itemsField.pushValue(buildPickedReturnItem(supply))
+          itemsField.pushValue(buildPickedReturnItem(supply));
         }
       },
-      [items, itemsField]
-    )
+      [items, itemsField],
+    );
 
     const rows = useMemo(
       () => suppliesQuery.data?.data ?? [],
-      [suppliesQuery.data]
-    )
-    const pagination = suppliesQuery.data?.pagination
+      [suppliesQuery.data],
+    );
+    const pagination = suppliesQuery.data?.pagination;
     const pickedIds = useMemo(
       () => new Set(items.map((item) => item.itemId)),
-      [items]
-    )
+      [items],
+    );
     const allChecked =
-      rows.length > 0 && rows.every((row) => pickedIds.has(row.id))
+      rows.length > 0 && rows.every((row) => pickedIds.has(row.id));
 
     const toggleAll = useCallback(
       (checked: boolean) => {
-        const pageIds = new Set(rows.map((row) => row.id))
+        const pageIds = new Set(rows.map((row) => row.id));
         itemsField.setValue(
           checked
             ? [
@@ -100,11 +99,11 @@ export const CreateInventoryReceiptOtherPickerSection = withForm({
                   .filter((row) => !pickedIds.has(row.id))
                   .map(buildPickedReturnItem),
               ]
-            : items.filter((item) => !pageIds.has(item.itemId))
-        )
+            : items.filter((item) => !pageIds.has(item.itemId)),
+        );
       },
-      [rows, pickedIds, items, itemsField]
-    )
+      [rows, pickedIds, items, itemsField],
+    );
 
     const columns = useMemo(
       () =>
@@ -115,14 +114,14 @@ export const CreateInventoryReceiptOtherPickerSection = withForm({
           onToggleRow: toggleRow,
           onToggleAll: toggleAll,
         }),
-      [pickedIds, disabled, allChecked, toggleRow, toggleAll]
-    )
+      [pickedIds, disabled, allChecked, toggleRow, toggleAll],
+    );
 
     const table = useTable({
       data: rows,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -156,8 +155,8 @@ export const CreateInventoryReceiptOtherPickerSection = withForm({
               value={q}
               disabled={disabled}
               onChange={(event) => {
-                setQ(event.target.value)
-                setPage(1)
+                setQ(event.target.value);
+                setPage(1);
               }}
             />
             <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -176,7 +175,7 @@ export const CreateInventoryReceiptOtherPickerSection = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -190,8 +189,8 @@ export const CreateInventoryReceiptOtherPickerSection = withForm({
                       colSpan={columns.length}
                       title={
                         suppliesQuery.isPending
-                          ? "Đang tải..."
-                          : "Không tìm thấy vật tư nào"
+                          ? 'Đang tải...'
+                          : 'Không tìm thấy vật tư nào'
                       }
                     />
                   </TableCell>
@@ -201,8 +200,8 @@ export const CreateInventoryReceiptOtherPickerSection = withForm({
                   <TableRow
                     key={row.original.id}
                     className={cn(
-                      "h-14 cursor-pointer bg-card hover:bg-muted/25",
-                      pickedIds.has(row.original.id) && "bg-primary/5"
+                      'h-14 cursor-pointer bg-card hover:bg-muted/25',
+                      pickedIds.has(row.original.id) && 'bg-primary/5',
                     )}
                   >
                     {row.getVisibleCells().map((cell) => (
@@ -212,7 +211,7 @@ export const CreateInventoryReceiptOtherPickerSection = withForm({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
@@ -230,14 +229,14 @@ export const CreateInventoryReceiptOtherPickerSection = withForm({
             total={pagination.totalRecords}
             onPageChange={setPage}
             onPageSizeChange={(nextPageSize) => {
-              setPageSize(nextPageSize)
-              setPage(1)
+              setPageSize(nextPageSize);
+              setPage(1);
             }}
             disabled={disabled}
             className="mt-3"
           />
         )}
       </div>
-    )
+    );
   },
-})
+});

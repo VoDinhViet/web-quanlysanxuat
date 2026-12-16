@@ -1,7 +1,7 @@
-import { revalidateLogic } from "@tanstack/react-form"
-import { Check } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
+import { revalidateLogic } from '@tanstack/react-form';
+import { Check } from 'lucide-react';
+import { ComboboxField } from '@/components/shared/composites/ComboboxField';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -9,26 +9,25 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { ComboboxField } from "@/components/shared/composites/ComboboxField"
-import { useAppForm } from "@/hooks/use-app-form"
-import { useGetInventoryReceiptItemOptions } from "@/features/inventory-receipts/hooks/use-get-inventory-receipt-item-options"
+} from '@/components/ui/dialog';
+import { useGetInventoryReceiptItemOptions } from '@/features/inventory-receipts/hooks/use-get-inventory-receipt-item-options';
+import type { InventoryReceiptItemFormValue } from '@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema';
 import {
   inventoryReceiptItemDefaultValue,
   inventoryReceiptItemFormSchema,
-} from "@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema"
-import type { InventoryReceiptItemFormValue } from "@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema"
+} from '@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema';
+import { useAppForm } from '@/hooks/use-app-form';
 
 type InventoryReceiptItemDialogProps = {
-  open: boolean
-  onOpenChange: (open: boolean) => void
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
   // `null` = add mode; a row value = edit mode.
-  initialValue: InventoryReceiptItemFormValue | null
-  onSubmit: (value: InventoryReceiptItemFormValue) => void
+  initialValue: InventoryReceiptItemFormValue | null;
+  onSubmit: (value: InventoryReceiptItemFormValue) => void;
   // "SUPPLY" (vật tư) hay "FG" (thành phẩm) — theo `resolveInventoryReceiptItemType(receiptType)`
   // ở nơi gọi, quyết định combobox tìm trong tập item nào.
-  itemType: "SUPPLY" | "FG"
-}
+  itemType: 'SUPPLY' | 'FG';
+};
 
 // Chế độ chọn vật tư/thành phẩm chung (không theo PO), dùng bởi
 // UpdateInventoryReceiptManualItemsSection.tsx. Không có currency/discountPercent/status như dòng đơn hàng
@@ -55,15 +54,15 @@ export function InventoryReceiptItemDialog({
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 type InventoryReceiptItemDialogFormProps = {
-  initialValue: InventoryReceiptItemFormValue | null
-  onSubmit: (value: InventoryReceiptItemFormValue) => void
-  onCancel: () => void
-  itemType: "SUPPLY" | "FG"
-}
+  initialValue: InventoryReceiptItemFormValue | null;
+  onSubmit: (value: InventoryReceiptItemFormValue) => void;
+  onCancel: () => void;
+  itemType: 'SUPPLY' | 'FG';
+};
 
 function InventoryReceiptItemDialogForm({
   initialValue,
@@ -71,9 +70,9 @@ function InventoryReceiptItemDialogForm({
   onCancel,
   itemType,
 }: InventoryReceiptItemDialogFormProps) {
-  const isEditing = initialValue !== null
-  const itemNoun = itemType === "FG" ? "thành phẩm" : "vật tư"
-  const supply = useGetInventoryReceiptItemOptions(itemType)
+  const isEditing = initialValue !== null;
+  const itemNoun = itemType === 'FG' ? 'thành phẩm' : 'vật tư';
+  const supply = useGetInventoryReceiptItemOptions(itemType);
 
   const form = useAppForm({
     defaultValues: initialValue ?? inventoryReceiptItemDefaultValue,
@@ -82,15 +81,15 @@ function InventoryReceiptItemDialogForm({
       onDynamic: inventoryReceiptItemFormSchema,
     },
     onSubmit: ({ value }) => onSubmit(value),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
@@ -110,17 +109,19 @@ function InventoryReceiptItemDialogForm({
             {(field) => (
               <ComboboxField
                 id="inventory-receipt-item-supply"
-                label={itemType === "FG" ? "Thành phẩm" : "Vật tư"}
+                label={itemType === 'FG' ? 'Thành phẩm' : 'Vật tư'}
                 required
                 placeholder={`Tìm mã hoặc tên ${itemNoun}...`}
                 value={field.state.value || undefined}
                 onValueChange={(next) => {
-                  field.handleChange(next ?? "")
-                  const selected = supply.items.find((item) => item.id === next)
+                  field.handleChange(next ?? '');
+                  const selected = supply.items.find(
+                    (item) => item.id === next,
+                  );
                   form.setFieldValue(
-                    "itemLabel",
-                    selected ? `${selected.code} — ${selected.name}` : ""
-                  )
+                    'itemLabel',
+                    selected ? `${selected.code} — ${selected.name}` : '',
+                  );
                 }}
                 onBlur={field.handleBlur}
                 isInvalid={
@@ -177,5 +178,5 @@ function InventoryReceiptItemDialogForm({
         </Button>
       </DialogFooter>
     </form>
-  )
+  );
 }

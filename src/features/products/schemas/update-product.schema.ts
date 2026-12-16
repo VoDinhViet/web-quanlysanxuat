@@ -1,8 +1,8 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { fileFieldSchema, imageFieldSchema } from "@/lib/file-field.schema"
-import { emptyToNull, emptyToUndefined } from "@/lib/zod-transforms"
-import { ItemStatus } from "@/lib/types/item.type"
+import { fileFieldSchema, imageFieldSchema } from '@/lib/file-field.schema';
+import { ItemStatus } from '@/lib/types/item.type';
+import { emptyToNull, emptyToUndefined } from '@/lib/zod-transforms';
 
 // Wire contract for PATCH /api/items/:id — also the client-side onSubmit validator for
 // UpdateProductForm (via ProductInfoTab, both driven by ProductDetailPage's own form).
@@ -19,19 +19,19 @@ export const updateProductSchema = z.object({
   code: z
     .string()
     .trim()
-    .max(50, "Mã sản phẩm tối đa 50 ký tự")
+    .max(50, 'Mã sản phẩm tối đa 50 ký tự')
     .transform(emptyToUndefined),
   revision: z
     .string()
     .trim()
-    .max(50, "Phiên bản tối đa 50 ký tự")
+    .max(50, 'Phiên bản tối đa 50 ký tự')
     .transform(emptyToUndefined),
   name: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập tên sản phẩm")
-    .max(255, "Tên sản phẩm tối đa 255 ký tự"),
-  unitId: z.string().trim().min(1, "Vui lòng chọn đơn vị tính"),
+    .min(1, 'Vui lòng nhập tên sản phẩm')
+    .max(255, 'Tên sản phẩm tối đa 255 ký tự'),
+  unitId: z.string().trim().min(1, 'Vui lòng chọn đơn vị tính'),
   customerId: z.string().trim().transform(emptyToNull),
   image: imageFieldSchema,
   files: z.array(fileFieldSchema),
@@ -39,23 +39,23 @@ export const updateProductSchema = z.object({
   note: z
     .string()
     .trim()
-    .max(1000, "Ghi chú tối đa 1000 ký tự")
+    .max(1000, 'Ghi chú tối đa 1000 ký tự')
     .transform(emptyToNull),
-})
+});
 
-export type UpdateProductSchema = z.input<typeof updateProductSchema>
+export type UpdateProductSchema = z.input<typeof updateProductSchema>;
 
 // Only used for withForm's type inference in the update flow's own sections — the real values
 // always come from ProductDetailPage's own `defaultValues`, so placeholders here are harmless.
 export const updateProductFormDefaultValues: UpdateProductSchema = {
-  itemId: "",
-  code: "",
-  revision: "",
-  name: "",
-  unitId: "",
-  customerId: "",
+  itemId: '',
+  code: '',
+  revision: '',
+  name: '',
+  unitId: '',
+  customerId: '',
   image: null,
   files: [],
   status: ItemStatus.ACTIVE,
-  note: "",
-}
+  note: '',
+};

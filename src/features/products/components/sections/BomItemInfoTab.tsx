@@ -1,13 +1,12 @@
-import { useParams } from "@tanstack/react-router"
-import { useSuspenseQuery } from "@tanstack/react-query"
-import { LayersMinimalistic } from "@solar-icons/react"
-
-import { withForm } from "@/hooks/use-app-form"
-import { ProductImageField } from "@/features/products/components/composites/ProductImageField"
-import { itemBomQueryOptions } from "@/features/products/api/options"
-import { updateBomItemFormDefaultValues } from "@/features/products/schemas/update-bom-item.schema"
-import { unitOptionsQueryOptions } from "@/features/units/api"
-import { UploadType } from "@/lib/types/file.type"
+import { LayersMinimalistic } from '@solar-icons/react';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useParams } from '@tanstack/react-router';
+import { itemBomQueryOptions } from '@/features/products/api/options';
+import { ProductImageField } from '@/features/products/components/composites/ProductImageField';
+import { updateBomItemFormDefaultValues } from '@/features/products/schemas/update-bom-item.schema';
+import { unitOptionsQueryOptions } from '@/features/units/api';
+import { withForm } from '@/hooks/use-app-form';
+import { UploadType } from '@/lib/types/file.type';
 
 // The form instance is owned by BomItemDetailPage, because the header's "Lưu"
 // button sits outside this panel and submits the same form — same split as
@@ -25,17 +24,17 @@ export const BomItemInfoTab = withForm({
   },
   render: function Render({ form, disabled }) {
     const { productId, bomItemId } = useParams({
-      from: "/(authed)/manage_/products_/$productId_/bom/$bomItemId",
-    })
-    const { data: nodes } = useSuspenseQuery(itemBomQueryOptions(productId))
-    const bomItemType = nodes.find((node) => node.id === bomItemId)?.type
+      from: '/(authed)/manage_/products_/$productId_/bom/$bomItemId',
+    });
+    const { data: nodes } = useSuspenseQuery(itemBomQueryOptions(productId));
+    const bomItemType = nodes.find((node) => node.id === bomItemId)?.type;
 
     // Route loader (`$bomItemId.tsx`) đã prefetch danh sách này.
     const { data: unitSelectOptions } = useSuspenseQuery({
       ...unitOptionsQueryOptions(),
       select: (unitOptions) =>
         unitOptions.map((unit) => ({ value: unit.id, label: unit.name })),
-    })
+    });
 
     return (
       <div>
@@ -57,7 +56,7 @@ export const BomItemInfoTab = withForm({
         <div className="px-4 py-5 sm:px-5">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-[1fr_auto]">
             <div className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
-              {bomItemType === "COMPONENT" ? (
+              {bomItemType === 'COMPONENT' ? (
                 <>
                   <form.AppField name="code">
                     {(field) => (
@@ -115,7 +114,7 @@ export const BomItemInfoTab = withForm({
               </form.AppField>
             </div>
 
-            {bomItemType === "COMPONENT" ? (
+            {bomItemType === 'COMPONENT' ? (
               <form.Field name="image">
                 {(field) => (
                   <ProductImageField
@@ -130,6 +129,6 @@ export const BomItemInfoTab = withForm({
           </div>
         </div>
       </div>
-    )
+    );
   },
-})
+});

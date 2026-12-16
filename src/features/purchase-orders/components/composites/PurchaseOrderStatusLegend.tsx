@@ -1,14 +1,14 @@
-import { Info } from "lucide-react"
+import { Info } from 'lucide-react';
 
-import { purchaseOrderStatusStyles } from "@/features/purchase-orders/components/primitives/PurchaseOrderBadges"
+import { purchaseOrderStatusStyles } from '@/features/purchase-orders/components/primitives/PurchaseOrderBadges';
 import {
+  PurchaseOrderStatus,
   purchaseOrderStatusDescriptions,
   purchaseOrderStatusLabels,
-  PurchaseOrderStatus,
-} from "@/lib/types/purchase-order.type"
-import { cn } from "@/lib/utils"
+} from '@/lib/types/purchase-order.type';
+import { cn } from '@/lib/utils';
 
-const statusTones = Object.values(PurchaseOrderStatus)
+const statusTones = Object.values(PurchaseOrderStatus);
 
 // Mirror PurchaseOrderLegend.tsx's shell but for the 3 real status values (not the list page's
 // synthetic 5-value progress, which needs receivedQuantity the PO API never returns) — a
@@ -28,8 +28,8 @@ export function PurchaseOrderStatusLegend() {
             <dt className="flex items-center gap-1.5 text-xs font-medium text-foreground">
               <span
                 className={cn(
-                  "size-2 shrink-0 rounded-full",
-                  purchaseOrderStatusStyles[status].dot
+                  'size-2 shrink-0 rounded-full',
+                  purchaseOrderStatusStyles[status].dot,
                 )}
               />
               {purchaseOrderStatusLabels[status]}
@@ -41,5 +41,5 @@ export function PurchaseOrderStatusLegend() {
         ))}
       </dl>
     </section>
-  )
+  );
 }

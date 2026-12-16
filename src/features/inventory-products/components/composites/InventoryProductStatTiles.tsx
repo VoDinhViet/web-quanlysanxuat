@@ -1,32 +1,32 @@
-import { Box, CheckCircle, Lock, Refresh, Target } from "@solar-icons/react"
-import type { UseQueryResult } from "@tanstack/react-query"
-import type { IconProps } from "@solar-icons/react"
-import { format } from "date-fns"
-import type { ComponentType } from "react"
+import type { IconProps } from '@solar-icons/react';
+import { Box, CheckCircle, Lock, Refresh, Target } from '@solar-icons/react';
+import type { UseQueryResult } from '@tanstack/react-query';
+import { format } from 'date-fns';
+import type { ComponentType } from 'react';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { vnZone } from "@/lib/time"
-import type { ProductInventoryItem } from "@/lib/types/inventory-product.type"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/tooltip';
+import { vnZone } from '@/lib/time';
+import type { ProductInventoryItem } from '@/lib/types/inventory-product.type';
+import { cn } from '@/lib/utils';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type StatTile = {
-  icon: ComponentType<IconProps>
-  label: string
-  value: string
-  toneClassName: string
-}
+  icon: ComponentType<IconProps>;
+  label: string;
+  value: string;
+  toneClassName: string;
+};
 
 type InventoryProductStatTilesProps = {
-  inventory: ProductInventoryItem
-  query: Pick<UseQueryResult, "dataUpdatedAt" | "refetch" | "isFetching">
-}
+  inventory: ProductInventoryItem;
+  query: Pick<UseQueryResult, 'dataUpdatedAt' | 'refetch' | 'isFetching'>;
+};
 
 // "TỔNG QUAN TỒN KHO" — 4 flat tinted tiles, same StatTile/grid shape as
 // OrderDetailStatTiles.tsx, populated from the 4 real fields ProductInventoryItem already
@@ -40,30 +40,30 @@ export function InventoryProductStatTiles({
   const tiles: StatTile[] = [
     {
       icon: Box,
-      label: "Tồn thực tế",
+      label: 'Tồn thực tế',
       value: `${quantityFormatter.format(inventory.onHand)} ${inventory.unit.name}`,
-      toneClassName: "text-info",
+      toneClassName: 'text-info',
     },
     {
       icon: Lock,
-      label: "Đã giữ",
+      label: 'Đã giữ',
       value: `${quantityFormatter.format(inventory.reserved)} ${inventory.unit.name}`,
-      toneClassName: "text-warning",
+      toneClassName: 'text-warning',
     },
     {
       icon: CheckCircle,
-      label: "Có thể xuất",
+      label: 'Có thể xuất',
       value: `${quantityFormatter.format(inventory.available)} ${inventory.unit.name}`,
       toneClassName:
-        inventory.available < 0 ? "text-destructive" : "text-success",
+        inventory.available < 0 ? 'text-destructive' : 'text-success',
     },
     {
       icon: Target,
-      label: "Nhu cầu chưa giữ",
+      label: 'Nhu cầu chưa giữ',
       value: `${quantityFormatter.format(inventory.bomDemand)} ${inventory.unit.name}`,
-      toneClassName: "text-foreground",
+      toneClassName: 'text-foreground',
     },
-  ]
+  ];
 
   return (
     <div className="flex flex-col gap-3">
@@ -76,14 +76,14 @@ export function InventoryProductStatTiles({
           <div
             key={tile.label}
             className={cn(
-              "p-3",
-              index % 2 === 0 && "border-r border-border/60",
-              index < 2 && "border-b border-border/60"
+              'p-3',
+              index % 2 === 0 && 'border-r border-border/60',
+              index < 2 && 'border-b border-border/60',
             )}
           >
             <div className="flex items-center gap-1.5">
               <tile.icon
-                className={cn("size-3.5 shrink-0", tile.toneClassName)}
+                className={cn('size-3.5 shrink-0', tile.toneClassName)}
               />
               <p className="truncate text-xs leading-tight font-medium tracking-wide text-muted-foreground uppercase">
                 {tile.label}
@@ -91,8 +91,8 @@ export function InventoryProductStatTiles({
             </div>
             <p
               className={cn(
-                "mt-1 truncate text-lg font-semibold tabular-nums",
-                tile.toneClassName
+                'mt-1 truncate text-lg font-semibold tabular-nums',
+                tile.toneClassName,
               )}
             >
               {tile.value}
@@ -103,8 +103,8 @@ export function InventoryProductStatTiles({
 
       <div className="flex items-center gap-1.5 pt-1 text-xs text-muted-foreground">
         <span>
-          Cập nhật đến{" "}
-          {format(new Date(query.dataUpdatedAt), "HH:mm · dd/MM/yyyy", {
+          Cập nhật đến{' '}
+          {format(new Date(query.dataUpdatedAt), 'HH:mm · dd/MM/yyyy', {
             in: vnZone,
           })}
         </span>
@@ -121,7 +121,7 @@ export function InventoryProductStatTiles({
                 className="size-6 border-none text-muted-foreground hover:text-foreground"
               >
                 <Refresh
-                  className={cn("size-3.5", query.isFetching && "animate-spin")}
+                  className={cn('size-3.5', query.isFetching && 'animate-spin')}
                 />
               </Button>
             }
@@ -130,5 +130,5 @@ export function InventoryProductStatTiles({
         </Tooltip>
       </div>
     </div>
-  )
+  );
 }

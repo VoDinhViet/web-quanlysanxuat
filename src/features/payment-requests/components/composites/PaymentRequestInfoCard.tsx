@@ -1,12 +1,12 @@
-import { format, parseISO } from "date-fns"
-import { FileText } from "lucide-react"
+import { format, parseISO } from 'date-fns';
+import { FileText } from 'lucide-react';
 
-import { vnZone } from "@/lib/time"
-import type { PaymentRequestDetail } from "@/lib/types/payment-request.type"
+import { vnZone } from '@/lib/time';
+import type { PaymentRequestDetail } from '@/lib/types/payment-request.type';
 
 type PaymentRequestInfoCardProps = {
-  paymentRequest: PaymentRequestDetail
-}
+  paymentRequest: PaymentRequestDetail;
+};
 
 // Sidebar card — "Thông tin chứng từ".
 // Same section/border idiom as PurchaseOrderSummaryCard.tsx.
@@ -28,7 +28,7 @@ export function PaymentRequestInfoCard({
           <p className="text-sm font-medium text-foreground">
             {format(
               parseISO(paymentRequest.createdAt, { in: vnZone }),
-              "dd/MM/yyyy HH:mm"
+              'dd/MM/yyyy HH:mm',
             )}
           </p>
         </div>
@@ -38,7 +38,7 @@ export function PaymentRequestInfoCard({
             Người tạo
           </p>
           <p className="text-sm font-medium text-foreground">
-            {paymentRequest.createdBy?.fullName ?? "—"}
+            {paymentRequest.createdBy?.fullName ?? '—'}
           </p>
         </div>
 
@@ -52,5 +52,5 @@ export function PaymentRequestInfoCard({
         )}
       </div>
     </section>
-  )
+  );
 }

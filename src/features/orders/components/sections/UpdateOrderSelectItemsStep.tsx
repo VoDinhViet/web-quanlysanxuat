@@ -1,15 +1,17 @@
-import { useCallback, useMemo, useState } from "react"
-import { useField } from "@tanstack/react-form"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { Link } from "@tanstack/react-router"
-import { Gallery, Magnifer } from "@solar-icons/react"
-import { Plus } from "lucide-react"
-import { useDebounceValue } from "usehooks-ts"
-
-import { buttonVariants } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { Gallery, Magnifer } from '@solar-icons/react';
+import { useField } from '@tanstack/react-form';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { Link } from '@tanstack/react-router';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Plus } from 'lucide-react';
+import { useCallback, useMemo, useState } from 'react';
+import { useDebounceValue } from 'usehooks-ts';
+import type { PageSize } from '@/components/shared/composites/Pagination';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { buttonVariants } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import {
   Table,
   TableBody,
@@ -17,18 +19,15 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { inventoryProductsQueryOptions } from "@/features/inventory-products/api"
-import { buildOrderItemsSelectColumns } from "@/features/orders/components/composites/OrderItemsSelectColumns"
-import type { SelectableProduct } from "@/features/orders/components/composites/OrderItemsSelectColumns"
-import { updateOrderFormDefaultValues } from "@/features/orders/schemas/update-order.schema"
-import { withForm } from "@/hooks/use-app-form"
-import type { ProductInventoryItem } from "@/lib/types/inventory-product.type"
-import { OrderItemStatus } from "@/lib/types/order.type"
-import type { PageSize } from "@/components/shared/composites/Pagination"
+} from '@/components/ui/table';
+import { inventoryProductsQueryOptions } from '@/features/inventory-products/api';
+import type { SelectableProduct } from '@/features/orders/components/composites/OrderItemsSelectColumns';
+import { buildOrderItemsSelectColumns } from '@/features/orders/components/composites/OrderItemsSelectColumns';
+import { updateOrderFormDefaultValues } from '@/features/orders/schemas/update-order.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
+import type { ProductInventoryItem } from '@/lib/types/inventory-product.type';
+import { OrderItemStatus } from '@/lib/types/order.type';
 
 // Bước ② của wizard: danh mục sản phẩm có ảnh/tồn kho, tìm kiếm + phân trang, tick chọn nhiều —
 // tick là ghi thẳng vào `items` field-array của form (pushValue/removeValue qua useField), cùng
@@ -40,17 +39,17 @@ export const UpdateOrderSelectItemsStep = withForm({
   defaultValues: updateOrderFormDefaultValues,
   props: {},
   render: function Render({ form }) {
-    const itemsField = useField({ form, name: "items" })
-    const items = itemsField.state.value
+    const itemsField = useField({ form, name: 'items' });
+    const items = itemsField.state.value;
     const selectedItemIds = useMemo(
       () => new Set(items.map((item) => item.itemId)),
-      [items]
-    )
+      [items],
+    );
 
-    const [page, setPage] = useState(1)
-    const [pageSize, setPageSize] = useState<PageSize>(10)
-    const [q, setQ] = useState("")
-    const [debouncedQ] = useDebounceValue(q, 300)
+    const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState<PageSize>(10);
+    const [q, setQ] = useState('');
+    const [debouncedQ] = useDebounceValue(q, 300);
 
     const query = useQuery({
       ...inventoryProductsQueryOptions({
@@ -59,14 +58,14 @@ export const UpdateOrderSelectItemsStep = withForm({
         q: debouncedQ.trim() || undefined,
       }),
       placeholderData: keepPreviousData,
-    })
+    });
 
-    const products = useMemo(() => query.data?.data ?? [], [query.data])
-    const pagination = query.data?.pagination
+    const products = useMemo(() => query.data?.data ?? [], [query.data]);
+    const pagination = query.data?.pagination;
 
     const allChecked =
       products.length > 0 &&
-      products.every((product) => selectedItemIds.has(product.id))
+      products.every((product) => selectedItemIds.has(product.id));
 
     const selectableProducts: SelectableProduct[] = useMemo(
       () =>
@@ -74,31 +73,31 @@ export const UpdateOrderSelectItemsStep = withForm({
           ...product,
           isSelected: selectedItemIds.has(product.id),
         })),
-      [products, selectedItemIds]
-    )
+      [products, selectedItemIds],
+    );
 
     const toggleItem = useCallback(
       (item: ProductInventoryItem) => {
-        const index = items.findIndex((field) => field.itemId === item.id)
+        const index = items.findIndex((field) => field.itemId === item.id);
         if (index >= 0) {
-          itemsField.removeValue(index)
-          return
+          itemsField.removeValue(index);
+          return;
         }
         itemsField.pushValue({
           itemId: item.id,
           itemLabel: item.name,
           itemUnit: item.unit.name,
           itemRevision: item.revision,
-          itemImageUrl: item.image?.url ?? "",
+          itemImageUrl: item.image?.url ?? '',
           quantity: 1,
           unitPrice: 0,
           discountPercent: 0,
-          note: "",
+          note: '',
           status: OrderItemStatus.NORMAL,
-        })
+        });
       },
-      [items, itemsField]
-    )
+      [items, itemsField],
+    );
 
     const toggleAllOnPage = useCallback(
       (checked: boolean) => {
@@ -110,24 +109,26 @@ export const UpdateOrderSelectItemsStep = withForm({
               itemLabel: item.name,
               itemUnit: item.unit.name,
               itemRevision: item.revision,
-              itemImageUrl: item.image?.url ?? "",
+              itemImageUrl: item.image?.url ?? '',
               quantity: 1,
               unitPrice: 0,
               discountPercent: 0,
-              note: "",
+              note: '',
               status: OrderItemStatus.NORMAL,
-            }))
+            }));
           if (newItems.length > 0) {
-            itemsField.setValue([...items, ...newItems])
+            itemsField.setValue([...items, ...newItems]);
           }
-          return
+          return;
         }
 
-        const idsOnPage = new Set(products.map((product) => product.id))
-        itemsField.setValue(items.filter((item) => !idsOnPage.has(item.itemId)))
+        const idsOnPage = new Set(products.map((product) => product.id));
+        itemsField.setValue(
+          items.filter((item) => !idsOnPage.has(item.itemId)),
+        );
       },
-      [products, selectedItemIds, items, itemsField]
-    )
+      [products, selectedItemIds, items, itemsField],
+    );
 
     const columns = useMemo(
       () =>
@@ -136,14 +137,14 @@ export const UpdateOrderSelectItemsStep = withForm({
           onToggleRow: toggleItem,
           onToggleAll: toggleAllOnPage,
         }),
-      [allChecked, toggleItem, toggleAllOnPage]
-    )
+      [allChecked, toggleItem, toggleAllOnPage],
+    );
 
     const table = useTable({
       data: selectableProducts,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -163,8 +164,8 @@ export const UpdateOrderSelectItemsStep = withForm({
               placeholder="Tìm mã hoặc tên sản phẩm..."
               value={q}
               onChange={(event) => {
-                setQ(event.target.value)
-                setPage(1)
+                setQ(event.target.value);
+                setPage(1);
               }}
             />
             <Magnifer className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -174,7 +175,7 @@ export const UpdateOrderSelectItemsStep = withForm({
               to="/manage/products/create"
               target="_blank"
               rel="noreferrer"
-              className={buttonVariants({ className: "gap-1.5 text-xs" })}
+              className={buttonVariants({ className: 'gap-1.5 text-xs' })}
             >
               <Plus className="size-4" />
               Tạo sản phẩm
@@ -194,7 +195,7 @@ export const UpdateOrderSelectItemsStep = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -209,11 +210,11 @@ export const UpdateOrderSelectItemsStep = withForm({
                       colSpan={columns.length}
                       title={
                         query.isPending
-                          ? "Đang tải..."
-                          : "Không tìm thấy sản phẩm"
+                          ? 'Đang tải...'
+                          : 'Không tìm thấy sản phẩm'
                       }
                       description={
-                        query.isPending ? undefined : "Thử một từ khoá khác."
+                        query.isPending ? undefined : 'Thử một từ khoá khác.'
                       }
                     />
                   </TableCell>
@@ -231,7 +232,7 @@ export const UpdateOrderSelectItemsStep = withForm({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
@@ -249,12 +250,12 @@ export const UpdateOrderSelectItemsStep = withForm({
             total={pagination.totalRecords}
             onPageChange={setPage}
             onPageSizeChange={(nextPageSize) => {
-              setPageSize(nextPageSize)
-              setPage(1)
+              setPageSize(nextPageSize);
+              setPage(1);
             }}
           />
         )}
       </div>
-    )
+    );
   },
-})
+});

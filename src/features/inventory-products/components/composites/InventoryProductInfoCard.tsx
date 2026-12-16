@@ -1,12 +1,12 @@
-import { Hashtag, Notes, Ruler, User } from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType } from "react"
+import type { IconProps } from '@solar-icons/react';
+import { Hashtag, Notes, Ruler, User } from '@solar-icons/react';
+import type { ComponentType } from 'react';
 
-import type { Item } from "@/lib/types/item.type"
+import type { Item } from '@/lib/types/item.type';
 
 type InventoryProductInfoCardProps = {
-  item: Item
-}
+  item: Item;
+};
 
 // The facts grid (Mã/ĐVT/Khách hàng/Ghi chú), plain (no card fill) — sits beside
 // InventoryProductStatTiles.tsx's tinted stock-overview card, which stays tinted since it's the
@@ -39,20 +39,20 @@ export function InventoryProductInfoCard({
         <InfoField
           icon={User}
           label="Khách hàng"
-          value={item.customer?.name ?? "—"}
+          value={item.customer?.name ?? '—'}
         />
-        <InfoField icon={Notes} label="Ghi chú" value={item.note ?? "—"} />
+        <InfoField icon={Notes} label="Ghi chú" value={item.note ?? '—'} />
       </dl>
     </div>
-  )
+  );
 }
 
 type InfoFieldProps = {
-  icon: ComponentType<IconProps>
-  label: string
-  value: string
-  mono?: boolean
-}
+  icon: ComponentType<IconProps>;
+  label: string;
+  value: string;
+  mono?: boolean;
+};
 
 function InfoField({ icon: Icon, label, value, mono }: InfoFieldProps) {
   return (
@@ -65,13 +65,13 @@ function InfoField({ icon: Icon, label, value, mono }: InfoFieldProps) {
         <dd
           className={
             mono
-              ? "mt-0.5 truncate font-mono text-sm font-medium text-foreground"
-              : "mt-0.5 truncate text-sm font-medium text-foreground"
+              ? 'mt-0.5 truncate font-mono text-sm font-medium text-foreground'
+              : 'mt-0.5 truncate text-sm font-medium text-foreground'
           }
         >
           {value}
         </dd>
       </div>
     </div>
-  )
+  );
 }

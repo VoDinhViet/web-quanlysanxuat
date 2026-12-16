@@ -1,11 +1,11 @@
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
-import { LockKeyhole } from "@solar-icons/react"
-import type { ReactElement } from "react"
+import { LockKeyhole } from '@solar-icons/react';
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -14,19 +14,19 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { closePurchaseOrder } from "@/features/purchase-orders/api/server-functions/close-purchase-order.api"
-import { closePurchaseOrderSchema } from "@/features/purchase-orders/schemas/close-purchase-order.schema"
-import { useAppForm } from "@/hooks/use-app-form"
-import { PurchaseOrderCloseOutcomes } from "@/features/purchase-orders/components/composites/PurchaseOrderCloseOutcomes"
-import { PurchaseOrderCloseSummary } from "@/features/purchase-orders/components/composites/PurchaseOrderCloseSummary"
-import { PurchaseOrderCloseTable } from "@/features/purchase-orders/components/composites/PurchaseOrderCloseTable"
-import type { PurchaseOrderDetail } from "@/lib/types/purchase-order.type"
+} from '@/components/ui/dialog';
+import { closePurchaseOrder } from '@/features/purchase-orders/api/server-functions/close-purchase-order.api';
+import { PurchaseOrderCloseOutcomes } from '@/features/purchase-orders/components/composites/PurchaseOrderCloseOutcomes';
+import { PurchaseOrderCloseSummary } from '@/features/purchase-orders/components/composites/PurchaseOrderCloseSummary';
+import { PurchaseOrderCloseTable } from '@/features/purchase-orders/components/composites/PurchaseOrderCloseTable';
+import { closePurchaseOrderSchema } from '@/features/purchase-orders/schemas/close-purchase-order.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 
 type PurchaseOrderCloseDialogProps = {
-  purchaseOrder: PurchaseOrderDetail
-  trigger: ReactElement
-}
+  purchaseOrder: PurchaseOrderDetail;
+  trigger: ReactElement;
+};
 
 // Partially received ORDERED PO → closed early: each line's quantity drops to what was actually
 // received, lines with nothing received are removed, a payment request is generated for the
@@ -36,7 +36,7 @@ export function PurchaseOrderCloseDialog({
   purchaseOrder,
   trigger,
 }: PurchaseOrderCloseDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -50,28 +50,28 @@ export function PurchaseOrderCloseDialog({
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 type PurchaseOrderCloseFormProps = {
-  purchaseOrder: PurchaseOrderDetail
-  onClose: () => void
-}
+  purchaseOrder: PurchaseOrderDetail;
+  onClose: () => void;
+};
 
 function PurchaseOrderCloseForm({
   purchaseOrder,
   onClose,
 }: PurchaseOrderCloseFormProps) {
-  const queryClient = useQueryClient()
-  const closePurchaseOrderFn = useServerFn(closePurchaseOrder)
+  const queryClient = useQueryClient();
+  const closePurchaseOrderFn = useServerFn(closePurchaseOrder);
 
   const previewRows = purchaseOrder.items.map((line) => {
-    const received = Math.min(line.receivedQuantity, line.quantity)
+    const received = Math.min(line.receivedQuantity, line.quantity);
     // Dòng có ĐVBG tính tiền theo SL báo giá, quy theo tỉ lệ SL đã nhận / SL đặt.
     const billedQuantity =
       line.quotationQuantity === null
         ? received
-        : (line.quotationQuantity * received) / line.quantity
+        : (line.quotationQuantity * received) / line.quantity;
     return {
       id: line.id,
       itemCode: line.purchaseRequestItem.item.code,
@@ -82,17 +82,17 @@ function PurchaseOrderCloseForm({
       amount: billedQuantity * (line.unitPrice ?? 0),
       isRemoved: received === 0,
       isReduced: received > 0 && received < line.quantity,
-    }
-  })
+    };
+  });
   // Yêu cầu thanh toán tạo khi đóng sớm tính trên SL đã nhận: tiền hàng + VAT + chi phí khác.
-  const originalAmount = purchaseOrder.totalAmount
-  const closedSubtotal = previewRows.reduce((sum, row) => sum + row.amount, 0)
+  const originalAmount = purchaseOrder.totalAmount;
+  const closedSubtotal = previewRows.reduce((sum, row) => sum + row.amount, 0);
   const closedAmount =
     closedSubtotal * (1 + purchaseOrder.vatPercent / 100) +
-    purchaseOrder.otherCost
+    purchaseOrder.otherCost;
   const shortCount = previewRows.filter(
-    (row) => row.isRemoved || row.isReduced
-  ).length
+    (row) => row.isRemoved || row.isReduced,
+  ).length;
 
   const mutation = useMutation({
     mutationFn: (reason: string) =>
@@ -100,34 +100,34 @@ function PurchaseOrderCloseForm({
         data: { purchaseOrderId: purchaseOrder.id, reason },
       }),
     onSuccess: async () => {
-      onClose()
+      onClose();
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["purchase-orders"] }),
-        queryClient.invalidateQueries({ queryKey: ["purchase-requests"] }),
-        queryClient.invalidateQueries({ queryKey: ["purchase-ledger"] }),
-        queryClient.invalidateQueries({ queryKey: ["payment-requests"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
-      ])
+        queryClient.invalidateQueries({ queryKey: ['purchase-orders'] }),
+        queryClient.invalidateQueries({ queryKey: ['purchase-requests'] }),
+        queryClient.invalidateQueries({ queryKey: ['purchase-ledger'] }),
+        queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
+      ]);
     },
-  })
+  });
 
   const form = useAppForm({
-    defaultValues: { reason: "" },
+    defaultValues: { reason: '' },
     validationLogic: revalidateLogic(),
     validators: {
       onDynamic: closePurchaseOrderSchema.pick({ reason: true }),
     },
     onSubmit: ({ value }) =>
       mutation.mutateAsync(value.reason).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex min-w-0 flex-col gap-5"
@@ -188,9 +188,9 @@ function PurchaseOrderCloseForm({
           variant="destructive"
           disabled={mutation.isPending}
         >
-          {mutation.isPending ? "Đang xử lý..." : "Đóng sớm PO"}
+          {mutation.isPending ? 'Đang xử lý...' : 'Đóng sớm PO'}
         </Button>
       </DialogFooter>
     </form>
-  )
+  );
 }

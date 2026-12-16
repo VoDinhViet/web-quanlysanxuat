@@ -1,12 +1,12 @@
-import { format, parseISO } from "date-fns"
-import { History } from "lucide-react"
+import { format, parseISO } from 'date-fns';
+import { History } from 'lucide-react';
 
-import { vnZone } from "@/lib/time"
-import type { InventoryReceiptDetail } from "@/lib/types/inventory-receipt.type"
+import { vnZone } from '@/lib/time';
+import type { InventoryReceiptDetail } from '@/lib/types/inventory-receipt.type';
 
 type InventoryReceiptDetailInfoCardProps = {
-  inventoryReceipt: InventoryReceiptDetail
-}
+  inventoryReceipt: InventoryReceiptDetail;
+};
 
 // Backend không có bảng lịch sử trạng thái riêng (`inventory_receipts` chỉ giữ
 // createdBy/createdAt/postedBy/postedAt, không có cột huỷ) — card này gộp các mốc thời gian thật
@@ -28,13 +28,13 @@ export function InventoryReceiptDetailInfoCard({
 
         <InfoRow
           label="Tạo lúc"
-          value={`${format(parseISO(inventoryReceipt.createdAt, { in: vnZone }), "dd/MM/yyyy HH:mm")}${inventoryReceipt.creatorBy ? ` · ${inventoryReceipt.creatorBy.fullName}` : ""}`}
+          value={`${format(parseISO(inventoryReceipt.createdAt, { in: vnZone }), 'dd/MM/yyyy HH:mm')}${inventoryReceipt.creatorBy ? ` · ${inventoryReceipt.creatorBy.fullName}` : ''}`}
         />
 
         {inventoryReceipt.postedAt && (
           <InfoRow
             label="Xác nhận nhập kho lúc"
-            value={`${format(parseISO(inventoryReceipt.postedAt, { in: vnZone }), "dd/MM/yyyy HH:mm")}${inventoryReceipt.posterBy ? ` · ${inventoryReceipt.posterBy.fullName}` : ""}`}
+            value={`${format(parseISO(inventoryReceipt.postedAt, { in: vnZone }), 'dd/MM/yyyy HH:mm')}${inventoryReceipt.posterBy ? ` · ${inventoryReceipt.posterBy.fullName}` : ''}`}
           />
         )}
 
@@ -42,18 +42,18 @@ export function InventoryReceiptDetailInfoCard({
           label="Cập nhật lần cuối"
           value={format(
             parseISO(inventoryReceipt.updatedAt, { in: vnZone }),
-            "dd/MM/yyyy HH:mm"
+            'dd/MM/yyyy HH:mm',
           )}
         />
       </div>
     </section>
-  )
+  );
 }
 
 type InfoRowProps = {
-  label: string
-  value: string
-}
+  label: string;
+  value: string;
+};
 
 function InfoRow({ label, value }: InfoRowProps) {
   return (
@@ -63,5 +63,5 @@ function InfoRow({ label, value }: InfoRowProps) {
       </p>
       <p className="text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }

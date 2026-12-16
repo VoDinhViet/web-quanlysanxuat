@@ -1,62 +1,61 @@
-import { createColumnHelper } from "@tanstack/react-table"
-import type { appTableFeatures } from "@/lib/table-features"
-import type { AnyFieldApi } from "@tanstack/react-form"
-import { Trash2 } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
+import type { AnyFieldApi } from '@tanstack/react-form';
+import { createColumnHelper } from '@tanstack/react-table';
+import { Trash2 } from 'lucide-react';
+import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
+import { TableTextCellInput } from '@/components/shared/primitives/TableTextCellInput';
+import { Button } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { NumericCellInput } from "@/components/shared/primitives/NumericCellInput"
-import { TableTextCellInput } from "@/components/shared/primitives/TableTextCellInput"
-import type { InventoryReceiptItemFormValue } from "@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema"
+} from '@/components/ui/tooltip';
+import type { InventoryReceiptItemFormValue } from '@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema';
+import type { appTableFeatures } from '@/lib/table-features';
 
 const inventoryReceiptReturnItemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   InventoryReceiptItemFormValue
->()
+>();
 
 export type BuildCreateInventoryReceiptReturnItemColumnsArgs = {
-  itemsField: AnyFieldApi
-  disabled?: boolean
-  itemHeader?: string
-}
+  itemsField: AnyFieldApi;
+  disabled?: boolean;
+  itemHeader?: string;
+};
 
 // Own useReactTable columns cho bước ③, cùng khuôn CreateInventoryReceiptPurchaseItemsColumns.tsx —
 // không có cột "SL đặt"/"Còn lại" (không có PO đối chiếu ở lane này) và không có cột đơn giá.
 export function buildCreateInventoryReceiptReturnItemColumns({
   itemsField,
   disabled,
-  itemHeader = "Vật tư",
+  itemHeader = 'Vật tư',
 }: BuildCreateInventoryReceiptReturnItemColumnsArgs) {
   return inventoryReceiptReturnItemColumnHelper.columns([
     inventoryReceiptReturnItemColumnHelper.display({
-      id: "index",
-      header: "STT",
-      meta: { headerClassName: "w-10" },
+      id: 'index',
+      header: 'STT',
+      meta: { headerClassName: 'w-10' },
       cell: ({ row }) => (
         <span className="text-muted-foreground">{row.index + 1}</span>
       ),
     }),
-    inventoryReceiptReturnItemColumnHelper.accessor("itemLabel", {
+    inventoryReceiptReturnItemColumnHelper.accessor('itemLabel', {
       header: itemHeader,
-      meta: { cellClassName: "font-medium text-foreground" },
+      meta: { cellClassName: 'font-medium text-foreground' },
     }),
-    inventoryReceiptReturnItemColumnHelper.accessor("itemUnit", {
-      header: "ĐVT",
+    inventoryReceiptReturnItemColumnHelper.accessor('itemUnit', {
+      header: 'ĐVT',
       meta: {
-        headerClassName: "w-16",
-        cellClassName: "text-muted-foreground",
+        headerClassName: 'w-16',
+        cellClassName: 'text-muted-foreground',
       },
     }),
     inventoryReceiptReturnItemColumnHelper.display({
-      id: "quantity",
-      header: "Số lượng",
-      meta: { headerClassName: "w-32 text-right" },
+      id: 'quantity',
+      header: 'Số lượng',
+      meta: { headerClassName: 'w-32 text-right' },
       cell: ({ row }) => {
-        const item = row.original
+        const item = row.original;
         return (
           <NumericCellInput
             value={item.quantity}
@@ -66,16 +65,16 @@ export function buildCreateInventoryReceiptReturnItemColumns({
               itemsField.replaceValue(row.index, { ...item, quantity: value })
             }
           />
-        )
+        );
       },
     }),
     inventoryReceiptReturnItemColumnHelper.display({
-      id: "note",
-      header: "Ghi chú",
-      meta: { headerClassName: "w-48" },
+      id: 'note',
+      header: 'Ghi chú',
+      meta: { headerClassName: 'w-48' },
       cell: ({ row }) => {
-        const item = row.original
-        const inputId = `inventory-receipt-return-note-${row.index}`
+        const item = row.original;
+        const inputId = `inventory-receipt-return-note-${row.index}`;
         return (
           <>
             <label htmlFor={inputId} className="sr-only">
@@ -91,15 +90,15 @@ export function buildCreateInventoryReceiptReturnItemColumns({
               }
             />
           </>
-        )
+        );
       },
     }),
     inventoryReceiptReturnItemColumnHelper.display({
-      id: "actions",
-      header: "Thao tác",
+      id: 'actions',
+      header: 'Thao tác',
       meta: {
-        headerClassName: "w-14 text-center",
-        cellClassName: "text-center",
+        headerClassName: 'w-14 text-center',
+        cellClassName: 'text-center',
       },
       cell: ({ row }) => (
         <Tooltip>
@@ -122,5 +121,5 @@ export function buildCreateInventoryReceiptReturnItemColumns({
         </Tooltip>
       ),
     }),
-  ])
+  ]);
 }

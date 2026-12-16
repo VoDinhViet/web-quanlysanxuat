@@ -1,22 +1,22 @@
-import type { IqcDetailFormApi } from "@/features/iqc/hooks/use-iqc-detail-form"
-import { cn } from "@/lib/utils"
+import type { IqcDetailFormApi } from '@/features/iqc/hooks/use-iqc-detail-form';
+import { cn } from '@/lib/utils';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // numeric(18,3) on the backend — comparing/deriving raw floats risks 0.1+0.2 !== 0.3 style
 // mismatches. Mirrors confirm-iqc.schema.ts's own `scale`.
 function roundToScale(value: number): number {
-  return Math.round(value * 1000) / 1000
+  return Math.round(value * 1000) / 1000;
 }
 
 type IqcSortSplitFieldsProps = {
-  form: IqcDetailFormApi
-  quantity: number
+  form: IqcDetailFormApi;
+  quantity: number;
   // null khi lô kiểm là node COMPONENT nhận về từ OS-IN (không phải một item, không có ĐVT) —
   // nhãn/banner bỏ hẳn phần đơn vị thay vì hiện ngoặc rỗng.
-  unitName: string | null
-  disabled?: boolean
-}
+  unitName: string | null;
+  disabled?: boolean;
+};
 
 // Only rendered when disposition = SORT (see IqcDispositionCard.tsx). QC chỉ nhập SL NG (trả
 // NCC) — SL OK tự tính = Tổng SL − SL NG qua `listeners.onChange`, khớp sẵn CHECK
@@ -29,7 +29,7 @@ export function IqcSortSplitFields({
   unitName,
   disabled,
 }: IqcSortSplitFieldsProps) {
-  const unitSuffix = unitName ? ` (${unitName})` : ""
+  const unitSuffix = unitName ? ` (${unitName})` : '';
 
   return (
     <div className="space-y-3 rounded-lg border border-violet-200 bg-violet-50/50 p-3.5 dark:border-violet-500/20 dark:bg-violet-500/5">
@@ -39,8 +39,10 @@ export function IqcSortSplitFields({
           listeners={{
             onChange: ({ value }) => {
               const okQty =
-                value === undefined ? undefined : roundToScale(quantity - value)
-              form.setFieldValue("sortOkQty", okQty)
+                value === undefined
+                  ? undefined
+                  : roundToScale(quantity - value);
+              form.setFieldValue('sortOkQty', okQty);
             },
           }}
         >
@@ -60,8 +62,8 @@ export function IqcSortSplitFields({
             const okQty =
               sortNgQty === undefined
                 ? undefined
-                : roundToScale(quantity - sortNgQty)
-            const isInvalid = okQty !== undefined && okQty < 0
+                : roundToScale(quantity - sortNgQty);
+            const isInvalid = okQty !== undefined && okQty < 0;
 
             return (
               <div className="space-y-2">
@@ -70,43 +72,43 @@ export function IqcSortSplitFields({
                 </p>
                 <div
                   className={cn(
-                    "flex h-9 items-center rounded-md border border-dashed px-3 text-xs font-medium",
+                    'flex h-9 items-center rounded-md border border-dashed px-3 text-xs font-medium',
                     isInvalid
-                      ? "border-destructive/40 bg-destructive/10 text-destructive"
-                      : "border-border bg-muted/40 text-muted-foreground"
+                      ? 'border-destructive/40 bg-destructive/10 text-destructive'
+                      : 'border-border bg-muted/40 text-muted-foreground',
                   )}
                 >
-                  {okQty === undefined ? "—" : quantityFormatter.format(okQty)}
+                  {okQty === undefined ? '—' : quantityFormatter.format(okQty)}
                   <span className="ml-1.5 text-xs font-normal">(tự tính)</span>
                 </div>
               </div>
-            )
+            );
           }}
         </form.Subscribe>
       </div>
 
       <form.Subscribe selector={(state) => state.values.sortNgQty}>
         {(sortNgQty) => {
-          const isInvalid = sortNgQty !== undefined && sortNgQty > quantity
+          const isInvalid = sortNgQty !== undefined && sortNgQty > quantity;
 
           if (isInvalid) {
             return (
               <p className="rounded-md bg-destructive/10 px-2.5 py-2 text-xs font-medium text-destructive">
                 ✗ SL NG không được vượt quá Tổng SL (
                 {quantityFormatter.format(quantity)}
-                {unitName ? ` ${unitName}` : ""})
+                {unitName ? ` ${unitName}` : ''})
               </p>
-            )
+            );
           }
 
           return (
             <p className="rounded-md bg-background/60 px-2.5 py-2 text-xs font-medium text-muted-foreground">
               Tổng SL = {quantityFormatter.format(quantity)}
-              {unitName ? ` ${unitName}` : ""}
+              {unitName ? ` ${unitName}` : ''}
             </p>
-          )
+          );
         }}
       </form.Subscribe>
     </div>
-  )
+  );
 }

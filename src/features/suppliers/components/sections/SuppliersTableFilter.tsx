@@ -1,50 +1,49 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useSuspenseQuery } from "@tanstack/react-query"
-import { useDebounceCallback } from "usehooks-ts"
-import { Download, Plus, RotateCw, Search } from "lucide-react"
-import { toast } from "sonner"
-
-import { Button, LinkButton } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { Download, Plus, RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { useDebounceCallback } from 'usehooks-ts';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { countryOptionsQueryOptions } from "@/features/countries/api"
-import { supplierGroupOptionsQueryOptions } from "@/features/suppliers/api/options"
-import { exportSuppliers } from "@/features/suppliers/api/server-functions/export-suppliers.api"
-import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
-import { supplierStatusLabels } from "@/lib/types/supplier.type"
-import type { SupplierStatus } from "@/lib/types/supplier.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
+} from '@/components/ui/select';
+import { countryOptionsQueryOptions } from '@/features/countries/api';
+import { supplierGroupOptionsQueryOptions } from '@/features/suppliers/api/options';
+import { exportSuppliers } from '@/features/suppliers/api/server-functions/export-suppliers.api';
+import { downloadBase64File, XLSX_MIME_TYPE } from '@/lib/download-file';
+import type { SupplierStatus } from '@/lib/types/supplier.type';
+import { supplierStatusLabels } from '@/lib/types/supplier.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-const statusOptions = buildOptionsFromLabels(supplierStatusLabels)
+const statusOptions = buildOptionsFromLabels(supplierStatusLabels);
 
 export function SuppliersTableFilter() {
-  const search = useSearch({ from: "/(authed)/manage_/suppliers/" })
-  const navigate = useNavigate({ from: "/manage/suppliers/" })
+  const search = useSearch({ from: '/(authed)/manage_/suppliers/' });
+  const navigate = useNavigate({ from: '/manage/suppliers/' });
 
   // The route loader already prefetches this — resolves synchronously off cache.
   const { data: supplierGroupOptions } = useSuspenseQuery(
-    supplierGroupOptionsQueryOptions()
-  )
+    supplierGroupOptionsQueryOptions(),
+  );
   const { data: countryOptions } = useSuspenseQuery(
-    countryOptionsQueryOptions()
-  )
-  const [q, setQ] = useState(search.q ?? "")
+    countryOptionsQueryOptions(),
+  );
+  const [q, setQ] = useState(search.q ?? '');
 
   // Filters as the user types, 300ms after the last keystroke — the same delay the
   // combobox option hooks use. An empty term becomes `undefined` so the search
   // schema's `.optional()` drops `q` from the URL entirely.
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -52,51 +51,51 @@ export function SuppliersTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleStatusChange = (value: string) => {
-    const status = value === "all" ? undefined : (value as SupplierStatus)
-    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) })
-  }
+    const status = value === 'all' ? undefined : (value as SupplierStatus);
+    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) });
+  };
 
   const handleGroupChange = (value: string) => {
-    const supplierGroupId = value === "all" ? undefined : value
+    const supplierGroupId = value === 'all' ? undefined : value;
     void navigate({
       search: (prev) => ({ ...prev, supplierGroupId, page: 1 }),
-    })
-  }
+    });
+  };
 
   const handleCountryChange = (value: string) => {
-    const countryId = value === "all" ? undefined : value
+    const countryId = value === 'all' ? undefined : value;
     void navigate({
       search: (prev) => ({ ...prev, countryId, page: 1 }),
-    })
-  }
+    });
+  };
 
-  const exportSuppliersFn = useServerFn(exportSuppliers)
+  const exportSuppliersFn = useServerFn(exportSuppliers);
   const { mutateAsync: exportExcel, isPending: isExporting } = useMutation({
     mutationFn: () => exportSuppliersFn({ data: search }),
-  })
+  });
 
   const handleExport = () => {
     toast.promise(
       exportExcel().then(({ base64, filename }) => {
-        downloadBase64File(base64, filename, XLSX_MIME_TYPE)
+        downloadBase64File(base64, filename, XLSX_MIME_TYPE);
       }),
       {
-        loading: "Đang xuất file Excel nhà cung cấp...",
-        success: "Đã xuất file Excel nhà cung cấp",
-        error: (error) => error.message || "Xuất file thất bại",
-      }
-    )
-  }
+        loading: 'Đang xuất file Excel nhà cung cấp...',
+        success: 'Đã xuất file Excel nhà cung cấp',
+        error: (error) => error.message || 'Xuất file thất bại',
+      },
+    );
+  };
 
   const resetFilters = () => {
     // Cancel first: a debounced call still in flight would re-apply the term the
     // user just cleared, ~300ms after the box goes blank.
-    handleSearch.cancel()
-    setQ("")
+    handleSearch.cancel();
+    setQ('');
     void navigate({
       search: (prev) => {
         const {
@@ -106,11 +105,11 @@ export function SuppliersTableFilter() {
           countryId: _countryId,
           order: _order,
           ...rest
-        } = prev
-        return { ...rest, page: 1 }
+        } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
@@ -130,8 +129,8 @@ export function SuppliersTableFilter() {
                 placeholder="Tìm kiếm theo mã, tên, mã số thuế, người liên hệ..."
                 value={q}
                 onChange={(event) => {
-                  setQ(event.target.value)
-                  handleSearch(event.target.value)
+                  setQ(event.target.value);
+                  handleSearch(event.target.value);
                 }}
               />
               <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -146,8 +145,8 @@ export function SuppliersTableFilter() {
               Trạng thái
             </Label>
             <Select
-              items={[{ value: "all", label: "Tất cả" }, ...statusOptions]}
-              value={search.status ?? "all"}
+              items={[{ value: 'all', label: 'Tất cả' }, ...statusOptions]}
+              value={search.status ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleStatusChange(value)
               }
@@ -175,13 +174,13 @@ export function SuppliersTableFilter() {
             </Label>
             <Select
               items={[
-                { value: "all", label: "Tất cả" },
+                { value: 'all', label: 'Tất cả' },
                 ...supplierGroupOptions.map((option) => ({
                   value: option.id,
                   label: option.name,
                 })),
               ]}
-              value={search.supplierGroupId ?? "all"}
+              value={search.supplierGroupId ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleGroupChange(value)
               }
@@ -209,13 +208,13 @@ export function SuppliersTableFilter() {
             </Label>
             <Select
               items={[
-                { value: "all", label: "Tất cả" },
+                { value: 'all', label: 'Tất cả' },
                 ...countryOptions.map((option) => ({
                   value: option.id,
                   label: option.name,
                 })),
               ]}
-              value={search.countryId ?? "all"}
+              value={search.countryId ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleCountryChange(value)
               }
@@ -244,7 +243,7 @@ export function SuppliersTableFilter() {
             onClick={handleExport}
           >
             <Download className="size-4" />
-            {isExporting ? "Đang xuất..." : "Xuất Excel"}
+            {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
           </Button>
 
           <Button
@@ -265,5 +264,5 @@ export function SuppliersTableFilter() {
         </div>
       </div>
     </div>
-  )
+  );
 }

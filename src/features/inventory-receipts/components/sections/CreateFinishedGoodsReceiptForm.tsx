@@ -1,40 +1,39 @@
-import { useState } from "react"
-import { revalidateLogic, useStore } from "@tanstack/react-form"
-import { useNavigate } from "@tanstack/react-router"
-import { AltArrowLeft, AltArrowRight, CheckCircle } from "@solar-icons/react"
-import { Loader2, Save } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { Tabs, TabsContent } from "@/components/ui/tabs"
-import { CreateFinishedGoodsReceiptConfirmSection } from "@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptConfirmSection"
-import { CreateFinishedGoodsReceiptHeaderSection } from "@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptHeaderSection"
-import { CreateFinishedGoodsReceiptItemsSection } from "@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptItemsSection"
-import { CreateFinishedGoodsReceiptPickerSection } from "@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptPickerSection"
-import { CreateFinishedGoodsReceiptHelpPanel } from "@/features/inventory-receipts/components/composites/CreateFinishedGoodsReceiptHelpPanel"
+import { AltArrowLeft, AltArrowRight, CheckCircle } from '@solar-icons/react';
+import { revalidateLogic, useStore } from '@tanstack/react-form';
+import { useNavigate } from '@tanstack/react-router';
+import { Loader2, Save } from 'lucide-react';
+import { useState } from 'react';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { CreateFinishedGoodsReceiptHelpPanel } from '@/features/inventory-receipts/components/composites/CreateFinishedGoodsReceiptHelpPanel';
+import { CreateFinishedGoodsReceiptConfirmSection } from '@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptConfirmSection';
+import { CreateFinishedGoodsReceiptHeaderSection } from '@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptHeaderSection';
+import { CreateFinishedGoodsReceiptItemsSection } from '@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptItemsSection';
+import { CreateFinishedGoodsReceiptPickerSection } from '@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptPickerSection';
+import type { FinishedGoodsReceiptWizardStep } from '@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptStepsTabs';
 import {
   CreateFinishedGoodsReceiptStepsTabs,
   finishedGoodsReceiptStepItems,
-} from "@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptStepsTabs"
-import { getReceiptDateRange } from "@/features/inventory-receipts/constants/receipt-date"
+} from '@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptStepsTabs';
+import { getReceiptDateRange } from '@/features/inventory-receipts/constants/receipt-date';
+import { useCreateFinishedGoodsReceipt } from '@/features/inventory-receipts/hooks/use-create-finished-goods-receipt';
 import {
   createFinishedGoodsReceiptFormDefaultValues,
   createFinishedGoodsReceiptSchema,
-} from "@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema"
-import { useCreateFinishedGoodsReceipt } from "@/features/inventory-receipts/hooks/use-create-finished-goods-receipt"
-import { useAppForm } from "@/hooks/use-app-form"
-import { getStepNav } from "@/lib/wizard-steps"
-import type { FinishedGoodsReceiptWizardStep } from "@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptStepsTabs"
+} from '@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import { getStepNav } from '@/lib/wizard-steps';
 
 // Vỏ wizard nhập kho thành phẩm thủ công — 3 bước: Thông tin chung (ngày, lý do) → Chọn thành phẩm → Nhập số lượng &
 // Xác nhận, cùng khuôn CreateInventoryReceiptOtherForm.tsx nhưng độc lập với các làn nhập vật tư. Bước ② mở khoá khi đã có
 // ngày nhập + lý do.
 export function CreateFinishedGoodsReceiptForm() {
   const navigate = useNavigate({
-    from: "/manage/finished-goods-receipts/create-receipt",
-  })
+    from: '/manage/finished-goods-receipts/create-receipt',
+  });
   const { submit, isPending, shouldConfirmRef } =
-    useCreateFinishedGoodsReceipt()
+    useCreateFinishedGoodsReceipt();
 
   const form = useAppForm({
     defaultValues: {
@@ -46,43 +45,44 @@ export function CreateFinishedGoodsReceiptForm() {
       onDynamic: createFinishedGoodsReceiptSchema,
     },
     onSubmit: ({ value }) => submit(value).catch(() => undefined),
-  })
+  });
 
-  const [step, setStep] = useState<FinishedGoodsReceiptWizardStep>("info")
+  const [step, setStep] = useState<FinishedGoodsReceiptWizardStep>('info');
 
   const hasInfo = useStore(
     form.store,
-    (state) => Boolean(state.values.receiptDate) && Boolean(state.values.reason)
-  )
+    (state) =>
+      Boolean(state.values.receiptDate) && Boolean(state.values.reason),
+  );
   const hasItems = useStore(
     form.store,
-    (state) => state.values.items.length > 0
-  )
+    (state) => state.values.items.length > 0,
+  );
 
   function handleStepValueChange(value: unknown) {
     const nextStep = finishedGoodsReceiptStepItems.find(
-      (item) => item.value === value
-    )
+      (item) => item.value === value,
+    );
 
     if (nextStep) {
-      setStep(nextStep.value)
+      setStep(nextStep.value);
     }
   }
 
   const { prevStep, prevLabel, nextStep, nextLabel } = getStepNav(
     finishedGoodsReceiptStepItems,
-    step
-  )
+    step,
+  );
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
         // Enter trong ô nhập chỉ lưu nháp, không xác nhận phiếu.
-        shouldConfirmRef.current = false
-        form.handleSubmit()
+        shouldConfirmRef.current = false;
+        form.handleSubmit();
       }}
       noValidate
       className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_20rem]"
@@ -142,7 +142,7 @@ export function CreateFinishedGoodsReceiptForm() {
               disabled={isPending}
               onClick={() =>
                 void navigate({
-                  to: "/manage/finished-goods-receipts",
+                  to: '/manage/finished-goods-receipts',
                   search: { page: 1, limit: 10 },
                 })
               }
@@ -154,7 +154,7 @@ export function CreateFinishedGoodsReceiptForm() {
           {nextStep ? (
             <Button
               type="button"
-              disabled={!(step === "info" ? hasInfo : hasItems)}
+              disabled={!(step === 'info' ? hasInfo : hasItems)}
               onClick={() => setStep(nextStep)}
             >
               {nextLabel}
@@ -167,9 +167,9 @@ export function CreateFinishedGoodsReceiptForm() {
                 variant="outline"
                 disabled={isPending}
                 onClick={() => {
-                  shouldConfirmRef.current = false
-                  if (form.state.isSubmitting) return
-                  form.handleSubmit()
+                  shouldConfirmRef.current = false;
+                  if (form.state.isSubmitting) return;
+                  form.handleSubmit();
                 }}
               >
                 <Save className="size-4" />
@@ -189,9 +189,9 @@ export function CreateFinishedGoodsReceiptForm() {
                       type="button"
                       disabled={!canSubmit || isSubmitting || isPending}
                       onClick={() => {
-                        shouldConfirmRef.current = true
-                        if (form.state.isSubmitting) return
-                        form.handleSubmit()
+                        shouldConfirmRef.current = true;
+                        if (form.state.isSubmitting) return;
+                        form.handleSubmit();
                       }}
                     >
                       {isSubmitting || isPending ? (
@@ -216,5 +216,5 @@ export function CreateFinishedGoodsReceiptForm() {
 
       <CreateFinishedGoodsReceiptHelpPanel />
     </form>
-  )
+  );
 }

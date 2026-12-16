@@ -1,35 +1,34 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useDebounceCallback } from "usehooks-ts"
-import { Plus, RotateCw, Search } from "lucide-react"
-
-import { Button, LinkButton } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { Plus, RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { outsourcingOrderStatusLabels } from "@/lib/types/outsourcing-order.type"
-import type { OutsourcingOrderStatus } from "@/lib/types/outsourcing-order.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
+} from '@/components/ui/select';
+import type { OutsourcingOrderStatus } from '@/lib/types/outsourcing-order.type';
+import { outsourcingOrderStatusLabels } from '@/lib/types/outsourcing-order.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
 // 5 giá trị (status đã gộp tiến độ, docs/decisions/outsourcing-order-status-progress-merge.md phía
 // be-quanlysanxuat) — khuôn PurchaseOrdersTableFilter.tsx's `statusFilterOptions`.
 const statusOptions = [
-  { value: "all", label: "Tất cả trạng thái" },
+  { value: 'all', label: 'Tất cả trạng thái' },
   ...buildOptionsFromLabels(outsourcingOrderStatusLabels),
-]
+];
 
 export function OutsourcingOrdersTableFilter() {
-  const search = useSearch({ from: "/(authed)/manage_/outsourcing-orders/" })
-  const navigate = useNavigate({ from: "/manage/outsourcing-orders/" })
+  const search = useSearch({ from: '/(authed)/manage_/outsourcing-orders/' });
+  const navigate = useNavigate({ from: '/manage/outsourcing-orders/' });
 
-  const [q, setQ] = useState(search.q ?? "")
+  const [q, setQ] = useState(search.q ?? '');
 
   const handleSearchDebounced = useDebounceCallback(() => {
     void navigate({
@@ -39,29 +38,29 @@ export function OutsourcingOrdersTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleStatusChange = (value: string) => {
     void navigate({
       search: (prev) => ({
         ...prev,
-        status: value === "all" ? undefined : (value as OutsourcingOrderStatus),
+        status: value === 'all' ? undefined : (value as OutsourcingOrderStatus),
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const resetFilters = () => {
-    handleSearchDebounced.cancel()
-    setQ("")
+    handleSearchDebounced.cancel();
+    setQ('');
     void navigate({
       search: (prev) => {
-        const { q: _q, status: _status, ...rest } = prev
-        return { ...rest, page: 1 }
+        const { q: _q, status: _status, ...rest } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-wrap items-end gap-3 bg-card px-4 py-4 lg:px-5">
@@ -96,8 +95,8 @@ export function OutsourcingOrdersTableFilter() {
             placeholder="Mã phiếu..."
             value={q}
             onChange={(e) => {
-              setQ(e.target.value)
-              handleSearchDebounced()
+              setQ(e.target.value);
+              handleSearchDebounced();
             }}
           />
           <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -113,7 +112,7 @@ export function OutsourcingOrdersTableFilter() {
         </Label>
         <Select
           items={statusOptions}
-          value={search.status ?? "all"}
+          value={search.status ?? 'all'}
           onValueChange={(value) => value !== null && handleStatusChange(value)}
         >
           <SelectTrigger id="os-out-status" className="w-full text-xs">
@@ -139,5 +138,5 @@ export function OutsourcingOrdersTableFilter() {
         Xóa bộ lọc
       </Button>
     </div>
-  )
+  );
 }

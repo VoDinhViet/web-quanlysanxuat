@@ -1,34 +1,33 @@
-import { createColumnHelper } from "@tanstack/react-table"
-import type { appTableFeatures } from "@/lib/table-features"
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { Gallery } from "@solar-icons/react"
-
-import { Checkbox } from "@/components/ui/checkbox"
-import type { FileResource } from "@/lib/types/file.type"
-import type { UnitRef } from "@/lib/types/unit.type"
+import { Gallery } from '@solar-icons/react';
+import { createColumnHelper } from '@tanstack/react-table';
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { Checkbox } from '@/components/ui/checkbox';
+import type { appTableFeatures } from '@/lib/table-features';
+import type { FileResource } from '@/lib/types/file.type';
+import type { UnitRef } from '@/lib/types/unit.type';
 
 // Shape a SUPPLY `Supply` row satisfies — the picker for items added to a Job.
 export type ProductionJobItemPickerRow = {
-  id: string
-  code: string
-  name: string
-  unit: UnitRef
-  image: FileResource | null
-  customer: { name: string } | null
-}
+  id: string;
+  code: string;
+  name: string;
+  unit: UnitRef;
+  image: FileResource | null;
+  customer: { name: string } | null;
+};
 
 const pickerColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   ProductionJobItemPickerRow
->()
+>();
 
 type BuildProductionJobItemPickerColumnsArgs = {
-  pickedIds: Set<string>
-  disabled: boolean
-  allChecked: boolean
-  onToggleRow: (row: ProductionJobItemPickerRow) => void
-  onToggleAll: (checked: boolean) => void
-}
+  pickedIds: Set<string>;
+  disabled: boolean;
+  allChecked: boolean;
+  onToggleRow: (row: ProductionJobItemPickerRow) => void;
+  onToggleAll: (checked: boolean) => void;
+};
 
 // Step 1 (pick items): checkbox + item info only; the quantity is entered in step 2
 // (CreateProductionJobIssuesDetailsTable.tsx).
@@ -41,7 +40,7 @@ export function buildProductionJobItemPickerColumns({
 }: BuildProductionJobItemPickerColumnsArgs) {
   return pickerColumnHelper.columns([
     pickerColumnHelper.display({
-      id: "select",
+      id: 'select',
       header: () => (
         <Checkbox
           checked={allChecked}
@@ -52,9 +51,9 @@ export function buildProductionJobItemPickerColumns({
       ),
       meta: {
         headerClassName:
-          "w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2",
+          'w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2',
         cellClassName:
-          "w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2",
+          'w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2',
       },
       cell: ({ row }) => (
         <Checkbox
@@ -66,33 +65,33 @@ export function buildProductionJobItemPickerColumns({
       ),
     }),
     pickerColumnHelper.display({
-      id: "item",
-      header: "Mã / Tên",
-      meta: { headerClassName: "min-w-40" },
+      id: 'item',
+      header: 'Mã / Tên',
+      meta: { headerClassName: 'min-w-40' },
       cell: ({ row }) => <ItemCell item={row.original} />,
     }),
     pickerColumnHelper.accessor((row) => row.unit.name, {
-      id: "unit",
-      header: "ĐVT",
-      meta: { headerClassName: "w-16" },
+      id: 'unit',
+      header: 'ĐVT',
+      meta: { headerClassName: 'w-16' },
       cell: ({ getValue }) => (
         <span className="text-xs text-muted-foreground">{getValue()}</span>
       ),
     }),
-    pickerColumnHelper.accessor((row) => row.customer?.name ?? "—", {
-      id: "customer",
-      header: "Khách hàng",
-      meta: { headerClassName: "min-w-24" },
+    pickerColumnHelper.accessor((row) => row.customer?.name ?? '—', {
+      id: 'customer',
+      header: 'Khách hàng',
+      meta: { headerClassName: 'min-w-24' },
       cell: ({ getValue }) => (
         <span className="text-xs text-muted-foreground">{getValue()}</span>
       ),
     }),
-  ])
+  ]);
 }
 
 type ItemCellProps = {
-  item: ProductionJobItemPickerRow
-}
+  item: ProductionJobItemPickerRow;
+};
 
 // Thumbnail + code/name, shared by both steps' tables.
 export function ItemCell({ item }: ItemCellProps) {
@@ -112,5 +111,5 @@ export function ItemCell({ item }: ItemCellProps) {
         <p className="truncate text-xs text-muted-foreground">{item.name}</p>
       </div>
     </div>
-  )
+  );
 }

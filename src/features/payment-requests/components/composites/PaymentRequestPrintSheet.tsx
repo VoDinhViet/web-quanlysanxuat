@@ -1,24 +1,23 @@
-import { format, parseISO } from "date-fns"
-
-import { vnZone } from "@/lib/time"
-import { toVietnameseCurrencyWords } from "@/lib/vietnamese-number-words"
-import { formatSignedAmount, vndFormatter } from "@/lib/currency"
-import { cn } from "@/lib/utils"
-import type { PaymentRequestDetail } from "@/lib/types/payment-request.type"
+import { format, parseISO } from 'date-fns';
+import { formatSignedAmount, vndFormatter } from '@/lib/currency';
+import { vnZone } from '@/lib/time';
+import type { PaymentRequestDetail } from '@/lib/types/payment-request.type';
+import { cn } from '@/lib/utils';
+import { toVietnameseCurrencyWords } from '@/lib/vietnamese-number-words';
 
 type PaymentRequestPrintSheetProps = {
-  paymentRequest: PaymentRequestDetail
-  className?: string
-}
+  paymentRequest: PaymentRequestDetail;
+  className?: string;
+};
 
-const numberFmt = new Intl.NumberFormat("vi-VN")
+const numberFmt = new Intl.NumberFormat('vi-VN');
 
 const signatureBoxes = [
-  "Người lập phiếu",
-  "Kế toán",
-  "Trưởng phòng",
-  "Giám đốc",
-]
+  'Người lập phiếu',
+  'Kế toán',
+  'Trưởng phòng',
+  'Giám đốc',
+];
 
 // Chứng từ in — chỉ hiện khi in (`hidden print:block`, xem @media print trong styles.css). Luật
 // trình bày riêng cho khổ A4: đen trắng, viền mảnh, không bo góc, không shadow — không dùng lại
@@ -29,7 +28,7 @@ export function PaymentRequestPrintSheet({
 }: PaymentRequestPrintSheetProps) {
   return (
     <div
-      className={cn("hidden bg-white p-8 text-black print:block", className)}
+      className={cn('hidden bg-white p-8 text-black print:block', className)}
     >
       <div className="flex items-start justify-between border-b-2 border-black pb-3">
         <div>
@@ -43,10 +42,10 @@ export function PaymentRequestPrintSheet({
             Mã YCTT: <span className="font-medium">{paymentRequest.code}</span>
           </p>
           <p>
-            Ngày tạo:{" "}
+            Ngày tạo:{' '}
             {format(
               parseISO(paymentRequest.createdAt, { in: vnZone }),
-              "dd/MM/yyyy"
+              'dd/MM/yyyy',
             )}
           </p>
         </div>
@@ -58,35 +57,35 @@ export function PaymentRequestPrintSheet({
 
       <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-1 text-xs">
         <p>
-          <span className="font-medium">Nhà cung cấp:</span>{" "}
+          <span className="font-medium">Nhà cung cấp:</span>{' '}
           {paymentRequest.supplier.name} ({paymentRequest.supplier.code})
         </p>
         <p>
-          <span className="font-medium">PO liên quan:</span>{" "}
-          {paymentRequest.purchaseOrder.code} —{" "}
+          <span className="font-medium">PO liên quan:</span>{' '}
+          {paymentRequest.purchaseOrder.code} —{' '}
           {format(
             parseISO(paymentRequest.purchaseOrder.orderDate, { in: vnZone }),
-            "dd/MM/yyyy"
+            'dd/MM/yyyy',
           )}
         </p>
         <p className="col-span-2">
-          <span className="font-medium">Địa chỉ:</span>{" "}
+          <span className="font-medium">Địa chỉ:</span>{' '}
           {paymentRequest.supplier.address}
         </p>
         <p>
-          <span className="font-medium">Điện thoại:</span>{" "}
+          <span className="font-medium">Điện thoại:</span>{' '}
           {paymentRequest.supplier.phoneNumber}
         </p>
         <p>
-          <span className="font-medium">Hạn thanh toán:</span>{" "}
+          <span className="font-medium">Hạn thanh toán:</span>{' '}
           {format(
             parseISO(paymentRequest.dueDate, { in: vnZone }),
-            "dd/MM/yyyy"
+            'dd/MM/yyyy',
           )}
         </p>
         {paymentRequest.supplierInvoiceNo ? (
           <p>
-            <span className="font-medium">Số hóa đơn:</span>{" "}
+            <span className="font-medium">Số hóa đơn:</span>{' '}
             {paymentRequest.supplierInvoiceNo}
           </p>
         ) : null}
@@ -99,9 +98,9 @@ export function PaymentRequestPrintSheet({
 
       {(() => {
         const hasQuotation = paymentRequest.items.some((item) =>
-          Boolean(item.quotationUnit?.trim())
-        )
-        const colSpanCount = hasQuotation ? 8 : 6
+          Boolean(item.quotationUnit?.trim()),
+        );
+        const colSpanCount = hasQuotation ? 8 : 6;
 
         return (
           <table className="mt-4 w-full border-collapse text-xs">
@@ -142,7 +141,7 @@ export function PaymentRequestPrintSheet({
             </thead>
             <tbody>
               {paymentRequest.items.map((item, index) => {
-                const quoteUnit = item.quotationUnit || item.unit
+                const quoteUnit = item.quotationUnit || item.unit;
                 return (
                   <tr key={item.id}>
                     <td className="border border-black px-2 py-1 text-center">
@@ -166,10 +165,10 @@ export function PaymentRequestPrintSheet({
                           {item.receivedQuotationQty !== null &&
                           item.receivedQuotationQty !== undefined
                             ? numberFmt.format(item.receivedQuotationQty)
-                            : "—"}
+                            : '—'}
                         </td>
                         <td className="border border-black px-2 py-1 text-center">
-                          {item.quotationUnit || "—"}
+                          {item.quotationUnit || '—'}
                         </td>
                       </>
                     )}
@@ -180,7 +179,7 @@ export function PaymentRequestPrintSheet({
                       {numberFmt.format(item.lineTotal)} đ
                     </td>
                   </tr>
-                )
+                );
               })}
             </tbody>
             <tfoot>
@@ -196,8 +195,8 @@ export function PaymentRequestPrintSheet({
                     </td>
                     <td className="border border-black px-2 py-1 text-right font-medium">
                       {vndFormatter.format(
-                        paymentRequest.purchaseOrderTotalAmount
-                      )}{" "}
+                        paymentRequest.purchaseOrderTotalAmount,
+                      )}{' '}
                       đ
                     </td>
                   </tr>
@@ -210,13 +209,13 @@ export function PaymentRequestPrintSheet({
                         Đã tạm ứng NCC
                         {paymentRequest.advancePaymentNote
                           ? ` (${paymentRequest.advancePaymentNote})`
-                          : ""}
+                          : ''}
                       </td>
                       <td className="border border-black px-2 py-1 text-right">
-                        −{" "}
+                        −{' '}
                         {vndFormatter.format(
-                          paymentRequest.advancePaymentAmount
-                        )}{" "}
+                          paymentRequest.advancePaymentAmount,
+                        )}{' '}
                         đ
                       </td>
                     </tr>
@@ -230,7 +229,7 @@ export function PaymentRequestPrintSheet({
                         Chi phí phát sinh
                         {paymentRequest.extraCostNote
                           ? ` (${paymentRequest.extraCostNote})`
-                          : ""}
+                          : ''}
                       </td>
                       <td className="border border-black px-2 py-1 text-right">
                         {formatSignedAmount(paymentRequest.extraCost)} đ
@@ -264,17 +263,17 @@ export function PaymentRequestPrintSheet({
               )}
             </tfoot>
           </table>
-        )
+        );
       })()}
 
       <p className="mt-3 text-xs">
-        <span className="font-medium">Bằng chữ:</span>{" "}
+        <span className="font-medium">Bằng chữ:</span>{' '}
         {toVietnameseCurrencyWords(paymentRequest.requestedAmount)} chẵn.
       </p>
 
       {(paymentRequest.note ?? paymentRequest.purchaseOrderNote) ? (
         <p className="mt-2 text-xs whitespace-pre-line">
-          <span className="font-medium">Ghi chú:</span>{" "}
+          <span className="font-medium">Ghi chú:</span>{' '}
           {paymentRequest.note ?? paymentRequest.purchaseOrderNote}
         </p>
       ) : null}
@@ -289,5 +288,5 @@ export function PaymentRequestPrintSheet({
         ))}
       </div>
     </div>
-  )
+  );
 }

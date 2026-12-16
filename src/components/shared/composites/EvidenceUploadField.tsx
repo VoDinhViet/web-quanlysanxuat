@@ -1,36 +1,35 @@
-import { useEffect, useRef, useState } from "react"
-import { useDropzone } from "react-dropzone"
-import { Camera, Paperclip } from "lucide-react"
-import type { ChangeEvent } from "react"
-
-import { Button } from "@/components/ui/button"
-import { FileUploadProgress } from "@/components/shared/composites/FileUploadProgress"
+import { Camera, Paperclip } from 'lucide-react';
+import type { ChangeEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useDropzone } from 'react-dropzone';
+import { FileUploadProgress } from '@/components/shared/composites/FileUploadProgress';
 import {
   QcEvidenceThumbnail,
   resolveDropRejectionMessage,
-} from "@/components/shared/composites/QcEvidenceThumbnail"
+} from '@/components/shared/composites/QcEvidenceThumbnail';
+import { Button } from '@/components/ui/button';
+import { useFileUploads } from '@/hooks/use-file-uploads';
+import { usePasteToDropzone } from '@/hooks/use-paste-to-dropzone';
+import type { FileFieldValue } from '@/lib/file-field.schema';
+import type { UploadType } from '@/lib/types/file.type';
 import {
   ACCEPTED_EVIDENCE_TYPES,
   MAX_DOCUMENT_SIZE_BYTES,
   MAX_DOCUMENT_SIZE_MB,
-} from "@/lib/types/file.type"
-import type { UploadType } from "@/lib/types/file.type"
-import { useFileUploads } from "@/hooks/use-file-uploads"
-import { usePasteToDropzone } from "@/hooks/use-paste-to-dropzone"
-import { cn } from "@/lib/utils"
-import type { FileFieldValue } from "@/lib/file-field.schema"
+} from '@/lib/types/file.type';
+import { cn } from '@/lib/utils';
 
 type EvidenceUploadFieldProps = {
-  value: FileFieldValue[]
+  value: FileFieldValue[];
   onChange: (
-    value: FileFieldValue[] | ((prev: FileFieldValue[]) => FileFieldValue[])
-  ) => void
+    value: FileFieldValue[] | ((prev: FileFieldValue[]) => FileFieldValue[]),
+  ) => void;
   // Must map to FileKind.EVIDENCE on the backend (images + documents).
-  uploadType: UploadType
-  disabled?: boolean
+  uploadType: UploadType;
+  disabled?: boolean;
   // Lets the parent block submit/close while a photo is still uploading.
-  onUploadingChange?: (isUploading: boolean) => void
-}
+  onUploadingChange?: (isUploading: boolean) => void;
+};
 
 // Optional evidence attached when a warehouse document is confirmed (supplier return, stock issue):
 // images and documents, same shape as JobOperationReportEvidenceField. "Chụp ảnh" opens the rear
@@ -42,22 +41,22 @@ export function EvidenceUploadField({
   disabled,
   onUploadingChange,
 }: EvidenceUploadFieldProps) {
-  const [clientError, setClientError] = useState<string | null>(null)
-  const cameraInputRef = useRef<HTMLInputElement>(null)
+  const [clientError, setClientError] = useState<string | null>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
   const { uploads, isUploading, upload, retry, cancel } = useFileUploads(
     uploadType,
-    (uploaded) => onChange((prev) => [...prev, ...uploaded])
-  )
+    (uploaded) => onChange((prev) => [...prev, ...uploaded]),
+  );
 
   useEffect(() => {
-    onUploadingChange?.(isUploading)
-    return () => onUploadingChange?.(false)
-  }, [isUploading, onUploadingChange])
+    onUploadingChange?.(isUploading);
+    return () => onUploadingChange?.(false);
+  }, [isUploading, onUploadingChange]);
 
   const uploadFiles = (files: File[]) => {
-    setClientError(null)
-    upload(files)
-  }
+    setClientError(null);
+    upload(files);
+  };
 
   const { getRootProps, getInputProps, isDragActive, rootRef, inputRef } =
     useDropzone({
@@ -68,16 +67,16 @@ export function EvidenceUploadField({
       onDropAccepted: uploadFiles,
       onDropRejected: (rejections) =>
         setClientError(resolveDropRejectionMessage(rejections)),
-    })
+    });
 
   const handleCameraCapture = (event: ChangeEvent<HTMLInputElement>) => {
-    const photos = Array.from(event.target.files ?? [])
+    const photos = Array.from(event.target.files ?? []);
     // Reset so taking the same shot again still fires `change`.
-    event.target.value = ""
-    if (photos.length > 0) uploadFiles(photos)
-  }
+    event.target.value = '';
+    if (photos.length > 0) uploadFiles(photos);
+  };
 
-  usePasteToDropzone({ rootRef, inputRef, disabled })
+  usePasteToDropzone({ rootRef, inputRef, disabled });
 
   return (
     <div className="@container space-y-3">
@@ -110,11 +109,11 @@ export function EvidenceUploadField({
 
       <div
         {...getRootProps({
-          role: "button",
-          "aria-label": "Tải file lên",
+          role: 'button',
+          'aria-label': 'Tải file lên',
           className: cn(
-            "relative w-full outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            disabled && "pointer-events-none opacity-50"
+            'relative w-full outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            disabled && 'pointer-events-none opacity-50',
           ),
         })}
       >
@@ -122,8 +121,8 @@ export function EvidenceUploadField({
 
         <div
           className={cn(
-            "flex min-h-16 w-full items-center gap-3 rounded-lg border-2 border-dashed border-input bg-muted/40 px-4 py-3 transition-colors hover:border-border hover:bg-muted",
-            isDragActive && "border-primary bg-primary/5"
+            'flex min-h-16 w-full items-center gap-3 rounded-lg border-2 border-dashed border-input bg-muted/40 px-4 py-3 transition-colors hover:border-border hover:bg-muted',
+            isDragActive && 'border-primary bg-primary/5',
           )}
         >
           <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
@@ -131,11 +130,11 @@ export function EvidenceUploadField({
           </div>
           <div className="min-w-0 space-y-0.5">
             <p className="text-xs text-muted-foreground">
-              Kéo thả, dán (Ctrl+V) file vào đây hoặc{" "}
+              Kéo thả, dán (Ctrl+V) file vào đây hoặc{' '}
               <span className="font-medium text-primary">chọn file</span>
             </p>
             <p className="text-xs text-muted-foreground">
-              Hỗ trợ: Ảnh, PDF, Word, Excel, PowerPoint, File nén... (tối đa{" "}
+              Hỗ trợ: Ảnh, PDF, Word, Excel, PowerPoint, File nén... (tối đa{' '}
               {MAX_DOCUMENT_SIZE_MB}MB)
             </p>
           </div>
@@ -166,5 +165,5 @@ export function EvidenceUploadField({
         className="grid @2xl:grid-cols-2 @2xl:gap-x-6"
       />
     </div>
-  )
+  );
 }

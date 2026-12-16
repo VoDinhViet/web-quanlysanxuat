@@ -1,39 +1,39 @@
-import { createColumnHelper } from "@tanstack/react-table"
-import { Edit3, Trash2 } from "lucide-react"
+import { createColumnHelper } from '@tanstack/react-table';
+import { Edit3, Trash2 } from 'lucide-react';
 
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { getRowErrors } from "@/features/supplies/constants/import-supply-rows"
-import type { appTableFeatures } from "@/lib/table-features"
-import { supplyImportFields } from "@/lib/types/supply.type"
-import type { SupplyImportPreviewRow } from "@/lib/types/supply.type"
+} from '@/components/ui/tooltip';
+import { getRowErrors } from '@/features/supplies/constants/import-supply-rows';
+import type { appTableFeatures } from '@/lib/table-features';
+import type { SupplyImportPreviewRow } from '@/lib/types/supply.type';
+import { supplyImportFields } from '@/lib/types/supply.type';
 
 type ImportColumnHandlers = {
-  onEdit: (rowNumber: number) => void
-  onDelete: (rowNumber: number) => void
-}
+  onEdit: (rowNumber: number) => void;
+  onDelete: (rowNumber: number) => void;
+};
 
 const rowColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   SupplyImportPreviewRow
->()
+>();
 
 function formatMissing(value: string) {
-  return value || <span className="text-destructive">Chưa nhập</span>
+  return value || <span className="text-destructive">Chưa nhập</span>;
 }
 
 function describeRowErrors(row: SupplyImportPreviewRow): string[] {
-  const errors = getRowErrors(row)
+  const errors = getRowErrors(row);
 
   return supplyImportFields.flatMap((field) => {
-    const message = errors[field.key]
-    return message ? [`${field.label}: ${message}`] : []
-  })
+    const message = errors[field.key];
+    return message ? [`${field.label}: ${message}`] : [];
+  });
 }
 
 export function buildImportSupplyColumns({
@@ -41,23 +41,23 @@ export function buildImportSupplyColumns({
   onDelete,
 }: ImportColumnHandlers) {
   return rowColumnHelper.columns([
-    rowColumnHelper.accessor("rowNumber", {
-      header: "Dòng",
+    rowColumnHelper.accessor('rowNumber', {
+      header: 'Dòng',
       meta: {
-        headerClassName: "w-16 text-center",
-        cellClassName: "text-center text-muted-foreground",
+        headerClassName: 'w-16 text-center',
+        cellClassName: 'text-center text-muted-foreground',
       },
     }),
     rowColumnHelper.accessor((row) => row.values.code, {
-      id: "code",
-      header: "Mã vật tư",
-      meta: { headerClassName: "min-w-28" },
+      id: 'code',
+      header: 'Mã vật tư',
+      meta: { headerClassName: 'min-w-28' },
       cell: ({ getValue }) => formatMissing(getValue()),
     }),
     rowColumnHelper.accessor((row) => row.values.name, {
-      id: "name",
-      header: "Tên vật tư",
-      meta: { headerClassName: "min-w-52", cellClassName: "font-normal" },
+      id: 'name',
+      header: 'Tên vật tư',
+      meta: { headerClassName: 'min-w-52', cellClassName: 'font-normal' },
       cell: ({ getValue }) => (
         <span className="block max-w-72 truncate text-xs font-medium text-foreground">
           {formatMissing(getValue())}
@@ -65,44 +65,44 @@ export function buildImportSupplyColumns({
       ),
     }),
     rowColumnHelper.accessor((row) => row.values.unitCode, {
-      id: "unitCode",
-      header: "Đơn vị tính",
-      meta: { headerClassName: "min-w-24" },
+      id: 'unitCode',
+      header: 'Đơn vị tính',
+      meta: { headerClassName: 'min-w-24' },
       cell: ({ getValue }) => formatMissing(getValue()),
     }),
     rowColumnHelper.display({
-      id: "extra",
-      header: "Thông tin thêm",
-      meta: { headerClassName: "min-w-52" },
+      id: 'extra',
+      header: 'Thông tin thêm',
+      meta: { headerClassName: 'min-w-52' },
       cell: ({ row }) => {
-        const { supplyGrade, dimensions, origin } = row.original.values
+        const { supplyGrade, dimensions, origin } = row.original.values;
         const summary = [supplyGrade, dimensions, origin]
           .filter(Boolean)
-          .join(" · ")
+          .join(' · ');
 
         return (
           <span className="block max-w-64 truncate text-muted-foreground">
-            {summary || "—"}
+            {summary || '—'}
           </span>
-        )
+        );
       },
     }),
     rowColumnHelper.display({
-      id: "status",
-      header: "Trạng thái",
+      id: 'status',
+      header: 'Trạng thái',
       meta: {
-        headerClassName: "min-w-28 text-center",
-        cellClassName: "text-center",
+        headerClassName: 'min-w-28 text-center',
+        cellClassName: 'text-center',
       },
       cell: ({ row }) => {
-        const messages = describeRowErrors(row.original)
+        const messages = describeRowErrors(row.original);
 
         if (messages.length === 0) {
           return (
             <Badge variant="outline" className="bg-success/15 text-success">
               Hợp lệ
             </Badge>
-          )
+          );
         }
 
         return (
@@ -125,18 +125,18 @@ export function buildImportSupplyColumns({
               </ul>
             </TooltipContent>
           </Tooltip>
-        )
+        );
       },
     }),
     rowColumnHelper.display({
-      id: "actions",
-      header: "Thao tác",
+      id: 'actions',
+      header: 'Thao tác',
       meta: {
-        headerClassName: "min-w-28 text-center",
-        cellClassName: "font-normal",
+        headerClassName: 'min-w-28 text-center',
+        cellClassName: 'font-normal',
       },
       cell: ({ row }) => {
-        const { rowNumber } = row.original
+        const { rowNumber } = row.original;
 
         return (
           <div className="flex items-center justify-center gap-1.5">
@@ -175,8 +175,8 @@ export function buildImportSupplyColumns({
               <TooltipContent>Xóa dòng</TooltipContent>
             </Tooltip>
           </div>
-        )
+        );
       },
     }),
-  ])
+  ]);
 }

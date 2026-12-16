@@ -1,14 +1,14 @@
-import { LinkButton, Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+import { Button, LinkButton } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 type NcrCreateSummaryCardProps = {
-  typeLabel: string
-  itemLabel: string | undefined
-  orderCode: string | undefined
-  customerName: string | undefined
-  ngQtyLabel: string | undefined
-  isPending: boolean
-}
+  typeLabel: string;
+  itemLabel: string | undefined;
+  orderCode: string | undefined;
+  customerName: string | undefined;
+  ngQtyLabel: string | undefined;
+  isPending: boolean;
+};
 
 // Read-only recap of what will be created, with the page's two actions — sticks to the top
 // of the right column on wide screens.
@@ -43,17 +43,17 @@ export function NcrCreateSummaryCard({
           Hủy
         </LinkButton>
         <Button type="submit" disabled={isPending}>
-          {isPending ? "Đang tạo..." : "Tạo NCR"}
+          {isPending ? 'Đang tạo...' : 'Tạo NCR'}
         </Button>
       </div>
     </section>
-  )
+  );
 }
 
 type SummaryRowProps = {
-  label: string
-  value: string | undefined
-}
+  label: string;
+  value: string | undefined;
+};
 
 function SummaryRow({ label, value }: SummaryRowProps) {
   return (
@@ -61,12 +61,12 @@ function SummaryRow({ label, value }: SummaryRowProps) {
       <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
       <dd
         className={cn(
-          "text-sm",
-          value ? "font-medium text-foreground" : "text-muted-foreground"
+          'text-sm',
+          value ? 'font-medium text-foreground' : 'text-muted-foreground',
         )}
       >
-        {value ?? "Chưa chọn"}
+        {value ?? 'Chưa chọn'}
       </dd>
     </div>
-  )
+  );
 }

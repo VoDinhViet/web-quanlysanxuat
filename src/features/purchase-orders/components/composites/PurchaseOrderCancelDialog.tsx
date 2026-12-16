@@ -1,8 +1,4 @@
-import { revalidateLogic } from "@tanstack/react-form"
-import { Link } from "@tanstack/react-router"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
+import type { IconProps } from '@solar-icons/react';
 import {
   ArrowRight,
   CheckCircle,
@@ -10,12 +6,15 @@ import {
   DocumentText,
   Lock,
   PenNewSquare,
-} from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType, ReactElement } from "react"
-
-import { Button } from "@/components/ui/button"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+} from '@solar-icons/react';
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { Link } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { cn } from 'cn';
+import type { ComponentType, ReactElement } from 'react';
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -24,21 +23,21 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { cancelPurchaseOrder } from "@/features/purchase-orders/api/server-functions/cancel-purchase-order.api"
-import { cancelPurchaseOrderSchema } from "@/features/purchase-orders/schemas/cancel-purchase-order.schema"
-import { useAppForm } from "@/hooks/use-app-form"
-import { cn } from "cn"
+} from '@/components/ui/dialog';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { cancelPurchaseOrder } from '@/features/purchase-orders/api/server-functions/cancel-purchase-order.api';
+import { cancelPurchaseOrderSchema } from '@/features/purchase-orders/schemas/cancel-purchase-order.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 import {
   PurchaseQuotationStatus,
   purchaseQuotationStatusLabels,
-} from "@/lib/types/purchase-quotation.type"
-import type { PurchaseOrderDetail } from "@/lib/types/purchase-order.type"
+} from '@/lib/types/purchase-quotation.type';
 
 type PurchaseOrderCancelDialogProps = {
-  purchaseOrder: PurchaseOrderDetail
-  trigger: ReactElement
-}
+  purchaseOrder: PurchaseOrderDetail;
+  trigger: ReactElement;
+};
 
 // PENDING_CONFIRMATION/ORDERED → CANCELLED (terminal), reason required — mirrors
 // RejectQuotationDialog.tsx. A Dialog (not AlertDialog) because it needs a text field. When the PO
@@ -48,7 +47,7 @@ export function PurchaseOrderCancelDialog({
   purchaseOrder,
   trigger,
 }: PurchaseOrderCancelDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -62,26 +61,26 @@ export function PurchaseOrderCancelDialog({
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 type PurchaseOrderCancelFormProps = {
-  purchaseOrder: PurchaseOrderDetail
-  onClose: () => void
-}
+  purchaseOrder: PurchaseOrderDetail;
+  onClose: () => void;
+};
 
 function PurchaseOrderCancelForm({
   purchaseOrder,
   onClose,
 }: PurchaseOrderCancelFormProps) {
-  const queryClient = useQueryClient()
-  const cancelPurchaseOrderFn = useServerFn(cancelPurchaseOrder)
+  const queryClient = useQueryClient();
+  const cancelPurchaseOrderFn = useServerFn(cancelPurchaseOrder);
 
-  const quotation = purchaseOrder.quotation
+  const quotation = purchaseOrder.quotation;
   const showQuotationChoice =
     !!quotation &&
-    purchaseOrder.quotationStatus === PurchaseQuotationStatus.APPROVED
-  const [reopenQuotation, setReopenQuotation] = useState(false)
+    purchaseOrder.quotationStatus === PurchaseQuotationStatus.APPROVED;
+  const [reopenQuotation, setReopenQuotation] = useState(false);
 
   const mutation = useMutation({
     mutationFn: (reason: string) =>
@@ -93,36 +92,36 @@ function PurchaseOrderCancelForm({
         },
       }),
     onSuccess: async () => {
-      onClose()
+      onClose();
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["purchase-orders"] }),
-        queryClient.invalidateQueries({ queryKey: ["purchase-quotations"] }),
-        queryClient.invalidateQueries({ queryKey: ["purchase-requests"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
-        queryClient.invalidateQueries({ queryKey: ["purchase-ledger"] }),
-        queryClient.invalidateQueries({ queryKey: ["payment-requests"] }),
-        queryClient.invalidateQueries({ queryKey: ["inventory-receipts"] }),
-      ])
+        queryClient.invalidateQueries({ queryKey: ['purchase-orders'] }),
+        queryClient.invalidateQueries({ queryKey: ['purchase-quotations'] }),
+        queryClient.invalidateQueries({ queryKey: ['purchase-requests'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
+        queryClient.invalidateQueries({ queryKey: ['purchase-ledger'] }),
+        queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
+        queryClient.invalidateQueries({ queryKey: ['inventory-receipts'] }),
+      ]);
     },
-  })
+  });
 
   const form = useAppForm({
-    defaultValues: { reason: "" },
+    defaultValues: { reason: '' },
     validationLogic: revalidateLogic(),
     validators: {
       onDynamic: cancelPurchaseOrderSchema.pick({ reason: true }),
     },
     onSubmit: ({ value }) =>
       mutation.mutateAsync(value.reason).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
@@ -136,7 +135,7 @@ function PurchaseOrderCancelForm({
           Đơn đặt hàng NCC sẽ chuyển sang trạng thái "Đã hủy" và không thể khôi
           phục.
           {purchaseOrder.canClose || purchaseOrder.closeBlockedBy.length > 0
-            ? " Muốn dừng phần hàng chưa về nhưng giữ phần đã nhập? Hãy dùng Đóng sớm PO."
+            ? ' Muốn dừng phần hàng chưa về nhưng giữ phần đã nhập? Hãy dùng Đóng sớm PO.'
             : null}
         </DialogDescription>
       </DialogHeader>
@@ -144,12 +143,12 @@ function PurchaseOrderCancelForm({
       {showQuotationChoice ? (
         <div className="flex flex-col gap-2">
           <p className="text-sm font-medium">
-            Xử lý báo giá <span className="font-mono">{quotation.code}</span>{" "}
+            Xử lý báo giá <span className="font-mono">{quotation.code}</span>{' '}
             sau khi huỷ
           </p>
           <RadioGroup
-            value={reopenQuotation ? "reopen" : "keep"}
-            onValueChange={(value) => setReopenQuotation(value === "reopen")}
+            value={reopenQuotation ? 'reopen' : 'keep'}
+            onValueChange={(value) => setReopenQuotation(value === 'reopen')}
             className="gap-2"
           >
             <QuotationChoice
@@ -162,18 +161,18 @@ function PurchaseOrderCancelForm({
               description="Các đơn chờ xác nhận khác của báo giá này sẽ bị xoá và tự tạo lại khi duyệt lại."
               flow={[
                 {
-                  label: "Đơn đặt hàng NCC: Đã hủy",
-                  tone: "destructive",
+                  label: 'Đơn đặt hàng NCC: Đã hủy',
+                  tone: 'destructive',
                   icon: CloseCircle,
                 },
                 {
                   label: `${quotation.code}: ${purchaseQuotationStatusLabels[PurchaseQuotationStatus.DRAFT]}`,
-                  tone: "warning",
+                  tone: 'warning',
                   icon: DocumentText,
                 },
                 {
-                  label: "Sửa giá → duyệt lại → đặt lại",
-                  tone: "success",
+                  label: 'Sửa giá → duyệt lại → đặt lại',
+                  tone: 'success',
                   icon: CheckCircle,
                 },
               ]}
@@ -187,13 +186,13 @@ function PurchaseOrderCancelForm({
               description="Nếu đây là đơn cuối cùng của báo giá, báo giá cũng được huỷ để dòng đề xuất quay về Chờ mua."
               flow={[
                 {
-                  label: "Đơn đặt hàng NCC: Đã hủy",
-                  tone: "destructive",
+                  label: 'Đơn đặt hàng NCC: Đã hủy',
+                  tone: 'destructive',
                   icon: CloseCircle,
                 },
                 {
                   label: `${quotation.code}: ${purchaseQuotationStatusLabels[PurchaseQuotationStatus.CANCELLED]} (nếu hết đơn)`,
-                  tone: "destructive",
+                  tone: 'destructive',
                   icon: CloseCircle,
                 },
               ]}
@@ -201,10 +200,10 @@ function PurchaseOrderCancelForm({
           </RadioGroup>
           {purchaseOrder.reopenBlockedBy.length > 0 ? (
             <p className="text-xs text-muted-foreground">
-              Chưa thể mở lại báo giá vì còn đơn đã đặt hàng:{" "}
+              Chưa thể mở lại báo giá vì còn đơn đã đặt hàng:{' '}
               {purchaseOrder.reopenBlockedBy.map((blocker, index) => (
                 <span key={blocker.id}>
-                  {index > 0 ? ", " : null}
+                  {index > 0 ? ', ' : null}
                   <Link
                     to="/manage/purchase-orders/$purchaseOrderId"
                     params={{ purchaseOrderId: blocker.id }}
@@ -248,38 +247,38 @@ function PurchaseOrderCancelForm({
           variant="destructive"
           disabled={mutation.isPending}
         >
-          {mutation.isPending ? "Đang xử lý..." : "Huỷ đơn"}
+          {mutation.isPending ? 'Đang xử lý...' : 'Huỷ đơn'}
         </Button>
       </DialogFooter>
     </form>
-  )
+  );
 }
 
-type ChoiceTone = "info" | "warning" | "success" | "destructive"
+type ChoiceTone = 'info' | 'warning' | 'success' | 'destructive';
 
 type FlowStep = {
-  label: string
-  tone: ChoiceTone
-  icon: ComponentType<IconProps>
-}
+  label: string;
+  tone: ChoiceTone;
+  icon: ComponentType<IconProps>;
+};
 
 type QuotationChoiceProps = {
-  value: string
-  checked: boolean
-  disabled?: boolean
-  icon: ComponentType<IconProps>
-  tone: ChoiceTone
-  title: string
-  description: string
-  flow: FlowStep[]
-}
+  value: string;
+  checked: boolean;
+  disabled?: boolean;
+  icon: ComponentType<IconProps>;
+  tone: ChoiceTone;
+  title: string;
+  description: string;
+  flow: FlowStep[];
+};
 
 const toneStyles: Record<ChoiceTone, string> = {
-  info: "bg-info/10 text-info",
-  warning: "bg-warning/15 text-warning",
-  success: "bg-success/10 text-success",
-  destructive: "bg-destructive/10 text-destructive",
-}
+  info: 'bg-info/10 text-info',
+  warning: 'bg-warning/15 text-warning',
+  success: 'bg-success/10 text-success',
+  destructive: 'bg-destructive/10 text-destructive',
+};
 
 function QuotationChoice({
   value,
@@ -294,15 +293,15 @@ function QuotationChoice({
   return (
     <label
       className={cn(
-        "flex items-start gap-3 rounded-lg border p-3 text-left transition-colors",
-        checked ? "border-primary bg-primary/5" : "hover:bg-muted/40",
-        disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"
+        'flex items-start gap-3 rounded-lg border p-3 text-left transition-colors',
+        checked ? 'border-primary bg-primary/5' : 'hover:bg-muted/40',
+        disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
       )}
     >
       <span
         className={cn(
-          "flex size-9 shrink-0 items-center justify-center rounded-md",
-          toneStyles[tone]
+          'flex size-9 shrink-0 items-center justify-center rounded-md',
+          toneStyles[tone],
         )}
       >
         <Icon weight="Bold" className="size-5" />
@@ -320,8 +319,8 @@ function QuotationChoice({
               )}
               <span
                 className={cn(
-                  "flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium",
-                  toneStyles[step.tone]
+                  'flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium',
+                  toneStyles[step.tone],
                 )}
               >
                 <step.icon weight="Bold" className="size-3" />
@@ -333,5 +332,5 @@ function QuotationChoice({
       </span>
       <RadioGroupItem value={value} disabled={disabled} className="mt-0.5" />
     </label>
-  )
+  );
 }

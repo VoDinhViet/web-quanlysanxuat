@@ -1,57 +1,56 @@
-import { useState } from "react"
-import type { ReactNode } from "react"
-import { useDebounceCallback } from "usehooks-ts"
-import { RotateCw, Search } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { RotateCw, Search } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { useState } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
+import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
+} from '@/components/ui/select';
+import type { InventoryReceiptsSearchSchema } from '@/features/inventory-receipts/schemas/inventory-receipts-search.schema';
 import type {
   InventoryReceiptStatus,
   InventoryReceiptType,
-} from "@/lib/types/inventory-receipt.type"
+} from '@/lib/types/inventory-receipt.type';
 import {
   inventoryReceiptStatusLabels,
   inventoryReceiptTypeLabels,
-} from "@/lib/types/inventory-receipt.type"
-import type { InventoryReceiptsSearchSchema } from "@/features/inventory-receipts/schemas/inventory-receipts-search.schema"
-import { buildOptionsFromLabels } from "@/lib/utils"
+} from '@/lib/types/inventory-receipt.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
 const receiptTypeOptions = [
-  { value: "all", label: "Tất cả" },
+  { value: 'all', label: 'Tất cả' },
   ...buildOptionsFromLabels(inventoryReceiptTypeLabels),
-]
+];
 
 const statusOptions = [
-  { value: "all", label: "Tất cả" },
+  { value: 'all', label: 'Tất cả' },
   ...buildOptionsFromLabels(inventoryReceiptStatusLabels),
-]
+];
 
 type InventoryReceiptsFilters = Pick<
   InventoryReceiptsSearchSchema,
-  "q" | "receiptType" | "status" | "startDate" | "endDate"
->
+  'q' | 'receiptType' | 'status' | 'startDate' | 'endDate'
+>;
 
 type InventoryReceiptsTableFilterProps = {
-  search: InventoryReceiptsFilters
+  search: InventoryReceiptsFilters;
   // The page owns the route, so it applies the patch to its own search params (and resets `page`).
   onSearchChange: (
     patch: Partial<InventoryReceiptsFilters>,
-    replace?: boolean
-  ) => void
+    replace?: boolean,
+  ) => void;
   // The "create receipt" link differs per page (material vs finished goods), so each page passes its own.
-  createAction: ReactNode
+  createAction: ReactNode;
   // Chỉ danh sách vật tư có nút xuất Excel; trang thành phẩm không truyền.
-  exportAction?: ReactNode
-}
+  exportAction?: ReactNode;
+};
 
 export function InventoryReceiptsTableFilter({
   search,
@@ -59,44 +58,44 @@ export function InventoryReceiptsTableFilter({
   createAction,
   exportAction,
 }: InventoryReceiptsTableFilterProps) {
-  const [q, setQ] = useState(search.q ?? "")
+  const [q, setQ] = useState(search.q ?? '');
 
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
-    onSearchChange({ q: trimmed.length > 0 ? trimmed : undefined }, true)
-  }, 300)
+    const trimmed = term.trim();
+    onSearchChange({ q: trimmed.length > 0 ? trimmed : undefined }, true);
+  }, 300);
 
   const handleReceiptTypeChange = (value: string) => {
     onSearchChange({
       receiptType:
-        value === "all" ? undefined : (value as InventoryReceiptType),
-    })
-  }
+        value === 'all' ? undefined : (value as InventoryReceiptType),
+    });
+  };
 
   const handleStatusChange = (value: string) => {
     onSearchChange({
-      status: value === "all" ? undefined : (value as InventoryReceiptStatus),
-    })
-  }
+      status: value === 'all' ? undefined : (value as InventoryReceiptStatus),
+    });
+  };
 
   const handleDateRangeChange = (
     startDate: string | undefined,
-    endDate: string | undefined
+    endDate: string | undefined,
   ) => {
-    onSearchChange({ startDate, endDate })
-  }
+    onSearchChange({ startDate, endDate });
+  };
 
   const resetFilters = () => {
-    handleSearch.cancel()
-    setQ("")
+    handleSearch.cancel();
+    setQ('');
     onSearchChange({
       q: undefined,
       receiptType: undefined,
       status: undefined,
       startDate: undefined,
       endDate: undefined,
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-col gap-5 bg-card px-4 py-4 lg:px-5">
@@ -118,8 +117,8 @@ export function InventoryReceiptsTableFilter({
                 placeholder="Mã phiếu, mã/tên vật tư..."
                 value={q}
                 onChange={(event) => {
-                  setQ(event.target.value)
-                  handleSearch(event.target.value)
+                  setQ(event.target.value);
+                  handleSearch(event.target.value);
                 }}
               />
               <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -136,7 +135,7 @@ export function InventoryReceiptsTableFilter({
             </Label>
             <Select
               items={receiptTypeOptions}
-              value={search.receiptType ?? "all"}
+              value={search.receiptType ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleReceiptTypeChange(value)
               }
@@ -164,7 +163,7 @@ export function InventoryReceiptsTableFilter({
             </Label>
             <Select
               items={statusOptions}
-              value={search.status ?? "all"}
+              value={search.status ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleStatusChange(value)
               }
@@ -216,5 +215,5 @@ export function InventoryReceiptsTableFilter({
         </div>
       </div>
     </div>
-  )
+  );
 }

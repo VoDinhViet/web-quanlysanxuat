@@ -1,30 +1,29 @@
-import { createColumnHelper } from "@tanstack/react-table"
-import type { appTableFeatures } from "@/lib/table-features"
-import { CheckCircle } from "@solar-icons/react"
-import { IconClock, IconFileDescription } from "@tabler/icons-react"
-import { format, parseISO } from "date-fns"
-
-import { Badge } from "@/components/ui/badge"
-import { RadioGroupItem } from "@/components/ui/radio-group"
-import { QuotationSupplierAttachmentCell } from "@/features/purchase-quotations/components/primitives/QuotationSupplierAttachmentCell"
-import { vnZone } from "@/lib/time"
-import type { PurchaseQuotationItemSupplierDetail } from "@/lib/types/purchase-quotation.type"
+import { CheckCircle } from '@solar-icons/react';
+import { IconClock, IconFileDescription } from '@tabler/icons-react';
+import { createColumnHelper } from '@tanstack/react-table';
+import { format, parseISO } from 'date-fns';
+import { Badge } from '@/components/ui/badge';
+import { RadioGroupItem } from '@/components/ui/radio-group';
+import { QuotationSupplierAttachmentCell } from '@/features/purchase-quotations/components/primitives/QuotationSupplierAttachmentCell';
+import type { appTableFeatures } from '@/lib/table-features';
+import { vnZone } from '@/lib/time';
+import type { PurchaseQuotationItemSupplierDetail } from '@/lib/types/purchase-quotation.type';
 
 const purchaseQuotationSupplierColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   PurchaseQuotationItemSupplierDetail
->()
+>();
 
-const priceFormatter = new Intl.NumberFormat("vi-VN")
+const priceFormatter = new Intl.NumberFormat('vi-VN');
 
 type BuildPurchaseQuotationSupplierCompareColumnsArgs = {
-  selectable: boolean
-  isApproved: boolean
-  itemQuantity?: number
-  itemUnit?: string
-  minPrice?: number
-  minLeadTime?: number
-}
+  selectable: boolean;
+  isApproved: boolean;
+  itemQuantity?: number;
+  itemUnit?: string;
+  minPrice?: number;
+  minLeadTime?: number;
+};
 
 export function buildPurchaseQuotationSupplierCompareColumns({
   selectable,
@@ -37,14 +36,14 @@ export function buildPurchaseQuotationSupplierCompareColumns({
   return purchaseQuotationSupplierColumnHelper.columns([
     // Cột 1: Chọn trúng thầu (khi duyệt) hoặc Badge Trúng thầu (khi đã duyệt)
     purchaseQuotationSupplierColumnHelper.display({
-      id: "select",
-      header: "Trúng thầu",
+      id: 'select',
+      header: 'Trúng thầu',
       meta: {
-        headerClassName: "w-28 text-center text-xs",
-        cellClassName: "text-center",
+        headerClassName: 'w-28 text-center text-xs',
+        cellClassName: 'text-center',
       },
       cell: ({ row }) => {
-        const supplier = row.original
+        const supplier = row.original;
 
         if (selectable) {
           return (
@@ -54,7 +53,7 @@ export function buildPurchaseQuotationSupplierCompareColumns({
                 aria-label={`Chọn ${supplier.supplier.name} thắng thầu`}
               />
             </div>
-          )
+          );
         }
 
         if (isApproved && supplier.selectedAt !== null) {
@@ -67,28 +66,28 @@ export function buildPurchaseQuotationSupplierCompareColumns({
               <CheckCircle className="size-3.5" />
               Trúng thầu
             </Badge>
-          )
+          );
         }
 
-        return <span className="text-xs text-muted-foreground">—</span>
+        return <span className="text-xs text-muted-foreground">—</span>;
       },
     }),
 
     // Cột 2: Nhà cung cấp & Lịch sử mua gần nhất (2 tầng thông tin)
     purchaseQuotationSupplierColumnHelper.accessor((row) => row.supplier.name, {
-      id: "supplierName",
-      header: "Nhà cung cấp & Lịch sử",
+      id: 'supplierName',
+      header: 'Nhà cung cấp & Lịch sử',
       meta: {
-        headerClassName: "text-xs min-w-[220px]",
-        cellClassName: "py-2.5",
+        headerClassName: 'text-xs min-w-[220px]',
+        cellClassName: 'py-2.5',
       },
       cell: ({ row }) => {
-        const supplier = row.original
-        const lastPurchase = supplier.lastPurchase
+        const supplier = row.original;
+        const lastPurchase = supplier.lastPurchase;
         const isLowestPrice =
           minPrice !== undefined &&
           supplier.unitPrice !== null &&
-          supplier.unitPrice === minPrice
+          supplier.unitPrice === minPrice;
 
         return (
           <div className="space-y-0.5">
@@ -117,11 +116,11 @@ export function buildPurchaseQuotationSupplierCompareColumns({
                     {priceFormatter.format(lastPurchase.unitPrice)} ₫
                   </span>
                   <span>
-                    {" "}
+                    {' '}
                     (
                     {format(
                       parseISO(lastPurchase.orderDate, { in: vnZone }),
-                      "dd/MM/yyyy"
+                      'dd/MM/yyyy',
                     )}
                     )
                   </span>
@@ -133,26 +132,26 @@ export function buildPurchaseQuotationSupplierCompareColumns({
               )}
             </p>
           </div>
-        )
+        );
       },
     }),
 
     // Cột 3: Đơn giá & Đơn vị báo giá (chỉ rõ ĐVT của NCC hay ĐVT gốc)
     purchaseQuotationSupplierColumnHelper.display({
-      id: "unitPriceAndSpec",
-      header: "Đơn giá & Quy cách",
+      id: 'unitPriceAndSpec',
+      header: 'Đơn giá & Quy cách',
       meta: {
-        headerClassName: "w-48 text-xs text-right",
-        cellClassName: "text-right py-2.5",
+        headerClassName: 'w-48 text-xs text-right',
+        cellClassName: 'text-right py-2.5',
       },
       cell: ({ row }) => {
-        const supplier = row.original
-        const unitPrice = supplier.unitPrice
+        const supplier = row.original;
+        const unitPrice = supplier.unitPrice;
         const isSupplierUnit =
           Boolean(supplier.quotationUnit?.trim()) &&
           supplier.quotationUnit?.trim().toLowerCase() !==
-            itemUnit?.trim().toLowerCase()
-        const quoteUnit = supplier.quotationUnit || itemUnit || ""
+            itemUnit?.trim().toLowerCase();
+        const quoteUnit = supplier.quotationUnit || itemUnit || '';
 
         return (
           <div className="space-y-0.5">
@@ -166,7 +165,7 @@ export function buildPurchaseQuotationSupplierCompareColumns({
                   </span>
                 </>
               ) : (
-                "—"
+                '—'
               )}
             </p>
 
@@ -176,44 +175,44 @@ export function buildPurchaseQuotationSupplierCompareColumns({
                 <span className="inline-flex items-center gap-1 font-medium text-amber-600 dark:text-amber-400">
                   <span>Theo ĐVT NCC:</span>
                   <strong>
-                    {supplier.quotationQuantity?.toLocaleString("vi-VN")}{" "}
+                    {supplier.quotationQuantity?.toLocaleString('vi-VN')}{' '}
                     {supplier.quotationUnit}
                   </strong>
                 </span>
               ) : (
                 <span className="text-muted-foreground">
-                  Theo ĐVT gốc: {itemQuantity?.toLocaleString("vi-VN")}{" "}
+                  Theo ĐVT gốc: {itemQuantity?.toLocaleString('vi-VN')}{' '}
                   {itemUnit}
                 </span>
               )}
             </p>
           </div>
-        )
+        );
       },
     }),
 
     // Cột 4: Thành tiền quy đổi & Diễn giải cơ sở quy đổi
     purchaseQuotationSupplierColumnHelper.display({
-      id: "totalAmount",
-      header: "Thành tiền quy đổi",
+      id: 'totalAmount',
+      header: 'Thành tiền quy đổi',
       meta: {
-        headerClassName: "w-52 text-xs text-right",
-        cellClassName: "text-right py-2.5",
+        headerClassName: 'w-52 text-xs text-right',
+        cellClassName: 'text-right py-2.5',
       },
       cell: ({ row }) => {
-        const supplier = row.original
+        const supplier = row.original;
         if (supplier.unitPrice === null) {
-          return <span className="text-xs text-muted-foreground">—</span>
+          return <span className="text-xs text-muted-foreground">—</span>;
         }
 
         const isSupplierUnit =
           Boolean(supplier.quotationUnit?.trim()) &&
           supplier.quotationUnit?.trim().toLowerCase() !==
-            itemUnit?.trim().toLowerCase()
+            itemUnit?.trim().toLowerCase();
 
-        const effectiveQty = supplier.quotationQuantity ?? itemQuantity ?? 0
-        const total = supplier.unitPrice * effectiveQty
-        const quoteUnit = supplier.quotationUnit || itemUnit || ""
+        const effectiveQty = supplier.quotationQuantity ?? itemQuantity ?? 0;
+        const total = supplier.unitPrice * effectiveQty;
+        const quoteUnit = supplier.quotationUnit || itemUnit || '';
 
         return (
           <div className="space-y-0.5">
@@ -226,44 +225,44 @@ export function buildPurchaseQuotationSupplierCompareColumns({
             {isSupplierUnit ? (
               <div className="space-y-0.2 text-[10.5px] tabular-nums">
                 <p className="text-muted-foreground">
-                  = {priceFormatter.format(supplier.unitPrice)} ×{" "}
-                  {effectiveQty.toLocaleString("vi-VN")} {quoteUnit}
+                  = {priceFormatter.format(supplier.unitPrice)} ×{' '}
+                  {effectiveQty.toLocaleString('vi-VN')} {quoteUnit}
                 </p>
                 <p className="font-medium text-amber-600 dark:text-amber-400">
-                  (Quy đổi cho {itemQuantity?.toLocaleString("vi-VN")}{" "}
+                  (Quy đổi cho {itemQuantity?.toLocaleString('vi-VN')}{' '}
                   {itemUnit} gốc)
                 </p>
               </div>
             ) : (
               <div className="text-[10.5px] tabular-nums">
                 <p className="text-muted-foreground">
-                  = {priceFormatter.format(supplier.unitPrice)} ×{" "}
-                  {effectiveQty.toLocaleString("vi-VN")} {itemUnit}
+                  = {priceFormatter.format(supplier.unitPrice)} ×{' '}
+                  {effectiveQty.toLocaleString('vi-VN')} {itemUnit}
                 </p>
                 <p className="text-muted-foreground/75">(Dựa trên ĐVT gốc)</p>
               </div>
             )}
           </div>
-        )
+        );
       },
     }),
 
     // Cột 5: Tiến độ (isShortestLeadTime), Tệp & Ghi chú (2 tầng thông tin)
     purchaseQuotationSupplierColumnHelper.display({
-      id: "leadTimeAndNotes",
-      header: "Tiến độ & Ghi chú",
+      id: 'leadTimeAndNotes',
+      header: 'Tiến độ & Ghi chú',
       meta: {
-        headerClassName: "w-52 text-xs text-left",
-        cellClassName: "py-2.5",
+        headerClassName: 'w-52 text-xs text-left',
+        cellClassName: 'py-2.5',
       },
       cell: ({ row }) => {
-        const supplier = row.original
-        const leadTime = supplier.leadTimeDays
-        const hasNote = Boolean(supplier.note?.trim())
+        const supplier = row.original;
+        const leadTime = supplier.leadTimeDays;
+        const hasNote = Boolean(supplier.note?.trim());
         const isShortestLeadTime =
           minLeadTime !== undefined &&
           leadTime !== null &&
-          leadTime === minLeadTime
+          leadTime === minLeadTime;
 
         return (
           <div className="space-y-1">
@@ -273,7 +272,7 @@ export function buildPurchaseQuotationSupplierCompareColumns({
               <span className="font-medium tabular-nums">
                 {leadTime !== null
                   ? `Giao: ${leadTime} ngày`
-                  : "Chưa rõ tiến độ"}
+                  : 'Chưa rõ tiến độ'}
               </span>
               {isShortestLeadTime && (
                 <Badge
@@ -305,8 +304,8 @@ export function buildPurchaseQuotationSupplierCompareColumns({
               )}
             </div>
           </div>
-        )
+        );
       },
     }),
-  ])
+  ]);
 }

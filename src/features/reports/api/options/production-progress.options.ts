@@ -1,16 +1,16 @@
-import { queryOptions } from "@tanstack/react-query"
+import { queryOptions } from '@tanstack/react-query';
 
-import { getProductionProgress } from "@/features/reports/api/server-functions/get-production-progress.api"
+import { getProductionProgress } from '@/features/reports/api/server-functions/get-production-progress.api';
 
 export type ProductionProgressParams = {
-  startDate?: string
-  endDate?: string
-}
+  startDate?: string;
+  endDate?: string;
+};
 
 export const productionProgressQueryOptions = (
-  params: ProductionProgressParams = {}
+  params: ProductionProgressParams = {},
 ) =>
   queryOptions({
-    queryKey: ["reports", "production-progress", params],
+    queryKey: ['reports', 'production-progress', params],
     queryFn: () => getProductionProgress({ data: params }),
-  })
+  });

@@ -1,11 +1,11 @@
-import { useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { revalidateLogic } from "@tanstack/react-form"
-import { toast } from "sonner"
-import { CircleCheck } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { CircleCheck } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { EvidenceUploadField } from '@/components/shared/composites/EvidenceUploadField';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -13,21 +13,20 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { EvidenceUploadField } from "@/components/shared/composites/EvidenceUploadField"
-import { postInventoryIssue } from "@/features/inventory-issues/api/server-functions/post-inventory-issue.api"
-import { postInventoryIssueSchema } from "@/features/inventory-issues/schemas/post-inventory-issue.schema"
-import { useAppForm } from "@/hooks/use-app-form"
-import { UploadType } from "@/lib/types/file.type"
-import type { FileFieldValue } from "@/lib/file-field.schema"
-import type { InventoryIssueDetail } from "@/lib/types/inventory-issue.type"
-import { hasPendingUploads } from "@/lib/upload-file"
+} from '@/components/ui/dialog';
+import { postInventoryIssue } from '@/features/inventory-issues/api/server-functions/post-inventory-issue.api';
+import { postInventoryIssueSchema } from '@/features/inventory-issues/schemas/post-inventory-issue.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import type { FileFieldValue } from '@/lib/file-field.schema';
+import { UploadType } from '@/lib/types/file.type';
+import type { InventoryIssueDetail } from '@/lib/types/inventory-issue.type';
+import { hasPendingUploads } from '@/lib/upload-file';
 
 type PostInventoryIssueDialogProps = {
-  inventoryIssue: InventoryIssueDetail
-  isFromRequisition: boolean
-  isFromOutboundOrder: boolean
-}
+  inventoryIssue: InventoryIssueDetail;
+  isFromRequisition: boolean;
+  isFromOutboundOrder: boolean;
+};
 
 // "Xuất kho" with optional proof the receiver got the goods: a note plus photos (camera on a phone)
 // or scanned slips. Neither is required, so a quick issue still posts in one click.
@@ -36,10 +35,10 @@ export function PostInventoryIssueDialog({
   isFromRequisition,
   isFromOutboundOrder,
 }: PostInventoryIssueDialogProps) {
-  const [open, setOpen] = useState(false)
-  const [isUploading, setIsUploading] = useState(false)
-  const queryClient = useQueryClient()
-  const postInventoryIssueFn = useServerFn(postInventoryIssue)
+  const [open, setOpen] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  const queryClient = useQueryClient();
+  const postInventoryIssueFn = useServerFn(postInventoryIssue);
 
   const postMutation = useMutation({
     mutationFn: (value: { note?: string; files: FileFieldValue[] }) =>
@@ -47,42 +46,42 @@ export function PostInventoryIssueDialog({
         data: { issueId: inventoryIssue.id, ...value },
       }),
     onSuccess: async () => {
-      setOpen(false)
-      toast.success("Đã xuất kho")
+      setOpen(false);
+      toast.success('Đã xuất kho');
       // Posting moves stock, closes the requisition the issue was raised from and delivers the
       // delivery order (and its sales order once fully delivered).
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["inventory-issues"] }),
-        queryClient.invalidateQueries({ queryKey: ["inventory-requisitions"] }),
-        queryClient.invalidateQueries({ queryKey: ["outbound-orders"] }),
-        queryClient.invalidateQueries({ queryKey: ["orders"] }),
-        queryClient.invalidateQueries({ queryKey: ["inventory-products"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
-      ])
+        queryClient.invalidateQueries({ queryKey: ['inventory-issues'] }),
+        queryClient.invalidateQueries({ queryKey: ['inventory-requisitions'] }),
+        queryClient.invalidateQueries({ queryKey: ['outbound-orders'] }),
+        queryClient.invalidateQueries({ queryKey: ['orders'] }),
+        queryClient.invalidateQueries({ queryKey: ['inventory-products'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
+      ]);
     },
-  })
+  });
 
   const form = useAppForm({
-    defaultValues: { note: "", files: [] as FileFieldValue[] },
+    defaultValues: { note: '', files: [] as FileFieldValue[] },
     validationLogic: revalidateLogic(),
     validators: { onDynamic: postInventoryIssueSchema },
     onSubmit: ({ value }) =>
       postMutation
         .mutateAsync(postInventoryIssueSchema.parse(value))
         .catch(() => undefined),
-  })
+  });
 
-  const isBusy = postMutation.isPending || isUploading
+  const isBusy = postMutation.isPending || isUploading;
 
   const handleOpenChange = (next: boolean) => {
     // Closing mid-upload would drop the photo into a form that was already reset.
-    if (!next && hasPendingUploads()) return
-    setOpen(next)
+    if (!next && hasPendingUploads()) return;
+    setOpen(next);
     if (!next) {
-      postMutation.reset()
-      form.reset()
+      postMutation.reset();
+      form.reset();
     }
-  }
+  };
 
   return (
     <>
@@ -96,25 +95,25 @@ export function PostInventoryIssueDialog({
           <DialogHeader>
             <DialogTitle>Xác nhận xuất kho</DialogTitle>
             <DialogDescription>
-              Phiếu{" "}
+              Phiếu{' '}
               <span className="font-mono font-medium text-foreground">
                 {inventoryIssue.code}
-              </span>{" "}
+              </span>{' '}
               sẽ được xuất kho: tồn kho bị trừ và phiếu không thể chỉnh sửa sau
               đó.
               {isFromRequisition &&
-                " Phiếu lãnh vật tư liên quan sẽ chuyển sang Đã xuất."}
+                ' Phiếu lãnh vật tư liên quan sẽ chuyển sang Đã xuất.'}
               {isFromOutboundOrder &&
-                " Phiếu giao hàng (DO) liên quan sẽ chuyển sang Đã giao, đơn hàng hoàn thành nếu đã giao đủ."}
+                ' Phiếu giao hàng (DO) liên quan sẽ chuyển sang Đã giao, đơn hàng hoàn thành nếu đã giao đủ.'}
             </DialogDescription>
           </DialogHeader>
 
           <form
             onSubmit={(event) => {
-              event.preventDefault()
-              event.stopPropagation()
-              if (form.state.isSubmitting || isUploading) return
-              void form.handleSubmit()
+              event.preventDefault();
+              event.stopPropagation();
+              if (form.state.isSubmitting || isUploading) return;
+              void form.handleSubmit();
             }}
             noValidate
             className="space-y-4"
@@ -159,15 +158,15 @@ export function PostInventoryIssueDialog({
               </Button>
               <Button type="submit" disabled={isBusy}>
                 {isUploading
-                  ? "Đang tải ảnh…"
+                  ? 'Đang tải ảnh…'
                   : postMutation.isPending
-                    ? "Đang xử lý…"
-                    : "Xuất kho"}
+                    ? 'Đang xử lý…'
+                    : 'Xuất kho'}
               </Button>
             </DialogFooter>
           </form>
         </DialogContent>
       </Dialog>
     </>
-  )
+  );
 }

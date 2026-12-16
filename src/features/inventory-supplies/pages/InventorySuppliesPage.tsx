@@ -1,12 +1,12 @@
-import { useSearch } from "@tanstack/react-router"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useSearch } from '@tanstack/react-router';
 
-import { Surface } from "@/components/shared/layouts/Surface"
-import { TableQueryLoading } from "@/components/shared/primitives/TableQueryLoading"
-import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
-import { InventorySuppliesTable } from "@/features/inventory-supplies/components/sections/InventorySuppliesTable"
-import { InventorySuppliesTableFilter } from "@/features/inventory-supplies/components/sections/InventorySuppliesTableFilter"
-import { supplyInventoryQueryOptions } from "@/features/inventory-supplies/api/options"
+import { Surface } from '@/components/shared/layouts/Surface';
+import { TableQueryError } from '@/components/shared/primitives/TableQueryError';
+import { TableQueryLoading } from '@/components/shared/primitives/TableQueryLoading';
+import { supplyInventoryQueryOptions } from '@/features/inventory-supplies/api/options';
+import { InventorySuppliesTable } from '@/features/inventory-supplies/components/sections/InventorySuppliesTable';
+import { InventorySuppliesTableFilter } from '@/features/inventory-supplies/components/sections/InventorySuppliesTableFilter';
 
 export function InventorySuppliesPage() {
   // useSearch keys off the file-based route id. The loader prefetched the list +
@@ -15,13 +15,13 @@ export function InventorySuppliesPage() {
   // synchronously via useSuspenseQuery. The filter reads/writes this same route
   // search itself (its own useSearch/useNavigate) rather than through props.
   const search = useSearch({
-    from: "/(authed)/manage_/inventory-supplies/",
-  })
+    from: '/(authed)/manage_/inventory-supplies/',
+  });
 
   const inventoryQuery = useQuery({
     ...supplyInventoryQueryOptions(search),
     placeholderData: keepPreviousData,
-  })
+  });
 
   return (
     <div className="flex w-full flex-col gap-4 p-4 sm:p-5 lg:p-6">
@@ -44,5 +44,5 @@ export function InventorySuppliesPage() {
         )}
       </Surface>
     </div>
-  )
+  );
 }

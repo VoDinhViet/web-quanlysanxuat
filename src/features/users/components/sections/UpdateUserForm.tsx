@@ -1,40 +1,40 @@
-import { useNavigate, useParams } from "@tanstack/react-router"
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
+import { revalidateLogic } from '@tanstack/react-form';
 import {
   useMutation,
   useQueryClient,
   useSuspenseQuery,
-} from "@tanstack/react-query"
-import { ArrowLeft, Loader2, Save } from "lucide-react"
-import { toast } from "sonner"
+} from '@tanstack/react-query';
+import { useNavigate, useParams } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { ArrowLeft, Loader2, Save } from 'lucide-react';
+import { toast } from 'sonner';
 
-import { Button, LinkButton } from "@/components/ui/button"
-import { useAppForm } from "@/hooks/use-app-form"
-import { UpdateUserJobInfoSection } from "@/features/users/components/sections/UpdateUserJobInfoSection"
-import { UpdateUserInfoSection } from "@/features/users/components/sections/UpdateUserInfoSection"
-import { UpdateUserCredentialSection } from "@/features/users/components/sections/UpdateUserCredentialSection"
-import { userQueryOptions } from "@/features/users/api/options"
-import { updateUser } from "@/features/users/api/server-functions/update-user.api"
+import { Button, LinkButton } from '@/components/ui/button';
+import { userQueryOptions } from '@/features/users/api/options';
+import { updateUser } from '@/features/users/api/server-functions/update-user.api';
+import { UpdateUserCredentialSection } from '@/features/users/components/sections/UpdateUserCredentialSection';
+import { UpdateUserInfoSection } from '@/features/users/components/sections/UpdateUserInfoSection';
+import { UpdateUserJobInfoSection } from '@/features/users/components/sections/UpdateUserJobInfoSection';
+import type { UpdateUserSchema } from '@/features/users/schemas/update-user.schema';
 import {
   getUpdateUserDefaultValues,
   updateUserSchema,
-} from "@/features/users/schemas/update-user.schema"
-import type { UpdateUserSchema } from "@/features/users/schemas/update-user.schema"
+} from '@/features/users/schemas/update-user.schema';
+import { useAppForm } from '@/hooks/use-app-form';
 
 // Only ever rendered on the update route, so reading `userId` off the route params here
 // (rather than the caller passing `user` down as a prop) is safe — unlike CreateUserForm, this
 // component isn't reused on a route without that param.
 export function UpdateUserForm() {
   const { userId } = useParams({
-    from: "/(authed)/manage_/users_/$userId/update",
-  })
+    from: '/(authed)/manage_/users_/$userId/update',
+  });
   // The route loader already prefetches this — resolves synchronously off cache.
-  const { data: user } = useSuspenseQuery(userQueryOptions(userId))
-  const navigate = useNavigate({ from: "/manage/users/$userId/update" })
-  const queryClient = useQueryClient()
-  const updateUserFn = useServerFn(updateUser)
-  const hasExistingCredential = user.credential != null
+  const { data: user } = useSuspenseQuery(userQueryOptions(userId));
+  const navigate = useNavigate({ from: '/manage/users/$userId/update' });
+  const queryClient = useQueryClient();
+  const updateUserFn = useServerFn(updateUser);
+  const hasExistingCredential = user.credential != null;
 
   const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateUserSchema) => updateUserFn({ data: value }),
@@ -42,11 +42,11 @@ export function UpdateUserForm() {
     // same record, so a save is no reason to bounce back to the list. The
     // "Quay lại" button above the form is the way out.
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["users"] })
-      toast.success("Đã cập nhật nhân sự")
+      await queryClient.invalidateQueries({ queryKey: ['users'] });
+      toast.success('Đã cập nhật nhân sự');
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: getUpdateUserDefaultValues(user),
@@ -55,15 +55,15 @@ export function UpdateUserForm() {
       onDynamic: updateUserSchema,
     },
     onSubmit: ({ value }) => update(value).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="space-y-6"
@@ -99,7 +99,7 @@ export function UpdateUserForm() {
             disabled={isPending}
             onClick={() =>
               void navigate({
-                to: "/manage/users",
+                to: '/manage/users',
                 search: { page: 1, limit: 10 },
               })
             }
@@ -131,5 +131,5 @@ export function UpdateUserForm() {
         </div>
       </section>
     </form>
-  )
+  );
 }

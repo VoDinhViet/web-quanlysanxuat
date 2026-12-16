@@ -1,25 +1,24 @@
-import { Eye, Trash2 } from "lucide-react"
-
-import { Button, LinkButton } from "@/components/ui/button"
+import { Eye, Trash2 } from 'lucide-react';
+import { DisabledAction } from '@/components/shared/primitives/DisabledAction';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { RowActions } from '@/components/shared/primitives/RowActions';
+import { Button, LinkButton } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { DisabledAction } from "@/components/shared/primitives/DisabledAction"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { RowActions } from "@/components/shared/primitives/RowActions"
-import { DeleteRequisitionDialog } from "@/features/inventory-requisitions/components/composites/DeleteRequisitionDialog"
-import { InventoryRequisitionStatus } from "@/lib/types/inventory-requisition.type"
+} from '@/components/ui/tooltip';
+import { DeleteRequisitionDialog } from '@/features/inventory-requisitions/components/composites/DeleteRequisitionDialog';
 import type {
   InventoryRequisition,
   InventoryRequisitionProductionOrderRef,
-} from "@/lib/types/inventory-requisition.type"
+} from '@/lib/types/inventory-requisition.type';
+import { InventoryRequisitionStatus } from '@/lib/types/inventory-requisition.type';
 
 type InventoryRequisitionSourceCellProps = {
-  productionOrder: InventoryRequisitionProductionOrderRef | null
-  reason: string | null
-}
+  productionOrder: InventoryRequisitionProductionOrderRef | null;
+  reason: string | null;
+};
 
 // Ưu tiên hiện số PO của khách (productionOrder.order.buyerPoNo) → lý do tự do → "—".
 export function InventoryRequisitionSourceCell({
@@ -31,26 +30,26 @@ export function InventoryRequisitionSourceCell({
       <span className="font-mono text-xs font-medium text-primary">
         {productionOrder.order.buyerPoNo}
       </span>
-    )
+    );
   }
 
   if (reason) {
-    return <span className="text-xs text-foreground">{reason}</span>
+    return <span className="text-xs text-foreground">{reason}</span>;
   }
 
-  return <span className="text-xs text-muted-foreground">—</span>
+  return <span className="text-xs text-muted-foreground">—</span>;
 }
 
 type InventoryRequisitionActionsCellProps = {
-  requisition: InventoryRequisition
-}
+  requisition: InventoryRequisition;
+};
 
 // Nút Xem chi tiết chuyển đến trang chi tiết phiếu.
 // Xoá phiếu chỉ khả dụng khi phiếu ở trạng thái Nháp (DRAFT).
 export function InventoryRequisitionActionsCell({
   requisition,
 }: InventoryRequisitionActionsCellProps) {
-  const isDraft = requisition.status === InventoryRequisitionStatus.DRAFT
+  const isDraft = requisition.status === InventoryRequisitionStatus.DRAFT;
 
   return (
     <RowActions>
@@ -105,5 +104,5 @@ export function InventoryRequisitionActionsCell({
         </DisabledAction>
       )}
     </RowActions>
-  )
+  );
 }

@@ -1,12 +1,12 @@
-import { useMemo } from "react"
+import { useMemo } from 'react';
 
-import { updateOutboundOrderFormDefaultValues } from "@/features/outbound-orders/schemas/update-outbound-order.schema"
-import { withForm } from "@/hooks/use-app-form"
-import { fulfillmentTypeLabels } from "@/lib/types/outbound-order.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-import type { OutboundOrderItem } from "@/lib/types/outbound-order.type"
+import { updateOutboundOrderFormDefaultValues } from '@/features/outbound-orders/schemas/update-outbound-order.schema';
+import { withForm } from '@/hooks/use-app-form';
+import type { OutboundOrderItem } from '@/lib/types/outbound-order.type';
+import { fulfillmentTypeLabels } from '@/lib/types/outbound-order.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-const fulfillmentTypeOptions = buildOptionsFromLabels(fulfillmentTypeLabels)
+const fulfillmentTypeOptions = buildOptionsFromLabels(fulfillmentTypeLabels);
 
 // 7 field sửa được (BUG-090, mở rộng theo UI Spec): Ngày giao/Hình thức giao/Ghi chú (đã có từ bản
 // gốc) + Địa chỉ giao hàng/Người nhận/Điện thoại/Phương tiện (mới). Khách hàng không sửa được (bất
@@ -16,14 +16,14 @@ export const OutboundOrderEditHeaderSection = withForm({
   defaultValues: updateOutboundOrderFormDefaultValues,
   props: {
     disabled: false,
-    customerName: "",
+    customerName: '',
     items: [] as OutboundOrderItem[],
   },
   render: function Render({ form, disabled, customerName, items }) {
     const orderCodes = useMemo(
-      () => [...new Set(items.map((item) => item.order.code))].join(", "),
-      [items]
-    )
+      () => [...new Set(items.map((item) => item.order.code))].join(', '),
+      [items],
+    );
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -42,7 +42,7 @@ export const OutboundOrderEditHeaderSection = withForm({
               PO / Lý do
             </p>
             <p className="mt-1.5 truncate text-sm text-foreground">
-              {orderCodes || "—"}
+              {orderCodes || '—'}
             </p>
           </div>
 
@@ -115,6 +115,6 @@ export const OutboundOrderEditHeaderSection = withForm({
           </form.AppField>
         </div>
       </div>
-    )
+    );
   },
-})
+});

@@ -1,6 +1,6 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { ProductionJobStatus } from "@/lib/types/production-job.type"
+import { ProductionJobStatus } from '@/lib/types/production-job.type';
 
 // `itemId` isn't a filter on this screen's own filter bar — it's used programmatically by the
 // finished-goods inventory detail screen's "LSX gần nhất" card
@@ -17,8 +17,8 @@ export const productionJobsSearchSchema = z.object({
   itemId: z.uuid().optional().catch(undefined),
   dueDateFrom: z.iso.date().optional().catch(undefined),
   dueDateTo: z.iso.date().optional().catch(undefined),
-})
+});
 
 export type ProductionJobsSearchSchema = z.infer<
   typeof productionJobsSearchSchema
->
+>;

@@ -1,11 +1,10 @@
-import { Radio } from "@base-ui/react/radio"
-
-import { RadioGroup } from "@/components/ui/radio-group"
-import { ComboboxField } from "@/components/shared/composites/ComboboxField"
-import { withForm } from "@/hooks/use-app-form"
-import { useGetCustomerOptions } from "@/features/customers/api"
-import { getReceiptDateRange } from "@/features/inventory-receipts/constants/receipt-date"
-import { createInventoryReceiptReturnFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-return.schema"
+import { Radio } from '@base-ui/react/radio';
+import { ComboboxField } from '@/components/shared/composites/ComboboxField';
+import { RadioGroup } from '@/components/ui/radio-group';
+import { useGetCustomerOptions } from '@/features/customers/api';
+import { getReceiptDateRange } from '@/features/inventory-receipts/constants/receipt-date';
+import { createInventoryReceiptReturnFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-return.schema';
+import { withForm } from '@/hooks/use-app-form';
 
 // Bước ① của wizard "Khách hàng" — tính năng nhận vật tư DO khách hàng cung cấp (không phải
 // khách hàng trả lại hàng đã mua). Chỉ 1 loại phiếu cố định RETURN, không có field "Loại phiếu",
@@ -16,8 +15,8 @@ export const CreateInventoryReceiptReturnHeaderSection = withForm({
   defaultValues: createInventoryReceiptReturnFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    const { min, max } = getReceiptDateRange()
-    const customer = useGetCustomerOptions()
+    const { min, max } = getReceiptDateRange();
+    const customer = useGetCustomerOptions();
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -51,7 +50,7 @@ export const CreateInventoryReceiptReturnHeaderSection = withForm({
                 required
                 placeholder="Chọn khách hàng"
                 value={field.state.value || undefined}
-                onValueChange={(next) => field.handleChange(next ?? "")}
+                onValueChange={(next) => field.handleChange(next ?? '')}
                 onBlur={field.handleBlur}
                 isInvalid={
                   field.state.meta.isTouched &&
@@ -100,14 +99,14 @@ export const CreateInventoryReceiptReturnHeaderSection = withForm({
                   Yêu cầu QC (IQC) <span className="text-destructive">*</span>
                 </span>
                 <RadioGroup
-                  value={field.state.value ? "yes" : "no"}
-                  onValueChange={(value) => field.handleChange(value === "yes")}
+                  value={field.state.value ? 'yes' : 'no'}
+                  onValueChange={(value) => field.handleChange(value === 'yes')}
                   disabled={disabled}
                   className="flex flex-row flex-wrap gap-2"
                 >
                   {[
-                    { value: "yes", label: "Yêu cầu QC" },
-                    { value: "no", label: "Không yêu cầu QC" },
+                    { value: 'yes', label: 'Yêu cầu QC' },
+                    { value: 'no', label: 'Không yêu cầu QC' },
                   ].map((option) => (
                     <Radio.Root
                       key={option.value}
@@ -123,6 +122,6 @@ export const CreateInventoryReceiptReturnHeaderSection = withForm({
           </form.Field>
         </div>
       </div>
-    )
+    );
   },
-})
+});

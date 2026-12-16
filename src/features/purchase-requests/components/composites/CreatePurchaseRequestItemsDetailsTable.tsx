@@ -1,5 +1,7 @@
-import { TrashBinTrash } from "@solar-icons/react"
-
+import { TrashBinTrash } from '@solar-icons/react';
+import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
+import { PurchaseRequestItemImageCell } from '@/components/shared/primitives/PurchaseRequestItemImageCell';
+import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -7,28 +9,25 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Button } from "@/components/ui/button"
+} from '@/components/ui/table';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { NumericCellInput } from "@/components/shared/primitives/NumericCellInput"
-import { PurchaseRequestItemImageCell } from "@/components/shared/primitives/PurchaseRequestItemImageCell"
-import type { Supply } from "@/lib/types/supply.type"
+} from '@/components/ui/tooltip';
+import type { Supply } from '@/lib/types/supply.type';
 
 export type PurchaseRequestItemDraft = {
-  supply: Supply
-  quantity: number | undefined
-}
+  supply: Supply;
+  quantity: number | undefined;
+};
 
 type CreatePurchaseRequestItemsDetailsTableProps = {
-  items: PurchaseRequestItemDraft[]
-  disabled: boolean
-  onQuantityChange: (itemId: string, quantity: number | undefined) => void
-  onRemove: (itemId: string) => void
-}
+  items: PurchaseRequestItemDraft[];
+  disabled: boolean;
+  onQuantityChange: (itemId: string, quantity: number | undefined) => void;
+  onRemove: (itemId: string) => void;
+};
 
 // Step 2 (enter quantities) — flat list of exactly the rows picked in step 1. A row can be
 // dropped here without going back to step 1.
@@ -106,5 +105,5 @@ export function CreatePurchaseRequestItemsDetailsTable({
         </TableBody>
       </Table>
     </div>
-  )
+  );
 }

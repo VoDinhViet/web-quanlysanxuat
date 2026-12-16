@@ -1,36 +1,35 @@
-import { useNavigate } from "@tanstack/react-router"
-import { PenNewSquare, TrashBinTrash } from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType } from "react"
-
-import { Button, LinkButton } from "@/components/ui/button"
+import type { IconProps } from '@solar-icons/react';
+import { PenNewSquare, TrashBinTrash } from '@solar-icons/react';
+import { useNavigate } from '@tanstack/react-router';
+import type { ComponentType } from 'react';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { DeleteOrderDialog } from "@/features/orders/components/composites/DeleteOrderDialog"
-import { OrderApprovalActions } from "@/features/orders/components/layouts/OrderApprovalActions"
-import { OrderExportActions } from "@/features/orders/components/layouts/OrderExportActions"
+} from '@/components/ui/tooltip';
+import { DeleteOrderDialog } from '@/features/orders/components/composites/DeleteOrderDialog';
+import { OrderApprovalActions } from '@/features/orders/components/layouts/OrderApprovalActions';
+import { OrderExportActions } from '@/features/orders/components/layouts/OrderExportActions';
+import type { OrderDetail } from '@/lib/types/order.type';
 import {
   canUpdateOrder,
   OrderStatus,
   resolveOrderUpdateDisabledHint,
-} from "@/lib/types/order.type"
-import type { OrderDetail } from "@/lib/types/order.type"
+} from '@/lib/types/order.type';
 
 type OrderDetailActionsProps = {
-  order: OrderDetail
-}
+  order: OrderDetail;
+};
 
 export function OrderDetailActions({ order }: OrderDetailActionsProps) {
-  const navigate = useNavigate()
-  const isEditable = canUpdateOrder(order.status)
+  const navigate = useNavigate();
+  const isEditable = canUpdateOrder(order.status);
   // Same rule as the backend's ensureOrderDeletable: only orders never approved can be deleted.
   const canDelete =
-    order.status === OrderStatus.DRAFT || order.status === OrderStatus.REJECTED
+    order.status === OrderStatus.DRAFT || order.status === OrderStatus.REJECTED;
 
   return (
     <div className="flex flex-wrap items-center gap-2 print:hidden">
@@ -63,7 +62,7 @@ export function OrderDetailActions({ order }: OrderDetailActionsProps) {
             order={order}
             onDeleted={() =>
               void navigate({
-                to: "/manage/orders",
+                to: '/manage/orders',
                 search: { page: 1, limit: 10 },
               })
             }
@@ -81,19 +80,19 @@ export function OrderDetailActions({ order }: OrderDetailActionsProps) {
         </PermissionGate>
       )}
     </div>
-  )
+  );
 }
 
 type DisabledActionProps = {
-  icon: ComponentType<IconProps>
-  label: string
-  hint?: string
-}
+  icon: ComponentType<IconProps>;
+  label: string;
+  hint?: string;
+};
 
 function DisabledAction({
   icon: IconComponent,
   label,
-  hint = "Tính năng sắp có",
+  hint = 'Tính năng sắp có',
 }: DisabledActionProps) {
   return (
     <Tooltip>
@@ -114,5 +113,5 @@ function DisabledAction({
       />
       <TooltipContent>{hint}</TooltipContent>
     </Tooltip>
-  )
+  );
 }

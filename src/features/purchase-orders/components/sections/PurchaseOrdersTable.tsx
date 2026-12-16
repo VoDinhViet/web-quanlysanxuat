@@ -1,7 +1,7 @@
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { ReceiptText } from "lucide-react"
-
+import { flexRender, useTable } from '@tanstack/react-table';
+import { ReceiptText } from 'lucide-react';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
   Table,
   TableBody,
@@ -9,20 +9,19 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { useRoutePagination } from "@/hooks/use-route-pagination"
-import { purchaseOrdersColumns } from "@/features/purchase-orders/components/composites/PurchaseOrdersTableColumns"
-import { cn } from "@/lib/utils"
-import type { PurchaseOrder } from "@/lib/types/purchase-order.type"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
+} from '@/components/ui/table';
+import { purchaseOrdersColumns } from '@/features/purchase-orders/components/composites/PurchaseOrdersTableColumns';
+import { useRoutePagination } from '@/hooks/use-route-pagination';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
+import type { PurchaseOrder } from '@/lib/types/purchase-order.type';
+import { cn } from '@/lib/utils';
 
 type PurchaseOrdersTableProps = {
-  rows: PurchaseOrder[]
-  pagination: PaginationMeta
-  isPending: boolean
-}
+  rows: PurchaseOrder[];
+  pagination: PaginationMeta;
+  isPending: boolean;
+};
 
 // Bảng danh sách đơn mua hàng — tự dựng useReactTable/flexRender thay vì qua một khung DataTable
 // dùng chung, để mỗi trang danh sách tự do tiến hoá riêng.
@@ -35,15 +34,15 @@ export function PurchaseOrdersTable({
     data: rows,
     columns: purchaseOrdersColumns,
     features: appTableFeatures,
-  })
+  });
 
-  const { onPageChange, onPageSizeChange } = useRoutePagination()
+  const { onPageChange, onPageSizeChange } = useRoutePagination();
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {rows.length === 0 ? (
@@ -65,7 +64,7 @@ export function PurchaseOrdersTable({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -84,7 +83,7 @@ export function PurchaseOrdersTable({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -104,5 +103,5 @@ export function PurchaseOrdersTable({
         className="pt-4"
       />
     </div>
-  )
+  );
 }

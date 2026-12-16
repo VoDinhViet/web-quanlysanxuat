@@ -1,50 +1,49 @@
-import { format, parseISO } from "date-fns"
-
+import { format, parseISO } from 'date-fns';
+import type { PaymentRequestDueDateTone } from '@/features/payment-requests/constants/payment-request-due-date';
 import {
   formatPaymentRequestDueDateNote,
   resolvePaymentRequestDueDateTone,
-} from "@/features/payment-requests/constants/payment-request-due-date"
-import { formatSignedAmount, vndFormatter } from "@/lib/currency"
-import { vnZone } from "@/lib/time"
-import { cn } from "@/lib/utils"
-import type { PaymentRequestDetail } from "@/lib/types/payment-request.type"
-import type { PaymentRequestDueDateTone } from "@/features/payment-requests/constants/payment-request-due-date"
+} from '@/features/payment-requests/constants/payment-request-due-date';
+import { formatSignedAmount, vndFormatter } from '@/lib/currency';
+import { vnZone } from '@/lib/time';
+import type { PaymentRequestDetail } from '@/lib/types/payment-request.type';
+import { cn } from '@/lib/utils';
 
 type PaymentRequestAmountStripProps = {
-  paymentRequest: PaymentRequestDetail
-}
+  paymentRequest: PaymentRequestDetail;
+};
 
 const dueDateToneClassName: Record<PaymentRequestDueDateTone, string> = {
-  overdue: "text-destructive",
-  "near-due": "text-amber-600 dark:text-amber-400",
-  normal: "text-muted-foreground",
-}
+  overdue: 'text-destructive',
+  'near-due': 'text-amber-600 dark:text-amber-400',
+  normal: 'text-muted-foreground',
+};
 
 function formatAmountStripSubtitle(
-  paymentRequest: PaymentRequestDetail
+  paymentRequest: PaymentRequestDetail,
 ): string | null {
-  const hasAdvance = paymentRequest.advancePaymentAmount > 0
-  const hasExtra = paymentRequest.extraCost !== 0
+  const hasAdvance = paymentRequest.advancePaymentAmount > 0;
+  const hasExtra = paymentRequest.extraCost !== 0;
 
   if (!hasAdvance && !hasExtra) {
-    return null
+    return null;
   }
 
   const parts: string[] = [
     `Tổng PO ${vndFormatter.format(paymentRequest.purchaseOrderTotalAmount)} ₫`,
-  ]
+  ];
 
   if (hasAdvance) {
     parts.push(
-      `đã tạm ứng ${vndFormatter.format(paymentRequest.advancePaymentAmount)} ₫`
-    )
+      `đã tạm ứng ${vndFormatter.format(paymentRequest.advancePaymentAmount)} ₫`,
+    );
   }
 
   if (hasExtra) {
-    parts.push(`phát sinh ${formatSignedAmount(paymentRequest.extraCost)} ₫`)
+    parts.push(`phát sinh ${formatSignedAmount(paymentRequest.extraCost)} ₫`);
   }
 
-  return parts.join(" · ")
+  return parts.join(' · ');
 }
 
 // The one place on the page allowed to be loud — the amount this document exists to get
@@ -54,19 +53,19 @@ function formatAmountStripSubtitle(
 export function PaymentRequestAmountStrip({
   paymentRequest,
 }: PaymentRequestAmountStripProps) {
-  const today = new Date()
+  const today = new Date();
   const tone = resolvePaymentRequestDueDateTone(
     paymentRequest.dueDate,
     paymentRequest.status,
-    today
-  )
+    today,
+  );
   const dueDateNote = formatPaymentRequestDueDateNote(
     paymentRequest.dueDate,
     paymentRequest.status,
-    today
-  )
+    today,
+  );
 
-  const subtitle = formatAmountStripSubtitle(paymentRequest)
+  const subtitle = formatAmountStripSubtitle(paymentRequest);
 
   return (
     <div className="flex flex-wrap items-end justify-between gap-4 border-t border-border pt-4">
@@ -91,15 +90,15 @@ export function PaymentRequestAmountStrip({
         <p className="text-sm font-medium text-foreground">
           {format(
             parseISO(paymentRequest.dueDate, { in: vnZone }),
-            "dd/MM/yyyy"
+            'dd/MM/yyyy',
           )}
         </p>
         {dueDateNote && tone ? (
-          <p className={cn("text-xs font-medium", dueDateToneClassName[tone])}>
+          <p className={cn('text-xs font-medium', dueDateToneClassName[tone])}>
             {dueDateNote}
           </p>
         ) : null}
       </div>
     </div>
-  )
+  );
 }

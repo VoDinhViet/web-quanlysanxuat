@@ -1,13 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute } from '@tanstack/react-router';
 
-import { PagePending } from "@/components/shared/layouts/PagePending"
-import { InventorySuppliesPage } from "@/features/inventory-supplies/pages/InventorySuppliesPage"
-import { supplyInventoryQueryOptions } from "@/features/inventory-supplies/api/options"
-import { inventorySuppliesSearchSchema } from "@/features/inventory-supplies/schemas/inventory-supplies-search.schema"
-import { itemCategoryOptionsQueryOptions } from "@/features/item-categories/api"
-import { supplierOptionsQueryOptions } from "@/features/suppliers/api"
+import { PagePending } from '@/components/shared/layouts/PagePending';
+import { supplyInventoryQueryOptions } from '@/features/inventory-supplies/api/options';
+import { InventorySuppliesPage } from '@/features/inventory-supplies/pages/InventorySuppliesPage';
+import { inventorySuppliesSearchSchema } from '@/features/inventory-supplies/schemas/inventory-supplies-search.schema';
+import { itemCategoryOptionsQueryOptions } from '@/features/item-categories/api';
+import { supplierOptionsQueryOptions } from '@/features/suppliers/api';
 
-export const Route = createFileRoute("/(authed)/manage_/inventory-supplies/")({
+export const Route = createFileRoute('/(authed)/manage_/inventory-supplies/')({
   validateSearch: inventorySuppliesSearchSchema,
   // No loaderDeps: filter/pagination navigation must not create a new route
   // match (that would re-trigger the loader and blank the outlet). The list is
@@ -18,17 +18,17 @@ export const Route = createFileRoute("/(authed)/manage_/inventory-supplies/")({
     Promise.all([
       context.queryClient.query({
         ...supplyInventoryQueryOptions(
-          inventorySuppliesSearchSchema.parse(location.search)
+          inventorySuppliesSearchSchema.parse(location.search),
         ),
-        staleTime: "static",
+        staleTime: 'static',
       }),
       context.queryClient.query({
         ...itemCategoryOptionsQueryOptions(),
-        staleTime: "static",
+        staleTime: 'static',
       }),
       context.queryClient.query({
         ...supplierOptionsQueryOptions(),
-        staleTime: "static",
+        staleTime: 'static',
       }),
     ]),
   component: InventorySuppliesPage,
@@ -37,4 +37,4 @@ export const Route = createFileRoute("/(authed)/manage_/inventory-supplies/")({
   // LayoutPagePending's full-page header placeholder, which would stack
   // under the real one.
   pendingComponent: PagePending,
-})
+});

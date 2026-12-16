@@ -1,17 +1,16 @@
-import { useSuspenseQuery } from "@tanstack/react-query"
-import { PackageSearch } from "lucide-react"
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { PackageSearch } from 'lucide-react';
+import { ComboboxField } from '@/components/shared/composites/ComboboxField';
+import { useGetCustomerOptions } from '@/features/customers/api';
+import { ProductImageField } from '@/features/products/components/composites/ProductImageField';
+import { UploadProductDocuments } from '@/features/products/components/composites/UploadProductDocuments';
+import { createProductFormDefaultValues } from '@/features/products/schemas/create-product.schema';
+import { unitOptionsQueryOptions } from '@/features/units/api';
+import { withForm } from '@/hooks/use-app-form';
+import { itemStatusLabels } from '@/lib/types/item.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-import { withForm } from "@/hooks/use-app-form"
-import { ComboboxField } from "@/components/shared/composites/ComboboxField"
-import { UploadProductDocuments } from "@/features/products/components/composites/UploadProductDocuments"
-import { ProductImageField } from "@/features/products/components/composites/ProductImageField"
-import { createProductFormDefaultValues } from "@/features/products/schemas/create-product.schema"
-import { useGetCustomerOptions } from "@/features/customers/api"
-import { unitOptionsQueryOptions } from "@/features/units/api"
-import { itemStatusLabels } from "@/lib/types/item.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-
-const statusOptions = buildOptionsFromLabels(itemStatusLabels)
+const statusOptions = buildOptionsFromLabels(itemStatusLabels);
 
 export const CreateProductInfoSection = withForm({
   defaultValues: createProductFormDefaultValues,
@@ -24,9 +23,9 @@ export const CreateProductInfoSection = withForm({
       ...unitOptionsQueryOptions(),
       select: (unitOptions) =>
         unitOptions.map((unit) => ({ value: unit.id, label: unit.name })),
-    })
+    });
 
-    const customer = useGetCustomerOptions()
+    const customer = useGetCustomerOptions();
 
     return (
       <div>
@@ -98,7 +97,7 @@ export const CreateProductInfoSection = withForm({
                     required
                     placeholder="Chọn khách hàng"
                     value={field.state.value || undefined}
-                    onValueChange={(next) => field.handleChange(next ?? "")}
+                    onValueChange={(next) => field.handleChange(next ?? '')}
                     onBlur={field.handleBlur}
                     isInvalid={
                       field.state.meta.isTouched &&
@@ -161,6 +160,6 @@ export const CreateProductInfoSection = withForm({
           </div>
         </div>
       </div>
-    )
+    );
   },
-})
+});

@@ -1,36 +1,36 @@
-import { Fragment } from "react"
-import { Box, ClipboardList, LayersMinimalistic } from "@solar-icons/react"
-import { Lock } from "lucide-react"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType } from "react"
+import type { IconProps } from '@solar-icons/react';
+import { Box, ClipboardList, LayersMinimalistic } from '@solar-icons/react';
+import { Lock } from 'lucide-react';
+import type { ComponentType } from 'react';
+import { Fragment } from 'react';
 
-import { TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import type { BomItemDetailTab } from "@/features/products/schemas/bom-item-detail-search.schema"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/tooltip';
+import type { BomItemDetailTab } from '@/features/products/schemas/bom-item-detail-search.schema';
+import { cn } from '@/lib/utils';
 
 type BomItemDetailTabItem = {
-  value: BomItemDetailTab
-  label: string
-  icon: ComponentType<IconProps>
-}
+  value: BomItemDetailTab;
+  label: string;
+  icon: ComponentType<IconProps>;
+};
 
 const bomItemDetailTabItems: BomItemDetailTabItem[] = [
-  { value: "info", label: "Thông tin chung", icon: LayersMinimalistic },
-  { value: "supplies", label: "Vật tư", icon: Box },
-  { value: "operations", label: "Công đoạn", icon: ClipboardList },
-]
+  { value: 'info', label: 'Thông tin chung', icon: LayersMinimalistic },
+  { value: 'supplies', label: 'Vật tư', icon: Box },
+  { value: 'operations', label: 'Công đoạn', icon: ClipboardList },
+];
 
 type BomItemDetailTabsProps = {
   // Tab "Vật tư" khoá khi hạng mục còn cấu trúc con (COMPONENT) bên dưới — chỉ cấp cuối cùng mới
   // gắn được vật tư trực tiếp, xem canAddSupplies ở BomItemDetailScreen.
-  lockedTabs?: BomItemDetailTab[]
-  lockedHint?: string
-}
+  lockedTabs?: BomItemDetailTab[];
+  lockedHint?: string;
+};
 
 // Only the triggers — the panels live in the page so the page owns the
 // two-column grid that each panel shares with the sidebar. Same strip as
@@ -51,14 +51,14 @@ export function BomItemDetailTabs({
         className="w-full justify-start gap-1 rounded-none p-0 group-data-horizontal/tabs:h-auto"
       >
         {bomItemDetailTabItems.map((item) => {
-          const isLocked = lockedTabs.includes(item.value)
+          const isLocked = lockedTabs.includes(item.value);
 
           const trigger = (
             <TabsTrigger
               value={item.value}
               disabled={isLocked}
               className={cn(
-                "h-12 flex-none gap-2 rounded-none px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/40 hover:text-foreground",
+                'h-12 flex-none gap-2 rounded-none px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/40 hover:text-foreground',
                 // Every override below has to repeat the primitive's own
                 // variant chain verbatim — tailwind-merge only dedupes classes
                 // whose chains match exactly. The primitive sets the selected
@@ -68,20 +68,20 @@ export function BomItemDetailTabs({
                 // (variant="line"). Both chains have to be matched here, or
                 // the second one silently keeps the background transparent
                 // regardless of what the first override says.
-                "data-selected:bg-primary/5 data-selected:text-primary",
-                "group-data-[variant=line]/tabs-list:data-selected:bg-primary/5",
+                'data-selected:bg-primary/5 data-selected:text-primary',
+                'group-data-[variant=line]/tabs-list:data-selected:bg-primary/5',
                 // Hovering the selected tab: without this, `hover:bg-muted/40`
                 // above and the selected tint are equal-specificity single-variant
                 // rules, so which one paints is generation-order luck. This
                 // compound variant is strictly more specific than either,
                 // so the selected tint reliably wins over the neutral hover.
-                "data-selected:hover:bg-muted",
+                'data-selected:hover:bg-muted',
                 // Indicator: the primitive parks it at `bottom-[-5px]`, sized
                 // for the list's default `p-[3px]`. This list is `p-0`, so drop
                 // it to -1px — the 2px bar then covers the wrapper's 1px bottom
                 // border instead of stacking on top of it.
-                "after:bg-primary group-data-horizontal/tabs:after:-bottom-px group-data-horizontal/tabs:after:h-0.5",
-                isLocked && "cursor-not-allowed opacity-60"
+                'after:bg-primary group-data-horizontal/tabs:after:-bottom-px group-data-horizontal/tabs:after:h-0.5',
+                isLocked && 'cursor-not-allowed opacity-60',
               )}
             >
               {isLocked ? (
@@ -91,10 +91,10 @@ export function BomItemDetailTabs({
               )}
               {item.label}
             </TabsTrigger>
-          )
+          );
 
           if (!isLocked || !lockedHint) {
-            return <Fragment key={item.value}>{trigger}</Fragment>
+            return <Fragment key={item.value}>{trigger}</Fragment>;
           }
 
           // A disabled trigger swallows pointer events, so the tooltip
@@ -106,9 +106,9 @@ export function BomItemDetailTabs({
               />
               <TooltipContent>{lockedHint}</TooltipContent>
             </Tooltip>
-          )
+          );
         })}
       </TabsList>
     </div>
-  )
+  );
 }

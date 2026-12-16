@@ -1,21 +1,20 @@
-import { Radio } from "@base-ui/react/radio"
-import { CheckCircle, Layers } from "@solar-icons/react"
-import { sumBy } from "lodash-es"
-import type { ReactNode } from "react"
-
-import { cn } from "@/lib/utils"
-import type { ProductionExecutionOperation } from "@/lib/types/production-job.type"
+import { Radio } from '@base-ui/react/radio';
+import { CheckCircle, Layers } from '@solar-icons/react';
+import { sumBy } from 'lodash-es';
+import type { ReactNode } from 'react';
+import type { ProductionExecutionOperation } from '@/lib/types/production-job.type';
+import { cn } from '@/lib/utils';
 
 type OperationCardShellProps = {
-  value: string
-  isChecked: boolean
-  leading?: ReactNode
-  title: string
-  remainingJobCount: number
-  overdueJobCount: number
-  notDoneJobCount: number
-  waitingPartCount: number
-}
+  value: string;
+  isChecked: boolean;
+  leading?: ReactNode;
+  title: string;
+  remainingJobCount: number;
+  overdueJobCount: number;
+  notDoneJobCount: number;
+  waitingPartCount: number;
+};
 
 // Thẻ chọn công đoạn: tên + số liệu, dấu check khi được chọn. Cả thẻ
 // công đoạn lẫn thẻ "Tất cả công đoạn" dùng lại khung này.
@@ -33,16 +32,16 @@ function OperationCardShell({
     <Radio.Root
       value={value}
       className={cn(
-        "flex min-h-[58px] w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 text-left transition-colors outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50",
+        'flex min-h-[58px] w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 text-left transition-colors outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50',
         isChecked &&
-          "border-primary bg-primary/5 ring-1 ring-primary hover:bg-muted"
+          'border-primary bg-primary/5 ring-1 ring-primary hover:bg-muted',
       )}
     >
       {leading && (
         <span
           className={cn(
-            "flex min-w-5 shrink-0 items-center justify-center text-xs font-medium text-muted-foreground",
-            isChecked && "text-primary"
+            'flex min-w-5 shrink-0 items-center justify-center text-xs font-medium text-muted-foreground',
+            isChecked && 'text-primary',
           )}
         >
           {leading}
@@ -72,20 +71,20 @@ function OperationCardShell({
       </span>
       <span
         className={cn(
-          "flex size-4 shrink-0 items-center justify-center",
-          isChecked ? "text-primary" : "invisible"
+          'flex size-4 shrink-0 items-center justify-center',
+          isChecked ? 'text-primary' : 'invisible',
         )}
       >
         <CheckCircle weight="Bold" className="size-4" />
       </span>
     </Radio.Root>
-  )
+  );
 }
 
 type OperationCardProps = {
-  operation: ProductionExecutionOperation
-  isChecked: boolean
-}
+  operation: ProductionExecutionOperation;
+  isChecked: boolean;
+};
 
 export function OperationCard({ operation, isChecked }: OperationCardProps) {
   return (
@@ -98,14 +97,14 @@ export function OperationCard({ operation, isChecked }: OperationCardProps) {
       overdueJobCount={operation.overdueJobCount}
       waitingPartCount={operation.waitingPartCount}
     />
-  )
+  );
 }
 
 type AllOperationsCardProps = {
-  value: string
-  operations: ProductionExecutionOperation[]
-  isChecked: boolean
-}
+  value: string;
+  operations: ProductionExecutionOperation[];
+  isChecked: boolean;
+};
 
 // Thẻ đầu tiên "Tất cả công đoạn": cộng số liệu của mọi thẻ. Số job là số cặp (Job × công đoạn)
 // còn chưa xong, nên một Job nhiều công đoạn được đếm mỗi công đoạn một lần.
@@ -120,10 +119,10 @@ export function AllOperationsCard({
       isChecked={isChecked}
       leading={<Layers className="size-4" />}
       title="Tất cả công đoạn"
-      remainingJobCount={sumBy(operations, "remainingJobCount")}
-      notDoneJobCount={sumBy(operations, "notDoneJobCount")}
-      overdueJobCount={sumBy(operations, "overdueJobCount")}
-      waitingPartCount={sumBy(operations, "waitingPartCount")}
+      remainingJobCount={sumBy(operations, 'remainingJobCount')}
+      notDoneJobCount={sumBy(operations, 'notDoneJobCount')}
+      overdueJobCount={sumBy(operations, 'overdueJobCount')}
+      waitingPartCount={sumBy(operations, 'waitingPartCount')}
     />
-  )
+  );
 }

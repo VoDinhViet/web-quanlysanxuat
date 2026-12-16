@@ -1,11 +1,11 @@
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
-import { Undo2 } from "lucide-react"
-import type { ReactElement } from "react"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Undo2 } from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -14,16 +14,16 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { rejectPaymentRequest } from "@/features/payment-requests/api/server-functions/reject-payment-request.api"
-import { rejectPaymentRequestSchema } from "@/features/payment-requests/schemas/reject-payment-request.schema"
-import { useAppForm } from "@/hooks/use-app-form"
-import type { PaymentRequestDetail } from "@/lib/types/payment-request.type"
+} from '@/components/ui/dialog';
+import { rejectPaymentRequest } from '@/features/payment-requests/api/server-functions/reject-payment-request.api';
+import { rejectPaymentRequestSchema } from '@/features/payment-requests/schemas/reject-payment-request.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import type { PaymentRequestDetail } from '@/lib/types/payment-request.type';
 
 type PaymentRequestRejectDialogProps = {
-  paymentRequest: PaymentRequestDetail
-  trigger: ReactElement
-}
+  paymentRequest: PaymentRequestDetail;
+  trigger: ReactElement;
+};
 
 // PENDING → REJECTED, reason required — người mua sửa rồi đề nghị lại, khác Hủy (kết thúc hẳn).
 // Mirrors PaymentRequestCancelDialog.tsx; a Dialog (not AlertDialog) because it needs a text field.
@@ -31,7 +31,7 @@ export function PaymentRequestRejectDialog({
   paymentRequest,
   trigger,
 }: PaymentRequestRejectDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -45,20 +45,20 @@ export function PaymentRequestRejectDialog({
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 type PaymentRequestRejectFormProps = {
-  paymentRequest: PaymentRequestDetail
-  onClose: () => void
-}
+  paymentRequest: PaymentRequestDetail;
+  onClose: () => void;
+};
 
 function PaymentRequestRejectForm({
   paymentRequest,
   onClose,
 }: PaymentRequestRejectFormProps) {
-  const queryClient = useQueryClient()
-  const rejectPaymentRequestFn = useServerFn(rejectPaymentRequest)
+  const queryClient = useQueryClient();
+  const rejectPaymentRequestFn = useServerFn(rejectPaymentRequest);
 
   const mutation = useMutation({
     mutationFn: (reason: string) =>
@@ -66,35 +66,35 @@ function PaymentRequestRejectForm({
         data: { paymentRequestId: paymentRequest.id, reason },
       }),
     onSuccess: async () => {
-      onClose()
+      onClose();
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["payment-requests"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
-      ])
+        queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
+      ]);
     },
     // A conflicting transition (someone else already paid / rejected it) leaves the page on a stale
     // status — refetch so the buttons match the real one while the error message stays visible.
     onError: () =>
-      queryClient.invalidateQueries({ queryKey: ["payment-requests"] }),
-  })
+      queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
+  });
 
   const form = useAppForm({
-    defaultValues: { reason: "" },
+    defaultValues: { reason: '' },
     validationLogic: revalidateLogic(),
     validators: {
       onDynamic: rejectPaymentRequestSchema.pick({ reason: true }),
     },
     onSubmit: ({ value }) =>
       mutation.mutateAsync(value.reason).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
@@ -139,9 +139,9 @@ function PaymentRequestRejectForm({
           variant="destructive"
           disabled={mutation.isPending}
         >
-          {mutation.isPending ? "Đang xử lý..." : "Từ chối thanh toán"}
+          {mutation.isPending ? 'Đang xử lý...' : 'Từ chối thanh toán'}
         </Button>
       </DialogFooter>
     </form>
-  )
+  );
 }

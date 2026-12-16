@@ -1,34 +1,34 @@
-import { useParams } from "@tanstack/react-router"
-import { useSuspenseQuery } from "@tanstack/react-query"
-import { ClipboardText } from "@solar-icons/react"
+import { ClipboardText } from '@solar-icons/react';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useParams } from '@tanstack/react-router';
 
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { Surface } from "@/components/shared/layouts/Surface"
-import { InventoryProductDetailHeader } from "@/features/inventory-products/components/layouts/InventoryProductDetailHeader"
-import { InventoryProductInfoCard } from "@/features/inventory-products/components/composites/InventoryProductInfoCard"
-import { InventoryProductLedgerDateFilter } from "@/features/inventory-products/components/sections/InventoryProductLedgerDateFilter"
-import { InventoryProductLedgerTab } from "@/features/inventory-products/components/sections/InventoryProductLedgerTab"
-import { InventoryProductRecentActivityCards } from "@/features/inventory-products/components/composites/InventoryProductRecentActivityCards"
-import { InventoryProductStatTiles } from "@/features/inventory-products/components/composites/InventoryProductStatTiles"
-import { itemInventoryQueryOptions } from "@/features/inventory-products/api/options"
-import { itemQueryOptions } from "@/features/products/api"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
+import { Surface } from '@/components/shared/layouts/Surface';
+import { itemInventoryQueryOptions } from '@/features/inventory-products/api/options';
+import { InventoryProductInfoCard } from '@/features/inventory-products/components/composites/InventoryProductInfoCard';
+import { InventoryProductRecentActivityCards } from '@/features/inventory-products/components/composites/InventoryProductRecentActivityCards';
+import { InventoryProductStatTiles } from '@/features/inventory-products/components/composites/InventoryProductStatTiles';
+import { InventoryProductDetailHeader } from '@/features/inventory-products/components/layouts/InventoryProductDetailHeader';
+import { InventoryProductLedgerDateFilter } from '@/features/inventory-products/components/sections/InventoryProductLedgerDateFilter';
+import { InventoryProductLedgerTab } from '@/features/inventory-products/components/sections/InventoryProductLedgerTab';
+import { itemQueryOptions } from '@/features/products/api';
 
 export function InventoryProductDetailPage() {
   const { itemId } = useParams({
-    from: "/(authed)/manage_/inventory-products_/$itemId",
-  })
+    from: '/(authed)/manage_/inventory-products_/$itemId',
+  });
 
-  const { data: item } = useSuspenseQuery(itemQueryOptions(itemId))
-  const inventoryQuery = useSuspenseQuery(itemInventoryQueryOptions(itemId))
+  const { data: item } = useSuspenseQuery(itemQueryOptions(itemId));
+  const inventoryQuery = useSuspenseQuery(itemInventoryQueryOptions(itemId));
 
   return (
     <main className="min-h-svh bg-background text-foreground">
       <PageTitleBar
         title="Chi tiết thành phẩm tồn kho"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Quản lý kho", href: "/manage/inventory-products" },
-          { label: "Tồn kho thành phẩm", href: "/manage/inventory-products" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Quản lý kho', href: '/manage/inventory-products' },
+          { label: 'Tồn kho thành phẩm', href: '/manage/inventory-products' },
           { label: item.code },
         ]}
       />
@@ -72,5 +72,5 @@ export function InventoryProductDetailPage() {
         </Surface>
       </div>
     </main>
-  )
+  );
 }

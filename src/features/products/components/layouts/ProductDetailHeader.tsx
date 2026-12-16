@@ -1,26 +1,25 @@
-import { format, parseISO } from "date-fns"
-import { useState } from "react"
-import { Link } from "@tanstack/react-router"
-import { Loader2 } from "lucide-react"
-import { AltArrowLeft, Box, Diskette, TrashBinTrash } from "@solar-icons/react"
-
-import { Button, LinkButton } from "@/components/ui/button"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { DeleteProductDialog } from "@/features/products/components/composites/DeleteProductDialog"
-import { ProductStatusBadge } from "@/features/products/components/primitives/ProductBadges"
-import { ProductDetailTabs } from "@/features/products/components/layouts/ProductDetailTabs"
-import { resolveThumbnailUrl } from "@/lib/file-url"
-import type { ProductDetailTab } from "@/features/products/schemas/product-detail-search.schema"
-import { vnZone } from "@/lib/time"
-import type { Item } from "@/lib/types/item.type"
-import type { FileResource } from "@/lib/types/file.type"
+import { AltArrowLeft, Box, Diskette, TrashBinTrash } from '@solar-icons/react';
+import { Link } from '@tanstack/react-router';
+import { format, parseISO } from 'date-fns';
+import { Loader2 } from 'lucide-react';
+import { useState } from 'react';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
+import { DeleteProductDialog } from '@/features/products/components/composites/DeleteProductDialog';
+import { ProductDetailTabs } from '@/features/products/components/layouts/ProductDetailTabs';
+import { ProductStatusBadge } from '@/features/products/components/primitives/ProductBadges';
+import type { ProductDetailTab } from '@/features/products/schemas/product-detail-search.schema';
+import { resolveThumbnailUrl } from '@/lib/file-url';
+import { vnZone } from '@/lib/time';
+import type { FileResource } from '@/lib/types/file.type';
+import type { Item } from '@/lib/types/item.type';
 
 type ProductDetailHeaderProps = {
-  product: Item
-  activeTab: ProductDetailTab
-  isSaving: boolean
-  onSave: () => void
-}
+  product: Item;
+  activeTab: ProductDetailTab;
+  isSaving: boolean;
+  onSave: () => void;
+};
 
 // Identity, the facts the form doesn't edit, and the tab strip read as one unit,
 // so they share a single card instead of floating as three separate blocks.
@@ -62,11 +61,11 @@ export function ProductDetailHeader({
                 <>
                   <Dot />
                   <span>
-                    Sao chép từ{" "}
+                    Sao chép từ{' '}
                     <Link
                       to="/manage/products/$productId"
                       params={{ productId: product.clonedFrom.id }}
-                      search={{ tab: "info" }}
+                      search={{ tab: 'info' }}
                       className="font-mono font-medium text-primary hover:underline"
                     >
                       {product.clonedFrom.code} · {product.clonedFrom.revision}
@@ -76,10 +75,10 @@ export function ProductDetailHeader({
               ) : null}
               <Dot />
               <span>
-                Cập nhật{" "}
+                Cập nhật{' '}
                 {format(
                   parseISO(product.updatedAt, { in: vnZone }),
-                  "dd/MM/yyyy"
+                  'dd/MM/yyyy',
                 )}
               </span>
             </div>
@@ -94,7 +93,7 @@ export function ProductDetailHeader({
           {/* Only the info tab buffers edits in a form. The structure and BOM tabs
               write on each action, so a shared "Lưu" there would either do nothing
               or silently submit a different tab's data. */}
-          {activeTab === "info" ? (
+          {activeTab === 'info' ? (
             <PermissionGate permission="items:update">
               <Button type="button" disabled={isSaving} onClick={onSave}>
                 {isSaving ? (
@@ -136,29 +135,29 @@ export function ProductDetailHeader({
 
       <ProductDetailTabs />
     </>
-  )
+  );
 }
 
 // A dot separator between the inline meta facts.
 function Dot() {
-  return <span className="text-border">•</span>
+  return <span className="text-border">•</span>;
 }
 
 type ProductHeaderThumbnailProps = {
-  image: FileResource | null
-  name: string
-}
+  image: FileResource | null;
+  name: string;
+};
 
 function ProductHeaderThumbnail({ image, name }: ProductHeaderThumbnailProps) {
   // File đã upload nhưng bị dọn (orphan sweep/xoá) sẽ 404 khi hiển thị lại — bắt qua `onError` để
   // rơi về đúng fallback "chưa có ảnh" thay vì ảnh vỡ trần trụi. Reset ngay trong lúc render khi
   // đổi sản phẩm — "adjusting state when a prop changes" theo khuyến nghị của React, không dùng
   // effect vì compiler chặn setState đồng bộ trong effect.
-  const [isBroken, setIsBroken] = useState(false)
-  const [prevImageId, setPrevImageId] = useState(image?.id)
+  const [isBroken, setIsBroken] = useState(false);
+  const [prevImageId, setPrevImageId] = useState(image?.id);
   if (image?.id !== prevImageId) {
-    setPrevImageId(image?.id)
-    setIsBroken(false)
+    setPrevImageId(image?.id);
+    setIsBroken(false);
   }
 
   if (!image || isBroken) {
@@ -166,7 +165,7 @@ function ProductHeaderThumbnail({ image, name }: ProductHeaderThumbnailProps) {
       <div className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
         <Box className="size-5" />
       </div>
-    )
+    );
   }
 
   return (
@@ -178,5 +177,5 @@ function ProductHeaderThumbnail({ image, name }: ProductHeaderThumbnailProps) {
         onError={() => setIsBroken(true)}
       />
     </div>
-  )
+  );
 }

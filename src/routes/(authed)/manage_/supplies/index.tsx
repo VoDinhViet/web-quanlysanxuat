@@ -1,13 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute } from '@tanstack/react-router';
 
-import { PagePending } from "@/components/shared/layouts/PagePending"
-import { SuppliesPage } from "@/features/supplies/pages/SuppliesPage"
-import { suppliesQueryOptions } from "@/features/supplies/api/options"
-import { suppliesSearchSchema } from "@/features/supplies/schemas/supplies-search.schema"
-import { customersQueryOptions } from "@/features/customers/api"
-import { itemCategoryOptionsQueryOptions } from "@/features/item-categories/api"
+import { PagePending } from '@/components/shared/layouts/PagePending';
+import { customersQueryOptions } from '@/features/customers/api';
+import { itemCategoryOptionsQueryOptions } from '@/features/item-categories/api';
+import { suppliesQueryOptions } from '@/features/supplies/api/options';
+import { SuppliesPage } from '@/features/supplies/pages/SuppliesPage';
+import { suppliesSearchSchema } from '@/features/supplies/schemas/supplies-search.schema';
 
-export const Route = createFileRoute("/(authed)/manage_/supplies/")({
+export const Route = createFileRoute('/(authed)/manage_/supplies/')({
   validateSearch: suppliesSearchSchema,
   // No loaderDeps: a filter/pagination navigation must not create a new route
   // match (that would re-trigger this loader and blank the outlet). The list
@@ -19,15 +19,15 @@ export const Route = createFileRoute("/(authed)/manage_/supplies/")({
     Promise.all([
       context.queryClient.query({
         ...suppliesQueryOptions(suppliesSearchSchema.parse(location.search)),
-        staleTime: "static",
+        staleTime: 'static',
       }),
       context.queryClient.query({
         ...customersQueryOptions({ page: 1, limit: 20 }),
-        staleTime: "static",
+        staleTime: 'static',
       }),
       context.queryClient.query({
         ...itemCategoryOptionsQueryOptions(),
-        staleTime: "static",
+        staleTime: 'static',
       }),
     ]),
   component: SuppliesPage,
@@ -36,4 +36,4 @@ export const Route = createFileRoute("/(authed)/manage_/supplies/")({
   // LayoutPagePending's full-page header placeholder, which would stack
   // under the real one.
   pendingComponent: PagePending,
-})
+});

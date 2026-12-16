@@ -1,20 +1,20 @@
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType, ReactNode } from "react"
+import type { IconProps } from '@solar-icons/react';
+import type { ComponentType, ReactNode } from 'react';
 
-import { cn } from "@/lib/utils"
+import { cn } from '@/lib/utils';
 
 type StatusLegendItem = {
-  key: string
-  badge: ReactNode
-  description: string
-}
+  key: string;
+  badge: ReactNode;
+  description: string;
+};
 
 type StatusLegendProps = {
-  icon: ComponentType<IconProps>
-  title: string
-  items: StatusLegendItem[]
-  className?: string
-}
+  icon: ComponentType<IconProps>;
+  title: string;
+  items: StatusLegendItem[];
+  className?: string;
+};
 
 // A legend column: icon + title heading, then a wrapping list of status badge + description
 // rows. The badge itself stays a slot (domains keep their own status→badge lookup) — see
@@ -28,7 +28,7 @@ export function StatusLegend({
   className,
 }: StatusLegendProps) {
   return (
-    <div className={cn("space-y-2.5", className)}>
+    <div className={cn('space-y-2.5', className)}>
       <div className="flex items-center gap-1.5 font-medium text-foreground">
         <IconComponent className="size-4 text-primary" />
         <span>{title}</span>
@@ -42,5 +42,5 @@ export function StatusLegend({
         ))}
       </ul>
     </div>
-  )
+  );
 }

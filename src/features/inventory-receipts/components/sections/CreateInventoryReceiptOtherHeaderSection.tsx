@@ -1,9 +1,9 @@
-import { Radio } from "@base-ui/react/radio"
+import { Radio } from '@base-ui/react/radio';
 
-import { RadioGroup } from "@/components/ui/radio-group"
-import { withForm } from "@/hooks/use-app-form"
-import { getReceiptDateRange } from "@/features/inventory-receipts/constants/receipt-date"
-import { createInventoryReceiptOtherFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-other.schema"
+import { RadioGroup } from '@/components/ui/radio-group';
+import { getReceiptDateRange } from '@/features/inventory-receipts/constants/receipt-date';
+import { createInventoryReceiptOtherFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-other.schema';
+import { withForm } from '@/hooks/use-app-form';
 
 // Phần ① của làn "Nhập từ khác" — nhập kho không có PO/NCC/khách/Job: thu hồi, nhập hàng khác. Khác
 // CreateInventoryReceiptReturnHeaderSection.tsx ở ô "PO / Lý do" bắt buộc thay cho combobox khách
@@ -12,7 +12,7 @@ export const CreateInventoryReceiptOtherHeaderSection = withForm({
   defaultValues: createInventoryReceiptOtherFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    const { min, max } = getReceiptDateRange()
+    const { min, max } = getReceiptDateRange();
     return (
       <div className="px-4 py-5 sm:px-5">
         <div>
@@ -69,14 +69,14 @@ export const CreateInventoryReceiptOtherHeaderSection = withForm({
                   Yêu cầu QC (IQC) <span className="text-destructive">*</span>
                 </span>
                 <RadioGroup
-                  value={field.state.value ? "yes" : "no"}
-                  onValueChange={(value) => field.handleChange(value === "yes")}
+                  value={field.state.value ? 'yes' : 'no'}
+                  onValueChange={(value) => field.handleChange(value === 'yes')}
                   disabled={disabled}
                   className="flex flex-row flex-wrap gap-2"
                 >
                   {[
-                    { value: "yes", label: "Yêu cầu QC" },
-                    { value: "no", label: "Không yêu cầu QC" },
+                    { value: 'yes', label: 'Yêu cầu QC' },
+                    { value: 'no', label: 'Không yêu cầu QC' },
                   ].map((option) => (
                     <Radio.Root
                       key={option.value}
@@ -92,6 +92,6 @@ export const CreateInventoryReceiptOtherHeaderSection = withForm({
           </form.Field>
         </div>
       </div>
-    )
+    );
   },
-})
+});

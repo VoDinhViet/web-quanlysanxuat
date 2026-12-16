@@ -1,9 +1,9 @@
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 
 type TableQueryErrorProps = {
-  error: string
-  onRetry?: () => void
-}
+  error: string;
+  onRetry?: () => void;
+};
 
 // Centered placeholder for a list page's table region when its client-driven
 // useQuery has failed — the filter bar above stays mounted and interactive,
@@ -21,5 +21,5 @@ export function TableQueryError({ error, onRetry }: TableQueryErrorProps) {
         </Button>
       ) : null}
     </div>
-  )
+  );
 }

@@ -1,19 +1,19 @@
-import { createColumnHelper } from "@tanstack/react-table"
-import { DangerTriangle } from "@solar-icons/react"
-import type { appTableFeatures } from "@/lib/table-features"
+import { DangerTriangle } from '@solar-icons/react';
+import { createColumnHelper } from '@tanstack/react-table';
+import { PurchaseRequestItemImageCell } from '@/components/shared/primitives/PurchaseRequestItemImageCell';
 
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { PurchaseRequestItemImageCell } from "@/components/shared/primitives/PurchaseRequestItemImageCell"
-import type { PurchaseQuotationItemDetail } from "@/lib/types/purchase-quotation.type"
+} from '@/components/ui/tooltip';
+import type { appTableFeatures } from '@/lib/table-features';
+import type { PurchaseQuotationItemDetail } from '@/lib/types/purchase-quotation.type';
 
 const purchaseQuotationItemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   PurchaseQuotationItemDetail
->()
+>();
 
 // Read-only twin of QuotationItemsListColumns.tsx's outer columns — no "Thao tác"
 // column and no inputs, so this is a plain module-level array rather than a factory (no
@@ -21,22 +21,22 @@ const purchaseQuotationItemColumnHelper = createColumnHelper<
 export const purchaseQuotationItemsColumns =
   purchaseQuotationItemColumnHelper.columns([
     purchaseQuotationItemColumnHelper.display({
-      id: "index",
-      header: "STT",
+      id: 'index',
+      header: 'STT',
       meta: {
-        headerClassName: "w-10 text-center",
-        cellClassName: "text-center",
+        headerClassName: 'w-10 text-center',
+        cellClassName: 'text-center',
       },
       cell: ({ row }) => (
         <span className="text-muted-foreground">{row.index + 1}</span>
       ),
     }),
     purchaseQuotationItemColumnHelper.display({
-      id: "image",
-      header: "Hình ảnh",
+      id: 'image',
+      header: 'Hình ảnh',
       meta: {
-        headerClassName: "w-16 text-center",
-        cellClassName: "text-center",
+        headerClassName: 'w-16 text-center',
+        cellClassName: 'text-center',
       },
       cell: ({ row }) => (
         <PurchaseRequestItemImageCell
@@ -46,54 +46,54 @@ export const purchaseQuotationItemsColumns =
       ),
     }),
     purchaseQuotationItemColumnHelper.accessor((row) => row.item.code, {
-      id: "itemCode",
-      header: "Mã VT",
+      id: 'itemCode',
+      header: 'Mã VT',
       meta: {
-        headerClassName: "w-32",
-        cellClassName: "font-mono text-xs font-medium text-primary",
+        headerClassName: 'w-32',
+        cellClassName: 'font-mono text-xs font-medium text-primary',
       },
     }),
     purchaseQuotationItemColumnHelper.accessor((row) => row.item.name, {
-      id: "itemName",
-      header: "Tên vật tư",
+      id: 'itemName',
+      header: 'Tên vật tư',
     }),
     purchaseQuotationItemColumnHelper.accessor((row) => row.item.unit.name, {
-      id: "unit",
-      header: "ĐVT",
-      meta: { headerClassName: "w-16" },
+      id: 'unit',
+      header: 'ĐVT',
+      meta: { headerClassName: 'w-16' },
     }),
     // Tổng SL đề xuất của mọi dòng ĐXMH đã gộp vào vật tư này — chi tiết từng dòng xem bảng con
     // "Nguồn ĐXMH" (PurchaseQuotationAllocationsTable.tsx).
     purchaseQuotationItemColumnHelper.display({
-      id: "requestedQuantity",
-      header: "SL yêu cầu",
+      id: 'requestedQuantity',
+      header: 'SL yêu cầu',
       meta: {
-        headerClassName: "w-24 text-right",
-        cellClassName: "text-right tabular-nums",
+        headerClassName: 'w-24 text-right',
+        cellClassName: 'text-right tabular-nums',
       },
       cell: ({ row }) =>
         row.original.allocations.reduce(
           (sum, allocation) => sum + allocation.purchaseRequestItem.quantity,
-          0
+          0,
         ),
     }),
     purchaseQuotationItemColumnHelper.display({
-      id: "quantity",
-      header: "SL báo giá",
+      id: 'quantity',
+      header: 'SL báo giá',
       meta: {
-        headerClassName: "w-28 text-right",
-        cellClassName: "text-right tabular-nums font-medium",
+        headerClassName: 'w-28 text-right',
+        cellClassName: 'text-right tabular-nums font-medium',
       },
       cell: ({ row }) => {
         const requestedQuantity = row.original.allocations.reduce(
           (sum, allocation) => sum + allocation.purchaseRequestItem.quantity,
-          0
-        )
-        const isOver = row.original.quantity > requestedQuantity
-        const diff = row.original.quantity - requestedQuantity
+          0,
+        );
+        const isOver = row.original.quantity > requestedQuantity;
+        const diff = row.original.quantity - requestedQuantity;
 
         if (!isOver) {
-          return row.original.quantity
+          return row.original.quantity;
         }
 
         return (
@@ -110,7 +110,7 @@ export const purchaseQuotationItemsColumns =
               {`SL báo giá lớn hơn SL yêu cầu (${row.original.quantity}/${requestedQuantity}, vượt +${diff})`}
             </TooltipContent>
           </Tooltip>
-        )
+        );
       },
     }),
-  ])
+  ]);

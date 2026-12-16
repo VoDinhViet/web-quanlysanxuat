@@ -1,18 +1,18 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute } from '@tanstack/react-router';
 
-import { PagePending } from "@/components/shared/layouts/PagePending"
-import { inventoryProductsQueryOptions } from "@/features/inventory-products/api/options"
-import { InventoryProductsPage } from "@/features/inventory-products/pages/InventoryProductsPage"
-import { inventoryProductsSearchSchema } from "@/features/inventory-products/schemas/inventory-products-search.schema"
+import { PagePending } from '@/components/shared/layouts/PagePending';
+import { inventoryProductsQueryOptions } from '@/features/inventory-products/api/options';
+import { InventoryProductsPage } from '@/features/inventory-products/pages/InventoryProductsPage';
+import { inventoryProductsSearchSchema } from '@/features/inventory-products/schemas/inventory-products-search.schema';
 
-export const Route = createFileRoute("/(authed)/manage_/inventory-products/")({
+export const Route = createFileRoute('/(authed)/manage_/inventory-products/')({
   validateSearch: inventoryProductsSearchSchema,
   loader: ({ context, location }) =>
     context.queryClient.query({
       ...inventoryProductsQueryOptions(
-        inventoryProductsSearchSchema.parse(location.search)
+        inventoryProductsSearchSchema.parse(location.search),
       ),
-      staleTime: "static",
+      staleTime: 'static',
     }),
   component: InventoryProductsPage,
   // The parent route.tsx already renders the real PageTitleBar and never
@@ -20,4 +20,4 @@ export const Route = createFileRoute("/(authed)/manage_/inventory-products/")({
   // LayoutPagePending's full-page header placeholder, which would stack
   // under the real one.
   pendingComponent: PagePending,
-})
+});

@@ -1,54 +1,53 @@
-import { useState } from "react"
-import { Image } from "@unpic/react"
-import { Camera } from "lucide-react"
-import { Gallery } from "@solar-icons/react"
-import { ErrorCode, useDropzone } from "react-dropzone"
-
-import { ImageUploadPreview } from "@/components/shared/composites/FileUploadProgress"
-import { resolveThumbnailUrl } from "@/lib/file-url"
+import { Gallery } from '@solar-icons/react';
+import { Image } from '@unpic/react';
+import { Camera } from 'lucide-react';
+import { useState } from 'react';
+import type { FileRejection } from 'react-dropzone';
+import { ErrorCode, useDropzone } from 'react-dropzone';
+import { ImageUploadPreview } from '@/components/shared/composites/FileUploadProgress';
+import { useFileUploads } from '@/hooks/use-file-uploads';
+import { usePasteToDropzone } from '@/hooks/use-paste-to-dropzone';
+import type { FileFieldValue } from '@/lib/file-field.schema';
+import { resolveThumbnailUrl } from '@/lib/file-url';
 import {
   ACCEPTED_IMAGE_TYPES,
   MAX_DOCUMENT_SIZE_BYTES,
   MAX_DOCUMENT_SIZE_MB,
   UploadType,
-} from "@/lib/types/file.type"
-import { useFileUploads } from "@/hooks/use-file-uploads"
-import type { FileFieldValue } from "@/lib/file-field.schema"
-import { usePasteToDropzone } from "@/hooks/use-paste-to-dropzone"
-import { cn } from "@/lib/utils"
-import type { FileRejection } from "react-dropzone"
+} from '@/lib/types/file.type';
+import { cn } from '@/lib/utils';
 
 function resolveDropRejectionMessage(
-  rejections: FileRejection[]
+  rejections: FileRejection[],
 ): string | null {
   switch (rejections[0]?.errors[0]?.code) {
     case ErrorCode.FileInvalidType:
-      return "Chỉ chấp nhận định dạng JPG, PNG, WEBP, GIF."
+      return 'Chỉ chấp nhận định dạng JPG, PNG, WEBP, GIF.';
     case ErrorCode.FileTooLarge:
-      return `Kích thước ảnh tối đa ${MAX_DOCUMENT_SIZE_MB}MB.`
+      return `Kích thước ảnh tối đa ${MAX_DOCUMENT_SIZE_MB}MB.`;
     case ErrorCode.TooManyFiles:
-      return "Chỉ được chọn 1 ảnh."
+      return 'Chỉ được chọn 1 ảnh.';
     default:
-      return rejections.length > 0 ? "Không thể tải ảnh lên." : null
+      return rejections.length > 0 ? 'Không thể tải ảnh lên.' : null;
   }
 }
 
 type ImageUploaderProps = {
-  value: FileFieldValue | null
-  onChange: (value: FileFieldValue | null) => void
-  disabled?: boolean
-}
+  value: FileFieldValue | null;
+  onChange: (value: FileFieldValue | null) => void;
+  disabled?: boolean;
+};
 
 export function ImageUploader({
   value,
   onChange,
   disabled,
 }: ImageUploaderProps) {
-  const [clientError, setClientError] = useState<string | null>(null)
+  const [clientError, setClientError] = useState<string | null>(null);
   const { uploads, upload, retry, cancel } = useFileUploads(
     UploadType.USER_AVATAR,
-    ([file]) => onChange(file)
-  )
+    ([file]) => onChange(file),
+  );
 
   const { getRootProps, getInputProps, isDragActive, rootRef, inputRef } =
     useDropzone({
@@ -57,17 +56,17 @@ export function ImageUploader({
       multiple: false,
       disabled,
       onDropAccepted: (files) => {
-        setClientError(null)
+        setClientError(null);
         // One image per field: a new pick replaces the one still uploading.
-        uploads.forEach(cancel)
-        upload(files)
+        uploads.forEach(cancel);
+        upload(files);
       },
       onDropRejected: (rejections) =>
         setClientError(resolveDropRejectionMessage(rejections)),
-    })
+    });
 
-  usePasteToDropzone({ rootRef, inputRef, disabled })
-  const uploading = uploads.at(-1)
+  usePasteToDropzone({ rootRef, inputRef, disabled });
+  const uploading = uploads.at(-1);
 
   return (
     <div className="flex flex-col items-center gap-3 text-center">
@@ -83,11 +82,11 @@ export function ImageUploader({
       >
         <div
           {...getRootProps({
-            role: "button",
-            "aria-label": "Tải ảnh đại diện lên",
+            role: 'button',
+            'aria-label': 'Tải ảnh đại diện lên',
             className: cn(
-              "relative rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              disabled && "pointer-events-none opacity-50"
+              'relative rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              disabled && 'pointer-events-none opacity-50',
             ),
           })}
         >
@@ -95,9 +94,9 @@ export function ImageUploader({
 
           <div
             className={cn(
-              "flex size-32 items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-input bg-muted/40 transition-colors",
-              isDragActive && "border-primary bg-primary/5",
-              value?.url && "border-0"
+              'flex size-32 items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-input bg-muted/40 transition-colors',
+              isDragActive && 'border-primary bg-primary/5',
+              value?.url && 'border-0',
             )}
           >
             {value?.url ? (
@@ -123,7 +122,7 @@ export function ImageUploader({
       </ImageUploadPreview>
 
       <p className="text-xs text-muted-foreground">
-        Kéo thả, dán hoặc bấm{" "}
+        Kéo thả, dán hoặc bấm{' '}
         <Camera className="inline size-3 -translate-y-px" /> · JPG, PNG, WEBP,
         GIF · tối đa {MAX_DOCUMENT_SIZE_MB}MB
       </p>
@@ -132,5 +131,5 @@ export function ImageUploader({
         <p className="max-w-40 text-xs text-destructive">{clientError}</p>
       )}
     </div>
-  )
+  );
 }

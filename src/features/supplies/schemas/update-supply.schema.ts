@@ -1,9 +1,8 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { imageFieldSchema } from "@/lib/file-field.schema"
-import { emptyToNull } from "@/lib/zod-transforms"
-
-import { ItemStatus } from "@/lib/types/item.type"
+import { imageFieldSchema } from '@/lib/file-field.schema';
+import { ItemStatus } from '@/lib/types/item.type';
+import { emptyToNull } from '@/lib/zod-transforms';
 
 // Wire contract for PATCH /api/items/:id — also the client-side onSubmit validator for
 // UpdateSupplyForm (`code` can be updated; no `type` — this feature never changes an item's
@@ -22,14 +21,14 @@ export const updateSupplySchema = z.object({
   code: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập mã vật tư")
-    .max(50, "Mã vật tư tối đa 50 ký tự"),
+    .min(1, 'Vui lòng nhập mã vật tư')
+    .max(50, 'Mã vật tư tối đa 50 ký tự'),
   name: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập tên vật tư")
-    .max(255, "Tên vật tư tối đa 255 ký tự"),
-  unitId: z.string().trim().min(1, "Vui lòng chọn đơn vị tính"),
+    .min(1, 'Vui lòng nhập tên vật tư')
+    .max(255, 'Tên vật tư tối đa 255 ký tự'),
+  unitId: z.string().trim().min(1, 'Vui lòng chọn đơn vị tính'),
   customerId: z.string().trim().transform(emptyToNull),
   itemCategoryId: z.string().trim().transform(emptyToNull),
   image: imageFieldSchema,
@@ -37,7 +36,7 @@ export const updateSupplySchema = z.object({
   note: z
     .string()
     .trim()
-    .max(1000, "Ghi chú tối đa 1000 ký tự")
+    .max(1000, 'Ghi chú tối đa 1000 ký tự')
     .transform(emptyToNull),
 
   // Extended information (all optional)
@@ -46,73 +45,73 @@ export const updateSupplySchema = z.object({
   // (UpdateItemReqDto's minStock has no `nullable: true`, unlike specificWeight) — clearing the
   // input must send 0, not null, or the PATCH fails class-validator's NotEquals(null) check.
   minStock: z
-    .number("Định mức tồn tối thiểu phải là số không âm")
-    .min(0, "Định mức tồn tối thiểu phải là số không âm")
+    .number('Định mức tồn tối thiểu phải là số không âm')
+    .min(0, 'Định mức tồn tối thiểu phải là số không âm')
     .default(0),
   supplyGrade: z
     .string()
     .trim()
-    .max(255, "Mác vật liệu tối đa 255 ký tự")
+    .max(255, 'Mác vật liệu tối đa 255 ký tự')
     .transform(emptyToNull),
   technicalStandard: z
     .string()
     .trim()
-    .max(255, "Tiêu chuẩn kỹ thuật tối đa 255 ký tự")
+    .max(255, 'Tiêu chuẩn kỹ thuật tối đa 255 ký tự')
     .transform(emptyToNull),
   dimensions: z
     .string()
     .trim()
-    .max(255, "Kích thước / độ dày tối đa 255 ký tự")
+    .max(255, 'Kích thước / độ dày tối đa 255 ký tự')
     .transform(emptyToNull),
   specificWeight: z
-    .number("Trọng lượng riêng phải là số không âm")
-    .min(0, "Trọng lượng riêng phải là số không âm")
+    .number('Trọng lượng riêng phải là số không âm')
+    .min(0, 'Trọng lượng riêng phải là số không âm')
     .optional()
     .transform((value) => value ?? null),
   colorSurface: z
     .string()
     .trim()
-    .max(255, "Màu sắc / bề mặt tối đa 255 ký tự")
+    .max(255, 'Màu sắc / bề mặt tối đa 255 ký tự')
     .transform(emptyToNull),
   description: z
     .string()
     .trim()
-    .max(2000, "Mô tả chi tiết tối đa 2000 ký tự")
+    .max(2000, 'Mô tả chi tiết tối đa 2000 ký tự')
     .transform(emptyToNull),
   origin: z
     .string()
     .trim()
-    .max(255, "Xuất xứ tối đa 255 ký tự")
+    .max(255, 'Xuất xứ tối đa 255 ký tự')
     .transform(emptyToNull),
   leadTime: z
     .string()
     .trim()
-    .max(100, "Thời gian giao hàng tối đa 100 ký tự")
+    .max(100, 'Thời gian giao hàng tối đa 100 ký tự')
     .transform(emptyToNull),
-})
+});
 
-export type UpdateSupplySchema = z.input<typeof updateSupplySchema>
+export type UpdateSupplySchema = z.input<typeof updateSupplySchema>;
 
 // Only used for withForm's type inference in the update flow's own sections — the real values
 // always come from UpdateSupplyForm's own `defaultValues`, so placeholders here are harmless.
 export const updateSupplyFormDefaultValues: UpdateSupplySchema = {
-  supplyId: "",
-  code: "",
-  name: "",
-  unitId: "",
-  customerId: "",
-  itemCategoryId: "",
+  supplyId: '',
+  code: '',
+  name: '',
+  unitId: '',
+  customerId: '',
+  itemCategoryId: '',
   image: null,
   status: ItemStatus.ACTIVE,
-  note: "",
-  supplierId: "",
+  note: '',
+  supplierId: '',
   minStock: 0,
-  supplyGrade: "",
-  technicalStandard: "",
-  dimensions: "",
+  supplyGrade: '',
+  technicalStandard: '',
+  dimensions: '',
   specificWeight: undefined,
-  colorSurface: "",
-  description: "",
-  origin: "",
-  leadTime: "",
-}
+  colorSurface: '',
+  description: '',
+  origin: '',
+  leadTime: '',
+};

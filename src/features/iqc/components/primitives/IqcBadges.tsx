@@ -1,49 +1,49 @@
-import { Badge } from "@/components/ui/badge"
+import { Badge } from '@/components/ui/badge';
 import {
-  iqcDispositionLabels,
-  iqcResultLabels,
-  iqcStatusLabels,
   IqcDisposition,
   IqcResult,
   IqcStatus,
-} from "@/lib/types/iqc.type"
-import { cn } from "@/lib/utils"
+  iqcDispositionLabels,
+  iqcResultLabels,
+  iqcStatusLabels,
+} from '@/lib/types/iqc.type';
+import { cn } from '@/lib/utils';
 
 type BadgeStyle = {
-  badge: string
-  dot: string
-}
+  badge: string;
+  dot: string;
+};
 
 export const iqcResultStyles: Record<IqcResult, BadgeStyle> = {
   [IqcResult.PASS]: {
-    badge: "bg-success/10 text-success",
-    dot: "bg-success",
+    badge: 'bg-success/10 text-success',
+    dot: 'bg-success',
   },
   [IqcResult.FAIL]: {
-    badge: "bg-destructive/10 text-destructive",
-    dot: "bg-destructive",
+    badge: 'bg-destructive/10 text-destructive',
+    dot: 'bg-destructive',
   },
-}
+};
 
 type IqcResultBadgeProps = {
-  result: IqcResult | null
-  className?: string
-}
+  result: IqcResult | null;
+  className?: string;
+};
 
 // `result` is null for a NOT_INSPECTED row — chưa kiểm nên chưa có PASS/FAIL.
 export function IqcResultBadge({ result, className }: IqcResultBadgeProps) {
   if (!result) {
-    return <span className="text-xs text-muted-foreground">—</span>
+    return <span className="text-xs text-muted-foreground">—</span>;
   }
 
-  const { badge, dot } = iqcResultStyles[result]
+  const { badge, dot } = iqcResultStyles[result];
 
   return (
     <Badge variant="outline" className={cn(badge, className)}>
-      <span className={cn("size-1.5 rounded-full", dot)} />
+      <span className={cn('size-1.5 rounded-full', dot)} />
       {iqcResultLabels[result]}
     </Badge>
-  )
+  );
 }
 
 // 3 distinct tones (not just success/warning/destructive) so the values read apart at a glance —
@@ -51,23 +51,23 @@ export function IqcResultBadge({ result, className }: IqcResultBadgeProps) {
 // PurchaseOrderBadges uses for DRAFT.
 export const iqcDispositionStyles: Record<IqcDisposition, BadgeStyle> = {
   [IqcDisposition.CONCESSION]: {
-    badge: "bg-warning-soft text-warning-ink",
-    dot: "bg-amber-500 dark:bg-amber-400",
+    badge: 'bg-warning-soft text-warning-ink',
+    dot: 'bg-amber-500 dark:bg-amber-400',
   },
   [IqcDisposition.SORT]: {
-    badge: "bg-violet-soft text-violet-ink",
-    dot: "bg-violet-500 dark:bg-violet-400",
+    badge: 'bg-violet-soft text-violet-ink',
+    dot: 'bg-violet-500 dark:bg-violet-400',
   },
   [IqcDisposition.RETURN]: {
-    badge: "border-dashed bg-transparent text-muted-foreground",
-    dot: "bg-muted-foreground/60",
+    badge: 'border-dashed bg-transparent text-muted-foreground',
+    dot: 'bg-muted-foreground/60',
   },
-}
+};
 
 type IqcDispositionBadgeProps = {
-  disposition: IqcDisposition
-  className?: string
-}
+  disposition: IqcDisposition;
+  className?: string;
+};
 
 // Takes a non-null disposition only — PASS rows have none at all (DB check constraint
 // `chk_iqc_inspections_disposition_requires_fail`), and the table column renders "-" for that
@@ -76,51 +76,51 @@ export function IqcDispositionBadge({
   disposition,
   className,
 }: IqcDispositionBadgeProps) {
-  const { badge, dot } = iqcDispositionStyles[disposition]
+  const { badge, dot } = iqcDispositionStyles[disposition];
 
   return (
     <Badge variant="outline" className={cn(badge, className)}>
-      <span className={cn("size-1.5 rounded-full", dot)} />
+      <span className={cn('size-1.5 rounded-full', dot)} />
       {iqcDispositionLabels[disposition]}
     </Badge>
-  )
+  );
 }
 
 export const iqcStatusStyles: Record<IqcStatus, BadgeStyle> = {
   [IqcStatus.DRAFT]: {
-    badge: "bg-muted text-muted-foreground",
-    dot: "bg-muted-foreground/60",
+    badge: 'bg-muted text-muted-foreground',
+    dot: 'bg-muted-foreground/60',
   },
   [IqcStatus.PENDING]: {
-    badge: "bg-warning-soft text-warning-ink",
-    dot: "bg-amber-500 dark:bg-amber-400",
+    badge: 'bg-warning-soft text-warning-ink',
+    dot: 'bg-amber-500 dark:bg-amber-400',
   },
   [IqcStatus.IN_PROGRESS]: {
-    badge: "bg-info-soft text-info-ink",
-    dot: "bg-blue-500 dark:bg-blue-400",
+    badge: 'bg-info-soft text-info-ink',
+    dot: 'bg-blue-500 dark:bg-blue-400',
   },
   [IqcStatus.COMPLETED]: {
-    badge: "bg-success/10 text-success",
-    dot: "bg-success",
+    badge: 'bg-success/10 text-success',
+    dot: 'bg-success',
   },
   [IqcStatus.CANCELLED]: {
-    badge: "bg-destructive/10 text-destructive",
-    dot: "bg-destructive",
+    badge: 'bg-destructive/10 text-destructive',
+    dot: 'bg-destructive',
   },
-}
+};
 
 type IqcStatusBadgeProps = {
-  status: IqcStatus
-  className?: string
-}
+  status: IqcStatus;
+  className?: string;
+};
 
 export function IqcStatusBadge({ status, className }: IqcStatusBadgeProps) {
-  const { badge, dot } = iqcStatusStyles[status]
+  const { badge, dot } = iqcStatusStyles[status];
 
   return (
     <Badge variant="outline" className={cn(badge, className)}>
-      <span className={cn("size-1.5 rounded-full", dot)} />
+      <span className={cn('size-1.5 rounded-full', dot)} />
       {iqcStatusLabels[status]}
     </Badge>
-  )
+  );
 }

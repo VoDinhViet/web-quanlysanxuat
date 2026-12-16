@@ -1,4 +1,4 @@
-import { z } from "zod"
+import { z } from 'zod';
 
 // Wire contract for POST /api/outbound-orders/:outboundOrderId/reject — shared by
 // OutboundOrderRejectDialog's form and the server function's validator (backend requires a
@@ -8,10 +8,10 @@ export const rejectOutboundOrderSchema = z.object({
   reason: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập lý do từ chối")
-    .max(1000, "Lý do tối đa 1000 ký tự"),
-})
+    .min(1, 'Vui lòng nhập lý do từ chối')
+    .max(1000, 'Lý do tối đa 1000 ký tự'),
+});
 
 export type RejectOutboundOrderSchema = z.infer<
   typeof rejectOutboundOrderSchema
->
+>;

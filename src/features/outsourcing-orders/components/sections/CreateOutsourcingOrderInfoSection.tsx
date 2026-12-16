@@ -1,8 +1,8 @@
-import { ComboboxField } from "@/components/shared/composites/ComboboxField"
-import type { ComboboxOption } from "@/components/shared/composites/ComboboxField"
-import { useGetSupplierOptions } from "@/features/suppliers/api"
-import { createOutsourcingOrderFormDefaultValues } from "@/features/outsourcing-orders/schemas/create-outsourcing-order.schema"
-import { withForm } from "@/hooks/use-app-form"
+import type { ComboboxOption } from '@/components/shared/composites/ComboboxField';
+import { ComboboxField } from '@/components/shared/composites/ComboboxField';
+import { createOutsourcingOrderFormDefaultValues } from '@/features/outsourcing-orders/schemas/create-outsourcing-order.schema';
+import { useGetSupplierOptions } from '@/features/suppliers/api';
+import { withForm } from '@/hooks/use-app-form';
 
 // Nửa đầu bước ② — thông tin phiếu (NCC/ngày gửi/ngày cần/ghi chú).
 export const CreateOutsourcingOrderInfoSection = withForm({
@@ -13,7 +13,7 @@ export const CreateOutsourcingOrderInfoSection = withForm({
     initialSupplierOption: undefined as ComboboxOption | undefined,
   },
   render: function Render({ form, disabled, initialSupplierOption }) {
-    const supplier = useGetSupplierOptions()
+    const supplier = useGetSupplierOptions();
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -35,7 +35,7 @@ export const CreateOutsourcingOrderInfoSection = withForm({
                 required
                 placeholder="Chọn nhà cung cấp"
                 value={field.state.value || undefined}
-                onValueChange={(next) => field.handleChange(next ?? "")}
+                onValueChange={(next) => field.handleChange(next ?? '')}
                 onBlur={field.handleBlur}
                 initialOption={initialSupplierOption}
                 options={supplier.options}
@@ -79,6 +79,6 @@ export const CreateOutsourcingOrderInfoSection = withForm({
           </form.AppField>
         </div>
       </div>
-    )
+    );
   },
-})
+});

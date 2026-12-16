@@ -1,36 +1,35 @@
-import { Eye } from "lucide-react"
-
-import { LinkButton } from "@/components/ui/button"
+import { Eye } from 'lucide-react';
+import { MissingFieldValue } from '@/components/shared/primitives/MissingFieldValue';
+import { LinkButton } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { MissingFieldValue } from "@/components/shared/primitives/MissingFieldValue"
-import type { SupplierReturn } from "@/lib/types/supplier-return.type"
+} from '@/components/ui/tooltip';
+import type { SupplierReturn } from '@/lib/types/supplier-return.type';
 
 // Mã IQC / Mã NK / PO all render the same way: a reference code in the shared linked-code style
 // when the backend returns one, or a yellow "--" when the row has no linked PO/phiếu nhập/IQC
 // (as opposed to a genuinely empty field, which would use a plain em dash — see
 // MissingFieldValue's own doc comment).
 type SupplierReturnCodeCellProps = {
-  code: string | null
-}
+  code: string | null;
+};
 
 export function SupplierReturnCodeCell({ code }: SupplierReturnCodeCellProps) {
   if (code === null) {
-    return <MissingFieldValue label="--" />
+    return <MissingFieldValue label="--" />;
   }
 
   return (
     <span className="font-mono text-xs font-medium text-primary">{code}</span>
-  )
+  );
 }
 
 // "Xem chi tiết" dẫn tới route thực tế (GET /api/supplier-returns/:id).
 type SupplierReturnActionsCellProps = {
-  supplierReturn: SupplierReturn
-}
+  supplierReturn: SupplierReturn;
+};
 
 export function SupplierReturnActionsCell({
   supplierReturn,
@@ -55,5 +54,5 @@ export function SupplierReturnActionsCell({
         <TooltipContent>Xem chi tiết</TooltipContent>
       </Tooltip>
     </div>
-  )
+  );
 }

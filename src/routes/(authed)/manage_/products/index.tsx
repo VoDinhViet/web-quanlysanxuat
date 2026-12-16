@@ -1,12 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute } from '@tanstack/react-router';
 
-import { PagePending } from "@/components/shared/layouts/PagePending"
-import { customerOptionsQueryOptions } from "@/features/customers/api"
-import { itemsQueryOptions } from "@/features/products/api/options"
-import { ProductsPage } from "@/features/products/pages/ProductsPage"
-import { productsSearchSchema } from "@/features/products/schemas/products-search.schema"
+import { PagePending } from '@/components/shared/layouts/PagePending';
+import { customerOptionsQueryOptions } from '@/features/customers/api';
+import { itemsQueryOptions } from '@/features/products/api/options';
+import { ProductsPage } from '@/features/products/pages/ProductsPage';
+import { productsSearchSchema } from '@/features/products/schemas/products-search.schema';
 
-export const Route = createFileRoute("/(authed)/manage_/products/")({
+export const Route = createFileRoute('/(authed)/manage_/products/')({
   validateSearch: productsSearchSchema,
   // No loaderDeps: a filter/pagination navigation must not create a new route
   // match (that would re-trigger this loader and blank the outlet). The list
@@ -18,11 +18,11 @@ export const Route = createFileRoute("/(authed)/manage_/products/")({
     Promise.all([
       context.queryClient.query({
         ...itemsQueryOptions(productsSearchSchema.parse(location.search)),
-        staleTime: "static",
+        staleTime: 'static',
       }),
       context.queryClient.query({
-        ...customerOptionsQueryOptions(""),
-        staleTime: "static",
+        ...customerOptionsQueryOptions(''),
+        staleTime: 'static',
       }),
     ]),
   component: ProductsPage,
@@ -31,4 +31,4 @@ export const Route = createFileRoute("/(authed)/manage_/products/")({
   // LayoutPagePending's full-page header placeholder, which would stack
   // under the real one.
   pendingComponent: PagePending,
-})
+});

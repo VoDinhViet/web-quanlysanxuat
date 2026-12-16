@@ -1,15 +1,15 @@
-import { Outlet, createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, Outlet } from '@tanstack/react-router';
 
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
 
 // Layout route for /manage/orders — renders the real header immediately (no
 // loader of its own, so it never enters a pending state) and an Outlet for
 // the list's own route, which owns the data loading and its
 // pendingComponent — see production-jobs' route.tsx for the pilot this
 // mirrors.
-export const Route = createFileRoute("/(authed)/manage_/orders")({
+export const Route = createFileRoute('/(authed)/manage_/orders')({
   component: OrdersLayout,
-})
+});
 
 function OrdersLayout() {
   return (
@@ -17,13 +17,13 @@ function OrdersLayout() {
       <PageTitleBar
         title="Đơn hàng (Sales Order)"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Bán hàng" },
-          { label: "Danh sách đơn hàng" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Bán hàng' },
+          { label: 'Danh sách đơn hàng' },
         ]}
       />
 
       <Outlet />
     </main>
-  )
+  );
 }

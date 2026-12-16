@@ -1,13 +1,12 @@
-import { useState } from "react"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { flexRender, useTable } from "@tanstack/react-table"
-
-import { ComboboxField } from "@/components/shared/composites/ComboboxField"
-import type { ComboboxOption } from "@/components/shared/composites/ComboboxField"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { Button } from "@/components/ui/button"
-import { RadioGroup } from "@/components/ui/radio-group"
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { useState } from 'react';
+import type { ComboboxOption } from '@/components/shared/composites/ComboboxField';
+import { ComboboxField } from '@/components/shared/composites/ComboboxField';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Button } from '@/components/ui/button';
+import { RadioGroup } from '@/components/ui/radio-group';
 import {
   Table,
   TableBody,
@@ -15,43 +14,43 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { buildNcrOrderPickerColumns } from "@/features/ncrs/components/composites/NcrOrderPickerColumns"
-import { NcrCreateStepCard } from "@/features/ncrs/components/layouts/NcrCreateStepCard"
-import { createNcrFormDefaultValues } from "@/features/ncrs/schemas/create-ncr.schema"
-import { ordersQueryOptions } from "@/features/orders/api"
-import { withForm } from "@/hooks/use-app-form"
-import { appTableFeatures } from "@/lib/table-features"
-import type { Item } from "@/lib/types/item.type"
-import type { Order } from "@/lib/types/order.type"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/table';
+import { buildNcrOrderPickerColumns } from '@/features/ncrs/components/composites/NcrOrderPickerColumns';
+import { NcrCreateStepCard } from '@/features/ncrs/components/layouts/NcrCreateStepCard';
+import { createNcrFormDefaultValues } from '@/features/ncrs/schemas/create-ncr.schema';
+import { ordersQueryOptions } from '@/features/orders/api';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Item } from '@/lib/types/item.type';
+import type { Order } from '@/lib/types/order.type';
+import { cn } from '@/lib/utils';
 
-const columns = buildNcrOrderPickerColumns()
+const columns = buildNcrOrderPickerColumns();
 
 type CustomerPicker = {
-  options: ComboboxOption[]
-  onSearchChange: (query: string) => void
-  isFetching: boolean
-}
+  options: ComboboxOption[];
+  onSearchChange: (query: string) => void;
+  isFetching: boolean;
+};
 
 type NcrOrderCustomerStepProps = {
-  disabled: boolean
-  isCustomerNcr: boolean
-  selectedItem: Item | undefined
-  selectedCustomer: ComboboxOption | undefined
-  orderId: string
-  isDone: boolean
-  customerPicker: CustomerPicker
-  onOrderSelect: (order: Order | null) => void
-  onCustomerChange: (customerId: string) => void
-}
+  disabled: boolean;
+  isCustomerNcr: boolean;
+  selectedItem: Item | undefined;
+  selectedCustomer: ComboboxOption | undefined;
+  orderId: string;
+  isDone: boolean;
+  customerPicker: CustomerPicker;
+  onOrderSelect: (order: Order | null) => void;
+  onCustomerChange: (customerId: string) => void;
+};
 
 const defaultProps: NcrOrderCustomerStepProps = {
   disabled: false,
   isCustomerNcr: false,
   selectedItem: undefined,
   selectedCustomer: undefined,
-  orderId: "",
+  orderId: '',
   isDone: false,
   customerPicker: {
     options: [],
@@ -60,14 +59,14 @@ const defaultProps: NcrOrderCustomerStepProps = {
   },
   onOrderSelect: () => undefined,
   onCustomerChange: () => undefined,
-}
+};
 
 type OrderTableProps = {
-  itemCode: string
-  orderId: string
-  disabled: boolean
-  onOrderSelect: (order: Order | null) => void
-}
+  itemCode: string;
+  orderId: string;
+  disabled: boolean;
+  onOrderSelect: (order: Order | null) => void;
+};
 
 // The backend has no "orders containing this item" filter, but its `q` also matches the item
 // code/name on order lines — so searching by the item code lists the orders that hold it.
@@ -77,23 +76,23 @@ function OrderTable({
   disabled,
   onOrderSelect,
 }: OrderTableProps) {
-  const [page, setPage] = useState(1)
+  const [page, setPage] = useState(1);
   const ordersQuery = useQuery({
     ...ordersQueryOptions({ page, limit: 10, q: itemCode }),
     placeholderData: keepPreviousData,
-  })
-  const orders = ordersQuery.data?.data ?? []
-  const pagination = ordersQuery.data?.pagination
+  });
+  const orders = ordersQuery.data?.data ?? [];
+  const pagination = ordersQuery.data?.pagination;
 
   const reactTable = useTable({
     data: orders,
     columns,
     features: appTableFeatures,
-  })
+  });
 
   function handleSelect(nextOrderId: string) {
-    if (disabled) return
-    onOrderSelect(orders.find((order) => order.id === nextOrderId) ?? null)
+    if (disabled) return;
+    onOrderSelect(orders.find((order) => order.id === nextOrderId) ?? null);
   }
 
   return (
@@ -115,7 +114,7 @@ function OrderTable({
                   {!header.isPlaceholder &&
                     flexRender(
                       header.column.columnDef.header,
-                      header.getContext()
+                      header.getContext(),
                     )}
                 </TableHead>
               ))}
@@ -129,8 +128,8 @@ function OrderTable({
                     colSpan={columns.length}
                     title={
                       ordersQuery.isPending
-                        ? "Đang tải..."
-                        : "Chưa có đơn hàng nào chứa sản phẩm này"
+                        ? 'Đang tải...'
+                        : 'Chưa có đơn hàng nào chứa sản phẩm này'
                     }
                   />
                 </TableCell>
@@ -140,10 +139,10 @@ function OrderTable({
                 <TableRow
                   key={row.id}
                   className={cn(
-                    "h-12 bg-card hover:bg-muted/25",
-                    !disabled && "cursor-pointer",
+                    'h-12 bg-card hover:bg-muted/25',
+                    !disabled && 'cursor-pointer',
                     row.original.id === orderId &&
-                      "bg-primary/[0.04] hover:bg-primary/[0.08]"
+                      'bg-primary/[0.04] hover:bg-primary/[0.08]',
                   )}
                   onClick={() => handleSelect(row.original.id)}
                 >
@@ -154,7 +153,7 @@ function OrderTable({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -176,7 +175,7 @@ function OrderTable({
             className="flex-1"
           />
         )}
-        {orderId !== "" && (
+        {orderId !== '' && (
           <Button
             type="button"
             variant="ghost"
@@ -190,7 +189,7 @@ function OrderTable({
         )}
       </div>
     </div>
-  )
+  );
 }
 
 // Step 3: locked until a product is picked; the order table is scoped to it.
@@ -236,8 +235,8 @@ export const NcrOrderCustomerStep = withForm({
                   placeholder="Chọn khách hàng"
                   value={field.state.value || undefined}
                   onValueChange={(next) => {
-                    field.handleChange(next ?? "")
-                    onCustomerChange(next ?? "")
+                    field.handleChange(next ?? '');
+                    onCustomerChange(next ?? '');
                   }}
                   onBlur={field.handleBlur}
                   isInvalid={
@@ -261,6 +260,6 @@ export const NcrOrderCustomerStep = withForm({
           </p>
         )}
       </NcrCreateStepCard>
-    )
+    );
   },
-})
+});

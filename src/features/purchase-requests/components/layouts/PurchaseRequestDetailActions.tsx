@@ -1,20 +1,19 @@
-import { Loader2, Save, Trash2 } from "lucide-react"
-
-import { useServerFn } from "@tanstack/react-start"
-import { Button } from "@/components/ui/button"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { DeletePurchaseRequestDialog } from "@/features/purchase-requests/components/composites/DeletePurchaseRequestDialog"
-import { PurchaseRequestApprovalActions } from "@/features/purchase-requests/components/layouts/PurchaseRequestApprovalActions"
-import { PdfExportActions } from "@/components/shared/composites/PdfExportActions"
-import { exportPurchaseRequestPdf } from "@/features/purchase-requests/api/server-functions/export-purchase-request-pdf.api"
-import type { UsePurchaseRequestNoteResult } from "@/features/purchase-requests/hooks/use-purchase-request-note"
-import { PurchaseRequestStatus } from "@/lib/types/purchase-request.type"
-import type { PurchaseRequestDetail } from "@/lib/types/purchase-request.type"
+import { useServerFn } from '@tanstack/react-start';
+import { Loader2, Save, Trash2 } from 'lucide-react';
+import { PdfExportActions } from '@/components/shared/composites/PdfExportActions';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
+import { exportPurchaseRequestPdf } from '@/features/purchase-requests/api/server-functions/export-purchase-request-pdf.api';
+import { DeletePurchaseRequestDialog } from '@/features/purchase-requests/components/composites/DeletePurchaseRequestDialog';
+import { PurchaseRequestApprovalActions } from '@/features/purchase-requests/components/layouts/PurchaseRequestApprovalActions';
+import type { UsePurchaseRequestNoteResult } from '@/features/purchase-requests/hooks/use-purchase-request-note';
+import type { PurchaseRequestDetail } from '@/lib/types/purchase-request.type';
+import { PurchaseRequestStatus } from '@/lib/types/purchase-request.type';
 
 type PurchaseRequestDetailActionsProps = {
-  purchaseRequest: PurchaseRequestDetail
-  noteDraft: UsePurchaseRequestNoteResult
-}
+  purchaseRequest: PurchaseRequestDetail;
+  noteDraft: UsePurchaseRequestNoteResult;
+};
 
 // Gửi duyệt/Duyệt/Từ chối are real now — PurchaseRequestApprovalActions switches on
 // purchaseRequest.status + permission. Lưu nháp/Sửa were dropped (backend has no header PATCH to power
@@ -23,7 +22,7 @@ export function PurchaseRequestDetailActions({
   purchaseRequest,
   noteDraft,
 }: PurchaseRequestDetailActionsProps) {
-  const exportPurchaseRequestPdfFn = useServerFn(exportPurchaseRequestPdf)
+  const exportPurchaseRequestPdfFn = useServerFn(exportPurchaseRequestPdf);
   return (
     <div className="flex flex-wrap items-center gap-2 print:hidden">
       <PurchaseRequestApprovalActions purchaseRequest={purchaseRequest} />
@@ -70,5 +69,5 @@ export function PurchaseRequestDetailActions({
         formCode="BM 07-01"
       />
     </div>
-  )
+  );
 }

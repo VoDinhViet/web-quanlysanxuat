@@ -1,8 +1,7 @@
-import { useSuspenseQuery } from "@tanstack/react-query"
-
-import { withForm } from "@/hooks/use-app-form"
-import { createSupplyFormDefaultValues } from "@/features/supplies/schemas/create-supply.schema"
-import { supplierOptionsQueryOptions } from "@/features/suppliers/api"
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { supplierOptionsQueryOptions } from '@/features/suppliers/api';
+import { createSupplyFormDefaultValues } from '@/features/supplies/schemas/create-supply.schema';
+import { withForm } from '@/hooks/use-app-form';
 
 export const CreateSupplyExtendedSection = withForm({
   defaultValues: createSupplyFormDefaultValues,
@@ -18,7 +17,7 @@ export const CreateSupplyExtendedSection = withForm({
           value: supplier.id,
           label: supplier.name,
         })),
-    })
+    });
 
     return (
       <div>
@@ -137,6 +136,6 @@ export const CreateSupplyExtendedSection = withForm({
           </form.AppField>
         </div>
       </div>
-    )
+    );
   },
-})
+});

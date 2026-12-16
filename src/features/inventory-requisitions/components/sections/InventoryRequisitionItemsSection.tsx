@@ -1,14 +1,17 @@
-import { useMemo, useState } from "react"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useServerFn } from "@tanstack/react-start"
-import { createColumnHelper, flexRender, useTable } from "@tanstack/react-table"
-import { Loader2, PackageSearch } from "lucide-react"
-import { NumericFormat } from "react-number-format"
-import { toast } from "sonner"
-
-import { Input } from "@/components/ui/input"
-import { ItemImageCell } from "@/components/shared/primitives/ItemImageCell"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import {
+  createColumnHelper,
+  flexRender,
+  useTable,
+} from '@tanstack/react-table';
+import { Loader2, PackageSearch } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { NumericFormat } from 'react-number-format';
+import { toast } from 'sonner';
+import { ItemImageCell } from '@/components/shared/primitives/ItemImageCell';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Input } from '@/components/ui/input';
 import {
   Table,
   TableBody,
@@ -16,43 +19,43 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { updateInventoryRequisition } from "@/features/inventory-requisitions/api/server-functions/update-inventory-requisition.api"
-import { useHasPermission } from "@/hooks/use-permissions"
-import { appTableFeatures } from "@/lib/table-features"
-import { InventoryRequisitionStatus } from "@/lib/types/inventory-requisition.type"
+} from '@/components/ui/table';
+import { updateInventoryRequisition } from '@/features/inventory-requisitions/api/server-functions/update-inventory-requisition.api';
+import { useHasPermission } from '@/hooks/use-permissions';
+import { appTableFeatures } from '@/lib/table-features';
 import type {
   InventoryRequisitionDetail,
   InventoryRequisitionItem,
-} from "@/lib/types/inventory-requisition.type"
+} from '@/lib/types/inventory-requisition.type';
+import { InventoryRequisitionStatus } from '@/lib/types/inventory-requisition.type';
 
 const col = createColumnHelper<
   typeof appTableFeatures,
   InventoryRequisitionItem
->()
-const numberFmt = new Intl.NumberFormat("vi-VN")
+>();
+const numberFmt = new Intl.NumberFormat('vi-VN');
 
 function buildItemColumns(
   detail: InventoryRequisitionDetail,
-  editable: boolean
+  editable: boolean,
 ) {
   return col.columns([
     col.display({
-      id: "stt",
-      header: "STT",
+      id: 'stt',
+      header: 'STT',
       meta: {
-        headerClassName: "w-12 text-center",
-        cellClassName: "text-center text-muted-foreground",
+        headerClassName: 'w-12 text-center',
+        cellClassName: 'text-center text-muted-foreground',
       },
       cell: ({ row }) => row.index + 1,
     }),
 
     col.display({
-      id: "image",
-      header: "Hình ảnh",
+      id: 'image',
+      header: 'Hình ảnh',
       meta: {
-        headerClassName: "w-20 text-center",
-        cellClassName: "py-2 text-center",
+        headerClassName: 'w-20 text-center',
+        cellClassName: 'py-2 text-center',
       },
       cell: ({ row }) => (
         <ItemImageCell
@@ -62,74 +65,74 @@ function buildItemColumns(
       ),
     }),
 
-    col.accessor("item.code", {
-      header: "Mã VT",
-      meta: { headerClassName: "min-w-28" },
+    col.accessor('item.code', {
+      header: 'Mã VT',
+      meta: { headerClassName: 'min-w-28' },
       cell: ({ getValue }) => (
         <span className="font-mono text-xs font-medium">{getValue()}</span>
       ),
     }),
 
-    col.accessor("item.name", {
-      header: "Tên VT",
-      meta: { headerClassName: "min-w-48" },
+    col.accessor('item.name', {
+      header: 'Tên VT',
+      meta: { headerClassName: 'min-w-48' },
     }),
 
-    col.accessor("unit.name", {
-      header: "ĐVT",
+    col.accessor('unit.name', {
+      header: 'ĐVT',
       meta: {
-        headerClassName: "w-16",
-        cellClassName: "text-muted-foreground",
+        headerClassName: 'w-16',
+        cellClassName: 'text-muted-foreground',
       },
     }),
 
-    col.accessor("bomQuantity", {
-      header: "SL BOM",
+    col.accessor('bomQuantity', {
+      header: 'SL BOM',
       meta: {
-        headerClassName: "min-w-20 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'min-w-20 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ getValue }) => {
-        const value = getValue()
-        return value !== null ? numberFmt.format(value) : "—"
+        const value = getValue();
+        return value !== null ? numberFmt.format(value) : '—';
       },
     }),
 
-    col.accessor("issuedQuantity", {
-      header: "Đã lãnh",
+    col.accessor('issuedQuantity', {
+      header: 'Đã lãnh',
       meta: {
-        headerClassName: "min-w-20 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'min-w-20 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ getValue }) => {
-        const value = getValue()
-        return value !== null ? numberFmt.format(value) : "—"
+        const value = getValue();
+        return value !== null ? numberFmt.format(value) : '—';
       },
     }),
 
-    col.accessor("onHand", {
-      header: "Tồn thực tế",
+    col.accessor('onHand', {
+      header: 'Tồn thực tế',
       meta: {
-        headerClassName: "min-w-24 text-right",
-        cellClassName: "text-right tabular-nums",
+        headerClassName: 'min-w-24 text-right',
+        cellClassName: 'text-right tabular-nums',
       },
       cell: ({ getValue }) => numberFmt.format(getValue()),
     }),
 
-    col.accessor("reservedQuantity", {
-      header: "Đã giữ",
+    col.accessor('reservedQuantity', {
+      header: 'Đã giữ',
       meta: {
-        headerClassName: "min-w-20 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'min-w-20 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ getValue }) => numberFmt.format(getValue()),
     }),
 
-    col.accessor("issuableQuantity", {
-      header: "Có thể lãnh",
+    col.accessor('issuableQuantity', {
+      header: 'Có thể lãnh',
       meta: {
-        headerClassName: "min-w-24 text-right",
-        cellClassName: "text-right tabular-nums font-medium text-foreground",
+        headerClassName: 'min-w-24 text-right',
+        cellClassName: 'text-right tabular-nums font-medium text-foreground',
       },
       cell: ({ row }) => (
         <IssuableQuantityCell
@@ -140,27 +143,27 @@ function buildItemColumns(
       ),
     }),
 
-    col.accessor("availableQuantity", {
-      header: "Khả dụng",
+    col.accessor('availableQuantity', {
+      header: 'Khả dụng',
       meta: {
-        headerClassName: "min-w-24 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'min-w-24 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ getValue }) => {
-        const value = getValue()
+        const value = getValue();
         return (
-          <span className={value < 0 ? "font-medium text-destructive" : ""}>
+          <span className={value < 0 ? 'font-medium text-destructive' : ''}>
             {numberFmt.format(value)}
           </span>
-        )
+        );
       },
     }),
 
-    col.accessor("quantity", {
-      header: "SL lãnh",
+    col.accessor('quantity', {
+      header: 'SL lãnh',
       meta: {
-        headerClassName: "min-w-28 text-right",
-        cellClassName: "text-right tabular-nums font-medium text-primary",
+        headerClassName: 'min-w-28 text-right',
+        cellClassName: 'text-right tabular-nums font-medium text-primary',
       },
       cell: ({ row }) => (
         <InventoryRequisitionQuantityCell
@@ -171,46 +174,46 @@ function buildItemColumns(
       ),
     }),
 
-    col.accessor("note", {
-      header: "Ghi chú",
-      meta: { headerClassName: "min-w-36" },
-      cell: ({ getValue }) => getValue() ?? "—",
+    col.accessor('note', {
+      header: 'Ghi chú',
+      meta: { headerClassName: 'min-w-36' },
+      cell: ({ getValue }) => getValue() ?? '—',
     }),
-  ])
+  ]);
 }
 
 type InventoryRequisitionItemsSectionProps = {
-  detail: InventoryRequisitionDetail
-}
+  detail: InventoryRequisitionDetail;
+};
 
 export function InventoryRequisitionItemsSection({
   detail,
 }: InventoryRequisitionItemsSectionProps) {
-  const canUpdate = useHasPermission("inventory-requisitions:update")
+  const canUpdate = useHasPermission('inventory-requisitions:update');
   // Phiếu `REJECTED` cũng sửa được: BE tự đưa về `DRAFT` ngay lúc lưu (`ensureRequisitionEditable`),
   // sau đó người dùng bấm "Gửi duyệt" như phiếu nháp.
   const editableStatuses: InventoryRequisitionStatus[] = [
     InventoryRequisitionStatus.DRAFT,
     InventoryRequisitionStatus.REJECTED,
-  ]
-  const editable = canUpdate && editableStatuses.includes(detail.status)
+  ];
+  const editable = canUpdate && editableStatuses.includes(detail.status);
 
   const columns = useMemo(
     () => buildItemColumns(detail, editable),
-    [detail, editable]
-  )
+    [detail, editable],
+  );
 
   const table = useTable({
     data: detail.items,
     columns,
     getRowId: (requisitionItem) => requisitionItem.id,
     features: appTableFeatures,
-  })
+  });
 
   const totalQuantity = detail.items.reduce(
     (sum, item) => sum + item.quantity,
-    0
-  )
+    0,
+  );
 
   return (
     <div className="border-b border-border not-first:border-t">
@@ -246,7 +249,7 @@ export function InventoryRequisitionItemsSection({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -265,7 +268,7 @@ export function InventoryRequisitionItemsSection({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -289,7 +292,7 @@ export function InventoryRequisitionItemsSection({
         </div>
       )}
     </div>
-  )
+  );
 }
 
 function IssuableQuantityCell({
@@ -297,13 +300,13 @@ function IssuableQuantityCell({
   detail,
   editable,
 }: {
-  item: InventoryRequisitionItem
-  detail: InventoryRequisitionDetail
-  editable: boolean
+  item: InventoryRequisitionItem;
+  detail: InventoryRequisitionDetail;
+  editable: boolean;
 }) {
-  const queryClient = useQueryClient()
-  const updateRequisitionFn = useServerFn(updateInventoryRequisition)
-  const issuable = item.issuableQuantity
+  const queryClient = useQueryClient();
+  const updateRequisitionFn = useServerFn(updateInventoryRequisition);
+  const issuable = item.issuableQuantity;
 
   const { mutate: quickFill, isPending } = useMutation({
     mutationFn: () => {
@@ -311,27 +314,27 @@ function IssuableQuantityCell({
         itemId: row.item.id,
         quantity: row.id === item.id ? issuable : row.quantity,
         note: row.note,
-      }))
+      }));
       return updateRequisitionFn({
         data: {
           requisitionId: detail.id,
           items: nextItems,
         },
-      })
+      });
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: ["inventory-requisitions"],
-      })
+        queryKey: ['inventory-requisitions'],
+      });
       toast.success(
-        `Đã cập nhật SL lãnh của ${item.item.code}: ${numberFmt.format(issuable)}`
-      )
+        `Đã cập nhật SL lãnh của ${item.item.code}: ${numberFmt.format(issuable)}`,
+      );
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   if (!editable || issuable <= 0 || issuable === item.quantity) {
-    return <span>{numberFmt.format(issuable)}</span>
+    return <span>{numberFmt.format(issuable)}</span>;
   }
 
   return (
@@ -344,7 +347,7 @@ function IssuableQuantityCell({
     >
       {numberFmt.format(issuable)}
     </button>
-  )
+  );
 }
 
 function InventoryRequisitionQuantityCell({
@@ -352,15 +355,15 @@ function InventoryRequisitionQuantityCell({
   detail,
   editable,
 }: {
-  item: InventoryRequisitionItem
-  detail: InventoryRequisitionDetail
-  editable: boolean
+  item: InventoryRequisitionItem;
+  detail: InventoryRequisitionDetail;
+  editable: boolean;
 }) {
-  const queryClient = useQueryClient()
-  const updateRequisitionFn = useServerFn(updateInventoryRequisition)
+  const queryClient = useQueryClient();
+  const updateRequisitionFn = useServerFn(updateInventoryRequisition);
   // Số đang gõ; null nghĩa là ô hiển thị số lượng đã lưu trên server.
-  const [draftQuantity, setDraftQuantity] = useState<number | null>(null)
-  const value = draftQuantity ?? item.quantity
+  const [draftQuantity, setDraftQuantity] = useState<number | null>(null);
+  const value = draftQuantity ?? item.quantity;
 
   const { mutate: save, isPending } = useMutation({
     mutationFn: (nextQuantity: number) => {
@@ -368,57 +371,57 @@ function InventoryRequisitionQuantityCell({
         itemId: row.item.id,
         quantity: row.id === item.id ? nextQuantity : row.quantity,
         note: row.note,
-      }))
+      }));
       return updateRequisitionFn({
         data: {
           requisitionId: detail.id,
           items: nextItems,
         },
-      })
+      });
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({
-        queryKey: ["inventory-requisitions"],
-      })
-      setDraftQuantity(null)
-      toast.success(`Đã cập nhật số lượng lãnh của ${item.item.code}`)
+        queryKey: ['inventory-requisitions'],
+      });
+      setDraftQuantity(null);
+      toast.success(`Đã cập nhật số lượng lãnh của ${item.item.code}`);
     },
     onError: (error) => {
-      toast.error(error.message)
-      setDraftQuantity(null)
+      toast.error(error.message);
+      setDraftQuantity(null);
     },
-  })
+  });
 
   if (!editable) {
     return (
       <span className="font-medium text-primary tabular-nums">
         {numberFmt.format(item.quantity)}
       </span>
-    )
+    );
   }
 
   const handleCommit = () => {
     if (value === item.quantity) {
-      setDraftQuantity(null)
-      return
+      setDraftQuantity(null);
+      return;
     }
 
     if (!(value > 0)) {
-      toast.error("Số lượng lãnh phải lớn hơn 0.")
-      setDraftQuantity(null)
-      return
+      toast.error('Số lượng lãnh phải lớn hơn 0.');
+      setDraftQuantity(null);
+      return;
     }
 
     if (value > item.issuableQuantity) {
       toast.error(
-        `Số lượng lãnh không được vượt quá số lượng có thể lãnh (${numberFmt.format(item.issuableQuantity)}).`
-      )
-      setDraftQuantity(null)
-      return
+        `Số lượng lãnh không được vượt quá số lượng có thể lãnh (${numberFmt.format(item.issuableQuantity)}).`,
+      );
+      setDraftQuantity(null);
+      return;
     }
 
-    save(value)
-  }
+    save(value);
+  };
 
   return (
     <div className="flex items-center justify-end gap-1.5">
@@ -431,13 +434,13 @@ function InventoryRequisitionQuantityCell({
         allowNegative={false}
         disabled={isPending}
         onValueChange={(values, sourceInfo) => {
-          if (sourceInfo.source === "event") {
-            setDraftQuantity(values.floatValue ?? 0)
+          if (sourceInfo.source === 'event') {
+            setDraftQuantity(values.floatValue ?? 0);
           }
         }}
         onKeyDown={(event) => {
-          if (event.key === "Enter") {
-            event.currentTarget.blur()
+          if (event.key === 'Enter') {
+            event.currentTarget.blur();
           }
         }}
         onBlur={handleCommit}
@@ -447,5 +450,5 @@ function InventoryRequisitionQuantityCell({
         <Loader2 className="size-3.5 animate-spin text-muted-foreground" />
       )}
     </div>
-  )
+  );
 }

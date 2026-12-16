@@ -1,10 +1,10 @@
-import { withForm } from "@/hooks/use-app-form"
-import { createSupplierFormDefaultValues } from "@/features/suppliers/schemas/create-supplier.schema"
-import { SupplierDocumentsField } from "@/features/suppliers/components/composites/SupplierDocumentsField"
-import { supplierStatusLabels } from "@/lib/types/supplier.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
+import { SupplierDocumentsField } from '@/features/suppliers/components/composites/SupplierDocumentsField';
+import { createSupplierFormDefaultValues } from '@/features/suppliers/schemas/create-supplier.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { supplierStatusLabels } from '@/lib/types/supplier.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-const statusOptions = buildOptionsFromLabels(supplierStatusLabels)
+const statusOptions = buildOptionsFromLabels(supplierStatusLabels);
 
 export const CreateSupplierOtherSection = withForm({
   defaultValues: createSupplierFormDefaultValues,
@@ -56,6 +56,6 @@ export const CreateSupplierOtherSection = withForm({
           </form.Field>
         </div>
       </div>
-    )
+    );
   },
-})
+});

@@ -1,115 +1,115 @@
-import { useMemo } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useSuspenseQuery } from "@tanstack/react-query"
-import { Download, RotateCw } from "lucide-react"
-import { toast } from "sonner"
+import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { Download, RotateCw } from 'lucide-react';
+import { useMemo } from 'react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { exportIqc } from "@/features/iqc/api/server-functions/export-iqc.api"
-import { supplierOptionsQueryOptions } from "@/features/suppliers/api"
-import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
-import type { IqcResult, IqcStatus } from "@/lib/types/iqc.type"
-import { iqcResultLabels, iqcStatusLabels } from "@/lib/types/iqc.type"
-import type { SelectOption } from "@/lib/utils"
+} from '@/components/ui/select';
+import { exportIqc } from '@/features/iqc/api/server-functions/export-iqc.api';
+import { supplierOptionsQueryOptions } from '@/features/suppliers/api';
+import { downloadBase64File, XLSX_MIME_TYPE } from '@/lib/download-file';
+import type { IqcResult, IqcStatus } from '@/lib/types/iqc.type';
+import { iqcResultLabels, iqcStatusLabels } from '@/lib/types/iqc.type';
+import type { SelectOption } from '@/lib/utils';
 
 export function IqcTableFilter() {
-  const search = useSearch({ from: "/(authed)/manage_/iqc/" })
-  const navigate = useNavigate({ from: "/manage/iqc/" })
+  const search = useSearch({ from: '/(authed)/manage_/iqc/' });
+  const navigate = useNavigate({ from: '/manage/iqc/' });
 
   // The route loader already prefetches this — resolves synchronously off cache.
   const { data: supplierOptions } = useSuspenseQuery(
-    supplierOptionsQueryOptions()
-  )
+    supplierOptionsQueryOptions(),
+  );
 
   const iqcResultFilterOptions = useMemo<SelectOption[]>(
     () => [
-      { value: "all", label: "Tất cả" },
+      { value: 'all', label: 'Tất cả' },
       ...Object.entries(iqcResultLabels).map(([value, label]) => ({
         value,
         label,
       })),
     ],
-    []
-  )
+    [],
+  );
 
   const iqcStatusFilterOptions = useMemo<SelectOption[]>(
     () => [
-      { value: "all", label: "Tất cả" },
+      { value: 'all', label: 'Tất cả' },
       ...Object.entries(iqcStatusLabels).map(([value, label]) => ({
         value,
         label,
       })),
     ],
-    []
-  )
+    [],
+  );
 
   const supplierFilterOptions = useMemo<SelectOption[]>(
     () => [
-      { value: "all", label: "Tất cả" },
+      { value: 'all', label: 'Tất cả' },
       ...supplierOptions.map((option) => ({
         value: option.id,
         label: option.name,
       })),
     ],
-    [supplierOptions]
-  )
+    [supplierOptions],
+  );
 
-  const exportIqcFn = useServerFn(exportIqc)
+  const exportIqcFn = useServerFn(exportIqc);
   const { mutateAsync: exportExcel, isPending: isExporting } = useMutation({
     mutationFn: () => exportIqcFn({ data: search }),
-  })
+  });
 
   const handleExport = () => {
     toast.promise(
       exportExcel().then(({ base64, filename }) => {
-        downloadBase64File(base64, filename, XLSX_MIME_TYPE)
+        downloadBase64File(base64, filename, XLSX_MIME_TYPE);
       }),
       {
-        loading: "Đang xuất file Excel IQC...",
-        success: "Đã xuất file Excel IQC",
-        error: (error) => error.message || "Xuất file thất bại",
-      }
-    )
-  }
+        loading: 'Đang xuất file Excel IQC...',
+        success: 'Đã xuất file Excel IQC',
+        error: (error) => error.message || 'Xuất file thất bại',
+      },
+    );
+  };
 
   const handleResultChange = (value: string | null) => {
     void navigate({
       search: (prev) => ({
         ...prev,
-        result: !value || value === "all" ? undefined : (value as IqcResult),
+        result: !value || value === 'all' ? undefined : (value as IqcResult),
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const handleStatusChange = (value: string | null) => {
     void navigate({
       search: (prev) => ({
         ...prev,
-        status: !value || value === "all" ? undefined : (value as IqcStatus),
+        status: !value || value === 'all' ? undefined : (value as IqcStatus),
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const handleSupplierChange = (value: string | null) => {
     void navigate({
       search: (prev) => ({
         ...prev,
-        supplierId: !value || value === "all" ? undefined : value,
+        supplierId: !value || value === 'all' ? undefined : value,
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const resetFilters = () => {
     void navigate({
@@ -120,11 +120,11 @@ export function IqcTableFilter() {
           result: _result,
           status: _status,
           ...rest
-        } = prev
-        return { ...rest, page: 1 }
+        } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
@@ -140,7 +140,7 @@ export function IqcTableFilter() {
             </Label>
             <Select
               items={supplierFilterOptions}
-              value={search.supplierId ?? "all"}
+              value={search.supplierId ?? 'all'}
               onValueChange={handleSupplierChange}
             >
               <SelectTrigger id="iqc-supplier" className="w-full text-xs">
@@ -166,7 +166,7 @@ export function IqcTableFilter() {
             </Label>
             <Select
               items={iqcResultFilterOptions}
-              value={search.result ?? "all"}
+              value={search.result ?? 'all'}
               onValueChange={handleResultChange}
             >
               <SelectTrigger id="iqc-result" className="w-full text-xs">
@@ -192,7 +192,7 @@ export function IqcTableFilter() {
             </Label>
             <Select
               items={iqcStatusFilterOptions}
-              value={search.status ?? "all"}
+              value={search.status ?? 'all'}
               onValueChange={handleStatusChange}
             >
               <SelectTrigger id="iqc-status" className="w-full text-xs">
@@ -218,7 +218,7 @@ export function IqcTableFilter() {
             onClick={handleExport}
           >
             <Download className="size-4" />
-            {isExporting ? "Đang xuất..." : "Xuất Excel"}
+            {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
           </Button>
 
           <Button
@@ -233,5 +233,5 @@ export function IqcTableFilter() {
         </div>
       </div>
     </div>
-  )
+  );
 }

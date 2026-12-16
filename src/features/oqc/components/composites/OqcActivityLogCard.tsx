@@ -1,20 +1,20 @@
-import { History } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
+import { History } from '@solar-icons/react';
+import { format, parseISO } from 'date-fns';
 
-import { OqcDetailSectionCard } from "@/features/oqc/components/layouts/OqcDetailSectionCard"
-import { vnZone } from "@/lib/time"
-import type { OqcDetail } from "@/lib/types/oqc.type"
-import { cn } from "@/lib/utils"
+import { OqcDetailSectionCard } from '@/features/oqc/components/layouts/OqcDetailSectionCard';
+import { vnZone } from '@/lib/time';
+import type { OqcDetail } from '@/lib/types/oqc.type';
+import { cn } from '@/lib/utils';
 
 type OqcActivityLogCardProps = {
-  oqc: OqcDetail
-}
+  oqc: OqcDetail;
+};
 
 type LogEntry = {
-  label: string
-  actorName: string | null
-  at: string | null
-}
+  label: string;
+  actorName: string | null;
+  at: string | null;
+};
 
 // NHẬT KÝ — 3 mốc audit trail của phiếu (tạo → xác nhận → xử lý). oqc.type.ts đã trả về đủ
 // creatorBy/createdAt, confirmerBy/confirmedAt, resolverBy/resolvedAt từ trước nhưng chưa nơi
@@ -23,21 +23,21 @@ type LogEntry = {
 export function OqcActivityLogCard({ oqc }: OqcActivityLogCardProps) {
   const entries: LogEntry[] = [
     {
-      label: "Tạo phiếu",
+      label: 'Tạo phiếu',
       actorName: oqc.creatorBy?.fullName ?? null,
       at: oqc.createdAt,
     },
     {
-      label: "Xác nhận kết quả",
+      label: 'Xác nhận kết quả',
       actorName: oqc.confirmerBy?.fullName ?? null,
       at: oqc.confirmedAt,
     },
     {
-      label: "Xử lý",
+      label: 'Xử lý',
       actorName: oqc.resolverBy?.fullName ?? null,
       at: oqc.resolvedAt,
     },
-  ]
+  ];
 
   return (
     <OqcDetailSectionCard
@@ -50,18 +50,18 @@ export function OqcActivityLogCard({ oqc }: OqcActivityLogCardProps) {
           <li key={entry.label} className="flex items-start gap-2">
             <span
               className={cn(
-                "mt-1 size-1.5 shrink-0 rounded-full",
-                entry.at ? "bg-primary" : "bg-muted-foreground/40"
+                'mt-1 size-1.5 shrink-0 rounded-full',
+                entry.at ? 'bg-primary' : 'bg-muted-foreground/40',
               )}
             />
             <div className="min-w-0">
               <p className="font-medium text-foreground">{entry.label}</p>
               {entry.at ? (
                 <p className="text-muted-foreground">
-                  {entry.actorName ?? "—"} ·{" "}
+                  {entry.actorName ?? '—'} ·{' '}
                   {format(
                     parseISO(entry.at, { in: vnZone }),
-                    "dd/MM/yyyy HH:mm"
+                    'dd/MM/yyyy HH:mm',
                   )}
                 </p>
               ) : (
@@ -72,5 +72,5 @@ export function OqcActivityLogCard({ oqc }: OqcActivityLogCardProps) {
         ))}
       </ol>
     </OqcDetailSectionCard>
-  )
+  );
 }

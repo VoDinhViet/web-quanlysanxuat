@@ -1,14 +1,14 @@
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { Gallery } from "@solar-icons/react"
-import { Eye } from "lucide-react"
+import { Gallery } from '@solar-icons/react';
+import { Eye } from 'lucide-react';
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
 
-import { LinkButton } from "@/components/ui/button"
+import { LinkButton } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import type { FileResource } from "@/lib/types/file.type"
+} from '@/components/ui/tooltip';
+import type { FileResource } from '@/lib/types/file.type';
 
 // `image` is the product's image, already resolved server-side (ProductionJobResDto.image) — the
 // list row no longer carries a `product` object to read it off (see production-job.type.ts), so
@@ -24,12 +24,12 @@ export function ProductImageCell({ image }: { image: FileResource | null }) {
         <Gallery className="size-4 text-muted-foreground/50" />
       )}
     </div>
-  )
+  );
 }
 
 type ProductionJobActionsCellProps = {
-  productionJobId: string
-}
+  productionJobId: string;
+};
 
 export function ProductionJobActionsCell({
   productionJobId,
@@ -42,7 +42,7 @@ export function ProductionJobActionsCell({
             <LinkButton
               to="/manage/production-jobs/$productionJobId"
               params={{ productionJobId }}
-              search={{ tab: "info" }}
+              search={{ tab: 'info' }}
               variant="outline"
               size="icon-sm"
               aria-label="Xem chi tiết"
@@ -55,5 +55,5 @@ export function ProductionJobActionsCell({
         <TooltipContent>Xem chi tiết</TooltipContent>
       </Tooltip>
     </div>
-  )
+  );
 }

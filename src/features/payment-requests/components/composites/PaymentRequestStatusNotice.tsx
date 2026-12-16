@@ -1,11 +1,10 @@
-import { TriangleAlert } from "lucide-react"
-
-import { PaymentRequestStatus } from "@/lib/types/payment-request.type"
-import type { PaymentRequestDetail } from "@/lib/types/payment-request.type"
+import { TriangleAlert } from 'lucide-react';
+import type { PaymentRequestDetail } from '@/lib/types/payment-request.type';
+import { PaymentRequestStatus } from '@/lib/types/payment-request.type';
 
 type PaymentRequestStatusNoticeProps = {
-  paymentRequest: PaymentRequestDetail
-}
+  paymentRequest: PaymentRequestDetail;
+};
 
 // Viết riêng trong feature — không dùng shared StatusNotice, vì tông destructive của nó không
 // hợp với success. Chỉ CANCELLED và REJECTED mới cần dải thông báo (có lý do đi kèm); PAID không
@@ -23,7 +22,7 @@ export function PaymentRequestStatusNotice({
         title="Yêu cầu thanh toán đã bị hủy"
         reason={paymentRequest.cancellationReason}
       />
-    )
+    );
   }
 
   if (
@@ -36,17 +35,17 @@ export function PaymentRequestStatusNotice({
         reason={paymentRequest.rejectionReason}
         hint="Người mua hàng sửa lại thông tin rồi đề nghị thanh toán lại."
       />
-    )
+    );
   }
 
-  return null
+  return null;
 }
 
 type NoticeBannerProps = {
-  title: string
-  reason: string
-  hint?: string
-}
+  title: string;
+  reason: string;
+  hint?: string;
+};
 
 function NoticeBanner({ title, reason, hint }: NoticeBannerProps) {
   return (
@@ -58,5 +57,5 @@ function NoticeBanner({ title, reason, hint }: NoticeBannerProps) {
         {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
       </div>
     </div>
-  )
+  );
 }

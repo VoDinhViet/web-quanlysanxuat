@@ -1,19 +1,19 @@
-import { Eye } from "lucide-react"
+import { Eye } from 'lucide-react';
 
-import { LinkButton } from "@/components/ui/button"
+import { LinkButton } from '@/components/ui/button';
 
 // Renders the first source code + a "+N" suffix for the rest — a PO can gather lines from
 // several PRs at once (see PurchaseOrderSourceRef in purchase-order.type.ts), so a single-code
 // cell would silently drop data.
 type PurchaseOrderSourceCellProps = {
-  codes: string[]
-}
+  codes: string[];
+};
 
 export function PurchaseOrderSourceCell({
   codes,
 }: PurchaseOrderSourceCellProps) {
   if (codes.length === 0) {
-    return <span className="text-xs text-muted-foreground">—</span>
+    return <span className="text-xs text-muted-foreground">—</span>;
   }
 
   return (
@@ -25,14 +25,14 @@ export function PurchaseOrderSourceCell({
         </span>
       )}
     </span>
-  )
+  );
 }
 
-const amountFormatter = new Intl.NumberFormat("vi-VN")
+const amountFormatter = new Intl.NumberFormat('vi-VN');
 
 type PurchaseOrderAmountCellProps = {
-  value: number
-}
+  value: number;
+};
 
 export function PurchaseOrderAmountCell({
   value,
@@ -41,12 +41,12 @@ export function PurchaseOrderAmountCell({
     <span className="font-medium text-foreground tabular-nums">
       {amountFormatter.format(value)}
     </span>
-  )
+  );
 }
 
 type PurchaseOrderActionsCellProps = {
-  purchaseOrderId: string
-}
+  purchaseOrderId: string;
+};
 
 // "Xem chi tiết" now has a real route — see PurchaseOrderDetailPage.
 export function PurchaseOrderActionsCell({
@@ -65,5 +65,5 @@ export function PurchaseOrderActionsCell({
         <Eye className="size-3.5" />
       </LinkButton>
     </div>
-  )
+  );
 }

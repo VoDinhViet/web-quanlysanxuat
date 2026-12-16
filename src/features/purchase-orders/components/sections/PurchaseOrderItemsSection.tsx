@@ -1,8 +1,8 @@
-import { Box, PackageSearch } from "lucide-react"
-import { useMemo } from "react"
-import type { ReactNode } from "react"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Box, PackageSearch } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { useMemo } from 'react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
 import {
   Table,
@@ -12,20 +12,20 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { buildPurchaseOrderItemColumns } from "@/features/purchase-orders/components/composites/PurchaseOrderItemsTableColumns"
-import { currencyFormatter } from "@/lib/currency"
-import type { PurchaseOrderDetail } from "@/lib/types/purchase-order.type"
+} from '@/components/ui/table';
+import { buildPurchaseOrderItemColumns } from '@/features/purchase-orders/components/composites/PurchaseOrderItemsTableColumns';
+import { currencyFormatter } from '@/lib/currency';
+import { appTableFeatures } from '@/lib/table-features';
+import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 
 type PurchaseOrderItemsSectionProps = {
-  purchaseOrder: PurchaseOrderDetail
-  editable: boolean
+  purchaseOrder: PurchaseOrderDetail;
+  editable: boolean;
   // Khối thanh toán (PurchaseOrderCostsSection) nằm dưới bảng, trong cùng thẻ.
-  children?: ReactNode
-}
+  children?: ReactNode;
+};
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // Thẻ "Chi tiết vật tư" cùng khuôn OrderDetailItemsCard: icon + tiêu đề font-heading, bảng trong
 // khung viền có dòng "Tổng cộng" ở chân, khối thanh toán bên dưới. No pagination — a PO's line
@@ -37,8 +37,8 @@ export function PurchaseOrderItemsSection({
 }: PurchaseOrderItemsSectionProps) {
   const columns = useMemo(
     () => buildPurchaseOrderItemColumns(editable),
-    [editable]
-  )
+    [editable],
+  );
 
   // BE không orderBy items — sắp theo mã vật tư (rồi mã PR) để các dòng cùng vật tư (tách từ
   // cùng 1 dòng RFQ gộp) đứng cạnh nhau, thay vì rải rác theo thứ tự BE trả về.
@@ -46,29 +46,29 @@ export function PurchaseOrderItemsSection({
     () =>
       [...purchaseOrder.items].sort((a, b) => {
         const itemCodeCompare = a.purchaseRequestItem.item.code.localeCompare(
-          b.purchaseRequestItem.item.code
-        )
-        if (itemCodeCompare !== 0) return itemCodeCompare
+          b.purchaseRequestItem.item.code,
+        );
+        if (itemCodeCompare !== 0) return itemCodeCompare;
 
         return a.purchaseRequestItem.purchaseRequest.code.localeCompare(
-          b.purchaseRequestItem.purchaseRequest.code
-        )
+          b.purchaseRequestItem.purchaseRequest.code,
+        );
       }),
-    [purchaseOrder.items]
-  )
+    [purchaseOrder.items],
+  );
 
-  const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0)
+  const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalReceived = items.reduce(
     (sum, item) => sum + item.receivedQuantity,
-    0
-  )
-  const totalRemaining = Math.max(totalQuantity - totalReceived, 0)
+    0,
+  );
+  const totalRemaining = Math.max(totalQuantity - totalReceived, 0);
 
   const table = useTable({
     data: items,
     columns,
     features: appTableFeatures,
-  })
+  });
 
   return (
     <section className="h-fit overflow-hidden rounded-lg bg-card shadow-card">
@@ -100,7 +100,7 @@ export function PurchaseOrderItemsSection({
                         {!header.isPlaceholder &&
                           flexRender(
                             header.column.columnDef.header,
-                            header.getContext()
+                            header.getContext(),
                           )}
                       </TableHead>
                     ))}
@@ -119,7 +119,7 @@ export function PurchaseOrderItemsSection({
                         >
                           {flexRender(
                             cell.column.columnDef.cell,
-                            cell.getContext()
+                            cell.getContext(),
                           )}
                         </TableCell>
                       ))}
@@ -140,7 +140,7 @@ export function PurchaseOrderItemsSection({
                           Đặt: {quantityFormatter.format(totalQuantity)}
                         </p>
                         <p className="text-[11px] text-muted-foreground">
-                          Nhận: {quantityFormatter.format(totalReceived)} • Còn:{" "}
+                          Nhận: {quantityFormatter.format(totalReceived)} • Còn:{' '}
                           {quantityFormatter.format(totalRemaining)}
                         </p>
                       </div>
@@ -159,5 +159,5 @@ export function PurchaseOrderItemsSection({
         )}
       </div>
     </section>
-  )
+  );
 }

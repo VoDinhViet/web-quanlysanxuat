@@ -1,12 +1,15 @@
-import { useState } from "react"
-import { useQuery } from "@tanstack/react-query"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { AddCircle, Magnifier } from "@solar-icons/react"
-import { IdCard } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { AddCircle, Magnifier } from '@solar-icons/react';
+import { useQuery } from '@tanstack/react-query';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { IdCard } from 'lucide-react';
+import { useState } from 'react';
+import { Surface } from '@/components/shared/layouts/Surface';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { TableQueryError } from '@/components/shared/primitives/TableQueryError';
+import { TableQueryLoading } from '@/components/shared/primitives/TableQueryLoading';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import {
   Table,
   TableBody,
@@ -14,41 +17,37 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Surface } from "@/components/shared/layouts/Surface"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
-import { TableQueryLoading } from "@/components/shared/primitives/TableQueryLoading"
-import { CreatePositionDialog } from "@/features/departments/components/composites/CreatePositionDialog"
-import { departmentPositionColumns } from "@/features/departments/components/composites/DepartmentPositionsTableColumns"
-import { positionOptionsQueryOptions } from "@/features/positions/api"
+} from '@/components/ui/table';
+import { CreatePositionDialog } from '@/features/departments/components/composites/CreatePositionDialog';
+import { departmentPositionColumns } from '@/features/departments/components/composites/DepartmentPositionsTableColumns';
+import { positionOptionsQueryOptions } from '@/features/positions/api';
+import { appTableFeatures } from '@/lib/table-features';
 
 type DepartmentPositionsSectionProps = {
-  departmentId: string
-}
+  departmentId: string;
+};
 
 export function DepartmentPositionsSection({
   departmentId,
 }: DepartmentPositionsSectionProps) {
-  const [q, setQ] = useState("")
-  const positionsQuery = useQuery(positionOptionsQueryOptions(departmentId))
+  const [q, setQ] = useState('');
+  const positionsQuery = useQuery(positionOptionsQueryOptions(departmentId));
 
-  const positions = positionsQuery.data ?? []
-  const normalizedQ = q.trim().toLowerCase()
+  const positions = positionsQuery.data ?? [];
+  const normalizedQ = q.trim().toLowerCase();
   const rows = normalizedQ
     ? positions.filter(
         (position) =>
           position.code.toLowerCase().includes(normalizedQ) ||
-          position.name.toLowerCase().includes(normalizedQ)
+          position.name.toLowerCase().includes(normalizedQ),
       )
-    : positions
+    : positions;
 
   const table = useTable({
     data: rows,
     columns: departmentPositionColumns,
     features: appTableFeatures,
-  })
+  });
 
   return (
     <Surface>
@@ -98,12 +97,12 @@ export function DepartmentPositionsSection({
           icon={IdCard}
           title={
             positions.length === 0
-              ? "Chưa có chức vụ nào"
-              : "Không tìm thấy chức vụ phù hợp"
+              ? 'Chưa có chức vụ nào'
+              : 'Không tìm thấy chức vụ phù hợp'
           }
           description={
             positions.length === 0
-              ? "Thêm chức vụ đầu tiên cho phòng ban này để bắt đầu phân công nhân sự."
+              ? 'Thêm chức vụ đầu tiên cho phòng ban này để bắt đầu phân công nhân sự.'
               : undefined
           }
           className="border-0"
@@ -121,7 +120,7 @@ export function DepartmentPositionsSection({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -140,7 +139,7 @@ export function DepartmentPositionsSection({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -151,5 +150,5 @@ export function DepartmentPositionsSection({
         </div>
       )}
     </Surface>
-  )
+  );
 }

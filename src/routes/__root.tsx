@@ -1,44 +1,45 @@
+import { SolarProvider } from '@solar-icons/react';
+import { TanStackDevtools } from '@tanstack/react-devtools';
+import type { QueryClient } from '@tanstack/react-query';
 import {
+  createRootRouteWithContext,
   HeadContent,
   Scripts,
-  createRootRouteWithContext,
-} from "@tanstack/react-router"
-import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
-import { TanStackDevtools } from "@tanstack/react-devtools"
-import { SolarProvider } from "@solar-icons/react"
-import { I18nProvider } from "react-aria-components"
-import type { QueryClient } from "@tanstack/react-query"
+} from '@tanstack/react-router';
+import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
+import { I18nProvider } from 'react-aria-components';
 
-import { ThemeProvider } from "@/components/shared/layouts/ThemeProvider"
-import { Toaster } from "@/components/ui/sonner"
+import { ThemeProvider } from '@/components/shared/layouts/ThemeProvider';
+import { Toaster } from '@/components/ui/sonner';
 // Side-effect import (not `?url`) so Start attaches the CSS to the route
 // manifest and inlines it into the SSR <head> — no separate blocking
 // stylesheet request, which is what caused the flash of unstyled content.
-import appCss from "../styles.css?url"
+import appCss from '../styles.css?url';
+
 // import "../styles.css"
 
 type RouterContext = {
-  queryClient: QueryClient
-}
+  queryClient: QueryClient;
+};
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   head: () => ({
     meta: [
       {
-        charSet: "utf-8",
+        charSet: 'utf-8',
       },
       {
-        name: "viewport",
-        content: "width=device-width, initial-scale=1",
+        name: 'viewport',
+        content: 'width=device-width, initial-scale=1',
       },
       {
-        title: "Web QLSX - Cơ khí Tiến Huy",
+        title: 'Web QLSX - Cơ khí Tiến Huy',
       },
     ],
-    links: [{ rel: "stylesheet", href: appCss }],
+    links: [{ rel: 'stylesheet', href: appCss }],
   }),
   shellComponent: RootDocument,
-})
+});
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
@@ -52,17 +53,17 @@ function RootDocument({ children }: { children: React.ReactNode }) {
               ngày, Select, ...) — mất khi migrate từ Radix sang RAC (xem comment ở
               DatePicker.tsx), gắn lại 1 lần ở gốc app thay vì từng chỗ dùng Calendar riêng lẻ. */}
           <I18nProvider locale="vi-VN">
-            <SolarProvider value={{ weight: "Bold" }}>{children}</SolarProvider>
+            <SolarProvider value={{ weight: 'Bold' }}>{children}</SolarProvider>
           </I18nProvider>
           <Toaster richColors />
         </ThemeProvider>
         <TanStackDevtools
           config={{
-            position: "bottom-right",
+            position: 'bottom-right',
           }}
           plugins={[
             {
-              name: "Tanstack Router",
+              name: 'Tanstack Router',
               render: <TanStackRouterDevtoolsPanel />,
             },
           ]}
@@ -70,5 +71,5 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <Scripts />
       </body>
     </html>
-  )
+  );
 }

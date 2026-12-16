@@ -1,25 +1,25 @@
-import { Link } from "@tanstack/react-router"
-import { Notes } from "@solar-icons/react"
+import { Notes } from '@solar-icons/react';
+import { Link } from '@tanstack/react-router';
 
 import type {
   PurchaseChainNoteItem,
   PurchaseChainNotes,
-} from "@/lib/types/purchase-chain-notes.type"
+} from '@/lib/types/purchase-chain-notes.type';
 
 type RelatedNotesCardProps = {
-  data: PurchaseChainNotes
+  data: PurchaseChainNotes;
   // Ẩn đúng 1 dòng tự tham chiếu chứng từ đang xem — note của chính nó đã hiện ở nơi khác trên
   // trang (header/MetaField riêng của từng feature), không lặp lại ở đây.
-  excludeId?: string
-}
+  excludeId?: string;
+};
 
 type Group = {
-  key: string
-  label: string
-  items: PurchaseChainNoteItem[]
-  toRoute: string
-  paramName: string
-}
+  key: string;
+  label: string;
+  items: PurchaseChainNoteItem[];
+  toRoute: string;
+  paramName: string;
+};
 
 // Component dùng chung cho cả 4 trang chi tiết mua hàng (ĐXMH/Báo giá/Đơn mua/Phiếu kho) — không
 // liệt kê note báo giá vì UI báo giá hiện không có ô ghi chú. Biết
@@ -28,35 +28,35 @@ type Group = {
 export function RelatedNotesCard({ data, excludeId }: RelatedNotesCardProps) {
   const groups: Group[] = [
     {
-      key: "purchaseRequests",
-      label: "Đề xuất mua hàng",
+      key: 'purchaseRequests',
+      label: 'Đề xuất mua hàng',
       items: data.purchaseRequests,
-      toRoute: "/manage/purchase-requests/$purchaseRequestId",
-      paramName: "purchaseRequestId",
+      toRoute: '/manage/purchase-requests/$purchaseRequestId',
+      paramName: 'purchaseRequestId',
     },
     {
-      key: "purchaseOrders",
-      label: "Đơn đặt hàng NCC",
+      key: 'purchaseOrders',
+      label: 'Đơn đặt hàng NCC',
       items: data.purchaseOrders,
-      toRoute: "/manage/purchase-orders/$purchaseOrderId",
-      paramName: "purchaseOrderId",
+      toRoute: '/manage/purchase-orders/$purchaseOrderId',
+      paramName: 'purchaseOrderId',
     },
     {
-      key: "inventoryReceipts",
-      label: "Phiếu nhập kho",
+      key: 'inventoryReceipts',
+      label: 'Phiếu nhập kho',
       items: data.inventoryReceipts,
-      toRoute: "/manage/inventory-receipts/$inventoryReceiptId",
-      paramName: "inventoryReceiptId",
+      toRoute: '/manage/inventory-receipts/$inventoryReceiptId',
+      paramName: 'inventoryReceiptId',
     },
   ]
     .map((group) => ({
       ...group,
       items: group.items.filter((item) => item.id !== excludeId),
     }))
-    .filter((group) => group.items.length > 0)
+    .filter((group) => group.items.length > 0);
 
   if (groups.length === 0) {
-    return null
+    return null;
   }
 
   return (
@@ -82,7 +82,7 @@ export function RelatedNotesCard({ data, excludeId }: RelatedNotesCardProps) {
                     {item.code}
                   </Link>
                   <p className="text-xs text-muted-foreground italic">
-                    {item.note ?? "Chưa có ghi chú"}
+                    {item.note ?? 'Chưa có ghi chú'}
                   </p>
                 </li>
               ))}
@@ -91,5 +91,5 @@ export function RelatedNotesCard({ data, excludeId }: RelatedNotesCardProps) {
         ))}
       </div>
     </section>
-  )
+  );
 }

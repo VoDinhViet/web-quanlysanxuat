@@ -1,35 +1,35 @@
-import { Diskette, HandMoney, Notes } from "@solar-icons/react"
-import { Loader2 } from "lucide-react"
-import { NumericFormat } from "react-number-format"
+import { Diskette, HandMoney, Notes } from '@solar-icons/react';
+import { Loader2 } from 'lucide-react';
+import { NumericFormat } from 'react-number-format';
 
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { PaymentRequestFormSection } from "@/features/payment-requests/components/composites/PaymentRequestFormSection"
-import { formatSignedAmount } from "@/lib/currency"
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { PaymentRequestFormSection } from '@/features/payment-requests/components/composites/PaymentRequestFormSection';
+import { formatSignedAmount } from '@/lib/currency';
 
 type ExtraCost = {
-  extraCost: number
-  extraCostNote: string | null
-}
+  extraCost: number;
+  extraCostNote: string | null;
+};
 
 type PaymentRequestExtraCostFieldProps = {
-  extraCost: number
-  extraCostNote?: string | null
-  currentExtraCost: number
-  currentExtraCostNote: string
-  editable: boolean
-  hasUnsavedChanges?: boolean
-  isSaving?: boolean
-  errorMessage?: string | null
-  onExtraCostChange: (value: ExtraCost) => void
-  onSave?: () => void
-  onRevert?: () => void
-}
+  extraCost: number;
+  extraCostNote?: string | null;
+  currentExtraCost: number;
+  currentExtraCostNote: string;
+  editable: boolean;
+  hasUnsavedChanges?: boolean;
+  isSaving?: boolean;
+  errorMessage?: string | null;
+  onExtraCostChange: (value: ExtraCost) => void;
+  onSave?: () => void;
+  onRevert?: () => void;
+};
 
 export function PaymentRequestExtraCostField({
   extraCost,
-  extraCostNote = "",
+  extraCostNote = '',
   currentExtraCost,
   currentExtraCostNote,
   editable,
@@ -41,7 +41,7 @@ export function PaymentRequestExtraCostField({
   onRevert,
 }: PaymentRequestExtraCostFieldProps) {
   if (!editable) {
-    if (!extraCost && !extraCostNote) return null
+    if (!extraCost && !extraCostNote) return null;
 
     return (
       <div className="min-w-0 space-y-1 text-xs">
@@ -58,7 +58,7 @@ export function PaymentRequestExtraCostField({
           </p>
         )}
       </div>
-    )
+    );
   }
 
   return (
@@ -93,7 +93,7 @@ export function PaymentRequestExtraCostField({
             placeholder="0 ₫"
             className="h-8 bg-card font-mono text-xs text-foreground tabular-nums placeholder:font-sans placeholder:text-muted-foreground/75"
             aria-invalid={Boolean(errorMessage)}
-            value={currentExtraCost || ""}
+            value={currentExtraCost || ''}
             onValueChange={({ floatValue }) =>
               onExtraCostChange({
                 extraCost: floatValue ?? 0,
@@ -164,5 +164,5 @@ export function PaymentRequestExtraCostField({
         </div>
       )}
     </PaymentRequestFormSection>
-  )
+  );
 }

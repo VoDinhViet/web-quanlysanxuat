@@ -2,21 +2,20 @@ import {
   ArchiveDownMinimalistic,
   BoxMinimalistic,
   CartLargeMinimalistic,
-} from "@solar-icons/react"
-
-import { PurchaseLedgerWarningBadge } from "@/features/purchase-ledger/components/primitives/PurchaseLedgerBadges"
+} from '@solar-icons/react';
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from "@/components/ui/hover-card"
-import { cn } from "@/lib/utils"
-import { PurchaseLedgerWarning } from "@/lib/types/purchase-ledger.type"
+} from '@/components/ui/hover-card';
+import { PurchaseLedgerWarningBadge } from '@/features/purchase-ledger/components/primitives/PurchaseLedgerBadges';
+import { PurchaseLedgerWarning } from '@/lib/types/purchase-ledger.type';
+import { cn } from '@/lib/utils';
 
 type PurchaseLedgerSourceCellProps = {
-  buyerPoNo: string | null
-  requestNote: string | null
-}
+  buyerPoNo: string | null;
+  requestNote: string | null;
+};
 
 // "PO liên quan / Lý do" shows exactly one of the two, never both: the PO / reason on the request
 // header (`requestNote`, editable by the user) when there is one, otherwise the customer PO number
@@ -34,7 +33,7 @@ export function PurchaseLedgerSourceCell({
       >
         {requestNote}
       </span>
-    )
+    );
   }
 
   return buyerPoNo ? (
@@ -43,12 +42,12 @@ export function PurchaseLedgerSourceCell({
     </span>
   ) : (
     <span className="text-xs text-muted-foreground">—</span>
-  )
+  );
 }
 
-type QuantityCellTone = "neutral" | "primary" | "ordered" | "received"
+type QuantityCellTone = 'neutral' | 'primary' | 'ordered' | 'received';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // "ordered" tone reads the value itself, not a fixed class — SL đặt mua = 0 is the same signal
 // PurchaseLedgerWarning.NO_PO is derived from, so it gets flagged red at a glance even before
@@ -56,34 +55,34 @@ const quantityFormatter = new Intl.NumberFormat("vi-VN")
 function resolveQuantityToneClassName(
   tone: QuantityCellTone,
   value: number,
-  comparisonTarget?: number
+  comparisonTarget?: number,
 ): string {
   switch (tone) {
-    case "primary":
-      return "text-primary"
-    case "ordered":
-      return value > 0 ? "text-success" : "text-destructive"
-    case "received": {
-      if (value === 0) return "text-muted-foreground"
+    case 'primary':
+      return 'text-primary';
+    case 'ordered':
+      return value > 0 ? 'text-success' : 'text-destructive';
+    case 'received': {
+      if (value === 0) return 'text-muted-foreground';
       if (
         comparisonTarget !== undefined &&
         comparisonTarget > 0 &&
         value < comparisonTarget
       ) {
-        return "text-amber-600 dark:text-amber-400"
+        return 'text-amber-600 dark:text-amber-400';
       }
-      return "text-success"
+      return 'text-success';
     }
-    case "neutral":
-      return "text-foreground"
+    case 'neutral':
+      return 'text-foreground';
   }
 }
 
 type PurchaseLedgerQuantityCellProps = {
-  value: number
-  tone: QuantityCellTone
-  comparisonTarget?: number
-}
+  value: number;
+  tone: QuantityCellTone;
+  comparisonTarget?: number;
+};
 
 export function PurchaseLedgerQuantityCell({
   value,
@@ -93,21 +92,21 @@ export function PurchaseLedgerQuantityCell({
   return (
     <span
       className={cn(
-        "font-medium tabular-nums",
-        resolveQuantityToneClassName(tone, value, comparisonTarget)
+        'font-medium tabular-nums',
+        resolveQuantityToneClassName(tone, value, comparisonTarget),
       )}
     >
       {quantityFormatter.format(value)}
     </span>
-  )
+  );
 }
 
 type PurchaseLedgerProgressCellProps = {
-  quantity: number
-  orderedQuantity: number
-  receivedQuantity: number
-  unitName: string
-}
+  quantity: number;
+  orderedQuantity: number;
+  receivedQuantity: number;
+  unitName: string;
+};
 
 export function PurchaseLedgerProgressCell({
   quantity,
@@ -118,14 +117,14 @@ export function PurchaseLedgerProgressCell({
   const orderedPct =
     quantity > 0
       ? Math.min(100, Math.round((orderedQuantity / quantity) * 100))
-      : 0
+      : 0;
   const receivedPct =
     quantity > 0
       ? Math.min(100, Math.round((receivedQuantity / quantity) * 100))
-      : 0
+      : 0;
 
-  const isCompleted = receivedQuantity >= quantity && quantity > 0
-  const isOrdered = orderedQuantity >= quantity && quantity > 0
+  const isCompleted = receivedQuantity >= quantity && quantity > 0;
+  const isOrdered = orderedQuantity >= quantity && quantity > 0;
 
   return (
     <HoverCard>
@@ -147,15 +146,15 @@ export function PurchaseLedgerProgressCell({
             {/* Dòng 2: Thực tế Đặt / Nhập */}
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground tabular-nums">
               <span>
-                Đặt:{" "}
+                Đặt:{' '}
                 <span
                   className={cn(
-                    "font-medium",
+                    'font-medium',
                     isOrdered
-                      ? "font-medium text-blue-600 dark:text-blue-400"
+                      ? 'font-medium text-blue-600 dark:text-blue-400'
                       : orderedQuantity > 0
-                        ? "text-foreground"
-                        : "text-muted-foreground/60"
+                        ? 'text-foreground'
+                        : 'text-muted-foreground/60',
                   )}
                 >
                   {quantityFormatter.format(orderedQuantity)}
@@ -163,15 +162,15 @@ export function PurchaseLedgerProgressCell({
               </span>
               <span className="text-muted-foreground/30">•</span>
               <span>
-                Nhập:{" "}
+                Nhập:{' '}
                 <span
                   className={cn(
-                    "font-medium",
+                    'font-medium',
                     isCompleted
-                      ? "font-medium text-emerald-600 dark:text-emerald-400"
+                      ? 'font-medium text-emerald-600 dark:text-emerald-400'
                       : receivedQuantity > 0
-                        ? "text-foreground"
-                        : "text-muted-foreground/60"
+                        ? 'text-foreground'
+                        : 'text-muted-foreground/60',
                   )}
                 >
                   {quantityFormatter.format(receivedQuantity)}
@@ -218,10 +217,10 @@ export function PurchaseLedgerProgressCell({
             <dd className="flex items-center gap-1.5 tabular-nums">
               <span
                 className={cn(
-                  "font-medium",
+                  'font-medium',
                   orderedQuantity > 0
-                    ? "text-foreground"
-                    : "text-muted-foreground/60"
+                    ? 'text-foreground'
+                    : 'text-muted-foreground/60',
                 )}
               >
                 {quantityFormatter.format(orderedQuantity)}
@@ -236,8 +235,8 @@ export function PurchaseLedgerProgressCell({
             <dt className="flex items-center gap-1.5 text-muted-foreground">
               <ArchiveDownMinimalistic
                 className={cn(
-                  "size-3.5",
-                  isCompleted ? "text-emerald-500" : "text-muted-foreground/70"
+                  'size-3.5',
+                  isCompleted ? 'text-emerald-500' : 'text-muted-foreground/70',
                 )}
               />
               <span>Đã nhập kho</span>
@@ -245,12 +244,12 @@ export function PurchaseLedgerProgressCell({
             <dd className="flex items-center gap-1.5 tabular-nums">
               <span
                 className={cn(
-                  "font-medium",
+                  'font-medium',
                   isCompleted
-                    ? "font-medium text-emerald-600 dark:text-emerald-400"
+                    ? 'font-medium text-emerald-600 dark:text-emerald-400'
                     : receivedQuantity > 0
-                      ? "text-foreground"
-                      : "text-muted-foreground/60"
+                      ? 'text-foreground'
+                      : 'text-muted-foreground/60',
                 )}
               >
                 {quantityFormatter.format(receivedQuantity)}
@@ -268,10 +267,10 @@ export function PurchaseLedgerProgressCell({
             <span>Tiến độ nhập kho</span>
             <span
               className={cn(
-                "font-medium tabular-nums",
+                'font-medium tabular-nums',
                 isCompleted
-                  ? "text-emerald-600 dark:text-emerald-400"
-                  : "text-foreground"
+                  ? 'text-emerald-600 dark:text-emerald-400'
+                  : 'text-foreground',
               )}
             >
               {receivedPct}%
@@ -280,8 +279,8 @@ export function PurchaseLedgerProgressCell({
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
             <div
               className={cn(
-                "h-full rounded-full transition-all duration-300",
-                isCompleted ? "bg-emerald-500" : "bg-primary"
+                'h-full rounded-full transition-all duration-300',
+                isCompleted ? 'bg-emerald-500' : 'bg-primary',
               )}
               style={{ width: `${receivedPct}%` }}
             />
@@ -289,25 +288,27 @@ export function PurchaseLedgerProgressCell({
         </div>
       </HoverCardContent>
     </HoverCard>
-  )
+  );
 }
 
 type PurchaseLedgerWarningCellProps = {
-  warnings: PurchaseLedgerWarning[]
-}
+  warnings: PurchaseLedgerWarning[];
+};
 
 export function PurchaseLedgerWarningCell({
   warnings,
 }: PurchaseLedgerWarningCellProps) {
   if (warnings.length === 0) {
-    return <span className="font-mono text-xs text-muted-foreground/40">—</span>
+    return (
+      <span className="font-mono text-xs text-muted-foreground/40">—</span>
+    );
   }
 
   const sortedWarnings = [...warnings].sort((a, b) => {
-    if (a === PurchaseLedgerWarning.URGENT) return -1
-    if (b === PurchaseLedgerWarning.URGENT) return 1
-    return 0
-  })
+    if (a === PurchaseLedgerWarning.URGENT) return -1;
+    if (b === PurchaseLedgerWarning.URGENT) return 1;
+    return 0;
+  });
 
   return (
     <div className="flex flex-row flex-nowrap items-center gap-1.5">
@@ -315,5 +316,5 @@ export function PurchaseLedgerWarningCell({
         <PurchaseLedgerWarningBadge key={warning} warning={warning} />
       ))}
     </div>
-  )
+  );
 }

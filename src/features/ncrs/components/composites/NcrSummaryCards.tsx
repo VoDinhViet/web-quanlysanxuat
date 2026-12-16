@@ -1,53 +1,53 @@
-import type { NcrDetail } from "@/lib/types/ncr.type"
-import { cn } from "@/lib/utils"
+import type { NcrDetail } from '@/lib/types/ncr.type';
+import { cn } from '@/lib/utils';
 
 type NcrSummaryCardsProps = {
-  ncr: NcrDetail
-}
+  ncr: NcrDetail;
+};
 
 type SummaryStat = {
-  label: string
-  value: string
-  caption: string
-  valueClassName?: string
-}
+  label: string;
+  value: string;
+  caption: string;
+  valueClassName?: string;
+};
 
-const numberFormatter = new Intl.NumberFormat("vi-VN")
+const numberFormatter = new Intl.NumberFormat('vi-VN');
 
 function buildSummaryStats(ncr: NcrDetail): SummaryStat[] {
-  const recordOnlyQty = Math.max(0, ncr.ngQty - ncr.reworkQty - ncr.remakeQty)
+  const recordOnlyQty = Math.max(0, ncr.ngQty - ncr.reworkQty - ncr.remakeQty);
 
   return [
     {
-      label: "SL hàng lỗi",
+      label: 'SL hàng lỗi',
       value: numberFormatter.format(ncr.ngQty),
-      caption: "Tổng số lượng NG",
-      valueClassName: "text-destructive",
+      caption: 'Tổng số lượng NG',
+      valueClassName: 'text-destructive',
     },
     {
-      label: "Sửa chữa",
+      label: 'Sửa chữa',
       value: numberFormatter.format(ncr.reworkQty),
-      caption: "Giữ hàng, sửa lại công đoạn đã chọn",
-      valueClassName: "text-warning-ink",
+      caption: 'Giữ hàng, sửa lại công đoạn đã chọn',
+      valueClassName: 'text-warning-ink',
     },
     {
-      label: "Làm mới",
+      label: 'Làm mới',
       value: numberFormatter.format(ncr.remakeQty),
-      caption: "Huỷ hàng lỗi, sản xuất lại đủ routing",
-      valueClassName: "text-info-ink",
+      caption: 'Huỷ hàng lỗi, sản xuất lại đủ routing',
+      valueClassName: 'text-info-ink',
     },
     {
-      label: "Chỉ ghi nhận",
+      label: 'Chỉ ghi nhận',
       value: numberFormatter.format(recordOnlyQty),
-      caption: "Không xử lý, lưu để theo dõi",
+      caption: 'Không xử lý, lưu để theo dõi',
     },
     {
-      label: "Dự toán chi phí",
+      label: 'Dự toán chi phí',
       value: `${numberFormatter.format(ncr.totalCost)} đ`,
       caption: `${ncr.costLines.length} dòng chi phí`,
-      valueClassName: "text-success-ink",
+      valueClassName: 'text-success-ink',
     },
-  ]
+  ];
 }
 
 // Stat row rendered inside the header surface: dividers only, no shell of its own.
@@ -61,8 +61,8 @@ export function NcrSummaryCards({ ncr }: NcrSummaryCardsProps) {
           </dt>
           <dd
             className={cn(
-              "text-xl font-medium text-foreground tabular-nums",
-              stat.valueClassName
+              'text-xl font-medium text-foreground tabular-nums',
+              stat.valueClassName,
             )}
           >
             {stat.value}
@@ -73,5 +73,5 @@ export function NcrSummaryCards({ ncr }: NcrSummaryCardsProps) {
         </div>
       ))}
     </dl>
-  )
+  );
 }

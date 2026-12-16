@@ -1,26 +1,26 @@
-import { Lightbulb, MousePointerClick, NotebookPen, Send } from "lucide-react"
-import type { ComponentType } from "react"
+import { Lightbulb, MousePointerClick, NotebookPen, Send } from 'lucide-react';
+import type { ComponentType } from 'react';
 
 type ActionRow = {
-  icon: ComponentType<{ className?: string }>
-  label: string
-  description: string
-}
+  icon: ComponentType<{ className?: string }>;
+  label: string;
+  description: string;
+};
 
 const actions: ActionRow[] = [
   {
     icon: NotebookPen,
-    label: "Cập nhật",
+    label: 'Cập nhật',
     description:
       'Bấm "Cập nhật" ở cột Thao tác để ghi SL hoàn thành/không đạt của lần này, kèm ngày, ghi chú và ảnh — số được cộng dồn vào SL hiện có.',
   },
   {
     icon: Send,
-    label: "Gửi gia công ngoài",
+    label: 'Gửi gia công ngoài',
     description:
       'Bấm "Gửi gia công ngoài" với công đoạn gia công ngoài để điều hướng sang màn hình tạo phiếu gửi gia công ngoài (OS-OUT).',
   },
-]
+];
 
 export function ProductionExecutionOperationsLegend() {
   return (
@@ -38,7 +38,7 @@ export function ProductionExecutionOperationsLegend() {
               <span className="text-muted-foreground">
                 <strong className="font-medium text-foreground">
                   {action.label}:
-                </strong>{" "}
+                </strong>{' '}
                 {action.description}
               </span>
             </li>
@@ -69,5 +69,5 @@ export function ProductionExecutionOperationsLegend() {
         </div>
       </div>
     </div>
-  )
+  );
 }

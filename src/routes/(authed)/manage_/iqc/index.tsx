@@ -1,15 +1,15 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute } from '@tanstack/react-router';
 
-import { PagePending } from "@/components/shared/layouts/PagePending"
+import { PagePending } from '@/components/shared/layouts/PagePending';
 import {
   iqcStatsQueryOptions,
   iqcsQueryOptions,
-} from "@/features/iqc/api/options"
-import { IqcPage } from "@/features/iqc/pages/IqcPage"
-import { iqcSearchSchema } from "@/features/iqc/schemas/iqc-search.schema"
-import { supplierOptionsQueryOptions } from "@/features/suppliers/api"
+} from '@/features/iqc/api/options';
+import { IqcPage } from '@/features/iqc/pages/IqcPage';
+import { iqcSearchSchema } from '@/features/iqc/schemas/iqc-search.schema';
+import { supplierOptionsQueryOptions } from '@/features/suppliers/api';
 
-export const Route = createFileRoute("/(authed)/manage_/iqc/")({
+export const Route = createFileRoute('/(authed)/manage_/iqc/')({
   validateSearch: iqcSearchSchema,
   // No loaderDeps: a filter/pagination navigation must not create a new route match, which would
   // re-trigger this loader and blank the outlet. The list itself is read client-side in
@@ -18,15 +18,15 @@ export const Route = createFileRoute("/(authed)/manage_/iqc/")({
     Promise.all([
       context.queryClient.query({
         ...iqcsQueryOptions(iqcSearchSchema.parse(location.search)),
-        staleTime: "static",
+        staleTime: 'static',
       }),
       context.queryClient.query({
         ...iqcStatsQueryOptions(),
-        staleTime: "static",
+        staleTime: 'static',
       }),
       context.queryClient.query({
         ...supplierOptionsQueryOptions(),
-        staleTime: "static",
+        staleTime: 'static',
       }),
     ]),
   component: IqcPage,
@@ -35,4 +35,4 @@ export const Route = createFileRoute("/(authed)/manage_/iqc/")({
   // LayoutPagePending's full-page header placeholder, which would stack
   // under the real one.
   pendingComponent: PagePending,
-})
+});

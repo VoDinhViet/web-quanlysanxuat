@@ -1,26 +1,26 @@
-import { useState } from "react"
-import { NumericFormat } from "react-number-format"
+import { useState } from 'react';
+import { NumericFormat } from 'react-number-format';
 
-import { Input } from "@/components/ui/input"
-import { cn } from "@/lib/utils"
+import { Input } from '@/components/ui/input';
+import { cn } from '@/lib/utils';
 
 type NumericCellInputProps = {
-  value: number | undefined
-  onValueChange: (value: number | undefined) => void
-  disabled?: boolean
-  placeholder?: string
+  value: number | undefined;
+  onValueChange: (value: number | undefined) => void;
+  disabled?: boolean;
+  placeholder?: string;
   // Floor enforced on blur (e.g. a requested quantity can't commit as 0) — clamped there rather
   // than blocked while typing, so clearing the field to retype doesn't get fought mid-edit.
-  min?: number
+  min?: number;
   // Ceiling enforced while typing and on blur
-  max?: number
+  max?: number;
   // Most decimals the user can type (e.g. 4 for an order unit price) — omit for no limit.
-  decimalScale?: number
+  decimalScale?: number;
   // Override the default h-8/text-xs sizing for a caller whose row has more room (e.g. a
   // 2-input picker step) — omit to keep every other caller's compact grid-cell sizing unchanged.
-  className?: string
-  "aria-label"?: string
-}
+  className?: string;
+  'aria-label'?: string;
+};
 
 // Bare version of AppFormFields.tsx's NumberField — same NumericFormat recipe, no Field/Label
 // chrome, since a compare-grid or picker cell has no room for either. Promoted to shared once a
@@ -42,43 +42,43 @@ export function NumericCellInput({
   max,
   decimalScale,
   className,
-  "aria-label": ariaLabel,
+  'aria-label': ariaLabel,
 }: NumericCellInputProps) {
-  const [localValue, setLocalValue] = useState(value)
+  const [localValue, setLocalValue] = useState(value);
   // Re-sync local state from an external value change (draft restore, reset) without an effect —
   // adjusting state during render, per React's docs, avoids the extra commit an effect causes.
-  const [syncedValue, setSyncedValue] = useState(value)
+  const [syncedValue, setSyncedValue] = useState(value);
   if (value !== syncedValue) {
-    setSyncedValue(value)
-    setLocalValue(value)
+    setSyncedValue(value);
+    setLocalValue(value);
   }
 
   const commit = () => {
-    let committed = localValue
+    let committed = localValue;
     if (min !== undefined && committed !== undefined && committed < min) {
-      committed = min
+      committed = min;
     }
     if (max !== undefined && committed !== undefined && committed > max) {
-      committed = max
+      committed = max;
     }
-    if (committed !== localValue) setLocalValue(committed)
-    onValueChange(committed)
-  }
+    if (committed !== localValue) setLocalValue(committed);
+    onValueChange(committed);
+  };
 
   return (
     <NumericFormat
       customInput={Input}
-      className={cn("h-8 w-full bg-card text-xs", className)}
-      value={localValue ?? ""}
+      className={cn('h-8 w-full bg-card text-xs', className)}
+      value={localValue ?? ''}
       thousandSeparator="."
       decimalSeparator=","
       decimalScale={decimalScale}
       allowNegative={false}
       isAllowed={(values) => {
-        const { floatValue } = values
-        if (floatValue === undefined) return true
-        if (max !== undefined && floatValue > max) return false
-        return true
+        const { floatValue } = values;
+        if (floatValue === undefined) return true;
+        if (max !== undefined && floatValue > max) return false;
+        return true;
       }}
       placeholder={placeholder}
       aria-label={ariaLabel}
@@ -86,5 +86,5 @@ export function NumericCellInput({
       onBlur={commit}
       disabled={disabled}
     />
-  )
+  );
 }

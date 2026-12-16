@@ -1,20 +1,19 @@
-import { Notes } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
-
-import { Spinner } from "@/components/ui/spinner"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { vnZone } from "@/lib/time"
-import type { ProductionJobNote } from "@/lib/types/production-job.type"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
+import { Notes } from '@solar-icons/react';
+import { format, parseISO } from 'date-fns';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { Spinner } from '@/components/ui/spinner';
+import { vnZone } from '@/lib/time';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
+import type { ProductionJobNote } from '@/lib/types/production-job.type';
 
 type ProductionJobNotesProps = {
-  notes: ProductionJobNote[] | undefined
-  pagination: PaginationMeta | undefined
-  isPending: boolean
-  isError: boolean
-  errorMessage: string | undefined
-  onPageChange: (page: number) => void
-}
+  notes: ProductionJobNote[] | undefined;
+  pagination: PaginationMeta | undefined;
+  isPending: boolean;
+  isError: boolean;
+  errorMessage: string | undefined;
+  onPageChange: (page: number) => void;
+};
 
 // Feed + pager half of ProductionJobNotesSection, split out to keep that file under the ~150-line
 // guideline — the form/mutation stays in the parent since it owns the mutation. The pager only
@@ -46,12 +45,12 @@ export function ProductionJobNotes({
             <li key={note.id} className="rounded-md border border-border p-3">
               <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
                 <span className="font-medium text-foreground">
-                  {note.creator?.fullName ?? "Hệ thống"}
+                  {note.creator?.fullName ?? 'Hệ thống'}
                 </span>
                 <span>
                   {format(
                     parseISO(note.createdAt, { in: vnZone }),
-                    "dd/MM/yyyy HH:mm"
+                    'dd/MM/yyyy HH:mm',
                   )}
                 </span>
               </div>
@@ -72,5 +71,5 @@ export function ProductionJobNotes({
         />
       )}
     </>
-  )
+  );
 }

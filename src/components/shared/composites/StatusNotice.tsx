@@ -1,22 +1,22 @@
-import { format, parseISO } from "date-fns"
-import { TriangleAlert } from "lucide-react"
-import type { ReactNode } from "react"
+import { format, parseISO } from 'date-fns';
+import { TriangleAlert } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-import { vnZone } from "@/lib/time"
-import { cn } from "@/lib/utils"
+import { vnZone } from '@/lib/time';
+import { cn } from '@/lib/utils';
 
 type StatusNoticeProps = {
-  title: string
-  reason: string
-  actorName?: string | null
-  timestamp?: string | null
+  title: string;
+  reason: string;
+  actorName?: string | null;
+  timestamp?: string | null;
   // The one call site (PurchaseRequestRejectionNotice.tsx) that needs a 3rd line — a hint shown
   // only in one of its 2 gated statuses.
-  extra?: ReactNode
+  extra?: ReactNode;
   // `neutral` for a notice that is informative rather than a failure (e.g. a PO closed early).
-  tone?: "destructive" | "neutral"
-  className?: string
-}
+  tone?: 'destructive' | 'neutral';
+  className?: string;
+};
 
 // The destructive-tone banner a detail page opens with when its entity was rejected/cancelled —
 // title, reason, an optional actor+timestamp line. Each domain keeps its own gate (which
@@ -31,30 +31,30 @@ export function StatusNotice({
   actorName,
   timestamp,
   extra,
-  tone = "destructive",
+  tone = 'destructive',
   className,
 }: StatusNoticeProps) {
-  const isNeutral = tone === "neutral"
+  const isNeutral = tone === 'neutral';
 
   return (
     <div
       className={cn(
-        "flex gap-3 rounded-lg border p-4 sm:p-5",
-        isNeutral ? "bg-muted/40" : "border-destructive/30 bg-destructive/5",
-        className
+        'flex gap-3 rounded-lg border p-4 sm:p-5',
+        isNeutral ? 'bg-muted/40' : 'border-destructive/30 bg-destructive/5',
+        className,
       )}
     >
       <TriangleAlert
         className={cn(
-          "mt-0.5 size-5 shrink-0",
-          isNeutral ? "text-muted-foreground" : "text-destructive"
+          'mt-0.5 size-5 shrink-0',
+          isNeutral ? 'text-muted-foreground' : 'text-destructive',
         )}
       />
       <div className="min-w-0 space-y-1">
         <p
           className={cn(
-            "text-sm font-medium",
-            isNeutral ? "text-foreground" : "text-destructive"
+            'text-sm font-medium',
+            isNeutral ? 'text-foreground' : 'text-destructive',
           )}
         >
           {title}
@@ -62,12 +62,12 @@ export function StatusNotice({
         <p className="text-sm text-foreground">{reason}</p>
         {actorName && timestamp ? (
           <p className="text-xs text-muted-foreground">
-            {actorName} ·{" "}
-            {format(parseISO(timestamp, { in: vnZone }), "dd/MM/yyyy HH:mm")}
+            {actorName} ·{' '}
+            {format(parseISO(timestamp, { in: vnZone }), 'dd/MM/yyyy HH:mm')}
           </p>
         ) : null}
         {extra}
       </div>
     </div>
-  )
+  );
 }

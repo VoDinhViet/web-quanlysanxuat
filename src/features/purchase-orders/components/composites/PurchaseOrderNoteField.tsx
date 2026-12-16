@@ -1,16 +1,16 @@
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
-import { toast } from "sonner"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
-import { Textarea } from "@/components/ui/textarea"
-import { updatePurchaseOrder } from "@/features/purchase-orders/api/server-functions/update-purchase-order.api"
+import { Textarea } from '@/components/ui/textarea';
+import { updatePurchaseOrder } from '@/features/purchase-orders/api/server-functions/update-purchase-order.api';
 
 type PurchaseOrderNoteFieldProps = {
-  purchaseOrderId: string
-  note: string | null
-  editable: boolean
-}
+  purchaseOrderId: string;
+  note: string | null;
+  editable: boolean;
+};
 
 // Mirror TableTextCellInput.tsx's local-state-until-blur + render-phase resync (see that file's
 // comment for why the resync shadow state matters: without it, a value corrected server-side —
@@ -22,13 +22,13 @@ export function PurchaseOrderNoteField({
   note,
   editable,
 }: PurchaseOrderNoteFieldProps) {
-  const queryClient = useQueryClient()
-  const updatePurchaseOrderFn = useServerFn(updatePurchaseOrder)
-  const [localValue, setLocalValue] = useState(note ?? "")
-  const [syncedValue, setSyncedValue] = useState(note ?? "")
-  if ((note ?? "") !== syncedValue) {
-    setSyncedValue(note ?? "")
-    setLocalValue(note ?? "")
+  const queryClient = useQueryClient();
+  const updatePurchaseOrderFn = useServerFn(updatePurchaseOrder);
+  const [localValue, setLocalValue] = useState(note ?? '');
+  const [syncedValue, setSyncedValue] = useState(note ?? '');
+  if ((note ?? '') !== syncedValue) {
+    setSyncedValue(note ?? '');
+    setLocalValue(note ?? '');
   }
 
   const { mutate: save } = useMutation({
@@ -37,12 +37,12 @@ export function PurchaseOrderNoteField({
         data: { purchaseOrderId, note: nextNote || null },
       }),
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ["purchase-orders"] }),
+      queryClient.invalidateQueries({ queryKey: ['purchase-orders'] }),
     onError: (error) => {
-      toast.error(error.message)
-      setLocalValue(note ?? "")
+      toast.error(error.message);
+      setLocalValue(note ?? '');
     },
-  })
+  });
 
   if (!editable) {
     return (
@@ -51,10 +51,10 @@ export function PurchaseOrderNoteField({
           Ghi chú
         </p>
         <p className="truncate text-sm font-medium text-foreground">
-          {note ?? "—"}
+          {note ?? '—'}
         </p>
       </div>
-    )
+    );
   }
 
   return (
@@ -72,10 +72,10 @@ export function PurchaseOrderNoteField({
         value={localValue}
         onChange={(event) => setLocalValue(event.target.value)}
         onBlur={() => {
-          if (localValue === (note ?? "")) return
-          save(localValue)
+          if (localValue === (note ?? '')) return;
+          save(localValue);
         }}
       />
     </div>
-  )
+  );
 }

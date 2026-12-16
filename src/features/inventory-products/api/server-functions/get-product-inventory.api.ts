@@ -1,24 +1,23 @@
-import { createServerFn } from "@tanstack/react-start"
-import axios from "axios"
-import { z } from "zod"
+import { createServerFn } from '@tanstack/react-start';
+import axios from 'axios';
+import { z } from 'zod';
+import type { ApiErrorResponse } from '@/lib/http';
+import { http, logHttpError } from '@/lib/http';
+import { toEndOfDayUtcIso } from '@/lib/time';
+import type { ProductInventoryItem } from '@/lib/types/inventory-product.type';
+import type { PaginatedResponse } from '@/lib/types/pagination.type';
+import { optional } from '@/lib/zod-transforms';
 
-import { http, logHttpError } from "@/lib/http"
-import type { ApiErrorResponse } from "@/lib/http"
-import { toEndOfDayUtcIso } from "@/lib/time"
-import type { PaginatedResponse } from "@/lib/types/pagination.type"
-import type { ProductInventoryItem } from "@/lib/types/inventory-product.type"
-import { optional } from "@/lib/zod-transforms"
-
-const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
+const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveGetProductInventoryErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE
+    return GENERIC_ERROR_MESSAGE;
   }
 
   switch (error.response?.data.errorCode) {
     default:
-      return GENERIC_ERROR_MESSAGE
+      return GENERIC_ERROR_MESSAGE;
   }
 }
 
@@ -32,9 +31,9 @@ const getProductInventorySchema = z
   .transform(({ asOfDate, ...rest }) => ({
     ...rest,
     asOfDate: asOfDate ? toEndOfDayUtcIso(asOfDate) : undefined,
-  }))
+  }));
 
-export const getProductInventory = createServerFn({ method: "GET" })
+export const getProductInventory = createServerFn({ method: 'GET' })
   .validator(getProductInventorySchema)
   .handler(
     async ({ data }): Promise<PaginatedResponse<ProductInventoryItem>> => {
@@ -43,13 +42,13 @@ export const getProductInventory = createServerFn({ method: "GET" })
         // không còn cần tự gửi `itemType` như route `/api/inventory` cũ.
         const response = await http.get<
           PaginatedResponse<ProductInventoryItem>
-        >("/api/inventory-products", { params: data })
+        >('/api/inventory-products', { params: data });
 
-        return response.data
+        return response.data;
       } catch (error) {
-        logHttpError(error, "getProductInventory")
+        logHttpError(error, 'getProductInventory');
 
-        throw new Error(resolveGetProductInventoryErrorMessage(error))
+        throw new Error(resolveGetProductInventoryErrorMessage(error));
       }
-    }
-  )
+    },
+  );

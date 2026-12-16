@@ -1,6 +1,6 @@
-import { queryOptions } from "@tanstack/react-query"
+import { queryOptions } from '@tanstack/react-query';
 
-import { getCurrentPermissions } from "@/features/auth/api/server-functions/get-current-permissions.api"
+import { getCurrentPermissions } from '@/features/auth/api/server-functions/get-current-permissions.api';
 
 /**
  * The signed-in user's effective permission codes, fetched from `/api/users/me/permissions` and
@@ -9,6 +9,6 @@ import { getCurrentPermissions } from "@/features/auth/api/server-functions/get-
  * without refetching the whole profile.
  */
 export const currentPermissionsQueryOptions = queryOptions({
-  queryKey: ["auth", "permissions"],
+  queryKey: ['auth', 'permissions'],
   queryFn: () => getCurrentPermissions(),
-})
+});

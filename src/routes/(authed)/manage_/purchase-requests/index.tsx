@@ -1,12 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute } from '@tanstack/react-router';
 
-import { PagePending } from "@/components/shared/layouts/PagePending"
-import { departmentOptionsQueryOptions } from "@/features/departments/api"
-import { purchaseRequestsQueryOptions } from "@/features/purchase-requests/api/options"
-import { PurchaseRequestsPage } from "@/features/purchase-requests/pages/PurchaseRequestsPage"
-import { purchaseRequestsSearchSchema } from "@/features/purchase-requests/schemas/purchase-requests-search.schema"
+import { PagePending } from '@/components/shared/layouts/PagePending';
+import { departmentOptionsQueryOptions } from '@/features/departments/api';
+import { purchaseRequestsQueryOptions } from '@/features/purchase-requests/api/options';
+import { PurchaseRequestsPage } from '@/features/purchase-requests/pages/PurchaseRequestsPage';
+import { purchaseRequestsSearchSchema } from '@/features/purchase-requests/schemas/purchase-requests-search.schema';
 
-export const Route = createFileRoute("/(authed)/manage_/purchase-requests/")({
+export const Route = createFileRoute('/(authed)/manage_/purchase-requests/')({
   validateSearch: purchaseRequestsSearchSchema,
   // No loaderDeps: see production-jobs/index.tsx for why — a filter/pagination navigation
   // must not create a new route match, which would re-trigger this loader and blank
@@ -16,13 +16,13 @@ export const Route = createFileRoute("/(authed)/manage_/purchase-requests/")({
     Promise.all([
       context.queryClient.query({
         ...purchaseRequestsQueryOptions(
-          purchaseRequestsSearchSchema.parse(location.search)
+          purchaseRequestsSearchSchema.parse(location.search),
         ),
-        staleTime: "static",
+        staleTime: 'static',
       }),
       context.queryClient.query({
         ...departmentOptionsQueryOptions(),
-        staleTime: "static",
+        staleTime: 'static',
       }),
     ]),
   component: PurchaseRequestsPage,
@@ -31,4 +31,4 @@ export const Route = createFileRoute("/(authed)/manage_/purchase-requests/")({
   // LayoutPagePending's full-page header placeholder, which would stack
   // under the real one.
   pendingComponent: PagePending,
-})
+});

@@ -1,23 +1,23 @@
-import { useSyncExternalStore } from "react"
+import { useSyncExternalStore } from 'react';
 
-const MOBILE_BREAKPOINT = 768
+const MOBILE_BREAKPOINT = 768;
 
 function subscribe(onChange: () => void) {
-  const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
-  mql.addEventListener("change", onChange)
-  return () => mql.removeEventListener("change", onChange)
+  const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`);
+  mql.addEventListener('change', onChange);
+  return () => mql.removeEventListener('change', onChange);
 }
 
 function getSnapshot() {
-  return window.innerWidth < MOBILE_BREAKPOINT
+  return window.innerWidth < MOBILE_BREAKPOINT;
 }
 
 // SSR has no viewport to check — match the old hook's pre-mount value (falsy)
 // so hydration doesn't mismatch; the real value takes over on the client.
 function getServerSnapshot() {
-  return false
+  return false;
 }
 
 export function useIsMobile() {
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

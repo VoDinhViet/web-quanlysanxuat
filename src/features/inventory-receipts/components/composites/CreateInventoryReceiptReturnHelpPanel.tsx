@@ -1,44 +1,44 @@
-import { CheckCircle, Info } from "lucide-react"
+import { CheckCircle, Info } from 'lucide-react';
 
 type HelpStep = {
-  title: string
-  tips: string[]
-}
+  title: string;
+  tips: string[];
+};
 
 const helpSteps: HelpStep[] = [
   {
-    title: "1. Nhập thông tin chung",
+    title: '1. Nhập thông tin chung',
     tips: [
-      "Chọn khách hàng cung cấp vật tư.",
-      "Chọn “Yêu cầu QC” nếu vật tư cần kiểm tra chất lượng.",
+      'Chọn khách hàng cung cấp vật tư.',
+      'Chọn “Yêu cầu QC” nếu vật tư cần kiểm tra chất lượng.',
     ],
   },
   {
-    title: "2. Chọn vật tư",
+    title: '2. Chọn vật tư',
     tips: [
-      "Tích chọn vật tư khách hàng cung cấp từ danh mục sẵn có.",
-      "Có thể tìm theo mã hoặc tên vật tư, chọn cả trang bằng ô tích ở đầu bảng.",
+      'Tích chọn vật tư khách hàng cung cấp từ danh mục sẵn có.',
+      'Có thể tìm theo mã hoặc tên vật tư, chọn cả trang bằng ô tích ở đầu bảng.',
     ],
   },
   {
-    title: "3. Nhập số lượng & xác nhận",
+    title: '3. Nhập số lượng & xác nhận',
     tips: [
-      "Nhập số lượng thực tế nhận được cho từng vật tư, có thể bỏ bớt vật tư khỏi danh sách.",
-      "Lưu nháp: phiếu ở trạng thái Draft.",
-      "Xác nhận (Chờ IQC): chuyển sang bước kiểm tra chất lượng.",
-      "Xác nhận (Chờ nhập kho): kho bấm “Xác nhận nhập kho” ở trang chi tiết để cộng tồn.",
+      'Nhập số lượng thực tế nhận được cho từng vật tư, có thể bỏ bớt vật tư khỏi danh sách.',
+      'Lưu nháp: phiếu ở trạng thái Draft.',
+      'Xác nhận (Chờ IQC): chuyển sang bước kiểm tra chất lượng.',
+      'Xác nhận (Chờ nhập kho): kho bấm “Xác nhận nhập kho” ở trang chi tiết để cộng tồn.',
     ],
   },
-]
+];
 
 const processingLogic = [
-  "Lưu phiếu ở trạng thái Draft khi chọn “Lưu nháp”.",
-  "Nếu chọn “Xác nhận (Chờ IQC)” → phiếu chuyển sang trạng thái “Chờ IQC”.",
-  "Nếu chọn “Xác nhận (Chờ nhập kho)” → phiếu chuyển sang trạng thái “Chờ nhập kho”, tồn kho chỉ tăng khi kho bấm “Xác nhận nhập kho”.",
-  "Vật tư khách hàng cung cấp bị FAIL QC chỉ xử lý được “Chấp nhận có điều kiện” — chưa có phương án trả lại khách.",
-  "Không cho lưu nếu chưa có ít nhất 1 dòng vật tư.",
-  "Số lượng nhập được phép là số dương (> 0).",
-]
+  'Lưu phiếu ở trạng thái Draft khi chọn “Lưu nháp”.',
+  'Nếu chọn “Xác nhận (Chờ IQC)” → phiếu chuyển sang trạng thái “Chờ IQC”.',
+  'Nếu chọn “Xác nhận (Chờ nhập kho)” → phiếu chuyển sang trạng thái “Chờ nhập kho”, tồn kho chỉ tăng khi kho bấm “Xác nhận nhập kho”.',
+  'Vật tư khách hàng cung cấp bị FAIL QC chỉ xử lý được “Chấp nhận có điều kiện” — chưa có phương án trả lại khách.',
+  'Không cho lưu nếu chưa có ít nhất 1 dòng vật tư.',
+  'Số lượng nhập được phép là số dương (> 0).',
+];
 
 // Sidebar tĩnh cạnh form — không có "Ví dụ sử dụng" (chỉ 1 tình huống, khách hàng cung cấp vật
 // tư, không cần liệt kê ví dụ).
@@ -79,5 +79,5 @@ export function CreateInventoryReceiptReturnHelpPanel() {
         </ul>
       </div>
     </div>
-  )
+  );
 }

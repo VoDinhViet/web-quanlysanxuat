@@ -1,4 +1,5 @@
-import { useNavigate } from "@tanstack/react-router"
+import { useNavigate } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
 import {
   ArrowRight,
   CircleCheck,
@@ -6,23 +7,21 @@ import {
   PackageSearch,
   Send,
   Trash2,
-} from "lucide-react"
-
-import { useServerFn } from "@tanstack/react-start"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { Button, LinkButton } from "@/components/ui/button"
-import { ApproveRequisitionDialog } from "@/features/inventory-requisitions/components/composites/ApproveRequisitionDialog"
-import { DeleteRequisitionDialog } from "@/features/inventory-requisitions/components/composites/DeleteRequisitionDialog"
-import { RejectRequisitionDialog } from "@/features/inventory-requisitions/components/composites/RejectRequisitionDialog"
-import { SendRequisitionDialog } from "@/features/inventory-requisitions/components/composites/SendRequisitionDialog"
-import { PdfExportActions } from "@/components/shared/composites/PdfExportActions"
-import { exportInventoryRequisitionPdf } from "@/features/inventory-requisitions/api/server-functions/export-inventory-requisition-pdf.api"
-import { InventoryRequisitionStatus } from "@/lib/types/inventory-requisition.type"
-import type { InventoryRequisitionDetail } from "@/lib/types/inventory-requisition.type"
+} from 'lucide-react';
+import { PdfExportActions } from '@/components/shared/composites/PdfExportActions';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
+import { exportInventoryRequisitionPdf } from '@/features/inventory-requisitions/api/server-functions/export-inventory-requisition-pdf.api';
+import { ApproveRequisitionDialog } from '@/features/inventory-requisitions/components/composites/ApproveRequisitionDialog';
+import { DeleteRequisitionDialog } from '@/features/inventory-requisitions/components/composites/DeleteRequisitionDialog';
+import { RejectRequisitionDialog } from '@/features/inventory-requisitions/components/composites/RejectRequisitionDialog';
+import { SendRequisitionDialog } from '@/features/inventory-requisitions/components/composites/SendRequisitionDialog';
+import type { InventoryRequisitionDetail } from '@/lib/types/inventory-requisition.type';
+import { InventoryRequisitionStatus } from '@/lib/types/inventory-requisition.type';
 
 type InventoryRequisitionDetailActionsProps = {
-  detail: InventoryRequisitionDetail
-}
+  detail: InventoryRequisitionDetail;
+};
 
 // Thao tác chuẩn theo luồng phê duyệt:
 // - DRAFT: Xoá phiếu (xác nhận) / Gửi duyệt
@@ -34,14 +33,14 @@ export function InventoryRequisitionDetailActions({
   detail,
 }: InventoryRequisitionDetailActionsProps) {
   const exportInventoryRequisitionPdfFn = useServerFn(
-    exportInventoryRequisitionPdf
-  )
-  const navigate = useNavigate()
-  const isDraft = detail.status === InventoryRequisitionStatus.DRAFT
-  const isRejected = detail.status === InventoryRequisitionStatus.REJECTED
+    exportInventoryRequisitionPdf,
+  );
+  const navigate = useNavigate();
+  const isDraft = detail.status === InventoryRequisitionStatus.DRAFT;
+  const isRejected = detail.status === InventoryRequisitionStatus.REJECTED;
   const isPendingApproval =
-    detail.status === InventoryRequisitionStatus.PENDING_APPROVAL
-  const isApproved = detail.status === InventoryRequisitionStatus.APPROVED
+    detail.status === InventoryRequisitionStatus.PENDING_APPROVAL;
+  const isApproved = detail.status === InventoryRequisitionStatus.APPROVED;
 
   return (
     <div className="flex flex-wrap items-center gap-2 print:hidden">
@@ -53,9 +52,9 @@ export function InventoryRequisitionDetailActions({
                 requisition={detail}
                 onDeleted={() => {
                   void navigate({
-                    to: "/manage/inventory-requisitions",
+                    to: '/manage/inventory-requisitions',
                     search: { page: 1, limit: 10 },
-                  })
+                  });
                 }}
                 trigger={
                   <Button
@@ -77,7 +76,7 @@ export function InventoryRequisitionDetailActions({
               trigger={
                 <Button type="button">
                   <Send className="size-4" />
-                  {isRejected ? "Gửi duyệt lại" : "Gửi duyệt"}
+                  {isRejected ? 'Gửi duyệt lại' : 'Gửi duyệt'}
                 </Button>
               }
             />
@@ -137,5 +136,5 @@ export function InventoryRequisitionDetailActions({
         formCode="BM 09-03"
       />
     </div>
-  )
+  );
 }

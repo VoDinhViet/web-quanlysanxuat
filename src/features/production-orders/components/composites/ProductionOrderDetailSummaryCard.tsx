@@ -1,19 +1,19 @@
-import { Link } from "@tanstack/react-router"
-import { format, parseISO } from "date-fns"
-import { ArrowLeft } from "lucide-react"
-import type { ReactNode } from "react"
+import { Link } from '@tanstack/react-router';
+import { format, parseISO } from 'date-fns';
+import { ArrowLeft } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-import { ProductionOrderDetailActions } from "@/features/production-orders/components/layouts/ProductionOrderDetailActions"
-import { ProductionOrderStatusBadge } from "@/features/production-orders/components/primitives/ProductionOrderBadges"
-import { vnZone } from "@/lib/time"
-import type { ProductionOrderDetail } from "@/lib/types/production-order.type"
+import { ProductionOrderDetailActions } from '@/features/production-orders/components/layouts/ProductionOrderDetailActions';
+import { ProductionOrderStatusBadge } from '@/features/production-orders/components/primitives/ProductionOrderBadges';
+import { vnZone } from '@/lib/time';
+import type { ProductionOrderDetail } from '@/lib/types/production-order.type';
 
 type ProductionOrderDetailSummaryCardProps = {
-  production: ProductionOrderDetail
-  hasUnsavedChanges: boolean
-  isSaving: boolean
-  onSave: () => void
-}
+  production: ProductionOrderDetail;
+  hasUnsavedChanges: boolean;
+  isSaving: boolean;
+  onSave: () => void;
+};
 
 // Identity + action buttons + a meta fact grid — same shell idiom as
 // OrderDetailSummaryCard (a plain <section>, not the shadcn Card component).
@@ -23,7 +23,7 @@ export function ProductionOrderDetailSummaryCard({
   isSaving,
   onSave,
 }: ProductionOrderDetailSummaryCardProps) {
-  const { order } = production
+  const { order } = production;
 
   return (
     <section className="overflow-hidden rounded-lg bg-card shadow-card">
@@ -50,12 +50,12 @@ export function ProductionOrderDetailSummaryCard({
                 <ProductionOrderStatusBadge tone={production.status} />
               </div>
               <p className="text-xs text-muted-foreground">
-                Lệnh sản xuất{" "}
+                Lệnh sản xuất{' '}
                 {production.code ? (
                   <span className="font-mono">{production.code}</span>
                 ) : (
-                  "(chưa cấp mã)"
-                )}{" "}
+                  '(chưa cấp mã)'
+                )}{' '}
                 cho đơn hàng {order.code}
               </p>
             </div>
@@ -83,24 +83,24 @@ export function ProductionOrderDetailSummaryCard({
                   NCR {production.ncrCode}
                 </Link>
               ) : (
-                "Đơn hàng"
+                'Đơn hàng'
               )
             }
           />
-          <MetaField label="Khách hàng" value={order.customer?.name ?? "—"} />
+          <MetaField label="Khách hàng" value={order.customer?.name ?? '—'} />
           <MetaField
             label="Ngày đặt đơn"
             value={format(
               parseISO(order.orderDate, { in: vnZone }),
-              "dd/MM/yyyy"
+              'dd/MM/yyyy',
             )}
           />
           <MetaField
             label="Ngày giao"
             value={
               order.dueDate
-                ? format(parseISO(order.dueDate, { in: vnZone }), "dd/MM/yyyy")
-                : "Chưa xác định"
+                ? format(parseISO(order.dueDate, { in: vnZone }), 'dd/MM/yyyy')
+                : 'Chưa xác định'
             }
           />
           <MetaField
@@ -109,22 +109,22 @@ export function ProductionOrderDetailSummaryCard({
               production.approvedAt
                 ? format(
                     parseISO(production.approvedAt, { in: vnZone }),
-                    "dd/MM/yyyy HH:mm"
+                    'dd/MM/yyyy HH:mm',
                   )
-                : "Chưa duyệt"
+                : 'Chưa duyệt'
             }
           />
-          <MetaField label="Ghi chú SO" value={order.note || "—"} />
+          <MetaField label="Ghi chú SO" value={order.note || '—'} />
         </div>
       </div>
     </section>
-  )
+  );
 }
 
 type MetaFieldProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 function MetaField({ label, value }: MetaFieldProps) {
   return (
@@ -134,5 +134,5 @@ function MetaField({ label, value }: MetaFieldProps) {
       </p>
       <p className="truncate text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }

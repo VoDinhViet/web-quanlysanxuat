@@ -1,5 +1,5 @@
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { CreateFinishedGoodsReceiptForm } from "@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptForm"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
+import { CreateFinishedGoodsReceiptForm } from '@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptForm';
 
 export function CreateFinishedGoodsReceiptPage() {
   return (
@@ -7,13 +7,13 @@ export function CreateFinishedGoodsReceiptPage() {
       <PageTitleBar
         title="Tạo phiếu nhập kho thành phẩm"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Quản lý kho" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Quản lý kho' },
           {
-            label: "Nhập kho thành phẩm",
-            href: "/manage/finished-goods-receipts",
+            label: 'Nhập kho thành phẩm',
+            href: '/manage/finished-goods-receipts',
           },
-          { label: "Tạo phiếu nhập kho thành phẩm" },
+          { label: 'Tạo phiếu nhập kho thành phẩm' },
         ]}
       />
 
@@ -21,5 +21,5 @@ export function CreateFinishedGoodsReceiptPage() {
         <CreateFinishedGoodsReceiptForm />
       </div>
     </main>
-  )
+  );
 }

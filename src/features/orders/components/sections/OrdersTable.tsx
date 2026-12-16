@@ -1,8 +1,8 @@
-import { useMemo } from "react"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { ClipboardList } from "lucide-react"
-
+import { flexRender, useTable } from '@tanstack/react-table';
+import { ClipboardList } from 'lucide-react';
+import { useMemo } from 'react';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
   Table,
   TableBody,
@@ -10,23 +10,22 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { useRoutePagination } from "@/hooks/use-route-pagination"
-import { buildOrderColumns } from "@/features/orders/components/composites/OrdersTableColumns"
-import { cn } from "@/lib/utils"
-import type { Order } from "@/lib/types/order.type"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
+} from '@/components/ui/table';
+import { buildOrderColumns } from '@/features/orders/components/composites/OrdersTableColumns';
+import { useRoutePagination } from '@/hooks/use-route-pagination';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Order } from '@/lib/types/order.type';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
+import { cn } from '@/lib/utils';
 
 type OrdersTableProps = {
-  rows: Order[]
-  pagination: PaginationMeta
-  isPending: boolean
-  selectedOrderIds?: Set<string>
-  onToggleOrder?: (orderId: string) => void
-  onToggleAll?: (checked: boolean) => void
-}
+  rows: Order[];
+  pagination: PaginationMeta;
+  isPending: boolean;
+  selectedOrderIds?: Set<string>;
+  onToggleOrder?: (orderId: string) => void;
+  onToggleAll?: (checked: boolean) => void;
+};
 
 // Bảng danh sách đơn hàng — tự dựng useReactTable/flexRender thay vì qua một khung DataTable dùng
 // chung, để mỗi trang danh sách tự do tiến hoá riêng. Bổ sung hỗ trợ tích chọn dòng để xuất biểu mẫu
@@ -40,10 +39,10 @@ export function OrdersTable({
   onToggleAll = () => {},
 }: OrdersTableProps) {
   const allChecked =
-    rows.length > 0 && rows.every((row) => selectedOrderIds.has(row.id))
+    rows.length > 0 && rows.every((row) => selectedOrderIds.has(row.id));
 
   const isIndeterminate =
-    !allChecked && rows.some((row) => selectedOrderIds.has(row.id))
+    !allChecked && rows.some((row) => selectedOrderIds.has(row.id));
 
   const columns = useMemo(
     () =>
@@ -54,22 +53,22 @@ export function OrdersTable({
         allChecked,
         isIndeterminate,
       }),
-    [selectedOrderIds, onToggleOrder, onToggleAll, allChecked, isIndeterminate]
-  )
+    [selectedOrderIds, onToggleOrder, onToggleAll, allChecked, isIndeterminate],
+  );
 
   const table = useTable({
     data: rows,
     columns,
     features: appTableFeatures,
-  })
+  });
 
-  const { onPageChange, onPageSizeChange } = useRoutePagination()
+  const { onPageChange, onPageSizeChange } = useRoutePagination();
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {rows.length === 0 ? (
@@ -91,7 +90,7 @@ export function OrdersTable({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -99,13 +98,13 @@ export function OrdersTable({
             </TableHeader>
             <TableBody>
               {table.getRowModel().rows.map((row) => {
-                const isSelected = selectedOrderIds.has(row.original.id)
+                const isSelected = selectedOrderIds.has(row.original.id);
                 return (
                   <TableRow
                     key={row.id}
                     className={cn(
-                      "h-14 bg-card transition-colors hover:bg-muted/25",
-                      isSelected && "bg-primary/[0.04] hover:bg-primary/[0.08]"
+                      'h-14 bg-card transition-colors hover:bg-muted/25',
+                      isSelected && 'bg-primary/[0.04] hover:bg-primary/[0.08]',
                     )}
                   >
                     {row.getVisibleCells().map((cell) => (
@@ -115,12 +114,12 @@ export function OrdersTable({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
                   </TableRow>
-                )
+                );
               })}
             </TableBody>
           </Table>
@@ -136,5 +135,5 @@ export function OrdersTable({
         className="pt-4"
       />
     </div>
-  )
+  );
 }

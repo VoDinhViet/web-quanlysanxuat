@@ -1,9 +1,9 @@
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { CheckCircle, CloseCircle, Diskette } from "@solar-icons/react"
-import { Loader2, RotateCcw, Send, Undo2 } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
+import { CheckCircle, CloseCircle, Diskette } from '@solar-icons/react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Loader2, RotateCcw, Send, Undo2 } from 'lucide-react';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -12,31 +12,30 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
+} from '@/components/ui/dialog';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { markPaymentRequestPaid } from "@/features/payment-requests/api/server-functions/mark-payment-request-paid.api"
-import { recreatePaymentRequest } from "@/features/payment-requests/api/server-functions/recreate-payment-request.api"
-import { PaymentRequestCancelDialog } from "@/features/payment-requests/components/composites/PaymentRequestCancelDialog"
-import { PaymentRequestRejectDialog } from "@/features/payment-requests/components/composites/PaymentRequestRejectDialog"
-import { SendPaymentRequestDialog } from "@/features/payment-requests/components/composites/SendPaymentRequestDialog"
-import { PaymentRequestStatus } from "@/lib/types/payment-request.type"
-import type { PaymentRequestDetail } from "@/lib/types/payment-request.type"
+} from '@/components/ui/tooltip';
+import { markPaymentRequestPaid } from '@/features/payment-requests/api/server-functions/mark-payment-request-paid.api';
+import { recreatePaymentRequest } from '@/features/payment-requests/api/server-functions/recreate-payment-request.api';
+import { PaymentRequestCancelDialog } from '@/features/payment-requests/components/composites/PaymentRequestCancelDialog';
+import { PaymentRequestRejectDialog } from '@/features/payment-requests/components/composites/PaymentRequestRejectDialog';
+import { SendPaymentRequestDialog } from '@/features/payment-requests/components/composites/SendPaymentRequestDialog';
+import type { PaymentRequestDetail } from '@/lib/types/payment-request.type';
+import { PaymentRequestStatus } from '@/lib/types/payment-request.type';
 
 type PaymentRequestDetailActionsProps = {
-  paymentRequest: PaymentRequestDetail
-  hasUnsavedChanges?: boolean
-  isSaving?: boolean
-  onSave?: () => void
-  onRevert?: () => void
-}
+  paymentRequest: PaymentRequestDetail;
+  hasUnsavedChanges?: boolean;
+  isSaving?: boolean;
+  onSave?: () => void;
+  onRevert?: () => void;
+};
 
 const UNSAVED_EXTRA_COST_HINT =
-  "Vui lòng lưu chi phí phát sinh trước khi đề nghị thanh toán"
+  'Vui lòng lưu chi phí phát sinh trước khi đề nghị thanh toán';
 
 // PH-134 flow: DRAFT / REJECTED → người mua lưu phát sinh rồi "Đề nghị thanh toán" (hoặc "Đề nghị
 // lại"); PENDING → kế toán "Từ chối" (dialog lý do) hoặc "Xác nhận thanh toán"; CANCELLED →
@@ -49,9 +48,9 @@ export function PaymentRequestDetailActions({
   onSave,
   onRevert,
 }: PaymentRequestDetailActionsProps) {
-  const queryClient = useQueryClient()
-  const markPaymentRequestPaidFn = useServerFn(markPaymentRequestPaid)
-  const recreatePaymentRequestFn = useServerFn(recreatePaymentRequest)
+  const queryClient = useQueryClient();
+  const markPaymentRequestPaidFn = useServerFn(markPaymentRequestPaid);
+  const recreatePaymentRequestFn = useServerFn(recreatePaymentRequest);
 
   const markPaidMutation = useMutation({
     mutationFn: () =>
@@ -62,13 +61,13 @@ export function PaymentRequestDetailActions({
     // `reports` refreshes the sidebar's "yêu cầu chờ thanh toán" count.
     onSuccess: () =>
       Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["payment-requests"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
+        queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
       ]),
     // Stale-status guard: a failed transition means the status changed under us, so refetch.
     onError: () =>
-      queryClient.invalidateQueries({ queryKey: ["payment-requests"] }),
-  })
+      queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
+  });
 
   const recreateMutation = useMutation({
     mutationFn: () =>
@@ -77,18 +76,18 @@ export function PaymentRequestDetailActions({
       }),
     onSuccess: () =>
       Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["payment-requests"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
+        queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
       ]),
-  })
+  });
 
   const isEditableByBuyer =
     paymentRequest.status === PaymentRequestStatus.DRAFT ||
-    paymentRequest.status === PaymentRequestStatus.REJECTED
+    paymentRequest.status === PaymentRequestStatus.REJECTED;
   const isAwaitingPayment =
-    paymentRequest.status === PaymentRequestStatus.PENDING
-  const isCancelled = paymentRequest.status === PaymentRequestStatus.CANCELLED
-  const isAmountNegative = paymentRequest.requestedAmount < 0
+    paymentRequest.status === PaymentRequestStatus.PENDING;
+  const isCancelled = paymentRequest.status === PaymentRequestStatus.CANCELLED;
+  const isAmountNegative = paymentRequest.requestedAmount < 0;
 
   if (isCancelled) {
     return (
@@ -106,10 +105,10 @@ export function PaymentRequestDetailActions({
             <DialogHeader>
               <DialogTitle>Tạo lại yêu cầu thanh toán</DialogTitle>
               <DialogDescription>
-                Đưa yêu cầu{" "}
+                Đưa yêu cầu{' '}
                 <span className="font-mono font-medium">
                   {paymentRequest.code}
-                </span>{" "}
+                </span>{' '}
                 về nháp, giữ nguyên số phiếu. Số tiền được tính lại theo đơn đặt
                 hàng NCC, chi phí phát sinh nhập lại từ đầu.
               </DialogDescription>
@@ -125,16 +124,16 @@ export function PaymentRequestDetailActions({
                 disabled={recreateMutation.isPending}
                 onClick={() => recreateMutation.mutate()}
               >
-                {recreateMutation.isPending ? "Đang xử lý…" : "Tạo lại phiếu"}
+                {recreateMutation.isPending ? 'Đang xử lý…' : 'Tạo lại phiếu'}
               </Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
       </PermissionGate>
-    )
+    );
   }
 
-  if (!isEditableByBuyer && !isAwaitingPayment) return null
+  if (!isEditableByBuyer && !isAwaitingPayment) return null;
 
   return (
     <div className="flex shrink-0 flex-col items-end gap-2">
@@ -155,7 +154,7 @@ export function PaymentRequestDetailActions({
           <PermissionGate permission="purchasing:update">
             <Button
               type="button"
-              variant={hasUnsavedChanges ? "default" : "outline"}
+              variant={hasUnsavedChanges ? 'default' : 'outline'}
               disabled={isSaving || !hasUnsavedChanges || isAmountNegative}
               onClick={onSave}
             >
@@ -228,10 +227,10 @@ export function PaymentRequestDetailActions({
                 <DialogHeader>
                   <DialogTitle>Xác nhận thanh toán</DialogTitle>
                   <DialogDescription>
-                    Xác nhận yêu cầu thanh toán{" "}
+                    Xác nhận yêu cầu thanh toán{' '}
                     <span className="font-mono font-medium">
                       {paymentRequest.code}
-                    </span>{" "}
+                    </span>{' '}
                     đã được chi? Hành động này không thể hoàn tác.
                   </DialogDescription>
                 </DialogHeader>
@@ -247,8 +246,8 @@ export function PaymentRequestDetailActions({
                     onClick={() => markPaidMutation.mutate()}
                   >
                     {markPaidMutation.isPending
-                      ? "Đang xử lý…"
-                      : "Xác nhận đã thanh toán"}
+                      ? 'Đang xử lý…'
+                      : 'Xác nhận đã thanh toán'}
                   </Button>
                 </DialogFooter>
               </DialogContent>
@@ -273,11 +272,11 @@ export function PaymentRequestDetailActions({
         </PermissionGate>
       </div>
     </div>
-  )
+  );
 }
 
 function sendButtonLabel(paymentRequest: PaymentRequestDetail): string {
   return paymentRequest.status === PaymentRequestStatus.REJECTED
-    ? "Đề nghị lại"
-    : "Đề nghị thanh toán"
+    ? 'Đề nghị lại'
+    : 'Đề nghị thanh toán';
 }

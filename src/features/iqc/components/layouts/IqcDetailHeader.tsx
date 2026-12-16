@@ -1,23 +1,23 @@
-import { AltArrowLeft } from "@solar-icons/react"
-import type { ReactNode } from "react"
+import { AltArrowLeft } from '@solar-icons/react';
+import type { ReactNode } from 'react';
 
-import { LinkButton } from "@/components/ui/button"
-import { IqcDetailActions } from "@/features/iqc/components/layouts/IqcDetailActions"
+import { LinkButton } from '@/components/ui/button';
+import { IqcDetailActions } from '@/features/iqc/components/layouts/IqcDetailActions';
 import {
   IqcResultBadge,
   IqcStatusBadge,
-} from "@/features/iqc/components/primitives/IqcBadges"
-import type { IqcDetailFormApi } from "@/features/iqc/hooks/use-iqc-detail-form"
-import { IqcStatus } from "@/lib/types/iqc.type"
-import type { IqcDetail } from "@/lib/types/iqc.type"
+} from '@/features/iqc/components/primitives/IqcBadges';
+import type { IqcDetailFormApi } from '@/features/iqc/hooks/use-iqc-detail-form';
+import type { IqcDetail } from '@/lib/types/iqc.type';
+import { IqcStatus } from '@/lib/types/iqc.type';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type IqcDetailHeaderProps = {
-  form: IqcDetailFormApi
-  iqc: IqcDetail
-  isPending: boolean
-}
+  form: IqcDetailFormApi;
+  iqc: IqcDetail;
+  isPending: boolean;
+};
 
 // Identity + info row, same shell as PurchaseOrderDetailHeader.tsx — 6th duplicate of the
 // MetaField tile idiom, per the repo's own "no abstraction until 3rd use" convention already
@@ -28,7 +28,7 @@ export function IqcDetailHeader({
   isPending,
 }: IqcDetailHeaderProps) {
   const isLocked =
-    iqc.status === IqcStatus.IN_PROGRESS || iqc.status === IqcStatus.CANCELLED
+    iqc.status === IqcStatus.IN_PROGRESS || iqc.status === IqcStatus.CANCELLED;
 
   return (
     <div className="flex flex-wrap items-start justify-between gap-4 px-4 py-4 sm:px-5">
@@ -55,11 +55,11 @@ export function IqcDetailHeader({
         <div className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-5">
           <MetaField
             label="Mã NK"
-            value={iqc.inventoryReceipt?.code ?? "Không có"}
+            value={iqc.inventoryReceipt?.code ?? 'Không có'}
           />
           <MetaField label="Mã vật tư" value={iqc.itemCode} />
           <MetaField label="Tên vật tư" value={iqc.itemName} />
-          <MetaField label="Đvt" value={iqc.item?.unit.name ?? "—"} />
+          <MetaField label="Đvt" value={iqc.item?.unit.name ?? '—'} />
           <MetaField
             label="Lot size"
             value={quantityFormatter.format(iqc.quantity)}
@@ -74,13 +74,13 @@ export function IqcDetailHeader({
         isPending={isPending}
       />
     </div>
-  )
+  );
 }
 
 type MetaFieldProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 function MetaField({ label, value }: MetaFieldProps) {
   return (
@@ -90,5 +90,5 @@ function MetaField({ label, value }: MetaFieldProps) {
       </p>
       <p className="truncate text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }

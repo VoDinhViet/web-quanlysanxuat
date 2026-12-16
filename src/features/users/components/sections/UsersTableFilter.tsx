@@ -1,13 +1,14 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQuery } from "@tanstack/react-query"
-import { useDebounceCallback } from "usehooks-ts"
-import { Download, Plus, RotateCw, Search } from "lucide-react"
-import { toast } from "sonner"
-
-import { Button, LinkButton } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { Download, Plus, RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { useDebounceCallback } from 'usehooks-ts';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
@@ -15,56 +16,54 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { departmentOptionsQueryOptions } from "@/features/departments/api"
-import { exportUsers } from "@/features/users/api/server-functions/export-users.api"
-import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
-import { employeeStatusLabels } from "@/lib/types/user.type"
-import type { EmployeeStatus } from "@/lib/types/user.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-import type { SelectOption } from "@/lib/utils"
+} from '@/components/ui/select';
+import { departmentOptionsQueryOptions } from '@/features/departments/api';
+import { exportUsers } from '@/features/users/api/server-functions/export-users.api';
+import { downloadBase64File, XLSX_MIME_TYPE } from '@/lib/download-file';
+import type { EmployeeStatus } from '@/lib/types/user.type';
+import { employeeStatusLabels } from '@/lib/types/user.type';
+import type { SelectOption } from '@/lib/utils';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
 const statusFilterOptions: SelectOption[] = [
-  { value: "all", label: "Tất cả" },
+  { value: 'all', label: 'Tất cả' },
   ...buildOptionsFromLabels(employeeStatusLabels),
-]
+];
 
 export function UsersTableFilter() {
-  const search = useSearch({ from: "/(authed)/manage_/users/" })
-  const navigate = useNavigate({ from: "/manage/users/" })
-  const [q, setQ] = useState(search.q ?? "")
+  const search = useSearch({ from: '/(authed)/manage_/users/' });
+  const navigate = useNavigate({ from: '/manage/users/' });
+  const [q, setQ] = useState(search.q ?? '');
 
-  const departmentsQuery = useQuery(departmentOptionsQueryOptions())
+  const departmentsQuery = useQuery(departmentOptionsQueryOptions());
   const departmentFilterOptions: SelectOption[] = [
-    { value: "all", label: "Tất cả" },
+    { value: 'all', label: 'Tất cả' },
     ...(departmentsQuery.data ?? []).map((department) => ({
       value: department.id,
       label: department.name,
     })),
-  ]
+  ];
 
-  const exportUsersFn = useServerFn(exportUsers)
+  const exportUsersFn = useServerFn(exportUsers);
   const { mutateAsync: exportExcel, isPending: isExporting } = useMutation({
     mutationFn: () => exportUsersFn({ data: search }),
-  })
+  });
 
   const handleExport = () => {
     toast.promise(
       exportExcel().then(({ base64, filename }) => {
-        downloadBase64File(base64, filename, XLSX_MIME_TYPE)
+        downloadBase64File(base64, filename, XLSX_MIME_TYPE);
       }),
       {
-        loading: "Đang xuất file Excel danh sách người dùng...",
-        success: "Đã xuất file Excel danh sách người dùng",
-        error: (error) => error.message || "Xuất file thất bại",
-      }
-    )
-  }
+        loading: 'Đang xuất file Excel danh sách người dùng...',
+        success: 'Đã xuất file Excel danh sách người dùng',
+        error: (error) => error.message || 'Xuất file thất bại',
+      },
+    );
+  };
 
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -72,18 +71,18 @@ export function UsersTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleStatusChange = (value: string) => {
-    const status = value === "all" ? undefined : (value as EmployeeStatus)
+    const status = value === 'all' ? undefined : (value as EmployeeStatus);
     void navigate({
       search: (prev) => ({ ...prev, status, page: 1 }),
-    })
-  }
+    });
+  };
 
   const handleDepartmentChange = (value: string) => {
-    const departmentId = value === "all" ? undefined : value
+    const departmentId = value === 'all' ? undefined : value;
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -91,12 +90,12 @@ export function UsersTableFilter() {
         positionId: undefined,
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const resetFilters = () => {
-    handleSearch.cancel()
-    setQ("")
+    handleSearch.cancel();
+    setQ('');
     void navigate({
       search: (prev) => {
         const {
@@ -105,11 +104,11 @@ export function UsersTableFilter() {
           departmentId: _departmentId,
           positionId: _positionId,
           ...rest
-        } = prev
-        return { ...rest, page: 1 }
+        } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
@@ -129,8 +128,8 @@ export function UsersTableFilter() {
                 placeholder="Tìm kiếm theo tên, email, SĐT, mã NV..."
                 value={q}
                 onChange={(event) => {
-                  setQ(event.target.value)
-                  handleSearch(event.target.value)
+                  setQ(event.target.value);
+                  handleSearch(event.target.value);
                 }}
               />
               <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -145,7 +144,7 @@ export function UsersTableFilter() {
             </Label>
             <Select
               items={statusFilterOptions}
-              value={search.status ?? "all"}
+              value={search.status ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleStatusChange(value)
               }
@@ -176,7 +175,7 @@ export function UsersTableFilter() {
             </Label>
             <Select
               items={departmentFilterOptions}
-              value={search.departmentId ?? "all"}
+              value={search.departmentId ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleDepartmentChange(value)
               }
@@ -209,7 +208,7 @@ export function UsersTableFilter() {
             onClick={handleExport}
           >
             <Download className="size-4" />
-            {isExporting ? "Đang xuất..." : "Xuất Excel"}
+            {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
           </Button>
           <Button
             type="button"
@@ -229,5 +228,5 @@ export function UsersTableFilter() {
         </div>
       </div>
     </div>
-  )
+  );
 }

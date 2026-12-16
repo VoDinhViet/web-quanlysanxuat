@@ -1,20 +1,20 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useServerFn } from "@tanstack/react-start"
-import { toast } from "sonner"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { toast } from 'sonner';
 
-import { createBomItem } from "@/features/products/api/server-functions/create-bom-item.api"
-import { deleteBomItem } from "@/features/products/api/server-functions/delete-bom-item.api"
-import { updateBomItem } from "@/features/products/api/server-functions/update-bom-item.api"
-import type { CreateBomItemSchema } from "@/features/products/schemas/create-bom-item.schema"
-import type { UpdateBomItemSchema } from "@/features/products/schemas/update-bom-item.schema"
+import { createBomItem } from '@/features/products/api/server-functions/create-bom-item.api';
+import { deleteBomItem } from '@/features/products/api/server-functions/delete-bom-item.api';
+import { updateBomItem } from '@/features/products/api/server-functions/update-bom-item.api';
+import type { CreateBomItemSchema } from '@/features/products/schemas/create-bom-item.schema';
+import type { UpdateBomItemSchema } from '@/features/products/schemas/update-bom-item.schema';
 
 export type CreateBomItemInput = CreateBomItemSchema & {
-  parentId: string | null
-}
+  parentId: string | null;
+};
 
 export type UpdateBomItemInput = UpdateBomItemSchema & {
-  bomItemId: string
-}
+  bomItemId: string;
+};
 
 // Create/update giờ đều mở tại chỗ (form nội tuyến trong ProductBomTable/
 // BomItemDetailPage/BomItemSuppliesTable, không còn dialog riêng), nên
@@ -24,23 +24,23 @@ export type UpdateBomItemInput = UpdateBomItemSchema & {
 // BomItemDetailPage) nên giữ callback chung để đóng nó + gỡ lựa chọn hiện
 // tại nếu có.
 export type ProductBomCallbacks = {
-  onSuccessDelete?: () => void
-}
+  onSuccessDelete?: () => void;
+};
 
 function useCreateItem(productId: string, onSuccess?: () => void) {
-  const queryClient = useQueryClient()
-  const createFn = useServerFn(createBomItem)
+  const queryClient = useQueryClient();
+  const createFn = useServerFn(createBomItem);
 
   return useMutation({
     mutationFn: (input: CreateBomItemInput) =>
       createFn({ data: { ...input, rootItemId: productId } }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["items"] })
-      onSuccess?.()
-      toast.success("Đã thêm hạng mục thành công")
+      await queryClient.invalidateQueries({ queryKey: ['items'] });
+      onSuccess?.();
+      toast.success('Đã thêm hạng mục thành công');
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 }
 
 // Không có endpoint tạo hàng loạt ở backend — mỗi vật tư vẫn là một lượt POST riêng, chỉ gộp lại
@@ -49,55 +49,55 @@ function useCreateItem(productId: string, onSuccess?: () => void) {
 // request lỗi — `onSettled` (không phải `onSuccess`) invalidate cache để phần đã tạo thành công
 // trước khi lỗi vẫn hiện đúng trên cây, dù toast báo lỗi cho cả lượt.
 function useCreateItems(productId: string, onSuccess?: () => void) {
-  const queryClient = useQueryClient()
-  const createFn = useServerFn(createBomItem)
+  const queryClient = useQueryClient();
+  const createFn = useServerFn(createBomItem);
 
   return useMutation({
     mutationFn: (inputs: CreateBomItemInput[]) =>
       Promise.all(
         inputs.map((input) =>
-          createFn({ data: { ...input, rootItemId: productId } })
-        )
+          createFn({ data: { ...input, rootItemId: productId } }),
+        ),
       ),
     onSuccess: (_, inputs) => {
-      onSuccess?.()
-      toast.success(`Đã thêm ${inputs.length} vật tư thành công`)
+      onSuccess?.();
+      toast.success(`Đã thêm ${inputs.length} vật tư thành công`);
     },
     onError: (error) => toast.error(error.message),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: ["items"] }),
-  })
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['items'] }),
+  });
 }
 
 function useUpdateItem(productId: string, onSuccess?: () => void) {
-  const queryClient = useQueryClient()
-  const updateFn = useServerFn(updateBomItem)
+  const queryClient = useQueryClient();
+  const updateFn = useServerFn(updateBomItem);
 
   return useMutation({
     mutationFn: (input: UpdateBomItemInput) =>
       updateFn({ data: { ...input, itemId: productId } }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["items"] })
-      onSuccess?.()
-      toast.success("Đã cập nhật hạng mục thành công")
+      await queryClient.invalidateQueries({ queryKey: ['items'] });
+      onSuccess?.();
+      toast.success('Đã cập nhật hạng mục thành công');
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 }
 
 function useDeleteItem(productId: string, onSuccess?: () => void) {
-  const queryClient = useQueryClient()
-  const deleteFn = useServerFn(deleteBomItem)
+  const queryClient = useQueryClient();
+  const deleteFn = useServerFn(deleteBomItem);
 
   return useMutation({
     mutationFn: (bomItemId: string) =>
       deleteFn({ data: { itemId: productId, bomItemId } }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["items"] })
-      onSuccess?.()
-      toast.success("Đã xoá hạng mục thành công")
+      await queryClient.invalidateQueries({ queryKey: ['items'] });
+      onSuccess?.();
+      toast.success('Đã xoá hạng mục thành công');
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 }
 
 export interface UseProductBomResult {
@@ -107,20 +107,20 @@ export interface UseProductBomResult {
   createItem: (
     value: CreateBomItemSchema,
     parentId: string | null,
-    onSuccess?: () => void
-  ) => Promise<unknown>
+    onSuccess?: () => void,
+  ) => Promise<unknown>;
   // Thêm nhiều vật tư (SUPPLY) cùng lúc — CreateSupplyDialog. `values` đã kèm `parentId` riêng cho
   // từng phần tử (luôn giống nhau trong thực tế — cùng một bomItem — nhưng để mảng tự khai báo
   // thay vì một `parentId` chung, khỏi phải zip lại ở đây).
-  createItems: (values: CreateBomItemInput[], onSuccess?: () => void) => void
+  createItems: (values: CreateBomItemInput[], onSuccess?: () => void) => void;
   updateItem: (
     value: UpdateBomItemSchema,
     bomItemId: string,
-    onSuccess?: () => void
-  ) => Promise<unknown>
-  deleteItem: (bomItemId: string, onSuccess?: () => void) => void
-  isSaving: boolean
-  isDeleting: boolean
+    onSuccess?: () => void,
+  ) => Promise<unknown>;
+  deleteItem: (bomItemId: string, onSuccess?: () => void) => void;
+  isSaving: boolean;
+  isDeleting: boolean;
 }
 
 /**
@@ -129,42 +129,42 @@ export interface UseProductBomResult {
  */
 export function useProductBom(
   productId: string,
-  callbacks?: ProductBomCallbacks
+  callbacks?: ProductBomCallbacks,
 ): UseProductBomResult {
-  const createItemOperation = useCreateItem(productId)
-  const createItemsOperation = useCreateItems(productId)
-  const updateItemOperation = useUpdateItem(productId)
+  const createItemOperation = useCreateItem(productId);
+  const createItemsOperation = useCreateItems(productId);
+  const updateItemOperation = useUpdateItem(productId);
   const deleteItemOperation = useDeleteItem(
     productId,
-    callbacks?.onSuccessDelete
-  )
+    callbacks?.onSuccessDelete,
+  );
 
   function createItem(
     value: CreateBomItemSchema,
     parentId: string | null,
-    onSuccess?: () => void
+    onSuccess?: () => void,
   ) {
     return createItemOperation
       .mutateAsync({ ...value, parentId }, { onSuccess })
-      .catch(() => undefined)
+      .catch(() => undefined);
   }
 
   function createItems(values: CreateBomItemInput[], onSuccess?: () => void) {
-    createItemsOperation.mutate(values, { onSuccess })
+    createItemsOperation.mutate(values, { onSuccess });
   }
 
   function updateItem(
     value: UpdateBomItemSchema,
     bomItemId: string,
-    onSuccess?: () => void
+    onSuccess?: () => void,
   ) {
     return updateItemOperation
       .mutateAsync({ ...value, bomItemId }, { onSuccess })
-      .catch(() => undefined)
+      .catch(() => undefined);
   }
 
   function deleteItem(bomItemId: string, onSuccess?: () => void) {
-    deleteItemOperation.mutate(bomItemId, { onSuccess })
+    deleteItemOperation.mutate(bomItemId, { onSuccess });
   }
 
   return {
@@ -177,5 +177,5 @@ export function useProductBom(
       createItemsOperation.isPending ||
       updateItemOperation.isPending,
     isDeleting: deleteItemOperation.isPending,
-  }
+  };
 }

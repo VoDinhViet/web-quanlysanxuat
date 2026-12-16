@@ -1,31 +1,31 @@
-import { createServerFn } from "@tanstack/react-start"
-import axios from "axios"
+import { createServerFn } from '@tanstack/react-start';
+import axios from 'axios';
 
-import { inventorySuppliesSearchSchema } from "@/features/inventory-supplies/schemas/inventory-supplies-search.schema"
+import { inventorySuppliesSearchSchema } from '@/features/inventory-supplies/schemas/inventory-supplies-search.schema';
 import {
   arrayBufferToBase64,
   getErrorCodeFromArrayBuffer,
   getFilenameFromContentDisposition,
-} from "@/lib/export"
-import { http, logHttpError } from "@/lib/http"
-import type { ApiErrorResponse } from "@/lib/http"
-import { toEndOfDayUtcIso } from "@/lib/time"
+} from '@/lib/export';
+import type { ApiErrorResponse } from '@/lib/http';
+import { http, logHttpError } from '@/lib/http';
+import { toEndOfDayUtcIso } from '@/lib/time';
 
-const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
-const defaultExportFilename = "inventory-supplies.xlsx"
+const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
+const defaultExportFilename = 'inventory-supplies.xlsx';
 
 function resolveExportInventorySuppliesErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE
+    return GENERIC_ERROR_MESSAGE;
   }
 
   switch (getErrorCodeFromArrayBuffer(error)) {
-    case "auth.error.forbidden":
-      return "Bạn không có quyền xuất Excel danh sách tồn kho vật tư."
-    case "export.error.too_many_rows":
-      return "Danh sách có quá 10.000 dòng. Vui lòng thu hẹp bộ lọc rồi xuất lại."
+    case 'auth.error.forbidden':
+      return 'Bạn không có quyền xuất Excel danh sách tồn kho vật tư.';
+    case 'export.error.too_many_rows':
+      return 'Danh sách có quá 10.000 dòng. Vui lòng thu hẹp bộ lọc rồi xuất lại.';
     default:
-      return GENERIC_ERROR_MESSAGE
+      return GENERIC_ERROR_MESSAGE;
   }
 }
 
@@ -41,36 +41,39 @@ const exportInventorySuppliesParamsSchema = inventorySuppliesSearchSchema
   .transform(({ asOfDate, ...rest }) => ({
     ...rest,
     asOfDate: asOfDate ? toEndOfDayUtcIso(asOfDate) : undefined,
-  }))
+  }));
 
-export type ExportInventorySuppliesResult = { base64: string; filename: string }
+export type ExportInventorySuppliesResult = {
+  base64: string;
+  filename: string;
+};
 
 // `responseType: "arraybuffer"` vì server function chạy Node, không có Blob của DOM — decode
 // base64 thành Blob ở client qua `downloadBase64File`. Filename đọc từ `Content-Disposition`.
-export const exportInventorySupplies = createServerFn({ method: "GET" })
+export const exportInventorySupplies = createServerFn({ method: 'GET' })
   .validator(exportInventorySuppliesParamsSchema)
   .handler(async ({ data }): Promise<ExportInventorySuppliesResult> => {
     try {
       const response = await http.get<ArrayBuffer>(
-        "/api/inventory-supplies/export",
+        '/api/inventory-supplies/export',
         {
           params: data,
-          responseType: "arraybuffer",
-        }
-      )
+          responseType: 'arraybuffer',
+        },
+      );
 
       const filename = getFilenameFromContentDisposition(
-        response.headers["content-disposition"] as string | undefined,
-        defaultExportFilename
-      )
+        response.headers['content-disposition'] as string | undefined,
+        defaultExportFilename,
+      );
 
       return {
         base64: arrayBufferToBase64(response.data),
         filename,
-      }
+      };
     } catch (error) {
-      logHttpError(error, "exportInventorySupplies")
+      logHttpError(error, 'exportInventorySupplies');
 
-      throw new Error(resolveExportInventorySuppliesErrorMessage(error))
+      throw new Error(resolveExportInventorySuppliesErrorMessage(error));
     }
-  })
+  });

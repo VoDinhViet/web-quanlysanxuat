@@ -1,12 +1,12 @@
-import { queryOptions } from "@tanstack/react-query"
+import { queryOptions } from '@tanstack/react-query';
 
-import { getOutboundOrders } from "@/features/outbound-orders/api/server-functions/get-outbound-orders.api"
-import type { OutboundOrdersSearchSchema } from "@/features/outbound-orders/schemas/outbound-orders-search.schema"
+import { getOutboundOrders } from '@/features/outbound-orders/api/server-functions/get-outbound-orders.api';
+import type { OutboundOrdersSearchSchema } from '@/features/outbound-orders/schemas/outbound-orders-search.schema';
 
 export const outboundOrdersQueryOptions = (
-  search: OutboundOrdersSearchSchema
+  search: OutboundOrdersSearchSchema,
 ) =>
   queryOptions({
-    queryKey: ["outbound-orders", "list", search],
+    queryKey: ['outbound-orders', 'list', search],
     queryFn: () => getOutboundOrders({ data: search }),
-  })
+  });

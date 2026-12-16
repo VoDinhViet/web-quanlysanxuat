@@ -1,16 +1,16 @@
-import type { CustomerRef } from "@/lib/types/customer.type"
-import type { FileResource } from "@/lib/types/file.type"
-import type { UnitRef } from "@/lib/types/unit.type"
+import type { CustomerRef } from '@/lib/types/customer.type';
+import type { FileResource } from '@/lib/types/file.type';
+import type { UnitRef } from '@/lib/types/unit.type';
 
 export enum ItemStatus {
-  ACTIVE = "ACTIVE",
-  INACTIVE = "INACTIVE",
+  ACTIVE = 'ACTIVE',
+  INACTIVE = 'INACTIVE',
 }
 
 export const itemStatusLabels: Record<ItemStatus, string> = {
-  [ItemStatus.ACTIVE]: "Đang sử dụng",
-  [ItemStatus.INACTIVE]: "Ngừng sử dụng",
-}
+  [ItemStatus.ACTIVE]: 'Đang sử dụng',
+  [ItemStatus.INACTIVE]: 'Ngừng sử dụng',
+};
 
 /** Mirrors the backend's ItemType, narrowed to the one value this feature ever
  *  sends/filters on — FG (thành phẩm) is a sellable end product and the root of
@@ -19,37 +19,37 @@ export const itemStatusLabels: Record<ItemStatus, string> = {
  *  con không còn là item (xem `BomItemType` in bom-item.type.ts). Giữ dạng
  *  enum 1 giá trị để không vỡ mọi import. */
 export enum ItemType {
-  FG = "FG",
+  FG = 'FG',
 }
 
 export const itemTypeLabels: Record<ItemType, string> = {
-  [ItemType.FG]: "Thành phẩm",
-}
+  [ItemType.FG]: 'Thành phẩm',
+};
 
 /** Mirrors the backend's ItemRefResDto — a lightweight {id, code, name} ref,
  *  used both for the `clonedFrom` relation and by other domains' BOM/order
  *  snapshots that reference an item. */
 export type ItemRef = {
-  id: string
-  code: string
-  revision: string
-  name: string
-  unit?: UnitRef
-}
+  id: string;
+  code: string;
+  revision: string;
+  name: string;
+  unit?: UnitRef;
+};
 
 /** Mirrors the backend's nested creator relation (UserRefResDto). */
 export type ItemCreator = {
-  id: string
-  code: string
-  fullName: string
-}
+  id: string;
+  code: string;
+  fullName: string;
+};
 
 /** Mirrors the backend's ItemFileResDto — one row of the item's attached-documents
  *  list (item_files), distinct from the single `image` field. */
 export type ItemFile = {
-  id: string
-  file: FileResource
-}
+  id: string;
+  file: FileResource;
+};
 
 /**
  * Mirrors the backend's ItemResDto/ItemDetailResDto (GET /api/items,
@@ -60,24 +60,24 @@ export type ItemFile = {
  * — omitted here since this feature never reads or writes them.
  */
 export type Item = {
-  id: string
-  code: string
-  revision: string
-  name: string
-  type: ItemType
-  image: FileResource | null
-  status: ItemStatus
-  note: string | null
-  unit: UnitRef
-  customer: CustomerRef | null
+  id: string;
+  code: string;
+  revision: string;
+  name: string;
+  type: ItemType;
+  image: FileResource | null;
+  status: ItemStatus;
+  note: string | null;
+  unit: UnitRef;
+  customer: CustomerRef | null;
   // The item this one was cloned from (POST /:id/copy); null for an
   // originally-created item.
-  clonedFrom: ItemRef | null
-  creator: ItemCreator | null
-  files: ItemFile[]
-  createdAt: string
-  updatedAt: string
-}
+  clonedFrom: ItemRef | null;
+  creator: ItemCreator | null;
+  files: ItemFile[];
+  createdAt: string;
+  updatedAt: string;
+};
 
 // Mirrors the backend's ItemIssueResDto (GET /api/items/:itemId/issues,
 // paginated, `q` filters code/name) — "Thành phần vật tư" tab: every SUPPLY
@@ -97,10 +97,10 @@ export type Item = {
 // the SUPPLY master-data shape) or `inventory-issues` (real stock-issue
 // documents) — deliberate, not a typo.
 export type ItemIssue = {
-  itemId: string
-  code: string
-  name: string
-  unit: UnitRef
-  image: FileResource | string | null
-  requiredQty: number
-}
+  itemId: string;
+  code: string;
+  name: string;
+  unit: UnitRef;
+  image: FileResource | string | null;
+  requiredQty: number;
+};

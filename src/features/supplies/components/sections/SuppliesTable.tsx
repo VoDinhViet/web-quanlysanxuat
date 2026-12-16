@@ -1,8 +1,9 @@
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { PackageOpen, Plus } from "lucide-react"
-
-import { LinkButton } from "@/components/ui/button"
+import { flexRender, useTable } from '@tanstack/react-table';
+import { PackageOpen, Plus } from 'lucide-react';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { LinkButton } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -10,21 +11,19 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { useRoutePagination } from "@/hooks/use-route-pagination"
-import { supplyColumns } from "@/features/supplies/components/composites/SuppliesTableColumns"
-import { cn } from "@/lib/utils"
-import type { Supply } from "@/lib/types/supply.type"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
+} from '@/components/ui/table';
+import { supplyColumns } from '@/features/supplies/components/composites/SuppliesTableColumns';
+import { useRoutePagination } from '@/hooks/use-route-pagination';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
+import type { Supply } from '@/lib/types/supply.type';
+import { cn } from '@/lib/utils';
 
 type SuppliesTableProps = {
-  rows: Supply[]
-  pagination: PaginationMeta
-  isPending: boolean
-}
+  rows: Supply[];
+  pagination: PaginationMeta;
+  isPending: boolean;
+};
 
 // Bảng danh mục vật tư — tự dựng useReactTable/flexRender thay vì qua một khung DataTable dùng
 // chung, để mỗi trang danh sách tự do tiến hoá riêng.
@@ -37,15 +36,15 @@ export function SuppliesTable({
     data: rows,
     columns: supplyColumns,
     features: appTableFeatures,
-  })
+  });
 
-  const { onPageChange, onPageSizeChange } = useRoutePagination()
+  const { onPageChange, onPageSizeChange } = useRoutePagination();
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {rows.length === 0 ? (
@@ -79,7 +78,7 @@ export function SuppliesTable({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -98,7 +97,7 @@ export function SuppliesTable({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -118,5 +117,5 @@ export function SuppliesTable({
         className="pt-4"
       />
     </div>
-  )
+  );
 }

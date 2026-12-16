@@ -1,18 +1,18 @@
-import { useState } from "react"
-import { Gallery } from "@solar-icons/react"
+import { Gallery } from '@solar-icons/react';
+import { useState } from 'react';
 
-import { ImageLightbox } from "@/components/ui/image-lightbox"
-import { resolveFileUrl, resolveThumbnailUrl } from "@/lib/file-url"
-import { cn } from "@/lib/utils"
-import type { ImageFile } from "@/lib/file-url"
+import { ImageLightbox } from '@/components/ui/image-lightbox';
+import type { ImageFile } from '@/lib/file-url';
+import { resolveFileUrl, resolveThumbnailUrl } from '@/lib/file-url';
+import { cn } from '@/lib/utils';
 
 type ZoomableImageProps = {
   // The cell shows the thumbnail; the lightbox opens the original.
-  image: ImageFile
-  alt: string
-  fit?: "cover" | "contain"
-  className?: string
-}
+  image: ImageFile;
+  alt: string;
+  fit?: 'cover' | 'contain';
+  className?: string;
+};
 
 // Ảnh thu nhỏ trong bảng/ô: bấm vào mở `ImageLightbox` (phóng to/xoay/kéo). Lấp đầy ô cha nên
 // khung (kích thước, viền, bo góc) vẫn do nơi gọi quyết định, như `<Image className="size-full">`
@@ -22,15 +22,15 @@ type ZoomableImageProps = {
 export function ZoomableImage({
   image,
   alt,
-  fit = "cover",
+  fit = 'cover',
   className,
 }: ZoomableImageProps) {
-  const src = resolveFileUrl(image.url)
-  const [open, setOpen] = useState(false)
-  const [brokenSrc, setBrokenSrc] = useState<string | null>(null)
+  const src = resolveFileUrl(image.url);
+  const [open, setOpen] = useState(false);
+  const [brokenSrc, setBrokenSrc] = useState<string | null>(null);
 
   if (brokenSrc === src) {
-    return <Gallery className="size-4 text-muted-foreground/50" />
+    return <Gallery className="size-4 text-muted-foreground/50" />;
   }
 
   return (
@@ -40,11 +40,11 @@ export function ZoomableImage({
         title="Bấm để phóng to"
         aria-label={`Phóng to ảnh ${alt}`}
         onClick={(event) => {
-          event.preventDefault()
-          event.stopPropagation()
-          setOpen(true)
+          event.preventDefault();
+          event.stopPropagation();
+          setOpen(true);
         }}
-        className={cn("block size-full cursor-zoom-in", className)}
+        className={cn('block size-full cursor-zoom-in', className)}
       >
         <img
           src={resolveThumbnailUrl(image)}
@@ -52,8 +52,8 @@ export function ZoomableImage({
           loading="lazy"
           onError={() => setBrokenSrc(src)}
           className={cn(
-            "size-full",
-            fit === "contain" ? "object-contain" : "object-cover"
+            'size-full',
+            fit === 'contain' ? 'object-contain' : 'object-cover',
           )}
         />
       </button>
@@ -65,5 +65,5 @@ export function ZoomableImage({
         <ImageLightbox src={src} alt={alt} open={open} onOpenChange={setOpen} />
       </span>
     </>
-  )
+  );
 }

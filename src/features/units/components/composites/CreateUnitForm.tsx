@@ -1,48 +1,48 @@
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Diskette } from "@solar-icons/react"
-import { Loader2 } from "lucide-react"
-import { toast } from "sonner"
+import { Diskette } from '@solar-icons/react';
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { Field, FieldError, FieldLabel } from "@/components/ui/field"
-import { useAppForm } from "@/hooks/use-app-form"
-import { UnitTypeSelect } from "@/features/units/components/primitives/UnitTypeSelect"
-import { unitStatusLabels } from "@/lib/types/unit.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-import { createUnit } from "@/features/units/api/server-functions/create-unit.api"
+} from '@/components/ui/dialog';
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
+import { createUnit } from '@/features/units/api/server-functions/create-unit.api';
+import { UnitTypeSelect } from '@/features/units/components/primitives/UnitTypeSelect';
+import type { CreateUnitSchema } from '@/features/units/schemas/create-unit.schema';
 import {
   createUnitFormDefaultValues,
   createUnitSchema,
-} from "@/features/units/schemas/create-unit.schema"
-import type { CreateUnitSchema } from "@/features/units/schemas/create-unit.schema"
+} from '@/features/units/schemas/create-unit.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import { unitStatusLabels } from '@/lib/types/unit.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-const statusOptions = buildOptionsFromLabels(unitStatusLabels)
+const statusOptions = buildOptionsFromLabels(unitStatusLabels);
 
 type CreateUnitFormProps = {
-  onSuccess: () => void
-  onCancel: () => void
-}
+  onSuccess: () => void;
+  onCancel: () => void;
+};
 
 export function CreateUnitForm({ onSuccess, onCancel }: CreateUnitFormProps) {
-  const queryClient = useQueryClient()
-  const createUnitFn = useServerFn(createUnit)
+  const queryClient = useQueryClient();
+  const createUnitFn = useServerFn(createUnit);
 
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateUnitSchema) => createUnitFn({ data: value }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["units"] })
-      onSuccess()
+      await queryClient.invalidateQueries({ queryKey: ['units'] });
+      onSuccess();
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: createUnitFormDefaultValues,
@@ -51,15 +51,15 @@ export function CreateUnitForm({ onSuccess, onCancel }: CreateUnitFormProps) {
       onDynamic: createUnitSchema,
     },
     onSubmit: ({ value }) => create(value).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
@@ -98,7 +98,7 @@ export function CreateUnitForm({ onSuccess, onCancel }: CreateUnitFormProps) {
       <form.Field name="type">
         {(field) => {
           const isInvalid =
-            field.state.meta.isTouched && field.state.meta.errors.length > 0
+            field.state.meta.isTouched && field.state.meta.errors.length > 0;
 
           return (
             <Field data-invalid={isInvalid}>
@@ -118,7 +118,7 @@ export function CreateUnitForm({ onSuccess, onCancel }: CreateUnitFormProps) {
               />
               <FieldError errors={field.state.meta.errors} />
             </Field>
-          )
+          );
         }}
       </form.Field>
 
@@ -166,5 +166,5 @@ export function CreateUnitForm({ onSuccess, onCancel }: CreateUnitFormProps) {
         </form.Subscribe>
       </DialogFooter>
     </form>
-  )
+  );
 }

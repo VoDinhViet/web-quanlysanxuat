@@ -1,50 +1,50 @@
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Loader2, Save } from "lucide-react"
-import { toast } from "sonner"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Loader2, Save } from 'lucide-react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { useAppForm } from "@/hooks/use-app-form"
-import { createPosition } from "@/features/departments/api/server-functions/create-position.api"
+} from '@/components/ui/dialog';
+import { createPosition } from '@/features/departments/api/server-functions/create-position.api';
+import type { CreatePositionSchema } from '@/features/departments/schemas/create-position.schema';
 import {
   createPositionFormDefaultValues,
   createPositionSchema,
-} from "@/features/departments/schemas/create-position.schema"
-import type { CreatePositionSchema } from "@/features/departments/schemas/create-position.schema"
+} from '@/features/departments/schemas/create-position.schema';
+import { useAppForm } from '@/hooks/use-app-form';
 
 type CreatePositionFormProps = {
-  departmentId: string
-  onSuccess: () => void
-  onCancel: () => void
-}
+  departmentId: string;
+  onSuccess: () => void;
+  onCancel: () => void;
+};
 
 export function CreatePositionForm({
   departmentId,
   onSuccess,
   onCancel,
 }: CreatePositionFormProps) {
-  const queryClient = useQueryClient()
-  const createPositionFn = useServerFn(createPosition)
+  const queryClient = useQueryClient();
+  const createPositionFn = useServerFn(createPosition);
 
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreatePositionSchema) =>
       createPositionFn({ data: value }),
     onSuccess: async () => {
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["departments"] }),
-        queryClient.invalidateQueries({ queryKey: ["positions"] }),
-      ])
-      onSuccess()
+        queryClient.invalidateQueries({ queryKey: ['departments'] }),
+        queryClient.invalidateQueries({ queryKey: ['positions'] }),
+      ]);
+      onSuccess();
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: createPositionFormDefaultValues(departmentId),
@@ -53,15 +53,15 @@ export function CreatePositionForm({
       onDynamic: createPositionSchema,
     },
     onSubmit: ({ value }) => create(value).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
@@ -132,5 +132,5 @@ export function CreatePositionForm({
         </form.Subscribe>
       </DialogFooter>
     </form>
-  )
+  );
 }

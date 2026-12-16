@@ -1,13 +1,13 @@
-import { queryOptions } from "@tanstack/react-query"
+import { queryOptions } from '@tanstack/react-query';
 
-import { getCountries } from "@/features/countries/api/server-functions/get-countries.api"
+import { getCountries } from '@/features/countries/api/server-functions/get-countries.api';
 
 // `countries` has no UI of its own (no components/pages) — it's an api-only
 // feature, same as units/operations: a reference resource used only by
 // suppliers today, but master data that suppliers doesn't own.
 export const countryOptionsQueryOptions = () =>
   queryOptions({
-    queryKey: ["countries", "options"],
+    queryKey: ['countries', 'options'],
     queryFn: () => getCountries(),
     staleTime: 5 * 60_000,
-  })
+  });

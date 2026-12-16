@@ -1,32 +1,32 @@
-import { useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { CircleCheck } from "lucide-react"
-import type { ReactElement } from "react"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { CircleCheck } from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
 import {
   AlertDialog,
-  AlertDialogContent,
   AlertDialogAction,
   AlertDialogCancel,
+  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { startProductionJob } from "@/features/production-jobs/api/server-functions/start-production-job.api"
+} from '@/components/ui/alert-dialog';
+import { startProductionJob } from '@/features/production-jobs/api/server-functions/start-production-job.api';
+import type { ProductionJobDetail } from '@/lib/types/production-job.type';
 import {
-  productionJobStatusLabels,
   ProductionJobStatus,
-} from "@/lib/types/production-job.type"
-import type { ProductionJobDetail } from "@/lib/types/production-job.type"
+  productionJobStatusLabels,
+} from '@/lib/types/production-job.type';
 
 type StartProductionJobDialogProps = {
-  job: ProductionJobDetail
-  trigger: ReactElement
-}
+  job: ProductionJobDetail;
+  trigger: ReactElement;
+};
 
 // PENDING → IN_PROGRESS, one-way — no revert route exists (production-job.type.ts). Invalidates
 // the whole "production-jobs" root, not just the detail key: the BOM tab's `canEdit` also
@@ -35,28 +35,28 @@ export function StartProductionJobDialog({
   job,
   trigger,
 }: StartProductionJobDialogProps) {
-  const [open, setOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const startProductionJobFn = useServerFn(startProductionJob)
+  const [open, setOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const startProductionJobFn = useServerFn(startProductionJob);
 
   const mutation = useMutation({
     mutationFn: () =>
       startProductionJobFn({ data: { productionJobId: job.id } }),
     onSuccess: async () => {
-      setOpen(false)
+      setOpen(false);
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["production-jobs"] }),
-        queryClient.invalidateQueries({ queryKey: ["production-execution"] }),
-      ])
+        queryClient.invalidateQueries({ queryKey: ['production-jobs'] }),
+        queryClient.invalidateQueries({ queryKey: ['production-execution'] }),
+      ]);
     },
-  })
+  });
 
   return (
     <AlertDialog
       open={open}
       onOpenChange={(next) => {
-        setOpen(next)
-        if (next) mutation.reset()
+        setOpen(next);
+        if (next) mutation.reset();
       }}
     >
       <AlertDialogTrigger render={trigger} />
@@ -85,13 +85,13 @@ export function StartProductionJobDialog({
           <AlertDialogAction
             disabled={mutation.isPending}
             onClick={() => {
-              mutation.mutate()
+              mutation.mutate();
             }}
           >
-            {mutation.isPending ? "Đang xử lý..." : "Xác nhận"}
+            {mutation.isPending ? 'Đang xử lý...' : 'Xác nhận'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

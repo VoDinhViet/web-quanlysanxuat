@@ -1,9 +1,11 @@
-import { format, parseISO } from "date-fns"
-import { History } from "lucide-react"
-import { useState } from "react"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-
-import { Spinner } from "@/components/ui/spinner"
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { format, parseISO } from 'date-fns';
+import { History } from 'lucide-react';
+import { useState } from 'react';
+import type { PageSize } from '@/components/shared/composites/Pagination';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Spinner } from '@/components/ui/spinner';
 import {
   Table,
   TableBody,
@@ -11,20 +13,17 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { paymentRequestLogsQueryOptions } from "@/features/payment-requests/api/options/payment-request-logs.options"
-import { vnZone } from "@/lib/time"
-import { paymentRequestLogActionLabels } from "@/lib/types/payment-request.type"
-import { cn } from "@/lib/utils"
-import type { PageSize } from "@/components/shared/composites/Pagination"
+} from '@/components/ui/table';
+import { paymentRequestLogsQueryOptions } from '@/features/payment-requests/api/options/payment-request-logs.options';
+import { vnZone } from '@/lib/time';
+import { paymentRequestLogActionLabels } from '@/lib/types/payment-request.type';
+import { cn } from '@/lib/utils';
 
 type PaymentRequestLogsCardProps = {
-  paymentRequestId: string
-}
+  paymentRequestId: string;
+};
 
-const logColumnCount = 4
+const logColumnCount = 4;
 
 // Sidebar card — "Lịch sử thay đổi". Tự sở hữu query + phân trang cục bộ (useState, không qua
 // route search param — route này chưa dùng page/limit cho gì khác), cùng khuôn
@@ -34,15 +33,15 @@ const logColumnCount = 4
 export function PaymentRequestLogsCard({
   paymentRequestId,
 }: PaymentRequestLogsCardProps) {
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState<PageSize>(10)
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState<PageSize>(10);
   const logsQuery = useQuery({
     ...paymentRequestLogsQueryOptions(paymentRequestId, page, pageSize),
     placeholderData: keepPreviousData,
-  })
+  });
 
-  const logs = logsQuery.data?.data ?? []
-  const pagination = logsQuery.data?.pagination
+  const logs = logsQuery.data?.data ?? [];
+  const pagination = logsQuery.data?.pagination;
 
   return (
     <section className="overflow-hidden rounded-lg bg-card shadow-card">
@@ -53,8 +52,8 @@ export function PaymentRequestLogsCard({
 
       <div
         className={cn(
-          "overflow-x-auto transition-opacity",
-          logsQuery.isFetching && "pointer-events-none opacity-50"
+          'overflow-x-auto transition-opacity',
+          logsQuery.isFetching && 'pointer-events-none opacity-50',
         )}
       >
         <Table aria-label="Lịch sử thay đổi">
@@ -95,11 +94,11 @@ export function PaymentRequestLogsCard({
                   <TableCell className="whitespace-nowrap tabular-nums">
                     {format(
                       parseISO(log.createdAt, { in: vnZone }),
-                      "dd/MM/yyyy HH:mm"
+                      'dd/MM/yyyy HH:mm',
                     )}
                   </TableCell>
                   <TableCell>
-                    {log.performerBy?.fullName ?? "Hệ thống"}
+                    {log.performerBy?.fullName ?? 'Hệ thống'}
                   </TableCell>
                   <TableCell>
                     {paymentRequestLogActionLabels[log.action]}
@@ -119,13 +118,13 @@ export function PaymentRequestLogsCard({
           total={pagination.totalRecords}
           onPageChange={setPage}
           onPageSizeChange={(nextPageSize) => {
-            setPageSize(nextPageSize)
-            setPage(1)
+            setPageSize(nextPageSize);
+            setPage(1);
           }}
           disabled={logsQuery.isFetching}
           className="border-t border-border px-4 py-3 sm:px-5"
         />
       )}
     </section>
-  )
+  );
 }

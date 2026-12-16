@@ -1,22 +1,21 @@
-import { Eye } from "lucide-react"
-
-import { LinkButton } from "@/components/ui/button"
+import { Eye } from 'lucide-react';
+import { RowActions } from '@/components/shared/primitives/RowActions';
+import { LinkButton } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { RowActions } from "@/components/shared/primitives/RowActions"
+} from '@/components/ui/tooltip';
 import type {
   InventoryIssue,
   InventoryIssueProductionJobRef,
   InventoryIssueProductionOrderRef,
-} from "@/lib/types/inventory-issue.type"
+} from '@/lib/types/inventory-issue.type';
 
 type InventoryIssueJobLsxCellProps = {
-  productionOrder: InventoryIssueProductionOrderRef | null
-  productionJob: InventoryIssueProductionJobRef | null
-}
+  productionOrder: InventoryIssueProductionOrderRef | null;
+  productionJob: InventoryIssueProductionJobRef | null;
+};
 
 // Cột "Job / LSX" của danh sách — cùng cách hiển thị với màn Lãnh vật tư
 // (InventoryRequisitionsTableColumns): Job đậm, LSX nhỏ bên dưới, "—" khi phiếu không gắn Job/LSX.
@@ -24,10 +23,10 @@ export function InventoryIssueJobLsxCell({
   productionOrder,
   productionJob,
 }: InventoryIssueJobLsxCellProps) {
-  const jobCode = productionJob?.code
-  const lsxCode = productionOrder?.code
+  const jobCode = productionJob?.code;
+  const lsxCode = productionOrder?.code;
   if (!jobCode && !lsxCode) {
-    return <span className="text-muted-foreground">—</span>
+    return <span className="text-muted-foreground">—</span>;
   }
   return (
     <div className="flex flex-col gap-0.5 font-mono text-xs">
@@ -38,12 +37,12 @@ export function InventoryIssueJobLsxCell({
         <span className="text-xs text-muted-foreground">{lsxCode}</span>
       ) : null}
     </div>
-  )
+  );
 }
 
 type InventoryIssueActionsCellProps = {
-  issue: InventoryIssue
-}
+  issue: InventoryIssue;
+};
 
 // Nút Xem chi tiết chuyển đến trang chi tiết phiếu — Xuất kho/Hủy phiếu chuyển hẳn sang đó
 // (InventoryIssueDetailActions), cùng idiom InventoryRequisitionActionsCell.
@@ -70,5 +69,5 @@ export function InventoryIssueActionsCell({
         <TooltipContent>Xem chi tiết</TooltipContent>
       </Tooltip>
     </RowActions>
-  )
+  );
 }

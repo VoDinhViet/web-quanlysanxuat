@@ -3,5 +3,7 @@
 // import rule) — never reach into `api/server-functions/` or
 // `api/options/` directly. `outsourcingReceiptItemsQueryOptions`/`pendingOrderItemsQueryOptions`
 // are this feature's own detail/create-wizard reads, not exported here.
-export { outsourcingReceiptsQueryOptions } from "@/features/outsourcing-receipts/api/options"
-export { outsourcingReceiptQueryOptions } from "@/features/outsourcing-receipts/api/options"
+export {
+  outsourcingReceiptQueryOptions,
+  outsourcingReceiptsQueryOptions,
+} from '@/features/outsourcing-receipts/api/options';

@@ -1,50 +1,50 @@
-import { useEffect, useRef } from "react"
-import { useNavigate } from "@tanstack/react-router"
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { FileText, Loader2, RotateCcw, Save } from "lucide-react"
-import { toast } from "sonner"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { FileText, Loader2, RotateCcw, Save } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
-import { useAppForm } from "@/hooks/use-app-form"
-import { useAutoFocusFirstField } from "@/hooks/use-autofocus-first-field"
-import { restoreFormDraft, useFormDraft } from "@/hooks/use-form-draft"
-import { CreateSupplierInfoSection } from "@/features/suppliers/components/sections/CreateSupplierInfoSection"
-import { CreateSupplierOtherSection } from "@/features/suppliers/components/sections/CreateSupplierOtherSection"
-import { CreateSupplierPaymentSection } from "@/features/suppliers/components/sections/CreateSupplierPaymentSection"
+import { Button } from '@/components/ui/button';
+import { createSupplier } from '@/features/suppliers/api/server-functions/create-supplier.api';
+import { CreateSupplierInfoSection } from '@/features/suppliers/components/sections/CreateSupplierInfoSection';
+import { CreateSupplierOtherSection } from '@/features/suppliers/components/sections/CreateSupplierOtherSection';
+import { CreateSupplierPaymentSection } from '@/features/suppliers/components/sections/CreateSupplierPaymentSection';
+import type { CreateSupplierSchema } from '@/features/suppliers/schemas/create-supplier.schema';
 import {
   createSupplierFormDefaultValues,
   createSupplierSchema,
-} from "@/features/suppliers/schemas/create-supplier.schema"
-import { createSupplier } from "@/features/suppliers/api/server-functions/create-supplier.api"
-import type { CreateSupplierSchema } from "@/features/suppliers/schemas/create-supplier.schema"
+} from '@/features/suppliers/schemas/create-supplier.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import { useAutoFocusFirstField } from '@/hooks/use-autofocus-first-field';
+import { restoreFormDraft, useFormDraft } from '@/hooks/use-form-draft';
 
 export function CreateSupplierForm() {
-  const navigate = useNavigate({ from: "/manage/suppliers/create/" })
-  const queryClient = useQueryClient()
-  const createSupplierFn = useServerFn(createSupplier)
+  const navigate = useNavigate({ from: '/manage/suppliers/create/' });
+  const queryClient = useQueryClient();
+  const createSupplierFn = useServerFn(createSupplier);
 
   // v3: field `attachments` đổi tên thành `files` (attachments-to-files-registry rename) — bump
   // để nháp cũ (còn field `attachments`) không âm thầm làm rớt file đã đính kèm khi khôi phục.
   const { draft, saveDraft, clearDraft } = useFormDraft<CreateSupplierSchema>(
-    "qlsx:draft:create-supplier-v3"
-  )
-  const draftRestoredRef = useRef(false)
+    'qlsx:draft:create-supplier-v3',
+  );
+  const draftRestoredRef = useRef(false);
 
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateSupplierSchema) =>
       createSupplierFn({ data: value }),
     onSuccess: async () => {
-      clearDraft()
-      await queryClient.invalidateQueries({ queryKey: ["suppliers"] })
+      clearDraft();
+      await queryClient.invalidateQueries({ queryKey: ['suppliers'] });
       await navigate({
-        to: "/manage/suppliers",
+        to: '/manage/suppliers',
         search: { page: 1, limit: 10 },
-      })
+      });
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: createSupplierFormDefaultValues,
@@ -53,26 +53,26 @@ export function CreateSupplierForm() {
       onDynamic: createSupplierSchema,
     },
     onSubmit: ({ value }) => create(value).catch(() => undefined),
-  })
+  });
 
   // Auto-restore a saved draft into the form once, after localStorage hydrates.
   useEffect(() => {
     if (!draftRestoredRef.current && draft) {
-      draftRestoredRef.current = true
-      restoreFormDraft(form, draft)
+      draftRestoredRef.current = true;
+      restoreFormDraft(form, draft);
     }
-  }, [draft, form])
+  }, [draft, form]);
 
-  const formRef = useAutoFocusFirstField<HTMLFormElement>()
+  const formRef = useAutoFocusFirstField<HTMLFormElement>();
 
   return (
     <form
       ref={formRef}
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="space-y-6"
@@ -93,7 +93,7 @@ export function CreateSupplierForm() {
             disabled={isPending}
             onClick={() =>
               void navigate({
-                to: "/manage/suppliers",
+                to: '/manage/suppliers',
                 search: { page: 1, limit: 10 },
               })
             }
@@ -106,9 +106,9 @@ export function CreateSupplierForm() {
               variant="ghost"
               disabled={isPending}
               onClick={() => {
-                form.reset()
-                restoreFormDraft(form, createSupplierFormDefaultValues)
-                clearDraft()
+                form.reset();
+                restoreFormDraft(form, createSupplierFormDefaultValues);
+                clearDraft();
               }}
             >
               <RotateCcw className="size-4" />
@@ -119,8 +119,8 @@ export function CreateSupplierForm() {
               variant="outline"
               disabled={isPending}
               onClick={() => {
-                saveDraft(form.state.values)
-                toast.success("Đã lưu nháp")
+                saveDraft(form.state.values);
+                toast.success('Đã lưu nháp');
               }}
             >
               <FileText className="size-4" />
@@ -152,5 +152,5 @@ export function CreateSupplierForm() {
         </div>
       </div>
     </form>
-  )
+  );
 }

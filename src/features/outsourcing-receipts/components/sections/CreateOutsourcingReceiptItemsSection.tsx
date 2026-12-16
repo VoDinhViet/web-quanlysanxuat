@@ -1,10 +1,10 @@
-import { useMemo } from "react"
-import { useField } from "@tanstack/react-form"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { Trash2 } from "lucide-react"
+import { useField } from '@tanstack/react-form';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Trash2 } from 'lucide-react';
+import { useMemo } from 'react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -12,17 +12,17 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { buildCreateOutsourcingReceiptItemColumns } from "@/features/outsourcing-receipts/components/composites/CreateOutsourcingReceiptItemsColumns"
-import { sumOutsourcingReceiptItemTotals } from "@/features/outsourcing-receipts/constants/outsourcing-receipt-item-totals"
-import { createOutsourcingReceiptFormDefaultValues } from "@/features/outsourcing-receipts/schemas/create-outsourcing-receipt.schema"
-import { withForm } from "@/hooks/use-app-form"
+} from '@/components/ui/table';
+import { buildCreateOutsourcingReceiptItemColumns } from '@/features/outsourcing-receipts/components/composites/CreateOutsourcingReceiptItemsColumns';
+import { sumOutsourcingReceiptItemTotals } from '@/features/outsourcing-receipts/constants/outsourcing-receipt-item-totals';
+import { createOutsourcingReceiptFormDefaultValues } from '@/features/outsourcing-receipts/schemas/create-outsourcing-receipt.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
-const decimalFormatter = new Intl.NumberFormat("vi-VN", {
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
+const decimalFormatter = new Intl.NumberFormat('vi-VN', {
   maximumFractionDigits: 2,
-})
+});
 
 // Bước ② — bảng nhập SL nhận/trọng lượng/diện tích/ghi chú cho từng dòng đã chọn ở bước ①, cộng
 // ngày nhận + yêu cầu QC cho cả phiếu ở cuối bước (khớp layout ảnh mẫu — bước nhập SL gộp chung 2
@@ -33,22 +33,22 @@ export const CreateOutsourcingReceiptItemsSection = withForm({
   render: function Render({ form, disabled }) {
     // `useField`, không phải `form.Field`'s render-prop — useReactTable/useMemo bên dưới là hook
     // thật, cùng lý do CreateOutsourcingReceiptPickerSection.tsx.
-    const itemsField = useField({ form, name: "items" })
-    const items = itemsField.state.value
+    const itemsField = useField({ form, name: 'items' });
+    const items = itemsField.state.value;
 
     const columns = useMemo(
       () => buildCreateOutsourcingReceiptItemColumns({ itemsField, disabled }),
-      [itemsField, disabled]
-    )
+      [itemsField, disabled],
+    );
 
     const table = useTable({
       data: items,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     const { totalQuantity, totalWeight, totalArea } =
-      sumOutsourcingReceiptItemTotals(items)
+      sumOutsourcingReceiptItemTotals(items);
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -88,7 +88,7 @@ export const CreateOutsourcingReceiptItemsSection = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -118,7 +118,7 @@ export const CreateOutsourcingReceiptItemsSection = withForm({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
@@ -133,19 +133,19 @@ export const CreateOutsourcingReceiptItemsSection = withForm({
           <span>Tổng số dòng: {items.length}</span>
           <div className="flex flex-wrap items-center gap-4">
             <span>
-              Tổng SL nhận:{" "}
+              Tổng SL nhận:{' '}
               <span className="font-medium text-foreground tabular-nums">
                 {quantityFormatter.format(totalQuantity)}
               </span>
             </span>
             <span>
-              Tổng trọng lượng:{" "}
+              Tổng trọng lượng:{' '}
               <span className="font-medium text-foreground tabular-nums">
                 {decimalFormatter.format(totalWeight)} kg
               </span>
             </span>
             <span>
-              Tổng diện tích:{" "}
+              Tổng diện tích:{' '}
               <span className="font-medium text-foreground tabular-nums">
                 {decimalFormatter.format(totalArea)} m²
               </span>
@@ -172,6 +172,6 @@ export const CreateOutsourcingReceiptItemsSection = withForm({
           </form.AppField>
         </div>
       </div>
-    )
+    );
   },
-})
+});

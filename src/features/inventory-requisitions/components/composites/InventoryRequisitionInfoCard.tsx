@@ -1,14 +1,14 @@
-import { Link } from "@tanstack/react-router"
-import { format, parseISO } from "date-fns"
-import { History } from "lucide-react"
-import type { ReactNode } from "react"
+import { Link } from '@tanstack/react-router';
+import { format, parseISO } from 'date-fns';
+import { History } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-import { vnZone } from "@/lib/time"
-import type { InventoryRequisitionDetail } from "@/lib/types/inventory-requisition.type"
+import { vnZone } from '@/lib/time';
+import type { InventoryRequisitionDetail } from '@/lib/types/inventory-requisition.type';
 
 type InventoryRequisitionInfoCardProps = {
-  detail: InventoryRequisitionDetail
-}
+  detail: InventoryRequisitionDetail;
+};
 
 // Nhật ký các mốc thời gian thật (gửi/duyệt/từ chối/xuất) — không dựng timeline node-graph giả
 // nhiều bước, vì lifecycle có nhánh gửi-lại (REJECTED → gửi lại → PENDING_APPROVAL) làm mốc cũ
@@ -27,20 +27,20 @@ export function InventoryRequisitionInfoCard({
       <div className="flex flex-col gap-3 px-4 py-3.5 sm:px-5">
         <InfoRow
           label="Tạo lúc"
-          value={`${format(parseISO(detail.createdAt, { in: vnZone }), "dd/MM/yyyy HH:mm")}${detail.creatorBy ? ` · ${detail.creatorBy.fullName}` : ""}`}
+          value={`${format(parseISO(detail.createdAt, { in: vnZone }), 'dd/MM/yyyy HH:mm')}${detail.creatorBy ? ` · ${detail.creatorBy.fullName}` : ''}`}
         />
 
         {detail.sentAt && (
           <InfoRow
             label="Gửi duyệt lúc"
-            value={`${format(parseISO(detail.sentAt, { in: vnZone }), "dd/MM/yyyy HH:mm")}${detail.senderBy ? ` · ${detail.senderBy.fullName}` : ""}`}
+            value={`${format(parseISO(detail.sentAt, { in: vnZone }), 'dd/MM/yyyy HH:mm')}${detail.senderBy ? ` · ${detail.senderBy.fullName}` : ''}`}
           />
         )}
 
         {detail.approvedAt && (
           <InfoRow
             label="Duyệt lúc"
-            value={`${format(parseISO(detail.approvedAt, { in: vnZone }), "dd/MM/yyyy HH:mm")}${detail.approverBy ? ` · ${detail.approverBy.fullName}` : ""}`}
+            value={`${format(parseISO(detail.approvedAt, { in: vnZone }), 'dd/MM/yyyy HH:mm')}${detail.approverBy ? ` · ${detail.approverBy.fullName}` : ''}`}
           />
         )}
 
@@ -48,7 +48,7 @@ export function InventoryRequisitionInfoCard({
           <>
             <InfoRow
               label="Từ chối lúc"
-              value={`${format(parseISO(detail.rejectedAt, { in: vnZone }), "dd/MM/yyyy HH:mm")}${detail.rejecterBy ? ` · ${detail.rejecterBy.fullName}` : ""}`}
+              value={`${format(parseISO(detail.rejectedAt, { in: vnZone }), 'dd/MM/yyyy HH:mm')}${detail.rejecterBy ? ` · ${detail.rejecterBy.fullName}` : ''}`}
             />
             {detail.rejectionReason && (
               <InfoRow label="Lý do từ chối" value={detail.rejectionReason} />
@@ -59,7 +59,7 @@ export function InventoryRequisitionInfoCard({
         {detail.issuedAt && (
           <InfoRow
             label="Xuất kho lúc"
-            value={`${format(parseISO(detail.issuedAt, { in: vnZone }), "dd/MM/yyyy HH:mm")}${detail.issuerBy ? ` · ${detail.issuerBy.fullName}` : ""}`}
+            value={`${format(parseISO(detail.issuedAt, { in: vnZone }), 'dd/MM/yyyy HH:mm')}${detail.issuerBy ? ` · ${detail.issuerBy.fullName}` : ''}`}
           />
         )}
 
@@ -82,18 +82,18 @@ export function InventoryRequisitionInfoCard({
           label="Cập nhật lần cuối"
           value={format(
             parseISO(detail.updatedAt, { in: vnZone }),
-            "dd/MM/yyyy HH:mm"
+            'dd/MM/yyyy HH:mm',
           )}
         />
       </div>
     </section>
-  )
+  );
 }
 
 type InfoRowProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 function InfoRow({ label, value }: InfoRowProps) {
   return (
@@ -103,5 +103,5 @@ function InfoRow({ label, value }: InfoRowProps) {
       </p>
       <p className="text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }

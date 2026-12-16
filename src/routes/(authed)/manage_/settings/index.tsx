@@ -1,19 +1,19 @@
-import { createFileRoute, redirect } from "@tanstack/react-router"
+import { createFileRoute, redirect } from '@tanstack/react-router';
 
-import { hasPermission } from "@/lib/permissions"
+import { hasPermission } from '@/lib/permissions';
 
-export const Route = createFileRoute("/(authed)/manage_/settings/")({
+export const Route = createFileRoute('/(authed)/manage_/settings/')({
   beforeLoad: ({ context }) => {
-    const { permissions } = context
+    const { permissions } = context;
     if (
-      !hasPermission(permissions, "items:read") &&
-      hasPermission(permissions, "operations:read")
+      !hasPermission(permissions, 'items:read') &&
+      hasPermission(permissions, 'operations:read')
     ) {
       throw redirect({
-        to: "/manage/settings/operations",
+        to: '/manage/settings/operations',
         search: { page: 1, limit: 10 },
-      })
+      });
     }
-    throw redirect({ to: "/manage/settings/units" })
+    throw redirect({ to: '/manage/settings/units' });
   },
-})
+});

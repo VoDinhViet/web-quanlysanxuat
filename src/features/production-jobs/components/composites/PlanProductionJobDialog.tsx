@@ -1,11 +1,10 @@
+import { useQuery } from '@tanstack/react-query';
 import {
   differenceInCalendarDays,
   format,
   parseISO,
   startOfDay,
-} from "date-fns"
-import { useMemo, useState } from "react"
-import { useQuery } from "@tanstack/react-query"
+} from 'date-fns';
 import {
   AlertTriangle,
   Calendar,
@@ -13,10 +12,12 @@ import {
   Clock,
   Info,
   Truck,
-} from "lucide-react"
-import type { ReactElement } from "react"
-
-import { Button } from "@/components/ui/button"
+} from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useMemo, useState } from 'react';
+import { TableQueryError } from '@/components/shared/primitives/TableQueryError';
+import { TableQueryLoading } from '@/components/shared/primitives/TableQueryLoading';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -24,44 +25,43 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { TableQueryLoading } from "@/components/shared/primitives/TableQueryLoading"
-import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
-import { productionJobPlanGroupOperationsQueryOptions } from "@/features/production-jobs/api/options"
-import { useUpdateProductionJobPlan } from "@/features/production-jobs/api"
-import { useOperationSchedule } from "@/features/production-jobs/hooks/use-operation-schedule"
-import type { OperationScheduleRow } from "@/features/production-jobs/hooks/use-operation-schedule"
-import { OperationScheduleTable } from "@/features/production-jobs/components/composites/OperationScheduleTable"
-import { vnZone } from "@/lib/time"
-import { cn } from "@/lib/utils"
-import type { ProductionJobDetail } from "@/lib/types/production-job.type"
+} from '@/components/ui/dialog';
+import { useUpdateProductionJobPlan } from '@/features/production-jobs/api';
+import { productionJobPlanGroupOperationsQueryOptions } from '@/features/production-jobs/api/options';
+import { OperationScheduleTable } from '@/features/production-jobs/components/composites/OperationScheduleTable';
+import type { OperationScheduleRow } from '@/features/production-jobs/hooks/use-operation-schedule';
+import { useOperationSchedule } from '@/features/production-jobs/hooks/use-operation-schedule';
+import { vnZone } from '@/lib/time';
+import type { ProductionJobDetail } from '@/lib/types/production-job.type';
+import { cn } from '@/lib/utils';
 
 type PlanProductionJobDialogProps = {
-  job: ProductionJobDetail
-  trigger: ReactElement
-}
+  job: ProductionJobDetail;
+  trigger: ReactElement;
+};
 
 export function PlanProductionJobDialog({
   job,
   trigger,
 }: PlanProductionJobDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   // Lấy danh sách nhóm công đoạn từ API (mỗi công đoạn trong Job hiển thị 1 lần)
   const planQuery = useQuery({
     ...productionJobPlanGroupOperationsQueryOptions(job.id),
     enabled: open,
-  })
+  });
 
-  const { mutate: savePlan, isPending: isSaving } = useUpdateProductionJobPlan()
+  const { mutate: savePlan, isPending: isSaving } =
+    useUpdateProductionJobPlan();
 
   // Ngày bắt đầu: ngày đặt hàng -> ngày bắt đầu job -> hôm nay (định dạng yyyy-MM-dd)
   const startDateStr = useMemo(() => {
-    const raw = job.order.orderDate || job.startedAt
+    const raw = job.order.orderDate || job.startedAt;
     return raw
-      ? format(parseISO(raw, { in: vnZone }), "yyyy-MM-dd")
-      : format(new Date(), "yyyy-MM-dd", { in: vnZone })
-  }, [job.order.orderDate, job.startedAt])
+      ? format(parseISO(raw, { in: vnZone }), 'yyyy-MM-dd')
+      : format(new Date(), 'yyyy-MM-dd', { in: vnZone });
+  }, [job.order.orderDate, job.startedAt]);
 
   const {
     schedule,
@@ -73,10 +73,10 @@ export function PlanProductionJobDialog({
   } = useOperationSchedule({
     planOperations: planQuery.data,
     startDateStr,
-  })
+  });
 
   const handleSave = () => {
-    if (!schedule.length) return
+    if (!schedule.length) return;
     savePlan(
       {
         productionJobId: job.id,
@@ -87,16 +87,16 @@ export function PlanProductionJobDialog({
       },
       {
         onSuccess: () => setOpen(false),
-      }
-    )
-  }
+      },
+    );
+  };
 
   return (
     <Dialog
       open={open}
       onOpenChange={(next) => {
-        setOpen(next)
-        discardChanges()
+        setOpen(next);
+        discardChanges();
       }}
     >
       <DialogTrigger render={trigger} />
@@ -167,12 +167,12 @@ export function PlanProductionJobDialog({
             onClick={handleSave}
             disabled={isSaving || schedule.length === 0}
           >
-            {isSaving ? "Đang lưu..." : "Lưu kế hoạch"}
+            {isSaving ? 'Đang lưu...' : 'Lưu kế hoạch'}
           </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 /** 4 Thẻ chỉ số tiến độ trực quan: Bắt đầu, Dự kiến xong, Hạn giao, Đánh giá */
@@ -181,27 +181,27 @@ function PlanJobProgressHeader({
   startDateStr,
   schedule,
 }: {
-  job: ProductionJobDetail
-  startDateStr: string
-  schedule: OperationScheduleRow[]
+  job: ProductionJobDetail;
+  startDateStr: string;
+  schedule: OperationScheduleRow[];
 }) {
   const orderDueDate = job.order.dueDate
     ? startOfDay(parseISO(job.order.dueDate, { in: vnZone }))
-    : null
+    : null;
   const finalPlannedDueDate =
     schedule.length > 0
       ? startOfDay(
-          parseISO(schedule[schedule.length - 1].dueDate, { in: vnZone })
+          parseISO(schedule[schedule.length - 1].dueDate, { in: vnZone }),
         )
-      : null
+      : null;
 
   const isLate =
-    orderDueDate && finalPlannedDueDate && finalPlannedDueDate > orderDueDate
+    orderDueDate && finalPlannedDueDate && finalPlannedDueDate > orderDueDate;
   const daysDiff = isLate
     ? differenceInCalendarDays(finalPlannedDueDate, orderDueDate)
-    : 0
+    : 0;
 
-  const totalLeadtime = schedule.reduce((sum, r) => sum + r.leadtime, 0)
+  const totalLeadtime = schedule.reduce((sum, r) => sum + r.leadtime, 0);
 
   return (
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
@@ -213,7 +213,7 @@ function PlanJobProgressHeader({
         </div>
         <div className="mt-1.5 sm:mt-2">
           <div className="text-xs font-medium text-foreground sm:text-sm">
-            {format(parseISO(startDateStr, { in: vnZone }), "dd/MM/yyyy")}
+            {format(parseISO(startDateStr, { in: vnZone }), 'dd/MM/yyyy')}
           </div>
           <div className="mt-0.5 truncate text-xs text-muted-foreground">
             PO: {job.order.buyerPoNo ?? job.order.code}
@@ -230,8 +230,8 @@ function PlanJobProgressHeader({
         <div className="mt-1.5 sm:mt-2">
           <div className="text-xs font-medium text-foreground sm:text-sm">
             {finalPlannedDueDate
-              ? format(finalPlannedDueDate, "dd/MM/yyyy")
-              : "—"}
+              ? format(finalPlannedDueDate, 'dd/MM/yyyy')
+              : '—'}
           </div>
           <div className="mt-0.5 text-xs text-muted-foreground">
             {totalLeadtime} ngày làm việc
@@ -247,7 +247,7 @@ function PlanJobProgressHeader({
         </div>
         <div className="mt-1.5 sm:mt-2">
           <div className="text-xs font-medium text-foreground sm:text-sm">
-            {orderDueDate ? format(orderDueDate, "dd/MM/yyyy") : "—"}
+            {orderDueDate ? format(orderDueDate, 'dd/MM/yyyy') : '—'}
           </div>
           <div className="mt-0.5 text-xs text-muted-foreground">
             Theo đơn hàng
@@ -258,10 +258,10 @@ function PlanJobProgressHeader({
       {/* 4. Đánh giá tiến độ */}
       <div
         className={cn(
-          "flex flex-col justify-between rounded-lg border p-2.5 shadow-xs transition-colors sm:p-3",
+          'flex flex-col justify-between rounded-lg border p-2.5 shadow-xs transition-colors sm:p-3',
           isLate
-            ? "border-destructive/30 bg-destructive/10 text-destructive dark:bg-destructive/15"
-            : "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+            ? 'border-destructive/30 bg-destructive/10 text-destructive dark:bg-destructive/15'
+            : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
         )}
       >
         <div className="flex items-center gap-1.5 text-xs font-medium tracking-wide uppercase sm:text-xs">
@@ -274,13 +274,13 @@ function PlanJobProgressHeader({
         </div>
         <div className="mt-1.5 sm:mt-2">
           <div className="text-xs font-semibold sm:text-sm">
-            {isLate ? `Trễ ${daysDiff} ngày` : "Kịp hạn giao"}
+            {isLate ? `Trễ ${daysDiff} ngày` : 'Kịp hạn giao'}
           </div>
           <div className="mt-0.5 text-xs opacity-85">
-            {isLate ? "Vượt ngày giao" : "Đạt cam kết"}
+            {isLate ? 'Vượt ngày giao' : 'Đạt cam kết'}
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }

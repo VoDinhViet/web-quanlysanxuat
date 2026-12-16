@@ -1,14 +1,14 @@
-import { Cart, CheckCircle, Wallet } from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType, ReactNode } from "react"
+import type { IconProps } from '@solar-icons/react';
+import { Cart, CheckCircle, Wallet } from '@solar-icons/react';
+import type { ComponentType, ReactNode } from 'react';
 
-import { vndFormatter } from "@/lib/currency"
-import { cn } from "@/lib/utils"
+import { vndFormatter } from '@/lib/currency';
+import { cn } from '@/lib/utils';
 
 type PurchaseOrderCloseOutcomesProps = {
-  closedAmount: number
-  shortCount: number
-}
+  closedAmount: number;
+  shortCount: number;
+};
 
 // What happens after "Đóng sớm PO", as a short ordered flow: PO done → payment request → leftover
 // re-purchase (the only step that stays manual).
@@ -24,7 +24,7 @@ export function PurchaseOrderCloseOutcomes({
           Đơn chuyển sang <strong>"Hoàn tất"</strong> (đánh dấu Đóng sớm).
         </Outcome>
         <Outcome icon={Wallet} toneClassName="bg-info/10 text-info">
-          Tạo yêu cầu thanh toán{" "}
+          Tạo yêu cầu thanh toán{' '}
           <strong>{vndFormatter.format(closedAmount)} VND</strong> theo số đã
           nhập.
         </Outcome>
@@ -34,27 +34,27 @@ export function PurchaseOrderCloseOutcomes({
         </Outcome>
       </ol>
     </div>
-  )
+  );
 }
 
 type OutcomeProps = {
-  icon: ComponentType<IconProps>
-  toneClassName: string
-  children: ReactNode
-}
+  icon: ComponentType<IconProps>;
+  toneClassName: string;
+  children: ReactNode;
+};
 
 function Outcome({ icon: Icon, toneClassName, children }: OutcomeProps) {
   return (
     <li className="flex items-start gap-2.5 text-xs leading-normal text-muted-foreground">
       <span
         className={cn(
-          "flex size-6 shrink-0 items-center justify-center rounded-full",
-          toneClassName
+          'flex size-6 shrink-0 items-center justify-center rounded-full',
+          toneClassName,
         )}
       >
         <Icon weight="Bold" className="size-3.5" />
       </span>
       <span className="pt-1">{children}</span>
     </li>
-  )
+  );
 }

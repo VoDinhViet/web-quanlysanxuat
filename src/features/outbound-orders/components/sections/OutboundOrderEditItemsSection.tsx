@@ -1,10 +1,10 @@
-import { useMemo, useState } from "react"
-import { useField } from "@tanstack/react-form"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { Plus } from "lucide-react"
+import { useField } from '@tanstack/react-form';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Plus } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -12,19 +12,19 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { OutboundOrderAddItemsDialog } from "@/features/outbound-orders/components/composites/OutboundOrderAddItemsDialog"
-import { buildOutboundOrderEditItemColumns } from "@/features/outbound-orders/components/composites/OutboundOrderEditItemsColumns"
-import { updateOutboundOrderFormDefaultValues } from "@/features/outbound-orders/schemas/update-outbound-order.schema"
-import { withForm } from "@/hooks/use-app-form"
-import type { OutboundOrderItemDisplay } from "@/features/outbound-orders/components/composites/OutboundOrderEditItemsColumns"
+} from '@/components/ui/table';
+import { OutboundOrderAddItemsDialog } from '@/features/outbound-orders/components/composites/OutboundOrderAddItemsDialog';
+import type { OutboundOrderItemDisplay } from '@/features/outbound-orders/components/composites/OutboundOrderEditItemsColumns';
+import { buildOutboundOrderEditItemColumns } from '@/features/outbound-orders/components/composites/OutboundOrderEditItemsColumns';
+import { updateOutboundOrderFormDefaultValues } from '@/features/outbound-orders/schemas/update-outbound-order.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
 import type {
   OutboundOrderItem,
   UnfulfilledOrderItem,
-} from "@/lib/types/outbound-order.type"
+} from '@/lib/types/outbound-order.type';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 function toDisplayFromItem(item: OutboundOrderItem): OutboundOrderItemDisplay {
   return {
@@ -38,11 +38,11 @@ function toDisplayFromItem(item: OutboundOrderItem): OutboundOrderItemDisplay {
     onHandQuantity: item.onHandQuantity,
     heldQuantity: item.heldQuantity,
     availableQuantity: item.availableQuantity,
-  }
+  };
 }
 
 function toDisplayFromUnfulfilled(
-  row: UnfulfilledOrderItem
+  row: UnfulfilledOrderItem,
 ): OutboundOrderItemDisplay {
   return {
     order: row.order,
@@ -55,7 +55,7 @@ function toDisplayFromUnfulfilled(
     onHandQuantity: row.onHandQuantity,
     heldQuantity: row.heldQuantity,
     availableQuantity: row.availableQuantity,
-  }
+  };
 }
 
 // Bảng dòng ở chế độ Sửa (BUG-090, edit-inline trên trang Chi tiết) — sửa SL/ghi chú/bỏ dòng có
@@ -67,8 +67,8 @@ export const OutboundOrderEditItemsSection = withForm({
   defaultValues: updateOutboundOrderFormDefaultValues,
   props: {
     disabled: false,
-    customerId: "",
-    outboundOrderId: "",
+    customerId: '',
+    outboundOrderId: '',
     items: [] as OutboundOrderItem[],
   },
   render: function Render({
@@ -78,32 +78,32 @@ export const OutboundOrderEditItemsSection = withForm({
     outboundOrderId,
     items,
   }) {
-    const itemsField = useField({ form, name: "items" })
-    const formItems = itemsField.state.value
+    const itemsField = useField({ form, name: 'items' });
+    const formItems = itemsField.state.value;
 
     const [displayByOrderItemId, setDisplayByOrderItemId] = useState(
       () =>
         new Map(
-          items.map((item) => [item.orderItemId, toDisplayFromItem(item)])
-        )
-    )
+          items.map((item) => [item.orderItemId, toDisplayFromItem(item)]),
+        ),
+    );
 
     const pickedOrderItemIds = useMemo(
       () => new Set(formItems.map((item) => item.orderItemId)),
-      [formItems]
-    )
+      [formItems],
+    );
 
     function handleAdd(row: UnfulfilledOrderItem) {
-      const remaining = Math.max(0, row.orderedQuantity - row.issuedQuantity)
+      const remaining = Math.max(0, row.orderedQuantity - row.issuedQuantity);
       itemsField.pushValue({
         orderItemId: row.orderItemId,
         productionJobId: row.job?.id ?? null,
         quantity: remaining > 0 ? remaining : row.orderedQuantity,
-        note: "",
-      })
+        note: '',
+      });
       setDisplayByOrderItemId((prev) =>
-        new Map(prev).set(row.orderItemId, toDisplayFromUnfulfilled(row))
-      )
+        new Map(prev).set(row.orderItemId, toDisplayFromUnfulfilled(row)),
+      );
     }
 
     const columns = useMemo(
@@ -113,19 +113,19 @@ export const OutboundOrderEditItemsSection = withForm({
           disabled,
           displayByOrderItemId,
         }),
-      [itemsField, disabled, displayByOrderItemId]
-    )
+      [itemsField, disabled, displayByOrderItemId],
+    );
 
     const table = useTable({
       data: formItems,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     const totalQuantity = formItems.reduce(
       (sum, item) => sum + (item.quantity ?? 0),
-      0
-    )
+      0,
+    );
 
     return (
       <div className="border-b border-border not-first:border-t">
@@ -167,7 +167,7 @@ export const OutboundOrderEditItemsSection = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -197,7 +197,7 @@ export const OutboundOrderEditItemsSection = withForm({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
@@ -211,13 +211,13 @@ export const OutboundOrderEditItemsSection = withForm({
         <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs text-muted-foreground sm:px-5">
           <span>Tổng số dòng: {formItems.length}</span>
           <span>
-            Tổng SL giao:{" "}
+            Tổng SL giao:{' '}
             <span className="font-medium text-foreground tabular-nums">
               {quantityFormatter.format(totalQuantity)}
             </span>
           </span>
         </div>
       </div>
-    )
+    );
   },
-})
+});

@@ -1,48 +1,47 @@
-import { createColumnHelper } from "@tanstack/react-table"
-import type { appTableFeatures } from "@/lib/table-features"
-import { Edit3, MoreHorizontal, ShieldCheck } from "lucide-react"
-import { Gallery } from "@solar-icons/react"
-
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Badge } from "@/components/ui/badge"
-import { Button, LinkButton } from "@/components/ui/button"
+import { Gallery } from '@solar-icons/react';
+import { createColumnHelper } from '@tanstack/react-table';
+import { Edit3, MoreHorizontal, ShieldCheck } from 'lucide-react';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { Button, LinkButton } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { employeeStatusLabels } from "@/lib/types/user.type"
-import type { EmployeeStatus, UserListItem } from "@/lib/types/user.type"
-import { resolveThumbnailUrl } from "@/lib/file-url"
+} from '@/components/ui/tooltip';
+import { resolveThumbnailUrl } from '@/lib/file-url';
+import type { appTableFeatures } from '@/lib/table-features';
+import type { EmployeeStatus, UserListItem } from '@/lib/types/user.type';
+import { employeeStatusLabels } from '@/lib/types/user.type';
 
 const employeeStatusStyles: Record<EmployeeStatus, string> = {
-  WORKING: "bg-success/15 text-success",
-  RESIGNED: "bg-muted text-muted-foreground",
-}
+  WORKING: 'bg-success/15 text-success',
+  RESIGNED: 'bg-muted text-muted-foreground',
+};
 
 const userColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   UserListItem
->()
+>();
 
 export const userColumns = userColumnHelper.columns([
   userColumnHelper.display({
-    id: "index",
-    header: "#",
+    id: 'index',
+    header: '#',
     cell: ({ row }) => row.index + 1,
-    meta: { headerClassName: "w-12 text-center", cellClassName: "text-center" },
+    meta: { headerClassName: 'w-12 text-center', cellClassName: 'text-center' },
   }),
-  userColumnHelper.accessor("code", {
-    header: "Mã nhân viên",
-    meta: { headerClassName: "min-w-24" },
+  userColumnHelper.accessor('code', {
+    header: 'Mã nhân viên',
+    meta: { headerClassName: 'min-w-24' },
   }),
-  userColumnHelper.accessor("fullName", {
-    header: "Họ và tên",
-    meta: { headerClassName: "min-w-44", cellClassName: "font-normal" },
+  userColumnHelper.accessor('fullName', {
+    header: 'Họ và tên',
+    meta: { headerClassName: 'min-w-44', cellClassName: 'font-normal' },
     cell: ({ row }) => {
-      const user = row.original
+      const user = row.original;
 
       return (
         <div className="flex min-w-0 items-center gap-3">
@@ -61,63 +60,63 @@ export const userColumns = userColumnHelper.columns([
             {user.fullName}
           </span>
         </div>
-      )
+      );
     },
   }),
   userColumnHelper.accessor((row) => row.department.name, {
-    id: "department",
-    header: "Phòng ban",
-    meta: { headerClassName: "min-w-32" },
+    id: 'department',
+    header: 'Phòng ban',
+    meta: { headerClassName: 'min-w-32' },
     cell: ({ getValue }) => (
       <span className="text-muted-foreground">{getValue()}</span>
     ),
   }),
   userColumnHelper.accessor((row) => row.position.name, {
-    id: "position",
-    header: "Chức vụ",
-    meta: { headerClassName: "min-w-32" },
+    id: 'position',
+    header: 'Chức vụ',
+    meta: { headerClassName: 'min-w-32' },
     cell: ({ getValue }) => (
       <span className="text-muted-foreground">{getValue()}</span>
     ),
   }),
   userColumnHelper.accessor((row) => row.role?.name, {
-    id: "role",
-    header: "Vai trò",
-    meta: { headerClassName: "min-w-28" },
+    id: 'role',
+    header: 'Vai trò',
+    meta: { headerClassName: 'min-w-28' },
     cell: ({ getValue }) => (
-      <span className="text-muted-foreground">{getValue() ?? "—"}</span>
+      <span className="text-muted-foreground">{getValue() ?? '—'}</span>
     ),
   }),
-  userColumnHelper.accessor("email", {
-    header: "Email",
-    cell: ({ getValue }) => getValue() ?? "—",
-    meta: { headerClassName: "min-w-52" },
+  userColumnHelper.accessor('email', {
+    header: 'Email',
+    cell: ({ getValue }) => getValue() ?? '—',
+    meta: { headerClassName: 'min-w-52' },
   }),
-  userColumnHelper.accessor("status", {
-    header: "Trạng thái",
+  userColumnHelper.accessor('status', {
+    header: 'Trạng thái',
     meta: {
-      headerClassName: "min-w-28 text-center",
-      cellClassName: "text-center",
+      headerClassName: 'min-w-28 text-center',
+      cellClassName: 'text-center',
     },
     cell: ({ getValue }) => {
-      const status = getValue()
+      const status = getValue();
 
       return (
         <Badge variant="outline" className={employeeStatusStyles[status]}>
           {employeeStatusLabels[status]}
         </Badge>
-      )
+      );
     },
   }),
   userColumnHelper.display({
-    id: "actions",
-    header: "Thao tác",
+    id: 'actions',
+    header: 'Thao tác',
     meta: {
-      headerClassName: "min-w-32 text-center",
-      cellClassName: "font-normal",
+      headerClassName: 'min-w-32 text-center',
+      cellClassName: 'font-normal',
     },
     cell: ({ row }) => {
-      const user = row.original
+      const user = row.original;
 
       return (
         <div className="flex items-center justify-center gap-1.5">
@@ -175,7 +174,7 @@ export const userColumns = userColumnHelper.columns([
             <TooltipContent>Thao tác khác</TooltipContent>
           </Tooltip>
         </div>
-      )
+      );
     },
   }),
-])
+]);

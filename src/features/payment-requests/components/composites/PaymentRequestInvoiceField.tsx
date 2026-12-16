@@ -1,17 +1,17 @@
-import { BillList } from "@solar-icons/react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
-import { toast } from "sonner"
+import { BillList } from '@solar-icons/react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
-import { Input } from "@/components/ui/input"
-import { updatePaymentRequestInvoice } from "@/features/payment-requests/api/server-functions/update-payment-request-invoice.api"
+import { Input } from '@/components/ui/input';
+import { updatePaymentRequestInvoice } from '@/features/payment-requests/api/server-functions/update-payment-request-invoice.api';
 
 type PaymentRequestInvoiceFieldProps = {
-  paymentRequestId: string
-  supplierInvoiceNo: string | null
-  editable: boolean
-}
+  paymentRequestId: string;
+  supplierInvoiceNo: string | null;
+  editable: boolean;
+};
 
 // Cùng khuôn PurchaseOrderNoteField: giữ state cục bộ tới khi blur, resync trong render khi
 // server trả giá trị khác (lỗi hoặc refetch).
@@ -20,13 +20,13 @@ export function PaymentRequestInvoiceField({
   supplierInvoiceNo,
   editable,
 }: PaymentRequestInvoiceFieldProps) {
-  const queryClient = useQueryClient()
-  const updateInvoiceFn = useServerFn(updatePaymentRequestInvoice)
-  const [localValue, setLocalValue] = useState(supplierInvoiceNo ?? "")
-  const [syncedValue, setSyncedValue] = useState(supplierInvoiceNo ?? "")
-  if ((supplierInvoiceNo ?? "") !== syncedValue) {
-    setSyncedValue(supplierInvoiceNo ?? "")
-    setLocalValue(supplierInvoiceNo ?? "")
+  const queryClient = useQueryClient();
+  const updateInvoiceFn = useServerFn(updatePaymentRequestInvoice);
+  const [localValue, setLocalValue] = useState(supplierInvoiceNo ?? '');
+  const [syncedValue, setSyncedValue] = useState(supplierInvoiceNo ?? '');
+  if ((supplierInvoiceNo ?? '') !== syncedValue) {
+    setSyncedValue(supplierInvoiceNo ?? '');
+    setLocalValue(supplierInvoiceNo ?? '');
   }
 
   const { mutate: save } = useMutation({
@@ -38,29 +38,29 @@ export function PaymentRequestInvoiceField({
         },
       }),
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ["payment-requests"] }),
+      queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
     onError: (error) => {
-      toast.error(error.message)
-      setLocalValue(supplierInvoiceNo ?? "")
+      toast.error(error.message);
+      setLocalValue(supplierInvoiceNo ?? '');
     },
-  })
+  });
 
   const label = (
     <span className="flex items-center gap-1.5 text-xs font-medium text-foreground">
       <BillList className="size-4 text-muted-foreground" />
       Số hóa đơn NCC
     </span>
-  )
+  );
 
   if (!editable) {
     return (
       <div className="min-w-0 space-y-1.5">
         {label}
         <p className="font-mono text-xs text-foreground">
-          {supplierInvoiceNo ?? "—"}
+          {supplierInvoiceNo ?? '—'}
         </p>
       </div>
-    )
+    );
   }
 
   return (
@@ -76,10 +76,10 @@ export function PaymentRequestInvoiceField({
         value={localValue}
         onChange={(event) => setLocalValue(event.target.value)}
         onBlur={() => {
-          if (localValue.trim() === (supplierInvoiceNo ?? "")) return
-          save(localValue)
+          if (localValue.trim() === (supplierInvoiceNo ?? '')) return;
+          save(localValue);
         }}
       />
     </div>
-  )
+  );
 }

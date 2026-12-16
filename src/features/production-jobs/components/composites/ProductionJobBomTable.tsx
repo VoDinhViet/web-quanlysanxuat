@@ -1,7 +1,7 @@
-import { useMemo } from "react"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-
+import { flexRender, useTable } from '@tanstack/react-table';
+import { useMemo } from 'react';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
   Table,
   TableBody,
@@ -9,21 +9,20 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { useRoutePagination } from "@/hooks/use-route-pagination"
-import { buildProductionJobBomColumns } from "@/features/production-jobs/components/composites/ProductionJobBomTableColumns"
-import { ProductionJobStatus } from "@/lib/types/production-job.type"
-import type { ProductionJobIssue } from "@/lib/types/production-job.type"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
+} from '@/components/ui/table';
+import { buildProductionJobBomColumns } from '@/features/production-jobs/components/composites/ProductionJobBomTableColumns';
+import { useRoutePagination } from '@/hooks/use-route-pagination';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
+import type { ProductionJobIssue } from '@/lib/types/production-job.type';
+import { ProductionJobStatus } from '@/lib/types/production-job.type';
 
 type ProductionJobBomTableProps = {
-  productionJobId: string
-  status: ProductionJobStatus
-  rows: ProductionJobIssue[]
-  pagination: PaginationMeta
-}
+  productionJobId: string;
+  status: ProductionJobStatus;
+  rows: ProductionJobIssue[];
+  pagination: PaginationMeta;
+};
 
 export function ProductionJobBomTable({
   productionJobId,
@@ -31,19 +30,19 @@ export function ProductionJobBomTable({
   rows,
   pagination,
 }: ProductionJobBomTableProps) {
-  const isEditable = status === ProductionJobStatus.PENDING
+  const isEditable = status === ProductionJobStatus.PENDING;
   const columns = useMemo(
     () => buildProductionJobBomColumns({ productionJobId, isEditable }),
-    [productionJobId, isEditable]
-  )
+    [productionJobId, isEditable],
+  );
   const table = useTable({
     data: rows,
     columns,
     getRowId: (productionJobIssue) => productionJobIssue.id,
     features: appTableFeatures,
-  })
+  });
 
-  const { onPageChange, onPageSizeChange } = useRoutePagination()
+  const { onPageChange, onPageSizeChange } = useRoutePagination();
 
   return (
     <div className="px-4 pb-4 lg:px-5">
@@ -58,7 +57,7 @@ export function ProductionJobBomTable({
                 {!header.isPlaceholder &&
                   flexRender(
                     header.column.columnDef.header,
-                    header.getContext()
+                    header.getContext(),
                   )}
               </TableHead>
             ))}
@@ -97,5 +96,5 @@ export function ProductionJobBomTable({
         className="pt-4"
       />
     </div>
-  )
+  );
 }

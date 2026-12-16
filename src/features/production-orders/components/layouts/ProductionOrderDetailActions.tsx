@@ -1,23 +1,22 @@
-import { CheckCircle, Diskette } from "@solar-icons/react"
-import { Loader2 } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
+import { CheckCircle, Diskette } from '@solar-icons/react';
+import { Loader2 } from 'lucide-react';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { ApproveProductionOrderDialog } from "@/features/production-orders/components/composites/ApproveProductionOrderDialog"
-import { ProductionOrderStatus } from "@/lib/types/production-order.type"
-import type { ProductionOrderDetail } from "@/lib/types/production-order.type"
+} from '@/components/ui/tooltip';
+import { ApproveProductionOrderDialog } from '@/features/production-orders/components/composites/ApproveProductionOrderDialog';
+import type { ProductionOrderDetail } from '@/lib/types/production-order.type';
+import { ProductionOrderStatus } from '@/lib/types/production-order.type';
 
 type ProductionOrderDetailActionsProps = {
-  production: ProductionOrderDetail
-  hasUnsavedChanges: boolean
-  isSaving: boolean
-  onSave: () => void
-}
+  production: ProductionOrderDetail;
+  hasUnsavedChanges: boolean;
+  isSaving: boolean;
+  onSave: () => void;
+};
 
 // "Lưu thay đổi" (production:update) và "Duyệt LSX" (production:approve) chỉ còn ý nghĩa khi LSX
 // đang PENDING — một khi đã APPROVED, backend từ chối cả PATCH lẫn approve (not_editable /
@@ -32,7 +31,7 @@ export function ProductionOrderDetailActions({
   isSaving,
   onSave,
 }: ProductionOrderDetailActionsProps) {
-  const isPending = production.status === ProductionOrderStatus.PENDING
+  const isPending = production.status === ProductionOrderStatus.PENDING;
 
   return (
     <div className="flex flex-wrap items-center gap-2 print:hidden">
@@ -90,5 +89,5 @@ export function ProductionOrderDetailActions({
         </PermissionGate>
       ) : null}
     </div>
-  )
+  );
 }

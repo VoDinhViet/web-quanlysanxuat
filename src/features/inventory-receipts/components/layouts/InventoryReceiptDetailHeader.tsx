@@ -1,25 +1,25 @@
-import { AltArrowLeft } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
-import type { ReactNode } from "react"
+import { AltArrowLeft } from '@solar-icons/react';
+import { format, parseISO } from 'date-fns';
+import type { ReactNode } from 'react';
 
-import { LinkButton } from "@/components/ui/button"
+import { LinkButton } from '@/components/ui/button';
+import { InventoryReceiptDetailActions } from '@/features/inventory-receipts/components/layouts/InventoryReceiptDetailActions';
 import {
   InventoryReceiptItemTypeBadge,
   InventoryReceiptStatusBadge,
-} from "@/features/inventory-receipts/components/primitives/InventoryReceiptBadges"
-import { InventoryReceiptSourceCell } from "@/features/inventory-receipts/components/primitives/InventoryReceiptTableCells"
-import { InventoryReceiptDetailActions } from "@/features/inventory-receipts/components/layouts/InventoryReceiptDetailActions"
-import { vnZone } from "@/lib/time"
+} from '@/features/inventory-receipts/components/primitives/InventoryReceiptBadges';
+import { InventoryReceiptSourceCell } from '@/features/inventory-receipts/components/primitives/InventoryReceiptTableCells';
+import { vnZone } from '@/lib/time';
+import type { InventoryReceiptDetail } from '@/lib/types/inventory-receipt.type';
 import {
   inventoryReceiptAssetTypeLabels,
   inventoryReceiptTypeLabels,
   ReceiptStockKind,
-} from "@/lib/types/inventory-receipt.type"
-import type { InventoryReceiptDetail } from "@/lib/types/inventory-receipt.type"
+} from '@/lib/types/inventory-receipt.type';
 
 type InventoryReceiptDetailHeaderProps = {
-  inventoryReceipt: InventoryReceiptDetail
-}
+  inventoryReceipt: InventoryReceiptDetail;
+};
 
 export function InventoryReceiptDetailHeader({
   inventoryReceipt,
@@ -32,8 +32,8 @@ export function InventoryReceiptDetailHeader({
           <LinkButton
             to={
               inventoryReceipt.stockKind === ReceiptStockKind.FINISHED_GOODS
-                ? "/manage/finished-goods-receipts"
-                : "/manage/inventory-receipts"
+                ? '/manage/finished-goods-receipts'
+                : '/manage/inventory-receipts'
             }
             search={{
               page: 1,
@@ -92,23 +92,23 @@ export function InventoryReceiptDetailHeader({
               label="Ngày nhập"
               value={format(
                 parseISO(inventoryReceipt.receiptDate, { in: vnZone }),
-                "dd/MM/yyyy"
+                'dd/MM/yyyy',
               )}
             />
             <MetaField
               label="Người tạo"
-              value={inventoryReceipt.creatorBy?.fullName ?? "—"}
+              value={inventoryReceipt.creatorBy?.fullName ?? '—'}
             />
             <MetaField
               label="Người xác nhận"
-              value={inventoryReceipt.posterBy?.fullName ?? "—"}
+              value={inventoryReceipt.posterBy?.fullName ?? '—'}
             />
           </div>
 
           <div className="flex flex-col gap-4">
             <MetaField
               label="Ghi chú"
-              value={inventoryReceipt.note ?? "Không có ghi chú"}
+              value={inventoryReceipt.note ?? 'Không có ghi chú'}
             />
           </div>
         </div>
@@ -116,13 +116,13 @@ export function InventoryReceiptDetailHeader({
 
       <InventoryReceiptDetailActions inventoryReceipt={inventoryReceipt} />
     </div>
-  )
+  );
 }
 
 type MetaFieldProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 function MetaField({ label, value }: MetaFieldProps) {
   return (
@@ -132,5 +132,5 @@ function MetaField({ label, value }: MetaFieldProps) {
       </p>
       <p className="truncate text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }

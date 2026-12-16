@@ -1,5 +1,5 @@
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { PurchaseRequestCreateForm } from "@/features/purchase-requests/components/sections/PurchaseRequestCreateForm"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
+import { PurchaseRequestCreateForm } from '@/features/purchase-requests/components/sections/PurchaseRequestCreateForm';
 
 export function PurchaseRequestCreatePage() {
   return (
@@ -7,10 +7,10 @@ export function PurchaseRequestCreatePage() {
       <PageTitleBar
         title="Tạo đề xuất mua hàng"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Quản lý mua hàng" },
-          { label: "Đề xuất mua hàng", href: "/manage/purchase-requests" },
-          { label: "Tạo đề xuất mua hàng" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Quản lý mua hàng' },
+          { label: 'Đề xuất mua hàng', href: '/manage/purchase-requests' },
+          { label: 'Tạo đề xuất mua hàng' },
         ]}
       />
 
@@ -18,5 +18,5 @@ export function PurchaseRequestCreatePage() {
         <PurchaseRequestCreateForm />
       </div>
     </main>
-  )
+  );
 }

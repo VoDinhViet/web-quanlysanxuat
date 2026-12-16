@@ -1,37 +1,37 @@
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
-import { CircleCheck } from "lucide-react"
-import type { ReactElement } from "react"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { CircleCheck } from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
 import {
   AlertDialog,
-  AlertDialogContent,
   AlertDialogAction,
   AlertDialogCancel,
+  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { approvePurchaseRequest } from "@/features/purchase-requests/api/server-functions/approve-purchase-request.api"
-import type { PurchaseRequestRef } from "@/lib/types/purchase-request.type"
+} from '@/components/ui/alert-dialog';
+import { approvePurchaseRequest } from '@/features/purchase-requests/api/server-functions/approve-purchase-request.api';
+import type { PurchaseRequestRef } from '@/lib/types/purchase-request.type';
 
 type ApprovePurchaseRequestDialogProps = {
-  purchaseRequest: PurchaseRequestRef
-  trigger: ReactElement
-}
+  purchaseRequest: PurchaseRequestRef;
+  trigger: ReactElement;
+};
 
 // PENDING_APPROVAL → APPROVED (terminal) — director-level, needs purchase-requests:approve.
 export function ApprovePurchaseRequestDialog({
   purchaseRequest,
   trigger,
 }: ApprovePurchaseRequestDialogProps) {
-  const [open, setOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const approvePurchaseRequestFn = useServerFn(approvePurchaseRequest)
+  const [open, setOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const approvePurchaseRequestFn = useServerFn(approvePurchaseRequest);
 
   const mutation = useMutation({
     mutationFn: () =>
@@ -39,23 +39,23 @@ export function ApprovePurchaseRequestDialog({
         data: { purchaseRequestId: purchaseRequest.id },
       }),
     onSuccess: async () => {
-      setOpen(false)
+      setOpen(false);
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["purchase-requests"] }),
-        queryClient.invalidateQueries({ queryKey: ["purchase-quotations"] }),
-        queryClient.invalidateQueries({ queryKey: ["purchase-ledger"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
-      ])
+        queryClient.invalidateQueries({ queryKey: ['purchase-requests'] }),
+        queryClient.invalidateQueries({ queryKey: ['purchase-quotations'] }),
+        queryClient.invalidateQueries({ queryKey: ['purchase-ledger'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
+      ]);
     },
-  })
+  });
 
   return (
     <AlertDialog
       open={open}
       onOpenChange={(next) => {
-        setOpen(next)
+        setOpen(next);
         // A previous failure shouldn't greet the user on reopen.
-        if (next) mutation.reset()
+        if (next) mutation.reset();
       }}
     >
       <AlertDialogTrigger render={trigger} />
@@ -82,10 +82,10 @@ export function ApprovePurchaseRequestDialog({
             disabled={mutation.isPending}
             onClick={() => mutation.mutate()}
           >
-            {mutation.isPending ? "Đang xử lý..." : "Duyệt"}
+            {mutation.isPending ? 'Đang xử lý...' : 'Duyệt'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

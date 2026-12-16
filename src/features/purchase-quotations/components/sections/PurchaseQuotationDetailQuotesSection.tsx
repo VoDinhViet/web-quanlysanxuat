@@ -1,8 +1,8 @@
-import { Fragment, useState } from "react"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { useSuspenseQuery } from "@tanstack/react-query"
-import { appTableFeatures } from "@/lib/table-features"
-import { PackageSearch } from "lucide-react"
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { PackageSearch } from 'lucide-react';
+import { Fragment, useState } from 'react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
 import {
   Table,
@@ -11,44 +11,44 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { purchaseQuotationComparisonQueryOptions } from "@/features/purchase-quotations/api/options"
-import { purchaseQuotationItemsColumns } from "@/features/purchase-quotations/components/composites/PurchaseQuotationItemsTableColumns"
-import { PurchaseQuotationAllocationsTable } from "@/features/purchase-quotations/components/composites/PurchaseQuotationAllocationsTable"
-import { PurchaseQuotationApprovalBar } from "@/features/purchase-quotations/components/layouts/PurchaseQuotationApprovalBar"
-import { PurchaseQuotationSupplierCompareTable } from "@/features/purchase-quotations/components/composites/PurchaseQuotationSupplierCompareTable"
-import { useHasPermission } from "@/hooks/use-permissions"
-import { PurchaseQuotationStatus } from "@/lib/types/purchase-quotation.type"
+} from '@/components/ui/table';
+import { purchaseQuotationComparisonQueryOptions } from '@/features/purchase-quotations/api/options';
+import { PurchaseQuotationAllocationsTable } from '@/features/purchase-quotations/components/composites/PurchaseQuotationAllocationsTable';
+import { purchaseQuotationItemsColumns } from '@/features/purchase-quotations/components/composites/PurchaseQuotationItemsTableColumns';
+import { PurchaseQuotationSupplierCompareTable } from '@/features/purchase-quotations/components/composites/PurchaseQuotationSupplierCompareTable';
+import { PurchaseQuotationApprovalBar } from '@/features/purchase-quotations/components/layouts/PurchaseQuotationApprovalBar';
+import { useHasPermission } from '@/hooks/use-permissions';
+import { appTableFeatures } from '@/lib/table-features';
 import type {
   PurchaseQuotationDetail,
   PurchaseQuotationSupplierSelection,
-} from "@/lib/types/purchase-quotation.type"
+} from '@/lib/types/purchase-quotation.type';
+import { PurchaseQuotationStatus } from '@/lib/types/purchase-quotation.type';
 
 type PurchaseQuotationDetailQuotesSectionProps = {
-  purchaseQuotation: PurchaseQuotationDetail
-}
+  purchaseQuotation: PurchaseQuotationDetail;
+};
 
 export function PurchaseQuotationDetailQuotesSection({
   purchaseQuotation,
 }: PurchaseQuotationDetailQuotesSectionProps) {
-  const canApprove = useHasPermission("purchasing:approve")
+  const canApprove = useHasPermission('purchasing:approve');
   const selectable =
     purchaseQuotation.status === PurchaseQuotationStatus.PENDING_APPROVAL &&
-    canApprove
+    canApprove;
 
   const [selectedSuppliers, setSelectedSuppliers] =
-    useState<PurchaseQuotationSupplierSelection>({})
+    useState<PurchaseQuotationSupplierSelection>({});
 
   const { data: items = [] } = useSuspenseQuery(
-    purchaseQuotationComparisonQueryOptions(purchaseQuotation.id)
-  )
+    purchaseQuotationComparisonQueryOptions(purchaseQuotation.id),
+  );
 
   const table = useTable({
     data: items,
     columns: purchaseQuotationItemsColumns,
     features: appTableFeatures,
-  })
+  });
 
   return (
     <div className="not-first:border-t not-first:border-border">
@@ -58,8 +58,8 @@ export function PurchaseQuotationDetailQuotesSection({
         </h2>
         <span className="text-xs font-medium text-muted-foreground">
           {selectable
-            ? "Chọn 1 NCC thắng thầu cho mỗi vật tư bên dưới"
-            : "Giá gần nhất, ngày mua chỉ để tham khảo"}
+            ? 'Chọn 1 NCC thắng thầu cho mỗi vật tư bên dưới'
+            : 'Giá gần nhất, ngày mua chỉ để tham khảo'}
         </span>
       </div>
 
@@ -82,7 +82,7 @@ export function PurchaseQuotationDetailQuotesSection({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -100,7 +100,7 @@ export function PurchaseQuotationDetailQuotesSection({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
@@ -157,5 +157,5 @@ export function PurchaseQuotationDetailQuotesSection({
         />
       )}
     </div>
-  )
+  );
 }

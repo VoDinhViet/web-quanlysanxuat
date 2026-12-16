@@ -1,10 +1,10 @@
-import { createServerFn } from "@tanstack/react-start"
-import axios from "axios"
+import { createServerFn } from '@tanstack/react-start';
+import axios from 'axios';
 
-import { productionExecutionSearchSchema } from "@/features/production-execution/schemas/production-execution-search.schema"
-import { http, logHttpError } from "@/lib/http"
-import type { ApiErrorResponse } from "@/lib/http"
-import type { ProductionExecutionOperation } from "@/lib/types/production-job.type"
+import { productionExecutionSearchSchema } from '@/features/production-execution/schemas/production-execution-search.schema';
+import type { ApiErrorResponse } from '@/lib/http';
+import { http, logHttpError } from '@/lib/http';
+import type { ProductionExecutionOperation } from '@/lib/types/production-job.type';
 
 // Same filter set as get-production-jobs-by-operation.api.ts minus pagination, operationId and
 // operationStatus — "CHỌN CÔNG ĐOẠN" tile row shows the status breakdown per operation over the
@@ -24,22 +24,22 @@ const getProductionExecutionOperationsParamsSchema =
       startDate: dueDateFrom,
       endDate: dueDateTo,
       sort: operationSort,
-    }))
+    }));
 
-const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
+const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveGetProductionExecutionOperationsErrorMessage(
-  error: unknown
+  error: unknown,
 ): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE
+    return GENERIC_ERROR_MESSAGE;
   }
 
   switch (error.response?.data.errorCode) {
-    case "auth.error.forbidden":
-      return "Bạn không có quyền xem danh sách công đoạn."
+    case 'auth.error.forbidden':
+      return 'Bạn không có quyền xem danh sách công đoạn.';
     default:
-      return GENERIC_ERROR_MESSAGE
+      return GENERIC_ERROR_MESSAGE;
   }
 }
 
@@ -47,22 +47,22 @@ function resolveGetProductionExecutionOperationsErrorMessage(
 // trang: một phần tử / công đoạn thật (`operations`, không gộp theo `type`) có ít nhất 1 Job khớp
 // filter.
 export const getProductionExecutionOperations = createServerFn({
-  method: "GET",
+  method: 'GET',
 })
   .validator(getProductionExecutionOperationsParamsSchema)
   .handler(async ({ data }): Promise<ProductionExecutionOperation[]> => {
     try {
       const response = await http.get<ProductionExecutionOperation[]>(
-        "/api/production-execution/operations",
-        { params: data }
-      )
+        '/api/production-execution/operations',
+        { params: data },
+      );
 
-      return response.data
+      return response.data;
     } catch (error) {
-      logHttpError(error, "getProductionExecutionOperations")
+      logHttpError(error, 'getProductionExecutionOperations');
 
       throw new Error(
-        resolveGetProductionExecutionOperationsErrorMessage(error)
-      )
+        resolveGetProductionExecutionOperationsErrorMessage(error),
+      );
     }
-  })
+  });

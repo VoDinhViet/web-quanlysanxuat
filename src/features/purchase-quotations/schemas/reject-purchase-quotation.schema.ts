@@ -1,4 +1,4 @@
-import { z } from "zod"
+import { z } from 'zod';
 
 // Wire contract for POST /api/purchase-quotations/:quotationId/reject — shared by
 // RejectQuotationDialog's form and the server function's validator, same 1000-char cap as
@@ -8,10 +8,10 @@ export const rejectPurchaseQuotationSchema = z.object({
   reason: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập lý do từ chối")
-    .max(1000, "Lý do tối đa 1000 ký tự"),
-})
+    .min(1, 'Vui lòng nhập lý do từ chối')
+    .max(1000, 'Lý do tối đa 1000 ký tự'),
+});
 
 export type RejectPurchaseQuotationSchema = z.infer<
   typeof rejectPurchaseQuotationSchema
->
+>;

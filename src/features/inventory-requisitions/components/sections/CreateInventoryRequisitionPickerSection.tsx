@@ -1,12 +1,14 @@
-import { useCallback, useMemo, useState } from "react"
-import { useField } from "@tanstack/react-form"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { Search } from "lucide-react"
-import { useDebounceValue } from "usehooks-ts"
-
-import { Input } from "@/components/ui/input"
+import { useField } from '@tanstack/react-form';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Search } from 'lucide-react';
+import { useCallback, useMemo, useState } from 'react';
+import { useDebounceValue } from 'usehooks-ts';
+import type { PageSize } from '@/components/shared/composites/Pagination';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Table,
   TableBody,
@@ -14,31 +16,28 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Label } from "@/components/ui/label"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { buildCreateInventoryRequisitionPickerColumns } from "@/features/inventory-requisitions/components/composites/CreateInventoryRequisitionPickerColumns"
-import { requisitionLinesQueryOptions } from "@/features/inventory-requisitions/api/options"
+} from '@/components/ui/table';
+import { requisitionLinesQueryOptions } from '@/features/inventory-requisitions/api/options';
+import { buildCreateInventoryRequisitionPickerColumns } from '@/features/inventory-requisitions/components/composites/CreateInventoryRequisitionPickerColumns';
+import type { InventoryRequisitionItemFormValue } from '@/features/inventory-requisitions/schemas/create-inventory-requisition.schema';
 import {
   createInventoryRequisitionFormDefaultValues,
   resolveDefaultRequisitionQuantity,
-} from "@/features/inventory-requisitions/schemas/create-inventory-requisition.schema"
-import { withForm } from "@/hooks/use-app-form"
-import { InventoryRequisitionType } from "@/lib/types/inventory-requisition.type"
-import { cn } from "@/lib/utils"
-import type { InventoryRequisitionItemFormValue } from "@/features/inventory-requisitions/schemas/create-inventory-requisition.schema"
-import type { InventoryRequisitionLine } from "@/lib/types/inventory-requisition.type"
-import type { PageSize } from "@/components/shared/composites/Pagination"
+} from '@/features/inventory-requisitions/schemas/create-inventory-requisition.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
+import type { InventoryRequisitionLine } from '@/lib/types/inventory-requisition.type';
+import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
+import { cn } from '@/lib/utils';
 
 // Tự động điền SL lãnh mặc định = SL có thể lãnh tối đa (tôn trọng BOM còn lại và tồn kho có thể lãnh)
 function buildPickedRequisitionItem(
-  line: InventoryRequisitionLine
+  line: InventoryRequisitionLine,
 ): InventoryRequisitionItemFormValue {
   return {
     itemId: line.item.id,
     quantity: resolveDefaultRequisitionQuantity(line),
-    note: "",
+    note: '',
     line: {
       itemCode: line.item.code,
       itemName: line.item.name,
@@ -51,26 +50,26 @@ function buildPickedRequisitionItem(
       issuableQuantity: line.issuableQuantity,
       availableQuantity: line.availableQuantity,
     },
-  }
+  };
 }
 
 // Thông báo rỗng bảng — tách hàm riêng cho dễ đọc/debug thay vì ternary lồng ngay trong JSX. Có
 // đúng 3 trạng thái loại trừ lẫn nhau: chưa chọn Job (chỉ luồng LSX), đang chờ query, hoặc đã tải
 // xong mà không có dòng nào.
 function resolveRequisitionLinesEmptyTitle(params: {
-  isJobFlow: boolean
-  hasProductionJobId: boolean
-  isPending: boolean
+  isJobFlow: boolean;
+  hasProductionJobId: boolean;
+  isPending: boolean;
 }): string {
   if (params.isJobFlow && !params.hasProductionJobId) {
-    return "Chọn Job ở bước ① trước"
+    return 'Chọn Job ở bước ① trước';
   }
 
   if (params.isPending) {
-    return "Đang tải..."
+    return 'Đang tải...';
   }
 
-  return "Không tìm thấy vật tư nào"
+  return 'Không tìm thấy vật tư nào';
 }
 
 // Checkbox picker rập khuôn PurchaseRequestCreateSupplyPickerSection.tsx — đọc lại
@@ -83,18 +82,18 @@ export const CreateInventoryRequisitionPickerSection = withForm({
   defaultValues: createInventoryRequisitionFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    const [page, setPage] = useState(1)
-    const [pageSize, setPageSize] = useState<PageSize>(10)
-    const [q, setQ] = useState("")
-    const [debouncedQ] = useDebounceValue(q, 300)
+    const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState<PageSize>(10);
+    const [q, setQ] = useState('');
+    const [debouncedQ] = useDebounceValue(q, 300);
 
-    const type = useField({ form, name: "type" }).state.value
-    const productionJobId = useField({ form, name: "productionJobId" }).state
-      .value
-    const isJobFlow = type === InventoryRequisitionType.PRODUCTION
+    const type = useField({ form, name: 'type' }).state.value;
+    const productionJobId = useField({ form, name: 'productionJobId' }).state
+      .value;
+    const isJobFlow = type === InventoryRequisitionType.PRODUCTION;
 
-    const itemsField = useField({ form, name: "items" })
-    const items = itemsField.state.value
+    const itemsField = useField({ form, name: 'items' });
+    const items = itemsField.state.value;
 
     const linesQuery = useQuery({
       ...requisitionLinesQueryOptions({
@@ -105,63 +104,65 @@ export const CreateInventoryRequisitionPickerSection = withForm({
       }),
       placeholderData: keepPreviousData,
       enabled: !isJobFlow || Boolean(productionJobId),
-    })
+    });
 
     const toggleRow = useCallback(
       (line: InventoryRequisitionLine) => {
         if (line.isFullyIssued || line.issuableQuantity <= 0) {
-          return
+          return;
         }
-        const currentItems = itemsField.state.value
-        const exists = currentItems.some((item) => item.itemId === line.item.id)
+        const currentItems = itemsField.state.value;
+        const exists = currentItems.some(
+          (item) => item.itemId === line.item.id,
+        );
         if (exists) {
           itemsField.setValue(
-            currentItems.filter((item) => item.itemId !== line.item.id)
-          )
+            currentItems.filter((item) => item.itemId !== line.item.id),
+          );
         } else {
           itemsField.setValue([
             ...currentItems.filter((item) => item.itemId !== line.item.id),
             buildPickedRequisitionItem(line),
-          ])
+          ]);
         }
       },
-      [itemsField]
-    )
+      [itemsField],
+    );
 
-    const rows = useMemo(() => linesQuery.data?.data ?? [], [linesQuery.data])
-    const pagination = linesQuery.data?.pagination
+    const rows = useMemo(() => linesQuery.data?.data ?? [], [linesQuery.data]);
+    const pagination = linesQuery.data?.pagination;
     const pickedIds = useMemo(
       () => new Set(items.map((item) => item.itemId)),
-      [items]
-    )
+      [items],
+    );
     const pickableRows = useMemo(
       () =>
         rows.filter((row) => !row.isFullyIssued && row.issuableQuantity > 0),
-      [rows]
-    )
+      [rows],
+    );
     const allChecked =
       pickableRows.length > 0 &&
-      pickableRows.every((row) => pickedIds.has(row.item.id))
+      pickableRows.every((row) => pickedIds.has(row.item.id));
 
     // Một `setValue` duy nhất thay vì loop pushValue/removeValue theo từng dòng — lọc kỹ trùng ID
     const toggleAll = useCallback(
       (checked: boolean) => {
-        const pageIds = new Set(pickableRows.map((row) => row.item.id))
-        const currentItems = itemsField.state.value
+        const pageIds = new Set(pickableRows.map((row) => row.item.id));
+        const currentItems = itemsField.state.value;
         if (!checked) {
           itemsField.setValue(
-            currentItems.filter((item) => !pageIds.has(item.itemId))
-          )
-          return
+            currentItems.filter((item) => !pageIds.has(item.itemId)),
+          );
+          return;
         }
-        const currentItemIds = new Set(currentItems.map((item) => item.itemId))
+        const currentItemIds = new Set(currentItems.map((item) => item.itemId));
         const newItems = pickableRows
           .filter((row) => !currentItemIds.has(row.item.id))
-          .map(buildPickedRequisitionItem)
-        itemsField.setValue([...currentItems, ...newItems])
+          .map(buildPickedRequisitionItem);
+        itemsField.setValue([...currentItems, ...newItems]);
       },
-      [pickableRows, itemsField]
-    )
+      [pickableRows, itemsField],
+    );
 
     const columns = useMemo(
       () =>
@@ -180,14 +181,14 @@ export const CreateInventoryRequisitionPickerSection = withForm({
         pickableRows.length,
         toggleRow,
         toggleAll,
-      ]
-    )
+      ],
+    );
 
     const table = useTable({
       data: rows,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -198,17 +199,17 @@ export const CreateInventoryRequisitionPickerSection = withForm({
             </h2>
             <p className="text-sm text-muted-foreground">
               {isJobFlow
-                ? "Danh sách vật tư trong định mức BOM của Job đã chọn."
-                : "Mọi vật tư nguyên liệu (SUPPLY) tại Kho nguyên vật liệu."}
+                ? 'Danh sách vật tư trong định mức BOM của Job đã chọn.'
+                : 'Mọi vật tư nguyên liệu (SUPPLY) tại Kho nguyên vật liệu.'}
             </p>
           </div>
           <div className="flex items-center gap-3 text-xs">
             {isJobFlow && rows.length > 0 && (
               <span className="text-muted-foreground">
-                Đã đủ BOM:{" "}
+                Đã đủ BOM:{' '}
                 <span className="font-medium text-foreground">
                   {rows.filter((r) => r.isFullyIssued).length}/{rows.length}
-                </span>{" "}
+                </span>{' '}
                 vật tư
               </span>
             )}
@@ -233,8 +234,8 @@ export const CreateInventoryRequisitionPickerSection = withForm({
               value={q}
               disabled={disabled}
               onChange={(event) => {
-                setQ(event.target.value)
-                setPage(1)
+                setQ(event.target.value);
+                setPage(1);
               }}
             />
             <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -253,7 +254,7 @@ export const CreateInventoryRequisitionPickerSection = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -275,24 +276,24 @@ export const CreateInventoryRequisitionPickerSection = withForm({
                 </TableRow>
               ) : (
                 table.getRowModel().rows.map((row) => {
-                  const isPicked = pickedIds.has(row.original.item.id)
+                  const isPicked = pickedIds.has(row.original.item.id);
                   const isUnpickable =
                     row.original.isFullyIssued ||
-                    row.original.issuableQuantity <= 0
+                    row.original.issuableQuantity <= 0;
 
                   return (
                     <TableRow
                       key={row.original.item.id}
                       className={cn(
-                        "h-14 bg-card",
+                        'h-14 bg-card',
                         isUnpickable
-                          ? "cursor-not-allowed bg-muted/10 opacity-60"
-                          : "cursor-pointer hover:bg-muted/25",
-                        isPicked && "bg-primary/5"
+                          ? 'cursor-not-allowed bg-muted/10 opacity-60'
+                          : 'cursor-pointer hover:bg-muted/25',
+                        isPicked && 'bg-primary/5',
                       )}
                       onClick={() => {
                         if (!disabled && !isUnpickable) {
-                          toggleRow(row.original)
+                          toggleRow(row.original);
                         }
                       }}
                     >
@@ -303,12 +304,12 @@ export const CreateInventoryRequisitionPickerSection = withForm({
                         >
                           {flexRender(
                             cell.column.columnDef.cell,
-                            cell.getContext()
+                            cell.getContext(),
                           )}
                         </TableCell>
                       ))}
                     </TableRow>
-                  )
+                  );
                 })
               )}
             </TableBody>
@@ -322,14 +323,14 @@ export const CreateInventoryRequisitionPickerSection = withForm({
             total={pagination.totalRecords}
             onPageChange={setPage}
             onPageSizeChange={(nextPageSize) => {
-              setPageSize(nextPageSize)
-              setPage(1)
+              setPageSize(nextPageSize);
+              setPage(1);
             }}
             disabled={disabled}
             className="mt-3"
           />
         )}
       </div>
-    )
+    );
   },
-})
+});

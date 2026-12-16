@@ -1,17 +1,18 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useDebounceCallback } from "usehooks-ts"
 import {
   AltArrowDown,
   DocumentText,
   FileDownload,
   Magnifer,
   Restart,
-} from "@solar-icons/react"
-import { Loader2 } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+} from '@solar-icons/react';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { Loader2 } from 'lucide-react';
+import { useState } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
+import { CustomerCombobox } from '@/components/shared/composites/CustomerCombobox';
+import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,47 +20,45 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from '@/components/ui/dropdown-menu';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { CustomerCombobox } from "@/components/shared/composites/CustomerCombobox"
-import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
-import { productionJobStatusLabels } from "@/lib/types/production-job.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-import type { ProductionJobStatus } from "@/lib/types/production-job.type"
+} from '@/components/ui/select';
+import type { ProductionJobStatus } from '@/lib/types/production-job.type';
+import { productionJobStatusLabels } from '@/lib/types/production-job.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
 const statusFilterOptions = [
-  { value: "all", label: "Tất cả" },
+  { value: 'all', label: 'Tất cả' },
   ...buildOptionsFromLabels(productionJobStatusLabels),
-]
+];
 
 type ProductionJobsTableFilterProps = {
-  selectedJobCount: number
-  isExportingPlan: boolean
-  onExportPlan: () => void
-}
+  selectedJobCount: number;
+  isExportingPlan: boolean;
+  onExportPlan: () => void;
+};
 
 export function ProductionJobsTableFilter({
   selectedJobCount,
   isExportingPlan,
   onExportPlan,
 }: ProductionJobsTableFilterProps) {
-  const search = useSearch({ from: "/(authed)/manage_/production-jobs/" })
-  const navigate = useNavigate({ from: "/manage/production-jobs/" })
-  const [q, setQ] = useState(search.q ?? "")
+  const search = useSearch({ from: '/(authed)/manage_/production-jobs/' });
+  const navigate = useNavigate({ from: '/manage/production-jobs/' });
+  const [q, setQ] = useState(search.q ?? '');
 
   // Filters as the user types, 300ms after the last keystroke — same idiom as
   // ProductionOrdersTableFilter.tsx. An empty term becomes `undefined` so the search
   // schema's `.optional()` drops `q` from the URL entirely.
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -67,18 +66,18 @@ export function ProductionJobsTableFilter({
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleCustomerChange = (value: string | undefined) => {
     void navigate({
       search: (prev) => ({ ...prev, customerId: value, page: 1 }),
-    })
-  }
+    });
+  };
 
   const handleDateRangeChange = (
     dueDateFrom: string | undefined,
-    dueDateTo: string | undefined
+    dueDateTo: string | undefined,
   ) => {
     void navigate({
       search: (prev) => ({
@@ -87,24 +86,24 @@ export function ProductionJobsTableFilter({
         dueDateTo,
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const handleStatusChange = (value: string) => {
-    const status = value === "all" ? undefined : (value as ProductionJobStatus)
-    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) })
-  }
+    const status = value === 'all' ? undefined : (value as ProductionJobStatus);
+    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) });
+  };
 
   const exportHint =
     selectedJobCount === 0
-      ? "Tích chọn Job trong bảng để xuất"
-      : "File tài liệu PDF"
+      ? 'Tích chọn Job trong bảng để xuất'
+      : 'File tài liệu PDF';
 
   const resetFilters = () => {
     // Cancel first: a debounced call still in flight would re-apply the term the
     // user just cleared, ~300ms after the box goes blank.
-    handleSearch.cancel()
-    setQ("")
+    handleSearch.cancel();
+    setQ('');
     void navigate({
       search: (prev) => {
         const {
@@ -114,11 +113,11 @@ export function ProductionJobsTableFilter({
           dueDateFrom: _dueDateFrom,
           dueDateTo: _dueDateTo,
           ...rest
-        } = prev
-        return { ...rest, page: 1 }
+        } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
@@ -138,8 +137,8 @@ export function ProductionJobsTableFilter({
                 placeholder="Tìm PO / Job / Mã SP / Tên SP..."
                 value={q}
                 onChange={(event) => {
-                  setQ(event.target.value)
-                  handleSearch(event.target.value)
+                  setQ(event.target.value);
+                  handleSearch(event.target.value);
                 }}
               />
               <Magnifer className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -183,7 +182,7 @@ export function ProductionJobsTableFilter({
             </Label>
             <Select
               items={statusFilterOptions}
-              value={search.status ?? "all"}
+              value={search.status ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleStatusChange(value)
               }
@@ -263,5 +262,5 @@ export function ProductionJobsTableFilter({
         </div>
       </div>
     </div>
-  )
+  );
 }

@@ -1,27 +1,26 @@
-import { Eye, Pencil, Trash2 } from "lucide-react"
-
-import { Button, LinkButton } from "@/components/ui/button"
+import { Eye, Pencil, Trash2 } from 'lucide-react';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { DeleteQuotationDialog } from "@/features/purchase-quotations/components/composites/DeleteQuotationDialog"
-import { PurchaseQuotationStatus } from "@/lib/types/purchase-quotation.type"
-import type { PurchaseQuotationRow } from "@/lib/types/purchase-quotation.type"
+} from '@/components/ui/tooltip';
+import { DeleteQuotationDialog } from '@/features/purchase-quotations/components/composites/DeleteQuotationDialog';
+import type { PurchaseQuotationRow } from '@/lib/types/purchase-quotation.type';
+import { PurchaseQuotationStatus } from '@/lib/types/purchase-quotation.type';
 
 type PurchaseQuotationActionsCellProps = {
-  row: PurchaseQuotationRow
-}
+  row: PurchaseQuotationRow;
+};
 
 export function PurchaseQuotationActionsCell({
   row,
 }: PurchaseQuotationActionsCellProps) {
   const isEditable =
     row.status === PurchaseQuotationStatus.DRAFT ||
-    row.status === PurchaseQuotationStatus.REJECTED
+    row.status === PurchaseQuotationStatus.REJECTED;
 
   return (
     <div className="flex items-center justify-center gap-1.5">
@@ -91,5 +90,5 @@ export function PurchaseQuotationActionsCell({
         </PermissionGate>
       )}
     </div>
-  )
+  );
 }

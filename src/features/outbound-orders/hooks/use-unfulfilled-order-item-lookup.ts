@@ -1,8 +1,8 @@
-import { useCallback } from "react"
-import { useQueryClient } from "@tanstack/react-query"
+import { useQueryClient } from '@tanstack/react-query';
+import { useCallback } from 'react';
 
-import type { UnfulfilledOrderItem } from "@/lib/types/outbound-order.type"
-import type { PaginatedResponse } from "@/lib/types/pagination.type"
+import type { UnfulfilledOrderItem } from '@/lib/types/outbound-order.type';
+import type { PaginatedResponse } from '@/lib/types/pagination.type';
 
 // Tra cứu lại UnfulfilledOrderItem theo orderItemId từ cache React Query của GET
 // /outbound-orders/unfulfilled-order-items thay vì lưu snapshot của dòng vào item value (xem
@@ -12,21 +12,21 @@ import type { PaginatedResponse } from "@/lib/types/pagination.type"
 // `queryClient` — bản thân nó không đổi trong suốt vòng đời app) để dùng an toàn làm dependency
 // của các `useMemo` dựng cột bảng.
 export function useUnfulfilledOrderItemLookup() {
-  const queryClient = useQueryClient()
+  const queryClient = useQueryClient();
 
   return useCallback(
     (orderItemId: string): UnfulfilledOrderItem | undefined => {
       const cachedQueries = queryClient.getQueriesData<
         PaginatedResponse<UnfulfilledOrderItem>
-      >({ queryKey: ["outbound-orders", "unfulfilled-order-items"] })
+      >({ queryKey: ['outbound-orders', 'unfulfilled-order-items'] });
 
       for (const [, page] of cachedQueries) {
-        const found = page?.data.find((row) => row.orderItemId === orderItemId)
-        if (found) return found
+        const found = page?.data.find((row) => row.orderItemId === orderItemId);
+        if (found) return found;
       }
 
-      return undefined
+      return undefined;
     },
-    [queryClient]
-  )
+    [queryClient],
+  );
 }

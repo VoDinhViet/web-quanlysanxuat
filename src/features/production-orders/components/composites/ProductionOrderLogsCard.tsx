@@ -1,7 +1,8 @@
-import { History } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
-
-import { Spinner } from "@/components/ui/spinner"
+import { History } from '@solar-icons/react';
+import { format, parseISO } from 'date-fns';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Spinner } from '@/components/ui/spinner';
 import {
   Table,
   TableBody,
@@ -9,22 +10,20 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { vnZone } from "@/lib/time"
-import { productionOrderLogActionLabels } from "@/lib/types/production-order.type"
-import type { ProductionOrderLog } from "@/lib/types/production-order.type"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/table';
+import { vnZone } from '@/lib/time';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
+import type { ProductionOrderLog } from '@/lib/types/production-order.type';
+import { productionOrderLogActionLabels } from '@/lib/types/production-order.type';
+import { cn } from '@/lib/utils';
 
 type ProductionOrderLogsCardProps = {
-  logs: ProductionOrderLog[]
-  pagination: PaginationMeta | undefined
-  onPageChange: (page: number) => void
-  isPending: boolean
-  isFetching: boolean
-}
+  logs: ProductionOrderLog[];
+  pagination: PaginationMeta | undefined;
+  onPageChange: (page: number) => void;
+  isPending: boolean;
+  isFetching: boolean;
+};
 
 // Real audit log (`production_order_logs`, đọc qua `GET /production-orders/:id/logs`) — mỗi
 // hành động ghi (tạo LSX lúc duyệt PO, sửa số lượng sản xuất, duyệt LSX) tự ghi một dòng trong
@@ -49,8 +48,8 @@ export function ProductionOrderLogsCard({
 
       <div
         className={cn(
-          "overflow-x-auto transition-opacity",
-          isFetching && "pointer-events-none opacity-50"
+          'overflow-x-auto transition-opacity',
+          isFetching && 'pointer-events-none opacity-50',
         )}
       >
         <Table aria-label="Lịch sử thay đổi">
@@ -84,10 +83,10 @@ export function ProductionOrderLogsCard({
                   <TableCell className="whitespace-nowrap tabular-nums">
                     {format(
                       parseISO(log.createdAt, { in: vnZone }),
-                      "dd/MM/yyyy HH:mm"
+                      'dd/MM/yyyy HH:mm',
                     )}
                   </TableCell>
-                  <TableCell>{log.performerBy?.fullName ?? "--"}</TableCell>
+                  <TableCell>{log.performerBy?.fullName ?? '--'}</TableCell>
                   <TableCell>
                     {productionOrderLogActionLabels[log.action]}
                   </TableCell>
@@ -109,5 +108,5 @@ export function ProductionOrderLogsCard({
         />
       )}
     </section>
-  )
+  );
 }

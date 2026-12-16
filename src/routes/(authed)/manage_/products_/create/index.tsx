@@ -1,14 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute } from '@tanstack/react-router';
 
-import { PagePending } from "@/components/shared/layouts/PagePending"
-import { CreateProductPage } from "@/features/products/pages/CreateProductPage"
-import { unitOptionsQueryOptions } from "@/features/units/api"
+import { PagePending } from '@/components/shared/layouts/PagePending';
+import { CreateProductPage } from '@/features/products/pages/CreateProductPage';
+import { unitOptionsQueryOptions } from '@/features/units/api';
 
-export const Route = createFileRoute("/(authed)/manage_/products_/create/")({
+export const Route = createFileRoute('/(authed)/manage_/products_/create/')({
   loader: ({ context }) =>
     context.queryClient.query({
       ...unitOptionsQueryOptions(),
-      staleTime: "static",
+      staleTime: 'static',
     }),
   component: CreateProductPage,
   // The parent route.tsx already renders the real PageTitleBar and never
@@ -16,4 +16,4 @@ export const Route = createFileRoute("/(authed)/manage_/products_/create/")({
   // LayoutPagePending's full-page header placeholder, which would stack
   // under the real one.
   pendingComponent: PagePending,
-})
+});

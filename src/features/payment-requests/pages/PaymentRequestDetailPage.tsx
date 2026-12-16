@@ -1,27 +1,27 @@
-import { useMemo, useState } from "react"
-import { useParams } from "@tanstack/react-router"
 import {
   useMutation,
   useQueryClient,
   useSuspenseQuery,
-} from "@tanstack/react-query"
-import { useServerFn } from "@tanstack/react-start"
-import { toast } from "sonner"
+} from '@tanstack/react-query';
+import { useParams } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { useMemo, useState } from 'react';
+import { toast } from 'sonner';
 
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { Surface } from "@/components/shared/layouts/Surface"
-import { paymentRequestQueryOptions } from "@/features/payment-requests/api/options"
-import { updatePaymentRequestExtraCost } from "@/features/payment-requests/api/server-functions/update-payment-request-extra-cost.api"
-import { PaymentRequestDetailHeader } from "@/features/payment-requests/components/layouts/PaymentRequestDetailHeader"
-import { PaymentRequestItemsSection } from "@/features/payment-requests/components/sections/PaymentRequestItemsSection"
-import { PaymentRequestFilesCard } from "@/features/payment-requests/components/composites/PaymentRequestFilesCard"
-import { PaymentRequestInfoCard } from "@/features/payment-requests/components/composites/PaymentRequestInfoCard"
-import { PaymentRequestLogsCard } from "@/features/payment-requests/components/composites/PaymentRequestLogsCard"
-import { PaymentRequestPrintSheet } from "@/features/payment-requests/components/composites/PaymentRequestPrintSheet"
-import { PaymentRequestStatusHistoryCard } from "@/features/payment-requests/components/composites/PaymentRequestStatusHistoryCard"
-import { PaymentRequestStatusNotice } from "@/features/payment-requests/components/composites/PaymentRequestStatusNotice"
-import { PaymentRequestSupplierCard } from "@/features/payment-requests/components/composites/PaymentRequestSupplierCard"
-import type { PaymentRequestDetail } from "@/lib/types/payment-request.type"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
+import { Surface } from '@/components/shared/layouts/Surface';
+import { paymentRequestQueryOptions } from '@/features/payment-requests/api/options';
+import { updatePaymentRequestExtraCost } from '@/features/payment-requests/api/server-functions/update-payment-request-extra-cost.api';
+import { PaymentRequestFilesCard } from '@/features/payment-requests/components/composites/PaymentRequestFilesCard';
+import { PaymentRequestInfoCard } from '@/features/payment-requests/components/composites/PaymentRequestInfoCard';
+import { PaymentRequestLogsCard } from '@/features/payment-requests/components/composites/PaymentRequestLogsCard';
+import { PaymentRequestPrintSheet } from '@/features/payment-requests/components/composites/PaymentRequestPrintSheet';
+import { PaymentRequestStatusHistoryCard } from '@/features/payment-requests/components/composites/PaymentRequestStatusHistoryCard';
+import { PaymentRequestStatusNotice } from '@/features/payment-requests/components/composites/PaymentRequestStatusNotice';
+import { PaymentRequestSupplierCard } from '@/features/payment-requests/components/composites/PaymentRequestSupplierCard';
+import { PaymentRequestDetailHeader } from '@/features/payment-requests/components/layouts/PaymentRequestDetailHeader';
+import { PaymentRequestItemsSection } from '@/features/payment-requests/components/sections/PaymentRequestItemsSection';
+import type { PaymentRequestDetail } from '@/lib/types/payment-request.type';
 
 /**
  * Tính toán số liệu thực tế của YCTT khi có chi phí phát sinh sau đặt hàng.
@@ -30,7 +30,7 @@ import type { PaymentRequestDetail } from "@/lib/types/payment-request.type"
 function calculateEffectivePaymentRequest(
   original: PaymentRequestDetail,
   extraCost: number,
-  extraCostNote: string | null
+  extraCostNote: string | null,
 ): PaymentRequestDetail {
   return {
     ...original,
@@ -40,47 +40,47 @@ function calculateEffectivePaymentRequest(
       original.purchaseOrderTotalAmount -
       original.advancePaymentAmount +
       extraCost,
-  }
+  };
 }
 
 export function PaymentRequestDetailPage() {
   const { paymentRequestId } = useParams({
-    from: "/(authed)/manage_/payment-requests_/$paymentRequestId",
-  })
+    from: '/(authed)/manage_/payment-requests_/$paymentRequestId',
+  });
 
   const { data: paymentRequest } = useSuspenseQuery(
-    paymentRequestQueryOptions(paymentRequestId)
-  )
+    paymentRequestQueryOptions(paymentRequestId),
+  );
 
-  const savedExtraCost = paymentRequest.extraCost
-  const [extraCost, setExtraCost] = useState<number>(savedExtraCost)
+  const savedExtraCost = paymentRequest.extraCost;
+  const [extraCost, setExtraCost] = useState<number>(savedExtraCost);
   const [extraCostNote, setExtraCostNote] = useState<string | null>(
-    paymentRequest.extraCostNote ?? null
-  )
+    paymentRequest.extraCostNote ?? null,
+  );
 
   // Resync ngay trong render (không dùng useEffect) khi server trả giá trị đã lưu khác.
-  const [syncedExtraCost, setSyncedExtraCost] = useState(savedExtraCost)
+  const [syncedExtraCost, setSyncedExtraCost] = useState(savedExtraCost);
   const [syncedExtraCostNote, setSyncedExtraCostNote] = useState(
-    paymentRequest.extraCostNote ?? null
-  )
+    paymentRequest.extraCostNote ?? null,
+  );
   if (
     savedExtraCost !== syncedExtraCost ||
     (paymentRequest.extraCostNote ?? null) !== syncedExtraCostNote
   ) {
-    setSyncedExtraCost(savedExtraCost)
-    setSyncedExtraCostNote(paymentRequest.extraCostNote ?? null)
-    setExtraCost(savedExtraCost)
-    setExtraCostNote(paymentRequest.extraCostNote ?? null)
+    setSyncedExtraCost(savedExtraCost);
+    setSyncedExtraCostNote(paymentRequest.extraCostNote ?? null);
+    setExtraCost(savedExtraCost);
+    setExtraCostNote(paymentRequest.extraCostNote ?? null);
   }
 
-  const savedExtraCostNote = paymentRequest.extraCostNote?.trim() || null
-  const currentNote = extraCostNote?.trim() || null
+  const savedExtraCostNote = paymentRequest.extraCostNote?.trim() || null;
+  const currentNote = extraCostNote?.trim() || null;
 
   const hasUnsavedChanges =
-    extraCost !== savedExtraCost || currentNote !== savedExtraCostNote
+    extraCost !== savedExtraCost || currentNote !== savedExtraCostNote;
 
-  const queryClient = useQueryClient()
-  const updateExtraCostFn = useServerFn(updatePaymentRequestExtraCost)
+  const queryClient = useQueryClient();
+  const updateExtraCostFn = useServerFn(updatePaymentRequestExtraCost);
 
   const { mutate: saveExtraCost, isPending: isSavingExtraCost } = useMutation({
     mutationFn: () =>
@@ -92,37 +92,37 @@ export function PaymentRequestDetailPage() {
         },
       }),
     onSuccess: () => {
-      toast.success("Đã ghi nhận chi phí phát sinh.")
-      void queryClient.invalidateQueries({ queryKey: ["payment-requests"] })
+      toast.success('Đã ghi nhận chi phí phát sinh.');
+      void queryClient.invalidateQueries({ queryKey: ['payment-requests'] });
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const handleRevert = () => {
-    setExtraCost(paymentRequest.extraCost)
-    setExtraCostNote(paymentRequest.extraCostNote ?? null)
-  }
+    setExtraCost(paymentRequest.extraCost);
+    setExtraCostNote(paymentRequest.extraCostNote ?? null);
+  };
 
   const effectivePaymentRequest = useMemo(
     () =>
       calculateEffectivePaymentRequest(
         paymentRequest,
         extraCost,
-        extraCostNote
+        extraCostNote,
       ),
-    [paymentRequest, extraCost, extraCostNote]
-  )
+    [paymentRequest, extraCost, extraCostNote],
+  );
 
   return (
     <main className="min-h-svh bg-background text-foreground">
       <PageTitleBar
         title="Chi tiết yêu cầu thanh toán"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Quản lý mua hàng" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Quản lý mua hàng' },
           {
-            label: "Yêu cầu thanh toán",
-            href: "/manage/payment-requests",
+            label: 'Yêu cầu thanh toán',
+            href: '/manage/payment-requests',
           },
           { label: paymentRequest.code },
         ]}
@@ -145,15 +145,15 @@ export function PaymentRequestDetailPage() {
               <PaymentRequestItemsSection
                 paymentRequest={effectivePaymentRequest}
                 currentExtraCost={extraCost}
-                currentExtraCostNote={extraCostNote ?? ""}
+                currentExtraCostNote={extraCostNote ?? ''}
                 hasUnsavedChanges={hasUnsavedChanges}
                 isSaving={isSavingExtraCost}
                 onExtraCostChange={({
                   extraCost: nextCost,
                   extraCostNote: nextNote,
                 }) => {
-                  setExtraCost(nextCost)
-                  setExtraCostNote(nextNote)
+                  setExtraCost(nextCost);
+                  setExtraCostNote(nextNote);
                 }}
                 onSave={() => saveExtraCost()}
                 onRevert={handleRevert}
@@ -184,5 +184,5 @@ export function PaymentRequestDetailPage() {
         className="print-sheet"
       />
     </main>
-  )
+  );
 }

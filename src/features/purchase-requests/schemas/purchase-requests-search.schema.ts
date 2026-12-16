@@ -1,6 +1,6 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { PurchaseRequestStatus } from "@/lib/types/purchase-request.type"
+import { PurchaseRequestStatus } from '@/lib/types/purchase-request.type';
 
 export const purchaseRequestsSearchSchema = z.object({
   page: z.number().int().min(1).catch(1),
@@ -11,8 +11,8 @@ export const purchaseRequestsSearchSchema = z.object({
   requesterId: z.string().trim().min(1).optional().catch(undefined),
   createdStartDate: z.iso.date().optional().catch(undefined),
   createdEndDate: z.iso.date().optional().catch(undefined),
-})
+});
 
 export type PurchaseRequestsSearchSchema = z.infer<
   typeof purchaseRequestsSearchSchema
->
+>;

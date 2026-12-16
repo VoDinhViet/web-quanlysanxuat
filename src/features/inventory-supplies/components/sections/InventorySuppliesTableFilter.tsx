@@ -1,66 +1,65 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useSuspenseQuery } from "@tanstack/react-query"
-import { useDebounceCallback } from "usehooks-ts"
-import { Download, RotateCw, Search, X } from "lucide-react"
-import { toast } from "sonner"
-
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useMutation, useSuspenseQuery } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { Download, RotateCw, Search, X } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { useDebounceCallback } from 'usehooks-ts';
+import { DatePicker } from '@/components/shared/composites/DatePicker';
+import { FilterLabel } from '@/components/shared/primitives/FilterLabel';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { DatePicker } from "@/components/shared/composites/DatePicker"
-import { FilterLabel } from "@/components/shared/primitives/FilterLabel"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { exportInventorySupplies } from "@/features/inventory-supplies/api/server-functions/export-inventory-supplies.api"
-import { InventoryImportDialog } from "@/features/inventory-supplies/components/composites/InventoryImportDialog"
-import { itemCategoryOptionsQueryOptions } from "@/features/item-categories/api"
-import { supplierOptionsQueryOptions } from "@/features/suppliers/api"
-import type { InventoryStatus } from "@/lib/types/inventory-supply.type"
-import { inventoryStatusLabels } from "@/lib/types/inventory-supply.type"
-import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
-import { buildOptionsFromLabels } from "@/lib/utils"
-import type { SelectOption } from "@/lib/utils"
+} from '@/components/ui/select';
+import { exportInventorySupplies } from '@/features/inventory-supplies/api/server-functions/export-inventory-supplies.api';
+import { InventoryImportDialog } from '@/features/inventory-supplies/components/composites/InventoryImportDialog';
+import { itemCategoryOptionsQueryOptions } from '@/features/item-categories/api';
+import { supplierOptionsQueryOptions } from '@/features/suppliers/api';
+import { downloadBase64File, XLSX_MIME_TYPE } from '@/lib/download-file';
+import type { InventoryStatus } from '@/lib/types/inventory-supply.type';
+import { inventoryStatusLabels } from '@/lib/types/inventory-supply.type';
+import type { SelectOption } from '@/lib/utils';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
 const statusOptions: SelectOption[] = [
-  { value: "all", label: "Tất cả" },
+  { value: 'all', label: 'Tất cả' },
   ...buildOptionsFromLabels(inventoryStatusLabels),
-]
+];
 
 export function InventorySuppliesTableFilter() {
   // useSearch keys off the file-based route id; useNavigate's `from` keys off the
   // resolved URL path — same split InventorySuppliesPage uses for its own copy.
-  const search = useSearch({ from: "/(authed)/manage_/inventory-supplies/" })
-  const navigate = useNavigate({ from: "/manage/inventory-supplies/" })
+  const search = useSearch({ from: '/(authed)/manage_/inventory-supplies/' });
+  const navigate = useNavigate({ from: '/manage/inventory-supplies/' });
 
   // The route loader already prefetches this — resolves synchronously off cache.
   const { data: supplierOptions } = useSuspenseQuery(
-    supplierOptionsQueryOptions()
-  )
+    supplierOptionsQueryOptions(),
+  );
   const { data: itemCategories } = useSuspenseQuery(
-    itemCategoryOptionsQueryOptions()
-  )
+    itemCategoryOptionsQueryOptions(),
+  );
   const itemCategoryFilterOptions = [
-    { value: "all", label: "Tất cả" },
+    { value: 'all', label: 'Tất cả' },
     ...itemCategories.map((category) => ({
       value: category.id,
       label: category.name,
     })),
-  ]
-  const [q, setQ] = useState(search.q ?? "")
+  ];
+  const [q, setQ] = useState(search.q ?? '');
 
   // Debounced keystrokes push many entries into history very fast; `replace`
   // keeps Back usable. Discrete filter changes below use push (the default)
   // so Back undoes them one by one.
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -68,53 +67,53 @@ export function InventorySuppliesTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleSupplierChange = (value: string) => {
-    const supplierId = value === "all" ? undefined : value
-    void navigate({ search: (prev) => ({ ...prev, supplierId, page: 1 }) })
-  }
+    const supplierId = value === 'all' ? undefined : value;
+    void navigate({ search: (prev) => ({ ...prev, supplierId, page: 1 }) });
+  };
 
   const handleItemCategoryChange = (value: string) => {
-    const itemCategoryId = value === "all" ? undefined : value
+    const itemCategoryId = value === 'all' ? undefined : value;
     void navigate({
       search: (prev) => ({ ...prev, itemCategoryId, page: 1 }),
-    })
-  }
+    });
+  };
 
   const handleStatusChange = (value: string) => {
-    const status = value === "all" ? undefined : (value as InventoryStatus)
-    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) })
-  }
+    const status = value === 'all' ? undefined : (value as InventoryStatus);
+    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) });
+  };
 
   const handleAsOfDateChange = (value: string) => {
     void navigate({
       search: (prev) => ({ ...prev, asOfDate: value || undefined, page: 1 }),
-    })
-  }
+    });
+  };
 
-  const exportInventorySuppliesFn = useServerFn(exportInventorySupplies)
+  const exportInventorySuppliesFn = useServerFn(exportInventorySupplies);
   const { mutateAsync: exportExcel, isPending: isExporting } = useMutation({
     mutationFn: () => exportInventorySuppliesFn({ data: search }),
-  })
+  });
 
   const handleExport = () => {
     toast.promise(
       exportExcel().then(({ base64, filename }) => {
-        downloadBase64File(base64, filename, XLSX_MIME_TYPE)
+        downloadBase64File(base64, filename, XLSX_MIME_TYPE);
       }),
       {
-        loading: "Đang xuất file Excel tồn kho vật tư...",
-        success: "Đã xuất file Excel tồn kho vật tư",
-        error: (error) => error.message || "Xuất file thất bại",
-      }
-    )
-  }
+        loading: 'Đang xuất file Excel tồn kho vật tư...',
+        success: 'Đã xuất file Excel tồn kho vật tư',
+        error: (error) => error.message || 'Xuất file thất bại',
+      },
+    );
+  };
 
   const resetFilters = () => {
-    handleSearch.cancel()
-    setQ("")
+    handleSearch.cancel();
+    setQ('');
     void navigate({
       search: (prev) => {
         const {
@@ -124,11 +123,11 @@ export function InventorySuppliesTableFilter() {
           status: _status,
           asOfDate: _asOfDate,
           ...rest
-        } = prev
-        return { ...rest, page: 1 }
+        } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-col gap-3 bg-card px-4 py-3.5 lg:px-5">
@@ -149,8 +148,8 @@ export function InventorySuppliesTableFilter() {
                 placeholder="Mã vật tư, tên vật tư..."
                 value={q}
                 onChange={(event) => {
-                  setQ(event.target.value)
-                  handleSearch(event.target.value)
+                  setQ(event.target.value);
+                  handleSearch(event.target.value);
                 }}
               />
               {q ? (
@@ -160,8 +159,8 @@ export function InventorySuppliesTableFilter() {
                   size="icon"
                   className="absolute top-1/2 right-1 size-7 -translate-y-1/2 text-muted-foreground/60 hover:text-foreground"
                   onClick={() => {
-                    setQ("")
-                    handleSearch.cancel()
+                    setQ('');
+                    handleSearch.cancel();
                     void navigate({
                       search: (prev) => ({
                         ...prev,
@@ -169,7 +168,7 @@ export function InventorySuppliesTableFilter() {
                         page: 1,
                       }),
                       replace: true,
-                    })
+                    });
                   }}
                 >
                   <X className="size-3.5" />
@@ -190,13 +189,13 @@ export function InventorySuppliesTableFilter() {
             </Label>
             <Select
               items={[
-                { value: "all", label: "Tất cả" },
+                { value: 'all', label: 'Tất cả' },
                 ...supplierOptions.map((option) => ({
                   value: option.id,
                   label: option.name,
                 })),
               ]}
-              value={search.supplierId ?? "all"}
+              value={search.supplierId ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleSupplierChange(value)
               }
@@ -225,7 +224,7 @@ export function InventorySuppliesTableFilter() {
             </Label>
             <Select
               items={itemCategoryFilterOptions}
-              value={search.itemCategoryId ?? "all"}
+              value={search.itemCategoryId ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleItemCategoryChange(value)
               }
@@ -261,7 +260,7 @@ export function InventorySuppliesTableFilter() {
             />
             <Select
               items={statusOptions}
-              value={search.status ?? "all"}
+              value={search.status ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleStatusChange(value)
               }
@@ -286,7 +285,7 @@ export function InventorySuppliesTableFilter() {
               tooltip="Tồn kho tại thời điểm 23:59 ngày đã chọn — để trống là xem tồn hiện tại"
             />
             <DatePicker
-              value={search.asOfDate ?? ""}
+              value={search.asOfDate ?? ''}
               onChange={handleAsOfDateChange}
             />
           </div>
@@ -301,7 +300,7 @@ export function InventorySuppliesTableFilter() {
             onClick={handleExport}
           >
             <Download className="size-3.5" />
-            {isExporting ? "Đang xuất..." : "Xuất Excel"}
+            {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
           </Button>
           <Button
             id="inventory-reset-filters"
@@ -320,5 +319,5 @@ export function InventorySuppliesTableFilter() {
         </div>
       </div>
     </div>
-  )
+  );
 }

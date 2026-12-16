@@ -1,11 +1,12 @@
-import { useState } from "react"
-import { Link } from "@tanstack/react-router"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Eye, Pencil, Trash2 } from "lucide-react"
-
-import { Button, LinkButton } from "@/components/ui/button"
-import { DisabledAction } from "@/components/shared/primitives/DisabledAction"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { Link } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { Eye, Pencil, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { DisabledAction } from '@/components/shared/primitives/DisabledAction';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -13,27 +14,25 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
+} from '@/components/ui/dialog';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { deleteInventoryReceipt } from "@/features/inventory-receipts/api/server-functions/delete-inventory-receipt.api"
-import {
-  InventoryReceiptStatus,
-  ReceiptStockKind,
-} from "@/lib/types/inventory-receipt.type"
+} from '@/components/ui/tooltip';
+import { deleteInventoryReceipt } from '@/features/inventory-receipts/api/server-functions/delete-inventory-receipt.api';
+import type { CustomerRef } from '@/lib/types/customer.type';
 import type {
   InventoryReceipt,
   InventoryReceiptProductionOrderRef,
   InventoryReceiptPurchaseOrderRef,
   InventoryReceiptPurchaseRequestRef,
-} from "@/lib/types/inventory-receipt.type"
-import type { CustomerRef } from "@/lib/types/customer.type"
-import type { SupplierRef } from "@/lib/types/supplier.type"
+} from '@/lib/types/inventory-receipt.type';
+import {
+  InventoryReceiptStatus,
+  ReceiptStockKind,
+} from '@/lib/types/inventory-receipt.type';
+import type { SupplierRef } from '@/lib/types/supplier.type';
 
 export function SupplierLink({ supplier }: { supplier: SupplierRef }) {
   return (
@@ -44,13 +43,13 @@ export function SupplierLink({ supplier }: { supplier: SupplierRef }) {
     >
       {supplier.name}
     </Link>
-  )
+  );
 }
 
 export function PurchaseOrderLinks({
   purchaseOrders,
 }: {
-  purchaseOrders: InventoryReceiptPurchaseOrderRef[]
+  purchaseOrders: InventoryReceiptPurchaseOrderRef[];
 }) {
   return (
     <span className="flex flex-col gap-0.5">
@@ -65,16 +64,16 @@ export function PurchaseOrderLinks({
         </Link>
       ))}
     </span>
-  )
+  );
 }
 
 type InventoryReceiptSourceCellProps = {
-  purchaseOrders: InventoryReceiptPurchaseOrderRef[]
-  supplier: SupplierRef | null
-  customer: CustomerRef | null
-  purchaseRequest: InventoryReceiptPurchaseRequestRef | null
-  productionOrder: InventoryReceiptProductionOrderRef | null
-}
+  purchaseOrders: InventoryReceiptPurchaseOrderRef[];
+  supplier: SupplierRef | null;
+  customer: CustomerRef | null;
+  purchaseRequest: InventoryReceiptPurchaseRequestRef | null;
+  productionOrder: InventoryReceiptProductionOrderRef | null;
+};
 
 // Ưu tiên hiển thị PO → NCC → Khách hàng → PR → "—". `supplier`/`customer` loại trừ lẫn nhau
 // (E253) nên không bao giờ cùng có giá trị. `productionOrder` không tham gia hiển thị (phiếu từ
@@ -87,15 +86,15 @@ export function InventoryReceiptSourceCell({
   purchaseRequest,
 }: InventoryReceiptSourceCellProps) {
   if (purchaseOrders.length > 0) {
-    return <PurchaseOrderLinks purchaseOrders={purchaseOrders} />
+    return <PurchaseOrderLinks purchaseOrders={purchaseOrders} />;
   }
 
   if (supplier) {
-    return <SupplierLink supplier={supplier} />
+    return <SupplierLink supplier={supplier} />;
   }
 
   if (customer) {
-    return <span className="text-xs text-foreground">{customer.name}</span>
+    return <span className="text-xs text-foreground">{customer.name}</span>;
   }
 
   if (purchaseRequest) {
@@ -103,22 +102,22 @@ export function InventoryReceiptSourceCell({
       <span className="font-mono text-xs text-muted-foreground">
         {purchaseRequest.code}
       </span>
-    )
+    );
   }
 
-  return <span className="text-xs text-muted-foreground">—</span>
+  return <span className="text-xs text-muted-foreground">—</span>;
 }
 
 type InventoryReceiptActionsCellProps = {
-  receipt: InventoryReceipt
-}
+  receipt: InventoryReceipt;
+};
 
 export function InventoryReceiptActionsCell({
   receipt,
 }: InventoryReceiptActionsCellProps) {
-  const [deleteOpen, setDeleteOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const deleteInventoryReceiptFn = useServerFn(deleteInventoryReceipt)
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const deleteInventoryReceiptFn = useServerFn(deleteInventoryReceipt);
 
   const deleteMutation = useMutation({
     mutationFn: () =>
@@ -127,18 +126,18 @@ export function InventoryReceiptActionsCell({
       }),
     onSuccess: async () => {
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["inventory-receipts"] }),
-        queryClient.invalidateQueries({ queryKey: ["purchase-orders"] }),
-      ])
-      setDeleteOpen(false)
+        queryClient.invalidateQueries({ queryKey: ['inventory-receipts'] }),
+        queryClient.invalidateQueries({ queryKey: ['purchase-orders'] }),
+      ]);
+      setDeleteOpen(false);
     },
-  })
+  });
 
-  const isDraft = receipt.status === InventoryReceiptStatus.DRAFT
-  const isFinishedGoods = receipt.stockKind === ReceiptStockKind.FINISHED_GOODS
+  const isDraft = receipt.status === InventoryReceiptStatus.DRAFT;
+  const isFinishedGoods = receipt.stockKind === ReceiptStockKind.FINISHED_GOODS;
   const detailRoute = isFinishedGoods
-    ? "/manage/finished-goods-receipts/$inventoryReceiptId"
-    : "/manage/inventory-receipts/$inventoryReceiptId"
+    ? '/manage/finished-goods-receipts/$inventoryReceiptId'
+    : '/manage/inventory-receipts/$inventoryReceiptId';
 
   return (
     <>
@@ -197,8 +196,8 @@ export function InventoryReceiptActionsCell({
           <PermissionGate
             permission={
               receipt.stockKind === ReceiptStockKind.FINISHED_GOODS
-                ? "finished-goods-receipts:delete"
-                : "inventory:delete"
+                ? 'finished-goods-receipts:delete'
+                : 'inventory:delete'
             }
           >
             <Tooltip>
@@ -233,15 +232,15 @@ export function InventoryReceiptActionsCell({
       <Dialog
         open={deleteOpen}
         onOpenChange={(next) => {
-          setDeleteOpen(next)
-          if (next) deleteMutation.reset()
+          setDeleteOpen(next);
+          if (next) deleteMutation.reset();
         }}
       >
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Xóa phiếu nhập kho</DialogTitle>
             <DialogDescription>
-              Bạn chắc chắn muốn xóa phiếu nhập kho{" "}
+              Bạn chắc chắn muốn xóa phiếu nhập kho{' '}
               <span className="font-mono font-medium text-foreground">
                 {receipt.code}
               </span>
@@ -266,11 +265,11 @@ export function InventoryReceiptActionsCell({
               onClick={() => deleteMutation.mutate()}
               disabled={deleteMutation.isPending}
             >
-              {deleteMutation.isPending ? "Đang xóa…" : "Xóa phiếu"}
+              {deleteMutation.isPending ? 'Đang xóa…' : 'Xóa phiếu'}
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
     </>
-  )
+  );
 }

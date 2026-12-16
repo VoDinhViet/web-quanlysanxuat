@@ -1,15 +1,15 @@
-import type { CreateOutsourcingReceiptItemValue } from "@/features/outsourcing-receipts/schemas/create-outsourcing-receipt.schema"
+import type { CreateOutsourcingReceiptItemValue } from '@/features/outsourcing-receipts/schemas/create-outsourcing-receipt.schema';
 
 export type OutsourcingReceiptItemTotals = {
-  totalQuantity: number
-  totalWeight: number
-  totalArea: number
-}
+  totalQuantity: number;
+  totalWeight: number;
+  totalArea: number;
+};
 
 // Shared by the items/confirm steps and the post-submit success/print dialogs — same pattern as
 // outsourcing-order-item-totals.ts.
 export function sumOutsourcingReceiptItemTotals(
-  items: CreateOutsourcingReceiptItemValue[]
+  items: CreateOutsourcingReceiptItemValue[],
 ): OutsourcingReceiptItemTotals {
   return items.reduce(
     (totals, item) => ({
@@ -17,6 +17,6 @@ export function sumOutsourcingReceiptItemTotals(
       totalWeight: totals.totalWeight + (item.weight ?? 0),
       totalArea: totals.totalArea + (item.area ?? 0),
     }),
-    { totalQuantity: 0, totalWeight: 0, totalArea: 0 }
-  )
+    { totalQuantity: 0, totalWeight: 0, totalArea: 0 },
+  );
 }

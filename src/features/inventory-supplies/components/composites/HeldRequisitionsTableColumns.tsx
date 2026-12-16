@@ -1,49 +1,48 @@
-import { Link } from "@tanstack/react-router"
-import { createColumnHelper } from "@tanstack/react-table"
-import { format, parseISO } from "date-fns"
-import { Eye } from "lucide-react"
-import type { appTableFeatures } from "@/lib/table-features"
-
-import { LinkButton } from "@/components/ui/button"
+import { Link } from '@tanstack/react-router';
+import { createColumnHelper } from '@tanstack/react-table';
+import { format, parseISO } from 'date-fns';
+import { Eye } from 'lucide-react';
+import { LinkButton } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { vnZone } from "@/lib/time"
-import type { HeldRequisition } from "@/lib/types/held-requisition.type"
+} from '@/components/ui/tooltip';
+import type { appTableFeatures } from '@/lib/table-features';
+import { vnZone } from '@/lib/time';
+import type { HeldRequisition } from '@/lib/types/held-requisition.type';
 
-export const heldQuantityFormatter = new Intl.NumberFormat("vi-VN")
+export const heldQuantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const heldRequisitionColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   HeldRequisition
->()
+>();
 
 function TextOrDash({ value }: { value: string | null }) {
   return value ? (
     <span>{value}</span>
   ) : (
     <span className="text-muted-foreground">-</span>
-  )
+  );
 }
 
 // `firstRowNumber` là STT của dòng đầu trang, để STT nối tiếp qua các trang.
 export function buildHeldRequisitionsColumns(firstRowNumber: number) {
   return heldRequisitionColumnHelper.columns([
     heldRequisitionColumnHelper.display({
-      id: "index",
-      header: "STT",
+      id: 'index',
+      header: 'STT',
       cell: ({ row }) => firstRowNumber + row.index,
       meta: {
-        headerClassName: "w-12 text-center",
-        cellClassName: "text-center",
+        headerClassName: 'w-12 text-center',
+        cellClassName: 'text-center',
       },
     }),
 
-    heldRequisitionColumnHelper.accessor("code", {
-      header: "Phiếu lĩnh",
-      meta: { headerClassName: "min-w-32" },
+    heldRequisitionColumnHelper.accessor('code', {
+      header: 'Phiếu lĩnh',
+      meta: { headerClassName: 'min-w-32' },
       cell: ({ row }) => (
         <Link
           to="/manage/inventory-requisitions/$requisitionId"
@@ -55,25 +54,25 @@ export function buildHeldRequisitionsColumns(firstRowNumber: number) {
       ),
     }),
 
-    heldRequisitionColumnHelper.accessor("approvedAt", {
-      header: "Ngày duyệt",
-      meta: { headerClassName: "min-w-28" },
+    heldRequisitionColumnHelper.accessor('approvedAt', {
+      header: 'Ngày duyệt',
+      meta: { headerClassName: 'min-w-28' },
       cell: ({ getValue }) => {
-        const approvedAt = getValue()
+        const approvedAt = getValue();
 
         return approvedAt ? (
           <span className="whitespace-nowrap tabular-nums">
-            {format(parseISO(approvedAt, { in: vnZone }), "dd/MM/yyyy HH:mm")}
+            {format(parseISO(approvedAt, { in: vnZone }), 'dd/MM/yyyy HH:mm')}
           </span>
         ) : (
           <span className="text-muted-foreground">-</span>
-        )
+        );
       },
     }),
 
-    heldRequisitionColumnHelper.accessor("jobCode", {
-      header: "Job",
-      meta: { headerClassName: "min-w-24" },
+    heldRequisitionColumnHelper.accessor('jobCode', {
+      header: 'Job',
+      meta: { headerClassName: 'min-w-24' },
       cell: ({ getValue }) => (
         <span className="font-mono text-xs">
           <TextOrDash value={getValue()} />
@@ -81,29 +80,29 @@ export function buildHeldRequisitionsColumns(firstRowNumber: number) {
       ),
     }),
 
-    heldRequisitionColumnHelper.accessor("poOrReason", {
-      header: "PO / Lý do",
-      meta: { headerClassName: "min-w-32" },
+    heldRequisitionColumnHelper.accessor('poOrReason', {
+      header: 'PO / Lý do',
+      meta: { headerClassName: 'min-w-32' },
       cell: ({ getValue }) => <TextOrDash value={getValue()} />,
     }),
 
-    heldRequisitionColumnHelper.accessor("departmentName", {
-      header: "Bộ phận",
-      meta: { headerClassName: "min-w-24" },
+    heldRequisitionColumnHelper.accessor('departmentName', {
+      header: 'Bộ phận',
+      meta: { headerClassName: 'min-w-24' },
       cell: ({ getValue }) => <TextOrDash value={getValue()} />,
     }),
 
-    heldRequisitionColumnHelper.accessor("creatorName", {
-      header: "Người lập",
-      meta: { headerClassName: "min-w-32" },
+    heldRequisitionColumnHelper.accessor('creatorName', {
+      header: 'Người lập',
+      meta: { headerClassName: 'min-w-32' },
       cell: ({ getValue }) => <TextOrDash value={getValue()} />,
     }),
 
-    heldRequisitionColumnHelper.accessor("quantity", {
-      header: "Số lượng giữ",
+    heldRequisitionColumnHelper.accessor('quantity', {
+      header: 'Số lượng giữ',
       meta: {
-        headerClassName: "min-w-24 text-right",
-        cellClassName: "text-right",
+        headerClassName: 'min-w-24 text-right',
+        cellClassName: 'text-right',
       },
       cell: ({ getValue }) => (
         <span className="font-medium tabular-nums">
@@ -112,18 +111,18 @@ export function buildHeldRequisitionsColumns(firstRowNumber: number) {
       ),
     }),
 
-    heldRequisitionColumnHelper.accessor("note", {
-      header: "Ghi chú",
-      meta: { headerClassName: "min-w-28" },
+    heldRequisitionColumnHelper.accessor('note', {
+      header: 'Ghi chú',
+      meta: { headerClassName: 'min-w-28' },
       cell: ({ getValue }) => <TextOrDash value={getValue()} />,
     }),
 
     heldRequisitionColumnHelper.display({
-      id: "actions",
-      header: "Thao tác",
+      id: 'actions',
+      header: 'Thao tác',
       meta: {
-        headerClassName: "min-w-16 text-center",
-        cellClassName: "font-normal",
+        headerClassName: 'min-w-16 text-center',
+        cellClassName: 'font-normal',
       },
       cell: ({ row }) => (
         <div className="flex items-center justify-center">
@@ -147,5 +146,5 @@ export function buildHeldRequisitionsColumns(firstRowNumber: number) {
         </div>
       ),
     }),
-  ])
+  ]);
 }

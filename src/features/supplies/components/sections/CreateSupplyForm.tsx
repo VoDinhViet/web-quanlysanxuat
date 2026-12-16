@@ -1,47 +1,47 @@
-import { useEffect, useRef } from "react"
-import { useNavigate } from "@tanstack/react-router"
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { FileText, Loader2, RotateCcw, Save } from "lucide-react"
-import { toast } from "sonner"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { FileText, Loader2, RotateCcw, Save } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
-import { useAppForm } from "@/hooks/use-app-form"
-import { useAutoFocusFirstField } from "@/hooks/use-autofocus-first-field"
-import { restoreFormDraft, useFormDraft } from "@/hooks/use-form-draft"
-import { CreateSupplyExtendedSection } from "@/features/supplies/components/sections/CreateSupplyExtendedSection"
-import { CreateSupplyInfoSection } from "@/features/supplies/components/sections/CreateSupplyInfoSection"
+import { Button } from '@/components/ui/button';
+import { createSupply } from '@/features/supplies/api/server-functions/create-supply.api';
+import { CreateSupplyExtendedSection } from '@/features/supplies/components/sections/CreateSupplyExtendedSection';
+import { CreateSupplyInfoSection } from '@/features/supplies/components/sections/CreateSupplyInfoSection';
+import type { CreateSupplySchema } from '@/features/supplies/schemas/create-supply.schema';
 import {
   createSupplyFormDefaultValues,
   createSupplySchema,
-} from "@/features/supplies/schemas/create-supply.schema"
-import { createSupply } from "@/features/supplies/api/server-functions/create-supply.api"
-import type { CreateSupplySchema } from "@/features/supplies/schemas/create-supply.schema"
-import { hasPendingUploads } from "@/lib/upload-file"
+} from '@/features/supplies/schemas/create-supply.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import { useAutoFocusFirstField } from '@/hooks/use-autofocus-first-field';
+import { restoreFormDraft, useFormDraft } from '@/hooks/use-form-draft';
+import { hasPendingUploads } from '@/lib/upload-file';
 
 export function CreateSupplyForm() {
-  const navigate = useNavigate({ from: "/manage/supplies/create/" })
-  const queryClient = useQueryClient()
-  const createSupplyFn = useServerFn(createSupply)
+  const navigate = useNavigate({ from: '/manage/supplies/create/' });
+  const queryClient = useQueryClient();
+  const createSupplyFn = useServerFn(createSupply);
 
   const { draft, saveDraft, clearDraft } = useFormDraft<CreateSupplySchema>(
-    "qlsx:draft:create-supply-v2"
-  )
-  const draftRestoredRef = useRef(false)
+    'qlsx:draft:create-supply-v2',
+  );
+  const draftRestoredRef = useRef(false);
 
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateSupplySchema) => createSupplyFn({ data: value }),
     onSuccess: async () => {
-      clearDraft()
-      await queryClient.invalidateQueries({ queryKey: ["supplies"] })
+      clearDraft();
+      await queryClient.invalidateQueries({ queryKey: ['supplies'] });
       await navigate({
-        to: "/manage/supplies",
+        to: '/manage/supplies',
         search: { page: 1, limit: 10 },
-      })
+      });
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: createSupplyFormDefaultValues,
@@ -50,26 +50,26 @@ export function CreateSupplyForm() {
       onDynamic: createSupplySchema,
     },
     onSubmit: ({ value }) => create(value).catch(() => undefined),
-  })
+  });
 
   // Auto-restore a saved draft into the form once, after localStorage hydrates.
   useEffect(() => {
     if (!draftRestoredRef.current && draft) {
-      draftRestoredRef.current = true
-      restoreFormDraft(form, draft)
+      draftRestoredRef.current = true;
+      restoreFormDraft(form, draft);
     }
-  }, [draft, form])
+  }, [draft, form]);
 
-  const formRef = useAutoFocusFirstField<HTMLFormElement>()
+  const formRef = useAutoFocusFirstField<HTMLFormElement>();
 
   return (
     <form
       ref={formRef}
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="space-y-6"
@@ -91,7 +91,7 @@ export function CreateSupplyForm() {
             disabled={isPending}
             onClick={() =>
               void navigate({
-                to: "/manage/supplies",
+                to: '/manage/supplies',
                 search: { page: 1, limit: 10 },
               })
             }
@@ -104,9 +104,9 @@ export function CreateSupplyForm() {
               variant="ghost"
               disabled={isPending}
               onClick={() => {
-                form.reset()
-                restoreFormDraft(form, createSupplyFormDefaultValues)
-                clearDraft()
+                form.reset();
+                restoreFormDraft(form, createSupplyFormDefaultValues);
+                clearDraft();
               }}
             >
               <RotateCcw className="size-4" />
@@ -118,9 +118,9 @@ export function CreateSupplyForm() {
               disabled={isPending}
               onClick={() => {
                 // A file still uploading would be missing from the draft.
-                if (hasPendingUploads()) return
-                saveDraft(form.state.values)
-                toast.success("Đã lưu nháp")
+                if (hasPendingUploads()) return;
+                saveDraft(form.state.values);
+                toast.success('Đã lưu nháp');
               }}
             >
               <FileText className="size-4" />
@@ -152,5 +152,5 @@ export function CreateSupplyForm() {
         </div>
       </div>
     </form>
-  )
+  );
 }

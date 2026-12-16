@@ -1,8 +1,10 @@
-import { useState } from "react"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-
-import { Spinner } from "@/components/ui/spinner"
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { useState } from 'react';
+import type { PageSize } from '@/components/shared/composites/Pagination';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Spinner } from '@/components/ui/spinner';
 import {
   Table,
   TableBody,
@@ -10,20 +12,17 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { productionJobLogColumns } from "@/features/production-jobs/components/composites/ProductionJobLogColumns"
-import { productionJobLogsQueryOptions } from "@/features/production-jobs/api/options"
-import { appTableFeatures } from "@/lib/table-features"
-import { cn } from "@/lib/utils"
-import type { PageSize } from "@/components/shared/composites/Pagination"
+} from '@/components/ui/table';
+import { productionJobLogsQueryOptions } from '@/features/production-jobs/api/options';
+import { productionJobLogColumns } from '@/features/production-jobs/components/composites/ProductionJobLogColumns';
+import { appTableFeatures } from '@/lib/table-features';
+import { cn } from '@/lib/utils';
 
-const logColumnCount = productionJobLogColumns.length
+const logColumnCount = productionJobLogColumns.length;
 
 type ProductionJobLogSectionProps = {
-  productionJobId: string
-}
+  productionJobId: string;
+};
 
 // Sub-section of "Thông tin chung" — InfoSection ở ProductionJobInfoTab.tsx đã sở hữu heading
 // "Lịch sử thay đổi" + icon nên component này chỉ render bảng, không khung/heading riêng (khác
@@ -35,28 +34,28 @@ type ProductionJobLogSectionProps = {
 export function ProductionJobLogSection({
   productionJobId,
 }: ProductionJobLogSectionProps) {
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState<PageSize>(10)
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState<PageSize>(10);
   const logsQuery = useQuery({
     ...productionJobLogsQueryOptions(productionJobId, page, pageSize),
     placeholderData: keepPreviousData,
-  })
+  });
 
-  const logs = logsQuery.data?.data ?? []
-  const pagination = logsQuery.data?.pagination
+  const logs = logsQuery.data?.data ?? [];
+  const pagination = logsQuery.data?.pagination;
 
   const table = useTable({
     data: logs,
     columns: productionJobLogColumns,
     features: appTableFeatures,
-  })
+  });
 
   return (
     <div>
       <div
         className={cn(
-          "overflow-x-auto transition-opacity",
-          logsQuery.isFetching && "pointer-events-none opacity-50"
+          'overflow-x-auto transition-opacity',
+          logsQuery.isFetching && 'pointer-events-none opacity-50',
         )}
       >
         <Table aria-label="Lịch sử thay đổi">
@@ -70,7 +69,7 @@ export function ProductionJobLogSection({
                   {!header.isPlaceholder &&
                     flexRender(
                       header.column.columnDef.header,
-                      header.getContext()
+                      header.getContext(),
                     )}
                 </TableHead>
               ))}
@@ -109,7 +108,7 @@ export function ProductionJobLogSection({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -127,13 +126,13 @@ export function ProductionJobLogSection({
           total={pagination.totalRecords}
           onPageChange={setPage}
           onPageSizeChange={(nextPageSize) => {
-            setPageSize(nextPageSize)
-            setPage(1)
+            setPageSize(nextPageSize);
+            setPage(1);
           }}
           disabled={logsQuery.isFetching}
           className="border-t border-border px-4 py-3 sm:px-5"
         />
       )}
     </div>
-  )
+  );
 }

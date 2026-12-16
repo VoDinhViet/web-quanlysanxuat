@@ -1,8 +1,8 @@
-import { useMemo } from "react"
-import { useField } from "@tanstack/react-form"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-
+import { useField } from '@tanstack/react-form';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { useMemo } from 'react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { FieldError } from '@/components/ui/field';
 import {
   Table,
   TableBody,
@@ -10,14 +10,13 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { FieldError } from "@/components/ui/field"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { buildCreateInventoryReceiptReturnItemColumns } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptReturnItemsColumns"
-import { createFinishedGoodsReceiptFormDefaultValues } from "@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema"
-import { withForm } from "@/hooks/use-app-form"
+} from '@/components/ui/table';
+import { buildCreateInventoryReceiptReturnItemColumns } from '@/features/inventory-receipts/components/composites/CreateInventoryReceiptReturnItemsColumns';
+import { createFinishedGoodsReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // Phần ③ — nhập số lượng nhập + ghi chú cho các thành phẩm đã chọn ở phần ②
 // (CreateFinishedGoodsReceiptPickerSection.tsx), cùng khuôn CreateInventoryReceiptReturnItemsSection.tsx.
@@ -25,29 +24,29 @@ export const CreateFinishedGoodsReceiptItemsSection = withForm({
   defaultValues: createFinishedGoodsReceiptFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    const itemsField = useField({ form, name: "items" })
-    const items = itemsField.state.value
+    const itemsField = useField({ form, name: 'items' });
+    const items = itemsField.state.value;
 
     const columns = useMemo(
       () =>
         buildCreateInventoryReceiptReturnItemColumns({
           itemsField,
           disabled,
-          itemHeader: "Thành phẩm",
+          itemHeader: 'Thành phẩm',
         }),
-      [itemsField, disabled]
-    )
+      [itemsField, disabled],
+    );
 
     const table = useTable({
       data: items,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     const totalQuantity = items.reduce(
       (sum, item) => sum + (item.quantity ?? 0),
-      0
-    )
+      0,
+    );
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -72,7 +71,7 @@ export const CreateFinishedGoodsReceiptItemsSection = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -102,7 +101,7 @@ export const CreateFinishedGoodsReceiptItemsSection = withForm({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
@@ -120,13 +119,13 @@ export const CreateFinishedGoodsReceiptItemsSection = withForm({
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
           <span>Tổng số dòng: {items.length}</span>
           <span>
-            Tổng số lượng:{" "}
+            Tổng số lượng:{' '}
             <span className="font-medium text-foreground tabular-nums">
               {quantityFormatter.format(totalQuantity)}
             </span>
           </span>
         </div>
       </div>
-    )
+    );
   },
-})
+});

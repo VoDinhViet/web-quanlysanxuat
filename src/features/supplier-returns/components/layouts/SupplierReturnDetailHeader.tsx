@@ -1,18 +1,18 @@
-import { format, parseISO } from "date-fns"
-import { ArrowLeft } from "lucide-react"
-import type { ReactNode } from "react"
+import { format, parseISO } from 'date-fns';
+import { ArrowLeft } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-import { LinkButton } from "@/components/ui/button"
-import { SupplierReturnDetailActions } from "@/features/supplier-returns/components/layouts/SupplierReturnDetailActions"
-import { SupplierReturnStatusBadge } from "@/features/supplier-returns/components/primitives/SupplierReturnBadges"
-import { vnZone } from "@/lib/time"
-import type { SupplierReturnDetail } from "@/lib/types/supplier-return.type"
+import { LinkButton } from '@/components/ui/button';
+import { SupplierReturnDetailActions } from '@/features/supplier-returns/components/layouts/SupplierReturnDetailActions';
+import { SupplierReturnStatusBadge } from '@/features/supplier-returns/components/primitives/SupplierReturnBadges';
+import { vnZone } from '@/lib/time';
+import type { SupplierReturnDetail } from '@/lib/types/supplier-return.type';
 
 type SupplierReturnDetailHeaderProps = {
-  supplierReturn: SupplierReturnDetail
-}
+  supplierReturn: SupplierReturnDetail;
+};
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // Identity row + at-a-glance meta grid + header-level actions (SupplierReturnDetailActions) —
 // same shell as PurchaseOrderDetailHeader.tsx, which embeds PurchaseOrderDetailActions the same
@@ -23,7 +23,7 @@ export function SupplierReturnDetailHeader({
   // `item` null khi trả node COMPONENT nhận về từ OS-IN (không có đvt) — bỏ hẳn hậu tố đơn vị.
   const unitSuffix = supplierReturn.item
     ? ` ${supplierReturn.item.unit.name}`
-    : ""
+    : '';
 
   return (
     <div className="flex flex-wrap items-start justify-between gap-4 px-4 py-4 sm:px-5 print:hidden">
@@ -53,7 +53,7 @@ export function SupplierReturnDetailHeader({
               <span>
                 <span className="font-mono text-primary">
                   {supplierReturn.itemCode}
-                </span>{" "}
+                </span>{' '}
                 · {supplierReturn.itemName}
               </span>
             }
@@ -66,7 +66,7 @@ export function SupplierReturnDetailHeader({
             label="Ngày tạo phiếu"
             value={format(
               parseISO(supplierReturn.createdAt, { in: vnZone }),
-              "dd/MM/yyyy HH:mm"
+              'dd/MM/yyyy HH:mm',
             )}
           />
         </div>
@@ -74,13 +74,13 @@ export function SupplierReturnDetailHeader({
 
       <SupplierReturnDetailActions supplierReturn={supplierReturn} />
     </div>
-  )
+  );
 }
 
 type MetaFieldProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 function MetaField({ label, value }: MetaFieldProps) {
   return (
@@ -90,5 +90,5 @@ function MetaField({ label, value }: MetaFieldProps) {
       </p>
       <p className="truncate text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }

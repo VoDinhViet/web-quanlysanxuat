@@ -1,22 +1,21 @@
-import { Eye, Pencil, Trash2 } from "lucide-react"
-
-import { Button, LinkButton } from "@/components/ui/button"
+import { Eye, Pencil, Trash2 } from 'lucide-react';
+import { DisabledAction } from '@/components/shared/primitives/DisabledAction';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { DisabledAction } from "@/components/shared/primitives/DisabledAction"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { DeleteOutboundOrderDialog } from "@/features/outbound-orders/components/composites/DeleteOutboundOrderDialog"
-import { OutboundOrderStatus } from "@/lib/types/outbound-order.type"
-import type { OutboundOrder } from "@/lib/types/outbound-order.type"
+} from '@/components/ui/tooltip';
+import { DeleteOutboundOrderDialog } from '@/features/outbound-orders/components/composites/DeleteOutboundOrderDialog';
+import type { OutboundOrder } from '@/lib/types/outbound-order.type';
+import { OutboundOrderStatus } from '@/lib/types/outbound-order.type';
 
 // "Sửa"/"Xóa" chỉ hoạt động khi order.status === DRAFT (BE gate E259/E258, BUG-090) — không có
 // route /update riêng, "Sửa" là Link sang chính trang chi tiết với ?mode=edit (edit-inline). Dòng
 // khác DRAFT giữ DisabledAction.
 export function OutboundOrderActionsCell({ order }: { order: OutboundOrder }) {
-  const isDraft = order.status === OutboundOrderStatus.DRAFT
+  const isDraft = order.status === OutboundOrderStatus.DRAFT;
 
   return (
     <div className="flex items-center justify-center gap-1.5">
@@ -26,7 +25,7 @@ export function OutboundOrderActionsCell({ order }: { order: OutboundOrder }) {
             <LinkButton
               to="/manage/outbound-orders/$outboundOrderId"
               params={{ outboundOrderId: order.id }}
-              search={{ mode: "view" }}
+              search={{ mode: 'view' }}
               variant="outline"
               size="icon-sm"
               aria-label="Xem chi tiết DO"
@@ -47,7 +46,7 @@ export function OutboundOrderActionsCell({ order }: { order: OutboundOrder }) {
                 <LinkButton
                   to="/manage/outbound-orders/$outboundOrderId"
                   params={{ outboundOrderId: order.id }}
-                  search={{ mode: "edit" }}
+                  search={{ mode: 'edit' }}
                   variant="outline"
                   size="icon-sm"
                   aria-label="Chỉnh sửa DO"
@@ -102,5 +101,5 @@ export function OutboundOrderActionsCell({ order }: { order: OutboundOrder }) {
         </DisabledAction>
       )}
     </div>
-  )
+  );
 }

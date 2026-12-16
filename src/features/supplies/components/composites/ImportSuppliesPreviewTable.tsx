@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react"
-import { flexRender, useTable } from "@tanstack/react-table"
+import { flexRender, useTable } from '@tanstack/react-table';
+import { useMemo, useState } from 'react';
 
-import { Pagination } from "@/components/shared/composites/Pagination"
+import { Pagination } from '@/components/shared/composites/Pagination';
 import {
   Table,
   TableBody,
@@ -9,18 +9,18 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { buildImportSupplyColumns } from "@/features/supplies/components/composites/ImportSuppliesPreviewColumns"
-import { appTableFeatures } from "@/lib/table-features"
-import type { SupplyImportPreviewRow } from "@/lib/types/supply.type"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/table';
+import { buildImportSupplyColumns } from '@/features/supplies/components/composites/ImportSuppliesPreviewColumns';
+import { appTableFeatures } from '@/lib/table-features';
+import type { SupplyImportPreviewRow } from '@/lib/types/supply.type';
+import { cn } from '@/lib/utils';
 
 type ImportSuppliesPreviewTableProps = {
-  rows: SupplyImportPreviewRow[]
-  disabled: boolean
-  onEdit: (rowNumber: number) => void
-  onDelete: (rowNumber: number) => void
-}
+  rows: SupplyImportPreviewRow[];
+  disabled: boolean;
+  onEdit: (rowNumber: number) => void;
+  onDelete: (rowNumber: number) => void;
+};
 
 export function ImportSuppliesPreviewTable({
   rows,
@@ -28,29 +28,29 @@ export function ImportSuppliesPreviewTable({
   onEdit,
   onDelete,
 }: ImportSuppliesPreviewTableProps) {
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState(10)
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
-  const totalPages = Math.max(1, Math.ceil(rows.length / pageSize))
-  const currentPage = Math.min(page, totalPages)
+  const totalPages = Math.max(1, Math.ceil(rows.length / pageSize));
+  const currentPage = Math.min(page, totalPages);
   const pageRows = rows.slice(
     (currentPage - 1) * pageSize,
-    currentPage * pageSize
-  )
+    currentPage * pageSize,
+  );
 
   const columns = useMemo(
     () => buildImportSupplyColumns({ onEdit, onDelete }),
-    [onEdit, onDelete]
-  )
+    [onEdit, onDelete],
+  );
   const table = useTable({
     data: pageRows,
     columns,
     features: appTableFeatures,
-  })
+  });
 
   return (
     <div
-      className={cn("min-w-0", disabled && "pointer-events-none opacity-50")}
+      className={cn('min-w-0', disabled && 'pointer-events-none opacity-50')}
     >
       <div className="overflow-x-auto rounded-md border border-border/50 bg-card">
         <Table aria-label="Danh sách vật tư xem trước">
@@ -64,7 +64,7 @@ export function ImportSuppliesPreviewTable({
                   {!header.isPlaceholder &&
                     flexRender(
                       header.column.columnDef.header,
-                      header.getContext()
+                      header.getContext(),
                     )}
                 </TableHead>
               ))}
@@ -93,11 +93,11 @@ export function ImportSuppliesPreviewTable({
         total={rows.length}
         onPageChange={setPage}
         onPageSizeChange={(size) => {
-          setPageSize(size)
-          setPage(1)
+          setPageSize(size);
+          setPage(1);
         }}
         className="pt-4"
       />
     </div>
-  )
+  );
 }

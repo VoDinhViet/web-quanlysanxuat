@@ -1,13 +1,13 @@
-import type { ReactNode } from "react"
+import type { ReactNode } from 'react';
 
-import { useHasPermission } from "@/hooks/use-permissions"
-import type { PermissionCode } from "@/lib/types/permission.type"
+import { useHasPermission } from '@/hooks/use-permissions';
+import type { PermissionCode } from '@/lib/types/permission.type';
 
 type PermissionGateProps = {
-  permission: PermissionCode | PermissionCode[]
-  children: ReactNode
-  fallback?: ReactNode
-}
+  permission: PermissionCode | PermissionCode[];
+  children: ReactNode;
+  fallback?: ReactNode;
+};
 
 /**
  * Renders `children` when the signed-in user holds `permission` (superadmin passes
@@ -20,5 +20,5 @@ export function PermissionGate({
   children,
   fallback = null,
 }: PermissionGateProps) {
-  return useHasPermission(permission) ? <>{children}</> : <>{fallback}</>
+  return useHasPermission(permission) ? <>{children}</> : <>{fallback}</>;
 }

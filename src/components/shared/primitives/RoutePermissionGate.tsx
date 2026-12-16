@@ -1,16 +1,15 @@
-import type { ReactNode } from "react"
+import { useQuery } from '@tanstack/react-query';
+import type { ReactNode } from 'react';
 
-import { useQuery } from "@tanstack/react-query"
-
-import { currentPermissionsQueryOptions } from "@/features/auth/api"
-import { canAccessRoute } from "@/lib/route-permissions"
-import type { ManageRoutePath } from "@/lib/route-permissions"
+import { currentPermissionsQueryOptions } from '@/features/auth/api';
+import type { ManageRoutePath } from '@/lib/route-permissions';
+import { canAccessRoute } from '@/lib/route-permissions';
 
 type RoutePermissionGateProps = {
-  route: ManageRoutePath
-  children: ReactNode
-  fallback?: ReactNode
-}
+  route: ManageRoutePath;
+  children: ReactNode;
+  fallback?: ReactNode;
+};
 
 /**
  * Renders `children` when the signed-in user may open `route` (superadmin passes all),
@@ -25,11 +24,11 @@ export function RoutePermissionGate({
   children,
   fallback = null,
 }: RoutePermissionGateProps) {
-  const { data: permissions } = useQuery(currentPermissionsQueryOptions)
+  const { data: permissions } = useQuery(currentPermissionsQueryOptions);
 
   return canAccessRoute(route, permissions ?? []) ? (
     <>{children}</>
   ) : (
     <>{fallback}</>
-  )
+  );
 }

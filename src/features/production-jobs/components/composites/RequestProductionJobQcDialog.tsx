@@ -1,31 +1,31 @@
-import { useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { ClipboardCheck } from "lucide-react"
-import { toast } from "sonner"
-import type { ReactElement } from "react"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { ClipboardCheck } from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
 import {
   AlertDialog,
-  AlertDialogContent,
   AlertDialogAction,
   AlertDialogCancel,
+  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { requestProductionJobQc } from "@/features/production-jobs/api/server-functions/request-production-job-qc.api"
-import type { ProductionJobDetail } from "@/lib/types/production-job.type"
+} from '@/components/ui/alert-dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { requestProductionJobQc } from '@/features/production-jobs/api/server-functions/request-production-job-qc.api';
+import type { ProductionJobDetail } from '@/lib/types/production-job.type';
 
 type RequestProductionJobQcDialogProps = {
-  job: ProductionJobDetail
-  trigger: ReactElement
-}
+  job: ProductionJobDetail;
+  trigger: ReactElement;
+};
 
 // Tạo 1 phiếu OQC (một lô) gắn vào công đoạn Cấp 0 của Job — SL mặc định = toàn bộ phần đã hoàn thành
 // chưa kiểm, giảm được nếu chỉ muốn kiểm một phần. Ghi vào bảng `oqc` nên invalidate cả 2 root,
@@ -34,14 +34,14 @@ export function RequestProductionJobQcDialog({
   job,
   trigger,
 }: RequestProductionJobQcDialogProps) {
-  const [open, setOpen] = useState(false)
-  const maxQuantity = job.oqcRequestableQuantity
-  const [quantityText, setQuantityText] = useState(String(maxQuantity))
-  const quantity = Number(quantityText)
+  const [open, setOpen] = useState(false);
+  const maxQuantity = job.oqcRequestableQuantity;
+  const [quantityText, setQuantityText] = useState(String(maxQuantity));
+  const quantity = Number(quantityText);
   const isQuantityValid =
-    quantityText.trim() !== "" && quantity > 0 && quantity <= maxQuantity
-  const queryClient = useQueryClient()
-  const requestProductionJobQcFn = useServerFn(requestProductionJobQc)
+    quantityText.trim() !== '' && quantity > 0 && quantity <= maxQuantity;
+  const queryClient = useQueryClient();
+  const requestProductionJobQcFn = useServerFn(requestProductionJobQc);
 
   const mutation = useMutation({
     mutationFn: () =>
@@ -49,28 +49,28 @@ export function RequestProductionJobQcDialog({
         data: { productionJobId: job.id, quantity },
       }),
     onSuccess: async () => {
-      setOpen(false)
+      setOpen(false);
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["production-jobs"] }),
-        queryClient.invalidateQueries({ queryKey: ["oqc"] }),
+        queryClient.invalidateQueries({ queryKey: ['production-jobs'] }),
+        queryClient.invalidateQueries({ queryKey: ['oqc'] }),
         queryClient.invalidateQueries({
-          queryKey: ["reports", "pending-approvals"],
+          queryKey: ['reports', 'pending-approvals'],
         }),
-      ])
+      ]);
       toast.success(
-        `Đã yêu cầu OQC cho Job ${job.code}: lô ${quantity} đã gửi QC kiểm tra`
-      )
+        `Đã yêu cầu OQC cho Job ${job.code}: lô ${quantity} đã gửi QC kiểm tra`,
+      );
     },
-  })
+  });
 
   return (
     <AlertDialog
       open={open}
       onOpenChange={(next) => {
-        setOpen(next)
+        setOpen(next);
         if (next) {
-          mutation.reset()
-          setQuantityText(String(maxQuantity))
+          mutation.reset();
+          setQuantityText(String(maxQuantity));
         }
       }}
     >
@@ -122,13 +122,13 @@ export function RequestProductionJobQcDialog({
           <AlertDialogAction
             disabled={mutation.isPending || !isQuantityValid}
             onClick={() => {
-              mutation.mutate()
+              mutation.mutate();
             }}
           >
-            {mutation.isPending ? "Đang xử lý..." : "Yêu cầu OQC"}
+            {mutation.isPending ? 'Đang xử lý...' : 'Yêu cầu OQC'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

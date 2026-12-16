@@ -1,4 +1,4 @@
-import { z } from "zod"
+import { z } from 'zod';
 
 // Wire contract for POST /api/purchase-quotations/:quotationId/approve — one selected NCC per
 // item, all items required in a single request (the backend rejects a partial selection with
@@ -10,11 +10,11 @@ export const approvePurchaseQuotationSchema = z.object({
       z.object({
         quotationItemId: z.uuid(),
         quotationItemSupplierId: z.uuid(),
-      })
+      }),
     )
-    .min(1, "Cần chọn NCC thắng thầu cho ít nhất 1 vật tư"),
-})
+    .min(1, 'Cần chọn NCC thắng thầu cho ít nhất 1 vật tư'),
+});
 
 export type ApprovePurchaseQuotationSchema = z.infer<
   typeof approvePurchaseQuotationSchema
->
+>;

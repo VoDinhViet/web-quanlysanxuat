@@ -1,39 +1,40 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useQuery } from "@tanstack/react-query"
-import { useDebounceCallback } from "usehooks-ts"
-import { Plus, RotateCw, Search } from "lucide-react"
-
-import { Button, LinkButton } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useQuery } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { Plus, RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { customerGroupOptionsQueryOptions } from "@/features/customers/api/options"
-import { customerStatusLabels } from "@/lib/types/customer.type"
-import type { CustomerStatus } from "@/lib/types/customer.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
+} from '@/components/ui/select';
+import { customerGroupOptionsQueryOptions } from '@/features/customers/api/options';
+import type { CustomerStatus } from '@/lib/types/customer.type';
+import { customerStatusLabels } from '@/lib/types/customer.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-const statusOptions = buildOptionsFromLabels(customerStatusLabels)
+const statusOptions = buildOptionsFromLabels(customerStatusLabels);
 
 export function CustomersTableFilter() {
-  const search = useSearch({ from: "/(authed)/manage_/customers/" })
-  const navigate = useNavigate({ from: "/manage/customers/" })
+  const search = useSearch({ from: '/(authed)/manage_/customers/' });
+  const navigate = useNavigate({ from: '/manage/customers/' });
 
-  const customerGroupOptionsQuery = useQuery(customerGroupOptionsQueryOptions())
-  const [q, setQ] = useState(search.q ?? "")
+  const customerGroupOptionsQuery = useQuery(
+    customerGroupOptionsQueryOptions(),
+  );
+  const [q, setQ] = useState(search.q ?? '');
 
   // `replace` is for the search box: it commits on every debounced keystroke, and
   // pushing each one would bury the pre-search page under a dozen history entries.
   // Discrete filters (the selects) stay on push so Back undoes them one by one.
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -41,22 +42,24 @@ export function CustomersTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleGroupChange = (value: string) => {
-    const customerGroupId = value === "all" ? undefined : value
-    void navigate({ search: (prev) => ({ ...prev, customerGroupId, page: 1 }) })
-  }
+    const customerGroupId = value === 'all' ? undefined : value;
+    void navigate({
+      search: (prev) => ({ ...prev, customerGroupId, page: 1 }),
+    });
+  };
 
   const handleStatusChange = (value: string) => {
-    const status = value === "all" ? undefined : (value as CustomerStatus)
-    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) })
-  }
+    const status = value === 'all' ? undefined : (value as CustomerStatus);
+    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) });
+  };
 
   const resetFilters = () => {
-    handleSearch.cancel()
-    setQ("")
+    handleSearch.cancel();
+    setQ('');
     void navigate({
       search: (prev) => {
         const {
@@ -64,11 +67,11 @@ export function CustomersTableFilter() {
           status: _status,
           customerGroupId: _customerGroupId,
           ...rest
-        } = prev
-        return { ...rest, page: 1 }
+        } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
@@ -88,8 +91,8 @@ export function CustomersTableFilter() {
                 placeholder="Tìm kiếm theo mã KH, tên, MST, SĐT, email..."
                 value={q}
                 onChange={(event) => {
-                  setQ(event.target.value)
-                  handleSearch(event.target.value)
+                  setQ(event.target.value);
+                  handleSearch(event.target.value);
                 }}
               />
               <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -102,13 +105,13 @@ export function CustomersTableFilter() {
             </Label>
             <Select
               items={[
-                { value: "all", label: "Tất cả" },
+                { value: 'all', label: 'Tất cả' },
                 ...(customerGroupOptionsQuery.data ?? []).map((option) => ({
                   value: option.id,
                   label: option.name,
                 })),
               ]}
-              value={search.customerGroupId ?? "all"}
+              value={search.customerGroupId ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleGroupChange(value)
               }
@@ -141,8 +144,8 @@ export function CustomersTableFilter() {
               Trạng thái
             </Label>
             <Select
-              items={[{ value: "all", label: "Tất cả" }, ...statusOptions]}
-              value={search.status ?? "all"}
+              items={[{ value: 'all', label: 'Tất cả' }, ...statusOptions]}
+              value={search.status ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleStatusChange(value)
               }
@@ -181,5 +184,5 @@ export function CustomersTableFilter() {
         </div>
       </div>
     </div>
-  )
+  );
 }

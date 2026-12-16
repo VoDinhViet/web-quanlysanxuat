@@ -1,21 +1,21 @@
-import { AltArrowLeft } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
-import type { ReactNode } from "react"
+import { AltArrowLeft } from '@solar-icons/react';
+import { format, parseISO } from 'date-fns';
+import type { ReactNode } from 'react';
 
-import { LinkButton } from "@/components/ui/button"
-import { OutboundOrderStatusBadge } from "@/features/outbound-orders/components/primitives/OutboundOrderBadges"
-import { OutboundOrderDetailActions } from "@/features/outbound-orders/components/layouts/OutboundOrderDetailActions"
-import { vnZone } from "@/lib/time"
-import type { OutboundOrderDetail } from "@/lib/types/outbound-order.type"
-import { fulfillmentTypeLabels } from "@/lib/types/outbound-order.type"
+import { LinkButton } from '@/components/ui/button';
+import { OutboundOrderDetailActions } from '@/features/outbound-orders/components/layouts/OutboundOrderDetailActions';
+import { OutboundOrderStatusBadge } from '@/features/outbound-orders/components/primitives/OutboundOrderBadges';
+import { vnZone } from '@/lib/time';
+import type { OutboundOrderDetail } from '@/lib/types/outbound-order.type';
+import { fulfillmentTypeLabels } from '@/lib/types/outbound-order.type';
 
 type OutboundOrderDetailHeaderProps = {
-  order: OutboundOrderDetail
+  order: OutboundOrderDetail;
   // Khi đang Sửa (BUG-090, edit-inline): ẩn meta grid tĩnh (form OutboundOrderEditForm.tsx thay
   // thế bằng field editable) và ẩn hàng nút thao tác (Gửi duyệt/Duyệt/Hủy... không hợp lý khi
   // đang sửa dở) — chỉ back/mã phiếu/badge còn hiển thị.
-  isEditing: boolean
-}
+  isEditing: boolean;
+};
 
 // Meta grid giữ field BE thật sự trả — customer/fulfillmentDate/fulfillmentType (gốc) +
 // deliveryAddress/receiverName/receiverPhone/vehicle (BUG-090, mở rộng theo UI Spec, đều
@@ -53,7 +53,7 @@ export function OutboundOrderDetailHeader({
               label="Ngày giao"
               value={format(
                 parseISO(order.fulfillmentDate, { in: vnZone }),
-                "dd/MM/yyyy"
+                'dd/MM/yyyy',
               )}
             />
             <MetaField
@@ -62,24 +62,24 @@ export function OutboundOrderDetailHeader({
             />
             <MetaField
               label="Địa chỉ giao hàng"
-              value={order.deliveryAddress ?? "—"}
+              value={order.deliveryAddress ?? '—'}
             />
-            <MetaField label="Người nhận" value={order.receiverName ?? "—"} />
-            <MetaField label="Điện thoại" value={order.receiverPhone ?? "—"} />
-            <MetaField label="Phương tiện" value={order.vehicle ?? "—"} />
+            <MetaField label="Người nhận" value={order.receiverName ?? '—'} />
+            <MetaField label="Điện thoại" value={order.receiverPhone ?? '—'} />
+            <MetaField label="Phương tiện" value={order.vehicle ?? '—'} />
           </div>
         )}
       </div>
 
       {!isEditing && <OutboundOrderDetailActions order={order} />}
     </div>
-  )
+  );
 }
 
 type MetaFieldProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 function MetaField({ label, value }: MetaFieldProps) {
   return (
@@ -89,5 +89,5 @@ function MetaField({ label, value }: MetaFieldProps) {
       </p>
       <p className="truncate text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }

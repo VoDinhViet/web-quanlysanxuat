@@ -1,33 +1,33 @@
-import { useParams } from "@tanstack/react-router"
-import { useSuspenseQuery } from "@tanstack/react-query"
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useParams } from '@tanstack/react-router';
 
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { Surface } from "@/components/shared/layouts/Surface"
-import { purchaseQuotationQueryOptions } from "@/features/purchase-quotations/api/options"
-import { PurchaseQuotationDetailHeader } from "@/features/purchase-quotations/components/layouts/PurchaseQuotationDetailHeader"
-import { PurchaseQuotationDetailQuotesSection } from "@/features/purchase-quotations/components/sections/PurchaseQuotationDetailQuotesSection"
-import { PurchaseQuotationDetailTimelineCard } from "@/features/purchase-quotations/components/composites/PurchaseQuotationDetailTimelineCard"
-import { PurchaseQuotationGeneratedOrdersCard } from "@/features/purchase-quotations/components/composites/PurchaseQuotationGeneratedOrdersCard"
-import { PurchaseQuotationRejectionNotice } from "@/features/purchase-quotations/components/composites/PurchaseQuotationRejectionNotice"
-import { PurchaseQuotationRelatedNotesCard } from "@/features/purchase-quotations/components/composites/PurchaseQuotationRelatedNotesCard"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
+import { Surface } from '@/components/shared/layouts/Surface';
+import { purchaseQuotationQueryOptions } from '@/features/purchase-quotations/api/options';
+import { PurchaseQuotationDetailTimelineCard } from '@/features/purchase-quotations/components/composites/PurchaseQuotationDetailTimelineCard';
+import { PurchaseQuotationGeneratedOrdersCard } from '@/features/purchase-quotations/components/composites/PurchaseQuotationGeneratedOrdersCard';
+import { PurchaseQuotationRejectionNotice } from '@/features/purchase-quotations/components/composites/PurchaseQuotationRejectionNotice';
+import { PurchaseQuotationRelatedNotesCard } from '@/features/purchase-quotations/components/composites/PurchaseQuotationRelatedNotesCard';
+import { PurchaseQuotationDetailHeader } from '@/features/purchase-quotations/components/layouts/PurchaseQuotationDetailHeader';
+import { PurchaseQuotationDetailQuotesSection } from '@/features/purchase-quotations/components/sections/PurchaseQuotationDetailQuotesSection';
 
 export function PurchaseQuotationDetailPage() {
   const { purchaseQuotationId } = useParams({
-    from: "/(authed)/manage_/purchase-quotations_/$purchaseQuotationId",
-  })
+    from: '/(authed)/manage_/purchase-quotations_/$purchaseQuotationId',
+  });
 
   const { data: purchaseQuotation } = useSuspenseQuery(
-    purchaseQuotationQueryOptions(purchaseQuotationId)
-  )
+    purchaseQuotationQueryOptions(purchaseQuotationId),
+  );
 
   return (
     <main className="min-h-svh bg-background text-foreground">
       <PageTitleBar
         title="Chi tiết báo giá NCC"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Quản lý mua hàng" },
-          { label: "Báo giá NCC", href: "/manage/purchase-quotations" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Quản lý mua hàng' },
+          { label: 'Báo giá NCC', href: '/manage/purchase-quotations' },
           { label: purchaseQuotation.code },
         ]}
       />
@@ -61,5 +61,5 @@ export function PurchaseQuotationDetailPage() {
         </div>
       </div>
     </main>
-  )
+  );
 }

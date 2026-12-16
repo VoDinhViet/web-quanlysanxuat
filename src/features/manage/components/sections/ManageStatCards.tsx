@@ -1,20 +1,20 @@
-import { useQuery } from "@tanstack/react-query"
+import { useQuery } from '@tanstack/react-query';
 
-import { Skeleton } from "@/components/ui/skeleton"
-import { reportStatsQueryOptions } from "@/features/reports/api"
+import { Skeleton } from '@/components/ui/skeleton';
 import {
   buildReportStatsTiles,
   getTrendIcon,
-} from "@/features/manage/constants/report-stats-tiles"
-import { cn } from "@/lib/utils"
+} from '@/features/manage/constants/report-stats-tiles';
+import { reportStatsQueryOptions } from '@/features/reports/api';
+import { cn } from '@/lib/utils';
 
 const gridClassName =
-  "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6"
+  'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6';
 
 // Route loader only prefetches this (see routes/(authed)/manage.tsx) — it doesn't block the
 // route, so this component reads it itself via a plain useQuery instead of useSuspenseQuery.
 export function ManageStatCards() {
-  const statsQuery = useQuery(reportStatsQueryOptions())
+  const statsQuery = useQuery(reportStatsQueryOptions());
 
   if (statsQuery.isPending) {
     return (
@@ -32,21 +32,21 @@ export function ManageStatCards() {
           </div>
         ))}
       </div>
-    )
+    );
   }
 
   // Stats are a secondary block on this page — a failed fetch hides the row rather than
   // replacing the whole page with an error screen.
   if (statsQuery.isError) {
-    return null
+    return null;
   }
 
-  const tiles = buildReportStatsTiles(statsQuery.data)
+  const tiles = buildReportStatsTiles(statsQuery.data);
 
   return (
     <div className={gridClassName}>
       {tiles.map((stat) => {
-        const TrendIcon = getTrendIcon(stat.trend?.direction)
+        const TrendIcon = getTrendIcon(stat.trend?.direction);
 
         return (
           <div
@@ -55,8 +55,8 @@ export function ManageStatCards() {
           >
             <div
               className={cn(
-                "flex size-11 shrink-0 items-center justify-center rounded-xl",
-                stat.iconClassName
+                'flex size-11 shrink-0 items-center justify-center rounded-xl',
+                stat.iconClassName,
               )}
             >
               <stat.icon className="size-5" />
@@ -66,7 +66,7 @@ export function ManageStatCards() {
                 {stat.label}
               </p>
               <p className="text-xl font-medium text-foreground tabular-nums">
-                {stat.value}{" "}
+                {stat.value}{' '}
                 <span className="text-xs font-normal text-muted-foreground">
                   {stat.unit}
                 </span>
@@ -74,10 +74,10 @@ export function ManageStatCards() {
               {stat.trend ? (
                 <p
                   className={cn(
-                    "flex items-center gap-1 text-xs",
-                    stat.trend.direction === "up" && "text-success",
-                    stat.trend.direction === "down" && "text-destructive",
-                    !stat.trend.direction && "text-muted-foreground"
+                    'flex items-center gap-1 text-xs',
+                    stat.trend.direction === 'up' && 'text-success',
+                    stat.trend.direction === 'down' && 'text-destructive',
+                    !stat.trend.direction && 'text-muted-foreground',
                   )}
                 >
                   {TrendIcon && <TrendIcon className="size-3" />}
@@ -86,8 +86,8 @@ export function ManageStatCards() {
               ) : null}
             </div>
           </div>
-        )
+        );
       })}
     </div>
-  )
+  );
 }

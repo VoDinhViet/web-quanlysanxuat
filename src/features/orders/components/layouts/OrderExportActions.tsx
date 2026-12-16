@@ -4,13 +4,13 @@ import {
   File,
   FileDownload,
   Printer,
-} from "@solar-icons/react"
-import { useMutation } from "@tanstack/react-query"
-import { useServerFn } from "@tanstack/react-start"
-import { Loader2 } from "lucide-react"
-import { toast } from "sonner"
-
-import { Button } from "@/components/ui/button"
+} from '@solar-icons/react';
+import { useMutation } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,32 +18,31 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { exportOrderPdf } from "@/features/orders/api/server-functions/export-order-pdf.api"
-import { exportOrdersExcel } from "@/features/orders/api/server-functions/export-orders-excel.api"
+} from '@/components/ui/dropdown-menu';
+import { exportOrderPdf } from '@/features/orders/api/server-functions/export-order-pdf.api';
+import { exportOrdersExcel } from '@/features/orders/api/server-functions/export-orders-excel.api';
 import {
   downloadBase64File,
   PDF_MIME_TYPE,
   printBase64Pdf,
   XLSX_MIME_TYPE,
-} from "@/lib/download-file"
+} from '@/lib/download-file';
 
 type OrderExportActionsProps = {
-  orderId: string
-}
+  orderId: string;
+};
 
 export function OrderExportActions({ orderId }: OrderExportActionsProps) {
-  const exportOrderPdfFn = useServerFn(exportOrderPdf)
-  const exportOrdersExcelFn = useServerFn(exportOrdersExcel)
+  const exportOrderPdfFn = useServerFn(exportOrderPdf);
+  const exportOrdersExcelFn = useServerFn(exportOrdersExcel);
 
   const { mutateAsync: printPdf, isPending: isPrinting } = useMutation({
     mutationFn: () => exportOrderPdfFn({ data: { orderId } }),
-  })
+  });
 
   const { mutateAsync: exportPdf, isPending: isExportingForm } = useMutation({
     mutationFn: () => exportOrderPdfFn({ data: { orderId } }),
-  })
+  });
 
   const { mutateAsync: exportExcel, isPending: isExportingExcel } = useMutation(
     {
@@ -53,49 +52,49 @@ export function OrderExportActions({ orderId }: OrderExportActionsProps) {
             orderIds: [orderId],
           },
         }),
-    }
-  )
+    },
+  );
 
   const handlePrint = () => {
     toast.promise(
       printPdf().then(({ base64 }) => {
-        printBase64Pdf(base64)
+        printBase64Pdf(base64);
       }),
       {
-        loading: "Đang tải dữ liệu in...",
-        success: "Đã mở bản in biểu mẫu",
-        error: (error) => error.message || "In thất bại",
-      }
-    )
-  }
+        loading: 'Đang tải dữ liệu in...',
+        success: 'Đã mở bản in biểu mẫu',
+        error: (error) => error.message || 'In thất bại',
+      },
+    );
+  };
 
   const handleExportForm = () => {
     toast.promise(
       exportPdf().then(({ base64, filename }) => {
-        downloadBase64File(base64, filename, PDF_MIME_TYPE)
+        downloadBase64File(base64, filename, PDF_MIME_TYPE);
       }),
       {
-        loading: "Đang tạo biểu mẫu đơn hàng...",
-        success: "Đã xuất biểu mẫu đơn hàng (BM-01/KD)",
-        error: (error) => error.message || "Xuất file thất bại",
-      }
-    )
-  }
+        loading: 'Đang tạo biểu mẫu đơn hàng...',
+        success: 'Đã xuất biểu mẫu đơn hàng (BM-01/KD)',
+        error: (error) => error.message || 'Xuất file thất bại',
+      },
+    );
+  };
 
   const handleExportExcel = () => {
     toast.promise(
       exportExcel().then(({ base64, filename }) => {
-        downloadBase64File(base64, filename, XLSX_MIME_TYPE)
+        downloadBase64File(base64, filename, XLSX_MIME_TYPE);
       }),
       {
-        loading: "Đang xuất bảng tính đơn hàng ra file Excel...",
-        success: "Đã xuất bảng tính đơn hàng ra file Excel",
-        error: (error) => error.message || "Xuất file thất bại",
-      }
-    )
-  }
+        loading: 'Đang xuất bảng tính đơn hàng ra file Excel...',
+        success: 'Đã xuất bảng tính đơn hàng ra file Excel',
+        error: (error) => error.message || 'Xuất file thất bại',
+      },
+    );
+  };
 
-  const isExporting = isExportingForm || isExportingExcel
+  const isExporting = isExportingForm || isExportingExcel;
 
   return (
     <>
@@ -169,5 +168,5 @@ export function OrderExportActions({ orderId }: OrderExportActionsProps) {
         </DropdownMenu>
       </PermissionGate>
     </>
-  )
+  );
 }

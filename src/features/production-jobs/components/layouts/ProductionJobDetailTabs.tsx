@@ -1,21 +1,21 @@
-import { InfoCircle, Layers, Route } from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType } from "react"
+import type { IconProps } from '@solar-icons/react';
+import { InfoCircle, Layers, Route } from '@solar-icons/react';
+import type { ComponentType } from 'react';
 
-import { TabsList, TabsTrigger } from "@/components/ui/tabs"
-import type { ProductionJobDetailTab } from "@/features/production-jobs/schemas/production-job-detail-search.schema"
+import { TabsList, TabsTrigger } from '@/components/ui/tabs';
+import type { ProductionJobDetailTab } from '@/features/production-jobs/schemas/production-job-detail-search.schema';
 
 type ProductionJobDetailTabItem = {
-  value: ProductionJobDetailTab
-  label: string
-  icon: ComponentType<IconProps>
-}
+  value: ProductionJobDetailTab;
+  label: string;
+  icon: ComponentType<IconProps>;
+};
 
 const productionJobDetailTabItems: ProductionJobDetailTabItem[] = [
-  { value: "info", label: "Thông tin chung", icon: InfoCircle },
-  { value: "bom", label: "BOM", icon: Layers },
-  { value: "operations", label: "Công đoạn sản xuất", icon: Route },
-]
+  { value: 'info', label: 'Thông tin chung', icon: InfoCircle },
+  { value: 'bom', label: 'BOM', icon: Layers },
+  { value: 'operations', label: 'Công đoạn sản xuất', icon: Route },
+];
 
 // Only the triggers — the panels live in the page, same split as ProductDetailTabs.tsx. No
 // locked tabs here: every tab has at least placeholder content already (see the page). Only 3
@@ -42,5 +42,5 @@ export function ProductionJobDetailTabs() {
         ))}
       </TabsList>
     </div>
-  )
+  );
 }

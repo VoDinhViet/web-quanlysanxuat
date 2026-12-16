@@ -1,16 +1,16 @@
-import { createServerFn } from "@tanstack/react-start"
-import { z } from "zod"
+import { createServerFn } from '@tanstack/react-start';
+import { z } from 'zod';
 
-import { http, logHttpError } from "@/lib/http"
-import type { ItemRef } from "@/lib/types/item.type"
-import { optional } from "@/lib/zod-transforms"
+import { http, logHttpError } from '@/lib/http';
+import type { ItemRef } from '@/lib/types/item.type';
+import { optional } from '@/lib/zod-transforms';
 
 // `type` also accepts "SUPPLY" here (unlike ItemType, which is FG-only) — dùng bởi các picker
 // FG/SUPPLY khác nhau (đơn hàng, phiếu nhập kho), không phải BOM.
 const getItemOptionsSchema = z.object({
   q: optional(z.string().trim()),
-  type: z.enum(["FG", "SUPPLY"]).optional(),
-})
+  type: z.enum(['FG', 'SUPPLY']).optional(),
+});
 
 // Purpose-built dropdown endpoint (GET /api/items/options), distinct from
 // getItems (GET /api/items): the backend always filters ACTIVE, caps at
@@ -21,18 +21,18 @@ const getItemOptionsSchema = z.object({
 // Like the other option lists behind a filter control, a failed fetch
 // degrades to an empty option list instead of taking down the whole page —
 // this dropdown is non-core and callers may lack `items:read`.
-export const getItemOptions = createServerFn({ method: "GET" })
+export const getItemOptions = createServerFn({ method: 'GET' })
   .validator(getItemOptionsSchema)
   .handler(async ({ data }): Promise<ItemRef[]> => {
     try {
-      const response = await http.get<ItemRef[]>("/api/items/options", {
+      const response = await http.get<ItemRef[]>('/api/items/options', {
         params: { q: data.q, type: data.type },
-      })
+      });
 
-      return response.data
+      return response.data;
     } catch (error) {
-      logHttpError(error, "getItemOptions")
+      logHttpError(error, 'getItemOptions');
 
-      return []
+      return [];
     }
-  })
+  });

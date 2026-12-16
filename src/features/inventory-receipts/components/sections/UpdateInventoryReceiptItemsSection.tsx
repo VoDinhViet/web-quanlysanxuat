@@ -1,8 +1,8 @@
-import { withForm } from "@/hooks/use-app-form"
-import { UpdateInventoryReceiptManualItemsSection } from "@/features/inventory-receipts/components/sections/UpdateInventoryReceiptManualItemsSection"
-import { UpdateInventoryReceiptPurchaseOrderItemsSection } from "@/features/inventory-receipts/components/sections/UpdateInventoryReceiptPurchaseOrderItemsSection"
-import { updateInventoryReceiptFormDefaultValues } from "@/features/inventory-receipts/schemas/update-inventory-receipt.schema"
-import type { InventoryReceiptPurchaseOrderRef } from "@/lib/types/inventory-receipt.type"
+import { UpdateInventoryReceiptManualItemsSection } from '@/features/inventory-receipts/components/sections/UpdateInventoryReceiptManualItemsSection';
+import { UpdateInventoryReceiptPurchaseOrderItemsSection } from '@/features/inventory-receipts/components/sections/UpdateInventoryReceiptPurchaseOrderItemsSection';
+import { updateInventoryReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/update-inventory-receipt.schema';
+import { withForm } from '@/hooks/use-app-form';
+import type { InventoryReceiptPurchaseOrderRef } from '@/lib/types/inventory-receipt.type';
 
 // Bản update của InventoryReceiptItemsSection.tsx (dispatcher theo phiếu có/không có PO).
 export const UpdateInventoryReceiptItemsSection = withForm({
@@ -23,6 +23,6 @@ export const UpdateInventoryReceiptItemsSection = withForm({
         form={form}
         disabled={disabled}
       />
-    )
+    );
   },
-})
+});

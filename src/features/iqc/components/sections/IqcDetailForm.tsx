@@ -1,23 +1,23 @@
-import { useField } from "@tanstack/react-form"
-import { ClipboardList, Documents } from "@solar-icons/react"
+import { ClipboardList, Documents } from '@solar-icons/react';
+import { useField } from '@tanstack/react-form';
 
-import { Surface } from "@/components/shared/layouts/Surface"
-import { IqcDetailHeader } from "@/features/iqc/components/layouts/IqcDetailHeader"
-import { IqcDispositionCard } from "@/features/iqc/components/composites/IqcDispositionCard"
-import { IqcEvidenceCard } from "@/features/iqc/components/composites/IqcEvidenceCard"
-import { IqcGeneralInfoCard } from "@/features/iqc/components/composites/IqcGeneralInfoCard"
-import { IqcProcessFlowCard } from "@/features/iqc/components/composites/IqcProcessFlowCard"
-import { IqcResultCard } from "@/features/iqc/components/composites/IqcResultCard"
-import { IqcRulesCard } from "@/features/iqc/components/composites/IqcRulesCard"
-import { IqcStatusLegend } from "@/features/iqc/components/composites/IqcStatusLegend"
-import { useIqcDetailForm } from "@/features/iqc/hooks/use-iqc-detail-form"
-import { UploadType } from "@/lib/types/file.type"
-import { IqcResult, IqcStatus } from "@/lib/types/iqc.type"
-import type { IqcDetail } from "@/lib/types/iqc.type"
+import { Surface } from '@/components/shared/layouts/Surface';
+import { IqcDispositionCard } from '@/features/iqc/components/composites/IqcDispositionCard';
+import { IqcEvidenceCard } from '@/features/iqc/components/composites/IqcEvidenceCard';
+import { IqcGeneralInfoCard } from '@/features/iqc/components/composites/IqcGeneralInfoCard';
+import { IqcProcessFlowCard } from '@/features/iqc/components/composites/IqcProcessFlowCard';
+import { IqcResultCard } from '@/features/iqc/components/composites/IqcResultCard';
+import { IqcRulesCard } from '@/features/iqc/components/composites/IqcRulesCard';
+import { IqcStatusLegend } from '@/features/iqc/components/composites/IqcStatusLegend';
+import { IqcDetailHeader } from '@/features/iqc/components/layouts/IqcDetailHeader';
+import { useIqcDetailForm } from '@/features/iqc/hooks/use-iqc-detail-form';
+import { UploadType } from '@/lib/types/file.type';
+import type { IqcDetail } from '@/lib/types/iqc.type';
+import { IqcResult, IqcStatus } from '@/lib/types/iqc.type';
 
 type IqcDetailFormProps = {
-  iqc: IqcDetail
-}
+  iqc: IqcDetail;
+};
 
 // One <form> for the whole detail page — "Lưu" (IqcDetailActions, inside IqcDetailHeader) is a
 // plain `type="submit"` button, no separate per-card mutations like the old confirm/resolve
@@ -26,19 +26,19 @@ type IqcDetailFormProps = {
 // cards. Locked (`isLocked`) once `status` reaches IN_PROGRESS — every field disables, and
 // IqcDetailActions hides the Lưu button entirely (see confirm's E159).
 export function IqcDetailForm({ iqc }: IqcDetailFormProps) {
-  const { form, mutation } = useIqcDetailForm(iqc)
-  const result = useField({ form, name: "result" }).state.value
+  const { form, mutation } = useIqcDetailForm(iqc);
+  const result = useField({ form, name: 'result' }).state.value;
   const isLocked =
-    iqc.status === IqcStatus.IN_PROGRESS || iqc.status === IqcStatus.CANCELLED
-  const disabled = isLocked || mutation.isPending
+    iqc.status === IqcStatus.IN_PROGRESS || iqc.status === IqcStatus.CANCELLED;
+  const disabled = isLocked || mutation.isPending;
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-4"
@@ -89,5 +89,5 @@ export function IqcDetailForm({ iqc }: IqcDetailFormProps) {
         </div>
       </div>
     </form>
-  )
+  );
 }

@@ -1,5 +1,5 @@
-import { Fragment, useMemo } from "react"
-import { flexRender, useTable } from "@tanstack/react-table"
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Fragment, useMemo } from 'react';
 
 import {
   Table,
@@ -8,23 +8,23 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { permissionCodes } from "@/features/roles/constants/permission-matrix"
-import type { PermissionBlock } from "@/features/roles/constants/permission-matrix"
-import { PermissionGrantCheckbox } from "@/features/roles/components/primitives/PermissionGrantCheckbox"
+} from '@/components/ui/table';
 import {
   rolePermissionsColumns,
   rolePermissionsTableFeatures,
-} from "@/features/roles/components/composites/RolePermissionsTableColumns"
-import type { PermissionCode } from "@/lib/types/permission.type"
+} from '@/features/roles/components/composites/RolePermissionsTableColumns';
+import { PermissionGrantCheckbox } from '@/features/roles/components/primitives/PermissionGrantCheckbox';
+import type { PermissionBlock } from '@/features/roles/constants/permission-matrix';
+import { permissionCodes } from '@/features/roles/constants/permission-matrix';
+import type { PermissionCode } from '@/lib/types/permission.type';
 
 type RolePermissionsTableProps = {
-  blocks: PermissionBlock[]
-  selected: Set<PermissionCode>
-  disabled?: boolean
-  filterQuery: string
-  onToggleCodes: (codes: PermissionCode[], checked: boolean) => void
-}
+  blocks: PermissionBlock[];
+  selected: Set<PermissionCode>;
+  disabled?: boolean;
+  filterQuery: string;
+  onToggleCodes: (codes: PermissionCode[], checked: boolean) => void;
+};
 
 /** Renders through `useTable`/`flexRender` like every other list in the app — `data` is the
  *  flat list of visible feature rows, and `selected`/`disabled`/`onToggleCodes` travel via
@@ -43,15 +43,15 @@ export function RolePermissionsTable({
 }: RolePermissionsTableProps) {
   const visibleFeatures = useMemo(
     () => blocks.flatMap((block) => block.features),
-    [blocks]
-  )
+    [blocks],
+  );
 
   const table = useTable({
     data: visibleFeatures,
     columns: rolePermissionsColumns,
     features: rolePermissionsTableFeatures,
     meta: { selected, disabled, onToggleCodes },
-  })
+  });
 
   if (blocks.length === 0) {
     return (
@@ -59,12 +59,12 @@ export function RolePermissionsTable({
         Không tìm thấy phân hệ nào phù hợp với từ khóa &quot;{filterQuery}
         &quot;.
       </div>
-    )
+    );
   }
 
   const rowByFeatureKey = new Map(
-    table.getRowModel().rows.map((row) => [row.original.key, row])
-  )
+    table.getRowModel().rows.map((row) => [row.original.key, row]),
+  );
 
   return (
     <Table
@@ -96,14 +96,14 @@ export function RolePermissionsTable({
 
       <TableBody>
         {blocks.map((block) => {
-          const blockCodes = permissionCodes(block.features)
+          const blockCodes = permissionCodes(block.features);
           const blockCheckedCount = blockCodes.filter((code) =>
-            selected.has(code)
-          ).length
+            selected.has(code),
+          ).length;
           const blockChecked =
-            blockCodes.length > 0 && blockCheckedCount === blockCodes.length
-          const blockIndeterminate = blockCheckedCount > 0 && !blockChecked
-          const BlockIcon = block.icon
+            blockCodes.length > 0 && blockCheckedCount === blockCodes.length;
+          const blockIndeterminate = blockCheckedCount > 0 && !blockChecked;
+          const BlockIcon = block.icon;
 
           return (
             <Fragment key={block.key}>
@@ -135,8 +135,8 @@ export function RolePermissionsTable({
               </TableRow>
 
               {block.features.map((feature) => {
-                const row = rowByFeatureKey.get(feature.key)
-                if (!row) return null
+                const row = rowByFeatureKey.get(feature.key);
+                if (!row) return null;
 
                 return (
                   <TableRow key={row.id} className="bg-card hover:bg-muted/20">
@@ -147,17 +147,17 @@ export function RolePermissionsTable({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
                   </TableRow>
-                )
+                );
               })}
             </Fragment>
-          )
+          );
         })}
       </TableBody>
     </Table>
-  )
+  );
 }

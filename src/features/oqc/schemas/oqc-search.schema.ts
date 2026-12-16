@@ -1,7 +1,7 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { IqcResult } from "@/lib/types/iqc.type"
-import { OqcDisposition, OqcStatus } from "@/lib/types/oqc.type"
+import { IqcResult } from '@/lib/types/iqc.type';
+import { OqcDisposition, OqcStatus } from '@/lib/types/oqc.type';
 
 // Mirrors the backend's GetOqcsReqDto (GET /api/oqc). Every optional field carries
 // `.catch(undefined)` so a hand-mangled URL degrades gracefully instead of taking the route down.
@@ -22,6 +22,6 @@ export const oqcSearchSchema = z.object({
   disposition: z.enum(OqcDisposition).optional().catch(undefined),
   startDate: z.iso.date().optional().catch(undefined),
   endDate: z.iso.date().optional().catch(undefined),
-})
+});
 
-export type OqcSearchSchema = z.infer<typeof oqcSearchSchema>
+export type OqcSearchSchema = z.infer<typeof oqcSearchSchema>;

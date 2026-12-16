@@ -1,6 +1,3 @@
-import { useState } from "react"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
 import {
   AddSquare,
   ArrowRightUp,
@@ -11,11 +8,18 @@ import {
   Magnifier,
   Pen,
   TrashBinTrash,
-} from "@solar-icons/react"
-import { useDebounceValue } from "usehooks-ts"
-
-import { Button, LinkButton } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+} from '@solar-icons/react';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { useDebounceValue } from 'usehooks-ts';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { TableTextCellInput } from '@/components/shared/primitives/TableTextCellInput';
+import { Button, LinkButton } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import {
   Table,
   TableBody,
@@ -23,30 +27,25 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { NumericCellInput } from "@/components/shared/primitives/NumericCellInput"
-import { TableTextCellInput } from "@/components/shared/primitives/TableTextCellInput"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { CreateSupplyDialog } from "@/features/products/components/composites/CreateSupplyDialog"
-import { bomItemSuppliesQueryOptions } from "@/features/products/api/options"
-import type { UseProductBomResult } from "@/features/products/hooks/use-product-bom"
-import type { BomItem } from "@/lib/types/bom-item.type"
+} from '@/components/ui/table';
+import { bomItemSuppliesQueryOptions } from '@/features/products/api/options';
+import { CreateSupplyDialog } from '@/features/products/components/composites/CreateSupplyDialog';
+import type { UseProductBomResult } from '@/features/products/hooks/use-product-bom';
+import type { BomItem } from '@/lib/types/bom-item.type';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 // Bảng nhỏ trong trang, không có selector đổi cỡ trang (Pagination ẩn selector khi bỏ qua
 // `onPageSizeChange`) — cỡ trang cố định.
-const PAGE_SIZE = 10
+const PAGE_SIZE = 10;
 
 type BomItemSuppliesTableProps = {
-  productId: string
-  bomItem: BomItem
+  productId: string;
+  bomItem: BomItem;
   // true khi bomItem còn cấu trúc con (COMPONENT) bên dưới — vật tư thêm ở đây là vật tư ngoài
   // cấu trúc (`isOffStructure`), BE không cho gắn vật tư thường cạnh node COMPONENT (`E273`).
-  hasChildPart: boolean
-  bom: UseProductBomResult
-}
+  hasChildPart: boolean;
+  bom: UseProductBomResult;
+};
 
 // Vật tư con trực tiếp của một BomItem (COMPONENT) — bảng bên trong tab
 // "Vật tư" của BomItemDetailPage, tách hẳn khỏi cây cấu trúc chính (ProductBomTable
@@ -66,16 +65,16 @@ export function BomItemSuppliesTable({
   hasChildPart,
   bom,
 }: BomItemSuppliesTableProps) {
-  const [isCreateOpen, setIsCreateOpen] = useState(false)
-  const [editingSupplyId, setEditingSupplyId] = useState<string | null>(null)
+  const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [editingSupplyId, setEditingSupplyId] = useState<string | null>(null);
   const [draftQuantity, setDraftQuantity] = useState<number | undefined>(
-    undefined
-  )
-  const [draftNote, setDraftNote] = useState("")
-  const [q, setQ] = useState("")
-  const [debouncedQ] = useDebounceValue(q, 300)
-  const [page, setPage] = useState(1)
-  const columnCount = 6
+    undefined,
+  );
+  const [draftNote, setDraftNote] = useState('');
+  const [q, setQ] = useState('');
+  const [debouncedQ] = useDebounceValue(q, 300);
+  const [page, setPage] = useState(1);
+  const columnCount = 6;
 
   const query = useQuery({
     ...bomItemSuppliesQueryOptions(productId, bomItem.id, {
@@ -84,25 +83,25 @@ export function BomItemSuppliesTable({
       q: debouncedQ.trim() || undefined,
     }),
     placeholderData: keepPreviousData,
-  })
-  const supplies = query.data?.data ?? []
-  const pagination = query.data?.pagination
+  });
+  const supplies = query.data?.data ?? [];
+  const pagination = query.data?.pagination;
 
   function startEditing(
     supplyId: string,
     quantity: number,
-    note: string | null
+    note: string | null,
   ) {
-    setEditingSupplyId(supplyId)
-    setDraftQuantity(quantity)
-    setDraftNote(note ?? "")
+    setEditingSupplyId(supplyId);
+    setDraftQuantity(quantity);
+    setDraftNote(note ?? '');
   }
 
   function saveEditing(supplyId: string) {
-    if (draftQuantity === undefined || draftQuantity <= 0) return
+    if (draftQuantity === undefined || draftQuantity <= 0) return;
     bom.updateItem({ quantity: draftQuantity, note: draftNote }, supplyId, () =>
-      setEditingSupplyId(null)
-    )
+      setEditingSupplyId(null),
+    );
   }
 
   return (
@@ -114,8 +113,8 @@ export function BomItemSuppliesTable({
             placeholder="Tìm theo mã hoặc tên..."
             value={q}
             onChange={(event) => {
-              setQ(event.target.value)
-              setPage(1)
+              setQ(event.target.value);
+              setPage(1);
             }}
           />
           <Magnifier className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -153,14 +152,14 @@ export function BomItemSuppliesTable({
                     colSpan={columnCount}
                     title={
                       query.isPending
-                        ? "Đang tải..."
+                        ? 'Đang tải...'
                         : q
-                          ? "Không tìm thấy kết quả"
-                          : "Chưa có vật tư nào"
+                          ? 'Không tìm thấy kết quả'
+                          : 'Chưa có vật tư nào'
                     }
                     description={
                       !query.isPending && q
-                        ? "Thử một từ khoá khác hoặc kiểm tra lại chính tả."
+                        ? 'Thử một từ khoá khác hoặc kiểm tra lại chính tả.'
                         : undefined
                     }
                   />
@@ -168,7 +167,7 @@ export function BomItemSuppliesTable({
               </TableRow>
             ) : (
               supplies.map((supply, idx) => {
-                const isEditing = editingSupplyId === supply.id
+                const isEditing = editingSupplyId === supply.id;
 
                 return (
                   <TableRow key={supply.id} id={supply.id} className="h-14">
@@ -227,7 +226,7 @@ export function BomItemSuppliesTable({
                         />
                       ) : (
                         <span className="truncate text-xs text-muted-foreground">
-                          {supply.note || "—"}
+                          {supply.note || '—'}
                         </span>
                       )}
                     </TableCell>
@@ -284,7 +283,7 @@ export function BomItemSuppliesTable({
                                   startEditing(
                                     supply.id,
                                     supply.quantity,
-                                    supply.note
+                                    supply.note,
                                   )
                                 }
                               >
@@ -307,7 +306,7 @@ export function BomItemSuppliesTable({
                       </div>
                     </TableCell>
                   </TableRow>
-                )
+                );
               })
             )}
           </TableBody>
@@ -333,11 +332,11 @@ export function BomItemSuppliesTable({
               parentId: bomItem.id,
               isOffStructure: hasChildPart,
             })),
-            () => setIsCreateOpen(false)
+            () => setIsCreateOpen(false),
           )
         }
         isSaving={bom.isSaving}
       />
     </div>
-  )
+  );
 }

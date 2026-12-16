@@ -1,54 +1,54 @@
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Diskette } from "@solar-icons/react"
-import { Loader2 } from "lucide-react"
-import { toast } from "sonner"
+import { Diskette } from '@solar-icons/react';
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { useAppForm } from "@/hooks/use-app-form"
-import { createOperation } from "@/features/operations/api/server-functions/create-operation.api"
+} from '@/components/ui/dialog';
+import { createOperation } from '@/features/operations/api/server-functions/create-operation.api';
+import type { CreateOperationSchema } from '@/features/operations/schemas/create-operation.schema';
 import {
   createOperationFormDefaultValues,
   createOperationSchema,
-} from "@/features/operations/schemas/create-operation.schema"
-import type { CreateOperationSchema } from "@/features/operations/schemas/create-operation.schema"
+} from '@/features/operations/schemas/create-operation.schema';
+import { useAppForm } from '@/hooks/use-app-form';
 import {
   operationStatusLabels,
   operationTypeLabels,
-} from "@/lib/types/operation.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
+} from '@/lib/types/operation.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-const operationStatusOptions = buildOptionsFromLabels(operationStatusLabels)
-const operationTypeOptions = buildOptionsFromLabels(operationTypeLabels)
+const operationStatusOptions = buildOptionsFromLabels(operationStatusLabels);
+const operationTypeOptions = buildOptionsFromLabels(operationTypeLabels);
 
 type CreateOperationFormProps = {
-  onSuccess: () => void
-  onCancel: () => void
-}
+  onSuccess: () => void;
+  onCancel: () => void;
+};
 
 export function CreateOperationForm({
   onSuccess,
   onCancel,
 }: CreateOperationFormProps) {
-  const queryClient = useQueryClient()
-  const createOperationFn = useServerFn(createOperation)
+  const queryClient = useQueryClient();
+  const createOperationFn = useServerFn(createOperation);
 
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateOperationSchema) =>
       createOperationFn({ data: value }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["operations"] })
-      onSuccess()
+      await queryClient.invalidateQueries({ queryKey: ['operations'] });
+      onSuccess();
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: createOperationFormDefaultValues,
@@ -57,15 +57,15 @@ export function CreateOperationForm({
       onDynamic: createOperationSchema,
     },
     onSubmit: ({ value }) => create(value).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
@@ -171,5 +171,5 @@ export function CreateOperationForm({
         </form.Subscribe>
       </DialogFooter>
     </form>
-  )
+  );
 }

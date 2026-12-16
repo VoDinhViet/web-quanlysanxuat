@@ -1,24 +1,23 @@
-import { createServerFn } from "@tanstack/react-start"
-import axios from "axios"
-import { z } from "zod"
+import { createServerFn } from '@tanstack/react-start';
+import axios from 'axios';
+import { z } from 'zod';
+import type { ApiErrorResponse } from '@/lib/http';
+import { http, logHttpError } from '@/lib/http';
+import { ItemStatus } from '@/lib/types/item.type';
+import type { PaginatedResponse } from '@/lib/types/pagination.type';
+import type { Supply } from '@/lib/types/supply.type';
+import { optional } from '@/lib/zod-transforms';
 
-import { http, logHttpError } from "@/lib/http"
-import type { ApiErrorResponse } from "@/lib/http"
-import { ItemStatus } from "@/lib/types/item.type"
-import type { Supply } from "@/lib/types/supply.type"
-import type { PaginatedResponse } from "@/lib/types/pagination.type"
-import { optional } from "@/lib/zod-transforms"
-
-const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
+const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveGetSuppliesErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE
+    return GENERIC_ERROR_MESSAGE;
   }
 
   switch (error.response?.data.errorCode) {
     default:
-      return GENERIC_ERROR_MESSAGE
+      return GENERIC_ERROR_MESSAGE;
   }
 }
 
@@ -34,21 +33,21 @@ const getSuppliesSchema = z.object({
   itemCategoryId: z.string().trim().min(1).optional(),
   status: z.enum(ItemStatus).optional(),
   withOnHand: z.boolean().optional(),
-  order: z.enum(["ASC", "DESC"]).optional(),
-})
+  order: z.enum(['ASC', 'DESC']).optional(),
+});
 
-export const getSupplies = createServerFn({ method: "GET" })
+export const getSupplies = createServerFn({ method: 'GET' })
   .validator(getSuppliesSchema)
   .handler(async ({ data }): Promise<PaginatedResponse<Supply>> => {
     try {
-      const response = await http.get<PaginatedResponse<Supply>>("/api/items", {
-        params: { ...data, type: "SUPPLY" },
-      })
+      const response = await http.get<PaginatedResponse<Supply>>('/api/items', {
+        params: { ...data, type: 'SUPPLY' },
+      });
 
-      return response.data
+      return response.data;
     } catch (error) {
-      logHttpError(error, "getSupplies")
+      logHttpError(error, 'getSupplies');
 
-      throw new Error(resolveGetSuppliesErrorMessage(error))
+      throw new Error(resolveGetSuppliesErrorMessage(error));
     }
-  })
+  });

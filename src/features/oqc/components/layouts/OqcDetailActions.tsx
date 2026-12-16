@@ -1,18 +1,18 @@
-import { useNavigate } from "@tanstack/react-router"
-import { Diskette, TrashBinTrash } from "@solar-icons/react"
+import { Diskette, TrashBinTrash } from '@solar-icons/react';
+import { useNavigate } from '@tanstack/react-router';
 
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { Button } from "@/components/ui/button"
-import { DeleteOqcDialog } from "@/features/oqc/components/composites/DeleteOqcDialog"
-import type { OqcDetailFormApi } from "@/features/oqc/components/sections/OqcDetailForm"
-import { OqcStatus } from "@/lib/types/oqc.type"
-import type { OqcDetail } from "@/lib/types/oqc.type"
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
+import { DeleteOqcDialog } from '@/features/oqc/components/composites/DeleteOqcDialog';
+import type { OqcDetailFormApi } from '@/features/oqc/components/sections/OqcDetailForm';
+import type { OqcDetail } from '@/lib/types/oqc.type';
+import { OqcStatus } from '@/lib/types/oqc.type';
 
 type OqcDetailActionsProps = {
-  form: OqcDetailFormApi
-  oqc: OqcDetail
-  isPending: boolean
-}
+  form: OqcDetailFormApi;
+  oqc: OqcDetail;
+  isPending: boolean;
+};
 
 // "Lưu" (`type="submit"`, nằm trong <form> bọc cả trang ở OqcDetailForm.tsx) — ẩn hẳn khi
 // `isLocked` (status = COMPLETED, khoá vĩnh viễn — E177 nếu vẫn cố lưu). "Xoá phiếu" chỉ hiện khi
@@ -22,10 +22,10 @@ export function OqcDetailActions({
   oqc,
   isPending,
 }: OqcDetailActionsProps) {
-  const navigate = useNavigate({ from: "/manage/oqc/$oqcId" })
+  const navigate = useNavigate({ from: '/manage/oqc/$oqcId' });
 
-  const isLocked = oqc.status === OqcStatus.COMPLETED
-  const canDelete = oqc.status === OqcStatus.DRAFT
+  const isLocked = oqc.status === OqcStatus.COMPLETED;
+  const canDelete = oqc.status === OqcStatus.DRAFT;
 
   return (
     <div className="flex flex-col items-end gap-2">
@@ -35,7 +35,7 @@ export function OqcDetailActions({
             <DeleteOqcDialog
               oqc={oqc}
               onDeleted={() =>
-                navigate({ to: "/manage/oqc", search: { page: 1, limit: 10 } })
+                navigate({ to: '/manage/oqc', search: { page: 1, limit: 10 } })
               }
               trigger={
                 <Button
@@ -62,7 +62,7 @@ export function OqcDetailActions({
                   disabled={!canSubmit || isSubmitting || isPending}
                 >
                   <Diskette className="size-4" />
-                  {isSubmitting || isPending ? "Đang lưu..." : "Lưu"}
+                  {isSubmitting || isPending ? 'Đang lưu...' : 'Lưu'}
                 </Button>
               )}
             </form.Subscribe>
@@ -76,5 +76,5 @@ export function OqcDetailActions({
         </p>
       )}
     </div>
-  )
+  );
 }

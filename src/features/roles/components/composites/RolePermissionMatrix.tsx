@@ -1,36 +1,36 @@
-import { useMemo, useState } from "react"
-import { useQuery } from "@tanstack/react-query"
-import { RotateCw, ShieldAlert } from "lucide-react"
+import { useQuery } from '@tanstack/react-query';
+import { RotateCw, ShieldAlert } from 'lucide-react';
+import { useMemo, useState } from 'react';
 
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Button } from "@/components/ui/button"
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
 import {
   Empty,
   EmptyContent,
   EmptyDescription,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty"
-import { Skeleton } from "@/components/ui/skeleton"
-import { permissionCatalogueQueryOptions } from "@/features/roles/api/options"
-import { RolePermissionsFilter } from "@/features/roles/components/composites/RolePermissionsFilter"
-import { RolePermissionsTable } from "@/features/roles/components/composites/RolePermissionsTable"
+} from '@/components/ui/empty';
+import { Skeleton } from '@/components/ui/skeleton';
+import { permissionCatalogueQueryOptions } from '@/features/roles/api/options';
+import { RolePermissionsFilter } from '@/features/roles/components/composites/RolePermissionsFilter';
+import { RolePermissionsTable } from '@/features/roles/components/composites/RolePermissionsTable';
 import {
   buildPermissionBlocks,
-  permissionCodes,
   filterPermissionBlocks,
-} from "@/features/roles/constants/permission-matrix"
-import type { PermissionCode } from "@/lib/types/permission.type"
-import { cn } from "@/lib/utils"
+  permissionCodes,
+} from '@/features/roles/constants/permission-matrix';
+import type { PermissionCode } from '@/lib/types/permission.type';
+import { cn } from '@/lib/utils';
 
 type RolePermissionMatrixProps = {
-  value: PermissionCode[]
-  onChange: (value: PermissionCode[]) => void
-  disabled?: boolean
+  value: PermissionCode[];
+  onChange: (value: PermissionCode[]) => void;
+  disabled?: boolean;
   /** When set, the whole matrix renders locked with this reason shown as a banner — for a
    *  role the backend always rejects updates to (e.g. a system role). */
-  readOnlyReason?: string
-}
+  readOnlyReason?: string;
+};
 
 /** The role editor's permission matrix: one row per phân hệ (feature), grouped into sticky
  *  business-block sections, with 5 CRUD columns plus inline chips for anything else. Owns the
@@ -48,44 +48,44 @@ export function RolePermissionMatrix({
     isError,
     isFetching,
     refetch,
-  } = useQuery(permissionCatalogueQueryOptions())
-  const [query, setQuery] = useState("")
+  } = useQuery(permissionCatalogueQueryOptions());
+  const [query, setQuery] = useState('');
 
-  const selected = useMemo(() => new Set(value), [value])
+  const selected = useMemo(() => new Set(value), [value]);
   const blocks = useMemo(
     () => buildPermissionBlocks(catalogue ?? []),
-    [catalogue]
-  )
+    [catalogue],
+  );
   const visibleBlocks = useMemo(
     () => filterPermissionBlocks(blocks, query),
-    [blocks, query]
-  )
+    [blocks, query],
+  );
   const visibleFeatures = useMemo(
     () => visibleBlocks.flatMap((block) => block.features),
-    [visibleBlocks]
-  )
+    [visibleBlocks],
+  );
   const visibleCodes = useMemo(
     () => permissionCodes(visibleFeatures),
-    [visibleFeatures]
-  )
-  const canRevoke = visibleCodes.some((code) => selected.has(code))
+    [visibleFeatures],
+  );
+  const canRevoke = visibleCodes.some((code) => selected.has(code));
 
-  const isLocked = disabled || Boolean(readOnlyReason)
+  const isLocked = disabled || Boolean(readOnlyReason);
 
   function toggleCodes(codes: PermissionCode[], checked: boolean) {
-    const targetSet = new Set(codes)
+    const targetSet = new Set(codes);
     if (checked) {
-      onChange([...value, ...codes.filter((code) => !selected.has(code))])
-      return
+      onChange([...value, ...codes.filter((code) => !selected.has(code))]);
+      return;
     }
-    onChange(value.filter((code) => !targetSet.has(code)))
+    onChange(value.filter((code) => !targetSet.has(code)));
   }
 
   function handleGrantReadOnly() {
-    const inScopeCodes = new Set(visibleCodes)
-    const readCodes = permissionCodes(visibleFeatures, "read")
-    const keptCodes = value.filter((code) => !inScopeCodes.has(code))
-    onChange([...keptCodes, ...readCodes])
+    const inScopeCodes = new Set(visibleCodes);
+    const readCodes = permissionCodes(visibleFeatures, 'read');
+    const keptCodes = value.filter((code) => !inScopeCodes.has(code));
+    onChange([...keptCodes, ...readCodes]);
   }
 
   if (isPending) {
@@ -95,7 +95,7 @@ export function RolePermissionMatrix({
         <Skeleton className="h-10 w-full" />
         <Skeleton className="h-72 w-full" />
       </div>
-    )
+    );
   }
 
   if (isError || catalogue.length === 0) {
@@ -116,12 +116,12 @@ export function RolePermissionMatrix({
             onClick={() => void refetch()}
             disabled={isFetching}
           >
-            <RotateCw className={cn("size-4", isFetching && "animate-spin")} />
+            <RotateCw className={cn('size-4', isFetching && 'animate-spin')} />
             Tải lại
           </Button>
         </EmptyContent>
       </Empty>
-    )
+    );
   }
 
   return (
@@ -163,5 +163,5 @@ export function RolePermissionMatrix({
         onToggleCodes={toggleCodes}
       />
     </div>
-  )
+  );
 }

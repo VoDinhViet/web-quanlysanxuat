@@ -4,27 +4,27 @@ import {
   Eye,
   Magnifer,
   Restart,
-} from "@solar-icons/react"
+} from '@solar-icons/react';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@/components/ui/input-group"
+} from '@/components/ui/input-group';
 
 type RolePermissionsFilterProps = {
-  query: string
-  onQueryChange: (value: string) => void
-  disabled?: boolean
-  isFiltered: boolean
-  visibleFeatureCount: number
-  onGrantReadOnly: () => void
-  onGrantAll: () => void
-  onRevokeAll: () => void
-  canRevoke: boolean
-}
+  query: string;
+  onQueryChange: (value: string) => void;
+  disabled?: boolean;
+  isFiltered: boolean;
+  visibleFeatureCount: number;
+  onGrantReadOnly: () => void;
+  onGrantAll: () => void;
+  onRevokeAll: () => void;
+  canRevoke: boolean;
+};
 
 /** Search plus the 3 bulk-grant presets, scoped to whatever the search currently shows — a
  *  purely presentational filter bar, the scope logic itself lives in `RolePermissionMatrix`. */
@@ -39,7 +39,7 @@ export function RolePermissionsFilter({
   onRevokeAll,
   canRevoke,
 }: RolePermissionsFilterProps) {
-  const scopeSuffix = isFiltered ? ` (${visibleFeatureCount} phân hệ)` : ""
+  const scopeSuffix = isFiltered ? ` (${visibleFeatureCount} phân hệ)` : '';
 
   return (
     <div className="flex flex-col gap-3 border-b border-border bg-card px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
@@ -57,7 +57,7 @@ export function RolePermissionsFilter({
         {query && (
           <InputGroupAddon align="inline-end">
             <InputGroupButton
-              onClick={() => onQueryChange("")}
+              onClick={() => onQueryChange('')}
               aria-label="Xóa tìm kiếm"
             >
               <CloseCircle className="size-4" />
@@ -106,5 +106,5 @@ export function RolePermissionsFilter({
         </Button>
       </div>
     </div>
-  )
+  );
 }

@@ -1,29 +1,29 @@
-import { useMemo } from "react"
-import { Route } from "lucide-react"
-import { useQuery } from "@tanstack/react-query"
+import { useQuery } from '@tanstack/react-query';
+import { Route } from 'lucide-react';
+import { useMemo } from 'react';
 
-import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
-import { TableQueryLoading } from "@/components/shared/primitives/TableQueryLoading"
-import { ProductionJobOperationsLegend } from "@/features/production-jobs/components/composites/ProductionJobOperationsLegend"
-import { ProductionJobOperationsTable } from "@/features/production-jobs/components/composites/ProductionJobOperationsTable"
-import { ProductionJobPlanNotice } from "@/features/production-jobs/components/primitives/ProductionJobPlanNotice"
-import { productionJobOperationsQueryOptions } from "@/features/production-jobs/api/options"
-import { outsourceableOperationsQueryOptions } from "@/features/outsourcing-orders/api"
-import { ProductionJobStatus } from "@/lib/types/production-job.type"
-import type { OutsourceableOperation } from "@/lib/types/outsourcing-order.type"
+import { TableQueryError } from '@/components/shared/primitives/TableQueryError';
+import { TableQueryLoading } from '@/components/shared/primitives/TableQueryLoading';
+import { outsourceableOperationsQueryOptions } from '@/features/outsourcing-orders/api';
+import { productionJobOperationsQueryOptions } from '@/features/production-jobs/api/options';
+import { ProductionJobOperationsLegend } from '@/features/production-jobs/components/composites/ProductionJobOperationsLegend';
+import { ProductionJobOperationsTable } from '@/features/production-jobs/components/composites/ProductionJobOperationsTable';
+import { ProductionJobPlanNotice } from '@/features/production-jobs/components/primitives/ProductionJobPlanNotice';
+import type { OutsourceableOperation } from '@/lib/types/outsourcing-order.type';
+import { ProductionJobStatus } from '@/lib/types/production-job.type';
 
 // A rough row-count guess for the loading placeholder's height — the operations list isn't
 // paginated, so there's no `search.limit` to size it off (unlike the paginated "BOM" tab).
-const operationsRowEstimate = 5
+const operationsRowEstimate = 5;
 
 // Trần cứng cho danh sách công đoạn OUTSOURCE của 1 Job — BE `PageOptionsDto` không có max, nhưng
 // số công đoạn gia công ngoài của một Job thực tế xa dưới mức này.
-const outsourceableOperationsLimit = 200
+const outsourceableOperationsLimit = 200;
 
 type ProductionJobOperationsTabProps = {
-  productionJobId: string
-  status: ProductionJobStatus
-}
+  productionJobId: string;
+  status: ProductionJobStatus;
+};
 
 // Reads GET /production-jobs/:jobId/operations directly (client-driven, tab-gated) — the backend
 // already groups by BOM item, one array element per BOM item with its own `operations[]`, so
@@ -36,12 +36,12 @@ export function ProductionJobOperationsTab({
   productionJobId,
   status,
 }: ProductionJobOperationsTabProps) {
-  const isPending = status === ProductionJobStatus.PENDING
+  const isPending = status === ProductionJobStatus.PENDING;
   const operationsQuery = useQuery(
-    productionJobOperationsQueryOptions(productionJobId)
-  )
-  const isInProgress = status === ProductionJobStatus.IN_PROGRESS
-  const groups = operationsQuery.data ?? []
+    productionJobOperationsQueryOptions(productionJobId),
+  );
+  const isInProgress = status === ProductionJobStatus.IN_PROGRESS;
+  const groups = operationsQuery.data ?? [];
 
   // SL đã gửi/còn được phép gửi gia công ngoài không có trên GET .../operations (Production không
   // ghi/biết gì về OS-OUT, docs/domains/production.md) — ghép từ route popup OS-OUT đã có sẵn 2
@@ -53,17 +53,17 @@ export function ProductionJobOperationsTab({
       limit: outsourceableOperationsLimit,
     }),
     enabled: isInProgress,
-  })
+  });
   const outsourceableByOperationId = useMemo(
     () =>
       new Map<string, OutsourceableOperation>(
         (outsourceableQuery.data?.data ?? []).map((row) => [
           row.productionJobOperationId,
           row,
-        ])
+        ]),
       ),
-    [outsourceableQuery.data]
-  )
+    [outsourceableQuery.data],
+  );
 
   return (
     <div className="min-w-0">
@@ -99,5 +99,5 @@ export function ProductionJobOperationsTab({
         </div>
       )}
     </div>
-  )
+  );
 }

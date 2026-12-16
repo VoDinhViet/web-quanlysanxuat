@@ -1,22 +1,23 @@
-import { useCallback, useMemo, useState } from "react"
-import { useField } from "@tanstack/react-form"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { Search } from "lucide-react"
-import { toast } from "sonner"
-import { useDebounceValue } from "usehooks-ts"
-
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useField } from '@tanstack/react-form';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Search } from 'lucide-react';
+import { useCallback, useMemo, useState } from 'react';
+import { toast } from 'sonner';
+import { useDebounceValue } from 'usehooks-ts';
+import type { PageSize } from '@/components/shared/composites/Pagination';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Pagination } from "@/components/shared/composites/Pagination"
+} from '@/components/ui/select';
 import {
   Table,
   TableBody,
@@ -24,18 +25,16 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Label } from "@/components/ui/label"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { useGetOperationOptions } from "@/features/operations/api"
-import { pendingOrderItemsQueryOptions } from "@/features/outsourcing-receipts/api/options"
-import { buildCreateOutsourcingReceiptPickerColumns } from "@/features/outsourcing-receipts/components/composites/CreateOutsourcingReceiptPickerColumns"
-import { createOutsourcingReceiptFormDefaultValues } from "@/features/outsourcing-receipts/schemas/create-outsourcing-receipt.schema"
-import { withForm } from "@/hooks/use-app-form"
-import { cn } from "@/lib/utils"
-import type { CreateOutsourcingReceiptItemValue } from "@/features/outsourcing-receipts/schemas/create-outsourcing-receipt.schema"
-import type { PendingOrderItem } from "@/lib/types/outsourcing-receipt.type"
-import type { PageSize } from "@/components/shared/composites/Pagination"
+} from '@/components/ui/table';
+import { useGetOperationOptions } from '@/features/operations/api';
+import { pendingOrderItemsQueryOptions } from '@/features/outsourcing-receipts/api/options';
+import { buildCreateOutsourcingReceiptPickerColumns } from '@/features/outsourcing-receipts/components/composites/CreateOutsourcingReceiptPickerColumns';
+import type { CreateOutsourcingReceiptItemValue } from '@/features/outsourcing-receipts/schemas/create-outsourcing-receipt.schema';
+import { createOutsourcingReceiptFormDefaultValues } from '@/features/outsourcing-receipts/schemas/create-outsourcing-receipt.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
+import type { PendingOrderItem } from '@/lib/types/outsourcing-receipt.type';
+import { cn } from '@/lib/utils';
 
 // SL nhận mặc định bằng SL còn lại (SL đã gửi trừ SL đã nhận qua các OS-IN POSTED trước), không
 // phải toàn bộ SL đã gửi — dòng nhận một phần rồi thì phần còn lại mới là gợi ý đúng, người dùng
@@ -43,9 +42,9 @@ import type { PageSize } from "@/components/shared/composites/Pagination"
 // trống, BE không có field gợi ý ghi chú per-dòng. Cùng idiom buildPickedOutsourcingOrderItem
 // trong CreateOutsourcingOrderPickerSection.tsx.
 function buildPickedOutsourcingReceiptItem(
-  row: PendingOrderItem
+  row: PendingOrderItem,
 ): CreateOutsourcingReceiptItemValue {
-  const remainingQuantity = row.quantity - row.receivedQuantity
+  const remainingQuantity = row.quantity - row.receivedQuantity;
 
   return {
     outsourcingOrderItemId: row.id,
@@ -58,7 +57,7 @@ function buildPickedOutsourcingReceiptItem(
     itemCode: row.itemCode,
     itemName: row.itemName,
     image: row.image,
-    unitName: row.unit?.name ?? "—",
+    unitName: row.unit?.name ?? '—',
     operationCode: row.operationCode,
     operationName: row.operationName,
     sentQuantity: row.quantity,
@@ -67,8 +66,8 @@ function buildPickedOutsourcingReceiptItem(
     quantity: remainingQuantity,
     weight: row.weight ?? undefined,
     area: row.area ?? undefined,
-    note: "",
-  }
+    note: '',
+  };
 }
 
 // Bước ① của wizard "Nhập hàng gia công về" (OS-IN) — tích các dòng OS-OUT cần nhận (GET
@@ -81,20 +80,20 @@ export const CreateOutsourcingReceiptPickerSection = withForm({
   defaultValues: createOutsourcingReceiptFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    const [page, setPage] = useState(1)
-    const [pageSize, setPageSize] = useState<PageSize>(10)
-    const [q, setQ] = useState("")
-    const [debouncedQ] = useDebounceValue(q, 300)
-    const [operationId, setOperationId] = useState<string | undefined>()
+    const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState<PageSize>(10);
+    const [q, setQ] = useState('');
+    const [debouncedQ] = useDebounceValue(q, 300);
+    const [operationId, setOperationId] = useState<string | undefined>();
 
-    const supplierIdField = useField({ form, name: "supplierId" })
+    const supplierIdField = useField({ form, name: 'supplierId' });
     // `useField`, không phải `form.Field`'s render-prop — useReactTable/useMemo bên dưới là hook
     // thật, cùng lý do CreateOutsourcingOrderPickerSection.tsx.
-    const itemsField = useField({ form, name: "items" })
-    const items = itemsField.state.value
-    const lockedSupplierId = items.length > 0 ? items[0].supplierId : undefined
+    const itemsField = useField({ form, name: 'items' });
+    const items = itemsField.state.value;
+    const lockedSupplierId = items.length > 0 ? items[0].supplierId : undefined;
 
-    const { options: operationOptions } = useGetOperationOptions()
+    const { options: operationOptions } = useGetOperationOptions();
 
     const query = useQuery({
       ...pendingOrderItemsQueryOptions({
@@ -104,89 +103,89 @@ export const CreateOutsourcingReceiptPickerSection = withForm({
         operationId,
       }),
       placeholderData: keepPreviousData,
-    })
+    });
 
-    const rows = useMemo(() => query.data?.data ?? [], [query.data])
-    const pagination = query.data?.pagination
+    const rows = useMemo(() => query.data?.data ?? [], [query.data]);
+    const pagination = query.data?.pagination;
     const pickedIds = useMemo(
       () => new Set(items.map((item) => item.outsourcingOrderItemId)),
-      [items]
-    )
+      [items],
+    );
     // Dòng đã nhận đủ (SL đã gửi − SL đã nhận <= 0) không tính vào "chọn tất cả trang này" —
     // checkbox của chính dòng đó cũng bị khoá ở cột select (PickerColumns.tsx).
     const pickableRows = useMemo(
       () => rows.filter((row) => row.quantity - row.receivedQuantity > 0),
-      [rows]
-    )
+      [rows],
+    );
 
     const toggleRow = useCallback(
       (row: PendingOrderItem) => {
         const index = items.findIndex(
-          (item) => item.outsourcingOrderItemId === row.id
-        )
+          (item) => item.outsourcingOrderItemId === row.id,
+        );
         if (index >= 0) {
-          itemsField.removeValue(index)
+          itemsField.removeValue(index);
           if (items.length === 1) {
-            supplierIdField.handleChange("")
+            supplierIdField.handleChange('');
           }
-          return
+          return;
         }
 
         if (row.quantity - row.receivedQuantity <= 0) {
-          toast.error("Dòng này đã nhận đủ số lượng đã gửi.")
-          return
+          toast.error('Dòng này đã nhận đủ số lượng đã gửi.');
+          return;
         }
 
         if (items.length > 0 && items[0].supplierId !== row.supplier.id) {
           toast.error(
-            "Chỉ có thể chọn các dòng cùng một nhà cung cấp trong 1 phiếu."
-          )
-          return
+            'Chỉ có thể chọn các dòng cùng một nhà cung cấp trong 1 phiếu.',
+          );
+          return;
         }
 
-        itemsField.pushValue(buildPickedOutsourcingReceiptItem(row))
+        itemsField.pushValue(buildPickedOutsourcingReceiptItem(row));
         if (items.length === 0) {
-          supplierIdField.handleChange(row.supplier.id)
+          supplierIdField.handleChange(row.supplier.id);
         }
       },
-      [items, itemsField, supplierIdField]
-    )
+      [items, itemsField, supplierIdField],
+    );
 
     const toggleAll = useCallback(
       (checked: boolean) => {
-        const pageIds = new Set(pickableRows.map((row) => row.id))
+        const pageIds = new Set(pickableRows.map((row) => row.id));
 
         if (checked) {
-          const toAdd = pickableRows.filter((row) => !pickedIds.has(row.id))
+          const toAdd = pickableRows.filter((row) => !pickedIds.has(row.id));
           const distinctSupplierIds = new Set(
-            toAdd.map((row) => row.supplier.id)
-          )
+            toAdd.map((row) => row.supplier.id),
+          );
           const hasMismatch =
             distinctSupplierIds.size > 1 ||
             (lockedSupplierId !== undefined &&
-              toAdd.some((row) => row.supplier.id !== lockedSupplierId))
+              toAdd.some((row) => row.supplier.id !== lockedSupplierId));
 
           if (hasMismatch) {
             toast.error(
-              "Các dòng trên trang này thuộc nhiều nhà cung cấp — hãy tìm kiếm để thu hẹp trước khi chọn tất cả."
-            )
-            return
+              'Các dòng trên trang này thuộc nhiều nhà cung cấp — hãy tìm kiếm để thu hẹp trước khi chọn tất cả.',
+            );
+            return;
           }
 
           itemsField.setValue([
             ...items,
             ...toAdd.map(buildPickedOutsourcingReceiptItem),
-          ])
+          ]);
           if (items.length === 0 && toAdd.length > 0) {
-            supplierIdField.handleChange(toAdd[0].supplier.id)
+            supplierIdField.handleChange(toAdd[0].supplier.id);
           }
         } else {
           const remaining = items.filter(
-            (item) => !pageIds.has(item.outsourcingOrderItemId)
-          )
-          itemsField.setValue(remaining)
+            (item) => !pageIds.has(item.outsourcingOrderItemId),
+          );
+          itemsField.setValue(remaining);
           if (remaining.length === 0) {
-            supplierIdField.handleChange("")
+            supplierIdField.handleChange('');
           }
         }
       },
@@ -197,12 +196,12 @@ export const CreateOutsourcingReceiptPickerSection = withForm({
         itemsField,
         supplierIdField,
         lockedSupplierId,
-      ]
-    )
+      ],
+    );
 
     const allChecked =
       pickableRows.length > 0 &&
-      pickableRows.every((row) => pickedIds.has(row.id))
+      pickableRows.every((row) => pickedIds.has(row.id));
 
     const columns = useMemo(
       () =>
@@ -214,14 +213,14 @@ export const CreateOutsourcingReceiptPickerSection = withForm({
           onToggleRow: toggleRow,
           onToggleAll: toggleAll,
         }),
-      [pickedIds, disabled, allChecked, lockedSupplierId, toggleRow, toggleAll]
-    )
+      [pickedIds, disabled, allChecked, lockedSupplierId, toggleRow, toggleAll],
+    );
 
     const table = useTable({
       data: rows,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -263,8 +262,8 @@ export const CreateOutsourcingReceiptPickerSection = withForm({
                 value={q}
                 disabled={disabled}
                 onChange={(event) => {
-                  setQ(event.target.value)
-                  setPage(1)
+                  setQ(event.target.value);
+                  setPage(1);
                 }}
               />
               <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -280,14 +279,14 @@ export const CreateOutsourcingReceiptPickerSection = withForm({
             </Label>
             <Select
               items={[
-                { value: "all", label: "Tất cả công đoạn" },
+                { value: 'all', label: 'Tất cả công đoạn' },
                 ...operationOptions,
               ]}
-              value={operationId ?? "all"}
+              value={operationId ?? 'all'}
               onValueChange={(value) => {
-                if (value === null) return
-                setOperationId(value === "all" ? undefined : value)
-                setPage(1)
+                if (value === null) return;
+                setOperationId(value === 'all' ? undefined : value);
+                setPage(1);
               }}
               disabled={disabled}
             >
@@ -321,7 +320,7 @@ export const CreateOutsourcingReceiptPickerSection = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -329,7 +328,7 @@ export const CreateOutsourcingReceiptPickerSection = withForm({
             </TableHeader>
             <TableBody
               className={cn(
-                query.isFetching && "pointer-events-none opacity-50"
+                query.isFetching && 'pointer-events-none opacity-50',
               )}
             >
               {table.getRowModel().rows.length === 0 ? (
@@ -339,31 +338,31 @@ export const CreateOutsourcingReceiptPickerSection = withForm({
                       colSpan={columns.length}
                       title={
                         query.isPending
-                          ? "Đang tải..."
-                          : "Không tìm thấy dòng nào"
+                          ? 'Đang tải...'
+                          : 'Không tìm thấy dòng nào'
                       }
                     />
                   </TableCell>
                 </TableRow>
               ) : (
                 table.getRowModel().rows.map((row) => {
-                  const isPicked = pickedIds.has(row.original.id)
+                  const isPicked = pickedIds.has(row.original.id);
                   const isOtherSupplier =
                     lockedSupplierId !== undefined &&
-                    row.original.supplier.id !== lockedSupplierId
+                    row.original.supplier.id !== lockedSupplierId;
                   const isExhausted =
-                    row.original.quantity - row.original.receivedQuantity <= 0
-                  const isLocked = isOtherSupplier || isExhausted
+                    row.original.quantity - row.original.receivedQuantity <= 0;
+                  const isLocked = isOtherSupplier || isExhausted;
 
                   return (
                     <TableRow
                       key={row.id}
                       className={cn(
-                        "h-14 bg-card",
+                        'h-14 bg-card',
                         isLocked
-                          ? "opacity-60"
-                          : "cursor-pointer hover:bg-muted/25",
-                        isPicked && "bg-primary/5"
+                          ? 'opacity-60'
+                          : 'cursor-pointer hover:bg-muted/25',
+                        isPicked && 'bg-primary/5',
                       )}
                       onClick={() =>
                         !disabled && !isLocked && toggleRow(row.original)
@@ -374,19 +373,19 @@ export const CreateOutsourcingReceiptPickerSection = withForm({
                           key={cell.id}
                           className={cell.column.columnDef.meta?.cellClassName}
                           onClick={(event) =>
-                            (cell.column.id === "select" ||
-                              cell.column.id === "outsourcingOrderCode") &&
+                            (cell.column.id === 'select' ||
+                              cell.column.id === 'outsourcingOrderCode') &&
                             event.stopPropagation()
                           }
                         >
                           {flexRender(
                             cell.column.columnDef.cell,
-                            cell.getContext()
+                            cell.getContext(),
                           )}
                         </TableCell>
                       ))}
                     </TableRow>
-                  )
+                  );
                 })
               )}
             </TableBody>
@@ -400,8 +399,8 @@ export const CreateOutsourcingReceiptPickerSection = withForm({
             total={pagination.totalRecords}
             onPageChange={setPage}
             onPageSizeChange={(nextPageSize) => {
-              setPageSize(nextPageSize)
-              setPage(1)
+              setPageSize(nextPageSize);
+              setPage(1);
             }}
             disabled={disabled}
             className="mt-3"
@@ -416,8 +415,8 @@ export const CreateOutsourcingReceiptPickerSection = withForm({
               className="text-xs text-muted-foreground hover:text-destructive"
               disabled={disabled}
               onClick={() => {
-                itemsField.setValue([])
-                supplierIdField.handleChange("")
+                itemsField.setValue([]);
+                supplierIdField.handleChange('');
               }}
             >
               Bỏ chọn tất cả
@@ -425,6 +424,6 @@ export const CreateOutsourcingReceiptPickerSection = withForm({
           </div>
         )}
       </div>
-    )
+    );
   },
-})
+});

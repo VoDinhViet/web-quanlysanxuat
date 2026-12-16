@@ -1,3 +1,5 @@
+import { ItemImageCell } from '@/components/shared/primitives/ItemImageCell';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
   Table,
   TableBody,
@@ -5,15 +7,13 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { ItemImageCell } from "@/components/shared/primitives/ItemImageCell"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { createInventoryReceiptPurchaseFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema"
-import { withForm } from "@/hooks/use-app-form"
-import { cn } from "@/lib/utils"
-import type { PurchaseOrderDetail } from "@/lib/types/purchase-order.type"
+} from '@/components/ui/table';
+import { createInventoryReceiptPurchaseFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema';
+import { withForm } from '@/hooks/use-app-form';
+import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
+import { cn } from '@/lib/utils';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 // Bước ② — xem trước đọc-only các dòng của các PO đã chọn ở bước ① (việc seed `items` cho bước ③
 // được thực hiện ở cấp form cha trong CreateInventoryReceiptPurchaseForm.tsx, nơi cũng fetch các PO).
 export const CreateInventoryReceiptPurchasePreviewSection = withForm({
@@ -28,9 +28,9 @@ export const CreateInventoryReceiptPurchasePreviewSection = withForm({
       purchaseOrder.items.map((line) => ({
         line,
         purchaseOrderCode: purchaseOrder.code,
-      }))
-    )
-    const supplierName = purchaseOrders.at(0)?.supplier.name
+      })),
+    );
+    const supplierName = purchaseOrders.at(0)?.supplier.name;
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -43,8 +43,8 @@ export const CreateInventoryReceiptPurchasePreviewSection = withForm({
               <span className="font-mono font-medium text-primary">
                 {purchaseOrders
                   .map((purchaseOrder) => purchaseOrder.code)
-                  .join(", ")}
-              </span>{" "}
+                  .join(', ')}
+              </span>{' '}
               — {supplierName}
             </p>
           ) : (
@@ -98,16 +98,16 @@ export const CreateInventoryReceiptPurchasePreviewSection = withForm({
                       colSpan={10}
                       title={
                         isPoFetching
-                          ? "Đang tải dòng đơn đặt hàng NCC..."
-                          : "Đơn đặt hàng NCC không có dòng nào"
+                          ? 'Đang tải dòng đơn đặt hàng NCC...'
+                          : 'Đơn đặt hàng NCC không có dòng nào'
                       }
                     />
                   </TableCell>
                 </TableRow>
               ) : (
                 lines.map(({ line, purchaseOrderCode }, index) => {
-                  const received = line.receivedQuantity
-                  const remaining = Math.max(line.quantity - received, 0)
+                  const received = line.receivedQuantity;
+                  const remaining = Math.max(line.quantity - received, 0);
                   return (
                     <TableRow
                       key={line.id}
@@ -146,24 +146,24 @@ export const CreateInventoryReceiptPurchasePreviewSection = withForm({
                       </TableCell>
                       <TableCell
                         className={cn(
-                          "text-right font-medium tabular-nums",
+                          'text-right font-medium tabular-nums',
                           remaining === 0
-                            ? "font-normal text-muted-foreground"
-                            : "text-foreground"
+                            ? 'font-normal text-muted-foreground'
+                            : 'text-foreground',
                         )}
                       >
                         {remaining === 0
-                          ? "Đã nhận đủ"
+                          ? 'Đã nhận đủ'
                           : quantityFormatter.format(remaining)}
                       </TableCell>
                     </TableRow>
-                  )
+                  );
                 })
               )}
             </TableBody>
           </Table>
         </div>
       </div>
-    )
+    );
   },
-})
+});

@@ -1,25 +1,25 @@
-import { useSuspenseQuery } from "@tanstack/react-query"
-import { Eye, Gallery } from "@solar-icons/react"
-import type { ReactNode } from "react"
+import { Eye, Gallery } from '@solar-icons/react';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import type { ReactNode } from 'react';
 
-import { LinkButton } from "@/components/ui/button"
-import { itemQueryOptions } from "@/features/products/api"
-import { resolveFileUrl, resolveThumbnailUrl } from "@/lib/file-url"
-import type { OqcDetail } from "@/lib/types/oqc.type"
-import type { FileResource } from "@/lib/types/file.type"
+import { LinkButton } from '@/components/ui/button';
+import { itemQueryOptions } from '@/features/products/api';
+import { resolveFileUrl, resolveThumbnailUrl } from '@/lib/file-url';
+import type { FileResource } from '@/lib/types/file.type';
+import type { OqcDetail } from '@/lib/types/oqc.type';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type OqcFinishedGoodStripProps = {
-  oqc: OqcDetail
-}
+  oqc: OqcDetail;
+};
 
 // Dải thành phẩm nổi bật đầu §1 Lô kiểm tra — cùng khuôn IqcSupplyStrip.tsx. Nhãn/mã đọc từ
 // `oqc.bomItem` (snapshot BOM của Job, cùng nguồn cột bảng danh sách OQC) chứ không phải `item`
 // sống, để chi tiết và danh sách không bao giờ lệch tên; ảnh vẫn cần gọi `GET /api/items/:id`
 // (itemQueryOptions, prefetch phụ thuộc ở route loader — xem $oqcId.tsx).
 export function OqcFinishedGoodStrip({ oqc }: OqcFinishedGoodStripProps) {
-  const { data: item } = useSuspenseQuery(itemQueryOptions(oqc.item.id))
+  const { data: item } = useSuspenseQuery(itemQueryOptions(oqc.item.id));
 
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -53,7 +53,7 @@ export function OqcFinishedGoodStrip({ oqc }: OqcFinishedGoodStripProps) {
       <LinkButton
         to="/manage/products/$productId"
         params={{ productId: oqc.item.id }}
-        search={{ tab: "info" }}
+        search={{ tab: 'info' }}
         variant="ghost"
         size="icon"
         aria-label="Xem thành phẩm"
@@ -62,13 +62,13 @@ export function OqcFinishedGoodStrip({ oqc }: OqcFinishedGoodStripProps) {
         <Eye className="size-4" />
       </LinkButton>
     </div>
-  )
+  );
 }
 
 type InfoFieldProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 function InfoField({ label, value }: InfoFieldProps) {
   return (
@@ -78,13 +78,13 @@ function InfoField({ label, value }: InfoFieldProps) {
         {value}
       </dd>
     </div>
-  )
+  );
 }
 
 type ItemImagePreviewProps = {
-  image: FileResource | null
-  name: string
-}
+  image: FileResource | null;
+  name: string;
+};
 
 function ItemImagePreview({ image, name }: ItemImagePreviewProps) {
   if (!image) {
@@ -92,10 +92,10 @@ function ItemImagePreview({ image, name }: ItemImagePreviewProps) {
       <div className="flex size-14 shrink-0 items-center justify-center rounded-lg border border-dashed border-border bg-muted/30">
         <Gallery className="size-5 text-muted-foreground/40" />
       </div>
-    )
+    );
   }
 
-  const imageUrl = resolveFileUrl(image.url)
+  const imageUrl = resolveFileUrl(image.url);
 
   return (
     <a
@@ -110,5 +110,5 @@ function ItemImagePreview({ image, name }: ItemImagePreviewProps) {
         className="size-full object-cover"
       />
     </a>
-  )
+  );
 }

@@ -1,13 +1,13 @@
-import { useParams } from "@tanstack/react-router"
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
-import { Loader2, Save } from "lucide-react"
-import { toast } from "sonner"
-import type { ReactElement } from "react"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useParams } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { Loader2, Save } from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -16,17 +16,17 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { useAppForm } from "@/hooks/use-app-form"
-import { updatePurchaseRequestItem } from "@/features/purchase-requests/api/server-functions/update-purchase-request-item.api"
-import { updatePurchaseRequestItemNoteSchema } from "@/features/purchase-requests/schemas/update-purchase-request-item-note.schema"
+} from '@/components/ui/dialog';
+import { updatePurchaseRequestItem } from '@/features/purchase-requests/api/server-functions/update-purchase-request-item.api';
+import { updatePurchaseRequestItemNoteSchema } from '@/features/purchase-requests/schemas/update-purchase-request-item-note.schema';
+import { useAppForm } from '@/hooks/use-app-form';
 
 type PurchaseRequestItemNoteDialogProps = {
-  purchaseRequestItemId: string
-  itemName: string
-  note: string | null
-  trigger: ReactElement
-}
+  purchaseRequestItemId: string;
+  itemName: string;
+  note: string | null;
+  trigger: ReactElement;
+};
 
 export function PurchaseRequestItemNoteDialog({
   purchaseRequestItemId,
@@ -34,7 +34,7 @@ export function PurchaseRequestItemNoteDialog({
   note,
   trigger,
 }: PurchaseRequestItemNoteDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -50,15 +50,15 @@ export function PurchaseRequestItemNoteDialog({
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 type PurchaseRequestItemNoteDialogFormProps = {
-  purchaseRequestItemId: string
-  itemName: string
-  note: string | null
-  onClose: () => void
-}
+  purchaseRequestItemId: string;
+  itemName: string;
+  note: string | null;
+  onClose: () => void;
+};
 
 function PurchaseRequestItemNoteDialogForm({
   purchaseRequestItemId,
@@ -69,10 +69,10 @@ function PurchaseRequestItemNoteDialogForm({
   // `purchaseRequestId` is a route param, not per-row data — read it directly instead of
   // threading it down through Page → Section → columns factory → this cell's whole call chain.
   const { purchaseRequestId } = useParams({
-    from: "/(authed)/manage_/purchase-requests_/$purchaseRequestId",
-  })
-  const queryClient = useQueryClient()
-  const updateItemFn = useServerFn(updatePurchaseRequestItem)
+    from: '/(authed)/manage_/purchase-requests_/$purchaseRequestId',
+  });
+  const queryClient = useQueryClient();
+  const updateItemFn = useServerFn(updatePurchaseRequestItem);
 
   const { mutateAsync: save, isPending } = useMutation({
     mutationFn: (nextNote: string | null) =>
@@ -80,27 +80,27 @@ function PurchaseRequestItemNoteDialogForm({
         data: { purchaseRequestId, purchaseRequestItemId, note: nextNote },
       }),
     onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ["purchase-requests"] })
-      onClose()
+      void queryClient.invalidateQueries({ queryKey: ['purchase-requests'] });
+      onClose();
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
-    defaultValues: { note: note ?? "" },
+    defaultValues: { note: note ?? '' },
     validationLogic: revalidateLogic(),
     validators: { onDynamic: updatePurchaseRequestItemNoteSchema },
     onSubmit: ({ value }) =>
       save(value.note.length > 0 ? value.note : null).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
@@ -151,5 +151,5 @@ function PurchaseRequestItemNoteDialogForm({
         </form.Subscribe>
       </DialogFooter>
     </form>
-  )
+  );
 }

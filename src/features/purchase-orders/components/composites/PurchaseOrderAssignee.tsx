@@ -1,15 +1,15 @@
-import { useServerFn } from "@tanstack/react-start"
 import {
   keepPreviousData,
   useMutation,
   useQuery,
   useQueryClient,
-} from "@tanstack/react-query"
-import { useEffect, useMemo, useState } from "react"
-import { useDebounceValue } from "usehooks-ts"
-import { toast } from "sonner"
+} from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { useEffect, useMemo, useState } from 'react';
+import { toast } from 'sonner';
+import { useDebounceValue } from 'usehooks-ts';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Combobox,
   ComboboxContent,
@@ -17,35 +17,35 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from "@/components/ui/combobox"
-import { currentUserQueryOptions } from "@/features/auth/api"
-import { updatePurchaseOrder } from "@/features/purchase-orders/api/server-functions/update-purchase-order.api"
-import { usersQueryOptions } from "@/features/users/api"
-import type { PurchaseOrderUserRef } from "@/lib/types/purchase-order.type"
+} from '@/components/ui/combobox';
+import { currentUserQueryOptions } from '@/features/auth/api';
+import { updatePurchaseOrder } from '@/features/purchase-orders/api/server-functions/update-purchase-order.api';
+import { usersQueryOptions } from '@/features/users/api';
+import type { PurchaseOrderUserRef } from '@/lib/types/purchase-order.type';
 
 type UserOption = {
-  value: string
-  label: string
-}
+  value: string;
+  label: string;
+};
 
 type PurchaseOrderAssigneeProps = {
-  purchaseOrderId: string
-  assignedUser: PurchaseOrderUserRef | null
-  editable: boolean
-}
+  purchaseOrderId: string;
+  assignedUser: PurchaseOrderUserRef | null;
+  editable: boolean;
+};
 
 export function PurchaseOrderAssignee({
   purchaseOrderId,
   assignedUser,
   editable,
 }: PurchaseOrderAssigneeProps) {
-  const queryClient = useQueryClient()
-  const updatePurchaseOrderFn = useServerFn(updatePurchaseOrder)
-  const { data: profile } = useQuery(currentUserQueryOptions)
+  const queryClient = useQueryClient();
+  const updatePurchaseOrderFn = useServerFn(updatePurchaseOrder);
+  const { data: profile } = useQuery(currentUserQueryOptions);
 
-  const [page, setPage] = useState(1)
-  const [q, setQ] = useState("")
-  const [debouncedQ] = useDebounceValue(q, 300)
+  const [page, setPage] = useState(1);
+  const [q, setQ] = useState('');
+  const [debouncedQ] = useDebounceValue(q, 300);
 
   // Gọi trực tiếp API người dùng có phân trang (usersQueryOptions) thay vì useGetUserOptions
   const { data: usersData, isFetching } = useQuery({
@@ -53,60 +53,61 @@ export function PurchaseOrderAssignee({
       page,
       limit: 20,
       q: debouncedQ.trim() || undefined,
-      status: "WORKING",
+      status: 'WORKING',
     }),
     placeholderData: keepPreviousData,
-  })
+  });
 
-  const pagination = usersData?.pagination
+  const pagination = usersData?.pagination;
   const userOptions = useMemo<UserOption[]>(
     () =>
       (usersData?.data ?? []).map((u) => ({
         value: u.id,
         label: u.fullName,
       })),
-    [usersData?.data]
-  )
+    [usersData?.data],
+  );
 
   const defaultOption: UserOption | null = useMemo(() => {
     if (assignedUser) {
-      return { value: assignedUser.id, label: assignedUser.fullName }
+      return { value: assignedUser.id, label: assignedUser.fullName };
     }
     if (profile?.userId) {
       return {
         value: profile.userId,
         label: profile.fullName ?? profile.username,
-      }
+      };
     }
-    return null
-  }, [assignedUser, profile])
+    return null;
+  }, [assignedUser, profile]);
 
   // Người vừa chọn trong combobox, chỉ giữ tới khi server trả kết quả; undefined là dùng `defaultOption`.
   const [pickedAssignee, setPickedAssignee] = useState<
     UserOption | null | undefined
-  >(undefined)
-  const selected = pickedAssignee === undefined ? defaultOption : pickedAssignee
+  >(undefined);
+  const selected =
+    pickedAssignee === undefined ? defaultOption : pickedAssignee;
 
   const { mutate: save } = useMutation({
     mutationFn: (assignedUserId: string | null) =>
       updatePurchaseOrderFn({ data: { purchaseOrderId, assignedUserId } }),
     // Xoá người phụ trách thì giữ ô trống; trả về `defaultOption` sẽ hiện lại user đăng nhập dù server chưa lưu.
     onSuccess: async (_, assignedUserId) => {
-      await queryClient.invalidateQueries({ queryKey: ["purchase-orders"] })
-      if (assignedUserId !== null) setPickedAssignee(undefined)
+      await queryClient.invalidateQueries({ queryKey: ['purchase-orders'] });
+      if (assignedUserId !== null) setPickedAssignee(undefined);
     },
     onError: (error) => {
-      toast.error(error.message)
-      setPickedAssignee(undefined)
+      toast.error(error.message);
+      setPickedAssignee(undefined);
     },
-  })
+  });
 
   // Đơn mua chưa có người phụ trách: mặc định gán theo user đăng nhập
   useEffect(() => {
     if (editable && !assignedUser && profile?.userId) {
-      save(profile.userId)
+      save(profile.userId);
     }
-  }, [editable, assignedUser, profile?.userId, save])
+  }, [editable, assignedUser, profile?.userId, save]);
 
   if (!editable) {
     return (
@@ -118,16 +119,16 @@ export function PurchaseOrderAssignee({
           {assignedUser?.fullName ??
             profile?.fullName ??
             profile?.username ??
-            "—"}
+            '—'}
         </p>
       </div>
-    )
+    );
   }
 
   const items =
     selected && !userOptions.some((o) => o.value === selected.value)
       ? [selected, ...userOptions]
-      : userOptions
+      : userOptions;
 
   return (
     <div className="min-w-0 space-y-1">
@@ -141,15 +142,15 @@ export function PurchaseOrderAssignee({
         items={items}
         value={selected}
         onValueChange={(next) => {
-          setPickedAssignee(next)
-          save(next ? next.value : null)
+          setPickedAssignee(next);
+          save(next ? next.value : null);
         }}
         isItemEqualToValue={(itemValue, current) =>
           itemValue.value === current.value
         }
         onInputValueChange={(query) => {
-          setQ(query)
-          setPage(1)
+          setQ(query);
+          setPage(1);
         }}
       >
         <ComboboxInput
@@ -159,7 +160,7 @@ export function PurchaseOrderAssignee({
         />
         <ComboboxContent>
           <ComboboxEmpty>
-            {isFetching ? "Đang tìm..." : "Không tìm thấy nhân viên"}
+            {isFetching ? 'Đang tìm...' : 'Không tìm thấy nhân viên'}
           </ComboboxEmpty>
           <ComboboxList>
             {items.map((option) => (
@@ -176,8 +177,8 @@ export function PurchaseOrderAssignee({
                 size="xs"
                 disabled={page <= 1 || isFetching}
                 onClick={(e) => {
-                  e.preventDefault()
-                  setPage((p) => Math.max(1, p - 1))
+                  e.preventDefault();
+                  setPage((p) => Math.max(1, p - 1));
                 }}
               >
                 Trước
@@ -191,8 +192,8 @@ export function PurchaseOrderAssignee({
                 size="xs"
                 disabled={page >= pagination.totalPages || isFetching}
                 onClick={(e) => {
-                  e.preventDefault()
-                  setPage((p) => p + 1)
+                  e.preventDefault();
+                  setPage((p) => p + 1);
                 }}
               >
                 Sau
@@ -202,5 +203,5 @@ export function PurchaseOrderAssignee({
         </ComboboxContent>
       </Combobox>
     </div>
-  )
+  );
 }

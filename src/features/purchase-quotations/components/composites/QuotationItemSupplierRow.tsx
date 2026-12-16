@@ -1,39 +1,38 @@
-import { TrashBinTrash } from "@solar-icons/react"
+import { TrashBinTrash } from '@solar-icons/react';
 import {
   IconEdit,
   IconFileDescription,
   IconPaperclip,
-} from "@tabler/icons-react"
-import { format, isValid, parseISO } from "date-fns"
-
-import { Button } from "@/components/ui/button"
-import { TableCell, TableRow } from "@/components/ui/table"
-import { NumericCellInput } from "@/components/shared/primitives/NumericCellInput"
-import { QuotationTreeGuide } from "@/features/purchase-quotations/components/composites/QuotationTreeGuide"
-import { vnZone } from "@/lib/time"
-import { cn } from "@/lib/utils"
+} from '@tabler/icons-react';
+import { format, isValid, parseISO } from 'date-fns';
+import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
+import { Button } from '@/components/ui/button';
+import { TableCell, TableRow } from '@/components/ui/table';
+import { QuotationTreeGuide } from '@/features/purchase-quotations/components/composites/QuotationTreeGuide';
 import type {
   PickedQuotationItemValue,
   QuotationItemSupplierValue,
-} from "@/features/purchase-quotations/schemas/create-purchase-quotation.schema"
-import type { PurchaseQuotationLastPurchase } from "@/lib/types/purchase-quotation.type"
+} from '@/features/purchase-quotations/schemas/create-purchase-quotation.schema';
+import { vnZone } from '@/lib/time';
+import type { PurchaseQuotationLastPurchase } from '@/lib/types/purchase-quotation.type';
+import { cn } from '@/lib/utils';
 
-const priceFormatter = new Intl.NumberFormat("vi-VN", {
-  style: "currency",
-  currency: "VND",
-})
+const priceFormatter = new Intl.NumberFormat('vi-VN', {
+  style: 'currency',
+  currency: 'VND',
+});
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type QuotationItemSupplierRowProps = {
-  item: PickedQuotationItemValue
-  supplier: QuotationItemSupplierValue
-  lastPurchase?: PurchaseQuotationLastPurchase
-  disabled?: boolean
-  onChange: (patch: Partial<QuotationItemSupplierValue>) => void
-  onRemove: () => void
-  onOpenDetail: () => void
-}
+  item: PickedQuotationItemValue;
+  supplier: QuotationItemSupplierValue;
+  lastPurchase?: PurchaseQuotationLastPurchase;
+  disabled?: boolean;
+  onChange: (patch: Partial<QuotationItemSupplierValue>) => void;
+  onRemove: () => void;
+  onOpenDetail: () => void;
+};
 
 export function QuotationItemSupplierRow({
   item,
@@ -46,26 +45,26 @@ export function QuotationItemSupplierRow({
 }: QuotationItemSupplierRowProps) {
   const itemQuantity = item.allocations.reduce(
     (sum, a) => sum + (a.quantity ?? a.requestedQuantity),
-    0
-  )
-  const effectiveQuantity = supplier.quotationQuantity ?? itemQuantity
-  const quotedUnit = supplier.quotationUnit || item.unit
-  const { unitPrice } = supplier
+    0,
+  );
+  const effectiveQuantity = supplier.quotationQuantity ?? itemQuantity;
+  const quotedUnit = supplier.quotationUnit || item.unit;
+  const { unitPrice } = supplier;
   const effectiveTotal =
-    unitPrice === undefined ? undefined : unitPrice * effectiveQuantity
+    unitPrice === undefined ? undefined : unitPrice * effectiveQuantity;
 
   const hasCustomSpec =
     Boolean(supplier.quotationUnit?.trim()) ||
-    supplier.quotationQuantity !== undefined
+    supplier.quotationQuantity !== undefined;
 
-  const fileCount = supplier.files?.length ?? 0
-  const hasNote = Boolean(supplier.note.trim())
+  const fileCount = supplier.files?.length ?? 0;
+  const hasNote = Boolean(supplier.note.trim());
 
   const lastPurchaseDate =
-    lastPurchase && parseISO(lastPurchase.orderDate, { in: vnZone })
+    lastPurchase && parseISO(lastPurchase.orderDate, { in: vnZone });
   const isOtherSupplier =
     lastPurchase !== undefined &&
-    lastPurchase.supplier.id !== supplier.supplierId
+    lastPurchase.supplier.id !== supplier.supplierId;
 
   return (
     <TableRow className="h-14 border-b border-border/50 bg-card/60 transition-colors hover:bg-muted/15">
@@ -74,24 +73,24 @@ export function QuotationItemSupplierRow({
       <TableCell colSpan={2}>
         <div className="min-w-0">
           <p className="truncate text-sm font-medium text-foreground">
-            {supplier.supplierLabel || "—"}
+            {supplier.supplierLabel || '—'}
           </p>
           <p className="text-xs text-muted-foreground tabular-nums">
             {lastPurchase ? (
               <>
                 {isOtherSupplier
-                  ? "Chưa mua của NCC này · gần nhất "
-                  : "Mua gần nhất "}
+                  ? 'Chưa mua của NCC này · gần nhất '
+                  : 'Mua gần nhất '}
                 <span className="font-medium text-foreground">
                   {priceFormatter.format(lastPurchase.unitPrice)}
                 </span>
                 {lastPurchaseDate &&
                   isValid(lastPurchaseDate) &&
-                  ` · ${format(lastPurchaseDate, "dd/MM/yyyy")}`}
+                  ` · ${format(lastPurchaseDate, 'dd/MM/yyyy')}`}
                 {isOtherSupplier && ` · ${lastPurchase.supplier.name}`}
               </>
             ) : (
-              "Chưa từng mua"
+              'Chưa từng mua'
             )}
           </p>
         </div>
@@ -126,9 +125,9 @@ export function QuotationItemSupplierRow({
           min={0}
           disabled={disabled}
           className={cn(
-            "text-right tabular-nums",
+            'text-right tabular-nums',
             unitPrice === undefined &&
-              "border-warning/60 placeholder:text-warning/70"
+              'border-warning/60 placeholder:text-warning/70',
           )}
           onValueChange={(value) => onChange({ unitPrice: value })}
         />
@@ -143,12 +142,12 @@ export function QuotationItemSupplierRow({
       <TableCell className="py-2 text-right text-foreground tabular-nums">
         <p className="font-semibold">
           {effectiveTotal === undefined
-            ? "—"
+            ? '—'
             : priceFormatter.format(effectiveTotal)}
         </p>
         {hasCustomSpec && effectiveTotal !== undefined && itemQuantity > 0 && (
           <p className="text-xs text-muted-foreground">
-            ≈ {priceFormatter.format(effectiveTotal / itemQuantity)} /{" "}
+            ≈ {priceFormatter.format(effectiveTotal / itemQuantity)} /{' '}
             {item.unit} gốc
           </p>
         )}
@@ -218,5 +217,5 @@ export function QuotationItemSupplierRow({
         </div>
       </TableCell>
     </TableRow>
-  )
+  );
 }

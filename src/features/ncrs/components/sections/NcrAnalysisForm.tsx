@@ -1,74 +1,74 @@
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { toast } from "sonner"
 import {
   DangerTriangle,
   Layers,
   Magnifer,
   Notes,
   Routing,
-} from "@solar-icons/react"
+} from '@solar-icons/react';
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { toast } from 'sonner';
 
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { Button } from "@/components/ui/button"
-import { departmentOptionsQueryOptions } from "@/features/departments/api"
-import { updateNcr } from "@/features/ncrs/api/server-functions/update-ncr.api"
-import { NcrReworkOperationsPicker } from "@/features/ncrs/components/composites/NcrReworkOperationsPicker"
-import { NcrQuantitySplit } from "@/features/ncrs/components/composites/NcrQuantitySplit"
-import { NcrFormSection } from "@/features/ncrs/components/layouts/NcrFormSection"
-import { NcrSectionCard } from "@/features/ncrs/components/layouts/NcrSectionCard"
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
+import { departmentOptionsQueryOptions } from '@/features/departments/api';
+import { updateNcr } from '@/features/ncrs/api/server-functions/update-ncr.api';
+import { NcrQuantitySplit } from '@/features/ncrs/components/composites/NcrQuantitySplit';
+import { NcrReworkOperationsPicker } from '@/features/ncrs/components/composites/NcrReworkOperationsPicker';
+import { NcrFormSection } from '@/features/ncrs/components/layouts/NcrFormSection';
+import { NcrSectionCard } from '@/features/ncrs/components/layouts/NcrSectionCard';
+import type { UpdateNcrFormValue } from '@/features/ncrs/schemas/update-ncr.schema';
 import {
   getNcrDefaultValues,
   updateNcrSchema,
-} from "@/features/ncrs/schemas/update-ncr.schema"
-import type { UpdateNcrFormValue } from "@/features/ncrs/schemas/update-ncr.schema"
-import { useAppForm } from "@/hooks/use-app-form"
-import { NcrOriginType, NcrStatus } from "@/lib/types/ncr.type"
-import type { NcrDetail } from "@/lib/types/ncr.type"
+} from '@/features/ncrs/schemas/update-ncr.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import type { NcrDetail } from '@/lib/types/ncr.type';
+import { NcrOriginType, NcrStatus } from '@/lib/types/ncr.type';
 
 type NcrAnalysisFormProps = {
-  ncr: NcrDetail
-}
+  ncr: NcrDetail;
+};
 
 // Analysis (nguyên nhân, biện pháp), department and the repair / remake split. Editable only
 // while the NCR is OPEN / REJECTED; the rest of the NG quantity is "chỉ ghi nhận". `ngQty` is
 // editable for manual NCRs only (an OQC-born NCR keeps the screened NG quantity).
 export function NcrAnalysisForm({ ncr }: NcrAnalysisFormProps) {
-  const queryClient = useQueryClient()
-  const updateNcrFn = useServerFn(updateNcr)
+  const queryClient = useQueryClient();
+  const updateNcrFn = useServerFn(updateNcr);
   const isEditable =
-    ncr.status === NcrStatus.OPEN || ncr.status === NcrStatus.REJECTED
+    ncr.status === NcrStatus.OPEN || ncr.status === NcrStatus.REJECTED;
 
   const { data: departments = [], isPending: isDepartmentsPending } = useQuery(
-    departmentOptionsQueryOptions()
-  )
+    departmentOptionsQueryOptions(),
+  );
 
   const { mutateAsync: save, isPending } = useMutation({
     mutationFn: (value: UpdateNcrFormValue) => updateNcrFn({ data: value }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["ncrs"] })
-      toast.success("Đã lưu phân tích NCR")
+      await queryClient.invalidateQueries({ queryKey: ['ncrs'] });
+      toast.success('Đã lưu phân tích NCR');
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: getNcrDefaultValues(ncr),
     validationLogic: revalidateLogic(),
     validators: { onDynamic: updateNcrSchema },
     onSubmit: ({ value }) => save(value).catch(() => undefined),
-  })
+  });
 
-  const disabled = !isEditable || isPending
+  const disabled = !isEditable || isPending;
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
     >
@@ -175,11 +175,11 @@ export function NcrAnalysisForm({ ncr }: NcrAnalysisFormProps) {
             {(hasRework) => (
               <NcrFormSection
                 icon={Routing}
-                tone={hasRework ? "primary" : "neutral"}
+                tone={hasRework ? 'primary' : 'neutral'}
                 title={
                   hasRework
-                    ? "Công đoạn cần sửa chữa *"
-                    : "Công đoạn cần sửa chữa"
+                    ? 'Công đoạn cần sửa chữa *'
+                    : 'Công đoạn cần sửa chữa'
                 }
                 description="Công đoạn trong quy trình mà lệnh sửa chữa sẽ chạy lại"
               >
@@ -208,12 +208,12 @@ export function NcrAnalysisForm({ ncr }: NcrAnalysisFormProps) {
           <PermissionGate permission="ncr:update">
             <div className="mt-5 flex justify-end border-t border-border pt-4">
               <Button type="submit" disabled={isPending}>
-                {isPending ? "Đang lưu..." : "Lưu phân tích"}
+                {isPending ? 'Đang lưu...' : 'Lưu phân tích'}
               </Button>
             </div>
           </PermissionGate>
         )}
       </NcrSectionCard>
     </form>
-  )
+  );
 }

@@ -22,5 +22,5 @@ export function IndustrialBrandPanel() {
         <span className="block h-[3px] w-3 rounded-[2px] bg-primary-foreground/35" />
       </div>
     </aside>
-  )
+  );
 }

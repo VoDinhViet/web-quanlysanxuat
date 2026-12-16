@@ -1,23 +1,23 @@
-import { Link } from "@tanstack/react-router"
-import { AltArrowLeft } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
-import type { ReactNode } from "react"
+import { AltArrowLeft } from '@solar-icons/react';
+import { Link } from '@tanstack/react-router';
+import { format, parseISO } from 'date-fns';
+import type { ReactNode } from 'react';
 
-import { LinkButton } from "@/components/ui/button"
-import { PurchaseOrderAssignee } from "@/features/purchase-orders/components/composites/PurchaseOrderAssignee"
-import { PurchaseOrderDetailActions } from "@/features/purchase-orders/components/layouts/PurchaseOrderDetailActions"
-import { PurchaseOrderExpectedDateField } from "@/features/purchase-orders/components/composites/PurchaseOrderExpectedDateField"
-import { PurchaseOrderNoteField } from "@/features/purchase-orders/components/composites/PurchaseOrderNoteField"
-import { PurchaseOrderPaymentTermField } from "@/features/purchase-orders/components/composites/PurchaseOrderPaymentTermField"
-import { PurchaseOrderProgressBadge } from "@/features/purchase-orders/components/primitives/PurchaseOrderBadges"
-import { vnZone } from "@/lib/time"
-import { cn } from "@/lib/utils"
-import type { PurchaseOrderDetail } from "@/lib/types/purchase-order.type"
+import { LinkButton } from '@/components/ui/button';
+import { PurchaseOrderAssignee } from '@/features/purchase-orders/components/composites/PurchaseOrderAssignee';
+import { PurchaseOrderExpectedDateField } from '@/features/purchase-orders/components/composites/PurchaseOrderExpectedDateField';
+import { PurchaseOrderNoteField } from '@/features/purchase-orders/components/composites/PurchaseOrderNoteField';
+import { PurchaseOrderPaymentTermField } from '@/features/purchase-orders/components/composites/PurchaseOrderPaymentTermField';
+import { PurchaseOrderDetailActions } from '@/features/purchase-orders/components/layouts/PurchaseOrderDetailActions';
+import { PurchaseOrderProgressBadge } from '@/features/purchase-orders/components/primitives/PurchaseOrderBadges';
+import { vnZone } from '@/lib/time';
+import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
+import { cn } from '@/lib/utils';
 
 type PurchaseOrderDetailHeaderProps = {
-  purchaseOrder: PurchaseOrderDetail
-  editable: boolean
-}
+  purchaseOrder: PurchaseOrderDetail;
+  editable: boolean;
+};
 
 // Identity + info row, same shell as PurchaseQuotationDetailHeader.tsx / (purchase-requests' own
 // copy) — 5th duplicate of this MetaField tile idiom, per the repo's own "no abstraction until
@@ -33,9 +33,9 @@ export function PurchaseOrderDetailHeader({
       purchaseOrder.items.map((item) => [
         item.purchaseRequestItem.purchaseRequest.id,
         item.purchaseRequestItem.purchaseRequest,
-      ])
-    ).values()
-  )
+      ]),
+    ).values(),
+  );
 
   return (
     <div className="flex flex-col gap-4 px-4 py-4 sm:px-5">
@@ -80,7 +80,7 @@ export function PurchaseOrderDetailHeader({
                 {purchaseOrder.quotation.code}
               </Link>
             ) : (
-              "Không có"
+              'Không có'
             )
           }
         />
@@ -102,7 +102,7 @@ export function PurchaseOrderDetailHeader({
                 ))}
               </span>
             ) : (
-              "Không có"
+              'Không có'
             )
           }
         />
@@ -111,7 +111,7 @@ export function PurchaseOrderDetailHeader({
           label="Ngày đặt"
           value={format(
             parseISO(purchaseOrder.orderDate, { in: vnZone }),
-            "dd/MM/yyyy"
+            'dd/MM/yyyy',
           )}
         />
 
@@ -146,18 +146,18 @@ export function PurchaseOrderDetailHeader({
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 type MetaFieldProps = {
-  label: string
-  value: ReactNode
-  className?: string
-}
+  label: string;
+  value: ReactNode;
+  className?: string;
+};
 
 function MetaField({ label, value, className }: MetaFieldProps) {
   return (
-    <div className={cn("min-w-0 space-y-1", className)}>
+    <div className={cn('min-w-0 space-y-1', className)}>
       <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
         {label}
       </p>
@@ -165,5 +165,5 @@ function MetaField({ label, value, className }: MetaFieldProps) {
         {value}
       </div>
     </div>
-  )
+  );
 }

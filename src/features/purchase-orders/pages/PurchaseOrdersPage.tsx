@@ -1,24 +1,24 @@
-import { useSearch } from "@tanstack/react-router"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useSearch } from '@tanstack/react-router';
 
-import { Surface } from "@/components/shared/layouts/Surface"
-import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
-import { TableQueryLoading } from "@/components/shared/primitives/TableQueryLoading"
-import { purchaseOrdersQueryOptions } from "@/features/purchase-orders/api/options"
-import { PurchaseOrderLegend } from "@/features/purchase-orders/components/primitives/PurchaseOrderLegend"
-import { PurchaseOrdersTable } from "@/features/purchase-orders/components/sections/PurchaseOrdersTable"
-import { PurchaseOrdersTableFilter } from "@/features/purchase-orders/components/sections/PurchaseOrdersTableFilter"
+import { Surface } from '@/components/shared/layouts/Surface';
+import { TableQueryError } from '@/components/shared/primitives/TableQueryError';
+import { TableQueryLoading } from '@/components/shared/primitives/TableQueryLoading';
+import { purchaseOrdersQueryOptions } from '@/features/purchase-orders/api/options';
+import { PurchaseOrderLegend } from '@/features/purchase-orders/components/primitives/PurchaseOrderLegend';
+import { PurchaseOrdersTable } from '@/features/purchase-orders/components/sections/PurchaseOrdersTable';
+import { PurchaseOrdersTableFilter } from '@/features/purchase-orders/components/sections/PurchaseOrdersTableFilter';
 
 export function PurchaseOrdersPage() {
   // useSearch keys off the file-based route id. The loader prefetched the list, which resolves
   // via a plain useQuery so filter/pagination changes only update the table, not the whole route.
   // The filter reads/writes this same route search itself.
-  const search = useSearch({ from: "/(authed)/manage_/purchase-orders/" })
+  const search = useSearch({ from: '/(authed)/manage_/purchase-orders/' });
 
   const purchaseOrdersQuery = useQuery({
     ...purchaseOrdersQueryOptions(search),
     placeholderData: keepPreviousData,
-  })
+  });
 
   return (
     <div className="flex w-full flex-col gap-4 p-4 sm:p-5 lg:p-6">
@@ -43,5 +43,5 @@ export function PurchaseOrdersPage() {
 
       <PurchaseOrderLegend />
     </div>
-  )
+  );
 }

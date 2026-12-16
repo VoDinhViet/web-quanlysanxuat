@@ -1,46 +1,46 @@
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Diskette } from "@solar-icons/react"
-import { Loader2 } from "lucide-react"
-import { toast } from "sonner"
+import { Diskette } from '@solar-icons/react';
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { useAppForm } from "@/hooks/use-app-form"
-import { createItemCategory } from "@/features/item-categories/api/server-functions/create-item-category.api"
+} from '@/components/ui/dialog';
+import { createItemCategory } from '@/features/item-categories/api/server-functions/create-item-category.api';
+import type { CreateItemCategorySchema } from '@/features/item-categories/schemas/create-item-category.schema';
 import {
   createItemCategoryFormDefaultValues,
   createItemCategorySchema,
-} from "@/features/item-categories/schemas/create-item-category.schema"
-import type { CreateItemCategorySchema } from "@/features/item-categories/schemas/create-item-category.schema"
+} from '@/features/item-categories/schemas/create-item-category.schema';
+import { useAppForm } from '@/hooks/use-app-form';
 
 type CreateItemCategoryFormProps = {
-  onSuccess: () => void
-  onCancel: () => void
-}
+  onSuccess: () => void;
+  onCancel: () => void;
+};
 
 export function CreateItemCategoryForm({
   onSuccess,
   onCancel,
 }: CreateItemCategoryFormProps) {
-  const queryClient = useQueryClient()
-  const createItemCategoryFn = useServerFn(createItemCategory)
+  const queryClient = useQueryClient();
+  const createItemCategoryFn = useServerFn(createItemCategory);
 
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateItemCategorySchema) =>
       createItemCategoryFn({ data: value }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["item-categories"] })
-      onSuccess()
+      await queryClient.invalidateQueries({ queryKey: ['item-categories'] });
+      onSuccess();
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: createItemCategoryFormDefaultValues,
@@ -49,15 +49,15 @@ export function CreateItemCategoryForm({
       onDynamic: createItemCategorySchema,
     },
     onSubmit: ({ value }) => create(value).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
@@ -137,5 +137,5 @@ export function CreateItemCategoryForm({
         </form.Subscribe>
       </DialogFooter>
     </form>
-  )
+  );
 }

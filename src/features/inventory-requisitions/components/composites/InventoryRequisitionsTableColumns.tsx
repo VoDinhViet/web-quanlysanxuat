@@ -1,35 +1,34 @@
-import { Link } from "@tanstack/react-router"
-import { createColumnHelper } from "@tanstack/react-table"
-import { format, parseISO } from "date-fns"
-import type { appTableFeatures } from "@/lib/table-features"
-
-import { Badge } from "@/components/ui/badge"
-import { InventoryRequisitionStatusBadge } from "@/features/inventory-requisitions/components/primitives/InventoryRequisitionBadges"
+import { Link } from '@tanstack/react-router';
+import { createColumnHelper } from '@tanstack/react-table';
+import { format, parseISO } from 'date-fns';
+import { Badge } from '@/components/ui/badge';
+import { InventoryRequisitionStatusBadge } from '@/features/inventory-requisitions/components/primitives/InventoryRequisitionBadges';
 import {
   InventoryRequisitionActionsCell,
   InventoryRequisitionSourceCell,
-} from "@/features/inventory-requisitions/components/primitives/InventoryRequisitionTableCells"
-import { vnZone } from "@/lib/time"
-import { InventoryRequisitionType } from "@/lib/types/inventory-requisition.type"
-import type { InventoryRequisition } from "@/lib/types/inventory-requisition.type"
-import { cn } from "@/lib/utils"
+} from '@/features/inventory-requisitions/components/primitives/InventoryRequisitionTableCells';
+import type { appTableFeatures } from '@/lib/table-features';
+import { vnZone } from '@/lib/time';
+import type { InventoryRequisition } from '@/lib/types/inventory-requisition.type';
+import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
+import { cn } from '@/lib/utils';
 
-const col = createColumnHelper<typeof appTableFeatures, InventoryRequisition>()
+const col = createColumnHelper<typeof appTableFeatures, InventoryRequisition>();
 
 export const inventoryRequisitionsColumns = col.columns([
   col.display({
-    id: "stt",
-    header: "STT",
+    id: 'stt',
+    header: 'STT',
     meta: {
-      headerClassName: "w-12 text-center",
-      cellClassName: "text-center text-muted-foreground",
+      headerClassName: 'w-12 text-center',
+      cellClassName: 'text-center text-muted-foreground',
     },
     cell: ({ row }) => row.index + 1,
   }),
 
-  col.accessor("code", {
-    header: "Mã phiếu",
-    meta: { headerClassName: "min-w-32" },
+  col.accessor('code', {
+    header: 'Mã phiếu',
+    meta: { headerClassName: 'min-w-32' },
     cell: ({ getValue, row }) => (
       <Link
         to="/manage/inventory-requisitions/$requisitionId"
@@ -41,61 +40,61 @@ export const inventoryRequisitionsColumns = col.columns([
     ),
   }),
 
-  col.accessor("requisitionDate", {
-    header: "Ngày",
+  col.accessor('requisitionDate', {
+    header: 'Ngày',
     meta: {
-      headerClassName: "min-w-32 text-center",
-      cellClassName: "text-center",
+      headerClassName: 'min-w-32 text-center',
+      cellClassName: 'text-center',
     },
     cell: ({ getValue }) =>
-      format(parseISO(getValue(), { in: vnZone }), "dd/MM/yyyy HH:mm"),
+      format(parseISO(getValue(), { in: vnZone }), 'dd/MM/yyyy HH:mm'),
   }),
 
-  col.accessor("creatorBy", {
-    header: "Người lãnh",
-    meta: { headerClassName: "min-w-32" },
-    cell: ({ getValue }) => getValue()?.fullName ?? "—",
+  col.accessor('creatorBy', {
+    header: 'Người lãnh',
+    meta: { headerClassName: 'min-w-32' },
+    cell: ({ getValue }) => getValue()?.fullName ?? '—',
   }),
 
-  col.accessor("department", {
-    header: "Bộ phận",
-    meta: { headerClassName: "min-w-28" },
-    cell: ({ getValue }) => getValue()?.name ?? "—",
+  col.accessor('department', {
+    header: 'Bộ phận',
+    meta: { headerClassName: 'min-w-28' },
+    cell: ({ getValue }) => getValue()?.name ?? '—',
   }),
 
-  col.accessor("type", {
-    header: "Loại",
+  col.accessor('type', {
+    header: 'Loại',
     meta: {
-      headerClassName: "min-w-28 text-center",
-      cellClassName: "text-center",
+      headerClassName: 'min-w-28 text-center',
+      cellClassName: 'text-center',
     },
     cell: ({ getValue }) => {
-      const isProduction = getValue() === InventoryRequisitionType.PRODUCTION
+      const isProduction = getValue() === InventoryRequisitionType.PRODUCTION;
       return (
         <Badge
           variant="outline"
           className={cn(
-            "whitespace-nowrap",
+            'whitespace-nowrap',
             isProduction
-              ? "bg-info-soft text-info-ink"
-              : "bg-muted text-muted-foreground"
+              ? 'bg-info-soft text-info-ink'
+              : 'bg-muted text-muted-foreground',
           )}
         >
-          {isProduction ? "Lãnh từ LSX" : "Lãnh khác"}
+          {isProduction ? 'Lãnh từ LSX' : 'Lãnh khác'}
         </Badge>
-      )
+      );
     },
   }),
 
   col.display({
-    id: "jobAndOrder",
-    header: "Job / LSX",
-    meta: { headerClassName: "min-w-32" },
+    id: 'jobAndOrder',
+    header: 'Job / LSX',
+    meta: { headerClassName: 'min-w-32' },
     cell: ({ row }) => {
-      const jobCode = row.original.productionJob?.code
-      const lsxCode = row.original.productionOrder?.code
+      const jobCode = row.original.productionJob?.code;
+      const lsxCode = row.original.productionOrder?.code;
       if (!jobCode && !lsxCode) {
-        return <span className="text-muted-foreground">—</span>
+        return <span className="text-muted-foreground">—</span>;
       }
       return (
         <div className="flex flex-col gap-0.5 font-mono text-xs">
@@ -106,14 +105,14 @@ export const inventoryRequisitionsColumns = col.columns([
             <span className="text-xs text-muted-foreground">{lsxCode}</span>
           ) : null}
         </div>
-      )
+      );
     },
   }),
 
   col.display({
-    id: "source",
-    header: "PO / Lý do",
-    meta: { headerClassName: "min-w-36" },
+    id: 'source',
+    header: 'PO / Lý do',
+    meta: { headerClassName: 'min-w-36' },
     cell: ({ row }) => (
       <InventoryRequisitionSourceCell
         productionOrder={row.original.productionOrder}
@@ -122,11 +121,11 @@ export const inventoryRequisitionsColumns = col.columns([
     ),
   }),
 
-  col.accessor("status", {
-    header: "Trạng thái",
+  col.accessor('status', {
+    header: 'Trạng thái',
     meta: {
-      headerClassName: "min-w-32 text-center",
-      cellClassName: "text-center",
+      headerClassName: 'min-w-32 text-center',
+      cellClassName: 'text-center',
     },
     cell: ({ getValue }) => (
       <InventoryRequisitionStatusBadge status={getValue()} />
@@ -134,14 +133,14 @@ export const inventoryRequisitionsColumns = col.columns([
   }),
 
   col.display({
-    id: "actions",
-    header: "Thao tác",
+    id: 'actions',
+    header: 'Thao tác',
     meta: {
-      headerClassName: "min-w-40 text-center",
-      cellClassName: "font-normal",
+      headerClassName: 'min-w-40 text-center',
+      cellClassName: 'font-normal',
     },
     cell: ({ row }) => (
       <InventoryRequisitionActionsCell requisition={row.original} />
     ),
   }),
-])
+]);

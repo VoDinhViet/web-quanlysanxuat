@@ -1,23 +1,23 @@
-import { useQuery } from "@tanstack/react-query"
+import { useQuery } from '@tanstack/react-query';
 
-import { departmentOptionsQueryOptions } from "@/features/departments/api"
-import { NcrCreateStepCard } from "@/features/ncrs/components/layouts/NcrCreateStepCard"
-import { createNcrFormDefaultValues } from "@/features/ncrs/schemas/create-ncr.schema"
-import { withForm } from "@/hooks/use-app-form"
+import { departmentOptionsQueryOptions } from '@/features/departments/api';
+import { NcrCreateStepCard } from '@/features/ncrs/components/layouts/NcrCreateStepCard';
+import { createNcrFormDefaultValues } from '@/features/ncrs/schemas/create-ncr.schema';
+import { withForm } from '@/hooks/use-app-form';
 
 type NcrDefectDetailsStepProps = {
-  disabled: boolean
-  isCustomerNcr: boolean
-  isDone: boolean
-  unitName: string | undefined
-}
+  disabled: boolean;
+  isCustomerNcr: boolean;
+  isDone: boolean;
+  unitName: string | undefined;
+};
 
 const defaultProps: NcrDefectDetailsStepProps = {
   disabled: false,
   isCustomerNcr: false,
   isDone: false,
   unitName: undefined,
-}
+};
 
 // Step 4: department, NG quantity and description. The department is required only for NCR-KH.
 export const NcrDefectDetailsStep = withForm({
@@ -25,7 +25,7 @@ export const NcrDefectDetailsStep = withForm({
   props: defaultProps,
   render: function Render({ form, disabled, isCustomerNcr, isDone, unitName }) {
     const { data: departments = [], isPending: isDepartmentsPending } =
-      useQuery(departmentOptionsQueryOptions())
+      useQuery(departmentOptionsQueryOptions());
 
     return (
       <NcrCreateStepCard
@@ -55,7 +55,7 @@ export const NcrDefectDetailsStep = withForm({
             <form.AppField name="ngQty">
               {(field) => (
                 <field.NumberField
-                  label={unitName ? `SL hàng lỗi (${unitName})` : "SL hàng lỗi"}
+                  label={unitName ? `SL hàng lỗi (${unitName})` : 'SL hàng lỗi'}
                   placeholder="0"
                   disabled={disabled}
                 />
@@ -75,6 +75,6 @@ export const NcrDefectDetailsStep = withForm({
           </form.AppField>
         </div>
       </NcrCreateStepCard>
-    )
+    );
   },
-})
+});

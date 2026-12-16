@@ -1,16 +1,16 @@
-import type { FileResource } from "@/lib/types/file.type"
+import type { FileResource } from '@/lib/types/file.type';
 
 export type CurrentSession = {
-  userId: string
-}
+  userId: string;
+};
 
 /** Success body of POST /auth/login and POST /auth/refresh (LoginResDto). */
 export type AuthLoginResponse = {
-  userId: string
-  accessToken: string
-  refreshToken: string
-  tokenType: string
-}
+  userId: string;
+  accessToken: string;
+  refreshToken: string;
+  tokenType: string;
+};
 
 /**
  * The subset of GET /users/me used by the app: the identity fields shown in the
@@ -21,15 +21,15 @@ export type AuthLoginResponse = {
  * the object itself.
  */
 export type AuthUserProfile = {
-  id: string
+  id: string;
   /** users.id of the linked profile — `id` is the credential id. */
-  userId: string
-  fullName: string | null
+  userId: string;
+  fullName: string | null;
   /** users.departmentId — phòng ban mặc định khi lập chứng từ. */
-  departmentId: string
-  username: string
-  email: string
-  avatar: FileResource | null
-  role: { code: string; name: string } | null
-  permissions: string[]
-}
+  departmentId: string;
+  username: string;
+  email: string;
+  avatar: FileResource | null;
+  role: { code: string; name: string } | null;
+  permissions: string[];
+};

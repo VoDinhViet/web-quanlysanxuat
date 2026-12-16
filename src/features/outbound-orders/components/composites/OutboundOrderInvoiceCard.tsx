@@ -1,25 +1,25 @@
-import { format, parseISO } from "date-fns"
-import { Receipt } from "lucide-react"
-import type { ReactNode } from "react"
+import { format, parseISO } from 'date-fns';
+import { Receipt } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { Button } from "@/components/ui/button"
-import { OutboundOrderInvoiceStatusBadge } from "@/features/outbound-orders/components/primitives/OutboundOrderBadges"
-import { OutboundOrderInvoiceDialog } from "@/features/outbound-orders/components/composites/OutboundOrderInvoiceDialog"
-import { vnZone } from "@/lib/time"
-import { OutboundOrderStatus } from "@/lib/types/outbound-order.type"
-import type { OutboundOrderDetail } from "@/lib/types/outbound-order.type"
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
+import { OutboundOrderInvoiceDialog } from '@/features/outbound-orders/components/composites/OutboundOrderInvoiceDialog';
+import { OutboundOrderInvoiceStatusBadge } from '@/features/outbound-orders/components/primitives/OutboundOrderBadges';
+import { vnZone } from '@/lib/time';
+import type { OutboundOrderDetail } from '@/lib/types/outbound-order.type';
+import { OutboundOrderStatus } from '@/lib/types/outbound-order.type';
 
 type OutboundOrderInvoiceCardProps = {
-  order: OutboundOrderDetail
-}
+  order: OutboundOrderDetail;
+};
 
 // Chỉ DO đã giao mới có hóa đơn (backend chặn ở lỗi E320), nên card ẩn với các trạng thái còn lại.
 export function OutboundOrderInvoiceCard({
   order,
 }: OutboundOrderInvoiceCardProps) {
   if (order.status !== OutboundOrderStatus.DELIVERED) {
-    return null
+    return null;
   }
 
   return (
@@ -35,11 +35,11 @@ export function OutboundOrderInvoiceCard({
             invoiceStatus={order.invoiceStatus}
           />
         </InvoiceField>
-        <InvoiceField label="Số hóa đơn">{order.invoiceNo ?? "—"}</InvoiceField>
+        <InvoiceField label="Số hóa đơn">{order.invoiceNo ?? '—'}</InvoiceField>
         <InvoiceField label="Ngày xuất hóa đơn">
           {order.invoiceDate
-            ? format(parseISO(order.invoiceDate, { in: vnZone }), "dd/MM/yyyy")
-            : "—"}
+            ? format(parseISO(order.invoiceDate, { in: vnZone }), 'dd/MM/yyyy')
+            : '—'}
         </InvoiceField>
         {order.invoicerBy && (
           <InvoiceField label="Người cập nhật">
@@ -60,13 +60,13 @@ export function OutboundOrderInvoiceCard({
         </PermissionGate>
       </div>
     </section>
-  )
+  );
 }
 
 type InvoiceFieldProps = {
-  label: string
-  children: ReactNode
-}
+  label: string;
+  children: ReactNode;
+};
 
 function InvoiceField({ label, children }: InvoiceFieldProps) {
   return (
@@ -76,5 +76,5 @@ function InvoiceField({ label, children }: InvoiceFieldProps) {
       </p>
       <div className="text-sm font-medium text-foreground">{children}</div>
     </div>
-  )
+  );
 }

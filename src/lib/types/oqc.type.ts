@@ -1,10 +1,10 @@
-import { IqcResult } from "@/lib/types/iqc.type"
-import type { QcFile } from "@/lib/types/iqc.type"
-import type { FileResource } from "@/lib/types/file.type"
-import type { ItemRef } from "@/lib/types/item.type"
-import type { NcrProductionAction, NcrRef } from "@/lib/types/ncr.type"
-import type { UnitRef } from "@/lib/types/unit.type"
-import type { UserRef } from "@/lib/types/user.type"
+import type { FileResource } from '@/lib/types/file.type';
+import type { QcFile } from '@/lib/types/iqc.type';
+import { IqcResult } from '@/lib/types/iqc.type';
+import type { ItemRef } from '@/lib/types/item.type';
+import type { NcrProductionAction, NcrRef } from '@/lib/types/ncr.type';
+import type { UnitRef } from '@/lib/types/unit.type';
+import type { UserRef } from '@/lib/types/user.type';
 
 // OQC (kiểm chất lượng đầu ra) tái dùng IqcResult và label map của nó thẳng từ iqc.type.ts — cùng
 // khái niệm domain, đã sống ở `src/lib/types` (dùng chung toàn cục theo quy ước repo), không định
@@ -15,31 +15,31 @@ import type { UserRef } from "@/lib/types/user.type"
 // API giờ trả thẳng vocabulary DB (`docs/decisions/quality-schema-rename.md` ở be-quanlysanxuat, D5
 // cập nhật). Không nhầm với `OqcDisposition.REWORK` bên dưới — field khác, giữ nguyên "REWORK".
 export const OqcStatus = {
-  DRAFT: "DRAFT",
-  PENDING: "PENDING",
-  IN_PROGRESS: "IN_PROGRESS",
-  COMPLETED: "COMPLETED",
-} as const
+  DRAFT: 'DRAFT',
+  PENDING: 'PENDING',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED',
+} as const;
 
-export type OqcStatus = (typeof OqcStatus)[keyof typeof OqcStatus]
+export type OqcStatus = (typeof OqcStatus)[keyof typeof OqcStatus];
 
 export const oqcStatusLabels: Record<OqcStatus, string> = {
-  [OqcStatus.DRAFT]: "Chờ kiểm",
-  [OqcStatus.PENDING]: "FAIL - chờ xử lý",
-  [OqcStatus.IN_PROGRESS]: "Đang rework",
-  [OqcStatus.COMPLETED]: "Đã QC",
-}
+  [OqcStatus.DRAFT]: 'Chờ kiểm',
+  [OqcStatus.PENDING]: 'FAIL - chờ xử lý',
+  [OqcStatus.IN_PROGRESS]: 'Đang rework',
+  [OqcStatus.COMPLETED]: 'Đã QC',
+};
 
 // For OqcStatusBadge-adjacent hint text — same idiom as iqcStatusDescriptions.
 export const oqcStatusDescriptions: Record<OqcStatus, string> = {
-  [OqcStatus.DRAFT]: "Đã tạo, chờ QC nhập kết quả kiểm tra",
+  [OqcStatus.DRAFT]: 'Đã tạo, chờ QC nhập kết quả kiểm tra',
   [OqcStatus.PENDING]:
-    "FAIL, chưa chọn hướng xử lý — QC lấy mẫu lại và xác nhận lại trên cùng phiếu",
+    'FAIL, chưa chọn hướng xử lý — QC lấy mẫu lại và xác nhận lại trên cùng phiếu',
   [OqcStatus.IN_PROGRESS]:
-    "FAIL, đã chọn xử lý REWORK — trả xưởng sửa lại, QC lấy mẫu lại và xác nhận lại trên cùng phiếu tới khi PASS",
+    'FAIL, đã chọn xử lý REWORK — trả xưởng sửa lại, QC lấy mẫu lại và xác nhận lại trên cùng phiếu tới khi PASS',
   [OqcStatus.COMPLETED]:
-    "PASS, hoặc FAIL đã ACCEPT/SCRAP — đã khoá vĩnh viễn, mở khoá nhập kho thành phẩm cho lô này",
-}
+    'PASS, hoặc FAIL đã ACCEPT/SCRAP — đã khoá vĩnh viễn, mở khoá nhập kho thành phẩm cho lô này',
+};
 
 // Cách xử lý khi `result = FAIL` — riêng của OQC, không dùng chung `IqcDisposition`
 // (CONCESSION/SORT/RETURN, có khái niệm trả NCC) vì OQC là QC nội bộ sản xuất, không có NCC để trả
@@ -47,40 +47,40 @@ export const oqcStatusDescriptions: Record<OqcStatus, string> = {
 // mở (status → REWORK). `SCRAP` — loại bỏ hẳn, giải phóng lại quota lô của công đoạn. `SORT` —
 // sàng lọc OK/NG: phần OK nhập kho, phần NG sinh NCR-NB; thay thế REWORK/SCRAP cho lô mới.
 export const OqcDisposition = {
-  ACCEPT: "ACCEPT",
-  REWORK: "REWORK",
-  SCRAP: "SCRAP",
-  SORT: "SORT",
-} as const
+  ACCEPT: 'ACCEPT',
+  REWORK: 'REWORK',
+  SCRAP: 'SCRAP',
+  SORT: 'SORT',
+} as const;
 
 export type OqcDisposition =
-  (typeof OqcDisposition)[keyof typeof OqcDisposition]
+  (typeof OqcDisposition)[keyof typeof OqcDisposition];
 
 export const oqcDispositionLabels: Record<OqcDisposition, string> = {
-  [OqcDisposition.ACCEPT]: "Chấp nhận đặc biệt",
-  [OqcDisposition.REWORK]: "Trả xưởng sửa lại",
-  [OqcDisposition.SCRAP]: "Loại bỏ (Scrap)",
-  [OqcDisposition.SORT]: "Sàng lọc OK/NG",
-}
+  [OqcDisposition.ACCEPT]: 'Chấp nhận đặc biệt',
+  [OqcDisposition.REWORK]: 'Trả xưởng sửa lại',
+  [OqcDisposition.SCRAP]: 'Loại bỏ (Scrap)',
+  [OqcDisposition.SORT]: 'Sàng lọc OK/NG',
+};
 
 // OQC's own PASS/FAIL hint text for OqcResultCard's radio cards — `iqc.type.ts`'s
 // `iqcResultDescriptions` says "Vật tư" (supply), the wrong noun on a finished-goods screen.
 export const oqcResultDescriptions: Record<IqcResult, string> = {
-  [IqcResult.PASS]: "Lô thành phẩm đạt yêu cầu, được phép nhập kho.",
-  [IqcResult.FAIL]: "Lô thành phẩm không đạt — chọn hướng xử lý bên dưới.",
-}
+  [IqcResult.PASS]: 'Lô thành phẩm đạt yêu cầu, được phép nhập kho.',
+  [IqcResult.FAIL]: 'Lô thành phẩm không đạt — chọn hướng xử lý bên dưới.',
+};
 
 // For OqcDispositionCard's radio cards.
 export const oqcDispositionDescriptions: Record<OqcDisposition, string> = {
   [OqcDisposition.ACCEPT]:
-    "Chấp nhận dùng tiếp dù có lỗi, có ghi nhận ngoại lệ.",
+    'Chấp nhận dùng tiếp dù có lỗi, có ghi nhận ngoại lệ.',
   [OqcDisposition.REWORK]:
-    "Trả xưởng sửa lại, QC kiểm lại trên cùng phiếu này tới khi PASS.",
+    'Trả xưởng sửa lại, QC kiểm lại trên cùng phiếu này tới khi PASS.',
   [OqcDisposition.SCRAP]:
-    "Loại bỏ hẳn lô hàng — giải phóng lại quota lô của công đoạn.",
+    'Loại bỏ hẳn lô hàng — giải phóng lại quota lô của công đoạn.',
   [OqcDisposition.SORT]:
-    "Sàng lọc lô: phần OK nhập kho, phần NG tự sinh NCR nội bộ để xử lý.",
-}
+    'Sàng lọc lô: phần OK nhập kho, phần NG tự sinh NCR nội bộ để xử lý.',
+};
 
 /** Mirrors the backend's PageOqcResDto (GET /api/oqc) — only the fields this list screen reads.
  *  `productionJob` is guaranteed present — the backend FK it's read through
@@ -90,30 +90,30 @@ export const oqcDispositionDescriptions: Record<OqcDisposition, string> = {
  *  time). `orderCode` is resolved at read time (productionJob → productionOrder → order), never
  *  stored. `result` is null until the first confirm. */
 export type Oqc = {
-  id: string
-  code: string
-  productionJob: { id: string; code: string }
-  orderCode: string | null
+  id: string;
+  code: string;
+  productionJob: { id: string; code: string };
+  orderCode: string | null;
   /** Số PO của khách (orders.buyerPoNo); `orderCode` là mã SO nội bộ. */
-  buyerPoNo: string | null
+  buyerPoNo: string | null;
   // LSX phụ từ NCR: REWORK (sửa chữa) / REMAKE (làm mới); null = Job từ LSX đơn hàng.
-  ncrAction: NcrProductionAction | null
-  operation: { code: string; name: string }
-  bomItem: { code: string; name: string }
-  item: ItemRef
-  unit: UnitRef
-  quantity: number
-  inspectionDate: string
-  result: IqcResult | null
-  status: OqcStatus
-  disposition: OqcDisposition | null
+  ncrAction: NcrProductionAction | null;
+  operation: { code: string; name: string };
+  bomItem: { code: string; name: string };
+  item: ItemRef;
+  unit: UnitRef;
+  quantity: number;
+  inspectionDate: string;
+  result: IqcResult | null;
+  status: OqcStatus;
+  disposition: OqcDisposition | null;
   /** NCR mà phiếu này là OQC lại; null = lô kiểm thường. */
-  ncr?: NcrRef | null
+  ncr?: NcrRef | null;
   /** NCR sinh ra từ phiếu này khi sàng lọc có SL NG. */
-  spawnedNcrs?: NcrRef[]
-  revision?: string | null
-  image?: FileResource | null
-}
+  spawnedNcrs?: NcrRef[];
+  revision?: string | null;
+  image?: FileResource | null;
+};
 
 /** Mirrors the backend's OqcResDto (GET /api/oqc/:oqcId) — adds the confirm fields over `Oqc`,
  *  all null until `POST /oqc/:oqcId/confirm` runs. The server-derived PASS/FAIL is deliberately
@@ -130,18 +130,18 @@ export type Oqc = {
  *  nested inside it — OQC's `item` is `ItemRefResDto` (no `unit`), unlike IQC's `ItemUnitRefResDto`
  *  (`unit` nested). Don't copy IQC's `item.unit` shape here again. `ncrAction` is list-only:
  *  OqcResDto doesn't send it. */
-export type OqcDetail = Omit<Oqc, "ncrAction"> & {
-  item: { id: string; code: string; name: string }
-  creatorBy: UserRef | null
-  createdAt: string
-  resultNote: string | null
-  dispositionNote: string | null
+export type OqcDetail = Omit<Oqc, 'ncrAction'> & {
+  item: { id: string; code: string; name: string };
+  creatorBy: UserRef | null;
+  createdAt: string;
+  resultNote: string | null;
+  dispositionNote: string | null;
   /** Chỉ có khi `disposition = SORT`. */
-  sortOkQty: number | null
-  sortNgQty: number | null
-  files: QcFile[]
-  confirmerBy: UserRef | null
-  confirmedAt: string | null
-  resolverBy: UserRef | null
-  resolvedAt: string | null
-}
+  sortOkQty: number | null;
+  sortNgQty: number | null;
+  files: QcFile[];
+  confirmerBy: UserRef | null;
+  confirmedAt: string | null;
+  resolverBy: UserRef | null;
+  resolvedAt: string | null;
+};

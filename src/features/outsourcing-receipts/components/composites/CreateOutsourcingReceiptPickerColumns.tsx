@@ -1,28 +1,28 @@
-import { Link } from "@tanstack/react-router"
-import { createColumnHelper } from "@tanstack/react-table"
-import { format, parseISO } from "date-fns"
-import type { appTableFeatures } from "@/lib/table-features"
+import { Link } from '@tanstack/react-router';
+import { createColumnHelper } from '@tanstack/react-table';
+import { format, parseISO } from 'date-fns';
+import { ItemImageCell } from '@/components/shared/primitives/ItemImageCell';
 
-import { Checkbox } from "@/components/ui/checkbox"
-import { vnZone } from "@/lib/time"
-import type { PendingOrderItem } from "@/lib/types/outsourcing-receipt.type"
-import { ItemImageCell } from "@/components/shared/primitives/ItemImageCell"
+import { Checkbox } from '@/components/ui/checkbox';
+import type { appTableFeatures } from '@/lib/table-features';
+import { vnZone } from '@/lib/time';
+import type { PendingOrderItem } from '@/lib/types/outsourcing-receipt.type';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const pendingOrderItemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   PendingOrderItem
->()
+>();
 
 type BuildCreateOutsourcingReceiptPickerColumnsArgs = {
-  pickedIds: Set<string>
-  disabled: boolean
-  allChecked: boolean
-  lockedSupplierId: string | undefined
-  onToggleRow: (row: PendingOrderItem) => void
-  onToggleAll: (checked: boolean) => void
-}
+  pickedIds: Set<string>;
+  disabled: boolean;
+  allChecked: boolean;
+  lockedSupplierId: string | undefined;
+  onToggleRow: (row: PendingOrderItem) => void;
+  onToggleAll: (checked: boolean) => void;
+};
 
 // Own useReactTable columns cho bước ① — cùng idiom CreateOutsourcingOrderPickerColumns.tsx (bảng
 // checkbox nhiều dòng, không phải radio 1 dòng như CreateInventoryReceiptPurchasePickerColumns.tsx,
@@ -40,7 +40,7 @@ export function buildCreateOutsourcingReceiptPickerColumns({
 }: BuildCreateOutsourcingReceiptPickerColumnsArgs) {
   return pendingOrderItemColumnHelper.columns([
     pendingOrderItemColumnHelper.display({
-      id: "select",
+      id: 'select',
       header: () => (
         <Checkbox
           checked={allChecked}
@@ -51,16 +51,16 @@ export function buildCreateOutsourcingReceiptPickerColumns({
       ),
       meta: {
         headerClassName:
-          "w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2",
+          'w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2',
         cellClassName:
-          "w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2",
+          'w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2',
       },
       cell: ({ row }) => {
         const isOtherSupplier =
           lockedSupplierId !== undefined &&
-          row.original.supplier.id !== lockedSupplierId
+          row.original.supplier.id !== lockedSupplierId;
         const isExhausted =
-          row.original.quantity - row.original.receivedQuantity <= 0
+          row.original.quantity - row.original.receivedQuantity <= 0;
 
         return (
           <Checkbox
@@ -69,13 +69,13 @@ export function buildCreateOutsourcingReceiptPickerColumns({
             onCheckedChange={() => onToggleRow(row.original)}
             aria-label={`Chọn ${row.original.itemName}`}
           />
-        )
+        );
       },
     }),
     pendingOrderItemColumnHelper.accessor((row) => row.outsourcingOrder.code, {
-      id: "outsourcingOrderCode",
-      header: "OS-OUT",
-      meta: { headerClassName: "min-w-28" },
+      id: 'outsourcingOrderCode',
+      header: 'OS-OUT',
+      meta: { headerClassName: 'min-w-28' },
       cell: ({ getValue, row }) => (
         <Link
           to="/manage/outsourcing-orders/$outsourcingOrderId"
@@ -87,35 +87,35 @@ export function buildCreateOutsourcingReceiptPickerColumns({
       ),
     }),
     pendingOrderItemColumnHelper.accessor((row) => row.supplier.name, {
-      id: "supplierName",
-      header: "NCC",
-      meta: { headerClassName: "min-w-32" },
+      id: 'supplierName',
+      header: 'NCC',
+      meta: { headerClassName: 'min-w-32' },
     }),
     pendingOrderItemColumnHelper.accessor(
       (row) => row.outsourcingOrder.sendDate,
       {
-        id: "sendDate",
-        header: "Ngày gửi",
+        id: 'sendDate',
+        header: 'Ngày gửi',
         meta: {
-          headerClassName: "min-w-24 text-center",
-          cellClassName: "text-center text-xs text-muted-foreground",
+          headerClassName: 'min-w-24 text-center',
+          cellClassName: 'text-center text-xs text-muted-foreground',
         },
         cell: ({ getValue }) =>
-          format(parseISO(getValue(), { in: vnZone }), "dd/MM/yyyy"),
-      }
-    ),
-    pendingOrderItemColumnHelper.accessor("jobCode", {
-      header: "Job",
-      meta: {
-        headerClassName: "min-w-24",
-        cellClassName: "font-mono text-xs text-muted-foreground",
+          format(parseISO(getValue(), { in: vnZone }), 'dd/MM/yyyy'),
       },
-      cell: ({ getValue }) => getValue() ?? "—",
+    ),
+    pendingOrderItemColumnHelper.accessor('jobCode', {
+      header: 'Job',
+      meta: {
+        headerClassName: 'min-w-24',
+        cellClassName: 'font-mono text-xs text-muted-foreground',
+      },
+      cell: ({ getValue }) => getValue() ?? '—',
     }),
     pendingOrderItemColumnHelper.display({
-      id: "image",
-      header: "Hình ảnh",
-      meta: { headerClassName: "w-20 text-center" },
+      id: 'image',
+      header: 'Hình ảnh',
+      meta: { headerClassName: 'w-20 text-center' },
       cell: ({ row }) => (
         <ItemImageCell
           image={row.original.image}
@@ -124,9 +124,9 @@ export function buildCreateOutsourcingReceiptPickerColumns({
       ),
     }),
     pendingOrderItemColumnHelper.display({
-      id: "item",
-      header: "Chi tiết",
-      meta: { headerClassName: "min-w-48" },
+      id: 'item',
+      header: 'Chi tiết',
+      meta: { headerClassName: 'min-w-48' },
       cell: ({ row }) => (
         <div>
           <p className="text-xs font-medium text-foreground">
@@ -138,40 +138,40 @@ export function buildCreateOutsourcingReceiptPickerColumns({
         </div>
       ),
     }),
-    pendingOrderItemColumnHelper.accessor("operationName", {
-      header: "Công đoạn",
-      meta: { headerClassName: "min-w-32" },
+    pendingOrderItemColumnHelper.accessor('operationName', {
+      header: 'Công đoạn',
+      meta: { headerClassName: 'min-w-32' },
     }),
-    pendingOrderItemColumnHelper.accessor((row) => row.unit?.name ?? "—", {
-      id: "unitName",
-      header: "ĐVT",
+    pendingOrderItemColumnHelper.accessor((row) => row.unit?.name ?? '—', {
+      id: 'unitName',
+      header: 'ĐVT',
       meta: {
-        headerClassName: "w-16",
-        cellClassName: "text-muted-foreground",
+        headerClassName: 'w-16',
+        cellClassName: 'text-muted-foreground',
       },
     }),
-    pendingOrderItemColumnHelper.accessor("quantity", {
-      header: "SL đã gửi",
+    pendingOrderItemColumnHelper.accessor('quantity', {
+      header: 'SL đã gửi',
       meta: {
-        headerClassName: "w-24 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'w-24 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
-    pendingOrderItemColumnHelper.accessor("receivedQuantity", {
-      header: "SL đã nhận",
+    pendingOrderItemColumnHelper.accessor('receivedQuantity', {
+      header: 'SL đã nhận',
       meta: {
-        headerClassName: "w-24 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'w-24 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
     pendingOrderItemColumnHelper.display({
-      id: "remaining",
-      header: "Còn lại",
-      meta: { headerClassName: "w-28 text-right", cellClassName: "text-right" },
+      id: 'remaining',
+      header: 'Còn lại',
+      meta: { headerClassName: 'w-28 text-right', cellClassName: 'text-right' },
       cell: ({ row }) => {
-        const remaining = row.original.quantity - row.original.receivedQuantity
+        const remaining = row.original.quantity - row.original.receivedQuantity;
         return remaining > 0 ? (
           <span className="font-medium text-foreground tabular-nums">
             {quantityFormatter.format(remaining)}
@@ -180,8 +180,8 @@ export function buildCreateOutsourcingReceiptPickerColumns({
           <span className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
             Đã nhận đủ
           </span>
-        )
+        );
       },
     }),
-  ])
+  ]);
 }

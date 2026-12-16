@@ -1,53 +1,52 @@
-import { useState } from "react"
-import { Eye, EyeOff } from "lucide-react"
-import { Radio } from "@base-ui/react/radio"
-import { NumericFormat } from "react-number-format"
-import type { ComponentProps, ReactNode } from "react"
-
-import { Button } from "@/components/ui/button"
+import { Radio } from '@base-ui/react/radio';
+import { Eye, EyeOff } from 'lucide-react';
+import type { ComponentProps, ReactNode } from 'react';
+import { useState } from 'react';
+import { NumericFormat } from 'react-number-format';
+import { DatePicker } from '@/components/shared/composites/DatePicker';
+import { DateTimePicker } from '@/components/shared/composites/DateTimePicker';
+import { Button } from '@/components/ui/button';
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldLabel,
-} from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { RadioGroup } from "@/components/ui/radio-group"
+} from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { RadioGroup } from '@/components/ui/radio-group';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Switch } from "@/components/ui/switch"
-import { Textarea } from "@/components/ui/textarea"
-import { DatePicker } from "@/components/shared/composites/DatePicker"
-import { DateTimePicker } from "@/components/shared/composites/DateTimePicker"
-import { useFieldContext } from "@/hooks/use-app-form-context"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
+import { Textarea } from '@/components/ui/textarea';
+import { useFieldContext } from '@/hooks/use-app-form-context';
+import { cn } from '@/lib/utils';
 
 type TextFieldProps = {
-  label: string
-  required?: boolean
-  placeholder?: string
-  type?: ComponentProps<typeof Input>["type"]
-  disabled?: boolean
-  className?: string
-}
+  label: string;
+  required?: boolean;
+  placeholder?: string;
+  type?: ComponentProps<typeof Input>['type'];
+  disabled?: boolean;
+  className?: string;
+};
 
 export function TextField({
   label,
   required,
   placeholder,
-  type = "text",
+  type = 'text',
   disabled,
   className,
 }: TextFieldProps) {
-  const field = useFieldContext<string | undefined>()
-  const inputId = field.name
+  const field = useFieldContext<string | undefined>();
+  const inputId = field.name;
   const isInvalid =
-    field.state.meta.isTouched && field.state.meta.errors.length > 0
+    field.state.meta.isTouched && field.state.meta.errors.length > 0;
 
   return (
     <Field className={className} data-invalid={isInvalid}>
@@ -63,7 +62,7 @@ export function TextField({
         type={type}
         placeholder={placeholder}
         className="h-9 bg-card text-xs"
-        value={field.state.value ?? ""}
+        value={field.state.value ?? ''}
         onBlur={field.handleBlur}
         onChange={(event) => field.handleChange(event.target.value)}
         aria-invalid={isInvalid}
@@ -71,23 +70,23 @@ export function TextField({
       />
       <FieldError errors={field.state.meta.errors} />
     </Field>
-  )
+  );
 }
 
 type NumberFieldProps = {
-  label: string
-  required?: boolean
-  placeholder?: string
-  disabled?: boolean
-  className?: string
+  label: string;
+  required?: boolean;
+  placeholder?: string;
+  disabled?: boolean;
+  className?: string;
   // Nhóm hàng nghìn kiểu vi-VN ("1.234,5") — tắt cho field luôn nhỏ hơn 1000 (VAT %, chiết
   // khấu %), nơi nhóm không có tác dụng và chỉ thêm nhiễu mắt. Mặc định bật cho các field
   // tiền (đơn giá, thành tiền, phí vận chuyển...).
-  thousandSeparator?: boolean
+  thousandSeparator?: boolean;
   // Dòng gợi ý dưới ô nhập (vd "≈ 1.234.000 VND" cho đơn giá ngoại tệ) — có slot này nên chỗ
   // cần một gợi ý sống theo giá trị đang gõ không phải dựng lại NumericFormat bằng tay.
-  description?: ReactNode
-}
+  description?: ReactNode;
+};
 
 // Field value là number thật (`undefined` khi ô trống) — đúng với `values.floatValue` mà
 // react-number-format trả về, và đúng với kiểu z.input mà mỗi schema số khai báo (xem
@@ -101,10 +100,10 @@ export function NumberField({
   thousandSeparator = true,
   description,
 }: NumberFieldProps) {
-  const field = useFieldContext<number | undefined>()
-  const inputId = field.name
+  const field = useFieldContext<number | undefined>();
+  const inputId = field.name;
   const isInvalid =
-    field.state.meta.isTouched && field.state.meta.errors.length > 0
+    field.state.meta.isTouched && field.state.meta.errors.length > 0;
 
   return (
     <Field className={className} data-invalid={isInvalid}>
@@ -121,8 +120,8 @@ export function NumberField({
         placeholder={placeholder}
         className="h-9 bg-card text-xs"
         // `?? ""` chỉ để tránh cảnh báo controlled → uncontrolled của React khi ô trống.
-        value={field.state.value ?? ""}
-        thousandSeparator={thousandSeparator ? "." : undefined}
+        value={field.state.value ?? ''}
+        thousandSeparator={thousandSeparator ? '.' : undefined}
         decimalSeparator=","
         allowNegative={false}
         onBlur={field.handleBlur}
@@ -137,20 +136,20 @@ export function NumberField({
       ) : null}
       <FieldError errors={field.state.meta.errors} />
     </Field>
-  )
+  );
 }
 
 type TextareaFieldProps = {
-  label: string
-  required?: boolean
-  placeholder?: string
-  disabled?: boolean
-  className?: string
+  label: string;
+  required?: boolean;
+  placeholder?: string;
+  disabled?: boolean;
+  className?: string;
   // Caps the HTML input and renders a live "x/N" counter under the field — the Zod schema's
   // `.max(N)` stays the source of truth for validation; this is only the UX affordance, so the
   // two must agree at each call site.
-  maxLength?: number
-}
+  maxLength?: number;
+};
 
 export function TextareaField({
   label,
@@ -160,8 +159,8 @@ export function TextareaField({
   className,
   maxLength,
 }: TextareaFieldProps) {
-  const field = useFieldContext<string>()
-  const inputId = field.name
+  const field = useFieldContext<string>();
+  const inputId = field.name;
 
   return (
     <Field className={className}>
@@ -191,24 +190,24 @@ export function TextareaField({
         ) : null}
       </div>
     </Field>
-  )
+  );
 }
 
 type PasswordFieldProps = {
-  label: string
-  placeholder?: string
-  disabled?: boolean
-}
+  label: string;
+  placeholder?: string;
+  disabled?: boolean;
+};
 
 export function PasswordField({
   label,
   placeholder,
   disabled,
 }: PasswordFieldProps) {
-  const field = useFieldContext<string | undefined>()
-  const [showPassword, setShowPassword] = useState(false)
+  const field = useFieldContext<string | undefined>();
+  const [showPassword, setShowPassword] = useState(false);
   const isInvalid =
-    field.state.meta.isTouched && field.state.meta.errors.length > 0
+    field.state.meta.isTouched && field.state.meta.errors.length > 0;
 
   return (
     <Field data-invalid={isInvalid}>
@@ -222,11 +221,11 @@ export function PasswordField({
         <Input
           id={field.name}
           name={field.name}
-          type={showPassword ? "text" : "password"}
+          type={showPassword ? 'text' : 'password'}
           placeholder={placeholder}
           autoComplete="new-password"
           className="h-9 bg-card pr-9 text-xs"
-          value={field.state.value ?? ""}
+          value={field.state.value ?? ''}
           onBlur={field.handleBlur}
           onChange={(event) => field.handleChange(event.target.value)}
           aria-invalid={isInvalid}
@@ -239,7 +238,7 @@ export function PasswordField({
           className="absolute top-1/2 right-1 -translate-y-1/2"
           onClick={() => setShowPassword(!showPassword)}
           disabled={disabled}
-          aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
+          aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
         >
           {showPassword ? (
             <EyeOff className="size-4" />
@@ -250,25 +249,25 @@ export function PasswordField({
       </div>
       <FieldError errors={field.state.meta.errors} />
     </Field>
-  )
+  );
 }
 
 type SelectOption = {
-  value: string
-  label: string
-}
+  value: string;
+  label: string;
+};
 
 type SelectFieldProps = {
-  label: string
-  required?: boolean
-  placeholder?: string
-  options: SelectOption[]
-  disabled?: boolean
+  label: string;
+  required?: boolean;
+  placeholder?: string;
+  options: SelectOption[];
+  disabled?: boolean;
   // Options list is still loading (a `useQuery` the caller can't prefetch in the loader, e.g.
   // gated behind a permission or another field's value) — swaps the placeholder to "Đang tải..."
   // instead of the caller building that string itself. Mirrors `ComboboxField`'s `isPending`.
-  isPending?: boolean
-}
+  isPending?: boolean;
+};
 
 export function SelectField({
   label,
@@ -278,9 +277,9 @@ export function SelectField({
   disabled,
   isPending,
 }: SelectFieldProps) {
-  const field = useFieldContext<string | undefined>()
+  const field = useFieldContext<string | undefined>();
   const isInvalid =
-    field.state.meta.isTouched && field.state.meta.errors.length > 0
+    field.state.meta.isTouched && field.state.meta.errors.length > 0;
 
   return (
     <Field data-invalid={isInvalid}>
@@ -302,7 +301,7 @@ export function SelectField({
           aria-invalid={isInvalid}
           className="h-9 w-full bg-card text-xs"
         >
-          <SelectValue placeholder={isPending ? "Đang tải..." : placeholder} />
+          <SelectValue placeholder={isPending ? 'Đang tải...' : placeholder} />
         </SelectTrigger>
         <SelectContent>
           {options.map((option) => (
@@ -318,16 +317,16 @@ export function SelectField({
       </Select>
       <FieldError errors={field.state.meta.errors} />
     </Field>
-  )
+  );
 }
 
 type DateFieldProps = {
-  label: string
-  required?: boolean
-  disabled?: boolean
-  minDate?: string
-  maxDate?: string
-}
+  label: string;
+  required?: boolean;
+  disabled?: boolean;
+  minDate?: string;
+  maxDate?: string;
+};
 
 export function DateField({
   label,
@@ -336,9 +335,9 @@ export function DateField({
   minDate,
   maxDate,
 }: DateFieldProps) {
-  const field = useFieldContext<string>()
+  const field = useFieldContext<string>();
   const isInvalid =
-    field.state.meta.isTouched && field.state.meta.errors.length > 0
+    field.state.meta.isTouched && field.state.meta.errors.length > 0;
 
   return (
     <Field data-invalid={isInvalid}>
@@ -355,13 +354,13 @@ export function DateField({
       />
       <FieldError errors={field.state.meta.errors} />
     </Field>
-  )
+  );
 }
 
 export function DateTimeField({ label, required, disabled }: DateFieldProps) {
-  const field = useFieldContext<string>()
+  const field = useFieldContext<string>();
   const isInvalid =
-    field.state.meta.isTouched && field.state.meta.errors.length > 0
+    field.state.meta.isTouched && field.state.meta.errors.length > 0;
 
   return (
     <Field data-invalid={isInvalid}>
@@ -376,21 +375,21 @@ export function DateTimeField({ label, required, disabled }: DateFieldProps) {
       />
       <FieldError errors={field.state.meta.errors} />
     </Field>
-  )
+  );
 }
 
 type RadioPillOption<TValue extends string> = {
-  value: TValue
-  label: string
-}
+  value: TValue;
+  label: string;
+};
 
 type RadioPillFieldProps<TValue extends string> = {
-  label: string
-  required?: boolean
-  options: RadioPillOption<TValue>[]
-  disabled?: boolean
-  className?: string
-}
+  label: string;
+  required?: boolean;
+  options: RadioPillOption<TValue>[];
+  disabled?: boolean;
+  className?: string;
+};
 
 export function RadioPillField<TValue extends string>({
   label,
@@ -399,10 +398,10 @@ export function RadioPillField<TValue extends string>({
   disabled,
   className,
 }: RadioPillFieldProps<TValue>) {
-  const field = useFieldContext<TValue>()
+  const field = useFieldContext<TValue>();
 
   return (
-    <div className={cn("space-y-1.5", className)}>
+    <div className={cn('space-y-1.5', className)}>
       <span className="block text-xs font-medium text-foreground">
         {label} {required ? <span className="text-destructive">*</span> : null}
       </span>
@@ -423,16 +422,16 @@ export function RadioPillField<TValue extends string>({
         ))}
       </RadioGroup>
     </div>
-  )
+  );
 }
 
 type SwitchFieldProps = {
-  label: string
-  onLabel: string
-  offLabel: string
-  disabled?: boolean
-  className?: string
-}
+  label: string;
+  onLabel: string;
+  offLabel: string;
+  disabled?: boolean;
+  className?: string;
+};
 
 export function SwitchField({
   label,
@@ -441,10 +440,10 @@ export function SwitchField({
   disabled,
   className,
 }: SwitchFieldProps) {
-  const field = useFieldContext<boolean>()
+  const field = useFieldContext<boolean>();
 
   return (
-    <div className={cn("space-y-1.5", className)}>
+    <div className={cn('space-y-1.5', className)}>
       <span className="block text-xs font-medium text-foreground">{label}</span>
       <Switch
         className="flex h-9 cursor-pointer items-center gap-2 text-xs font-medium text-foreground"
@@ -455,5 +454,5 @@ export function SwitchField({
         {field.state.value ? onLabel : offLabel}
       </Switch>
     </div>
-  )
+  );
 }

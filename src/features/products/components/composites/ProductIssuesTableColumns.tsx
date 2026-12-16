@@ -1,32 +1,32 @@
-import { createColumnHelper } from "@tanstack/react-table"
-import type { appTableFeatures } from "@/lib/table-features"
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { Gallery } from "@solar-icons/react"
+import { Gallery } from '@solar-icons/react';
+import { createColumnHelper } from '@tanstack/react-table';
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import type { appTableFeatures } from '@/lib/table-features';
 
-import type { ItemIssue } from "@/lib/types/item.type"
+import type { ItemIssue } from '@/lib/types/item.type';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
-const col = createColumnHelper<typeof appTableFeatures, ItemIssue>()
+const col = createColumnHelper<typeof appTableFeatures, ItemIssue>();
 
 export const itemIssueColumns = col.columns([
   col.display({
-    id: "index",
-    header: "#",
+    id: 'index',
+    header: '#',
     cell: ({ row }) => row.index + 1,
     meta: {
-      headerClassName: "w-12 text-center",
-      cellClassName: "text-center text-muted-foreground",
+      headerClassName: 'w-12 text-center',
+      cellClassName: 'text-center text-muted-foreground',
     },
   }),
   col.display({
-    id: "supply",
-    header: "Vật tư",
-    meta: { headerClassName: "min-w-64" },
+    id: 'supply',
+    header: 'Vật tư',
+    meta: { headerClassName: 'min-w-64' },
     cell: ({ row }) => {
-      const supply = row.original
+      const supply = row.original;
       const image =
-        typeof supply.image === "string" ? { url: supply.image } : supply.image
+        typeof supply.image === 'string' ? { url: supply.image } : supply.image;
 
       return (
         <div className="flex min-w-0 items-center gap-3 py-1">
@@ -46,20 +46,20 @@ export const itemIssueColumns = col.columns([
             </p>
           </div>
         </div>
-      )
+      );
     },
   }),
   col.accessor((row) => row.unit.name, {
-    id: "unit",
-    header: "ĐVT",
-    meta: { headerClassName: "min-w-20" },
+    id: 'unit',
+    header: 'ĐVT',
+    meta: { headerClassName: 'min-w-20' },
   }),
-  col.accessor("requiredQty", {
-    header: "Định mức / 1 bộ",
+  col.accessor('requiredQty', {
+    header: 'Định mức / 1 bộ',
     meta: {
-      headerClassName: "min-w-32 text-right",
-      cellClassName: "text-right font-medium text-foreground",
+      headerClassName: 'min-w-32 text-right',
+      cellClassName: 'text-right font-medium text-foreground',
     },
     cell: ({ getValue }) => quantityFormatter.format(getValue()),
   }),
-])
+]);

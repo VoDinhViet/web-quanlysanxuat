@@ -1,11 +1,11 @@
-import { Gallery } from "@solar-icons/react"
+import { Gallery } from '@solar-icons/react';
 
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
 
 type OrderItemProductCellProps = {
-  name: string
-  imageUrl?: string
-}
+  name: string;
+  imageUrl?: string;
+};
 
 // Ô "Sản phẩm" của bảng nhập số lượng (bước ③ Tạo/Sửa đơn hàng): ảnh + tên. Ảnh/Rev là field
 // UI-only trong `OrderItemFormValue`, ghi lúc chọn sản phẩm.
@@ -23,8 +23,8 @@ export function OrderItemProductCell({
         )}
       </div>
       <span className="min-w-0 truncate font-medium text-foreground">
-        {name || "—"}
+        {name || '—'}
       </span>
     </div>
-  )
+  );
 }

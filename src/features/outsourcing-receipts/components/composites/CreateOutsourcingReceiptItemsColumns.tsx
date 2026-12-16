@@ -1,31 +1,30 @@
-import { Link } from "@tanstack/react-router"
-import { createColumnHelper } from "@tanstack/react-table"
-import type { appTableFeatures } from "@/lib/table-features"
-import { Trash2 } from "lucide-react"
-import type { AnyFieldApi } from "@tanstack/react-form"
-
-import { Button } from "@/components/ui/button"
+import type { AnyFieldApi } from '@tanstack/react-form';
+import { Link } from '@tanstack/react-router';
+import { createColumnHelper } from '@tanstack/react-table';
+import { Trash2 } from 'lucide-react';
+import { ItemImageCell } from '@/components/shared/primitives/ItemImageCell';
+import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
+import { TableTextCellInput } from '@/components/shared/primitives/TableTextCellInput';
+import { Button } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { NumericCellInput } from "@/components/shared/primitives/NumericCellInput"
-import { TableTextCellInput } from "@/components/shared/primitives/TableTextCellInput"
-import type { CreateOutsourcingReceiptItemValue } from "@/features/outsourcing-receipts/schemas/create-outsourcing-receipt.schema"
-import { ItemImageCell } from "@/components/shared/primitives/ItemImageCell"
+} from '@/components/ui/tooltip';
+import type { CreateOutsourcingReceiptItemValue } from '@/features/outsourcing-receipts/schemas/create-outsourcing-receipt.schema';
+import type { appTableFeatures } from '@/lib/table-features';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const createOutsourcingReceiptItemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   CreateOutsourcingReceiptItemValue
->()
+>();
 
 type BuildCreateOutsourcingReceiptItemColumnsArgs = {
-  itemsField: AnyFieldApi
-  disabled?: boolean
-}
+  itemsField: AnyFieldApi;
+  disabled?: boolean;
+};
 
 // Own useReactTable columns cho bước ② — mỗi ô ghi trực tiếp vào `itemsField` qua row.index, cùng
 // idiom CreateOutsourcingOrderItemsColumns.tsx. SL nhận vượt "SL còn lại" vẫn gõ được (không khoá
@@ -36,16 +35,16 @@ export function buildCreateOutsourcingReceiptItemColumns({
 }: BuildCreateOutsourcingReceiptItemColumnsArgs) {
   return createOutsourcingReceiptItemColumnHelper.columns([
     createOutsourcingReceiptItemColumnHelper.display({
-      id: "index",
-      header: "STT",
-      meta: { headerClassName: "w-10" },
+      id: 'index',
+      header: 'STT',
+      meta: { headerClassName: 'w-10' },
       cell: ({ row }) => (
         <span className="text-muted-foreground">{row.index + 1}</span>
       ),
     }),
-    createOutsourcingReceiptItemColumnHelper.accessor("outsourcingOrderCode", {
-      header: "OS-OUT",
-      meta: { headerClassName: "min-w-24" },
+    createOutsourcingReceiptItemColumnHelper.accessor('outsourcingOrderCode', {
+      header: 'OS-OUT',
+      meta: { headerClassName: 'min-w-24' },
       cell: ({ getValue, row }) => (
         <Link
           to="/manage/outsourcing-orders/$outsourcingOrderId"
@@ -57,9 +56,9 @@ export function buildCreateOutsourcingReceiptItemColumns({
       ),
     }),
     createOutsourcingReceiptItemColumnHelper.display({
-      id: "image",
-      header: "Hình ảnh",
-      meta: { headerClassName: "w-20 text-center" },
+      id: 'image',
+      header: 'Hình ảnh',
+      meta: { headerClassName: 'w-20 text-center' },
       cell: ({ row }) => (
         <ItemImageCell
           image={row.original.image}
@@ -68,9 +67,9 @@ export function buildCreateOutsourcingReceiptItemColumns({
       ),
     }),
     createOutsourcingReceiptItemColumnHelper.display({
-      id: "item",
-      header: "Chi tiết",
-      meta: { headerClassName: "min-w-40" },
+      id: 'item',
+      header: 'Chi tiết',
+      meta: { headerClassName: 'min-w-40' },
       cell: ({ row }) => (
         <div>
           <p className="text-xs font-medium text-foreground">
@@ -82,52 +81,52 @@ export function buildCreateOutsourcingReceiptItemColumns({
         </div>
       ),
     }),
-    createOutsourcingReceiptItemColumnHelper.accessor("operationName", {
-      header: "Công đoạn",
-      meta: { headerClassName: "min-w-28" },
+    createOutsourcingReceiptItemColumnHelper.accessor('operationName', {
+      header: 'Công đoạn',
+      meta: { headerClassName: 'min-w-28' },
     }),
-    createOutsourcingReceiptItemColumnHelper.accessor("unitName", {
-      header: "ĐVT",
+    createOutsourcingReceiptItemColumnHelper.accessor('unitName', {
+      header: 'ĐVT',
       meta: {
-        headerClassName: "w-14",
-        cellClassName: "text-muted-foreground",
+        headerClassName: 'w-14',
+        cellClassName: 'text-muted-foreground',
       },
     }),
-    createOutsourcingReceiptItemColumnHelper.accessor("sentQuantity", {
-      header: "SL đã gửi",
+    createOutsourcingReceiptItemColumnHelper.accessor('sentQuantity', {
+      header: 'SL đã gửi',
       meta: {
-        headerClassName: "w-24 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
-      },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
-    }),
-    createOutsourcingReceiptItemColumnHelper.accessor("receivedQuantity", {
-      header: "SL đã nhận",
-      meta: {
-        headerClassName: "w-24 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'w-24 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
-    createOutsourcingReceiptItemColumnHelper.accessor("remainingQuantity", {
-      header: "Còn lại",
+    createOutsourcingReceiptItemColumnHelper.accessor('receivedQuantity', {
+      header: 'SL đã nhận',
       meta: {
-        headerClassName: "w-24 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'w-24 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
+      },
+      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+    }),
+    createOutsourcingReceiptItemColumnHelper.accessor('remainingQuantity', {
+      header: 'Còn lại',
+      meta: {
+        headerClassName: 'w-24 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
     createOutsourcingReceiptItemColumnHelper.display({
-      id: "quantity",
+      id: 'quantity',
       header: () => (
         <>
           SL nhận lần này <span className="text-destructive">*</span>
         </>
       ),
-      meta: { headerClassName: "w-32 text-right" },
+      meta: { headerClassName: 'w-32 text-right' },
       cell: ({ row }) => {
-        const item = row.original
-        const exceedsRemaining = (item.quantity ?? 0) > item.remainingQuantity
+        const item = row.original;
+        const exceedsRemaining = (item.quantity ?? 0) > item.remainingQuantity;
 
         return (
           <div>
@@ -146,15 +145,15 @@ export function buildCreateOutsourcingReceiptItemColumns({
               </p>
             )}
           </div>
-        )
+        );
       },
     }),
     createOutsourcingReceiptItemColumnHelper.display({
-      id: "weight",
-      header: "Trọng lượng (kg)",
-      meta: { headerClassName: "w-28 text-right" },
+      id: 'weight',
+      header: 'Trọng lượng (kg)',
+      meta: { headerClassName: 'w-28 text-right' },
       cell: ({ row }) => {
-        const item = row.original
+        const item = row.original;
         return (
           <NumericCellInput
             value={item.weight}
@@ -164,15 +163,15 @@ export function buildCreateOutsourcingReceiptItemColumns({
               itemsField.replaceValue(row.index, { ...item, weight: value })
             }
           />
-        )
+        );
       },
     }),
     createOutsourcingReceiptItemColumnHelper.display({
-      id: "area",
-      header: "Diện tích (m²)",
-      meta: { headerClassName: "w-28 text-right" },
+      id: 'area',
+      header: 'Diện tích (m²)',
+      meta: { headerClassName: 'w-28 text-right' },
       cell: ({ row }) => {
-        const item = row.original
+        const item = row.original;
         return (
           <NumericCellInput
             value={item.area}
@@ -182,16 +181,16 @@ export function buildCreateOutsourcingReceiptItemColumns({
               itemsField.replaceValue(row.index, { ...item, area: value })
             }
           />
-        )
+        );
       },
     }),
     createOutsourcingReceiptItemColumnHelper.display({
-      id: "note",
-      header: "Ghi chú",
-      meta: { headerClassName: "w-40" },
+      id: 'note',
+      header: 'Ghi chú',
+      meta: { headerClassName: 'w-40' },
       cell: ({ row }) => {
-        const item = row.original
-        const inputId = `os-in-note-${row.index}`
+        const item = row.original;
+        const inputId = `os-in-note-${row.index}`;
         return (
           <>
             <label htmlFor={inputId} className="sr-only">
@@ -207,15 +206,15 @@ export function buildCreateOutsourcingReceiptItemColumns({
               }
             />
           </>
-        )
+        );
       },
     }),
     createOutsourcingReceiptItemColumnHelper.display({
-      id: "actions",
-      header: "Thao tác",
+      id: 'actions',
+      header: 'Thao tác',
       meta: {
-        headerClassName: "w-14 text-center",
-        cellClassName: "text-center",
+        headerClassName: 'w-14 text-center',
+        cellClassName: 'text-center',
       },
       cell: ({ row }) => (
         <Tooltip>
@@ -238,5 +237,5 @@ export function buildCreateOutsourcingReceiptItemColumns({
         </Tooltip>
       ),
     }),
-  ])
+  ]);
 }

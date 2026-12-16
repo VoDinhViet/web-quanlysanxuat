@@ -1,36 +1,35 @@
-import { createServerFn } from "@tanstack/react-start"
-import axios from "axios"
-import { z } from "zod"
+import { createServerFn } from '@tanstack/react-start';
+import axios from 'axios';
+import { z } from 'zod';
+import type { ApiErrorResponse } from '@/lib/http';
+import { http, logHttpError } from '@/lib/http';
+import type { Unit } from '@/lib/types/unit.type';
 
-import { http, logHttpError } from "@/lib/http"
-import type { ApiErrorResponse } from "@/lib/http"
-import type { Unit } from "@/lib/types/unit.type"
-
-const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
+const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveGetUnitErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE
+    return GENERIC_ERROR_MESSAGE;
   }
 
   switch (error.response?.data.errorCode) {
-    case "unit.error.not_found":
-      return "Không tìm thấy đơn vị tính."
+    case 'unit.error.not_found':
+      return 'Không tìm thấy đơn vị tính.';
     default:
-      return GENERIC_ERROR_MESSAGE
+      return GENERIC_ERROR_MESSAGE;
   }
 }
 
-export const getUnit = createServerFn({ method: "GET" })
+export const getUnit = createServerFn({ method: 'GET' })
   .validator(z.object({ unitId: z.uuid() }))
   .handler(async ({ data }): Promise<Unit> => {
     try {
-      const response = await http.get<Unit>(`/api/units/${data.unitId}`)
+      const response = await http.get<Unit>(`/api/units/${data.unitId}`);
 
-      return response.data
+      return response.data;
     } catch (error) {
-      logHttpError(error, "getUnit")
+      logHttpError(error, 'getUnit');
 
-      throw new Error(resolveGetUnitErrorMessage(error))
+      throw new Error(resolveGetUnitErrorMessage(error));
     }
-  })
+  });

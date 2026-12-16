@@ -1,41 +1,41 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useServerFn } from "@tanstack/react-start"
-import { toast } from "sonner"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { toast } from 'sonner';
 
-import { createBomOperation } from "@/features/products/api/server-functions/create-bom-operation.api"
-import { createRoutingOperation } from "@/features/products/api/server-functions/create-routing-operation.api"
-import { deleteBomOperation } from "@/features/products/api/server-functions/delete-bom-operation.api"
-import { deleteRoutingOperation } from "@/features/products/api/server-functions/delete-routing-operation.api"
-import { updateBomOperation } from "@/features/products/api/server-functions/update-bom-operation.api"
-import { updateRoutingOperation } from "@/features/products/api/server-functions/update-routing-operation.api"
-import type { ProductOperation } from "@/lib/types/operation.type"
+import { createBomOperation } from '@/features/products/api/server-functions/create-bom-operation.api';
+import { createRoutingOperation } from '@/features/products/api/server-functions/create-routing-operation.api';
+import { deleteBomOperation } from '@/features/products/api/server-functions/delete-bom-operation.api';
+import { deleteRoutingOperation } from '@/features/products/api/server-functions/delete-routing-operation.api';
+import { updateBomOperation } from '@/features/products/api/server-functions/update-bom-operation.api';
+import { updateRoutingOperation } from '@/features/products/api/server-functions/update-routing-operation.api';
+import type { ProductOperation } from '@/lib/types/operation.type';
 
 // `bomItemId` omit = công đoạn Cấp 0 (route riêng `items/:itemId/operations`, bảng
 // `routing_operations` — Cấp 0 không phải một node `bom_items`, nên không có id nào để truyền cho
 // route bom-operations); có giá trị = công đoạn của chính node COMPONENT đó (route
 // `.../bom/items/:bomItemId/operations`).
 export type OperationsTarget = {
-  productId: string
-  bomItemId?: string
-}
+  productId: string;
+  bomItemId?: string;
+};
 
-type MoveDirection = "up" | "down"
+type MoveDirection = 'up' | 'down';
 
 type CreateOperationInput = {
-  operationId: string
-  sortOrder: number
-  note?: string
-}
+  operationId: string;
+  sortOrder: number;
+  note?: string;
+};
 
 type SortOrderSwapPair = {
-  stepId: string
-  sortOrder: number
-}
+  stepId: string;
+  sortOrder: number;
+};
 
 function useCreateOperation(target: OperationsTarget) {
-  const queryClient = useQueryClient()
-  const createBomFn = useServerFn(createBomOperation)
-  const createRoutingFn = useServerFn(createRoutingOperation)
+  const queryClient = useQueryClient();
+  const createBomFn = useServerFn(createBomOperation);
+  const createRoutingFn = useServerFn(createRoutingOperation);
 
   return useMutation({
     mutationFn: (input: CreateOperationInput) =>
@@ -58,17 +58,17 @@ function useCreateOperation(target: OperationsTarget) {
             },
           }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["items"] })
-      toast.success("Đã thêm công đoạn thành công")
+      await queryClient.invalidateQueries({ queryKey: ['items'] });
+      toast.success('Đã thêm công đoạn thành công');
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 }
 
 function useMoveOperation(target: OperationsTarget) {
-  const queryClient = useQueryClient()
-  const updateBomFn = useServerFn(updateBomOperation)
-  const updateRoutingFn = useServerFn(updateRoutingOperation)
+  const queryClient = useQueryClient();
+  const updateBomFn = useServerFn(updateBomOperation);
+  const updateRoutingFn = useServerFn(updateRoutingOperation);
 
   return useMutation({
     mutationFn: (pairs: SortOrderSwapPair[]) =>
@@ -89,20 +89,20 @@ function useMoveOperation(target: OperationsTarget) {
                   stepId: pair.stepId,
                   sortOrder: pair.sortOrder,
                 },
-              })
-        )
+              }),
+        ),
       ),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["items"] })
+      await queryClient.invalidateQueries({ queryKey: ['items'] });
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 }
 
 function useDeleteOperation(target: OperationsTarget) {
-  const queryClient = useQueryClient()
-  const deleteBomFn = useServerFn(deleteBomOperation)
-  const deleteRoutingFn = useServerFn(deleteRoutingOperation)
+  const queryClient = useQueryClient();
+  const deleteBomFn = useServerFn(deleteBomOperation);
+  const deleteRoutingFn = useServerFn(deleteRoutingOperation);
 
   return useMutation({
     mutationFn: (stepId: string) =>
@@ -118,17 +118,17 @@ function useDeleteOperation(target: OperationsTarget) {
             data: { itemId: target.productId, stepId },
           }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["items"] })
-      toast.success("Đã xoá công đoạn thành công")
+      await queryClient.invalidateQueries({ queryKey: ['items'] });
+      toast.success('Đã xoá công đoạn thành công');
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 }
 
 export interface UseProductOperationsResult {
-  create: (operationId: string, note?: string) => void
-  move: (index: number, direction: MoveDirection) => void
-  remove: (stepId: string) => void
+  create: (operationId: string, note?: string) => void;
+  move: (index: number, direction: MoveDirection) => void;
+  remove: (stepId: string) => void;
 }
 
 /**
@@ -137,42 +137,42 @@ export interface UseProductOperationsResult {
  */
 export function useProductOperations(
   target: OperationsTarget,
-  productOperations: ProductOperation[]
+  productOperations: ProductOperation[],
 ): UseProductOperationsResult {
-  const createOperation = useCreateOperation(target)
-  const moveOperation = useMoveOperation(target)
-  const deleteOperation = useDeleteOperation(target)
+  const createOperation = useCreateOperation(target);
+  const moveOperation = useMoveOperation(target);
+  const deleteOperation = useDeleteOperation(target);
 
   function create(operationId: string, note?: string) {
     const nextSortOrder =
       productOperations.reduce(
         (max, step) => Math.max(max, step.sortOrder),
-        -1
-      ) + 1
+        -1,
+      ) + 1;
 
     createOperation.mutate({
       operationId,
       sortOrder: nextSortOrder,
       note,
-    })
+    });
   }
 
   function move(index: number, direction: MoveDirection) {
-    const targetIndex = direction === "up" ? index - 1 : index + 1
-    if (targetIndex < 0 || targetIndex >= productOperations.length) return
+    const targetIndex = direction === 'up' ? index - 1 : index + 1;
+    if (targetIndex < 0 || targetIndex >= productOperations.length) return;
 
-    const currentStep = productOperations[index]
-    const targetStep = productOperations[targetIndex]
+    const currentStep = productOperations[index];
+    const targetStep = productOperations[targetIndex];
 
     moveOperation.mutate([
       { stepId: currentStep.id, sortOrder: targetStep.sortOrder },
       { stepId: targetStep.id, sortOrder: currentStep.sortOrder },
-    ])
+    ]);
   }
 
   return {
     create,
     move,
     remove: deleteOperation.mutate,
-  }
+  };
 }

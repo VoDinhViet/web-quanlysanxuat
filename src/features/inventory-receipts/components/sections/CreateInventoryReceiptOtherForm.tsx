@@ -1,38 +1,38 @@
-import { useState } from "react"
-import { revalidateLogic, useField, useStore } from "@tanstack/react-form"
-import { useNavigate } from "@tanstack/react-router"
-import { AltArrowLeft, AltArrowRight, CheckCircle } from "@solar-icons/react"
-import { Loader2, Save } from "lucide-react"
+import { AltArrowLeft, AltArrowRight, CheckCircle } from '@solar-icons/react';
+import { revalidateLogic, useField, useStore } from '@tanstack/react-form';
+import { useNavigate } from '@tanstack/react-router';
+import { Loader2, Save } from 'lucide-react';
+import { useState } from 'react';
 
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent } from "@/components/ui/tabs"
-import { CreateInventoryReceiptOtherConfirmSection } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptOtherConfirmSection"
-import { CreateInventoryReceiptOtherHeaderSection } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptOtherHeaderSection"
-import { CreateInventoryReceiptReturnItemsSection } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptReturnItemsSection"
-import { CreateInventoryReceiptOtherPickerSection } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptOtherPickerSection"
-import { CreateInventoryReceiptOtherHelpPanel } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptOtherHelpPanel"
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { CreateInventoryReceiptOtherHelpPanel } from '@/features/inventory-receipts/components/composites/CreateInventoryReceiptOtherHelpPanel';
+import { CreateInventoryReceiptOtherConfirmSection } from '@/features/inventory-receipts/components/sections/CreateInventoryReceiptOtherConfirmSection';
+import { CreateInventoryReceiptOtherHeaderSection } from '@/features/inventory-receipts/components/sections/CreateInventoryReceiptOtherHeaderSection';
+import { CreateInventoryReceiptOtherPickerSection } from '@/features/inventory-receipts/components/sections/CreateInventoryReceiptOtherPickerSection';
+import type { InventoryReceiptOtherWizardStep } from '@/features/inventory-receipts/components/sections/CreateInventoryReceiptOtherStepsTabs';
 import {
   CreateInventoryReceiptOtherStepsTabs,
   stepItems,
-} from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptOtherStepsTabs"
-import { getReceiptDateRange } from "@/features/inventory-receipts/constants/receipt-date"
+} from '@/features/inventory-receipts/components/sections/CreateInventoryReceiptOtherStepsTabs';
+import { CreateInventoryReceiptReturnItemsSection } from '@/features/inventory-receipts/components/sections/CreateInventoryReceiptReturnItemsSection';
+import { getReceiptDateRange } from '@/features/inventory-receipts/constants/receipt-date';
+import { useCreateInventoryReceipt } from '@/features/inventory-receipts/hooks/use-create-inventory-receipt';
 import {
   createInventoryReceiptOtherFormDefaultValues,
   createInventoryReceiptOtherSchema,
-} from "@/features/inventory-receipts/schemas/create-inventory-receipt-other.schema"
-import { useCreateInventoryReceipt } from "@/features/inventory-receipts/hooks/use-create-inventory-receipt"
-import { useAppForm } from "@/hooks/use-app-form"
-import { getStepNav } from "@/lib/wizard-steps"
-import type { InventoryReceiptOtherWizardStep } from "@/features/inventory-receipts/components/sections/CreateInventoryReceiptOtherStepsTabs"
+} from '@/features/inventory-receipts/schemas/create-inventory-receipt-other.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import { getStepNav } from '@/lib/wizard-steps';
 
 // Vỏ wizard "Nhập từ khác" — 3 bước: Thông tin chung (lý do nhập) → Chọn vật tư (checkbox picker, nhiều
 // vật tư) → Nhập số lượng & Xác nhận (bảng số lượng + tóm tắt phiếu + nút lưu trên cùng một bước), cùng khuôn CreateInventoryReceiptReturnForm.tsx. Bước ② mở
 // khoá khi đã có ngày nhập + lý do.
 export function CreateInventoryReceiptOtherForm() {
   const navigate = useNavigate({
-    from: "/manage/inventory-receipts/create-receipt",
-  })
-  const { submit, isPending, shouldConfirmRef } = useCreateInventoryReceipt()
+    from: '/manage/inventory-receipts/create-receipt',
+  });
+  const { submit, isPending, shouldConfirmRef } = useCreateInventoryReceipt();
 
   const form = useAppForm({
     defaultValues: {
@@ -44,42 +44,43 @@ export function CreateInventoryReceiptOtherForm() {
       onDynamic: createInventoryReceiptOtherSchema,
     },
     onSubmit: ({ value }) => submit(value).catch(() => undefined),
-  })
+  });
 
-  const [step, setStep] = useState<InventoryReceiptOtherWizardStep>("info")
+  const [step, setStep] = useState<InventoryReceiptOtherWizardStep>('info');
 
-  const requiresIqc = useField({ form, name: "requiresIqc" }).state.value
+  const requiresIqc = useField({ form, name: 'requiresIqc' }).state.value;
   const hasInfo = useStore(
     form.store,
-    (state) => Boolean(state.values.receiptDate) && Boolean(state.values.reason)
-  )
+    (state) =>
+      Boolean(state.values.receiptDate) && Boolean(state.values.reason),
+  );
   const hasItems = useStore(
     form.store,
-    (state) => state.values.items.length > 0
-  )
+    (state) => state.values.items.length > 0,
+  );
 
   function handleStepValueChange(value: unknown) {
-    const nextStep = stepItems.find((item) => item.value === value)
+    const nextStep = stepItems.find((item) => item.value === value);
 
     if (nextStep) {
-      setStep(nextStep.value)
+      setStep(nextStep.value);
     }
   }
 
   const { prevStep, prevLabel, nextStep, nextLabel } = getStepNav(
     stepItems,
-    step
-  )
+    step,
+  );
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
         // Enter trong ô nhập chỉ lưu nháp, không xác nhận phiếu.
-        shouldConfirmRef.current = false
-        form.handleSubmit()
+        shouldConfirmRef.current = false;
+        form.handleSubmit();
       }}
       noValidate
       className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_20rem]"
@@ -139,7 +140,7 @@ export function CreateInventoryReceiptOtherForm() {
               disabled={isPending}
               onClick={() =>
                 void navigate({
-                  to: "/manage/inventory-receipts",
+                  to: '/manage/inventory-receipts',
                   search: { page: 1, limit: 10 },
                 })
               }
@@ -151,7 +152,7 @@ export function CreateInventoryReceiptOtherForm() {
           {nextStep ? (
             <Button
               type="button"
-              disabled={!(step === "info" ? hasInfo : hasItems)}
+              disabled={!(step === 'info' ? hasInfo : hasItems)}
               onClick={() => setStep(nextStep)}
             >
               {nextLabel}
@@ -164,9 +165,9 @@ export function CreateInventoryReceiptOtherForm() {
                 variant="outline"
                 disabled={isPending}
                 onClick={() => {
-                  shouldConfirmRef.current = false
-                  if (form.state.isSubmitting) return
-                  form.handleSubmit()
+                  shouldConfirmRef.current = false;
+                  if (form.state.isSubmitting) return;
+                  form.handleSubmit();
                 }}
               >
                 <Save className="size-4" />
@@ -181,9 +182,9 @@ export function CreateInventoryReceiptOtherForm() {
                     type="button"
                     disabled={!canSubmit || isSubmitting || isPending}
                     onClick={() => {
-                      shouldConfirmRef.current = true
-                      if (form.state.isSubmitting) return
-                      form.handleSubmit()
+                      shouldConfirmRef.current = true;
+                      if (form.state.isSubmitting) return;
+                      form.handleSubmit();
                     }}
                   >
                     {isSubmitting || isPending ? (
@@ -195,8 +196,8 @@ export function CreateInventoryReceiptOtherForm() {
                       <>
                         <CheckCircle className="size-4" />
                         {requiresIqc
-                          ? "Xác nhận (Chờ IQC)"
-                          : "Xác nhận (Chờ nhập kho)"}
+                          ? 'Xác nhận (Chờ IQC)'
+                          : 'Xác nhận (Chờ nhập kho)'}
                       </>
                     )}
                   </Button>
@@ -209,5 +210,5 @@ export function CreateInventoryReceiptOtherForm() {
 
       <CreateInventoryReceiptOtherHelpPanel />
     </form>
-  )
+  );
 }

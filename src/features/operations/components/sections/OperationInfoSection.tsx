@@ -1,13 +1,13 @@
-import { withForm } from "@/hooks/use-app-form"
-import { updateOperationFormDefaultValues } from "@/features/operations/schemas/update-operation.schema"
+import { updateOperationFormDefaultValues } from '@/features/operations/schemas/update-operation.schema';
+import { withForm } from '@/hooks/use-app-form';
 import {
   operationStatusLabels,
   operationTypeLabels,
-} from "@/lib/types/operation.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
+} from '@/lib/types/operation.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-const statusOptions = buildOptionsFromLabels(operationStatusLabels)
-const typeOptions = buildOptionsFromLabels(operationTypeLabels)
+const statusOptions = buildOptionsFromLabels(operationStatusLabels);
+const typeOptions = buildOptionsFromLabels(operationTypeLabels);
 
 // The form instance is owned by OperationDetailPage, because the header's "Lưu" button sits
 // outside this panel and submits the same form.
@@ -20,10 +20,10 @@ export const OperationInfoSection = withForm({
     return (
       <form
         onSubmit={(event) => {
-          event.preventDefault()
-          event.stopPropagation()
-          if (form.state.isSubmitting) return
-          form.handleSubmit()
+          event.preventDefault();
+          event.stopPropagation();
+          if (form.state.isSubmitting) return;
+          form.handleSubmit();
         }}
         noValidate
       >
@@ -95,6 +95,6 @@ export const OperationInfoSection = withForm({
           </form.AppField>
         </div>
       </form>
-    )
+    );
   },
-})
+});

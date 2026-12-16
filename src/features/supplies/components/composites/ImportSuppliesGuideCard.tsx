@@ -1,50 +1,50 @@
+import type { IconProps } from '@solar-icons/react';
 import {
   CheckCircle,
   DangerCircle,
   DownloadMinimalistic,
   FileText,
   InfoCircle,
-} from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType } from "react"
+} from '@solar-icons/react';
+import type { ComponentType } from 'react';
 
-import { Button } from "@/components/ui/button"
-import { Spinner } from "@/components/ui/spinner"
-import { cn } from "@/lib/utils"
+import { Button } from '@/components/ui/button';
+import { Spinner } from '@/components/ui/spinner';
+import { cn } from '@/lib/utils';
 
 type GuideItem = {
-  icon: ComponentType<IconProps>
-  iconClassName: string
-  title: string
-  description: string
-}
+  icon: ComponentType<IconProps>;
+  iconClassName: string;
+  title: string;
+  description: string;
+};
 
 const guideItems: GuideItem[] = [
   {
     icon: FileText,
-    iconClassName: "text-success",
-    title: "Điền theo file mẫu",
-    description: "Giữ nguyên dòng tiêu đề, mỗi vật tư một dòng.",
+    iconClassName: 'text-success',
+    title: 'Điền theo file mẫu',
+    description: 'Giữ nguyên dòng tiêu đề, mỗi vật tư một dòng.',
   },
   {
     icon: DangerCircle,
-    iconClassName: "text-warning",
-    title: "Sửa lỗi ngay trên trang",
+    iconClassName: 'text-warning',
+    title: 'Sửa lỗi ngay trên trang',
     description:
-      "Ô lỗi được tô đỏ, bạn có thể sửa hoặc xoá dòng trước khi nhập.",
+      'Ô lỗi được tô đỏ, bạn có thể sửa hoặc xoá dòng trước khi nhập.',
   },
   {
     icon: CheckCircle,
-    iconClassName: "text-primary",
-    title: "Nhập khi hết lỗi",
-    description: "Hệ thống chỉ nhập khi tất cả dòng đều hợp lệ.",
+    iconClassName: 'text-primary',
+    title: 'Nhập khi hết lỗi',
+    description: 'Hệ thống chỉ nhập khi tất cả dòng đều hợp lệ.',
   },
-]
+];
 
 type ImportSuppliesGuideCardProps = {
-  isTemplatePending: boolean
-  onDownloadTemplate: () => void
-}
+  isTemplatePending: boolean;
+  onDownloadTemplate: () => void;
+};
 
 export function ImportSuppliesGuideCard({
   isTemplatePending,
@@ -85,7 +85,7 @@ export function ImportSuppliesGuideCard({
             ) : (
               <DownloadMinimalistic className="size-3.5" />
             )}
-            {isTemplatePending ? "Đang tải..." : "Tải về"}
+            {isTemplatePending ? 'Đang tải...' : 'Tải về'}
           </Button>
         </div>
 
@@ -93,16 +93,16 @@ export function ImportSuppliesGuideCard({
           {guideItems.map(
             ({ icon: Icon, iconClassName, title, description }) => (
               <li key={title} className="flex gap-3">
-                <Icon className={cn("mt-0.5 size-5 shrink-0", iconClassName)} />
+                <Icon className={cn('mt-0.5 size-5 shrink-0', iconClassName)} />
                 <div className="flex flex-col gap-0.5">
                   <p className="text-sm font-medium">{title}</p>
                   <p className="text-xs text-muted-foreground">{description}</p>
                 </div>
               </li>
-            )
+            ),
           )}
         </ul>
       </div>
     </aside>
-  )
+  );
 }

@@ -1,37 +1,37 @@
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation } from "@tanstack/react-query"
-import { Download } from "lucide-react"
-import { toast } from "sonner"
+import { useMutation } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Download } from 'lucide-react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
-import { exportInventoryReceipts } from "@/features/inventory-receipts/api/server-functions/export-inventory-receipts.api"
-import type { InventoryReceiptsSearchSchema } from "@/features/inventory-receipts/schemas/inventory-receipts-search.schema"
-import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
+import { Button } from '@/components/ui/button';
+import { exportInventoryReceipts } from '@/features/inventory-receipts/api/server-functions/export-inventory-receipts.api';
+import type { InventoryReceiptsSearchSchema } from '@/features/inventory-receipts/schemas/inventory-receipts-search.schema';
+import { downloadBase64File, XLSX_MIME_TYPE } from '@/lib/download-file';
 
 type ExportInventoryReceiptsButtonProps = {
-  search: InventoryReceiptsSearchSchema
-}
+  search: InventoryReceiptsSearchSchema;
+};
 
 export function ExportInventoryReceiptsButton({
   search,
 }: ExportInventoryReceiptsButtonProps) {
-  const exportInventoryReceiptsFn = useServerFn(exportInventoryReceipts)
+  const exportInventoryReceiptsFn = useServerFn(exportInventoryReceipts);
   const { mutateAsync: exportExcel, isPending: isExporting } = useMutation({
     mutationFn: () => exportInventoryReceiptsFn({ data: search }),
-  })
+  });
 
   const handleExport = () => {
     toast.promise(
       exportExcel().then(({ base64, filename }) => {
-        downloadBase64File(base64, filename, XLSX_MIME_TYPE)
+        downloadBase64File(base64, filename, XLSX_MIME_TYPE);
       }),
       {
-        loading: "Đang xuất file Excel phiếu nhập kho...",
-        success: "Đã xuất file Excel phiếu nhập kho",
-        error: (error) => error.message || "Xuất file thất bại",
-      }
-    )
-  }
+        loading: 'Đang xuất file Excel phiếu nhập kho...',
+        success: 'Đã xuất file Excel phiếu nhập kho',
+        error: (error) => error.message || 'Xuất file thất bại',
+      },
+    );
+  };
 
   return (
     <Button
@@ -42,7 +42,7 @@ export function ExportInventoryReceiptsButton({
       onClick={handleExport}
     >
       <Download className="size-4" />
-      {isExporting ? "Đang xuất..." : "Xuất Excel"}
+      {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
     </Button>
-  )
+  );
 }

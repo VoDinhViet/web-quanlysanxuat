@@ -1,23 +1,22 @@
-import { useSuspenseQuery } from "@tanstack/react-query"
-import { Package } from "lucide-react"
-import { Gallery } from "@solar-icons/react"
-import type { ReactNode } from "react"
+import { Gallery } from '@solar-icons/react';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { Package } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { itemQueryOptions } from '@/features/products/api';
+import { SupplierReturnReasonField } from '@/features/supplier-returns/components/composites/SupplierReturnReasonField';
+import { SupplierReturnDetailSectionCard } from '@/features/supplier-returns/components/layouts/SupplierReturnDetailSectionCard';
+import { SupplierReturnCodeCell } from '@/features/supplier-returns/components/primitives/SupplierReturnTableCells';
+import { useHasPermission } from '@/hooks/use-permissions';
+import { resolveFileUrl, resolveThumbnailUrl } from '@/lib/file-url';
+import type { FileResource } from '@/lib/types/file.type';
+import type { SupplierReturnDetail } from '@/lib/types/supplier-return.type';
+import { InventoryDocumentStatus } from '@/lib/types/supplier-return.type';
 
-import { useHasPermission } from "@/hooks/use-permissions"
-import { itemQueryOptions } from "@/features/products/api"
-import { SupplierReturnReasonField } from "@/features/supplier-returns/components/composites/SupplierReturnReasonField"
-import { SupplierReturnDetailSectionCard } from "@/features/supplier-returns/components/layouts/SupplierReturnDetailSectionCard"
-import { SupplierReturnCodeCell } from "@/features/supplier-returns/components/primitives/SupplierReturnTableCells"
-import { resolveFileUrl, resolveThumbnailUrl } from "@/lib/file-url"
-import { InventoryDocumentStatus } from "@/lib/types/supplier-return.type"
-import type { SupplierReturnDetail } from "@/lib/types/supplier-return.type"
-import type { FileResource } from "@/lib/types/file.type"
-
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type SupplierReturnItemInfoSectionProps = {
-  supplierReturn: SupplierReturnDetail
-}
+  supplierReturn: SupplierReturnDetail;
+};
 
 // Vật tư trả (image + fields) + Tham chiếu (IQC/nhập kho/PO) + Lý do trả folded into one card —
 // same "several related blocks under one header, separated by dividers" idiom as
@@ -29,8 +28,8 @@ type SupplierReturnItemInfoSectionProps = {
 export function SupplierReturnItemInfoSection({
   supplierReturn,
 }: SupplierReturnItemInfoSectionProps) {
-  const canUpdate = useHasPermission("inventory:update")
-  const isDraft = supplierReturn.status === InventoryDocumentStatus.DRAFT
+  const canUpdate = useHasPermission('inventory:update');
+  const isDraft = supplierReturn.status === InventoryDocumentStatus.DRAFT;
 
   return (
     <SupplierReturnDetailSectionCard
@@ -63,7 +62,7 @@ export function SupplierReturnItemInfoSection({
             <InfoField label="Tên vật tư" value={supplierReturn.itemName} />
             <InfoField
               label="ĐVT"
-              value={supplierReturn.item?.unit.name ?? "—"}
+              value={supplierReturn.item?.unit.name ?? '—'}
             />
             <InfoField
               label="SL trả"
@@ -75,7 +74,7 @@ export function SupplierReturnItemInfoSection({
             />
             <InfoField
               label="Ghi chú vật tư"
-              value={supplierReturn.note ?? "—"}
+              value={supplierReturn.note ?? '—'}
               className="sm:col-span-2"
             />
           </dl>
@@ -108,13 +107,13 @@ export function SupplierReturnItemInfoSection({
         />
       </div>
     </SupplierReturnDetailSectionCard>
-  )
+  );
 }
 
 type SupplierReturnItemImageProps = {
-  itemId: string
-  name: string
-}
+  itemId: string;
+  name: string;
+};
 
 // Tách khỏi component cha để `useSuspenseQuery` chỉ chạy khi thật sự có item — node COMPONENT không
 // có `items` row nào để fetch, nên nhánh đó render thẳng `ItemImagePreview` ở call site.
@@ -122,16 +121,16 @@ function SupplierReturnItemImage({
   itemId,
   name,
 }: SupplierReturnItemImageProps) {
-  const { data: item } = useSuspenseQuery(itemQueryOptions(itemId))
+  const { data: item } = useSuspenseQuery(itemQueryOptions(itemId));
 
-  return <ItemImagePreview image={item.image} name={name} />
+  return <ItemImagePreview image={item.image} name={name} />;
 }
 
 type InfoFieldProps = {
-  label: string
-  value: ReactNode
-  className?: string
-}
+  label: string;
+  value: ReactNode;
+  className?: string;
+};
 
 function InfoField({ label, value, className }: InfoFieldProps) {
   return (
@@ -141,13 +140,13 @@ function InfoField({ label, value, className }: InfoFieldProps) {
         {value}
       </dd>
     </div>
-  )
+  );
 }
 
 type ReferenceFieldProps = {
-  label: string
-  code: string | null
-}
+  label: string;
+  code: string | null;
+};
 
 function ReferenceField({ label, code }: ReferenceFieldProps) {
   return (
@@ -157,13 +156,13 @@ function ReferenceField({ label, code }: ReferenceFieldProps) {
         <SupplierReturnCodeCell code={code} />
       </dd>
     </div>
-  )
+  );
 }
 
 type ItemImagePreviewProps = {
-  image: FileResource | null
-  name: string
-}
+  image: FileResource | null;
+  name: string;
+};
 
 function ItemImagePreview({ image, name }: ItemImagePreviewProps) {
   if (!image) {
@@ -172,7 +171,7 @@ function ItemImagePreview({ image, name }: ItemImagePreviewProps) {
         <Gallery className="size-6 text-muted-foreground/40" />
         <p className="text-xs font-medium text-muted-foreground">Chưa có ảnh</p>
       </div>
-    )
+    );
   }
 
   return (
@@ -188,5 +187,5 @@ function ItemImagePreview({ image, name }: ItemImagePreviewProps) {
         className="size-full object-cover"
       />
     </a>
-  )
+  );
 }

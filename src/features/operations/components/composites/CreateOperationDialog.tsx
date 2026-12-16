@@ -1,15 +1,15 @@
-import { useState } from "react"
-import type { ReactElement } from "react"
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"
-import { CreateOperationForm } from "@/features/operations/components/composites/CreateOperationForm"
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
+import { CreateOperationForm } from '@/features/operations/components/composites/CreateOperationForm';
 
 type CreateOperationDialogProps = {
-  trigger: ReactElement
-}
+  trigger: ReactElement;
+};
 
 export function CreateOperationDialog({ trigger }: CreateOperationDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -23,5 +23,5 @@ export function CreateOperationDialog({ trigger }: CreateOperationDialogProps) {
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }

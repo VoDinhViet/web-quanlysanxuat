@@ -1,12 +1,12 @@
-import { useCallback, useMemo, useState } from "react"
-import { useField } from "@tanstack/react-form"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { toast } from "sonner"
-
-import { Button } from "@/components/ui/button"
-import { Pagination } from "@/components/shared/composites/Pagination"
+import { useField } from '@tanstack/react-form';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { useCallback, useMemo, useState } from 'react';
+import { toast } from 'sonner';
+import type { PageSize } from '@/components/shared/composites/Pagination';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -14,20 +14,19 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { unfulfilledOrderItemsQueryOptions } from "@/features/outbound-orders/api/options"
-import { CreateOutboundOrderPickerFilter } from "@/features/outbound-orders/components/composites/CreateOutboundOrderPickerFilter"
-import { AvailableQuantityLegend } from "@/features/outbound-orders/components/primitives/UnfulfilledOrderItemCells"
-import { buildCreateOutboundOrderPickerColumns } from "@/features/outbound-orders/components/composites/CreateOutboundOrderPickerColumns"
-import { useUnfulfilledOrderItemLookup } from "@/features/outbound-orders/hooks/use-unfulfilled-order-item-lookup"
-import { createOutboundOrderFormDefaultValues } from "@/features/outbound-orders/schemas/create-outbound-order.schema"
-import { withForm } from "@/hooks/use-app-form"
-import { cn } from "@/lib/utils"
-import type { CreateOutboundOrderPickerFilters } from "@/features/outbound-orders/components/composites/CreateOutboundOrderPickerFilter"
-import type { CreateOutboundOrderItemValue } from "@/features/outbound-orders/schemas/create-outbound-order.schema"
-import type { UnfulfilledOrderItem } from "@/lib/types/outbound-order.type"
-import type { PageSize } from "@/components/shared/composites/Pagination"
+} from '@/components/ui/table';
+import { unfulfilledOrderItemsQueryOptions } from '@/features/outbound-orders/api/options';
+import { buildCreateOutboundOrderPickerColumns } from '@/features/outbound-orders/components/composites/CreateOutboundOrderPickerColumns';
+import type { CreateOutboundOrderPickerFilters } from '@/features/outbound-orders/components/composites/CreateOutboundOrderPickerFilter';
+import { CreateOutboundOrderPickerFilter } from '@/features/outbound-orders/components/composites/CreateOutboundOrderPickerFilter';
+import { AvailableQuantityLegend } from '@/features/outbound-orders/components/primitives/UnfulfilledOrderItemCells';
+import { useUnfulfilledOrderItemLookup } from '@/features/outbound-orders/hooks/use-unfulfilled-order-item-lookup';
+import type { CreateOutboundOrderItemValue } from '@/features/outbound-orders/schemas/create-outbound-order.schema';
+import { createOutboundOrderFormDefaultValues } from '@/features/outbound-orders/schemas/create-outbound-order.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
+import type { UnfulfilledOrderItem } from '@/lib/types/outbound-order.type';
+import { cn } from '@/lib/utils';
 
 // SL giao mặc định bằng toàn bộ SL đặt (BE chưa trả SL đã giao/còn lại ở endpoint picker — đây là
 // gợi ý tốt nhất có sẵn, người dùng tự sửa nếu cần). Cùng idiom
@@ -35,18 +34,18 @@ import type { PageSize } from "@/components/shared/composites/Pagination"
 // field OutboundOrderItemReqDto cần — không lưu snapshot hiển thị (xem
 // create-outbound-order.schema.ts, useUnfulfilledOrderItemLookup).
 function buildPickedOutboundOrderItem(
-  row: UnfulfilledOrderItem
+  row: UnfulfilledOrderItem,
 ): CreateOutboundOrderItemValue {
   const remainingQuantity = Math.max(
     0,
-    row.orderedQuantity - row.issuedQuantity
-  )
+    row.orderedQuantity - row.issuedQuantity,
+  );
   return {
     orderItemId: row.orderItemId,
     productionJobId: row.job?.id ?? null,
     quantity: remainingQuantity > 0 ? remainingQuantity : row.orderedQuantity,
-    note: "",
-  }
+    note: '',
+  };
 }
 
 // Bước ① của wizard "Tạo phiếu giao hàng" (DO) — tích các dòng PO chưa hoàn thành cần giao (GET
@@ -58,20 +57,22 @@ export const CreateOutboundOrderPickerSection = withForm({
   defaultValues: createOutboundOrderFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    const [page, setPage] = useState(1)
-    const [pageSize, setPageSize] = useState<PageSize>(10)
-    const [filters, setFilters] = useState<CreateOutboundOrderPickerFilters>({})
+    const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState<PageSize>(10);
+    const [filters, setFilters] = useState<CreateOutboundOrderPickerFilters>(
+      {},
+    );
 
-    const lookupUnfulfilledOrderItem = useUnfulfilledOrderItemLookup()
-    const customerIdField = useField({ form, name: "customerId" })
+    const lookupUnfulfilledOrderItem = useUnfulfilledOrderItemLookup();
+    const customerIdField = useField({ form, name: 'customerId' });
     // `useField`, không phải `form.Field`'s render-prop — useReactTable/useMemo bên dưới là hook
     // thật, cùng lý do CreateOutsourcingReceiptPickerSection.tsx.
-    const itemsField = useField({ form, name: "items" })
-    const items = itemsField.state.value
+    const itemsField = useField({ form, name: 'items' });
+    const items = itemsField.state.value;
     const lockedCustomerId =
       items.length > 0
         ? lookupUnfulfilledOrderItem(items[0].orderItemId)?.customer.id
-        : undefined
+        : undefined;
 
     const query = useQuery({
       ...unfulfilledOrderItemsQueryOptions({
@@ -80,26 +81,26 @@ export const CreateOutboundOrderPickerSection = withForm({
         ...filters,
       }),
       placeholderData: keepPreviousData,
-    })
+    });
 
-    const rows = useMemo(() => query.data?.data ?? [], [query.data])
-    const pagination = query.data?.pagination
+    const rows = useMemo(() => query.data?.data ?? [], [query.data]);
+    const pagination = query.data?.pagination;
     const pickedIds = useMemo(
       () => new Set(items.map((item) => item.orderItemId)),
-      [items]
-    )
+      [items],
+    );
 
     const toggleRow = useCallback(
       (row: UnfulfilledOrderItem) => {
         const index = items.findIndex(
-          (item) => item.orderItemId === row.orderItemId
-        )
+          (item) => item.orderItemId === row.orderItemId,
+        );
         if (index >= 0) {
-          itemsField.removeValue(index)
+          itemsField.removeValue(index);
           if (items.length === 1) {
-            customerIdField.handleChange("")
+            customerIdField.handleChange('');
           }
-          return
+          return;
         }
 
         if (
@@ -107,61 +108,61 @@ export const CreateOutboundOrderPickerSection = withForm({
           lockedCustomerId !== row.customer.id
         ) {
           toast.error(
-            "Chỉ có thể chọn các dòng cùng một khách hàng trong 1 phiếu."
-          )
-          return
+            'Chỉ có thể chọn các dòng cùng một khách hàng trong 1 phiếu.',
+          );
+          return;
         }
 
-        itemsField.pushValue(buildPickedOutboundOrderItem(row))
+        itemsField.pushValue(buildPickedOutboundOrderItem(row));
         if (items.length === 0) {
-          customerIdField.handleChange(row.customer.id)
+          customerIdField.handleChange(row.customer.id);
         }
       },
-      [items, itemsField, customerIdField, lockedCustomerId]
-    )
+      [items, itemsField, customerIdField, lockedCustomerId],
+    );
 
     const selectableRows = useMemo(
       () => rows.filter((row) => row.orderedQuantity - row.issuedQuantity > 0),
-      [rows]
-    )
+      [rows],
+    );
 
     const toggleAll = useCallback(
       (checked: boolean) => {
-        const pageIds = new Set(rows.map((row) => row.orderItemId))
+        const pageIds = new Set(rows.map((row) => row.orderItemId));
 
         if (checked) {
           const toAdd = selectableRows.filter(
-            (row) => !pickedIds.has(row.orderItemId)
-          )
+            (row) => !pickedIds.has(row.orderItemId),
+          );
           const distinctCustomerIds = new Set(
-            toAdd.map((row) => row.customer.id)
-          )
+            toAdd.map((row) => row.customer.id),
+          );
           const hasMismatch =
             distinctCustomerIds.size > 1 ||
             (lockedCustomerId !== undefined &&
-              toAdd.some((row) => row.customer.id !== lockedCustomerId))
+              toAdd.some((row) => row.customer.id !== lockedCustomerId));
 
           if (hasMismatch) {
             toast.error(
-              "Các dòng trên trang này thuộc nhiều khách hàng — hãy thu hẹp trước khi chọn tất cả."
-            )
-            return
+              'Các dòng trên trang này thuộc nhiều khách hàng — hãy thu hẹp trước khi chọn tất cả.',
+            );
+            return;
           }
 
           itemsField.setValue([
             ...items,
             ...toAdd.map(buildPickedOutboundOrderItem),
-          ])
+          ]);
           if (items.length === 0 && toAdd.length > 0) {
-            customerIdField.handleChange(toAdd[0].customer.id)
+            customerIdField.handleChange(toAdd[0].customer.id);
           }
         } else {
           const remaining = items.filter(
-            (item) => !pageIds.has(item.orderItemId)
-          )
-          itemsField.setValue(remaining)
+            (item) => !pageIds.has(item.orderItemId),
+          );
+          itemsField.setValue(remaining);
           if (remaining.length === 0) {
-            customerIdField.handleChange("")
+            customerIdField.handleChange('');
           }
         }
       },
@@ -173,12 +174,12 @@ export const CreateOutboundOrderPickerSection = withForm({
         itemsField,
         customerIdField,
         lockedCustomerId,
-      ]
-    )
+      ],
+    );
 
     const allChecked =
       selectableRows.length > 0 &&
-      selectableRows.every((row) => pickedIds.has(row.orderItemId))
+      selectableRows.every((row) => pickedIds.has(row.orderItemId));
 
     const columns = useMemo(
       () =>
@@ -190,14 +191,14 @@ export const CreateOutboundOrderPickerSection = withForm({
           onToggleRow: toggleRow,
           onToggleAll: toggleAll,
         }),
-      [pickedIds, disabled, allChecked, lockedCustomerId, toggleRow, toggleAll]
-    )
+      [pickedIds, disabled, allChecked, lockedCustomerId, toggleRow, toggleAll],
+    );
 
     const table = useTable({
       data: rows,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -214,9 +215,9 @@ export const CreateOutboundOrderPickerSection = withForm({
           <div className="flex items-center gap-2">
             {items.length > 0 && (
               <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
-                KH:{" "}
+                KH:{' '}
                 {lookupUnfulfilledOrderItem(items[0].orderItemId)?.customer
-                  .name ?? "—"}
+                  .name ?? '—'}
               </span>
             )}
             <span className="text-xs font-medium text-primary">
@@ -228,8 +229,8 @@ export const CreateOutboundOrderPickerSection = withForm({
         <CreateOutboundOrderPickerFilter
           filters={filters}
           onChange={(nextFilters) => {
-            setFilters(nextFilters)
-            setPage(1)
+            setFilters(nextFilters);
+            setPage(1);
           }}
         />
 
@@ -245,7 +246,7 @@ export const CreateOutboundOrderPickerSection = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -253,7 +254,7 @@ export const CreateOutboundOrderPickerSection = withForm({
             </TableHeader>
             <TableBody
               className={cn(
-                query.isFetching && "pointer-events-none opacity-50"
+                query.isFetching && 'pointer-events-none opacity-50',
               )}
             >
               {table.getRowModel().rows.length === 0 ? (
@@ -263,28 +264,28 @@ export const CreateOutboundOrderPickerSection = withForm({
                       colSpan={columns.length}
                       title={
                         query.isPending
-                          ? "Đang tải..."
-                          : "Không tìm thấy dòng nào"
+                          ? 'Đang tải...'
+                          : 'Không tìm thấy dòng nào'
                       }
                     />
                   </TableCell>
                 </TableRow>
               ) : (
                 table.getRowModel().rows.map((row) => {
-                  const isPicked = pickedIds.has(row.original.orderItemId)
+                  const isPicked = pickedIds.has(row.original.orderItemId);
                   const isOtherCustomer =
                     lockedCustomerId !== undefined &&
-                    row.original.customer.id !== lockedCustomerId
+                    row.original.customer.id !== lockedCustomerId;
 
                   return (
                     <TableRow
                       key={row.id}
                       className={cn(
-                        "h-14 bg-card",
+                        'h-14 bg-card',
                         isOtherCustomer
-                          ? "opacity-60"
-                          : "cursor-pointer hover:bg-muted/25",
-                        isPicked && "bg-primary/5"
+                          ? 'opacity-60'
+                          : 'cursor-pointer hover:bg-muted/25',
+                        isPicked && 'bg-primary/5',
                       )}
                       onClick={() =>
                         !disabled && !isOtherCustomer && toggleRow(row.original)
@@ -295,20 +296,20 @@ export const CreateOutboundOrderPickerSection = withForm({
                           key={cell.id}
                           className={cell.column.columnDef.meta?.cellClassName}
                           onClick={(event) =>
-                            (cell.column.id === "select" ||
-                              cell.column.id === "orderCode" ||
-                              cell.column.id === "job") &&
+                            (cell.column.id === 'select' ||
+                              cell.column.id === 'orderCode' ||
+                              cell.column.id === 'job') &&
                             event.stopPropagation()
                           }
                         >
                           {flexRender(
                             cell.column.columnDef.cell,
-                            cell.getContext()
+                            cell.getContext(),
                           )}
                         </TableCell>
                       ))}
                     </TableRow>
-                  )
+                  );
                 })
               )}
             </TableBody>
@@ -324,8 +325,8 @@ export const CreateOutboundOrderPickerSection = withForm({
             total={pagination.totalRecords}
             onPageChange={setPage}
             onPageSizeChange={(nextPageSize) => {
-              setPageSize(nextPageSize)
-              setPage(1)
+              setPageSize(nextPageSize);
+              setPage(1);
             }}
             disabled={disabled}
             className="mt-3"
@@ -340,8 +341,8 @@ export const CreateOutboundOrderPickerSection = withForm({
               className="text-xs text-muted-foreground hover:text-destructive"
               disabled={disabled}
               onClick={() => {
-                itemsField.setValue([])
-                customerIdField.handleChange("")
+                itemsField.setValue([]);
+                customerIdField.handleChange('');
               }}
             >
               Bỏ chọn tất cả
@@ -349,6 +350,6 @@ export const CreateOutboundOrderPickerSection = withForm({
           </div>
         )}
       </div>
-    )
+    );
   },
-})
+});

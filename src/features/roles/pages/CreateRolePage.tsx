@@ -1,5 +1,5 @@
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { CreateRoleForm } from "@/features/roles/components/sections/CreateRoleForm"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
+import { CreateRoleForm } from '@/features/roles/components/sections/CreateRoleForm';
 
 export function CreateRolePage() {
   return (
@@ -7,10 +7,10 @@ export function CreateRolePage() {
       <PageTitleBar
         title="Tạo vai trò"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Hệ thống" },
-          { label: "Vai trò", href: "/manage/roles" },
-          { label: "Tạo vai trò" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Hệ thống' },
+          { label: 'Vai trò', href: '/manage/roles' },
+          { label: 'Tạo vai trò' },
         ]}
       />
 
@@ -18,5 +18,5 @@ export function CreateRolePage() {
         <CreateRoleForm />
       </div>
     </main>
-  )
+  );
 }

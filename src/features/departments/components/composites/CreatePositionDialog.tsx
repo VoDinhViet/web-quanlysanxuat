@@ -1,19 +1,19 @@
-import { useState } from "react"
-import type { ReactElement } from "react"
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"
-import { CreatePositionForm } from "@/features/departments/components/composites/CreatePositionForm"
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
+import { CreatePositionForm } from '@/features/departments/components/composites/CreatePositionForm';
 
 type CreatePositionDialogProps = {
-  departmentId: string
-  trigger: ReactElement
-}
+  departmentId: string;
+  trigger: ReactElement;
+};
 
 export function CreatePositionDialog({
   departmentId,
   trigger,
 }: CreatePositionDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -27,5 +27,5 @@ export function CreatePositionDialog({
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }

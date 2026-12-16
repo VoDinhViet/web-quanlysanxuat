@@ -1,38 +1,37 @@
-import { useState } from "react"
-import { useDropzone } from "react-dropzone"
-import { Paperclip } from "lucide-react"
-
-import { FileUploadProgress } from "@/components/shared/composites/FileUploadProgress"
+import type { IconProps } from '@solar-icons/react';
+import { Paperclip } from 'lucide-react';
+import type { ComponentType } from 'react';
+import { useState } from 'react';
+import { useDropzone } from 'react-dropzone';
+import { FileUploadProgress } from '@/components/shared/composites/FileUploadProgress';
 import {
   QcEvidenceThumbnail,
   resolveDropRejectionMessage,
-} from "@/components/shared/composites/QcEvidenceThumbnail"
-import { IqcDetailSectionCard } from "@/features/iqc/components/layouts/IqcDetailSectionCard"
-import type { IqcDetailFormApi } from "@/features/iqc/hooks/use-iqc-detail-form"
+} from '@/components/shared/composites/QcEvidenceThumbnail';
+import { IqcDetailSectionCard } from '@/features/iqc/components/layouts/IqcDetailSectionCard';
+import type { IqcDetailFormApi } from '@/features/iqc/hooks/use-iqc-detail-form';
+import { useFileUploads } from '@/hooks/use-file-uploads';
+import { usePasteToDropzone } from '@/hooks/use-paste-to-dropzone';
+import type { UploadType } from '@/lib/types/file.type';
 import {
   ACCEPTED_EVIDENCE_TYPES,
   MAX_DOCUMENT_SIZE_BYTES,
-} from "@/lib/types/file.type"
-import type { UploadType } from "@/lib/types/file.type"
-import { useFileUploads } from "@/hooks/use-file-uploads"
-import { usePasteToDropzone } from "@/hooks/use-paste-to-dropzone"
-import { cn } from "@/lib/utils"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType } from "react"
+} from '@/lib/types/file.type';
+import { cn } from '@/lib/utils';
 
 type IqcEvidenceCardProps = {
-  form: IqcDetailFormApi
+  form: IqcDetailFormApi;
   // Cả 2 field bằng chứng IQC cùng shape FileFieldValue[], nên dùng chung 1 component tham số
   // hoá theo name/title/description/icon/hint/uploadType — vẫn trong feature iqc, không phải
   // chia sẻ chéo feature.
-  name: "qcEvidence" | "dispositionEvidence"
-  title: string
-  description: string
-  icon: ComponentType<IconProps>
-  hint: string
-  uploadType: UploadType
-  disabled?: boolean
-}
+  name: 'qcEvidence' | 'dispositionEvidence';
+  title: string;
+  description: string;
+  icon: ComponentType<IconProps>;
+  hint: string;
+  uploadType: UploadType;
+  disabled?: boolean;
+};
 
 // Bằng chứng kiểm tra/quyết định xử lý IQC — component riêng của feature iqc, không dùng chung
 // với orders/suppliers/oqc (mỗi feature một cách upload/hiển thị riêng, tránh đụng logic nhau
@@ -47,11 +46,11 @@ export function IqcEvidenceCard({
   uploadType,
   disabled,
 }: IqcEvidenceCardProps) {
-  const [clientError, setClientError] = useState<string | null>(null)
+  const [clientError, setClientError] = useState<string | null>(null);
   const { uploads, upload, retry, cancel } = useFileUploads(
     uploadType,
-    (uploaded) => form.setFieldValue(name, (prev) => [...prev, ...uploaded])
-  )
+    (uploaded) => form.setFieldValue(name, (prev) => [...prev, ...uploaded]),
+  );
 
   const { getRootProps, getInputProps, isDragActive, rootRef, inputRef } =
     useDropzone({
@@ -60,14 +59,14 @@ export function IqcEvidenceCard({
       multiple: true,
       disabled,
       onDropAccepted: (files) => {
-        setClientError(null)
-        upload(files)
+        setClientError(null);
+        upload(files);
       },
       onDropRejected: (rejections) =>
         setClientError(resolveDropRejectionMessage(rejections)),
-    })
+    });
 
-  const { isPasteTarget } = usePasteToDropzone({ rootRef, inputRef, disabled })
+  const { isPasteTarget } = usePasteToDropzone({ rootRef, inputRef, disabled });
 
   return (
     <IqcDetailSectionCard icon={icon} title={title} description={description}>
@@ -76,11 +75,11 @@ export function IqcEvidenceCard({
           <div className="space-y-3">
             <div
               {...getRootProps({
-                role: "button",
-                "aria-label": "Tải tệp đính kèm lên",
+                role: 'button',
+                'aria-label': 'Tải tệp đính kèm lên',
                 className: cn(
-                  "relative w-full outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  disabled && "pointer-events-none opacity-50"
+                  'relative w-full outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  disabled && 'pointer-events-none opacity-50',
                 ),
               })}
             >
@@ -88,9 +87,9 @@ export function IqcEvidenceCard({
 
               <div
                 className={cn(
-                  "flex min-h-16 w-full items-center gap-3 rounded-lg border-2 border-dashed border-input bg-muted/40 px-4 py-3 transition-colors hover:border-border hover:bg-muted",
-                  isDragActive && "border-primary bg-primary/5",
-                  isPasteTarget && "border-primary bg-primary/5"
+                  'flex min-h-16 w-full items-center gap-3 rounded-lg border-2 border-dashed border-input bg-muted/40 px-4 py-3 transition-colors hover:border-border hover:bg-muted',
+                  isDragActive && 'border-primary bg-primary/5',
+                  isPasteTarget && 'border-primary bg-primary/5',
                 )}
               >
                 <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
@@ -98,7 +97,7 @@ export function IqcEvidenceCard({
                 </div>
                 <div className="min-w-0 space-y-0.5">
                   <p className="text-xs text-muted-foreground">
-                    Kéo thả, dán (Ctrl+V) file vào đây hoặc{" "}
+                    Kéo thả, dán (Ctrl+V) file vào đây hoặc{' '}
                     <span className="font-medium text-primary">chọn file</span>
                   </p>
                   <p className="text-xs text-muted-foreground">{hint}</p>
@@ -124,7 +123,7 @@ export function IqcEvidenceCard({
                     disabled={disabled}
                     onRemove={(id) =>
                       field.handleChange(
-                        field.state.value.filter((item) => item.id !== id)
+                        field.state.value.filter((item) => item.id !== id),
                       )
                     }
                   />
@@ -141,5 +140,5 @@ export function IqcEvidenceCard({
         )}
       </form.Field>
     </IqcDetailSectionCard>
-  )
+  );
 }

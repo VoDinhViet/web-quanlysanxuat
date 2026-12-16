@@ -1,56 +1,55 @@
-import { useState } from "react"
-import prettyBytes from "pretty-bytes"
-import { ErrorCode, useDropzone } from "react-dropzone"
-import { AlertCircle, ExternalLink, Upload, X } from "lucide-react"
-
-import { FileUploadProgress } from "@/components/shared/composites/FileUploadProgress"
-import { Button } from "@/components/ui/button"
+import { AlertCircle, ExternalLink, Upload, X } from 'lucide-react';
+import prettyBytes from 'pretty-bytes';
+import { useState } from 'react';
+import type { FileRejection } from 'react-dropzone';
+import { ErrorCode, useDropzone } from 'react-dropzone';
+import { FileUploadProgress } from '@/components/shared/composites/FileUploadProgress';
+import { Button } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { getDocumentTypeInfo } from "@/lib/document-type"
-import { resolveFileUrl } from "@/lib/file-url"
+} from '@/components/ui/tooltip';
+import { useFileUploads } from '@/hooks/use-file-uploads';
+import { getDocumentTypeInfo } from '@/lib/document-type';
+import type { FileFieldValue } from '@/lib/file-field.schema';
+import { resolveFileUrl } from '@/lib/file-url';
 import {
   ACCEPTED_DOCUMENT_TYPES,
   MAX_DOCUMENT_SIZE_BYTES,
   MAX_DOCUMENT_SIZE_MB,
   UploadType,
-} from "@/lib/types/file.type"
-import { useFileUploads } from "@/hooks/use-file-uploads"
-import { cn } from "@/lib/utils"
-import type { FileFieldValue } from "@/lib/file-field.schema"
-import type { FileRejection } from "react-dropzone"
+} from '@/lib/types/file.type';
+import { cn } from '@/lib/utils';
 
 function resolveDropRejectionMessage(
-  rejections: FileRejection[]
+  rejections: FileRejection[],
 ): string | null {
   // `.at()` chứ không phải `[0]`: tsconfig không bật `noUncheckedIndexedAccess`, index truy cập
   // thẳng sẽ bị TS coi là luôn có giá trị dù mảng rỗng.
-  const firstError = rejections.at(0)?.errors.at(0)
+  const firstError = rejections.at(0)?.errors.at(0);
   switch (firstError?.code) {
     case ErrorCode.FileInvalidType:
-      return "Định dạng tệp không được hỗ trợ."
+      return 'Định dạng tệp không được hỗ trợ.';
     case ErrorCode.FileTooLarge:
-      return `Kích thước tệp vượt quá ${MAX_DOCUMENT_SIZE_MB}MB.`
+      return `Kích thước tệp vượt quá ${MAX_DOCUMENT_SIZE_MB}MB.`;
     case ErrorCode.TooManyFiles:
-      return "Số lượng tệp vượt giới hạn."
+      return 'Số lượng tệp vượt giới hạn.';
     default:
       return rejections.length > 0
-        ? firstError?.message || "Không thể tải tệp lên."
-        : null
+        ? firstError?.message || 'Không thể tải tệp lên.'
+        : null;
   }
 }
 
 export type UploadProductDocumentsProps = {
-  value: FileFieldValue[]
+  value: FileFieldValue[];
   onChange: (
-    value: FileFieldValue[] | ((prev: FileFieldValue[]) => FileFieldValue[])
-  ) => void
-  disabled?: boolean
-  className?: string
-}
+    value: FileFieldValue[] | ((prev: FileFieldValue[]) => FileFieldValue[]),
+  ) => void;
+  disabled?: boolean;
+  className?: string;
+};
 
 export function UploadProductDocuments({
   value = [],
@@ -58,11 +57,11 @@ export function UploadProductDocuments({
   disabled,
   className,
 }: UploadProductDocumentsProps) {
-  const [clientError, setClientError] = useState<string | null>(null)
+  const [clientError, setClientError] = useState<string | null>(null);
   const { uploads, upload, retry, cancel } = useFileUploads(
     UploadType.ITEM_DOCUMENT,
-    (uploaded) => onChange((prev) => [...prev, ...uploaded])
-  )
+    (uploaded) => onChange((prev) => [...prev, ...uploaded]),
+  );
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     accept: ACCEPTED_DOCUMENT_TYPES,
@@ -70,25 +69,25 @@ export function UploadProductDocuments({
     multiple: true,
     disabled,
     onDropAccepted: (files) => {
-      setClientError(null)
-      upload(files)
+      setClientError(null);
+      upload(files);
     },
     onDropRejected: (rejections) =>
       setClientError(resolveDropRejectionMessage(rejections)),
-  })
+  });
 
   const removeFile = (id: string) => {
-    onChange((prev) => prev.filter((file) => file.id !== id))
-  }
+    onChange((prev) => prev.filter((file) => file.id !== id));
+  };
 
   const clearAllFiles = () => {
-    onChange([])
-  }
+    onChange([]);
+  };
 
-  const totalBytes = value.reduce((sum, file) => sum + (file.size || 0), 0)
+  const totalBytes = value.reduce((sum, file) => sum + (file.size || 0), 0);
 
   return (
-    <div className={cn("space-y-2.5", className)}>
+    <div className={cn('space-y-2.5', className)}>
       {/* Header tối giản */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -123,12 +122,12 @@ export function UploadProductDocuments({
       {/* Dropzone tối giản phong cách Linear / Vercel */}
       <div
         {...getRootProps({
-          role: "button",
-          "aria-label": "Tải tài liệu đính kèm lên",
+          role: 'button',
+          'aria-label': 'Tải tài liệu đính kèm lên',
           className: cn(
-            "group relative flex min-h-24 w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border/80 bg-muted/20 px-4 py-4 text-center transition-all duration-150 outline-none hover:border-foreground/25 hover:bg-muted/35 focus-visible:ring-2 focus-visible:ring-ring",
-            isDragActive && "scale-[0.995] border-foreground/40 bg-muted/50",
-            disabled && "pointer-events-none opacity-50"
+            'group relative flex min-h-24 w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-border/80 bg-muted/20 px-4 py-4 text-center transition-all duration-150 outline-none hover:border-foreground/25 hover:bg-muted/35 focus-visible:ring-2 focus-visible:ring-ring',
+            isDragActive && 'scale-[0.995] border-foreground/40 bg-muted/50',
+            disabled && 'pointer-events-none opacity-50',
           ),
         })}
       >
@@ -140,7 +139,7 @@ export function UploadProductDocuments({
 
         <div>
           <p className="text-xs text-muted-foreground">
-            Kéo thả tài liệu vào đây hoặc{" "}
+            Kéo thả tài liệu vào đây hoặc{' '}
             <span className="font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground">
               chọn tệp
             </span>
@@ -175,9 +174,9 @@ export function UploadProductDocuments({
           {value.map((file) => {
             const docInfo = getDocumentTypeInfo(
               file.mimetype,
-              file.originalName
-            )
-            const DocIcon = docInfo.icon
+              file.originalName,
+            );
+            const DocIcon = docInfo.icon;
 
             return (
               <li
@@ -251,7 +250,7 @@ export function UploadProductDocuments({
                   </Tooltip>
                 </div>
               </li>
-            )
+            );
           })}
         </ul>
       )}
@@ -264,5 +263,5 @@ export function UploadProductDocuments({
         compact
       />
     </div>
-  )
+  );
 }

@@ -1,7 +1,7 @@
-import { Outlet } from "@tanstack/react-router"
+import { Outlet } from '@tanstack/react-router';
 
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { IndustrialBrandPanel } from "@/features/auth/components/composites/IndustrialBrandPanel"
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { IndustrialBrandPanel } from '@/features/auth/components/composites/IndustrialBrandPanel';
 
 export function AuthLayout() {
   return (
@@ -18,5 +18,5 @@ export function AuthLayout() {
         </main>
       </div>
     </ScrollArea>
-  )
+  );
 }

@@ -1,44 +1,44 @@
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { ClipboardList, Receipt } from "lucide-react"
-import type { LucideIcon } from "lucide-react"
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import type { LucideIcon } from 'lucide-react';
+import { ClipboardList, Receipt } from 'lucide-react';
 
-import { Skeleton } from "@/components/ui/skeleton"
-import { outboundOrderStatsQueryOptions } from "@/features/outbound-orders/api/options"
-import { outboundOrderStatsSearchSchema } from "@/features/outbound-orders/schemas/outbound-order-stats-search.schema"
-import type { OutboundOrdersSearchSchema } from "@/features/outbound-orders/schemas/outbound-orders-search.schema"
+import { Skeleton } from '@/components/ui/skeleton';
+import { outboundOrderStatsQueryOptions } from '@/features/outbound-orders/api/options';
+import { outboundOrderStatsSearchSchema } from '@/features/outbound-orders/schemas/outbound-order-stats-search.schema';
+import type { OutboundOrdersSearchSchema } from '@/features/outbound-orders/schemas/outbound-orders-search.schema';
+import type { OutboundOrderStats } from '@/lib/types/outbound-order.type';
 import {
   OutboundOrderInvoiceStatus,
   OutboundOrderStatus,
-} from "@/lib/types/outbound-order.type"
-import type { OutboundOrderStats } from "@/lib/types/outbound-order.type"
-import { cn } from "@/lib/utils"
+} from '@/lib/types/outbound-order.type';
+import { cn } from '@/lib/utils';
 
 type StatTile = {
-  label: string
-  icon: LucideIcon
-  iconClassName: string
-  statKey: keyof OutboundOrderStats
+  label: string;
+  icon: LucideIcon;
+  iconClassName: string;
+  statKey: keyof OutboundOrderStats;
   // Bộ lọc ghi lên URL khi bấm ô; ô "Tổng DO" xóa cả hai.
-  filter: Pick<OutboundOrdersSearchSchema, "status" | "invoiceStatus">
-  isActive: (search: OutboundOrdersSearchSchema) => boolean
-}
+  filter: Pick<OutboundOrdersSearchSchema, 'status' | 'invoiceStatus'>;
+  isActive: (search: OutboundOrdersSearchSchema) => boolean;
+};
 
 const statTiles: StatTile[] = [
   {
-    label: "Tổng DO",
+    label: 'Tổng DO',
     icon: ClipboardList,
-    iconClassName: "bg-primary/15 text-primary",
-    statKey: "total",
+    iconClassName: 'bg-primary/15 text-primary',
+    statKey: 'total',
     filter: { status: undefined, invoiceStatus: undefined },
     isActive: (search) =>
       search.status === undefined && search.invoiceStatus === undefined,
   },
   {
-    label: "DO chưa xuất hóa đơn",
+    label: 'DO chưa xuất hóa đơn',
     icon: Receipt,
-    iconClassName: "bg-warning-soft text-warning-ink",
-    statKey: "notInvoiced",
+    iconClassName: 'bg-warning-soft text-warning-ink',
+    statKey: 'notInvoiced',
     // Chỉ DO đã giao mới cần hóa đơn: khớp đúng cách backend đếm ô này.
     filter: {
       status: OutboundOrderStatus.DELIVERED,
@@ -48,22 +48,22 @@ const statTiles: StatTile[] = [
       search.status === OutboundOrderStatus.DELIVERED &&
       search.invoiceStatus === OutboundOrderInvoiceStatus.NOT_ISSUED,
   },
-]
+];
 
-const gridClassName = "grid grid-cols-2 gap-3 sm:max-w-xl"
+const gridClassName = 'grid grid-cols-2 gap-3 sm:max-w-xl';
 
 // Đếm theo các ô lọc chung (khách, PO, ngày...) nhưng không theo trạng thái, nên con số không đổi
 // khi bấm ô. Thống kê là phụ so với danh sách: lần tải đầu lỗi thì ẩn hàng thay vì báo lỗi cả trang.
 export function OutboundOrderStatCards() {
-  const search = useSearch({ from: "/(authed)/manage_/outbound-orders/" })
-  const navigate = useNavigate({ from: "/manage/outbound-orders/" })
+  const search = useSearch({ from: '/(authed)/manage_/outbound-orders/' });
+  const navigate = useNavigate({ from: '/manage/outbound-orders/' });
 
   const statsQuery = useQuery({
     ...outboundOrderStatsQueryOptions(
-      outboundOrderStatsSearchSchema.parse(search)
+      outboundOrderStatsSearchSchema.parse(search),
     ),
     placeholderData: keepPreviousData,
-  })
+  });
 
   if (statsQuery.isPending) {
     return (
@@ -81,17 +81,17 @@ export function OutboundOrderStatCards() {
           </div>
         ))}
       </div>
-    )
+    );
   }
 
   if (statsQuery.data === undefined) {
-    return null
+    return null;
   }
 
   return (
     <div className={gridClassName}>
       {statTiles.map((tile) => {
-        const isActive = tile.isActive(search)
+        const isActive = tile.isActive(search);
 
         return (
           <button
@@ -104,14 +104,14 @@ export function OutboundOrderStatCards() {
               })
             }
             className={cn(
-              "flex items-center gap-3 rounded-lg bg-card p-4 text-left shadow-card transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-              isActive && "ring-2 ring-primary"
+              'flex items-center gap-3 rounded-lg bg-card p-4 text-left shadow-card transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+              isActive && 'ring-2 ring-primary',
             )}
           >
             <div
               className={cn(
-                "flex size-10 shrink-0 items-center justify-center rounded-xl",
-                tile.iconClassName
+                'flex size-10 shrink-0 items-center justify-center rounded-xl',
+                tile.iconClassName,
               )}
             >
               <tile.icon className="size-5" aria-hidden />
@@ -126,8 +126,8 @@ export function OutboundOrderStatCards() {
               </p>
             </div>
           </button>
-        )
+        );
       })}
     </div>
-  )
+  );
 }

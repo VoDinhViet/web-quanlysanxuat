@@ -1,7 +1,7 @@
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { ClipboardList } from "lucide-react"
-
+import { flexRender, useTable } from '@tanstack/react-table';
+import { ClipboardList } from 'lucide-react';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
   Table,
   TableBody,
@@ -9,29 +9,28 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { useRoutePagination } from "@/hooks/use-route-pagination"
-import { purchaseLedgerColumns } from "@/features/purchase-ledger/components/composites/PurchaseLedgerTableColumns"
-import { cn } from "@/lib/utils"
-import { PurchaseLedgerWarning } from "@/lib/types/purchase-ledger.type"
-import type { PurchaseLedgerRow } from "@/lib/types/purchase-ledger.type"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
+} from '@/components/ui/table';
+import { purchaseLedgerColumns } from '@/features/purchase-ledger/components/composites/PurchaseLedgerTableColumns';
+import { useRoutePagination } from '@/hooks/use-route-pagination';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
+import type { PurchaseLedgerRow } from '@/lib/types/purchase-ledger.type';
+import { PurchaseLedgerWarning } from '@/lib/types/purchase-ledger.type';
+import { cn } from '@/lib/utils';
 
 type PurchaseLedgerTableProps = {
-  rows: PurchaseLedgerRow[]
-  pagination: PaginationMeta
-  isPending: boolean
-}
+  rows: PurchaseLedgerRow[];
+  pagination: PaginationMeta;
+  isPending: boolean;
+};
 
 // Flags an urgent row the same way InventorySuppliesTable flags a shortage row.
 function purchaseLedgerRowClassName(
-  row: PurchaseLedgerRow
+  row: PurchaseLedgerRow,
 ): string | undefined {
   return row.warnings.includes(PurchaseLedgerWarning.URGENT)
-    ? "border-l-2 border-l-destructive"
-    : undefined
+    ? 'border-l-2 border-l-destructive'
+    : undefined;
 }
 
 // Bảng danh mục mua hàng — tự dựng useReactTable/flexRender thay vì qua một khung DataTable dùng
@@ -45,15 +44,15 @@ export function PurchaseLedgerTable({
     data: rows,
     columns: purchaseLedgerColumns,
     features: appTableFeatures,
-  })
+  });
 
-  const { onPageChange, onPageSizeChange } = useRoutePagination()
+  const { onPageChange, onPageSizeChange } = useRoutePagination();
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {rows.length === 0 ? (
@@ -75,7 +74,7 @@ export function PurchaseLedgerTable({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -86,8 +85,8 @@ export function PurchaseLedgerTable({
                 <TableRow
                   key={row.id}
                   className={cn(
-                    "h-14 bg-card hover:bg-muted/25",
-                    purchaseLedgerRowClassName(row.original)
+                    'h-14 bg-card hover:bg-muted/25',
+                    purchaseLedgerRowClassName(row.original),
                   )}
                 >
                   {row.getVisibleCells().map((cell) => (
@@ -97,7 +96,7 @@ export function PurchaseLedgerTable({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -117,5 +116,5 @@ export function PurchaseLedgerTable({
         className="pt-4"
       />
     </div>
-  )
+  );
 }

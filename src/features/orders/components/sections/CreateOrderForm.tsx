@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from "react"
-import { revalidateLogic, useField } from "@tanstack/react-form"
-import { useNavigate } from "@tanstack/react-router"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { revalidateLogic, useField } from '@tanstack/react-form';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,58 +9,59 @@ import {
   Loader2,
   RotateCcw,
   Save,
-} from "lucide-react"
-import { toast } from "sonner"
+} from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent } from "@/components/ui/tabs"
-import { useAppForm } from "@/hooks/use-app-form"
-import { useAutoFocusFirstField } from "@/hooks/use-autofocus-first-field"
-import { restoreFormDraft, useFormDraft } from "@/hooks/use-form-draft"
-import { currentUserQueryOptions } from "@/features/auth/api"
-import { CreateOrderConfirmSection } from "@/features/orders/components/sections/CreateOrderConfirmSection"
-import { CreateOrderInfoSection } from "@/features/orders/components/sections/CreateOrderInfoSection"
-import { CreateOrderQuantitiesStep } from "@/features/orders/components/sections/CreateOrderQuantitiesStep"
-import { CreateOrderSelectItemsStep } from "@/features/orders/components/sections/CreateOrderSelectItemsStep"
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { currentUserQueryOptions } from '@/features/auth/api';
+import { createOrder } from '@/features/orders/api/server-functions/create-order.api';
+import { CreateOrderConfirmSection } from '@/features/orders/components/sections/CreateOrderConfirmSection';
+import { CreateOrderInfoSection } from '@/features/orders/components/sections/CreateOrderInfoSection';
+import { CreateOrderQuantitiesStep } from '@/features/orders/components/sections/CreateOrderQuantitiesStep';
+import { CreateOrderSelectItemsStep } from '@/features/orders/components/sections/CreateOrderSelectItemsStep';
+import type { CreateOrderWizardStep } from '@/features/orders/components/sections/CreateOrderStepsTabs';
 import {
-  createOrderStepItems,
   CreateOrderStepsTabs,
-} from "@/features/orders/components/sections/CreateOrderStepsTabs"
-import { createOrder } from "@/features/orders/api/server-functions/create-order.api"
+  createOrderStepItems,
+} from '@/features/orders/components/sections/CreateOrderStepsTabs';
+import type { CreateOrderSchema } from '@/features/orders/schemas/create-order.schema';
 import {
   createOrderFormDefaultValues,
   createOrderSchema,
-} from "@/features/orders/schemas/create-order.schema"
-import { getStepNav } from "@/lib/wizard-steps"
-import type { CreateOrderWizardStep } from "@/features/orders/components/sections/CreateOrderStepsTabs"
-import type { CreateOrderSchema } from "@/features/orders/schemas/create-order.schema"
+} from '@/features/orders/schemas/create-order.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import { useAutoFocusFirstField } from '@/hooks/use-autofocus-first-field';
+import { restoreFormDraft, useFormDraft } from '@/hooks/use-form-draft';
+import { getStepNav } from '@/lib/wizard-steps';
 
 // Vỏ wizard "Tạo đơn hàng" — 3 bước (CreateOrderStepsTabs.tsx). TanStack Form không có
 // form.trigger() → chỉ 1 gate đơn giản (canGoToSelectItems) để qua bước chọn hàng.
 export function CreateOrderForm() {
-  const navigate = useNavigate({ from: "/manage/orders/create" })
-  const queryClient = useQueryClient()
-  const createOrderFn = useServerFn(createOrder)
+  const navigate = useNavigate({ from: '/manage/orders/create' });
+  const queryClient = useQueryClient();
+  const createOrderFn = useServerFn(createOrder);
 
   // v3: field `attachments` đổi tên thành `files` (attachments-to-files-registry rename) — bump
   // để nháp cũ (còn field `attachments`) không âm thầm làm rớt file đã đính kèm khi khôi phục.
   const { draft, saveDraft, clearDraft } = useFormDraft<CreateOrderSchema>(
-    "qlsx:draft:create-order-v3"
-  )
-  const draftRestoredRef = useRef(false)
+    'qlsx:draft:create-order-v3',
+  );
+  const draftRestoredRef = useRef(false);
 
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateOrderSchema) => createOrderFn({ data: value }),
     onSuccess: async (order) => {
-      clearDraft()
-      await queryClient.invalidateQueries({ queryKey: ["orders"] })
+      clearDraft();
+      await queryClient.invalidateQueries({ queryKey: ['orders'] });
       await navigate({
-        to: "/manage/orders/$orderId",
+        to: '/manage/orders/$orderId',
         params: { orderId: order.id },
-      })
+      });
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: createOrderFormDefaultValues,
@@ -70,62 +70,62 @@ export function CreateOrderForm() {
       onDynamic: createOrderSchema,
     },
     onSubmit: ({ value }) => create(value).catch(() => undefined),
-  })
+  });
 
   // Auto-restore a saved draft into the form once, after localStorage hydrates.
   // `restoreFormDraft` (setFieldValue per key) refreshes already-mounted field inputs, unlike
   // `form.reset(values)` in this TanStack Form version.
   useEffect(() => {
     if (!draftRestoredRef.current && draft) {
-      draftRestoredRef.current = true
-      restoreFormDraft(form, draft)
+      draftRestoredRef.current = true;
+      restoreFormDraft(form, draft);
     }
-  }, [draft, form])
+  }, [draft, form]);
 
   // Nhân viên kinh doanh mặc định là người đang đăng nhập; nháp đã khôi phục (có người khác) thì giữ.
-  const { data: profile } = useQuery(currentUserQueryOptions)
+  const { data: profile } = useQuery(currentUserQueryOptions);
   useEffect(() => {
-    if (profile?.userId && !form.getFieldValue("assignedUserId")) {
-      form.setFieldValue("assignedUserId", profile.userId)
+    if (profile?.userId && !form.getFieldValue('assignedUserId')) {
+      form.setFieldValue('assignedUserId', profile.userId);
     }
-  }, [profile?.userId, draft, form])
+  }, [profile?.userId, draft, form]);
 
-  const [step, setStep] = useState<CreateOrderWizardStep>("info")
+  const [step, setStep] = useState<CreateOrderWizardStep>('info');
 
-  const customerId = useField({ form, name: "customerId" }).state.value
-  const orderDate = useField({ form, name: "orderDate" }).state.value
-  const dueDate = useField({ form, name: "dueDate" }).state.value
-  const exchangeRate = useField({ form, name: "exchangeRate" }).state.value
+  const customerId = useField({ form, name: 'customerId' }).state.value;
+  const orderDate = useField({ form, name: 'orderDate' }).state.value;
+  const dueDate = useField({ form, name: 'dueDate' }).state.value;
+  const exchangeRate = useField({ form, name: 'exchangeRate' }).state.value;
   const canGoToSelectItems =
     Boolean(customerId) &&
     Boolean(orderDate) &&
     Boolean(dueDate) &&
-    exchangeRate !== undefined
+    exchangeRate !== undefined;
 
   // base-ui's Tabs.Root types onValueChange's value as `any | null` (TabsTabValue) — mọi
   // TabsTrigger value ở đây đều là string, nên chỉ cần khớp trực tiếp, không phải parse/ép kiểu.
   // Tab đã bị khoá bởi `canGoToSelectItems` ở CreateOrderStepsTabs nên không cần tự validate
   // lại ở đây.
   function handleStepChange(value: string | null) {
-    const nextStep = createOrderStepItems.find((item) => item.value === value)
-    if (nextStep) setStep(nextStep.value)
+    const nextStep = createOrderStepItems.find((item) => item.value === value);
+    if (nextStep) setStep(nextStep.value);
   }
 
   const { prevStep, prevLabel, nextStep, nextLabel } = getStepNav(
     createOrderStepItems,
-    step
-  )
+    step,
+  );
 
-  const formRef = useAutoFocusFirstField<HTMLFormElement>()
+  const formRef = useAutoFocusFirstField<HTMLFormElement>();
 
   return (
     <form
       ref={formRef}
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="overflow-hidden rounded-lg bg-card shadow-card"
@@ -167,7 +167,7 @@ export function CreateOrderForm() {
             disabled={isPending}
             onClick={() =>
               void navigate({
-                to: "/manage/orders",
+                to: '/manage/orders',
                 search: { page: 1, limit: 10 },
               })
             }
@@ -179,7 +179,7 @@ export function CreateOrderForm() {
         {nextStep ? (
           <Button
             type="button"
-            disabled={isPending || (step === "info" && !canGoToSelectItems)}
+            disabled={isPending || (step === 'info' && !canGoToSelectItems)}
             onClick={() => setStep(nextStep)}
           >
             {nextLabel}
@@ -192,10 +192,10 @@ export function CreateOrderForm() {
               variant="ghost"
               disabled={isPending}
               onClick={() => {
-                form.reset()
-                restoreFormDraft(form, createOrderFormDefaultValues)
-                clearDraft()
-                setStep("info")
+                form.reset();
+                restoreFormDraft(form, createOrderFormDefaultValues);
+                clearDraft();
+                setStep('info');
               }}
             >
               <RotateCcw className="size-4" />
@@ -206,8 +206,8 @@ export function CreateOrderForm() {
               variant="outline"
               disabled={isPending}
               onClick={() => {
-                saveDraft(form.state.values)
-                toast.success("Đã lưu nháp")
+                saveDraft(form.state.values);
+                toast.success('Đã lưu nháp');
               }}
             >
               <FileText className="size-4" />
@@ -239,5 +239,5 @@ export function CreateOrderForm() {
         )}
       </div>
     </form>
-  )
+  );
 }

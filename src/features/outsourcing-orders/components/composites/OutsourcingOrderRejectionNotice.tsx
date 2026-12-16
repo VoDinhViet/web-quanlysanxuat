@@ -1,10 +1,10 @@
-import { StatusNotice } from "@/components/shared/composites/StatusNotice"
-import { OutsourcingOrderStatus } from "@/lib/types/outsourcing-order.type"
-import type { OutsourcingOrderDetail } from "@/lib/types/outsourcing-order.type"
+import { StatusNotice } from '@/components/shared/composites/StatusNotice';
+import type { OutsourcingOrderDetail } from '@/lib/types/outsourcing-order.type';
+import { OutsourcingOrderStatus } from '@/lib/types/outsourcing-order.type';
 
 type OutsourcingOrderRejectionNoticeProps = {
-  order: OutsourcingOrderDetail
-}
+  order: OutsourcingOrderDetail;
+};
 
 // Chỉ hiện khi phiếu còn REJECTED; sau khi gửi duyệt lại dải này biến mất vì BE xoá lý do.
 export function OutsourcingOrderRejectionNotice({
@@ -14,7 +14,7 @@ export function OutsourcingOrderRejectionNotice({
     order.status !== OutsourcingOrderStatus.REJECTED ||
     !order.rejectionReason
   ) {
-    return null
+    return null;
   }
 
   return (
@@ -29,5 +29,5 @@ export function OutsourcingOrderRejectionNotice({
         </p>
       }
     />
-  )
+  );
 }

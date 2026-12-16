@@ -1,4 +1,5 @@
-import { format, parseISO } from "date-fns"
+import { format, parseISO } from 'date-fns';
+import type { LucideIcon } from 'lucide-react';
 import {
   Building2,
   Calendar,
@@ -6,18 +7,17 @@ import {
   Info,
   StickyNote,
   User,
-} from "lucide-react"
-import type { LucideIcon } from "lucide-react"
-import type { ReactNode } from "react"
+} from 'lucide-react';
+import type { ReactNode } from 'react';
 
-import { OutsourcingReceiptDetailSectionCard } from "@/features/outsourcing-receipts/components/layouts/OutsourcingReceiptDetailSectionCard"
-import { vnZone } from "@/lib/time"
-import { InventoryDocumentStatus } from "@/lib/types/outsourcing-receipt.type"
-import type { OutsourcingReceiptDetail } from "@/lib/types/outsourcing-receipt.type"
+import { OutsourcingReceiptDetailSectionCard } from '@/features/outsourcing-receipts/components/layouts/OutsourcingReceiptDetailSectionCard';
+import { vnZone } from '@/lib/time';
+import type { OutsourcingReceiptDetail } from '@/lib/types/outsourcing-receipt.type';
+import { InventoryDocumentStatus } from '@/lib/types/outsourcing-receipt.type';
 
 type OutsourcingReceiptInfoCardProps = {
-  receipt: OutsourcingReceiptDetail
-}
+  receipt: OutsourcingReceiptDetail;
+};
 
 // Gộp toàn bộ tham chiếu vào 1 card (khuôn InfoTile của IqcGeneralInfoCard.tsx). Không có tile
 // "Mã phiếu gửi (OS-OUT)" — mỗi dòng của phiếu giờ có thể trỏ tới một OS-OUT khác nhau (không còn
@@ -25,7 +25,7 @@ type OutsourcingReceiptInfoCardProps = {
 export function OutsourcingReceiptInfoCard({
   receipt,
 }: OutsourcingReceiptInfoCardProps) {
-  const isPosted = receipt.status === InventoryDocumentStatus.POSTED
+  const isPosted = receipt.status === InventoryDocumentStatus.POSTED;
 
   return (
     <OutsourcingReceiptDetailSectionCard
@@ -45,27 +45,27 @@ export function OutsourcingReceiptInfoCard({
           value={
             receipt.requiresIqc
               ? isPosted
-                ? "Có — đã sinh phiếu IQC, xem trong danh sách IQC"
-                : "Có — sẽ sinh phiếu IQC ngay khi tạo phiếu"
-              : "Không"
+                ? 'Có — đã sinh phiếu IQC, xem trong danh sách IQC'
+                : 'Có — sẽ sinh phiếu IQC ngay khi tạo phiếu'
+              : 'Không'
           }
         />
         <InfoTile
           icon={StickyNote}
           label="Ghi chú"
-          value={receipt.note ?? "—"}
+          value={receipt.note ?? '—'}
         />
         <InfoTile
           icon={User}
           label="Người tạo"
-          value={receipt.creatorBy?.fullName ?? "—"}
+          value={receipt.creatorBy?.fullName ?? '—'}
         />
         {isPosted && (
           <>
             <InfoTile
               icon={User}
               label="Người xác nhận"
-              value={receipt.posterBy?.fullName ?? "—"}
+              value={receipt.posterBy?.fullName ?? '—'}
             />
             <InfoTile
               icon={Calendar}
@@ -74,23 +74,23 @@ export function OutsourcingReceiptInfoCard({
                 receipt.postedAt
                   ? format(
                       parseISO(receipt.postedAt, { in: vnZone }),
-                      "dd/MM/yyyy HH:mm"
+                      'dd/MM/yyyy HH:mm',
                     )
-                  : "—"
+                  : '—'
               }
             />
           </>
         )}
       </dl>
     </OutsourcingReceiptDetailSectionCard>
-  )
+  );
 }
 
 type InfoTileProps = {
-  icon: LucideIcon
-  label: string
-  value: ReactNode
-}
+  icon: LucideIcon;
+  label: string;
+  value: ReactNode;
+};
 
 function InfoTile({ icon: Icon, label, value }: InfoTileProps) {
   return (
@@ -101,5 +101,5 @@ function InfoTile({ icon: Icon, label, value }: InfoTileProps) {
       </dt>
       <dd className="truncate text-sm font-medium text-foreground">{value}</dd>
     </div>
-  )
+  );
 }

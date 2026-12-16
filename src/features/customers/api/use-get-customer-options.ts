@@ -1,7 +1,7 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { useDebounceValue } from "usehooks-ts"
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useDebounceValue } from 'usehooks-ts';
 
-import { customerOptionsQueryOptions } from "@/features/customers/api/options"
+import { customerOptionsQueryOptions } from '@/features/customers/api/options';
 
 // Server-searched options for the "Khách hàng" combobox: debounces the typed
 // term and reads from the query cache under `customers`' own key — shared
@@ -12,7 +12,7 @@ import { customerOptionsQueryOptions } from "@/features/customers/api/options"
 // (not just `{value,label}`) — callers that need more than `{id,name}` (e.g.
 // the customer's `code`) can read it off here.
 export function useGetCustomerOptions() {
-  const [q, setQ] = useDebounceValue("", 300)
+  const [q, setQ] = useDebounceValue('', 300);
 
   const { data, isFetching } = useQuery({
     ...customerOptionsQueryOptions(q),
@@ -24,12 +24,12 @@ export function useGetCustomerOptions() {
         label: customer.name,
       })),
     }),
-  })
+  });
 
   return {
     customers: data?.customers ?? [],
     options: data?.options ?? [],
     isFetching,
     onSearchChange: setQ,
-  }
+  };
 }

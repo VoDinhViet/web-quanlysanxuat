@@ -1,22 +1,22 @@
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { Gallery } from "@solar-icons/react"
-import { Eye } from "lucide-react"
+import { Gallery } from '@solar-icons/react';
+import { Eye } from 'lucide-react';
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
 
-import { LinkButton } from "@/components/ui/button"
+import { LinkButton } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import type { ProductInventoryItem } from "@/lib/types/inventory-product.type"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/tooltip';
+import type { ProductInventoryItem } from '@/lib/types/inventory-product.type';
+import { cn } from '@/lib/utils';
 
-const numberFmt = new Intl.NumberFormat("vi-VN")
+const numberFmt = new Intl.NumberFormat('vi-VN');
 
 export function ProductImageCell({
   product,
 }: {
-  product: ProductInventoryItem
+  product: ProductInventoryItem;
 }) {
   return (
     <div className="flex size-9 items-center justify-center overflow-hidden rounded-md border border-border bg-muted/40">
@@ -26,36 +26,36 @@ export function ProductImageCell({
         <Gallery className="size-5 text-muted-foreground/70" />
       )}
     </div>
-  )
+  );
 }
 
 export function QuantityCell({
   value,
-  variant = "neutral",
+  variant = 'neutral',
 }: {
-  value: number
-  variant?: "blue" | "orange" | "green" | "available" | "neutral"
+  value: number;
+  variant?: 'blue' | 'orange' | 'green' | 'available' | 'neutral';
 }) {
-  let colorClass = "text-foreground font-medium"
+  let colorClass = 'text-foreground font-medium';
 
-  if (variant === "blue") {
-    colorClass = "text-blue-600 dark:text-blue-400 font-medium"
-  } else if (variant === "orange") {
-    colorClass = "text-amber-600 dark:text-amber-400 font-medium"
-  } else if (variant === "green") {
-    colorClass = "text-emerald-600 dark:text-emerald-400 font-medium"
-  } else if (variant === "available") {
+  if (variant === 'blue') {
+    colorClass = 'text-blue-600 dark:text-blue-400 font-medium';
+  } else if (variant === 'orange') {
+    colorClass = 'text-amber-600 dark:text-amber-400 font-medium';
+  } else if (variant === 'green') {
+    colorClass = 'text-emerald-600 dark:text-emerald-400 font-medium';
+  } else if (variant === 'available') {
     colorClass =
       value < 0
-        ? "text-rose-600 dark:text-rose-400 font-semibold"
-        : "text-foreground font-medium"
+        ? 'text-rose-600 dark:text-rose-400 font-semibold'
+        : 'text-foreground font-medium';
   }
 
   return (
-    <span className={cn("text-xs tabular-nums", colorClass)}>
+    <span className={cn('text-xs tabular-nums', colorClass)}>
       {numberFmt.format(value)}
     </span>
-  )
+  );
 }
 
 // Opens the finished-goods stock detail screen ("Thẻ kho thành phẩm") — replaces the old
@@ -64,7 +64,7 @@ export function QuantityCell({
 export function InventoryProductActionsCell({
   product,
 }: {
-  product: ProductInventoryItem
+  product: ProductInventoryItem;
 }) {
   return (
     <div className="flex items-center justify-center">
@@ -86,5 +86,5 @@ export function InventoryProductActionsCell({
         <TooltipContent>Xem chi tiết</TooltipContent>
       </Tooltip>
     </div>
-  )
+  );
 }

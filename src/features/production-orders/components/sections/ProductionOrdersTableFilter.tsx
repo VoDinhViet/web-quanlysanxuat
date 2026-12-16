@@ -1,63 +1,62 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation } from "@tanstack/react-query"
-import { useDebounceCallback } from "usehooks-ts"
-import { Download, RotateCw, Search } from "lucide-react"
-import { toast } from "sonner"
-
-import { Button, LinkButton } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useMutation } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { Download, RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { useDebounceCallback } from 'usehooks-ts';
+import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { exportProductionOrders } from "@/features/production-orders/api/server-functions/export-production-orders.api"
-import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
-import { NcrStatus } from "@/lib/types/ncr.type"
-import { productionOrderStatusLabels } from "@/lib/types/production-order.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-import type { ProductionOrderStatus } from "@/lib/types/production-order.type"
+} from '@/components/ui/select';
+import { exportProductionOrders } from '@/features/production-orders/api/server-functions/export-production-orders.api';
+import { downloadBase64File, XLSX_MIME_TYPE } from '@/lib/download-file';
+import { NcrStatus } from '@/lib/types/ncr.type';
+import type { ProductionOrderStatus } from '@/lib/types/production-order.type';
+import { productionOrderStatusLabels } from '@/lib/types/production-order.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
 const statusFilterOptions = [
-  { value: "all", label: "Tất cả" },
+  { value: 'all', label: 'Tất cả' },
   ...buildOptionsFromLabels(productionOrderStatusLabels),
-]
+];
 
 export function ProductionOrdersTableFilter() {
-  const search = useSearch({ from: "/(authed)/manage_/production-orders/" })
-  const navigate = useNavigate({ from: "/manage/production-orders/" })
-  const [q, setQ] = useState(search.q ?? "")
+  const search = useSearch({ from: '/(authed)/manage_/production-orders/' });
+  const navigate = useNavigate({ from: '/manage/production-orders/' });
+  const [q, setQ] = useState(search.q ?? '');
 
-  const exportProductionOrdersFn = useServerFn(exportProductionOrders)
+  const exportProductionOrdersFn = useServerFn(exportProductionOrders);
   const { mutateAsync: exportExcel, isPending: isExporting } = useMutation({
     mutationFn: () => exportProductionOrdersFn({ data: search }),
-  })
+  });
 
   const handleExport = () => {
     toast.promise(
       exportExcel().then(({ base64, filename }) => {
-        downloadBase64File(base64, filename, XLSX_MIME_TYPE)
+        downloadBase64File(base64, filename, XLSX_MIME_TYPE);
       }),
       {
-        loading: "Đang xuất file Excel lệnh sản xuất...",
-        success: "Đã xuất file Excel lệnh sản xuất",
-        error: (error) => error.message || "Xuất file thất bại",
-      }
-    )
-  }
+        loading: 'Đang xuất file Excel lệnh sản xuất...',
+        success: 'Đã xuất file Excel lệnh sản xuất',
+        error: (error) => error.message || 'Xuất file thất bại',
+      },
+    );
+  };
 
   // Filters as the user types, 300ms after the last keystroke — same idiom as
   // OrdersTableFilter.tsx. An empty term becomes `undefined` so the search
   // schema's `.optional()` drops `q` from the URL entirely.
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -65,12 +64,12 @@ export function ProductionOrdersTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleDateRangeChange = (
     dueDateFrom: string | undefined,
-    dueDateTo: string | undefined
+    dueDateTo: string | undefined,
   ) => {
     void navigate({
       search: (prev) => ({
@@ -79,20 +78,20 @@ export function ProductionOrdersTableFilter() {
         dueDateTo,
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const handleStatusChange = (value: string) => {
     const status =
-      value === "all" ? undefined : (value as ProductionOrderStatus)
-    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) })
-  }
+      value === 'all' ? undefined : (value as ProductionOrderStatus);
+    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) });
+  };
 
   const resetFilters = () => {
     // Cancel first: a debounced call still in flight would re-apply the term the
     // user just cleared, ~300ms after the box goes blank.
-    handleSearch.cancel()
-    setQ("")
+    handleSearch.cancel();
+    setQ('');
     void navigate({
       search: (prev) => {
         const {
@@ -101,11 +100,11 @@ export function ProductionOrdersTableFilter() {
           dueDateFrom: _dueDateFrom,
           dueDateTo: _dueDateTo,
           ...rest
-        } = prev
-        return { ...rest, page: 1 }
+        } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
@@ -125,8 +124,8 @@ export function ProductionOrdersTableFilter() {
                 placeholder="Tìm theo mã LSX, số đơn hàng (SO)..."
                 value={q}
                 onChange={(event) => {
-                  setQ(event.target.value)
-                  handleSearch(event.target.value)
+                  setQ(event.target.value);
+                  handleSearch(event.target.value);
                 }}
               />
               <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -157,7 +156,7 @@ export function ProductionOrdersTableFilter() {
             </Label>
             <Select
               items={statusFilterOptions}
-              value={search.status ?? "all"}
+              value={search.status ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleStatusChange(value)
               }
@@ -188,7 +187,7 @@ export function ProductionOrdersTableFilter() {
             onClick={handleExport}
           >
             <Download className="size-4" />
-            {isExporting ? "Đang xuất..." : "Xuất Excel"}
+            {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
           </Button>
           <Button
             type="button"
@@ -212,5 +211,5 @@ export function ProductionOrdersTableFilter() {
         </div>
       </div>
     </div>
-  )
+  );
 }

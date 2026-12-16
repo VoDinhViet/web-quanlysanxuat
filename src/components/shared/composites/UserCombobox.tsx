@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState } from 'react';
 
 import {
   Combobox,
@@ -7,31 +7,31 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from "@/components/ui/combobox"
-import { useGetUserOptions } from "@/features/users/api"
-import type { UserRef } from "@/lib/types/user.type"
+} from '@/components/ui/combobox';
+import { useGetUserOptions } from '@/features/users/api';
+import type { UserRef } from '@/lib/types/user.type';
 
 type UserComboboxProps = {
-  id?: string
-  selectedUserId?: string
-  onSelectUser: (userId?: string) => void
-  disabled?: boolean
-}
+  id?: string;
+  selectedUserId?: string;
+  onSelectUser: (userId?: string) => void;
+  disabled?: boolean;
+};
 
 export function UserCombobox({
-  id = "user-combobox",
+  id = 'user-combobox',
   selectedUserId,
   onSelectUser,
   disabled,
 }: UserComboboxProps) {
-  const { users, isFetching, onSearchChange } = useGetUserOptions()
-  const [selected, setSelected] = useState<UserRef | null>(null)
+  const { users, isFetching, onSearchChange } = useGetUserOptions();
+  const [selected, setSelected] = useState<UserRef | null>(null);
 
   // `selectedUserId` có thể được đặt từ ngoài (mặc định theo người đăng nhập, nháp khôi phục) khi
   // chưa chọn gì trong phiên này — lúc đó lấy tên từ danh sách.
   const selectedUser = selectedUserId
     ? ([selected, ...users].find((user) => user?.id === selectedUserId) ?? null)
-    : null
+    : null;
 
   return (
     <div>
@@ -39,8 +39,8 @@ export function UserCombobox({
         items={users}
         value={selectedUser}
         onValueChange={(user) => {
-          setSelected(user)
-          onSelectUser(user?.id)
+          setSelected(user);
+          onSelectUser(user?.id);
         }}
         onInputValueChange={onSearchChange}
         itemToStringLabel={(user) => user.fullName}
@@ -56,7 +56,7 @@ export function UserCombobox({
 
         <ComboboxContent>
           <ComboboxEmpty>
-            {isFetching ? "Đang tìm..." : "Không tìm thấy nhân viên"}
+            {isFetching ? 'Đang tìm...' : 'Không tìm thấy nhân viên'}
           </ComboboxEmpty>
 
           <ComboboxList>
@@ -69,5 +69,5 @@ export function UserCombobox({
         </ComboboxContent>
       </Combobox>
     </div>
-  )
+  );
 }

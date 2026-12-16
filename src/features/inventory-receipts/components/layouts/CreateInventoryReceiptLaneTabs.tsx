@@ -1,31 +1,31 @@
-import { Box, Buildings2, Inbox } from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType } from "react"
+import type { IconProps } from '@solar-icons/react';
+import { Box, Buildings2, Inbox } from '@solar-icons/react';
+import type { ComponentType } from 'react';
 
-import { TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { TabsList, TabsTrigger } from '@/components/ui/tabs';
+import type { CreateInventoryReceiptLane } from '@/features/inventory-receipts/schemas/create-inventory-receipt-lane-search.schema';
 import {
   InventoryReceiptType,
   inventoryReceiptTypeLabels,
-} from "@/lib/types/inventory-receipt.type"
-import type { CreateInventoryReceiptLane } from "@/features/inventory-receipts/schemas/create-inventory-receipt-lane-search.schema"
+} from '@/lib/types/inventory-receipt.type';
 
 type LaneItem = {
-  value: CreateInventoryReceiptLane
-  receiptType: InventoryReceiptType
-  icon: ComponentType<IconProps>
-}
+  value: CreateInventoryReceiptLane;
+  receiptType: InventoryReceiptType;
+  icon: ComponentType<IconProps>;
+};
 
 // Tab labels are the backend's receipt-type names (`inventoryReceiptTypeLabels`), so a lane reads the
 // same here as on the receipt list/detail.
 const laneItems: LaneItem[] = [
-  { value: "po", receiptType: InventoryReceiptType.PURCHASE, icon: Box },
+  { value: 'po', receiptType: InventoryReceiptType.PURCHASE, icon: Box },
   {
-    value: "return",
+    value: 'return',
     receiptType: InventoryReceiptType.RETURN,
     icon: Buildings2,
   },
-  { value: "other", receiptType: InventoryReceiptType.OTHER, icon: Inbox },
-]
+  { value: 'other', receiptType: InventoryReceiptType.OTHER, icon: Inbox },
+];
 
 // Chỉ vẽ dải trigger — Tabs root (value/onValueChange) + TabsContent panel sống ở
 // CreateInventoryReceiptPage.tsx, cùng cách ProductDetailTabs.tsx tách ("Only the
@@ -51,5 +51,5 @@ export function CreateInventoryReceiptLaneTabs() {
         ))}
       </TabsList>
     </div>
-  )
+  );
 }

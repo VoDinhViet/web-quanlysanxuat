@@ -1,16 +1,19 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useDebounceCallback } from "usehooks-ts"
-import { Loader2, Plus, RotateCw, Search } from "lucide-react"
 import {
   AltArrowDown,
   DocumentText,
   File,
   FileDownload,
-} from "@solar-icons/react"
-import { toast } from "sonner"
-
-import { Button, LinkButton } from "@/components/ui/button"
+} from '@solar-icons/react';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { Loader2, Plus, RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { useDebounceCallback } from 'usehooks-ts';
+import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
+import { UserCombobox } from '@/components/shared/composites/UserCombobox';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,39 +21,35 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Input } from "@/components/ui/input"
+} from '@/components/ui/dropdown-menu';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
-import { UserCombobox } from "@/components/shared/composites/UserCombobox"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { orderStatusLabels } from "@/lib/types/order.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-import type { OrdersSearchSchema } from "@/features/orders/schemas/orders-search.schema"
+} from '@/components/ui/select';
+import type { OrdersSearchSchema } from '@/features/orders/schemas/orders-search.schema';
+import { orderStatusLabels } from '@/lib/types/order.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
 // No "Trễ hạn" entry — the backend's GetOrdersReqDto has no `overdue` filter, only the
 // `expired` flag on each row (see OrderStatusBadge for where that still shows up).
 const statusFilterOptions = [
-  { value: "all", label: "Tất cả" },
+  { value: 'all', label: 'Tất cả' },
   ...buildOptionsFromLabels(orderStatusLabels),
-]
+];
 
 type OrdersTableFilterProps = {
-  selectedOrderCount?: number
-  onExportOrdersForm?: () => void
-  onExportOrdersExcel?: () => void
-  onClearSelection?: () => void
-  isExportingForm?: boolean
-  isExportingExcel?: boolean
-}
+  selectedOrderCount?: number;
+  onExportOrdersForm?: () => void;
+  onExportOrdersExcel?: () => void;
+  onClearSelection?: () => void;
+  isExportingForm?: boolean;
+  isExportingExcel?: boolean;
+};
 
 export function OrdersTableFilter({
   selectedOrderCount = 0,
@@ -60,15 +59,15 @@ export function OrdersTableFilter({
   isExportingForm = false,
   isExportingExcel = false,
 }: OrdersTableFilterProps) {
-  const search = useSearch({ from: "/(authed)/manage_/orders/" })
-  const navigate = useNavigate({ from: "/manage/orders/" })
-  const [q, setQ] = useState(search.q ?? "")
+  const search = useSearch({ from: '/(authed)/manage_/orders/' });
+  const navigate = useNavigate({ from: '/manage/orders/' });
+  const [q, setQ] = useState(search.q ?? '');
 
   // Filters as the user types, 300ms after the last keystroke — the same delay the
   // combobox option hooks use. An empty term becomes `undefined` so the search
   // schema's `.optional()` drops `q` from the URL entirely.
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -76,12 +75,12 @@ export function OrdersTableFilter({
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleDateRangeChange = (
     orderDateFrom: string | undefined,
-    orderDateTo: string | undefined
+    orderDateTo: string | undefined,
   ) => {
     void navigate({
       search: (prev) => ({
@@ -90,27 +89,27 @@ export function OrdersTableFilter({
         orderDateTo,
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const handleStatusChange = (value: string) => {
     const status =
-      value === "all" ? undefined : (value as OrdersSearchSchema["status"])
-    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) })
-  }
+      value === 'all' ? undefined : (value as OrdersSearchSchema['status']);
+    void navigate({ search: (prev) => ({ ...prev, status, page: 1 }) });
+  };
 
   const handleAssignedUserChange = (assignedUserId?: string) => {
     void navigate({
       search: (prev) => ({ ...prev, assignedUserId, page: 1 }),
-    })
-  }
+    });
+  };
 
   const resetFilters = () => {
     // Cancel first: a debounced call still in flight would re-apply the term the
     // user just cleared, ~300ms after the box goes blank.
-    handleSearch.cancel()
-    setQ("")
-    onClearSelection?.()
+    handleSearch.cancel();
+    setQ('');
+    onClearSelection?.();
     void navigate({
       search: (prev) => {
         const {
@@ -121,36 +120,36 @@ export function OrdersTableFilter({
           orderDateTo: _orderDateTo,
           order: _order,
           ...rest
-        } = prev
-        return { ...rest, page: 1 }
+        } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
-  const hasSelectedOrders = selectedOrderCount > 0
-  const isExporting = isExportingForm || isExportingExcel
+  const hasSelectedOrders = selectedOrderCount > 0;
+  const isExporting = isExportingForm || isExportingExcel;
 
   const handleExportFormClick = () => {
     if (!hasSelectedOrders) {
-      toast.info("Vui lòng tích chọn đơn hàng trên bảng để xuất biểu mẫu", {
+      toast.info('Vui lòng tích chọn đơn hàng trên bảng để xuất biểu mẫu', {
         description:
-          "Bạn có thể tích chọn từng dòng hoặc chọn ô vuông ở đầu bảng để chọn toàn bộ trang này.",
-      })
-      return
+          'Bạn có thể tích chọn từng dòng hoặc chọn ô vuông ở đầu bảng để chọn toàn bộ trang này.',
+      });
+      return;
     }
-    onExportOrdersForm?.()
-  }
+    onExportOrdersForm?.();
+  };
 
   const handleExportExcelClick = () => {
     if (!hasSelectedOrders) {
-      toast.info("Vui lòng tích chọn đơn hàng trên bảng để xuất Excel", {
+      toast.info('Vui lòng tích chọn đơn hàng trên bảng để xuất Excel', {
         description:
-          "Bạn có thể tích chọn từng dòng hoặc chọn ô vuông ở đầu bảng để chọn toàn bộ trang này.",
-      })
-      return
+          'Bạn có thể tích chọn từng dòng hoặc chọn ô vuông ở đầu bảng để chọn toàn bộ trang này.',
+      });
+      return;
     }
-    onExportOrdersExcel?.()
-  }
+    onExportOrdersExcel?.();
+  };
 
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
@@ -170,8 +169,8 @@ export function OrdersTableFilter({
                 placeholder="Tìm theo Mã SO, PO, tên/mã KH, tên/mã sản phẩm..."
                 value={q}
                 onChange={(event) => {
-                  setQ(event.target.value)
-                  handleSearch(event.target.value)
+                  setQ(event.target.value);
+                  handleSearch(event.target.value);
                 }}
               />
               <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -202,7 +201,7 @@ export function OrdersTableFilter({
             </Label>
             <Select
               items={statusFilterOptions}
-              value={search.status ?? "all"}
+              value={search.status ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleStatusChange(value)
               }
@@ -244,8 +243,8 @@ export function OrdersTableFilter({
                     variant="outline"
                     className={
                       hasSelectedOrders
-                        ? "border-primary/50 bg-primary/5 text-xs font-medium text-primary shadow-2xs hover:bg-muted"
-                        : "text-xs text-muted-foreground hover:text-foreground"
+                        ? 'border-primary/50 bg-primary/5 text-xs font-medium text-primary shadow-2xs hover:bg-muted'
+                        : 'text-xs text-muted-foreground hover:text-foreground'
                     }
                     disabled={isExporting}
                   >
@@ -268,7 +267,7 @@ export function OrdersTableFilter({
                 <DropdownMenuLabel className="px-2 py-1 text-xs font-medium text-muted-foreground">
                   {hasSelectedOrders
                     ? `Xuất ${selectedOrderCount} đơn hàng đã chọn`
-                    : "Tùy chọn xuất dữ liệu"}
+                    : 'Tùy chọn xuất dữ liệu'}
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator className="my-1" />
                 <DropdownMenuItem
@@ -283,7 +282,7 @@ export function OrdersTableFilter({
                     </span>
                     <span className="text-xs text-muted-foreground">
                       File tài liệu PDF
-                      {hasSelectedOrders ? ` (${selectedOrderCount} đơn)` : ""}
+                      {hasSelectedOrders ? ` (${selectedOrderCount} đơn)` : ''}
                     </span>
                   </div>
                 </DropdownMenuItem>
@@ -299,7 +298,7 @@ export function OrdersTableFilter({
                     </span>
                     <span className="text-xs text-muted-foreground">
                       Bảng tính Excel (.xlsx)
-                      {hasSelectedOrders ? ` (${selectedOrderCount} đơn)` : ""}
+                      {hasSelectedOrders ? ` (${selectedOrderCount} đơn)` : ''}
                     </span>
                   </div>
                 </DropdownMenuItem>
@@ -326,5 +325,5 @@ export function OrdersTableFilter({
         </div>
       </div>
     </div>
-  )
+  );
 }

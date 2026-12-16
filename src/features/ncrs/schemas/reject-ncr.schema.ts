@@ -1,4 +1,4 @@
-import { z } from "zod"
+import { z } from 'zod';
 
 // Wire contract for POST /api/ncrs/:ncrId/reject — also the RejectNcrDialog's validator.
 export const rejectNcrSchema = z.object({
@@ -6,8 +6,8 @@ export const rejectNcrSchema = z.object({
   reason: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập lý do không duyệt")
-    .max(1000, "Lý do tối đa 1000 ký tự"),
-})
+    .min(1, 'Vui lòng nhập lý do không duyệt')
+    .max(1000, 'Lý do tối đa 1000 ký tự'),
+});
 
-export type RejectNcrSchema = z.infer<typeof rejectNcrSchema>
+export type RejectNcrSchema = z.infer<typeof rejectNcrSchema>;

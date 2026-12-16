@@ -1,6 +1,6 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { PurchaseLedgerStatus } from "@/lib/types/purchase-ledger.type"
+import { PurchaseLedgerStatus } from '@/lib/types/purchase-ledger.type';
 
 // `z.iso.date()` validates the URL's "yyyy-MM-dd" strictly (a stray datetime or garbage string
 // degrades to `undefined` via `.catch()`) but keeps the field a `string` — TanStack Router's
@@ -20,8 +20,8 @@ export const purchaseLedgerSearchSchema = z.object({
   neededStartDate: z.iso.date().optional().catch(undefined),
   neededEndDate: z.iso.date().optional().catch(undefined),
   hasRemainingQuotation: z.boolean().optional().catch(undefined),
-})
+});
 
 export type PurchaseLedgerSearchSchema = z.infer<
   typeof purchaseLedgerSearchSchema
->
+>;

@@ -1,44 +1,44 @@
-import { useQuery } from "@tanstack/react-query"
-import { Buildings2 } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
-import type { ReactNode } from "react"
+import { Buildings2 } from '@solar-icons/react';
+import { useQuery } from '@tanstack/react-query';
+import { format, parseISO } from 'date-fns';
+import type { ReactNode } from 'react';
 
-import { Skeleton } from "@/components/ui/skeleton"
-import { positionOptionsQueryOptions } from "@/features/positions/api"
-import { vnZone } from "@/lib/time"
-import type { Department } from "@/lib/types/department.type"
-import { cn } from "@/lib/utils"
+import { Skeleton } from '@/components/ui/skeleton';
+import { positionOptionsQueryOptions } from '@/features/positions/api';
+import { vnZone } from '@/lib/time';
+import type { Department } from '@/lib/types/department.type';
+import { cn } from '@/lib/utils';
 
 type DepartmentOverviewSectionProps = {
-  department: Department
-}
+  department: Department;
+};
 
 // Cycles the app's chart tokens (see src/styles.css) rather than one flat color — with up to 6
 // positions shown, each bar reads as its own row even at a glance, not just a value gradient.
 const barColorVars = [
-  "var(--chart-1)",
-  "var(--chart-2)",
-  "var(--chart-3)",
-  "var(--chart-4)",
-  "var(--chart-5)",
-  "var(--chart-6)",
-]
-const maxRankedPositions = 6
+  'var(--chart-1)',
+  'var(--chart-2)',
+  'var(--chart-3)',
+  'var(--chart-4)',
+  'var(--chart-5)',
+  'var(--chart-6)',
+];
+const maxRankedPositions = 6;
 
 export function DepartmentOverviewSection({
   department,
 }: DepartmentOverviewSectionProps) {
   // Same query key as DepartmentPositionsSection — React Query dedupes, so this doesn't cost a
   // second request beyond what that section already fetches.
-  const positionsQuery = useQuery(positionOptionsQueryOptions(department.id))
-  const positions = positionsQuery.data ?? []
+  const positionsQuery = useQuery(positionOptionsQueryOptions(department.id));
+  const positions = positionsQuery.data ?? [];
   const rankedPositions = [...positions]
     .sort((a, b) => b.employeeCount - a.employeeCount)
-    .slice(0, maxRankedPositions)
+    .slice(0, maxRankedPositions);
   const maxEmployeeCount = Math.max(
     1,
-    ...rankedPositions.map((position) => position.employeeCount)
-  )
+    ...rankedPositions.map((position) => position.employeeCount),
+  );
 
   return (
     <section className="overflow-hidden rounded-lg bg-card shadow-card">
@@ -119,16 +119,18 @@ export function DepartmentOverviewSection({
             <span className="inline-flex items-center gap-1.5">
               <span
                 className={cn(
-                  "size-1.5 rounded-full",
-                  department.isActive ? "bg-success" : "bg-muted-foreground/50"
+                  'size-1.5 rounded-full',
+                  department.isActive ? 'bg-success' : 'bg-muted-foreground/50',
                 )}
               />
               <span
                 className={cn(
-                  department.isActive ? "text-success" : "text-muted-foreground"
+                  department.isActive
+                    ? 'text-success'
+                    : 'text-muted-foreground',
                 )}
               >
-                {department.isActive ? "Đang hoạt động" : "Ngừng hoạt động"}
+                {department.isActive ? 'Đang hoạt động' : 'Ngừng hoạt động'}
               </span>
             </span>
           }
@@ -137,25 +139,25 @@ export function DepartmentOverviewSection({
           label="Ngày tạo"
           value={format(
             parseISO(department.createdAt, { in: vnZone }),
-            "dd/MM/yyyy HH:mm"
+            'dd/MM/yyyy HH:mm',
           )}
         />
         <InfoRow
           label="Cập nhật lần cuối"
           value={format(
             parseISO(department.updatedAt, { in: vnZone }),
-            "dd/MM/yyyy HH:mm"
+            'dd/MM/yyyy HH:mm',
           )}
         />
       </div>
     </section>
-  )
+  );
 }
 
 type InfoRowProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 function InfoRow({ label, value }: InfoRowProps) {
   return (
@@ -165,5 +167,5 @@ function InfoRow({ label, value }: InfoRowProps) {
       </p>
       <p className="text-xs font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }

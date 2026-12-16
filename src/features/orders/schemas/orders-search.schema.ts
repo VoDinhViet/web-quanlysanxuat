@@ -1,6 +1,6 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { OrderStatus } from "@/lib/types/order.type"
+import { OrderStatus } from '@/lib/types/order.type';
 
 // The backend's GetOrdersReqDto has no `paymentTerm` or `overdue` filter and no `salesRepId`
 // (it's `assignedUserId`) — a URL carrying the old `status=OVERDUE`/`paymentTerm` params from
@@ -22,7 +22,7 @@ export const ordersSearchSchema = z.object({
   itemId: z.uuid().optional().catch(undefined),
   orderDateFrom: z.iso.date().optional().catch(undefined),
   orderDateTo: z.iso.date().optional().catch(undefined),
-  order: z.enum(["ASC", "DESC"]).optional().catch(undefined),
-})
+  order: z.enum(['ASC', 'DESC']).optional().catch(undefined),
+});
 
-export type OrdersSearchSchema = z.infer<typeof ordersSearchSchema>
+export type OrdersSearchSchema = z.infer<typeof ordersSearchSchema>;

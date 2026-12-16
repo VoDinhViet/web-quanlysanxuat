@@ -1,48 +1,47 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useDebounceCallback } from "usehooks-ts"
-import { Plus, Search } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { Plus, Search } from 'lucide-react';
+import { useState } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { CreateDepartmentDialog } from "@/features/departments/components/composites/CreateDepartmentDialog"
+} from '@/components/ui/select';
+import { CreateDepartmentDialog } from '@/features/departments/components/composites/CreateDepartmentDialog';
 
 const statusFilterOptions = [
-  { value: "ALL", label: "Tất cả" },
-  { value: "ACTIVE", label: "Đang hoạt động" },
-  { value: "INACTIVE", label: "Ngừng hoạt động" },
-]
+  { value: 'ALL', label: 'Tất cả' },
+  { value: 'ACTIVE', label: 'Đang hoạt động' },
+  { value: 'INACTIVE', label: 'Ngừng hoạt động' },
+];
 
 const isActiveByStatus: Record<string, boolean | undefined> = {
   ALL: undefined,
   ACTIVE: true,
   INACTIVE: false,
-}
+};
 
 const getStatusFilterValue = (isActive: boolean | undefined) => {
-  if (isActive === true) return "ACTIVE"
-  if (isActive === false) return "INACTIVE"
-  return "ALL"
-}
+  if (isActive === true) return 'ACTIVE';
+  if (isActive === false) return 'INACTIVE';
+  return 'ALL';
+};
 
 export function DepartmentsTableFilter() {
-  const search = useSearch({ from: "/(authed)/manage_/departments/" })
-  const navigate = useNavigate({ from: "/manage/departments/" })
+  const search = useSearch({ from: '/(authed)/manage_/departments/' });
+  const navigate = useNavigate({ from: '/manage/departments/' });
 
-  const [q, setQ] = useState(search.q ?? "")
+  const [q, setQ] = useState(search.q ?? '');
 
   // `replace` so every debounced keystroke doesn't bury the pre-search page under history entries.
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -50,8 +49,8 @@ export function DepartmentsTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleStatusChange = (value: string) => {
     void navigate({
@@ -61,8 +60,8 @@ export function DepartmentsTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-col gap-3 px-4 py-4 sm:px-5 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
@@ -81,8 +80,8 @@ export function DepartmentsTableFilter() {
               placeholder="Tìm theo mã, tên phòng ban..."
               value={q}
               onChange={(event) => {
-                setQ(event.target.value)
-                handleSearch(event.target.value)
+                setQ(event.target.value);
+                handleSearch(event.target.value);
               }}
             />
             <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -130,5 +129,5 @@ export function DepartmentsTableFilter() {
         </PermissionGate>
       </div>
     </div>
-  )
+  );
 }

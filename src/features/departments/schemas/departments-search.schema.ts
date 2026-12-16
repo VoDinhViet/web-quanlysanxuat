@@ -1,4 +1,4 @@
-import { z } from "zod"
+import { z } from 'zod';
 
 // Mirrors the backend's GetDepartmentsReqDto (page, limit, q inherited from PageOptionsDto;
 // isActive is department-specific).
@@ -8,11 +8,11 @@ export const departmentsSearchSchema = z.object({
   q: z.string().trim().min(1).optional().catch(undefined),
   isActive: z
     .preprocess((val) => {
-      if (val === "true" || val === true) return true
-      if (val === "false" || val === false) return false
-      return undefined
+      if (val === 'true' || val === true) return true;
+      if (val === 'false' || val === false) return false;
+      return undefined;
     }, z.boolean().optional())
     .catch(undefined),
-})
+});
 
-export type DepartmentsSearchSchema = z.infer<typeof departmentsSearchSchema>
+export type DepartmentsSearchSchema = z.infer<typeof departmentsSearchSchema>;

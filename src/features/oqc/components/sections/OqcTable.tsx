@@ -1,7 +1,7 @@
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { ClipboardCheck } from "lucide-react"
-
+import { flexRender, useTable } from '@tanstack/react-table';
+import { ClipboardCheck } from 'lucide-react';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
   Table,
   TableBody,
@@ -9,20 +9,19 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { useRoutePagination } from "@/hooks/use-route-pagination"
-import { oqcColumns } from "@/features/oqc/components/composites/OqcTableColumns"
-import { cn } from "@/lib/utils"
-import type { Oqc } from "@/lib/types/oqc.type"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
+} from '@/components/ui/table';
+import { oqcColumns } from '@/features/oqc/components/composites/OqcTableColumns';
+import { useRoutePagination } from '@/hooks/use-route-pagination';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Oqc } from '@/lib/types/oqc.type';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
+import { cn } from '@/lib/utils';
 
 type OqcTableProps = {
-  rows: Oqc[]
-  pagination: PaginationMeta
-  isPending: boolean
-}
+  rows: Oqc[];
+  pagination: PaginationMeta;
+  isPending: boolean;
+};
 
 // Bảng danh sách OQC — tự dựng useReactTable/flexRender thay vì qua một khung DataTable dùng
 // chung, để mỗi trang danh sách tự do tiến hoá riêng.
@@ -31,15 +30,15 @@ export function OqcTable({ rows, pagination, isPending }: OqcTableProps) {
     data: rows,
     columns: oqcColumns,
     features: appTableFeatures,
-  })
+  });
 
-  const { onPageChange, onPageSizeChange } = useRoutePagination()
+  const { onPageChange, onPageSizeChange } = useRoutePagination();
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {rows.length === 0 ? (
@@ -61,7 +60,7 @@ export function OqcTable({ rows, pagination, isPending }: OqcTableProps) {
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -72,9 +71,9 @@ export function OqcTable({ rows, pagination, isPending }: OqcTableProps) {
                 <TableRow
                   key={row.id}
                   className={cn(
-                    "h-14 bg-card hover:bg-muted/25",
+                    'h-14 bg-card hover:bg-muted/25',
                     row.original.ncrAction &&
-                      "[&>td:first-child]:shadow-[inset_3px_0_0_0_var(--color-destructive)]"
+                      '[&>td:first-child]:shadow-[inset_3px_0_0_0_var(--color-destructive)]',
                   )}
                 >
                   {row.getVisibleCells().map((cell) => (
@@ -84,7 +83,7 @@ export function OqcTable({ rows, pagination, isPending }: OqcTableProps) {
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -104,5 +103,5 @@ export function OqcTable({ rows, pagination, isPending }: OqcTableProps) {
         className="pt-4"
       />
     </div>
-  )
+  );
 }

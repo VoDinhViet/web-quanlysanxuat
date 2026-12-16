@@ -1,11 +1,11 @@
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
-import { CircleX } from "lucide-react"
-import type { ReactElement } from "react"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { CircleX } from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -14,16 +14,16 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { useAppForm } from "@/hooks/use-app-form"
-import { rejectInventoryRequisition } from "@/features/inventory-requisitions/api/server-functions/reject-inventory-requisition.api"
-import { rejectInventoryRequisitionSchema } from "@/features/inventory-requisitions/schemas/reject-inventory-requisition.schema"
-import type { InventoryRequisitionDetail } from "@/lib/types/inventory-requisition.type"
+} from '@/components/ui/dialog';
+import { rejectInventoryRequisition } from '@/features/inventory-requisitions/api/server-functions/reject-inventory-requisition.api';
+import { rejectInventoryRequisitionSchema } from '@/features/inventory-requisitions/schemas/reject-inventory-requisition.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import type { InventoryRequisitionDetail } from '@/lib/types/inventory-requisition.type';
 
 type RejectRequisitionDialogProps = {
-  detail: InventoryRequisitionDetail
-  trigger: ReactElement
-}
+  detail: InventoryRequisitionDetail;
+  trigger: ReactElement;
+};
 
 // PENDING_APPROVAL → REJECTED, lý do bắt buộc. A Dialog (not AlertDialog) because it needs an
 // input field, not just a confirm/cancel choice — same split as RejectPurchaseRequestDialog.tsx.
@@ -31,7 +31,7 @@ export function RejectRequisitionDialog({
   detail,
   trigger,
 }: RejectRequisitionDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -42,20 +42,20 @@ export function RejectRequisitionDialog({
         <RejectRequisitionForm detail={detail} onClose={() => setOpen(false)} />
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 type RejectRequisitionFormProps = {
-  detail: InventoryRequisitionDetail
-  onClose: () => void
-}
+  detail: InventoryRequisitionDetail;
+  onClose: () => void;
+};
 
 function RejectRequisitionForm({
   detail,
   onClose,
 }: RejectRequisitionFormProps) {
-  const queryClient = useQueryClient()
-  const rejectInventoryRequisitionFn = useServerFn(rejectInventoryRequisition)
+  const queryClient = useQueryClient();
+  const rejectInventoryRequisitionFn = useServerFn(rejectInventoryRequisition);
 
   const mutation = useMutation({
     mutationFn: (reason: string) =>
@@ -63,31 +63,31 @@ function RejectRequisitionForm({
         data: { requisitionId: detail.id, reason },
       }),
     onSuccess: async () => {
-      onClose()
+      onClose();
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["inventory-requisitions"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
-      ])
+        queryClient.invalidateQueries({ queryKey: ['inventory-requisitions'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
+      ]);
     },
-  })
+  });
 
   const form = useAppForm({
-    defaultValues: { reason: "" },
+    defaultValues: { reason: '' },
     validationLogic: revalidateLogic(),
     validators: {
       onDynamic: rejectInventoryRequisitionSchema.pick({ reason: true }),
     },
     onSubmit: ({ value }) =>
       mutation.mutateAsync(value.reason).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
@@ -131,9 +131,9 @@ function RejectRequisitionForm({
           variant="destructive"
           disabled={mutation.isPending}
         >
-          {mutation.isPending ? "Đang xử lý..." : "Từ chối"}
+          {mutation.isPending ? 'Đang xử lý...' : 'Từ chối'}
         </Button>
       </DialogFooter>
     </form>
-  )
+  );
 }

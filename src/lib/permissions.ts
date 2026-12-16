@@ -1,5 +1,5 @@
-import { SUPER_PERMISSION } from "@/lib/types/permission.type"
-import type { PermissionCode } from "@/lib/types/permission.type"
+import type { PermissionCode } from '@/lib/types/permission.type';
+import { SUPER_PERMISSION } from '@/lib/types/permission.type';
 
 /**
  * Whether `granted` satisfies `required`. Mirrors the backend guard: a superadmin
@@ -9,13 +9,13 @@ import type { PermissionCode } from "@/lib/types/permission.type"
  */
 export function hasPermission(
   granted: string[],
-  required: PermissionCode | PermissionCode[]
+  required: PermissionCode | PermissionCode[],
 ): boolean {
   if (granted.includes(SUPER_PERMISSION)) {
-    return true
+    return true;
   }
 
-  const codes = Array.isArray(required) ? required : [required]
+  const codes = Array.isArray(required) ? required : [required];
 
-  return codes.every((code) => granted.includes(code))
+  return codes.every((code) => granted.includes(code));
 }

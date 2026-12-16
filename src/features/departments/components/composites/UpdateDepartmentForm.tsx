@@ -1,56 +1,56 @@
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Loader2, Save } from "lucide-react"
-import { toast } from "sonner"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Loader2, Save } from 'lucide-react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { useAppForm } from "@/hooks/use-app-form"
-import { updateDepartment } from "@/features/departments/api/server-functions/update-department.api"
-import { updateDepartmentSchema } from "@/features/departments/schemas/update-department.schema"
-import type { UpdateDepartmentSchema } from "@/features/departments/schemas/update-department.schema"
-import type { Department } from "@/lib/types/department.type"
+} from '@/components/ui/dialog';
+import { updateDepartment } from '@/features/departments/api/server-functions/update-department.api';
+import type { UpdateDepartmentSchema } from '@/features/departments/schemas/update-department.schema';
+import { updateDepartmentSchema } from '@/features/departments/schemas/update-department.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import type { Department } from '@/lib/types/department.type';
 
 function getDepartmentDefaultValues(
-  department: Department
+  department: Department,
 ): UpdateDepartmentSchema {
   return {
     departmentId: department.id,
     code: department.code,
     name: department.name,
     isActive: department.isActive,
-  }
+  };
 }
 
 type UpdateDepartmentFormProps = {
-  department: Department
-  onSuccess: () => void
-  onCancel: () => void
-}
+  department: Department;
+  onSuccess: () => void;
+  onCancel: () => void;
+};
 
 export function UpdateDepartmentForm({
   department,
   onSuccess,
   onCancel,
 }: UpdateDepartmentFormProps) {
-  const queryClient = useQueryClient()
-  const updateDepartmentFn = useServerFn(updateDepartment)
+  const queryClient = useQueryClient();
+  const updateDepartmentFn = useServerFn(updateDepartment);
 
   const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateDepartmentSchema) =>
       updateDepartmentFn({ data: value }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["departments"] })
-      onSuccess()
+      await queryClient.invalidateQueries({ queryKey: ['departments'] });
+      onSuccess();
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: getDepartmentDefaultValues(department),
@@ -59,15 +59,15 @@ export function UpdateDepartmentForm({
       onDynamic: updateDepartmentSchema,
     },
     onSubmit: ({ value }) => update(value).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
@@ -147,5 +147,5 @@ export function UpdateDepartmentForm({
         </form.Subscribe>
       </DialogFooter>
     </form>
-  )
+  );
 }

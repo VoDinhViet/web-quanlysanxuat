@@ -1,16 +1,16 @@
-import { useMemo } from "react"
-import { useQuery } from "@tanstack/react-query"
-import { sumBy } from "lodash-es"
-import { Image } from "@unpic/react"
-import { Link, useLocation } from "@tanstack/react-router"
+import { useQuery } from '@tanstack/react-query';
+import { Link, useLocation } from '@tanstack/react-router';
+import { Image } from '@unpic/react';
+import { sumBy } from 'lodash-es';
+import type { LucideIcon } from 'lucide-react';
 import {
   BookText,
   Boxes,
   Building,
   Building2,
+  ChevronRight,
   ClipboardCheck,
   ClipboardList,
-  ChevronRight,
   ClipboardMinus,
   Cog,
   Container,
@@ -18,35 +18,34 @@ import {
   Factory,
   FileText,
   GitBranch,
-  LayoutDashboard,
   Layers,
+  LayoutDashboard,
   PackageCheck,
   PackageMinus,
   PackagePlus,
   PackageSearch,
   ReceiptText,
   Ruler,
-  Tags,
   Send,
   ShieldAlert,
   ShieldCheck,
   ShoppingCart,
+  Tags,
   Truck,
   Undo2,
   Upload,
   UserRound,
   Warehouse,
   Workflow,
-} from "lucide-react"
-import type { LucideIcon } from "lucide-react"
+} from 'lucide-react';
+import { useMemo } from 'react';
 
-import { Badge } from "@/components/ui/badge"
+import { Badge } from '@/components/ui/badge';
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from "@/components/ui/hover-card"
-import { Skeleton } from "@/components/ui/skeleton"
+} from '@/components/ui/hover-card';
 import {
   Sidebar,
   SidebarContent,
@@ -60,303 +59,304 @@ import {
   SidebarMenuLinkButton,
   SidebarRail,
   useSidebar,
-} from "@/components/ui/sidebar"
-import { currentPermissionsQueryOptions } from "@/features/auth/api"
-import { productionExecutionOperationsQueryOptions } from "@/features/production-execution/api"
-import { pendingApprovalsQueryOptions } from "@/features/reports/api"
-import { canAccessRoute } from "@/lib/route-permissions"
-import { cn } from "@/lib/utils"
-import type { ManageRoutePath } from "@/lib/route-permissions"
-import type { PendingApprovals } from "@/lib/types/report.type"
+} from '@/components/ui/sidebar';
+import { Skeleton } from '@/components/ui/skeleton';
+import { currentPermissionsQueryOptions } from '@/features/auth/api';
+import { productionExecutionOperationsQueryOptions } from '@/features/production-execution/api';
+import { pendingApprovalsQueryOptions } from '@/features/reports/api';
+import type { ManageRoutePath } from '@/lib/route-permissions';
+import { canAccessRoute } from '@/lib/route-permissions';
+import type { PendingApprovals } from '@/lib/types/report.type';
+import { cn } from '@/lib/utils';
 
 type MenuItem = {
-  label: string
-  icon: LucideIcon
+  label: string;
+  icon: LucideIcon;
   // Typed against the generated route tree — a href to a route that doesn't exist is a
   // compile error, not a silent fallback link.
-  href: ManageRoutePath
+  href: ManageRoutePath;
   // Số đếm "chờ duyệt" của module này trên PendingApprovals — không set thì không có badge.
-  badgeKey?: keyof PendingApprovals
+  badgeKey?: keyof PendingApprovals;
   // Số đếm "cần xử lý" (không phải chờ duyệt) hiện thêm bên trái badge chính — nền primary.
-  todoBadgeKey?: keyof PendingApprovals
-  todoBadgeLabel?: string
+  todoBadgeKey?: keyof PendingApprovals;
+  todoBadgeLabel?: string;
   // Có chữ này thì số đếm "cần xử lý" hiện thành viên thuốc kèm chữ và chấm nhấp nháy, để nhân viên
   // thuộc công đoạn nhận ra việc của mình ngay; không set thì vẫn là ô số nhỏ như các menu khác.
-  todoBadgeCaption?: string
-}
+  todoBadgeCaption?: string;
+};
 
 type MenuGroup = {
-  label: string
-  items: MenuItem[]
-}
+  label: string;
+  items: MenuItem[];
+};
 
 const menuGroups: MenuGroup[] = [
   {
-    label: "Tổng quan",
+    label: 'Tổng quan',
     items: [
-      { label: "Bảng điều khiển", icon: LayoutDashboard, href: "/manage" },
+      { label: 'Bảng điều khiển', icon: LayoutDashboard, href: '/manage' },
     ],
   },
   {
-    label: "Quản lý bán hàng",
+    label: 'Quản lý bán hàng',
     items: [
       {
-        label: "Đơn hàng (SO)",
+        label: 'Đơn hàng (SO)',
         icon: ShoppingCart,
-        href: "/manage/orders",
-        badgeKey: "orders",
+        href: '/manage/orders',
+        badgeKey: 'orders',
       },
       {
-        label: "Giao hàng (DO)",
+        label: 'Giao hàng (DO)',
         icon: Truck,
-        href: "/manage/outbound-orders",
-        badgeKey: "outboundOrders",
+        href: '/manage/outbound-orders',
+        badgeKey: 'outboundOrders',
       },
     ],
   },
   {
-    label: "Quản lý sản xuất",
+    label: 'Quản lý sản xuất',
     items: [
       {
-        label: "Lệnh sản xuất (LSX)",
+        label: 'Lệnh sản xuất (LSX)',
         icon: Factory,
-        href: "/manage/production-orders",
-        badgeKey: "productionOrders",
+        href: '/manage/production-orders',
+        badgeKey: 'productionOrders',
       },
       {
-        label: "Quản lý sản xuất",
+        label: 'Quản lý sản xuất',
         icon: GitBranch,
-        href: "/manage/production-jobs",
+        href: '/manage/production-jobs',
       },
       {
-        label: "Thực hiện sản xuất",
+        label: 'Thực hiện sản xuất',
         icon: Cog,
-        href: "/manage/production-execution",
-        todoBadgeKey: "productionOperationsWaiting",
-        todoBadgeLabel: "chi tiết chờ làm",
-        todoBadgeCaption: "chờ làm",
+        href: '/manage/production-execution',
+        todoBadgeKey: 'productionOperationsWaiting',
+        todoBadgeLabel: 'chi tiết chờ làm',
+        todoBadgeCaption: 'chờ làm',
       },
       {
-        label: "Phiếu lãnh vật tư",
+        label: 'Phiếu lãnh vật tư',
         icon: ClipboardMinus,
-        href: "/manage/inventory-requisitions",
-        badgeKey: "inventoryRequisitions",
+        href: '/manage/inventory-requisitions',
+        badgeKey: 'inventoryRequisitions',
       },
     ],
   },
   {
-    label: "Quản lý mua hàng",
+    label: 'Quản lý mua hàng',
     items: [
       {
-        label: "Đề xuất mua hàng",
+        label: 'Đề xuất mua hàng',
         icon: ClipboardList,
-        href: "/manage/purchase-requests",
-        badgeKey: "purchaseRequests",
-        todoBadgeKey: "purchaseRequestsToSubmit",
-        todoBadgeLabel: "đề xuất chờ gửi duyệt",
+        href: '/manage/purchase-requests',
+        badgeKey: 'purchaseRequests',
+        todoBadgeKey: 'purchaseRequestsToSubmit',
+        todoBadgeLabel: 'đề xuất chờ gửi duyệt',
       },
       {
-        label: "Báo giá NCC (RFQ)",
+        label: 'Báo giá NCC (RFQ)',
         icon: FileText,
-        href: "/manage/purchase-quotations",
-        badgeKey: "purchaseQuotations",
-        todoBadgeKey: "purchaseQuotationsToQuote",
-        todoBadgeLabel: "vật tư chờ báo giá",
+        href: '/manage/purchase-quotations',
+        badgeKey: 'purchaseQuotations',
+        todoBadgeKey: 'purchaseQuotationsToQuote',
+        todoBadgeLabel: 'vật tư chờ báo giá',
       },
       {
-        label: "Danh mục mua hàng",
+        label: 'Danh mục mua hàng',
         icon: BookText,
-        href: "/manage/purchase-ledger",
+        href: '/manage/purchase-ledger',
       },
       {
-        label: "Đơn đặt hàng NCC (PO)",
+        label: 'Đơn đặt hàng NCC (PO)',
         icon: ReceiptText,
-        href: "/manage/purchase-orders",
-        todoBadgeKey: "purchaseOrders",
-        todoBadgeLabel: "đơn chờ xác nhận",
+        href: '/manage/purchase-orders',
+        todoBadgeKey: 'purchaseOrders',
+        todoBadgeLabel: 'đơn chờ xác nhận',
       },
       {
-        label: "Yêu cầu thanh toán",
+        label: 'Yêu cầu thanh toán',
         icon: CreditCard,
-        href: "/manage/payment-requests",
-        badgeKey: "paymentRequestsPending",
-        todoBadgeKey: "paymentRequestsToSubmit",
-        todoBadgeLabel: "yêu cầu chờ gửi đề nghị thanh toán",
+        href: '/manage/payment-requests',
+        badgeKey: 'paymentRequestsPending',
+        todoBadgeKey: 'paymentRequestsToSubmit',
+        todoBadgeLabel: 'yêu cầu chờ gửi đề nghị thanh toán',
       },
       {
-        label: "Trả NCC",
+        label: 'Trả NCC',
         icon: Undo2,
-        href: "/manage/supplier-returns",
-        todoBadgeKey: "supplierReturnsToPost",
-        todoBadgeLabel: "phiếu chờ xuất trả NCC",
+        href: '/manage/supplier-returns',
+        todoBadgeKey: 'supplierReturnsToPost',
+        todoBadgeLabel: 'phiếu chờ xuất trả NCC',
       },
     ],
   },
   {
-    label: "Quản lý kho",
+    label: 'Quản lý kho',
     items: [
       {
-        label: "Nhập kho vật tư",
+        label: 'Nhập kho vật tư',
         icon: PackagePlus,
-        href: "/manage/inventory-receipts",
-        todoBadgeKey: "inventoryReceiptsToPost",
-        todoBadgeLabel: "phiếu chờ ghi sổ",
+        href: '/manage/inventory-receipts',
+        todoBadgeKey: 'inventoryReceiptsToPost',
+        todoBadgeLabel: 'phiếu chờ ghi sổ',
       },
       {
-        label: "Nhập kho thành phẩm",
+        label: 'Nhập kho thành phẩm',
         icon: PackageCheck,
-        href: "/manage/finished-goods-receipts",
-        todoBadgeKey: "finishedGoodsReceiptsToPost",
-        todoBadgeLabel: "phiếu thành phẩm chờ ghi sổ",
+        href: '/manage/finished-goods-receipts',
+        todoBadgeKey: 'finishedGoodsReceiptsToPost',
+        todoBadgeLabel: 'phiếu thành phẩm chờ ghi sổ',
       },
       {
-        label: "Xuất kho vật tư",
+        label: 'Xuất kho vật tư',
         icon: PackageMinus,
-        href: "/manage/inventory-issues",
-        todoBadgeKey: "inventoryIssuesToPost",
-        todoBadgeLabel: "phiếu chờ xuất kho",
+        href: '/manage/inventory-issues',
+        todoBadgeKey: 'inventoryIssuesToPost',
+        todoBadgeLabel: 'phiếu chờ xuất kho',
       },
       {
-        label: "Xuất kho thành phẩm",
+        label: 'Xuất kho thành phẩm',
         icon: Container,
-        href: "/manage/finished-goods-issues",
-        todoBadgeKey: "salesIssuesToPost",
-        todoBadgeLabel: "phiếu giao hàng chờ xuất kho",
+        href: '/manage/finished-goods-issues',
+        todoBadgeKey: 'salesIssuesToPost',
+        todoBadgeLabel: 'phiếu giao hàng chờ xuất kho',
       },
       {
-        label: "Tồn kho vật tư",
+        label: 'Tồn kho vật tư',
         icon: Warehouse,
-        href: "/manage/inventory-supplies",
+        href: '/manage/inventory-supplies',
       },
       {
-        label: "Tồn kho thành phẩm",
+        label: 'Tồn kho thành phẩm',
         icon: Boxes,
-        href: "/manage/inventory-products",
+        href: '/manage/inventory-products',
       },
     ],
   },
   {
-    label: "Gia công ngoài",
+    label: 'Gia công ngoài',
     items: [
       {
-        label: "Xuất đi gia công (OS-OUT)",
+        label: 'Xuất đi gia công (OS-OUT)',
         icon: Send,
-        href: "/manage/outsourcing-orders",
-        badgeKey: "outsourcingOrdersPending",
-        todoBadgeKey: "outsourcingOrdersToProcess",
-        todoBadgeLabel: "phiếu chờ sửa, gửi duyệt hoặc xác nhận xuất",
+        href: '/manage/outsourcing-orders',
+        badgeKey: 'outsourcingOrdersPending',
+        todoBadgeKey: 'outsourcingOrdersToProcess',
+        todoBadgeLabel: 'phiếu chờ sửa, gửi duyệt hoặc xác nhận xuất',
       },
       {
-        label: "Nhập về (OS-IN)",
+        label: 'Nhập về (OS-IN)',
         icon: Upload,
-        href: "/manage/outsourcing-receipts",
+        href: '/manage/outsourcing-receipts',
       },
     ],
   },
   {
-    label: "Kiểm tra chất lượng (QC)",
+    label: 'Kiểm tra chất lượng (QC)',
     items: [
       {
-        label: "IQC",
+        label: 'IQC',
         icon: ClipboardCheck,
-        href: "/manage/iqc",
-        todoBadgeKey: "iqcToInspect",
-        todoBadgeLabel: "dòng chờ IQC",
+        href: '/manage/iqc',
+        todoBadgeKey: 'iqcToInspect',
+        todoBadgeLabel: 'dòng chờ IQC',
       },
       {
-        label: "OQC",
+        label: 'OQC',
         icon: PackageCheck,
-        href: "/manage/oqc",
-        todoBadgeKey: "oqcToInspect",
-        todoBadgeLabel: "dòng chờ OQC",
+        href: '/manage/oqc',
+        todoBadgeKey: 'oqcToInspect',
+        todoBadgeLabel: 'dòng chờ OQC',
       },
       {
-        label: "NCR",
+        label: 'NCR',
         icon: ShieldAlert,
-        href: "/manage/ncrs",
-        badgeKey: "ncrsPending",
-        todoBadgeKey: "ncrsToProcess",
-        todoBadgeLabel: "NCR cần xử lý",
+        href: '/manage/ncrs',
+        badgeKey: 'ncrsPending',
+        todoBadgeKey: 'ncrsToProcess',
+        todoBadgeLabel: 'NCR cần xử lý',
       },
     ],
   },
   {
-    label: "Danh mục",
+    label: 'Danh mục',
     items: [
       {
-        label: "Khách hàng",
+        label: 'Khách hàng',
         icon: UserRound,
-        href: "/manage/customers",
+        href: '/manage/customers',
       },
       {
-        label: "Nhà cung cấp",
+        label: 'Nhà cung cấp',
         icon: Building2,
-        href: "/manage/suppliers",
+        href: '/manage/suppliers',
       },
       {
-        label: "Sản phẩm",
+        label: 'Sản phẩm',
         icon: PackageSearch,
-        href: "/manage/products",
+        href: '/manage/products',
       },
       {
-        label: "Vật tư",
+        label: 'Vật tư',
         icon: Layers,
-        href: "/manage/supplies",
+        href: '/manage/supplies',
       },
     ],
   },
   {
-    label: "Danh mục",
+    label: 'Danh mục',
     items: [
       {
-        label: "Đơn vị tính",
+        label: 'Đơn vị tính',
         icon: Ruler,
-        href: "/manage/settings/units",
+        href: '/manage/settings/units',
       },
       {
-        label: "Nhóm vật tư",
+        label: 'Nhóm vật tư',
         icon: Tags,
-        href: "/manage/settings/item-categories",
+        href: '/manage/settings/item-categories',
       },
       {
-        label: "Công đoạn sản xuất",
+        label: 'Công đoạn sản xuất',
         icon: Workflow,
-        href: "/manage/settings/operations",
+        href: '/manage/settings/operations',
       },
     ],
   },
   {
-    label: "Hệ thống",
+    label: 'Hệ thống',
     items: [
       {
-        label: "Nhân sự",
+        label: 'Nhân sự',
         icon: UserRound,
-        href: "/manage/users",
+        href: '/manage/users',
       },
-      { label: "Phân quyền", icon: ShieldCheck, href: "/manage/roles" },
-      { label: "Phòng ban", icon: Building, href: "/manage/departments" },
+      { label: 'Phân quyền', icon: ShieldCheck, href: '/manage/roles' },
+      { label: 'Phòng ban', icon: Building, href: '/manage/departments' },
     ],
   },
-]
+];
 
 const menuButtonClass =
-  "h-9 px-3 text-sm font-medium text-sidebar-foreground/88 hover:bg-sidebar-accent hover:text-sidebar-foreground data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground data-[active=true]:shadow-[0_8px_18px_-2px_color-mix(in_oklch,var(--sidebar-primary)_45%,transparent)] data-[active=true]:[&_svg]:text-sidebar-primary-foreground dark:data-active:bg-sidebar-primary dark:data-active:text-sidebar-primary-foreground [&_svg]:size-[17px]"
+  'h-9 px-3 text-sm font-medium text-sidebar-foreground/88 hover:bg-sidebar-accent hover:text-sidebar-foreground data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground data-[active=true]:shadow-[0_8px_18px_-2px_color-mix(in_oklch,var(--sidebar-primary)_45%,transparent)] data-[active=true]:[&_svg]:text-sidebar-primary-foreground dark:data-active:bg-sidebar-primary dark:data-active:text-sidebar-primary-foreground [&_svg]:size-[17px]';
 
 export function AppSidebar() {
-  const location = useLocation()
-  const { data: permissions = [] } = useQuery(currentPermissionsQueryOptions)
-  const { data: pendingApprovals } = useQuery(pendingApprovalsQueryOptions())
+  const location = useLocation();
+  const { data: permissions = [] } = useQuery(currentPermissionsQueryOptions);
+  const { data: pendingApprovals } = useQuery(pendingApprovalsQueryOptions());
 
   const visibleMenuGroups = useMemo(() => {
     return menuGroups
       .map((group) => ({
         ...group,
         items: group.items.filter((item) =>
-          canAccessRoute(item.href, permissions)
+          canAccessRoute(item.href, permissions),
         ),
       }))
-      .filter((group) => group.items.length > 0)
-  }, [permissions])
+      .filter((group) => group.items.length > 0);
+  }, [permissions]);
 
   return (
     <Sidebar variant="sidebar" collapsible="icon">
@@ -398,7 +398,7 @@ export function AppSidebar() {
 
       <SidebarRail />
     </Sidebar>
-  )
+  );
 }
 
 function SidebarBrand() {
@@ -424,7 +424,7 @@ function SidebarBrand() {
         </span>
       </span>
     </span>
-  )
+  );
 }
 
 function MenuGroup({
@@ -432,9 +432,9 @@ function MenuGroup({
   pathname,
   pendingApprovals,
 }: {
-  group: MenuGroup
-  pathname: string
-  pendingApprovals?: PendingApprovals
+  group: MenuGroup;
+  pathname: string;
+  pendingApprovals?: PendingApprovals;
 }) {
   return (
     <SidebarGroup className="gap-1 p-0">
@@ -455,7 +455,7 @@ function MenuGroup({
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>
-  )
+  );
 }
 
 function MenuButton({
@@ -463,33 +463,33 @@ function MenuButton({
   pathname,
   pendingApprovals,
 }: {
-  item: MenuItem
-  pathname: string
-  pendingApprovals?: PendingApprovals
+  item: MenuItem;
+  pathname: string;
+  pendingApprovals?: PendingApprovals;
 }) {
-  const Icon = item.icon
+  const Icon = item.icon;
   const isActive =
-    item.href === "/manage"
-      ? pathname === "/manage"
-      : pathname === item.href || pathname.startsWith(`${item.href}/`)
+    item.href === '/manage'
+      ? pathname === '/manage'
+      : pathname === item.href || pathname.startsWith(`${item.href}/`);
   const badgeCount = item.badgeKey
     ? (pendingApprovals?.[item.badgeKey] ?? 0)
-    : 0
-  const hasBadge = badgeCount > 0
+    : 0;
+  const hasBadge = badgeCount > 0;
   const todoCount = item.todoBadgeKey
     ? (pendingApprovals?.[item.todoBadgeKey] ?? 0)
-    : 0
-  const hasTodoBadge = todoCount > 0
-  const hasTodoCaption = hasTodoBadge && item.todoBadgeCaption !== undefined
-  const { state: sidebarState } = useSidebar()
-  const hasWaitingPopper = hasTodoCaption && sidebarState !== "collapsed"
+    : 0;
+  const hasTodoBadge = todoCount > 0;
+  const hasTodoCaption = hasTodoBadge && item.todoBadgeCaption !== undefined;
+  const { state: sidebarState } = useSidebar();
+  const hasWaitingPopper = hasTodoCaption && sidebarState !== 'collapsed';
   const tooltip = [
     item.label,
     hasBadge && `${badgeCount} chờ duyệt`,
     hasTodoBadge && `${todoCount} ${item.todoBadgeLabel}`,
   ]
     .filter(Boolean)
-    .join(" · ")
+    .join(' · ');
 
   const menuLink = (
     <SidebarMenuLinkButton
@@ -498,10 +498,10 @@ function MenuButton({
       isActive={isActive}
       className={cn(
         menuButtonClass,
-        hasBadge && "pr-11",
-        hasBadge && hasTodoBadge && "pr-[4.5rem]",
-        !hasBadge && hasTodoBadge && "pr-11",
-        hasTodoCaption && "pr-24"
+        hasBadge && 'pr-11',
+        hasBadge && hasTodoBadge && 'pr-[4.5rem]',
+        !hasBadge && hasTodoBadge && 'pr-11',
+        hasTodoCaption && 'pr-24',
       )}
     >
       <Icon />
@@ -513,7 +513,7 @@ function MenuButton({
         </span>
       )}
     </SidebarMenuLinkButton>
-  )
+  );
 
   return (
     <SidebarMenuItem>
@@ -535,10 +535,10 @@ function MenuButton({
       {hasTodoBadge && (
         <SidebarMenuBadge
           className={cn(
-            "top-2.5! h-4 min-w-4 bg-primary px-1 text-xs leading-none font-medium text-primary-foreground peer-data-active/menu-button:bg-primary-foreground peer-data-active/menu-button:text-primary",
-            hasBadge ? "right-9" : "right-3",
+            'top-2.5! h-4 min-w-4 bg-primary px-1 text-xs leading-none font-medium text-primary-foreground peer-data-active/menu-button:bg-primary-foreground peer-data-active/menu-button:text-primary',
+            hasBadge ? 'right-9' : 'right-3',
             hasTodoCaption &&
-              "top-2! h-5 gap-1.5 rounded-full bg-primary px-2 text-primary-foreground shadow-sm"
+              'top-2! h-5 gap-1.5 rounded-full bg-primary px-2 text-primary-foreground shadow-sm',
           )}
         >
           {hasTodoCaption && (
@@ -547,17 +547,17 @@ function MenuButton({
               <span className="relative inline-flex size-1.5 rounded-full bg-current" />
             </span>
           )}
-          {todoCount > 99 ? "99+" : todoCount}
+          {todoCount > 99 ? '99+' : todoCount}
           {hasTodoCaption && ` ${item.todoBadgeCaption}`}
         </SidebarMenuBadge>
       )}
       {hasBadge && (
         <SidebarMenuBadge className="top-2.5! right-3 h-4 min-w-4 bg-destructive px-1 text-xs leading-none font-medium text-destructive-foreground">
-          {badgeCount > 99 ? "99+" : badgeCount}
+          {badgeCount > 99 ? '99+' : badgeCount}
         </SidebarMenuBadge>
       )}
     </SidebarMenuItem>
-  )
+  );
 }
 
 // Popper của menu "Thực hiện sản xuất": mỗi công đoạn người dùng được phân công đang có bao nhiêu
@@ -567,11 +567,11 @@ function WaitingOperationsCard() {
     data: operations = [],
     isPending,
     isError,
-  } = useQuery(productionExecutionOperationsQueryOptions({}))
+  } = useQuery(productionExecutionOperationsQueryOptions({}));
   const waitingOperations = operations.filter(
-    (operation) => operation.waitingPartCount > 0
-  )
-  const totalWaitingPartCount = sumBy(waitingOperations, "waitingPartCount")
+    (operation) => operation.waitingPartCount > 0,
+  );
+  const totalWaitingPartCount = sumBy(waitingOperations, 'waitingPartCount');
 
   return (
     <div className="flex flex-col gap-3">
@@ -627,23 +627,23 @@ function WaitingOperationsCard() {
         </>
       )}
     </div>
-  )
+  );
 }
 
 type WaitingSummaryState = {
-  isPending: boolean
-  isError: boolean
-  totalWaitingPartCount: number
-}
+  isPending: boolean;
+  isError: boolean;
+  totalWaitingPartCount: number;
+};
 
 function resolveWaitingSummary({
   isPending,
   isError,
   totalWaitingPartCount,
 }: WaitingSummaryState): string {
-  if (isPending) return "Đang tải..."
-  if (isError) return "Không tải được danh sách công đoạn."
-  if (totalWaitingPartCount === 0) return "Chưa có chi tiết nào sẵn sàng"
+  if (isPending) return 'Đang tải...';
+  if (isError) return 'Không tải được danh sách công đoạn.';
+  if (totalWaitingPartCount === 0) return 'Chưa có chi tiết nào sẵn sàng';
 
-  return `${totalWaitingPartCount} chi tiết đã sẵn sàng làm`
+  return `${totalWaitingPartCount} chi tiết đã sẵn sàng làm`;
 }

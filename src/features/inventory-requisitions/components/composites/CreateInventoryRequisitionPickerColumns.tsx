@@ -1,18 +1,18 @@
-import { createColumnHelper } from "@tanstack/react-table"
-import type { appTableFeatures } from "@/lib/table-features"
-import { Info } from "lucide-react"
+import { createColumnHelper } from '@tanstack/react-table';
+import { Info } from 'lucide-react';
+import { ItemImageCell } from '@/components/shared/primitives/ItemImageCell';
 
-import { Checkbox } from "@/components/ui/checkbox"
-import { ItemImageCell } from "@/components/shared/primitives/ItemImageCell"
+import { Checkbox } from '@/components/ui/checkbox';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import type { InventoryRequisitionLine } from "@/lib/types/inventory-requisition.type"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/tooltip';
+import type { appTableFeatures } from '@/lib/table-features';
+import type { InventoryRequisitionLine } from '@/lib/types/inventory-requisition.type';
+import { cn } from '@/lib/utils';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // "6 số"/SL gợi ý là công thức riêng của domain (docs/domains/inventory.md, mục "Phiếu lãnh vật
 // tư") — không tự giải thích được từ mỗi tên cột viết tắt, nên mỗi cột số ở đây (và ở
@@ -22,8 +22,8 @@ export function ColumnHeaderWithHint({
   label,
   hint,
 }: {
-  label: string
-  hint: string
+  label: string;
+  hint: string;
 }) {
   return (
     <span className="inline-flex items-center gap-1">
@@ -37,22 +37,22 @@ export function ColumnHeaderWithHint({
         <TooltipContent>{hint}</TooltipContent>
       </Tooltip>
     </span>
-  )
+  );
 }
 
 const inventoryRequisitionPickerColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   InventoryRequisitionLine
->()
+>();
 
 type BuildCreateInventoryRequisitionPickerColumnsArgs = {
-  pickedIds: Set<string>
-  disabled: boolean
-  allChecked: boolean
-  hasPickableRows?: boolean
-  onToggleRow: (row: InventoryRequisitionLine) => void
-  onToggleAll: (checked: boolean) => void
-}
+  pickedIds: Set<string>;
+  disabled: boolean;
+  allChecked: boolean;
+  hasPickableRows?: boolean;
+  onToggleRow: (row: InventoryRequisitionLine) => void;
+  onToggleAll: (checked: boolean) => void;
+};
 
 // Own useReactTable columns, cùng khuôn PurchaseRequestCreateSupplyPickerColumns.tsx (picker
 // checkbox khác của repo) — "6 số" + SL gợi ý cho bảng chọn vật tư ở bước ②. bomQuantity/
@@ -68,7 +68,7 @@ export function buildCreateInventoryRequisitionPickerColumns({
 }: BuildCreateInventoryRequisitionPickerColumnsArgs) {
   return inventoryRequisitionPickerColumnHelper.columns([
     inventoryRequisitionPickerColumnHelper.display({
-      id: "select",
+      id: 'select',
       header: () => (
         <div
           role="presentation"
@@ -85,13 +85,13 @@ export function buildCreateInventoryRequisitionPickerColumns({
       ),
       meta: {
         headerClassName:
-          "w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2",
+          'w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2',
         cellClassName:
-          "w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2",
+          'w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2',
       },
       cell: ({ row }) => {
         const isUnpickable =
-          row.original.isFullyIssued || row.original.issuableQuantity <= 0
+          row.original.isFullyIssued || row.original.issuableQuantity <= 0;
         return (
           <div
             role="presentation"
@@ -105,15 +105,15 @@ export function buildCreateInventoryRequisitionPickerColumns({
               aria-label={`Chọn ${row.original.item.name}`}
             />
           </div>
-        )
+        );
       },
     }),
     inventoryRequisitionPickerColumnHelper.display({
-      id: "image",
-      header: "Hình ảnh",
+      id: 'image',
+      header: 'Hình ảnh',
       meta: {
-        headerClassName: "w-20 text-center",
-        cellClassName: "py-2 text-center",
+        headerClassName: 'w-20 text-center',
+        cellClassName: 'py-2 text-center',
       },
       cell: ({ row }) => (
         <ItemImageCell
@@ -123,21 +123,21 @@ export function buildCreateInventoryRequisitionPickerColumns({
       ),
     }),
     inventoryRequisitionPickerColumnHelper.display({
-      id: "supply",
-      header: "Vật tư",
-      meta: { headerClassName: "min-w-56" },
+      id: 'supply',
+      header: 'Vật tư',
+      meta: { headerClassName: 'min-w-56' },
       cell: ({ row }) => {
-        const isFullyIssued = row.original.isFullyIssued
-        const isOutOfStock = row.original.issuableQuantity <= 0
-        const isUnpickable = isFullyIssued || isOutOfStock
+        const isFullyIssued = row.original.isFullyIssued;
+        const isOutOfStock = row.original.issuableQuantity <= 0;
+        const isUnpickable = isFullyIssued || isOutOfStock;
 
         return (
           <div>
             <div className="flex items-center gap-1.5">
               <p
                 className={cn(
-                  "text-xs font-medium",
-                  isUnpickable ? "text-muted-foreground" : "text-foreground"
+                  'text-xs font-medium',
+                  isUnpickable ? 'text-muted-foreground' : 'text-foreground',
                 )}
               >
                 {row.original.item.name}
@@ -157,16 +157,16 @@ export function buildCreateInventoryRequisitionPickerColumns({
               {row.original.item.code}
             </p>
           </div>
-        )
+        );
       },
     }),
     inventoryRequisitionPickerColumnHelper.accessor((row) => row.unit.name, {
-      id: "unit",
-      header: "ĐVT",
-      meta: { headerClassName: "min-w-14" },
+      id: 'unit',
+      header: 'ĐVT',
+      meta: { headerClassName: 'min-w-14' },
       cell: ({ getValue }) => <span className="text-xs">{getValue()}</span>,
     }),
-    inventoryRequisitionPickerColumnHelper.accessor("bomQuantity", {
+    inventoryRequisitionPickerColumnHelper.accessor('bomQuantity', {
       header: () => (
         <ColumnHeaderWithHint
           label="SL BOM"
@@ -174,15 +174,15 @@ export function buildCreateInventoryRequisitionPickerColumns({
         />
       ),
       meta: {
-        headerClassName: "min-w-20 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'min-w-20 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ getValue }) => {
-        const val = getValue()
-        return val === null ? "—" : quantityFormatter.format(val)
+        const val = getValue();
+        return val === null ? '—' : quantityFormatter.format(val);
       },
     }),
-    inventoryRequisitionPickerColumnHelper.accessor("issuedQuantity", {
+    inventoryRequisitionPickerColumnHelper.accessor('issuedQuantity', {
       header: () => (
         <ColumnHeaderWithHint
           label="Đã lãnh"
@@ -190,15 +190,15 @@ export function buildCreateInventoryRequisitionPickerColumns({
         />
       ),
       meta: {
-        headerClassName: "min-w-20 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'min-w-20 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ row, getValue }) => {
-        const val = getValue()
+        const val = getValue();
         if (val === null || row.original.bomQuantity === null) {
-          return "—"
+          return '—';
         }
-        const remainingBom = row.original.remainingBom ?? 0
+        const remainingBom = row.original.remainingBom ?? 0;
 
         return (
           <div>
@@ -211,10 +211,10 @@ export function buildCreateInventoryRequisitionPickerColumns({
               <p className="text-xs text-muted-foreground">Đủ định mức</p>
             )}
           </div>
-        )
+        );
       },
     }),
-    inventoryRequisitionPickerColumnHelper.accessor("onHand", {
+    inventoryRequisitionPickerColumnHelper.accessor('onHand', {
       header: () => (
         <ColumnHeaderWithHint
           label="Tồn thực tế"
@@ -222,12 +222,12 @@ export function buildCreateInventoryRequisitionPickerColumns({
         />
       ),
       meta: {
-        headerClassName: "min-w-20 text-right",
-        cellClassName: "text-right tabular-nums",
+        headerClassName: 'min-w-20 text-right',
+        cellClassName: 'text-right tabular-nums',
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
-    inventoryRequisitionPickerColumnHelper.accessor("reservedQuantity", {
+    inventoryRequisitionPickerColumnHelper.accessor('reservedQuantity', {
       header: () => (
         <ColumnHeaderWithHint
           label="Đã giữ"
@@ -235,12 +235,12 @@ export function buildCreateInventoryRequisitionPickerColumns({
         />
       ),
       meta: {
-        headerClassName: "min-w-20 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'min-w-20 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
-    inventoryRequisitionPickerColumnHelper.accessor("issuableQuantity", {
+    inventoryRequisitionPickerColumnHelper.accessor('issuableQuantity', {
       header: () => (
         <ColumnHeaderWithHint
           label="Có thể lãnh"
@@ -248,24 +248,24 @@ export function buildCreateInventoryRequisitionPickerColumns({
         />
       ),
       meta: {
-        headerClassName: "min-w-24 text-right",
-        cellClassName: "text-right font-medium tabular-nums text-foreground",
+        headerClassName: 'min-w-24 text-right',
+        cellClassName: 'text-right font-medium tabular-nums text-foreground',
       },
       cell: ({ row, getValue }) => {
-        const value = getValue()
-        const isOutOfStock = value <= 0
-        const isNeeded = !row.original.isFullyIssued
+        const value = getValue();
+        const isOutOfStock = value <= 0;
+        const isNeeded = !row.original.isFullyIssued;
 
         return (
           <div>
             <span
               className={cn(
-                "text-xs font-medium tabular-nums",
+                'text-xs font-medium tabular-nums',
                 isOutOfStock && isNeeded
-                  ? "font-medium text-destructive"
+                  ? 'font-medium text-destructive'
                   : isOutOfStock
-                    ? "text-muted-foreground"
-                    : "text-foreground"
+                    ? 'text-muted-foreground'
+                    : 'text-foreground',
               )}
             >
               {quantityFormatter.format(value)}
@@ -274,33 +274,33 @@ export function buildCreateInventoryRequisitionPickerColumns({
               <p className="text-xs text-destructive">Hết tồn kho</p>
             )}
           </div>
-        )
+        );
       },
     }),
-    inventoryRequisitionPickerColumnHelper.accessor("availableQuantity", {
+    inventoryRequisitionPickerColumnHelper.accessor('availableQuantity', {
       header: () => (
         <ColumnHeaderWithHint
           label="Khả dụng"
           hint="Tồn trừ nhu cầu BOM còn thiếu của mọi Job. Chỉ để tham khảo, có thể âm."
         />
       ),
-      meta: { headerClassName: "min-w-20 text-right" },
+      meta: { headerClassName: 'min-w-20 text-right' },
       cell: ({ getValue }) => {
-        const value = getValue()
+        const value = getValue();
         return (
           <span
             className={
               value < 0
-                ? "text-right text-xs text-destructive tabular-nums"
-                : "text-right text-xs tabular-nums"
+                ? 'text-right text-xs text-destructive tabular-nums'
+                : 'text-right text-xs tabular-nums'
             }
           >
             {quantityFormatter.format(value)}
           </span>
-        )
+        );
       },
     }),
-    inventoryRequisitionPickerColumnHelper.accessor("suggestedQuantity", {
+    inventoryRequisitionPickerColumnHelper.accessor('suggestedQuantity', {
       header: () => (
         <ColumnHeaderWithHint
           label="SL gợi ý"
@@ -308,13 +308,13 @@ export function buildCreateInventoryRequisitionPickerColumns({
         />
       ),
       meta: {
-        headerClassName: "min-w-20 text-right",
-        cellClassName: "text-right tabular-nums text-primary",
+        headerClassName: 'min-w-20 text-right',
+        cellClassName: 'text-right tabular-nums text-primary',
       },
       cell: ({ getValue }) => {
-        const val = getValue()
-        return val === null ? "—" : quantityFormatter.format(val)
+        const val = getValue();
+        return val === null ? '—' : quantityFormatter.format(val);
       },
     }),
-  ])
+  ]);
 }

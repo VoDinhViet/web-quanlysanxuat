@@ -1,15 +1,15 @@
-import { FileText } from "lucide-react"
+import { FileText } from 'lucide-react';
 
-import { formatSignedAmount } from "@/features/orders/constants/order-totals"
-import { currencyFormatter, vndFormatter } from "@/lib/currency"
-import { Currency, OrderDiscountType } from "@/lib/types/order.type"
-import { paymentTermLabels } from "@/lib/types/payment-term.type"
-import { toVietnameseCurrencyWords } from "@/lib/vietnamese-number-words"
-import type { OrderDetail } from "@/lib/types/order.type"
+import { formatSignedAmount } from '@/features/orders/constants/order-totals';
+import { currencyFormatter, vndFormatter } from '@/lib/currency';
+import type { OrderDetail } from '@/lib/types/order.type';
+import { Currency, OrderDiscountType } from '@/lib/types/order.type';
+import { paymentTermLabels } from '@/lib/types/payment-term.type';
+import { toVietnameseCurrencyWords } from '@/lib/vietnamese-number-words';
 
 type OrderDetailPaymentSummaryProps = {
-  order: OrderDetail
-}
+  order: OrderDetail;
+};
 
 export function OrderDetailPaymentSummary({
   order,
@@ -29,7 +29,7 @@ export function OrderDetailPaymentSummary({
             <div className="text-xs text-muted-foreground">
               <p className="font-medium text-foreground">Ghi chú đơn hàng:</p>
               <p className="mt-0.5 leading-relaxed whitespace-pre-line">
-                {order.note ? order.note : "Không có ghi chú kèm theo."}
+                {order.note ? order.note : 'Không có ghi chú kèm theo.'}
               </p>
             </div>
           </div>
@@ -42,7 +42,7 @@ export function OrderDetailPaymentSummary({
               <span className="font-medium text-foreground">
                 {order.paymentTerm
                   ? paymentTermLabels[order.paymentTerm]
-                  : "Chưa xác định"}
+                  : 'Chưa xác định'}
               </span>
             </div>
 
@@ -50,7 +50,7 @@ export function OrderDetailPaymentSummary({
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Tỷ giá quy đổi:</span>
                 <span className="font-mono font-medium text-foreground tabular-nums">
-                  1 {order.currency} = {vndFormatter.format(order.exchangeRate)}{" "}
+                  1 {order.currency} = {vndFormatter.format(order.exchangeRate)}{' '}
                   VND
                 </span>
               </div>
@@ -58,7 +58,7 @@ export function OrderDetailPaymentSummary({
 
             <div className="pt-1">
               <span className="text-muted-foreground">
-                Số tiền viết bằng chữ:{" "}
+                Số tiền viết bằng chữ:{' '}
               </span>
               <span className="font-medium text-foreground italic">
                 {toVietnameseCurrencyWords(order.totalVnd)}
@@ -82,22 +82,22 @@ export function OrderDetailPaymentSummary({
                 {order.discountType === OrderDiscountType.PERCENT &&
                 order.discountValue > 0
                   ? ` (${currencyFormatter.format(order.discountValue)}%)`
-                  : ""}
+                  : ''}
               </dt>
               <dd className="font-medium text-foreground tabular-nums">
-                {formatSignedAmount(order.discountAmount, "−")} {order.currency}
+                {formatSignedAmount(order.discountAmount, '−')} {order.currency}
               </dd>
             </div>
             <div className="flex items-center justify-between">
               <dt>Thuế VAT ({currencyFormatter.format(order.vatPercent)}%)</dt>
               <dd className="font-medium text-foreground tabular-nums">
-                {formatSignedAmount(order.vatAmount, "+")} {order.currency}
+                {formatSignedAmount(order.vatAmount, '+')} {order.currency}
               </dd>
             </div>
             <div className="flex items-center justify-between">
               <dt>Phí vận chuyển</dt>
               <dd className="font-medium text-foreground tabular-nums">
-                {formatSignedAmount(order.shippingFee, "+")} {order.currency}
+                {formatSignedAmount(order.shippingFee, '+')} {order.currency}
               </dd>
             </div>
           </dl>
@@ -125,5 +125,5 @@ export function OrderDetailPaymentSummary({
         </div>
       </div>
     </div>
-  )
+  );
 }

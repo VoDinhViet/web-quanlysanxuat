@@ -1,53 +1,53 @@
-import { useNavigate } from "@tanstack/react-router"
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { format, parseISO } from "date-fns"
-import { Loader2, Save } from "lucide-react"
-import { toast } from "sonner"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { format, parseISO } from 'date-fns';
+import { Loader2, Save } from 'lucide-react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
-import { updateOutboundOrder } from "@/features/outbound-orders/api/server-functions/update-outbound-order.api"
-import { OutboundOrderEditHeaderSection } from "@/features/outbound-orders/components/sections/OutboundOrderEditHeaderSection"
-import { OutboundOrderEditItemsSection } from "@/features/outbound-orders/components/sections/OutboundOrderEditItemsSection"
-import { updateOutboundOrderSchema } from "@/features/outbound-orders/schemas/update-outbound-order.schema"
-import { useAppForm } from "@/hooks/use-app-form"
-import type { UpdateOutboundOrderSchema } from "@/features/outbound-orders/schemas/update-outbound-order.schema"
-import { vnZone } from "@/lib/time"
+import { Button } from '@/components/ui/button';
+import { updateOutboundOrder } from '@/features/outbound-orders/api/server-functions/update-outbound-order.api';
+import { OutboundOrderEditHeaderSection } from '@/features/outbound-orders/components/sections/OutboundOrderEditHeaderSection';
+import { OutboundOrderEditItemsSection } from '@/features/outbound-orders/components/sections/OutboundOrderEditItemsSection';
+import type { UpdateOutboundOrderSchema } from '@/features/outbound-orders/schemas/update-outbound-order.schema';
+import { updateOutboundOrderSchema } from '@/features/outbound-orders/schemas/update-outbound-order.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import { vnZone } from '@/lib/time';
 import type {
   OutboundOrderDetail,
   OutboundOrderItem,
-} from "@/lib/types/outbound-order.type"
+} from '@/lib/types/outbound-order.type';
 
 function getOutboundOrderEditDefaultValues(
   order: OutboundOrderDetail,
-  items: OutboundOrderItem[]
+  items: OutboundOrderItem[],
 ): UpdateOutboundOrderSchema {
   return {
     outboundOrderId: order.id,
     fulfillmentDate: format(
       parseISO(order.fulfillmentDate, { in: vnZone }),
-      "yyyy-MM-dd"
+      'yyyy-MM-dd',
     ),
     fulfillmentType: order.fulfillmentType,
-    note: order.note ?? "",
-    deliveryAddress: order.deliveryAddress ?? "",
-    receiverName: order.receiverName ?? "",
-    receiverPhone: order.receiverPhone ?? "",
-    vehicle: order.vehicle ?? "",
+    note: order.note ?? '',
+    deliveryAddress: order.deliveryAddress ?? '',
+    receiverName: order.receiverName ?? '',
+    receiverPhone: order.receiverPhone ?? '',
+    vehicle: order.vehicle ?? '',
     items: items.map((item) => ({
       orderItemId: item.orderItemId,
       productionJobId: item.productionJob?.id ?? null,
       quantity: item.quantity,
-      note: item.note ?? "",
+      note: item.note ?? '',
     })),
-  }
+  };
 }
 
 type OutboundOrderEditFormProps = {
-  order: OutboundOrderDetail
-  items: OutboundOrderItem[]
-}
+  order: OutboundOrderDetail;
+  items: OutboundOrderItem[];
+};
 
 // Sửa edit-inline trên trang Chi tiết (BUG-090) — thay cho trang /update riêng ban đầu. Vỏ phẳng
 // (không wizard) khuôn UpdateInventoryReceiptForm.tsx: header + bảng dòng + footer Thoát/Lưu. `Thoát`
@@ -58,21 +58,21 @@ export function OutboundOrderEditForm({
   items,
 }: OutboundOrderEditFormProps) {
   const navigate = useNavigate({
-    from: "/manage/outbound-orders/$outboundOrderId",
-  })
-  const queryClient = useQueryClient()
-  const updateOutboundOrderFn = useServerFn(updateOutboundOrder)
+    from: '/manage/outbound-orders/$outboundOrderId',
+  });
+  const queryClient = useQueryClient();
+  const updateOutboundOrderFn = useServerFn(updateOutboundOrder);
 
   const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateOutboundOrderSchema) =>
       updateOutboundOrderFn({ data: value }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["outbound-orders"] })
-      toast.success("Đã cập nhật phiếu giao hàng")
-      await navigate({ search: { mode: "view" } })
+      await queryClient.invalidateQueries({ queryKey: ['outbound-orders'] });
+      toast.success('Đã cập nhật phiếu giao hàng');
+      await navigate({ search: { mode: 'view' } });
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: getOutboundOrderEditDefaultValues(order, items),
@@ -81,15 +81,15 @@ export function OutboundOrderEditForm({
       onDynamic: updateOutboundOrderSchema,
     },
     onSubmit: ({ value }) => update(value).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
     >
@@ -113,7 +113,7 @@ export function OutboundOrderEditForm({
           type="button"
           variant="outline"
           disabled={isPending}
-          onClick={() => void navigate({ search: { mode: "view" } })}
+          onClick={() => void navigate({ search: { mode: 'view' } })}
         >
           Thoát
         </Button>
@@ -141,5 +141,5 @@ export function OutboundOrderEditForm({
         </form.Subscribe>
       </div>
     </form>
-  )
+  );
 }

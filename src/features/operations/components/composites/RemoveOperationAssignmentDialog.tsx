@@ -1,9 +1,9 @@
-import { useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { TrashBinTrash } from "@solar-icons/react"
-import { toast } from "sonner"
-import type { ReactElement } from "react"
+import { TrashBinTrash } from '@solar-icons/react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
 import {
   AlertDialog,
@@ -16,25 +16,25 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { operationAssignmentIdsQueryOptions } from "@/features/operations/api/options"
-import { setOperationAssignments } from "@/features/operations/api/server-functions/set-operation-assignments.api"
-import type { UserListItem } from "@/lib/types/user.type"
+} from '@/components/ui/alert-dialog';
+import { operationAssignmentIdsQueryOptions } from '@/features/operations/api/options';
+import { setOperationAssignments } from '@/features/operations/api/server-functions/set-operation-assignments.api';
+import type { UserListItem } from '@/lib/types/user.type';
 
 type RemoveOperationAssignmentDialogProps = {
-  operationId: string
-  user: UserListItem
-  trigger: ReactElement
-}
+  operationId: string;
+  user: UserListItem;
+  trigger: ReactElement;
+};
 
 export function RemoveOperationAssignmentDialog({
   operationId,
   user,
   trigger,
 }: RemoveOperationAssignmentDialogProps) {
-  const [open, setOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const setOperationAssignmentsFn = useServerFn(setOperationAssignments)
+  const [open, setOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const setOperationAssignmentsFn = useServerFn(setOperationAssignments);
 
   const mutation = useMutation({
     mutationFn: async () => {
@@ -43,26 +43,26 @@ export function RemoveOperationAssignmentDialog({
       const currentIds = await queryClient.query({
         ...operationAssignmentIdsQueryOptions(operationId),
         staleTime: 0,
-      })
+      });
 
       await setOperationAssignmentsFn({
         data: {
           operationId,
           userIds: currentIds.filter((userId) => userId !== user.id),
         },
-      })
+      });
     },
     onSuccess: async () => {
-      setOpen(false)
+      setOpen(false);
       await queryClient.invalidateQueries({
-        queryKey: ["operations", "assignments"],
-      })
+        queryKey: ['operations', 'assignments'],
+      });
     },
     onError: (error) => {
-      setOpen(false)
-      toast.error(error.message)
+      setOpen(false);
+      toast.error(error.message);
     },
-  })
+  });
 
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
@@ -87,10 +87,10 @@ export function RemoveOperationAssignmentDialog({
             disabled={mutation.isPending}
             onClick={() => mutation.mutate()}
           >
-            {mutation.isPending ? "Đang xử lý..." : "Xác nhận"}
+            {mutation.isPending ? 'Đang xử lý...' : 'Xác nhận'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

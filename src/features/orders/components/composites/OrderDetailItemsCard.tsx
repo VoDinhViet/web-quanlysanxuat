@@ -1,7 +1,7 @@
-import { Box } from "@solar-icons/react"
-import { PackageSearch } from "lucide-react"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
+import { Box } from '@solar-icons/react';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { PackageSearch } from 'lucide-react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
 import {
   Table,
@@ -11,38 +11,38 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { OrderDetailPaymentSummary } from "@/features/orders/components/composites/OrderDetailPaymentSummary"
-import { OrderDetailSectionCard } from "@/features/orders/components/layouts/OrderDetailSectionCard"
-import { orderDetailItemColumns } from "@/features/orders/components/composites/OrderDetailItemsTableColumns"
-import { currencyFormatter } from "@/lib/currency"
-import type { OrderDetail, OrderItem } from "@/lib/types/order.type"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/table';
+import { orderDetailItemColumns } from '@/features/orders/components/composites/OrderDetailItemsTableColumns';
+import { OrderDetailPaymentSummary } from '@/features/orders/components/composites/OrderDetailPaymentSummary';
+import { OrderDetailSectionCard } from '@/features/orders/components/layouts/OrderDetailSectionCard';
+import { currencyFormatter } from '@/lib/currency';
+import { appTableFeatures } from '@/lib/table-features';
+import type { OrderDetail, OrderItem } from '@/lib/types/order.type';
+import { cn } from '@/lib/utils';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type OrderDetailItemsCardProps = {
-  order: OrderDetail
-  items: OrderItem[]
-}
+  order: OrderDetail;
+  items: OrderItem[];
+};
 
 export function OrderDetailItemsCard({
   order,
   items,
 }: OrderDetailItemsCardProps) {
-  const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0)
-  const totalIssuedQty = items.reduce((sum, item) => sum + item.issuedQty, 0)
+  const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0);
+  const totalIssuedQty = items.reduce((sum, item) => sum + item.issuedQty, 0);
   const totalRemainingQty = items.reduce(
     (sum, item) => sum + item.remainingQty,
-    0
-  )
+    0,
+  );
 
   const table = useTable({
     data: items,
     columns: orderDetailItemColumns,
     features: appTableFeatures,
-  })
+  });
 
   return (
     <OrderDetailSectionCard
@@ -69,7 +69,7 @@ export function OrderDetailItemsCard({
                       {!header.isPlaceholder &&
                         flexRender(
                           header.column.columnDef.header,
-                          header.getContext()
+                          header.getContext(),
                         )}
                     </TableHead>
                   ))}
@@ -85,7 +85,7 @@ export function OrderDetailItemsCard({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
@@ -113,8 +113,8 @@ export function OrderDetailItemsCard({
                   </TableCell>
                   <TableCell
                     className={cn(
-                      "text-right tabular-nums",
-                      totalRemainingQty < 0 && "font-medium text-destructive"
+                      'text-right tabular-nums',
+                      totalRemainingQty < 0 && 'font-medium text-destructive',
                     )}
                   >
                     {quantityFormatter.format(totalRemainingQty)}
@@ -129,5 +129,5 @@ export function OrderDetailItemsCard({
         </div>
       )}
     </OrderDetailSectionCard>
-  )
+  );
 }

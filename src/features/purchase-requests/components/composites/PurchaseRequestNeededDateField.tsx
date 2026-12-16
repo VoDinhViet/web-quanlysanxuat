@@ -1,20 +1,20 @@
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { format, parseISO } from "date-fns"
-import { useState } from "react"
-import { toast } from "sonner"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { format, parseISO } from 'date-fns';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
-import { DatePicker } from "@/components/shared/composites/DatePicker"
-import { updatePurchaseRequestNeededDate } from "@/features/purchase-requests/api/server-functions/update-purchase-request-needed-date.api"
-import { useHasPermission } from "@/hooks/use-permissions"
-import { vnZone } from "@/lib/time"
-import { PurchaseRequestStatus } from "@/lib/types/purchase-request.type"
+import { DatePicker } from '@/components/shared/composites/DatePicker';
+import { updatePurchaseRequestNeededDate } from '@/features/purchase-requests/api/server-functions/update-purchase-request-needed-date.api';
+import { useHasPermission } from '@/hooks/use-permissions';
+import { vnZone } from '@/lib/time';
+import { PurchaseRequestStatus } from '@/lib/types/purchase-request.type';
 
 type PurchaseRequestNeededDateFieldProps = {
-  purchaseRequestId: string
-  neededDate: string
-  status: PurchaseRequestStatus
-}
+  purchaseRequestId: string;
+  neededDate: string;
+  status: PurchaseRequestStatus;
+};
 
 // Đề xuất tự sinh từ Job có ngày cần mặc định = ngày tạo — người dùng phải tự chọn lại ngày cần thật
 // (bắt buộc, không xoá trống được) khi còn Nháp/Bị từ chối (cùng cửa với sửa dòng vật tư). Lưu ngay
@@ -24,19 +24,22 @@ export function PurchaseRequestNeededDateField({
   neededDate,
   status,
 }: PurchaseRequestNeededDateFieldProps) {
-  const canUpdate = useHasPermission("purchase-requests:update")
+  const canUpdate = useHasPermission('purchase-requests:update');
   const editable =
     canUpdate &&
     (status === PurchaseRequestStatus.DRAFT ||
-      status === PurchaseRequestStatus.REJECTED)
-  const queryClient = useQueryClient()
-  const updateNeededDateFn = useServerFn(updatePurchaseRequestNeededDate)
-  const serverValue = format(parseISO(neededDate, { in: vnZone }), "yyyy-MM-dd")
-  const [value, setValue] = useState(serverValue)
-  const [syncedValue, setSyncedValue] = useState(serverValue)
+      status === PurchaseRequestStatus.REJECTED);
+  const queryClient = useQueryClient();
+  const updateNeededDateFn = useServerFn(updatePurchaseRequestNeededDate);
+  const serverValue = format(
+    parseISO(neededDate, { in: vnZone }),
+    'yyyy-MM-dd',
+  );
+  const [value, setValue] = useState(serverValue);
+  const [syncedValue, setSyncedValue] = useState(serverValue);
   if (serverValue !== syncedValue) {
-    setSyncedValue(serverValue)
-    setValue(serverValue)
+    setSyncedValue(serverValue);
+    setValue(serverValue);
   }
 
   const { mutate: save } = useMutation({
@@ -45,14 +48,14 @@ export function PurchaseRequestNeededDateField({
         data: { purchaseRequestId, neededDate: nextNeededDate },
       }),
     onSuccess: async () => {
-      toast.success("Đã lưu ngày cần")
-      await queryClient.invalidateQueries({ queryKey: ["purchase-requests"] })
+      toast.success('Đã lưu ngày cần');
+      await queryClient.invalidateQueries({ queryKey: ['purchase-requests'] });
     },
     onError: (error) => {
-      toast.error(error.message)
-      setValue(serverValue)
+      toast.error(error.message);
+      setValue(serverValue);
     },
-  })
+  });
 
   if (!editable) {
     return (
@@ -61,10 +64,10 @@ export function PurchaseRequestNeededDateField({
           Ngày cần
         </p>
         <p className="truncate text-sm font-medium text-foreground">
-          {format(parseISO(neededDate, { in: vnZone }), "dd/MM/yyyy")}
+          {format(parseISO(neededDate, { in: vnZone }), 'dd/MM/yyyy')}
         </p>
       </div>
-    )
+    );
   }
 
   return (
@@ -75,10 +78,11 @@ export function PurchaseRequestNeededDateField({
       <DatePicker
         value={value}
         onChange={(nextValue) => {
-          setValue(nextValue)
-          if (nextValue.length > 0 && nextValue !== serverValue) save(nextValue)
+          setValue(nextValue);
+          if (nextValue.length > 0 && nextValue !== serverValue)
+            save(nextValue);
         }}
       />
     </div>
-  )
+  );
 }

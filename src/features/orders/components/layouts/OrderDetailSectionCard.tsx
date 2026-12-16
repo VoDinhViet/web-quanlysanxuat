@@ -1,16 +1,16 @@
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType, ReactNode } from "react"
+import type { IconProps } from '@solar-icons/react';
+import type { ComponentType, ReactNode } from 'react';
 
-import { cn } from "@/lib/utils"
+import { cn } from '@/lib/utils';
 
 type OrderDetailSectionCardProps = {
-  icon: ComponentType<IconProps>
-  title: string
-  action?: ReactNode
-  className?: string
-  contentClassName?: string
-  children: ReactNode
-}
+  icon: ComponentType<IconProps>;
+  title: string;
+  action?: ReactNode;
+  className?: string;
+  contentClassName?: string;
+  children: ReactNode;
+};
 
 // Shared shell for every content card on the order detail page — icon +
 // title and an optional right-aligned action slot. A plain
@@ -27,8 +27,8 @@ export function OrderDetailSectionCard({
   return (
     <section
       className={cn(
-        "h-fit overflow-hidden rounded-lg bg-card shadow-card",
-        className
+        'h-fit overflow-hidden rounded-lg bg-card shadow-card',
+        className,
       )}
     >
       <div className="flex items-center justify-between gap-2 border-b border-border/60 px-4 py-3.5 sm:px-5">
@@ -40,7 +40,7 @@ export function OrderDetailSectionCard({
           <div className="flex items-center gap-2">{action}</div>
         ) : null}
       </div>
-      <div className={cn("p-4 sm:p-5", contentClassName)}>{children}</div>
+      <div className={cn('p-4 sm:p-5', contentClassName)}>{children}</div>
     </section>
-  )
+  );
 }

@@ -1,6 +1,6 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { FulfillmentType } from "@/lib/types/outbound-order.type"
+import { FulfillmentType } from '@/lib/types/outbound-order.type';
 
 // Bước ① (picker) của wizard "Tạo phiếu giao hàng" — một dòng cho mỗi dòng PO nguồn đã chọn. Chỉ
 // đúng 4 field OutboundOrderItemReqDto cần — orderItemId/productionJobId/quantity/note.
@@ -14,24 +14,24 @@ export const createOutboundOrderItemSchema = z.object({
   orderItemId: z.string().trim().min(1),
   productionJobId: z.string().nullable(),
   quantity: z
-    .number("SL giao phải lớn hơn 0")
-    .positive("SL giao phải lớn hơn 0")
+    .number('SL giao phải lớn hơn 0')
+    .positive('SL giao phải lớn hơn 0')
     .optional()
-    .pipe(z.number("SL giao phải lớn hơn 0")),
-  note: z.string().trim().max(500, "Ghi chú tối đa 500 ký tự"),
-})
+    .pipe(z.number('SL giao phải lớn hơn 0')),
+  note: z.string().trim().max(500, 'Ghi chú tối đa 500 ký tự'),
+});
 
 export type CreateOutboundOrderItemValue = z.input<
   typeof createOutboundOrderItemSchema
->
+>;
 
 // Toàn bộ wizard 3 bước — customerId chọn ở đầu bước ① (BE bắt buộc mọi dòng cùng 1 khách hàng —
 // E192), fulfillmentDate/fulfillmentType/note nhập ở cuối bước ②, items chọn ở bước ①. Không có
 // warehouseId — BE bỏ field này khỏi outbound_orders. Tên field khớp CreateOutboundOrderReqDto —
 // đổi tên từ deliveryDate/deliveryMethod sang fulfillmentDate/fulfillmentType khi BE đổi tên.
 export const createOutboundOrderSchema = z.object({
-  customerId: z.string().trim().min(1, "Vui lòng chọn khách hàng"),
-  fulfillmentDate: z.string().trim().min(1, "Vui lòng chọn ngày giao"),
+  customerId: z.string().trim().min(1, 'Vui lòng chọn khách hàng'),
+  fulfillmentDate: z.string().trim().min(1, 'Vui lòng chọn ngày giao'),
   fulfillmentType: z.enum(FulfillmentType),
   note: z.string().trim(),
   // 4 field vận chuyển (BUG-090, mở rộng theo UI Spec) — tất cả tuỳ chọn, không bắt buộc dù
@@ -42,21 +42,21 @@ export const createOutboundOrderSchema = z.object({
   vehicle: z.string().trim(),
   items: z
     .array(createOutboundOrderItemSchema)
-    .min(1, "Cần chọn ít nhất một dòng cần giao"),
-})
+    .min(1, 'Cần chọn ít nhất một dòng cần giao'),
+});
 
 export type CreateOutboundOrderSchema = z.input<
   typeof createOutboundOrderSchema
->
+>;
 
 export const createOutboundOrderFormDefaultValues: CreateOutboundOrderSchema = {
-  customerId: "",
-  fulfillmentDate: "",
+  customerId: '',
+  fulfillmentDate: '',
   fulfillmentType: FulfillmentType.STANDARD,
-  note: "",
-  deliveryAddress: "",
-  receiverName: "",
-  receiverPhone: "",
-  vehicle: "",
+  note: '',
+  deliveryAddress: '',
+  receiverName: '',
+  receiverPhone: '',
+  vehicle: '',
   items: [],
-}
+};

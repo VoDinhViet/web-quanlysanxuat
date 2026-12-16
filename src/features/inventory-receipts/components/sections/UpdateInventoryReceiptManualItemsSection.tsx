@@ -1,8 +1,8 @@
-import { useState } from "react"
-import { useField } from "@tanstack/react-form"
-import { Pencil, Plus, Trash2 } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
+import { useField } from '@tanstack/react-form';
+import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -10,19 +10,18 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
+} from '@/components/ui/table';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { withForm } from "@/hooks/use-app-form"
-import { InventoryReceiptItemDialog } from "@/features/inventory-receipts/components/composites/InventoryReceiptItemDialog"
-import { updateInventoryReceiptFormDefaultValues } from "@/features/inventory-receipts/schemas/update-inventory-receipt.schema"
-import type { InventoryReceiptItemFormValue } from "@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema"
-import { resolveInventoryReceiptItemType } from "@/lib/types/inventory-receipt.type"
-import { vndFormatter } from "@/lib/currency"
+} from '@/components/ui/tooltip';
+import { InventoryReceiptItemDialog } from '@/features/inventory-receipts/components/composites/InventoryReceiptItemDialog';
+import type { InventoryReceiptItemFormValue } from '@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema';
+import { updateInventoryReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/update-inventory-receipt.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { vndFormatter } from '@/lib/currency';
+import { resolveInventoryReceiptItemType } from '@/lib/types/inventory-receipt.type';
 
 // Dòng vật tư/thành phẩm chọn tay (không theo PO) của form sửa phiếu. `withForm` bind theo shape
 // riêng của form update (cùng cách orders tách CreateOrderQuantitiesStep.tsx/
@@ -32,37 +31,37 @@ export const UpdateInventoryReceiptManualItemsSection = withForm({
   defaultValues: updateInventoryReceiptFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    const [dialogOpen, setDialogOpen] = useState(false)
-    const [editingIndex, setEditingIndex] = useState<number | null>(null)
-    const receiptType = useField({ form, name: "receiptType" }).state.value
-    const itemType = resolveInventoryReceiptItemType(receiptType)
-    const itemNoun = itemType === "FG" ? "thành phẩm" : "vật tư"
+    const [dialogOpen, setDialogOpen] = useState(false);
+    const [editingIndex, setEditingIndex] = useState<number | null>(null);
+    const receiptType = useField({ form, name: 'receiptType' }).state.value;
+    const itemType = resolveInventoryReceiptItemType(receiptType);
+    const itemNoun = itemType === 'FG' ? 'thành phẩm' : 'vật tư';
 
     return (
       <form.Field name="items" mode="array">
         {(itemsField) => {
-          const items = itemsField.state.value
+          const items = itemsField.state.value;
           const editingItem =
-            editingIndex !== null ? (items[editingIndex] ?? null) : null
+            editingIndex !== null ? (items[editingIndex] ?? null) : null;
 
           const openAdd = () => {
-            setEditingIndex(null)
-            setDialogOpen(true)
-          }
+            setEditingIndex(null);
+            setDialogOpen(true);
+          };
 
           const openEdit = (index: number) => {
-            setEditingIndex(index)
-            setDialogOpen(true)
-          }
+            setEditingIndex(index);
+            setDialogOpen(true);
+          };
 
           const handleSubmit = (value: InventoryReceiptItemFormValue) => {
             if (editingIndex === null) {
-              itemsField.pushValue(value)
+              itemsField.pushValue(value);
             } else {
-              itemsField.replaceValue(editingIndex, value)
+              itemsField.replaceValue(editingIndex, value);
             }
-            setDialogOpen(false)
-          }
+            setDialogOpen(false);
+          };
 
           return (
             <div className="px-4 py-5 sm:px-5">
@@ -95,7 +94,7 @@ export const UpdateInventoryReceiptManualItemsSection = withForm({
                         #
                       </TableHead>
                       <TableHead id="item">
-                        {itemType === "FG" ? "Thành phẩm" : "Vật tư"}
+                        {itemType === 'FG' ? 'Thành phẩm' : 'Vật tư'}
                       </TableHead>
                       <TableHead id="quantity" className="text-right">
                         Số lượng
@@ -132,24 +131,24 @@ export const UpdateInventoryReceiptManualItemsSection = withForm({
                           <TableCell className="text-muted-foreground">
                             {index + 1}
                           </TableCell>
-                          <TableCell>{item.itemLabel || "—"}</TableCell>
+                          <TableCell>{item.itemLabel || '—'}</TableCell>
                           <TableCell className="text-right tabular-nums">
                             {item.quantity}
                           </TableCell>
                           <TableCell className="text-right tabular-nums">
                             {item.unitPrice !== undefined
                               ? vndFormatter.format(item.unitPrice)
-                              : "—"}
+                              : '—'}
                           </TableCell>
                           <TableCell className="text-right font-medium tabular-nums">
                             {item.unitPrice !== undefined
                               ? vndFormatter.format(
-                                  (item.quantity ?? 0) * item.unitPrice
+                                  (item.quantity ?? 0) * item.unitPrice,
                                 )
-                              : "—"}
+                              : '—'}
                           </TableCell>
                           <TableCell className="max-w-40 truncate text-muted-foreground">
-                            {item.note || "—"}
+                            {item.note || '—'}
                           </TableCell>
                           <TableCell className="text-right">
                             <div className="flex justify-end gap-1">
@@ -208,9 +207,9 @@ export const UpdateInventoryReceiptManualItemsSection = withForm({
                 itemType={itemType}
               />
             </div>
-          )
+          );
         }}
       </form.Field>
-    )
+    );
   },
-})
+});

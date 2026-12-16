@@ -1,5 +1,5 @@
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { CreateOutsourcingReceiptForm } from "@/features/outsourcing-receipts/components/sections/CreateOutsourcingReceiptForm"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
+import { CreateOutsourcingReceiptForm } from '@/features/outsourcing-receipts/components/sections/CreateOutsourcingReceiptForm';
 
 export function CreateOutsourcingReceiptPage() {
   return (
@@ -7,13 +7,13 @@ export function CreateOutsourcingReceiptPage() {
       <PageTitleBar
         title="Nhập hàng gia công về (OS-IN)"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Gia công ngoài", href: "/manage/outsourcing-receipts" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Gia công ngoài', href: '/manage/outsourcing-receipts' },
           {
-            label: "Nhập về (OS-IN)",
-            href: "/manage/outsourcing-receipts",
+            label: 'Nhập về (OS-IN)',
+            href: '/manage/outsourcing-receipts',
           },
-          { label: "Nhập hàng về" },
+          { label: 'Nhập hàng về' },
         ]}
       />
 
@@ -21,5 +21,5 @@ export function CreateOutsourcingReceiptPage() {
         <CreateOutsourcingReceiptForm />
       </div>
     </main>
-  )
+  );
 }

@@ -1,18 +1,18 @@
-import { AltArrowLeft } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
-import type { ReactNode } from "react"
+import { AltArrowLeft } from '@solar-icons/react';
+import { format, parseISO } from 'date-fns';
+import type { ReactNode } from 'react';
 
-import { LinkButton } from "@/components/ui/button"
-import { InventoryIssueStatusBadge } from "@/features/inventory-issues/components/primitives/InventoryIssueBadges"
-import { InventoryIssueJobLsxCell } from "@/features/inventory-issues/components/primitives/InventoryIssueTableCells"
-import { InventoryIssueDetailActions } from "@/features/inventory-issues/components/layouts/InventoryIssueDetailActions"
-import { vnZone } from "@/lib/time"
-import { inventoryIssueTypeLabels } from "@/lib/types/inventory-issue.type"
-import type { InventoryIssueDetail } from "@/lib/types/inventory-issue.type"
+import { LinkButton } from '@/components/ui/button';
+import { InventoryIssueDetailActions } from '@/features/inventory-issues/components/layouts/InventoryIssueDetailActions';
+import { InventoryIssueStatusBadge } from '@/features/inventory-issues/components/primitives/InventoryIssueBadges';
+import { InventoryIssueJobLsxCell } from '@/features/inventory-issues/components/primitives/InventoryIssueTableCells';
+import { vnZone } from '@/lib/time';
+import type { InventoryIssueDetail } from '@/lib/types/inventory-issue.type';
+import { inventoryIssueTypeLabels } from '@/lib/types/inventory-issue.type';
 
 type InventoryIssueDetailHeaderProps = {
-  inventoryIssue: InventoryIssueDetail
-}
+  inventoryIssue: InventoryIssueDetail;
+};
 
 export function InventoryIssueDetailHeader({
   inventoryIssue,
@@ -42,7 +42,7 @@ export function InventoryIssueDetailHeader({
           <div className="flex flex-col gap-4">
             <MetaField
               label="Bộ phận"
-              value={inventoryIssue.department?.name ?? "—"}
+              value={inventoryIssue.department?.name ?? '—'}
             />
             <MetaField
               label="Job / LSX"
@@ -59,7 +59,7 @@ export function InventoryIssueDetailHeader({
             />
             <MetaField
               label="Người yêu cầu"
-              value={inventoryIssue.requesterBy?.fullName ?? "—"}
+              value={inventoryIssue.requesterBy?.fullName ?? '—'}
             />
           </div>
 
@@ -68,23 +68,23 @@ export function InventoryIssueDetailHeader({
               label="Ngày xuất"
               value={format(
                 parseISO(inventoryIssue.issueDate, { in: vnZone }),
-                "dd/MM/yyyy"
+                'dd/MM/yyyy',
               )}
             />
             <MetaField
               label="Người tạo"
-              value={inventoryIssue.creatorBy?.fullName ?? "—"}
+              value={inventoryIssue.creatorBy?.fullName ?? '—'}
             />
             <MetaField
               label="Người xuất kho"
-              value={inventoryIssue.posterBy?.fullName ?? "—"}
+              value={inventoryIssue.posterBy?.fullName ?? '—'}
             />
           </div>
 
           <div className="flex flex-col gap-4">
             <MetaField
               label="Ghi chú"
-              value={inventoryIssue.note ?? "Không có ghi chú"}
+              value={inventoryIssue.note ?? 'Không có ghi chú'}
             />
           </div>
         </div>
@@ -92,13 +92,13 @@ export function InventoryIssueDetailHeader({
 
       <InventoryIssueDetailActions inventoryIssue={inventoryIssue} />
     </div>
-  )
+  );
 }
 
 type MetaFieldProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 function MetaField({ label, value }: MetaFieldProps) {
   return (
@@ -108,5 +108,5 @@ function MetaField({ label, value }: MetaFieldProps) {
       </p>
       <p className="truncate text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }

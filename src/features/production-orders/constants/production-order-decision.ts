@@ -1,5 +1,5 @@
-import type { UpdateProductionOrderSchema } from "@/features/production-orders/schemas/update-production-order.schema"
-import type { ProductionOrderDetail } from "@/lib/types/production-order.type"
+import type { UpdateProductionOrderSchema } from '@/features/production-orders/schemas/update-production-order.schema';
+import type { ProductionOrderDetail } from '@/lib/types/production-order.type';
 
 // Diffs form values against the last-saved snapshot rather than relying on TanStack Form's own
 // `state.isDirty` — after a successful save the form's mount-time `defaultValues` go stale, and
@@ -13,13 +13,13 @@ import type { ProductionOrderDetail } from "@/lib/types/production-order.type"
 // surfaces via the schema on submit.
 export function getChangedProductionItems(
   values: UpdateProductionOrderSchema,
-  production: ProductionOrderDetail
-): UpdateProductionOrderSchema["items"] {
+  production: ProductionOrderDetail,
+): UpdateProductionOrderSchema['items'] {
   const savedQuantities = new Map(
-    production.items.map((item) => [item.orderItemId, item.quantity])
-  )
+    production.items.map((item) => [item.orderItemId, item.quantity]),
+  );
 
   return values.items.filter(
-    (item) => item.quantity !== savedQuantities.get(item.orderItemId)
-  )
+    (item) => item.quantity !== savedQuantities.get(item.orderItemId),
+  );
 }

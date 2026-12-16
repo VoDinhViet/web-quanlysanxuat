@@ -2,51 +2,51 @@ import {
   PenNewSquare,
   TrashBinTrash,
   UsersGroupRounded,
-} from "@solar-icons/react"
-import { createColumnHelper } from "@tanstack/react-table"
-import type { appTableFeatures } from "@/lib/table-features"
+} from '@solar-icons/react';
+import { createColumnHelper } from '@tanstack/react-table';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 
-import { Button, LinkButton } from "@/components/ui/button"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { DeletePositionDialog } from "@/features/departments/components/composites/DeletePositionDialog"
-import { UpdatePositionDialog } from "@/features/departments/components/composites/UpdatePositionDialog"
-import type { Position } from "@/lib/types/position.type"
+import { Button, LinkButton } from '@/components/ui/button';
+import { DeletePositionDialog } from '@/features/departments/components/composites/DeletePositionDialog';
+import { UpdatePositionDialog } from '@/features/departments/components/composites/UpdatePositionDialog';
+import type { appTableFeatures } from '@/lib/table-features';
+import type { Position } from '@/lib/types/position.type';
 
 const positionColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   Position
->()
+>();
 
 export const departmentPositionColumns = positionColumnHelper.columns([
   positionColumnHelper.display({
-    id: "index",
-    header: "#",
+    id: 'index',
+    header: '#',
     cell: ({ row }) => row.index + 1,
-    meta: { headerClassName: "w-12 text-center", cellClassName: "text-center" },
+    meta: { headerClassName: 'w-12 text-center', cellClassName: 'text-center' },
   }),
-  positionColumnHelper.accessor("code", {
-    header: "Mã chức vụ",
-    meta: { headerClassName: "min-w-28" },
+  positionColumnHelper.accessor('code', {
+    header: 'Mã chức vụ',
+    meta: { headerClassName: 'min-w-28' },
     cell: ({ getValue }) => (
       <span className="font-mono text-xs font-medium text-primary">
         {getValue()}
       </span>
     ),
   }),
-  positionColumnHelper.accessor("name", {
-    header: "Tên chức vụ",
-    meta: { headerClassName: "min-w-40" },
+  positionColumnHelper.accessor('name', {
+    header: 'Tên chức vụ',
+    meta: { headerClassName: 'min-w-40' },
     cell: ({ getValue }) => (
       <p className="truncate text-xs font-medium text-foreground">
         {getValue()}
       </p>
     ),
   }),
-  positionColumnHelper.accessor("employeeCount", {
-    header: "Nhân sự",
-    meta: { headerClassName: "min-w-28" },
+  positionColumnHelper.accessor('employeeCount', {
+    header: 'Nhân sự',
+    meta: { headerClassName: 'min-w-28' },
     cell: ({ row }) => {
-      const position = row.original
+      const position = row.original;
 
       return (
         <LinkButton
@@ -59,18 +59,18 @@ export const departmentPositionColumns = positionColumnHelper.columns([
           <UsersGroupRounded className="size-3.5" />
           {position.employeeCount}
         </LinkButton>
-      )
+      );
     },
   }),
   positionColumnHelper.display({
-    id: "actions",
-    header: "Thao tác",
+    id: 'actions',
+    header: 'Thao tác',
     meta: {
-      headerClassName: "min-w-24 text-center",
-      cellClassName: "font-normal",
+      headerClassName: 'min-w-24 text-center',
+      cellClassName: 'font-normal',
     },
     cell: ({ row }) => {
-      const position = row.original
+      const position = row.original;
 
       return (
         <div className="flex items-center justify-center gap-1.5">
@@ -107,7 +107,7 @@ export const departmentPositionColumns = positionColumnHelper.columns([
             />
           </PermissionGate>
         </div>
-      )
+      );
     },
   }),
-])
+]);

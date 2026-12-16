@@ -1,10 +1,10 @@
-import { QueryClient } from "@tanstack/react-query"
-import { createRouter as createTanStackRouter } from "@tanstack/react-router"
-import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query"
-import { DefaultCatchBoundary } from "@/components/shared/primitives/DefaultCatchBoundary"
-import { DefaultNotFound } from "@/components/shared/primitives/DefaultNotFound"
-import { LoadingScreen } from "@/components/shared/primitives/LoadingScreen"
-import { routeTree } from "./routeTree.gen"
+import { QueryClient } from '@tanstack/react-query';
+import { createRouter as createTanStackRouter } from '@tanstack/react-router';
+import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query';
+import { DefaultCatchBoundary } from '@/components/shared/primitives/DefaultCatchBoundary';
+import { DefaultNotFound } from '@/components/shared/primitives/DefaultNotFound';
+import { LoadingScreen } from '@/components/shared/primitives/LoadingScreen';
+import { routeTree } from './routeTree.gen';
 
 export function getRouter() {
   const queryClient = new QueryClient({
@@ -31,13 +31,13 @@ export function getRouter() {
         refetchOnWindowFocus: false,
       },
     },
-  })
+  });
 
   const router = createTanStackRouter({
     routeTree,
 
     scrollRestoration: true,
-    defaultPreload: "intent",
+    defaultPreload: 'intent',
     defaultStaleTime: 0,
     // React Query owns freshness — without this the router keeps preloaded
     // loader results fresh for 30s and skips the loader on a repeat hover.
@@ -53,20 +53,20 @@ export function getRouter() {
     defaultErrorComponent: DefaultCatchBoundary,
     defaultNotFoundComponent: DefaultNotFound,
     context: { queryClient },
-  })
+  });
 
   setupRouterSsrQueryIntegration({
     router,
     queryClient,
     handleRedirects: true,
     wrapQueryClient: true,
-  })
+  });
 
-  return router
+  return router;
 }
 
-declare module "@tanstack/react-router" {
+declare module '@tanstack/react-router' {
   interface Register {
-    router: ReturnType<typeof getRouter>
+    router: ReturnType<typeof getRouter>;
   }
 }

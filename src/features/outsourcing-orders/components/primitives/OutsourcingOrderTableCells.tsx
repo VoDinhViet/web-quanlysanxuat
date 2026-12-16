@@ -1,16 +1,16 @@
-import { Eye } from "lucide-react"
+import { Eye } from 'lucide-react';
 
-import { LinkButton } from "@/components/ui/button"
+import { LinkButton } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import type { OutsourcingOrder } from "@/lib/types/outsourcing-order.type"
+} from '@/components/ui/tooltip';
+import type { OutsourcingOrder } from '@/lib/types/outsourcing-order.type';
 
 type OutsourcingOrderActionsCellProps = {
-  outsourcingOrder: OutsourcingOrder
-}
+  outsourcingOrder: OutsourcingOrder;
+};
 
 // "Xem chi tiết" dẫn tới trang chi tiết thật (post/cancel/xoá nằm ở đó, không phải hành động ở
 // dòng danh sách — cùng idiom OutsourcingReceiptActionsCell.tsx).
@@ -37,5 +37,5 @@ export function OutsourcingOrderActionsCell({
         <TooltipContent>Xem chi tiết</TooltipContent>
       </Tooltip>
     </div>
-  )
+  );
 }

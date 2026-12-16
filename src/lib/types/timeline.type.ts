@@ -7,13 +7,13 @@
 // about `src/lib/types/*.type.ts` files, which already is the sanctioned place for a shape
 // shared across domains. The builders themselves (`build*Timeline`) stay per-feature — their
 // comments document genuinely divergent lifecycle rules, only this output shape is common.
-export type TimelineStepState = "done" | "current" | "upcoming" | "cancelled"
+export type TimelineStepState = 'done' | 'current' | 'upcoming' | 'cancelled';
 
 export type TimelineStep = {
-  key: string
-  label: string
-  state: TimelineStepState
-  timestamp: string | null
-  actor: string | null
-  detail: string | null
-}
+  key: string;
+  label: string;
+  state: TimelineStepState;
+  timestamp: string | null;
+  actor: string | null;
+  detail: string | null;
+};

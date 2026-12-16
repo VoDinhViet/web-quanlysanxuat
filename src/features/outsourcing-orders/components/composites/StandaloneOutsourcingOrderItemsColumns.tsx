@@ -1,39 +1,38 @@
-import { createColumnHelper } from "@tanstack/react-table"
-import type { appTableFeatures } from "@/lib/table-features"
-import { Trash2 } from "lucide-react"
-import type { AnyFormApi } from "@tanstack/react-form"
-
-import { NumericCellInput } from "@/components/shared/primitives/NumericCellInput"
-import { TableTextCellInput } from "@/components/shared/primitives/TableTextCellInput"
-import { Button } from "@/components/ui/button"
+import type { AnyFormApi } from '@tanstack/react-form';
+import { createColumnHelper } from '@tanstack/react-table';
+import { Trash2 } from 'lucide-react';
+import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
+import { TableTextCellInput } from '@/components/shared/primitives/TableTextCellInput';
+import { Button } from '@/components/ui/button';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import type { StandaloneOutsourcingOrderItemValue } from "@/features/outsourcing-orders/schemas/standalone-outsourcing-order.schema"
-import type { SelectOption } from "@/lib/utils"
+} from '@/components/ui/select';
+import type { StandaloneOutsourcingOrderItemValue } from '@/features/outsourcing-orders/schemas/standalone-outsourcing-order.schema';
+import type { appTableFeatures } from '@/lib/table-features';
+import type { SelectOption } from '@/lib/utils';
 
 const standaloneOutsourcingOrderItemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   StandaloneOutsourcingOrderItemValue
->()
+>();
 
 type BuildStandaloneOutsourcingOrderItemColumnsArgs = {
   // FormApi giữ nguyên qua mọi render. Không nhận `useField` vì nó đổi object mỗi lần dòng đổi, làm
   // `columns` dựng lại: flexRender coi `cell` là component nên mọi ô remount, ô đang gõ mất focus.
-  form: AnyFormApi
-  onRemoveItem: (itemIndex: number) => void
-  unitOptions: SelectOption[]
-  isUnitsPending: boolean
-  disabled: boolean
-}
+  form: AnyFormApi;
+  onRemoveItem: (itemIndex: number) => void;
+  unitOptions: SelectOption[];
+  isUnitsPending: boolean;
+  disabled: boolean;
+};
 
 type RequiredHeaderProps = {
-  label: string
-}
+  label: string;
+};
 
 function RequiredHeader({ label }: RequiredHeaderProps) {
   return (
@@ -41,7 +40,7 @@ function RequiredHeader({ label }: RequiredHeaderProps) {
       {label} <span className="text-destructive">*</span>
       <span className="sr-only">(bắt buộc)</span>
     </>
-  )
+  );
 }
 
 // Mỗi ô chỉ ghi đúng field của nó (`items[i].x`), không ghi đè cả dòng bằng `row.original`: ô chữ
@@ -56,11 +55,11 @@ export function buildStandaloneOutsourcingOrderItemColumns({
 }: BuildStandaloneOutsourcingOrderItemColumnsArgs) {
   return standaloneOutsourcingOrderItemColumnHelper.columns([
     standaloneOutsourcingOrderItemColumnHelper.display({
-      id: "index",
-      header: "STT",
+      id: 'index',
+      header: 'STT',
       meta: {
-        headerClassName: "w-12 text-center",
-        cellClassName: "text-center",
+        headerClassName: 'w-12 text-center',
+        cellClassName: 'text-center',
       },
       cell: ({ row }) => (
         <span className="text-muted-foreground tabular-nums">
@@ -69,9 +68,9 @@ export function buildStandaloneOutsourcingOrderItemColumns({
       ),
     }),
     standaloneOutsourcingOrderItemColumnHelper.display({
-      id: "itemCode",
+      id: 'itemCode',
       header: () => <RequiredHeader label="Mã hàng" />,
-      meta: { headerClassName: "w-44" },
+      meta: { headerClassName: 'w-44' },
       cell: ({ row }) => (
         <TableTextCellInput
           className="w-full"
@@ -87,9 +86,9 @@ export function buildStandaloneOutsourcingOrderItemColumns({
       ),
     }),
     standaloneOutsourcingOrderItemColumnHelper.display({
-      id: "itemName",
+      id: 'itemName',
       header: () => <RequiredHeader label="Tên hàng" />,
-      meta: { headerClassName: "min-w-48" },
+      meta: { headerClassName: 'min-w-48' },
       cell: ({ row }) => (
         <TableTextCellInput
           className="w-full"
@@ -105,9 +104,9 @@ export function buildStandaloneOutsourcingOrderItemColumns({
       ),
     }),
     standaloneOutsourcingOrderItemColumnHelper.display({
-      id: "unit",
+      id: 'unit',
       header: () => <RequiredHeader label="ĐVT" />,
-      meta: { headerClassName: "w-28" },
+      meta: { headerClassName: 'w-28' },
       cell: ({ row }) => (
         <Select
           items={unitOptions}
@@ -124,7 +123,7 @@ export function buildStandaloneOutsourcingOrderItemColumns({
             className="w-full bg-card text-xs"
           >
             <SelectValue
-              placeholder={isUnitsPending ? "Đang tải..." : "Chọn"}
+              placeholder={isUnitsPending ? 'Đang tải...' : 'Chọn'}
             />
           </SelectTrigger>
           <SelectContent>
@@ -142,9 +141,9 @@ export function buildStandaloneOutsourcingOrderItemColumns({
       ),
     }),
     standaloneOutsourcingOrderItemColumnHelper.display({
-      id: "quantity",
+      id: 'quantity',
       header: () => <RequiredHeader label="SL gửi" />,
-      meta: { headerClassName: "w-24 text-right" },
+      meta: { headerClassName: 'w-24 text-right' },
       cell: ({ row }) => (
         <NumericCellInput
           value={row.original.quantity}
@@ -158,9 +157,9 @@ export function buildStandaloneOutsourcingOrderItemColumns({
       ),
     }),
     standaloneOutsourcingOrderItemColumnHelper.display({
-      id: "weight",
-      header: "Trọng lượng (kg)",
-      meta: { headerClassName: "w-28 text-right" },
+      id: 'weight',
+      header: 'Trọng lượng (kg)',
+      meta: { headerClassName: 'w-28 text-right' },
       cell: ({ row }) => (
         <NumericCellInput
           value={row.original.weight}
@@ -174,9 +173,9 @@ export function buildStandaloneOutsourcingOrderItemColumns({
       ),
     }),
     standaloneOutsourcingOrderItemColumnHelper.display({
-      id: "area",
-      header: "Diện tích (m²)",
-      meta: { headerClassName: "w-28 text-right" },
+      id: 'area',
+      header: 'Diện tích (m²)',
+      meta: { headerClassName: 'w-28 text-right' },
       cell: ({ row }) => (
         <NumericCellInput
           value={row.original.area}
@@ -190,9 +189,9 @@ export function buildStandaloneOutsourcingOrderItemColumns({
       ),
     }),
     standaloneOutsourcingOrderItemColumnHelper.display({
-      id: "note",
-      header: "Ghi chú",
-      meta: { headerClassName: "w-48" },
+      id: 'note',
+      header: 'Ghi chú',
+      meta: { headerClassName: 'w-48' },
       cell: ({ row }) => (
         <TableTextCellInput
           className="w-full"
@@ -208,9 +207,9 @@ export function buildStandaloneOutsourcingOrderItemColumns({
       ),
     }),
     standaloneOutsourcingOrderItemColumnHelper.display({
-      id: "actions",
+      id: 'actions',
       header: () => <span className="sr-only">Thao tác</span>,
-      meta: { headerClassName: "w-12", cellClassName: "text-center" },
+      meta: { headerClassName: 'w-12', cellClassName: 'text-center' },
       cell: ({ row, table }) => (
         <Button
           type="button"
@@ -226,5 +225,5 @@ export function buildStandaloneOutsourcingOrderItemColumns({
         </Button>
       ),
     }),
-  ])
+  ]);
 }

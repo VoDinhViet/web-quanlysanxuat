@@ -1,14 +1,14 @@
-import { Check } from "lucide-react"
+import { Check } from 'lucide-react';
 
-import { CustomerPickerStatusBadge } from "@/features/orders/components/composites/CustomerPickerStatusBadge"
-import type { Customer } from "@/lib/types/customer.type"
-import { cn } from "@/lib/utils"
+import { CustomerPickerStatusBadge } from '@/features/orders/components/composites/CustomerPickerStatusBadge';
+import type { Customer } from '@/lib/types/customer.type';
+import { cn } from '@/lib/utils';
 
 type CustomerPickerOptionProps = {
-  customer: Customer
-  isSelected: boolean
-  onSelect: (customer: Customer) => void
-}
+  customer: Customer;
+  isSelected: boolean;
+  onSelect: (customer: Customer) => void;
+};
 
 export function CustomerPickerOption({
   customer,
@@ -17,8 +17,8 @@ export function CustomerPickerOption({
 }: CustomerPickerOptionProps) {
   const primaryContact =
     customer.contacts.find((contact) => contact.isPrimary) ??
-    customer.contacts.at(0)
-  const phone = customer.phoneNumber || primaryContact?.phoneNumber
+    customer.contacts.at(0);
+  const phone = customer.phoneNumber || primaryContact?.phoneNumber;
 
   return (
     <button
@@ -26,11 +26,11 @@ export function CustomerPickerOption({
       aria-pressed={isSelected}
       onClick={() => onSelect(customer)}
       className={cn(
-        "group flex w-full cursor-pointer items-center justify-between gap-4 border-b border-border/60 px-3 py-3 text-left transition-colors last:border-b-0",
-        "hover:bg-muted/30",
-        "focus-visible:bg-muted/30 focus-visible:outline-none",
+        'group flex w-full cursor-pointer items-center justify-between gap-4 border-b border-border/60 px-3 py-3 text-left transition-colors last:border-b-0',
+        'hover:bg-muted/30',
+        'focus-visible:bg-muted/30 focus-visible:outline-none',
         isSelected &&
-          "border-l-2 border-l-primary bg-primary/5 pl-3.5 hover:bg-muted"
+          'border-l-2 border-l-primary bg-primary/5 pl-3.5 hover:bg-muted',
       )}
     >
       {/* Thông tin chính */}
@@ -38,8 +38,8 @@ export function CustomerPickerOption({
         <div className="flex items-center gap-2">
           <span
             className={cn(
-              "truncate text-xs font-medium text-foreground transition-colors group-hover:text-primary",
-              isSelected && "text-primary"
+              'truncate text-xs font-medium text-foreground transition-colors group-hover:text-primary',
+              isSelected && 'text-primary',
             )}
           >
             {customer.name}
@@ -76,5 +76,5 @@ export function CustomerPickerOption({
         </div>
       </div>
     </button>
-  )
+  );
 }

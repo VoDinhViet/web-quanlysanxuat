@@ -1,12 +1,12 @@
-import { Gallery } from "@solar-icons/react"
+import { Gallery } from '@solar-icons/react';
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { resolveThumbnailUrl } from "@/lib/file-url"
-import type { UserListItem } from "@/lib/types/user.type"
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { resolveThumbnailUrl } from '@/lib/file-url';
+import type { UserListItem } from '@/lib/types/user.type';
 
 type OperationUserCellProps = {
-  user: UserListItem
-}
+  user: UserListItem;
+};
 
 // Avatar + full name, the identity cell shared by the assigned-staff table and the bulk-assign dialog.
 export function OperationUserCell({ user }: OperationUserCellProps) {
@@ -27,5 +27,5 @@ export function OperationUserCell({ user }: OperationUserCellProps) {
         {user.fullName}
       </span>
     </div>
-  )
+  );
 }

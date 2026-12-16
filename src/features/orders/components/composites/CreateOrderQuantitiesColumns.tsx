@@ -1,32 +1,31 @@
-import { createColumnHelper } from "@tanstack/react-table"
-import type { appTableFeatures } from "@/lib/table-features"
-import { ArrowDown, ArrowUp, Trash2 } from "lucide-react"
-import type { AnyFieldApi } from "@tanstack/react-form"
-
-import { Button } from "@/components/ui/button"
+import type { AnyFieldApi } from '@tanstack/react-form';
+import { createColumnHelper } from '@tanstack/react-table';
+import { ArrowDown, ArrowUp, Trash2 } from 'lucide-react';
+import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
+import { TableTextCellInput } from '@/components/shared/primitives/TableTextCellInput';
+import { Button } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { NumericCellInput } from "@/components/shared/primitives/NumericCellInput"
-import { TableTextCellInput } from "@/components/shared/primitives/TableTextCellInput"
-import { OrderItemProductCell } from "@/features/orders/components/primitives/OrderItemProductCell"
-import { estimateLineTotal } from "@/features/orders/constants/order-totals"
-import type { OrderItemFormValue } from "@/features/orders/schemas/order-item-form.schema"
-import { lineAmountFormatter } from "@/lib/currency"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/tooltip';
+import { OrderItemProductCell } from '@/features/orders/components/primitives/OrderItemProductCell';
+import { estimateLineTotal } from '@/features/orders/constants/order-totals';
+import type { OrderItemFormValue } from '@/features/orders/schemas/order-item-form.schema';
+import { lineAmountFormatter } from '@/lib/currency';
+import type { appTableFeatures } from '@/lib/table-features';
+import { cn } from '@/lib/utils';
 
 const createOrderQuantitiesColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   OrderItemFormValue
->()
+>();
 
 type BuildCreateOrderQuantitiesColumnsArgs = {
-  itemsField: AnyFieldApi
-  disabled: boolean
-  currency: string
-}
+  itemsField: AnyFieldApi;
+  disabled: boolean;
+  currency: string;
+};
 
 // Own useReactTable columns cho nửa đầu bước ③ đã gộp (CreateOrderQuantitiesStep.tsx) — mỗi cell
 // mutate `itemsField` trực tiếp qua `row.index`, cùng idiom
@@ -39,17 +38,17 @@ export function buildCreateOrderQuantitiesColumns({
 }: BuildCreateOrderQuantitiesColumnsArgs) {
   return createOrderQuantitiesColumnHelper.columns([
     createOrderQuantitiesColumnHelper.display({
-      id: "index",
-      header: "#",
-      meta: { headerClassName: "w-12" },
+      id: 'index',
+      header: '#',
+      meta: { headerClassName: 'w-12' },
       cell: ({ row }) => (
         <span className="text-muted-foreground">{row.index + 1}</span>
       ),
     }),
     createOrderQuantitiesColumnHelper.display({
-      id: "product",
-      header: "Sản phẩm",
-      meta: { headerClassName: "min-w-56" },
+      id: 'product',
+      header: 'Sản phẩm',
+      meta: { headerClassName: 'min-w-56' },
       cell: ({ row }) => (
         <OrderItemProductCell
           name={row.original.itemLabel}
@@ -57,21 +56,21 @@ export function buildCreateOrderQuantitiesColumns({
         />
       ),
     }),
-    createOrderQuantitiesColumnHelper.accessor("itemRevision", {
-      header: "Rev",
-      meta: { cellClassName: "font-mono" },
-      cell: ({ getValue }) => getValue() || "—",
+    createOrderQuantitiesColumnHelper.accessor('itemRevision', {
+      header: 'Rev',
+      meta: { cellClassName: 'font-mono' },
+      cell: ({ getValue }) => getValue() || '—',
     }),
-    createOrderQuantitiesColumnHelper.accessor("itemUnit", {
-      header: "ĐVT",
-      cell: ({ getValue }) => getValue() || "—",
+    createOrderQuantitiesColumnHelper.accessor('itemUnit', {
+      header: 'ĐVT',
+      cell: ({ getValue }) => getValue() || '—',
     }),
     createOrderQuantitiesColumnHelper.display({
-      id: "quantity",
-      header: "Số lượng",
-      meta: { headerClassName: "w-32" },
+      id: 'quantity',
+      header: 'Số lượng',
+      meta: { headerClassName: 'w-32' },
       cell: ({ row }) => {
-        const item = row.original
+        const item = row.original;
         return (
           <NumericCellInput
             value={item.quantity}
@@ -82,15 +81,15 @@ export function buildCreateOrderQuantitiesColumns({
               itemsField.replaceValue(row.index, { ...item, quantity: value })
             }
           />
-        )
+        );
       },
     }),
     createOrderQuantitiesColumnHelper.display({
-      id: "unitPrice",
+      id: 'unitPrice',
       header: `Đơn giá (${currency})`,
-      meta: { headerClassName: "w-40" },
+      meta: { headerClassName: 'w-40' },
       cell: ({ row }) => {
-        const item = row.original
+        const item = row.original;
         return (
           <NumericCellInput
             value={item.unitPrice}
@@ -105,15 +104,15 @@ export function buildCreateOrderQuantitiesColumns({
               })
             }
           />
-        )
+        );
       },
     }),
     createOrderQuantitiesColumnHelper.display({
-      id: "discountPercent",
-      header: "CK (%)",
-      meta: { headerClassName: "w-24" },
+      id: 'discountPercent',
+      header: 'CK (%)',
+      meta: { headerClassName: 'w-24' },
       cell: ({ row }) => {
-        const item = row.original
+        const item = row.original;
         return (
           <NumericCellInput
             value={item.discountPercent}
@@ -127,15 +126,15 @@ export function buildCreateOrderQuantitiesColumns({
               })
             }
           />
-        )
+        );
       },
     }),
     createOrderQuantitiesColumnHelper.display({
-      id: "note",
-      header: "Ghi chú",
-      meta: { headerClassName: "w-48" },
+      id: 'note',
+      header: 'Ghi chú',
+      meta: { headerClassName: 'w-48' },
       cell: ({ row }) => {
-        const item = row.original
+        const item = row.original;
         return (
           <TableTextCellInput
             value={item.note}
@@ -145,13 +144,13 @@ export function buildCreateOrderQuantitiesColumns({
               itemsField.replaceValue(row.index, { ...item, note: value })
             }
           />
-        )
+        );
       },
     }),
     createOrderQuantitiesColumnHelper.display({
-      id: "total",
-      header: "Thành tiền",
-      meta: { headerClassName: "text-right", cellClassName: "text-right" },
+      id: 'total',
+      header: 'Thành tiền',
+      meta: { headerClassName: 'text-right', cellClassName: 'text-right' },
       cell: ({ row }) => (
         <span className="font-medium tabular-nums">
           {lineAmountFormatter.format(estimateLineTotal(row.original))}
@@ -159,37 +158,37 @@ export function buildCreateOrderQuantitiesColumns({
       ),
     }),
     createOrderQuantitiesColumnHelper.display({
-      id: "actions",
-      header: "Thao tác",
+      id: 'actions',
+      header: 'Thao tác',
       meta: {
-        headerClassName: "w-24 text-right",
-        cellClassName: "text-right",
+        headerClassName: 'w-24 text-right',
+        cellClassName: 'text-right',
       },
       cell: ({ row }) => {
-        const rowCount = itemsField.state.value.length
+        const rowCount = itemsField.state.value.length;
         const actions = [
           {
             icon: ArrowUp,
             label: `Di chuyển lên dòng ${row.index + 1}`,
-            tone: "default" as const,
+            tone: 'default' as const,
             disabled: disabled || row.index === 0,
             onClick: () => itemsField.moveValue(row.index, row.index - 1),
           },
           {
             icon: ArrowDown,
             label: `Di chuyển xuống dòng ${row.index + 1}`,
-            tone: "default" as const,
+            tone: 'default' as const,
             disabled: disabled || row.index === rowCount - 1,
             onClick: () => itemsField.moveValue(row.index, row.index + 1),
           },
           {
             icon: Trash2,
             label: `Xóa dòng ${row.index + 1}`,
-            tone: "destructive" as const,
+            tone: 'destructive' as const,
             disabled: disabled,
             onClick: () => itemsField.removeValue(row.index),
           },
-        ]
+        ];
 
         return (
           <div className="flex justify-end gap-1">
@@ -203,10 +202,10 @@ export function buildCreateOrderQuantitiesColumns({
                       size="icon-sm"
                       aria-label={action.label}
                       className={cn(
-                        "text-muted-foreground",
-                        action.tone === "destructive"
-                          ? "hover:border-destructive/30 hover:text-destructive"
-                          : "hover:border-border hover:text-primary"
+                        'text-muted-foreground',
+                        action.tone === 'destructive'
+                          ? 'hover:border-destructive/30 hover:text-destructive'
+                          : 'hover:border-border hover:text-primary',
                       )}
                       disabled={action.disabled}
                       onClick={action.onClick}
@@ -219,8 +218,8 @@ export function buildCreateOrderQuantitiesColumns({
               </Tooltip>
             ))}
           </div>
-        )
+        );
       },
     }),
-  ])
+  ]);
 }

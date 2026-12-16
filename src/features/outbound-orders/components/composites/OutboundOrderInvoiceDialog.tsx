@@ -1,11 +1,11 @@
-import { useState } from "react"
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Receipt } from "lucide-react"
-import type { ReactElement } from "react"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Receipt } from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -14,16 +14,16 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { useAppForm } from "@/hooks/use-app-form"
-import { updateOutboundOrderInvoice } from "@/features/outbound-orders/api/server-functions/update-outbound-order-invoice.api"
-import { updateOutboundOrderInvoiceSchema } from "@/features/outbound-orders/schemas/update-outbound-order-invoice.schema"
-import type { OutboundOrderDetail } from "@/lib/types/outbound-order.type"
+} from '@/components/ui/dialog';
+import { updateOutboundOrderInvoice } from '@/features/outbound-orders/api/server-functions/update-outbound-order-invoice.api';
+import { updateOutboundOrderInvoiceSchema } from '@/features/outbound-orders/schemas/update-outbound-order-invoice.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import type { OutboundOrderDetail } from '@/lib/types/outbound-order.type';
 
 type OutboundOrderInvoiceDialogProps = {
-  order: OutboundOrderDetail
-  trigger: ReactElement
-}
+  order: OutboundOrderDetail;
+  trigger: ReactElement;
+};
 
 // Lưu là DO tự thành "Đã xuất"; mở lại để sửa số/ngày hóa đơn. Dùng Dialog (không phải AlertDialog)
 // vì có ô nhập.
@@ -31,7 +31,7 @@ export function OutboundOrderInvoiceDialog({
   order,
   trigger,
 }: OutboundOrderInvoiceDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -44,20 +44,20 @@ export function OutboundOrderInvoiceDialog({
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 type OutboundOrderInvoiceFormProps = {
-  order: OutboundOrderDetail
-  onClose: () => void
-}
+  order: OutboundOrderDetail;
+  onClose: () => void;
+};
 
 function OutboundOrderInvoiceForm({
   order,
   onClose,
 }: OutboundOrderInvoiceFormProps) {
-  const queryClient = useQueryClient()
-  const updateOutboundOrderInvoiceFn = useServerFn(updateOutboundOrderInvoice)
+  const queryClient = useQueryClient();
+  const updateOutboundOrderInvoiceFn = useServerFn(updateOutboundOrderInvoice);
 
   const mutation = useMutation({
     mutationFn: (invoice: { invoiceNo: string; invoiceDate: string }) =>
@@ -65,15 +65,15 @@ function OutboundOrderInvoiceForm({
         data: { outboundOrderId: order.id, ...invoice },
       }),
     onSuccess: async () => {
-      onClose()
-      await queryClient.invalidateQueries({ queryKey: ["outbound-orders"] })
+      onClose();
+      await queryClient.invalidateQueries({ queryKey: ['outbound-orders'] });
     },
-  })
+  });
 
   const form = useAppForm({
     defaultValues: {
-      invoiceNo: order.invoiceNo ?? "",
-      invoiceDate: order.invoiceDate?.slice(0, 10) ?? "",
+      invoiceNo: order.invoiceNo ?? '',
+      invoiceDate: order.invoiceDate?.slice(0, 10) ?? '',
     },
     validationLogic: revalidateLogic(),
     validators: {
@@ -83,15 +83,15 @@ function OutboundOrderInvoiceForm({
       }),
     },
     onSubmit: ({ value }) => mutation.mutateAsync(value).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
@@ -134,9 +134,9 @@ function OutboundOrderInvoiceForm({
           Hủy
         </Button>
         <Button type="submit" disabled={mutation.isPending}>
-          {mutation.isPending ? "Đang lưu..." : "Lưu hóa đơn"}
+          {mutation.isPending ? 'Đang lưu...' : 'Lưu hóa đơn'}
         </Button>
       </DialogFooter>
     </form>
-  )
+  );
 }

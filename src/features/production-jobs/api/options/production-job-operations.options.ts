@@ -1,6 +1,6 @@
-import { queryOptions } from "@tanstack/react-query"
+import { queryOptions } from '@tanstack/react-query';
 
-import { getProductionJobOperations } from "@/features/production-jobs/api/server-functions/get-production-job-operations.api"
+import { getProductionJobOperations } from '@/features/production-jobs/api/server-functions/get-production-job-operations.api';
 
 // "Công đoạn sản xuất" tab (Job detail page) calls this with `operationId` omitted — every
 // as-used operation of the Job, not paginated. "Thực hiện sản xuất"
@@ -9,10 +9,10 @@ import { getProductionJobOperations } from "@/features/production-jobs/api/serve
 // cache (see get-production-job-operations.api.ts).
 export const productionJobOperationsQueryOptions = (
   productionJobId: string,
-  operationId?: string
+  operationId?: string,
 ) =>
   queryOptions({
-    queryKey: ["production-jobs", "operations", productionJobId, operationId],
+    queryKey: ['production-jobs', 'operations', productionJobId, operationId],
     queryFn: () =>
       getProductionJobOperations({ data: { productionJobId, operationId } }),
-  })
+  });

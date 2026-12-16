@@ -1,7 +1,7 @@
-import { useMemo } from "react"
-import { useField } from "@tanstack/react-form"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
+import { useField } from '@tanstack/react-form';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { useMemo } from 'react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
 import {
   Table,
@@ -10,11 +10,11 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { buildPurchaseRequestQuantityColumns } from "@/features/purchase-requests/components/composites/PurchaseRequestCreateQuantityColumns"
-import { createPurchaseRequestFormDefaultValues } from "@/features/purchase-requests/schemas/create-purchase-request.schema"
-import { withForm } from "@/hooks/use-app-form"
+} from '@/components/ui/table';
+import { buildPurchaseRequestQuantityColumns } from '@/features/purchase-requests/components/composites/PurchaseRequestCreateQuantityColumns';
+import { createPurchaseRequestFormDefaultValues } from '@/features/purchase-requests/schemas/create-purchase-request.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
 
 export const PurchaseRequestCreateQuantitySection = withForm({
   defaultValues: createPurchaseRequestFormDefaultValues,
@@ -22,19 +22,19 @@ export const PurchaseRequestCreateQuantitySection = withForm({
   render: function Render({ form, disabled }) {
     // `useField`, not `form.Field`'s render-prop — useReactTable/useMemo below are real hooks,
     // same reasoning as PurchaseRequestCreateSupplyPickerSection.tsx.
-    const itemsField = useField({ form, name: "items" })
-    const items = itemsField.state.value
+    const itemsField = useField({ form, name: 'items' });
+    const items = itemsField.state.value;
 
     const columns = useMemo(
       () => buildPurchaseRequestQuantityColumns({ itemsField, disabled }),
-      [itemsField, disabled]
-    )
+      [itemsField, disabled],
+    );
 
     const table = useTable({
       data: items,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -59,7 +59,7 @@ export const PurchaseRequestCreateQuantitySection = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -89,7 +89,7 @@ export const PurchaseRequestCreateQuantitySection = withForm({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
@@ -100,6 +100,6 @@ export const PurchaseRequestCreateQuantitySection = withForm({
           </Table>
         </div>
       </div>
-    )
+    );
   },
-})
+});

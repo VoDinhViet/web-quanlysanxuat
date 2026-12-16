@@ -1,15 +1,15 @@
-import { useState } from "react"
-import type { ReactElement } from "react"
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"
-import { CreateUnitForm } from "@/features/units/components/composites/CreateUnitForm"
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
+import { CreateUnitForm } from '@/features/units/components/composites/CreateUnitForm';
 
 type CreateUnitDialogProps = {
-  trigger: ReactElement
-}
+  trigger: ReactElement;
+};
 
 export function CreateUnitDialog({ trigger }: CreateUnitDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -23,5 +23,5 @@ export function CreateUnitDialog({ trigger }: CreateUnitDialogProps) {
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }

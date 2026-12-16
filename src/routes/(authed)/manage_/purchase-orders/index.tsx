@@ -1,12 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute } from '@tanstack/react-router';
 
-import { PagePending } from "@/components/shared/layouts/PagePending"
-import { purchaseOrdersQueryOptions } from "@/features/purchase-orders/api/options"
-import { PurchaseOrdersPage } from "@/features/purchase-orders/pages/PurchaseOrdersPage"
-import { purchaseOrdersSearchSchema } from "@/features/purchase-orders/schemas/purchase-orders-search.schema"
-import { supplierOptionsQueryOptions } from "@/features/suppliers/api"
+import { PagePending } from '@/components/shared/layouts/PagePending';
+import { purchaseOrdersQueryOptions } from '@/features/purchase-orders/api/options';
+import { PurchaseOrdersPage } from '@/features/purchase-orders/pages/PurchaseOrdersPage';
+import { purchaseOrdersSearchSchema } from '@/features/purchase-orders/schemas/purchase-orders-search.schema';
+import { supplierOptionsQueryOptions } from '@/features/suppliers/api';
 
-export const Route = createFileRoute("/(authed)/manage_/purchase-orders/")({
+export const Route = createFileRoute('/(authed)/manage_/purchase-orders/')({
   validateSearch: purchaseOrdersSearchSchema,
   // No loaderDeps: a filter/pagination navigation must not create a new route match, which would
   // re-trigger this loader and blank the outlet. The list itself is read client-side in
@@ -15,13 +15,13 @@ export const Route = createFileRoute("/(authed)/manage_/purchase-orders/")({
     Promise.all([
       context.queryClient.query({
         ...purchaseOrdersQueryOptions(
-          purchaseOrdersSearchSchema.parse(location.search)
+          purchaseOrdersSearchSchema.parse(location.search),
         ),
-        staleTime: "static",
+        staleTime: 'static',
       }),
       context.queryClient.query({
         ...supplierOptionsQueryOptions(),
-        staleTime: "static",
+        staleTime: 'static',
       }),
     ]),
   component: PurchaseOrdersPage,
@@ -30,4 +30,4 @@ export const Route = createFileRoute("/(authed)/manage_/purchase-orders/")({
   // LayoutPagePending's full-page header placeholder, which would stack
   // under the real one.
   pendingComponent: PagePending,
-})
+});

@@ -1,16 +1,16 @@
-import { CircleCheck, CircleX, Send } from "lucide-react"
+import { CircleCheck, CircleX, Send } from 'lucide-react';
 
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { Button } from "@/components/ui/button"
-import { ApprovePurchaseRequestDialog } from "@/features/purchase-requests/components/composites/ApprovePurchaseRequestDialog"
-import { RejectPurchaseRequestDialog } from "@/features/purchase-requests/components/composites/RejectPurchaseRequestDialog"
-import { SendPurchaseRequestDialog } from "@/features/purchase-requests/components/composites/SendPurchaseRequestDialog"
-import { PurchaseRequestStatus } from "@/lib/types/purchase-request.type"
-import type { PurchaseRequestDetail } from "@/lib/types/purchase-request.type"
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
+import { ApprovePurchaseRequestDialog } from '@/features/purchase-requests/components/composites/ApprovePurchaseRequestDialog';
+import { RejectPurchaseRequestDialog } from '@/features/purchase-requests/components/composites/RejectPurchaseRequestDialog';
+import { SendPurchaseRequestDialog } from '@/features/purchase-requests/components/composites/SendPurchaseRequestDialog';
+import type { PurchaseRequestDetail } from '@/lib/types/purchase-request.type';
+import { PurchaseRequestStatus } from '@/lib/types/purchase-request.type';
 
 type PurchaseRequestApprovalActionsProps = {
-  purchaseRequest: PurchaseRequestDetail
-}
+  purchaseRequest: PurchaseRequestDetail;
+};
 
 // The 3-button approval flow, mirroring OrderApprovalActions.tsx: DRAFT shows "Gửi duyệt" and
 // REJECTED "Gửi duyệt lại" (purchase-requests:update, same as any edit); PENDING_APPROVAL shows
@@ -25,8 +25,8 @@ export function PurchaseRequestApprovalActions({
   ) {
     const sendLabel =
       purchaseRequest.status === PurchaseRequestStatus.REJECTED
-        ? "Gửi duyệt lại"
-        : "Gửi duyệt"
+        ? 'Gửi duyệt lại'
+        : 'Gửi duyệt';
 
     return (
       <PermissionGate permission="purchase-requests:update">
@@ -40,7 +40,7 @@ export function PurchaseRequestApprovalActions({
           }
         />
       </PermissionGate>
-    )
+    );
   }
 
   if (purchaseRequest.status === PurchaseRequestStatus.PENDING_APPROVAL) {
@@ -71,8 +71,8 @@ export function PurchaseRequestApprovalActions({
           />
         </div>
       </PermissionGate>
-    )
+    );
   }
 
-  return null
+  return null;
 }

@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react"
-import type { ComponentProps } from "react"
+import type { ComponentProps } from 'react';
+import { useMemo, useState } from 'react';
 
 import {
   Combobox,
@@ -8,14 +8,14 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from "@/components/ui/combobox"
-import { Field, FieldError, FieldLabel } from "@/components/ui/field"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/combobox';
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
+import { cn } from '@/lib/utils';
 
 export type ComboboxOption = {
-  value: string
-  label: string
-}
+  value: string;
+  label: string;
+};
 
 // Presentational, controlled, domain-agnostic searchable combobox. It does NOT
 // fetch: the caller supplies `options` and `onSearchChange` reports what the
@@ -23,24 +23,24 @@ export type ComboboxOption = {
 // errors, isInvalid) mirrors DatePickerField so it drops into a TanStack Form
 // field via `form.Field`, while still working standalone (e.g. table filters).
 type ComboboxFieldProps = Pick<
-  ComponentProps<"input">,
-  "id" | "placeholder" | "disabled" | "className"
+  ComponentProps<'input'>,
+  'id' | 'placeholder' | 'disabled' | 'className'
 > & {
-  value: string | undefined
-  onValueChange: (value: string | undefined) => void
-  options: ComboboxOption[]
-  onSearchChange: (query: string) => void
-  isPending?: boolean
+  value: string | undefined;
+  onValueChange: (value: string | undefined) => void;
+  options: ComboboxOption[];
+  onSearchChange: (query: string) => void;
+  isPending?: boolean;
   // Seed the label for an already-selected `value` (update form / filter URL) so
   // the trigger shows a name before any option has been fetched.
-  initialOption?: ComboboxOption
-  emptyMessage?: string
-  label?: string
-  required?: boolean
-  onBlur?: () => void
-  isInvalid?: boolean
-  errors?: ComponentProps<typeof FieldError>["errors"]
-}
+  initialOption?: ComboboxOption;
+  emptyMessage?: string;
+  label?: string;
+  required?: boolean;
+  onBlur?: () => void;
+  isInvalid?: boolean;
+  errors?: ComponentProps<typeof FieldError>['errors'];
+};
 
 export function ComboboxField({
   value,
@@ -49,7 +49,7 @@ export function ComboboxField({
   onSearchChange,
   isPending,
   initialOption,
-  emptyMessage = "Không tìm thấy kết quả",
+  emptyMessage = 'Không tìm thấy kết quả',
   label,
   required,
   onBlur,
@@ -64,8 +64,8 @@ export function ComboboxField({
   // and updated on pick, so the selected option renders even when it's outside
   // the current result page.
   const [selectedOption, setSelectedOption] = useState<ComboboxOption | null>(
-    initialOption ?? null
-  )
+    initialOption ?? null,
+  );
 
   // Reconcile with an externally-changed `value` (e.g. the filter "Làm mới" button
   // clearing it) or a late-resolving `initialOption` (its query loads after this
@@ -73,19 +73,19 @@ export function ComboboxField({
   // "adjust state when a prop changes" pattern (avoids the extra synchronous
   // re-render an effect-based setState would cause). Picking from the list already
   // updates both together, so this only fires on outside changes.
-  const [prevValue, setPrevValue] = useState(value)
-  const [prevInitialOption, setPrevInitialOption] = useState(initialOption)
+  const [prevValue, setPrevValue] = useState(value);
+  const [prevInitialOption, setPrevInitialOption] = useState(initialOption);
   if (value !== prevValue || initialOption !== prevInitialOption) {
-    setPrevValue(value)
-    setPrevInitialOption(initialOption)
+    setPrevValue(value);
+    setPrevInitialOption(initialOption);
 
     if (!value) {
-      setSelectedOption(null)
+      setSelectedOption(null);
     } else if (
       selectedOption?.value !== value &&
       initialOption?.value === value
     ) {
-      setSelectedOption(initialOption)
+      setSelectedOption(initialOption);
     }
   }
 
@@ -94,11 +94,11 @@ export function ComboboxField({
       selectedOption &&
       !options.some((o) => o.value === selectedOption.value)
     ) {
-      return [selectedOption, ...options]
+      return [selectedOption, ...options];
     }
 
-    return options
-  }, [options, selectedOption])
+    return options;
+  }, [options, selectedOption]);
 
   return (
     <Field data-invalid={isInvalid}>
@@ -107,7 +107,7 @@ export function ComboboxField({
           htmlFor={id}
           className="text-xs font-medium text-foreground"
         >
-          {label}{" "}
+          {label}{' '}
           {required ? <span className="text-destructive">*</span> : null}
         </FieldLabel>
       ) : null}
@@ -115,8 +115,8 @@ export function ComboboxField({
         items={items}
         value={selectedOption}
         onValueChange={(next) => {
-          setSelectedOption(next)
-          onValueChange(next?.value)
+          setSelectedOption(next);
+          onValueChange(next?.value);
         }}
         onInputValueChange={(next) => onSearchChange(next)}
         isItemEqualToValue={(itemValue, current) =>
@@ -130,11 +130,11 @@ export function ComboboxField({
           aria-invalid={isInvalid}
           onBlur={onBlur}
           showClear={Boolean(selectedOption) && !disabled}
-          className={cn("w-full", className)}
+          className={cn('w-full', className)}
         />
         <ComboboxContent>
           <ComboboxEmpty>
-            {isPending ? "Đang tìm..." : emptyMessage}
+            {isPending ? 'Đang tìm...' : emptyMessage}
           </ComboboxEmpty>
           <ComboboxList>
             {items.map((option) => (
@@ -147,5 +147,5 @@ export function ComboboxField({
       </Combobox>
       {errors ? <FieldError errors={errors} /> : null}
     </Field>
-  )
+  );
 }

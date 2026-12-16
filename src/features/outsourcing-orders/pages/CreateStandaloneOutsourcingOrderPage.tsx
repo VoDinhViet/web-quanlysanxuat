@@ -1,5 +1,5 @@
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { StandaloneOutsourcingOrderForm } from "@/features/outsourcing-orders/components/sections/StandaloneOutsourcingOrderForm"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
+import { StandaloneOutsourcingOrderForm } from '@/features/outsourcing-orders/components/sections/StandaloneOutsourcingOrderForm';
 
 export function CreateStandaloneOutsourcingOrderPage() {
   return (
@@ -7,13 +7,13 @@ export function CreateStandaloneOutsourcingOrderPage() {
       <PageTitleBar
         title="Tạo phiếu gia công ngoài thủ công"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Gia công ngoài", href: "/manage/outsourcing-orders" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Gia công ngoài', href: '/manage/outsourcing-orders' },
           {
-            label: "Xuất đi gia công (OS-OUT)",
-            href: "/manage/outsourcing-orders",
+            label: 'Xuất đi gia công (OS-OUT)',
+            href: '/manage/outsourcing-orders',
           },
-          { label: "Tạo thủ công" },
+          { label: 'Tạo thủ công' },
         ]}
       />
 
@@ -21,5 +21,5 @@ export function CreateStandaloneOutsourcingOrderPage() {
         <StandaloneOutsourcingOrderForm />
       </div>
     </main>
-  )
+  );
 }

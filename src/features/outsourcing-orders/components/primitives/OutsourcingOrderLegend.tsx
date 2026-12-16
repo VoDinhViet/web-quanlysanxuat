@@ -1,12 +1,12 @@
-import { Info } from "lucide-react"
+import { Info } from 'lucide-react';
 
-import { outsourcingOrderStatusStyles } from "@/features/outsourcing-orders/components/primitives/OutsourcingOrderBadges"
+import { outsourcingOrderStatusStyles } from '@/features/outsourcing-orders/components/primitives/OutsourcingOrderBadges';
 import {
   OutsourcingOrderStatus,
   outsourcingOrderStatusDescriptions,
   outsourcingOrderStatusLabels,
-} from "@/lib/types/outsourcing-order.type"
-import { cn } from "@/lib/utils"
+} from '@/lib/types/outsourcing-order.type';
+import { cn } from '@/lib/utils';
 
 const statusValues = [
   OutsourcingOrderStatus.DRAFT,
@@ -18,7 +18,7 @@ const statusValues = [
   OutsourcingOrderStatus.WAITING_QC,
   OutsourcingOrderStatus.COMPLETED,
   OutsourcingOrderStatus.CANCELLED,
-]
+];
 
 export function OutsourcingOrderLegend() {
   return (
@@ -34,8 +34,8 @@ export function OutsourcingOrderLegend() {
             <dt className="flex items-center gap-1.5 text-xs font-medium text-foreground">
               <span
                 className={cn(
-                  "size-2 shrink-0 rounded-full",
-                  outsourcingOrderStatusStyles[status].dot
+                  'size-2 shrink-0 rounded-full',
+                  outsourcingOrderStatusStyles[status].dot,
                 )}
               />
               {outsourcingOrderStatusLabels[status]}
@@ -47,5 +47,5 @@ export function OutsourcingOrderLegend() {
         ))}
       </dl>
     </section>
-  )
+  );
 }

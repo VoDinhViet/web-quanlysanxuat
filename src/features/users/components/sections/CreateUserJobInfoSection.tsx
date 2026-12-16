@@ -1,23 +1,23 @@
-import { useEffect, useMemo } from "react"
-import { useField } from "@tanstack/react-form"
-import { useQuery } from "@tanstack/react-query"
+import { useField } from '@tanstack/react-form';
+import { useQuery } from '@tanstack/react-query';
+import { useEffect, useMemo } from 'react';
 
-import { Field, FieldError, FieldLabel } from "@/components/ui/field"
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { withForm } from "@/hooks/use-app-form"
-import { departmentOptionsQueryOptions } from "@/features/departments/api"
-import { positionOptionsQueryOptions } from "@/features/positions/api"
-import { createUserFormDefaultValues } from "@/features/users/schemas/create-user.schema"
-import { employeeStatusLabels } from "@/lib/types/user.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
+} from '@/components/ui/select';
+import { departmentOptionsQueryOptions } from '@/features/departments/api';
+import { positionOptionsQueryOptions } from '@/features/positions/api';
+import { createUserFormDefaultValues } from '@/features/users/schemas/create-user.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { employeeStatusLabels } from '@/lib/types/user.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-const employeeStatusOptions = buildOptionsFromLabels(employeeStatusLabels)
+const employeeStatusOptions = buildOptionsFromLabels(employeeStatusLabels);
 
 export const CreateUserJobInfoSection = withForm({
   defaultValues: createUserFormDefaultValues,
@@ -29,25 +29,25 @@ export const CreateUserJobInfoSection = withForm({
     // first render off cache — kept as a plain `useQuery` (not `useSuspenseQuery`) so the field
     // degrades gracefully with its own "Đang tải..." state instead of suspending the whole page
     // if that ever weren't true.
-    const departmentsQuery = useQuery(departmentOptionsQueryOptions())
-    const departments = departmentsQuery.data ?? []
+    const departmentsQuery = useQuery(departmentOptionsQueryOptions());
+    const departments = departmentsQuery.data ?? [];
 
-    const departmentId = useField({ form, name: "departmentId" }).state.value
-    const positionId = useField({ form, name: "positionId" }).state.value
+    const departmentId = useField({ form, name: 'departmentId' }).state.value;
+    const positionId = useField({ form, name: 'positionId' }).state.value;
     // Chức vụ phụ thuộc phòng ban (BE `ensurePositionInDepartment` bắt buộc cặp khớp nhau) nên
     // chỉ tải khi đã chọn phòng ban — không thể prefetch ở loader vì chưa biết phòng ban lúc mount.
     const positionsQuery = useQuery({
       ...positionOptionsQueryOptions(departmentId),
       enabled: !!departmentId,
-    })
+    });
     const positions = useMemo(
       () => positionsQuery.data ?? [],
-      [positionsQuery.data]
-    )
+      [positionsQuery.data],
+    );
     const positionOptions = positions.map((position) => ({
       value: position.id,
       label: position.name,
-    }))
+    }));
 
     // Đổi phòng ban thì chức vụ đang chọn không còn hợp lệ — xoá để không gửi lên cặp lệch
     // (BE ném `position.error.department_mismatch`).
@@ -57,9 +57,9 @@ export const CreateUserJobInfoSection = withForm({
         positions.length > 0 &&
         !positions.some((position) => position.id === positionId)
       ) {
-        form.setFieldValue("positionId", "")
+        form.setFieldValue('positionId', '');
       }
-    }, [positions, positionId, form])
+    }, [positions, positionId, form]);
 
     return (
       <div>
@@ -78,7 +78,7 @@ export const CreateUserJobInfoSection = withForm({
               {(field) => {
                 const isInvalid =
                   field.state.meta.isTouched &&
-                  field.state.meta.errors.length > 0
+                  field.state.meta.errors.length > 0;
 
                 return (
                   <Field data-invalid={isInvalid}>
@@ -94,9 +94,9 @@ export const CreateUserJobInfoSection = withForm({
                         label: department.name,
                       }))}
                       value={
-                        departmentsQuery.isPending ? "" : field.state.value
+                        departmentsQuery.isPending ? '' : field.state.value
                       }
-                      onValueChange={(value) => field.handleChange(value ?? "")}
+                      onValueChange={(value) => field.handleChange(value ?? '')}
                       disabled={disabled || departmentsQuery.isPending}
                     >
                       <SelectTrigger
@@ -108,8 +108,8 @@ export const CreateUserJobInfoSection = withForm({
                         <SelectValue
                           placeholder={
                             departmentsQuery.isPending
-                              ? "Đang tải..."
-                              : "Chọn phòng ban"
+                              ? 'Đang tải...'
+                              : 'Chọn phòng ban'
                           }
                         />
                       </SelectTrigger>
@@ -133,7 +133,7 @@ export const CreateUserJobInfoSection = withForm({
                     </Select>
                     <FieldError errors={field.state.meta.errors} />
                   </Field>
-                )
+                );
               }}
             </form.Field>
 
@@ -141,7 +141,7 @@ export const CreateUserJobInfoSection = withForm({
               {(field) => {
                 const isInvalid =
                   field.state.meta.isTouched &&
-                  field.state.meta.errors.length > 0
+                  field.state.meta.errors.length > 0;
 
                 return (
                   <Field data-invalid={isInvalid}>
@@ -159,8 +159,8 @@ export const CreateUserJobInfoSection = withForm({
                       // "Đang tải..." instead of Radix showing a blank trigger for a value
                       // that matches no item yet.
                       items={positionOptions}
-                      value={positionsQuery.isPending ? "" : field.state.value}
-                      onValueChange={(value) => field.handleChange(value ?? "")}
+                      value={positionsQuery.isPending ? '' : field.state.value}
+                      onValueChange={(value) => field.handleChange(value ?? '')}
                       disabled={
                         disabled || !departmentId || positionsQuery.isPending
                       }
@@ -177,10 +177,10 @@ export const CreateUserJobInfoSection = withForm({
                             // idle (no department chosen yet) — gate on `departmentId` too so
                             // "Chọn phòng ban trước" doesn't get overridden by "Đang tải...".
                             !departmentId
-                              ? "Chọn phòng ban trước"
+                              ? 'Chọn phòng ban trước'
                               : positionsQuery.isPending
-                                ? "Đang tải..."
-                                : "Chọn chức vụ"
+                                ? 'Đang tải...'
+                                : 'Chọn chức vụ'
                           }
                         />
                       </SelectTrigger>
@@ -204,7 +204,7 @@ export const CreateUserJobInfoSection = withForm({
                     </Select>
                     <FieldError errors={field.state.meta.errors} />
                   </Field>
-                )
+                );
               }}
             </form.Field>
 
@@ -241,6 +241,6 @@ export const CreateUserJobInfoSection = withForm({
           </div>
         </div>
       </div>
-    )
+    );
   },
-})
+});

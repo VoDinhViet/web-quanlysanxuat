@@ -1,7 +1,7 @@
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { Boxes } from "lucide-react"
-
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Boxes } from 'lucide-react';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
   Table,
   TableBody,
@@ -9,20 +9,19 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { useRoutePagination } from "@/hooks/use-route-pagination"
-import { inventoryProductsColumns } from "@/features/inventory-products/components/composites/InventoryProductsTableColumns"
-import { cn } from "@/lib/utils"
-import type { ProductInventoryItem } from "@/lib/types/inventory-product.type"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
+} from '@/components/ui/table';
+import { inventoryProductsColumns } from '@/features/inventory-products/components/composites/InventoryProductsTableColumns';
+import { useRoutePagination } from '@/hooks/use-route-pagination';
+import { appTableFeatures } from '@/lib/table-features';
+import type { ProductInventoryItem } from '@/lib/types/inventory-product.type';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
+import { cn } from '@/lib/utils';
 
 type InventoryProductsTableProps = {
-  rows: ProductInventoryItem[]
-  pagination: PaginationMeta
-  isPending: boolean
-}
+  rows: ProductInventoryItem[];
+  pagination: PaginationMeta;
+  isPending: boolean;
+};
 
 // Bảng tồn kho thành phẩm — tự dựng useReactTable/flexRender thay vì qua một khung DataTable dùng
 // chung, để mỗi trang danh sách tự do tiến hoá riêng.
@@ -35,15 +34,15 @@ export function InventoryProductsTable({
     data: rows,
     columns: inventoryProductsColumns,
     features: appTableFeatures,
-  })
+  });
 
-  const { onPageChange, onPageSizeChange } = useRoutePagination()
+  const { onPageChange, onPageSizeChange } = useRoutePagination();
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {rows.length === 0 ? (
@@ -65,7 +64,7 @@ export function InventoryProductsTable({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -84,7 +83,7 @@ export function InventoryProductsTable({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -104,5 +103,5 @@ export function InventoryProductsTable({
         className="pt-4"
       />
     </div>
-  )
+  );
 }

@@ -1,5 +1,5 @@
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { UpdateUserForm } from "@/features/users/components/sections/UpdateUserForm"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
+import { UpdateUserForm } from '@/features/users/components/sections/UpdateUserForm';
 
 export function UpdateUserPage() {
   return (
@@ -7,10 +7,10 @@ export function UpdateUserPage() {
       <PageTitleBar
         title="Chỉnh Sửa Nhân Sự"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Nhân sự", href: "/manage/users" },
-          { label: "Danh sách nhân sự", href: "/manage/users" },
-          { label: "Chỉnh Sửa Nhân Sự" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Nhân sự', href: '/manage/users' },
+          { label: 'Danh sách nhân sự', href: '/manage/users' },
+          { label: 'Chỉnh Sửa Nhân Sự' },
         ]}
       />
 
@@ -18,5 +18,5 @@ export function UpdateUserPage() {
         <UpdateUserForm />
       </div>
     </main>
-  )
+  );
 }

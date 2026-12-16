@@ -4,6 +4,8 @@
 // orders' "Người phụ trách"/"Nhân viên kinh doanh" pickers); the rest of this feature's reads
 // (usersQueryOptions, userQueryOptions, ...) are consumed only within this feature's own pages
 // and not exported here yet.
-export { userOptionsQueryOptions } from "@/features/users/api/options"
-export { useGetUserOptions } from "@/features/users/api/use-get-user-options"
-export { usersQueryOptions } from "@/features/users/api/options"
+export {
+  userOptionsQueryOptions,
+  usersQueryOptions,
+} from '@/features/users/api/options';
+export { useGetUserOptions } from '@/features/users/api/use-get-user-options';

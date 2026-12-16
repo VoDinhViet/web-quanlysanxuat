@@ -1,22 +1,22 @@
-import { format, parseISO } from "date-fns"
-import { ArrowLeft } from "lucide-react"
-import type { ReactNode } from "react"
+import { format, parseISO } from 'date-fns';
+import { ArrowLeft } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-import { LinkButton } from "@/components/ui/button"
-import { OutsourcingReceiptDetailActions } from "@/features/outsourcing-receipts/components/layouts/OutsourcingReceiptDetailActions"
-import { OutsourcingReceiptDocStatusBadge } from "@/features/outsourcing-receipts/components/primitives/OutsourcingReceiptBadges"
-import { vnZone } from "@/lib/time"
+import { LinkButton } from '@/components/ui/button';
+import { OutsourcingReceiptDetailActions } from '@/features/outsourcing-receipts/components/layouts/OutsourcingReceiptDetailActions';
+import { OutsourcingReceiptDocStatusBadge } from '@/features/outsourcing-receipts/components/primitives/OutsourcingReceiptBadges';
+import { vnZone } from '@/lib/time';
 import type {
   OutsourcingReceiptDetail,
   OutsourcingReceiptItem,
-} from "@/lib/types/outsourcing-receipt.type"
+} from '@/lib/types/outsourcing-receipt.type';
 
 type OutsourcingReceiptDetailHeaderProps = {
-  receipt: OutsourcingReceiptDetail
-  items: OutsourcingReceiptItem[]
-}
+  receipt: OutsourcingReceiptDetail;
+  items: OutsourcingReceiptItem[];
+};
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // Identity row + at-a-glance meta grid + header-level actions — same shell as
 // SupplierReturnDetailHeader.tsx. "Số dòng"/"Tổng SL nhận" thay cho "Vật tư nhận"/"SL nhận" cũ (1
@@ -28,7 +28,7 @@ export function OutsourcingReceiptDetailHeader({
   receipt,
   items,
 }: OutsourcingReceiptDetailHeaderProps) {
-  const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0)
+  const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <div className="flex flex-wrap items-start justify-between gap-4 px-4 py-4 sm:px-5 print:hidden">
@@ -61,7 +61,7 @@ export function OutsourcingReceiptDetailHeader({
             label="Ngày nhận"
             value={format(
               parseISO(receipt.receiptDate, { in: vnZone }),
-              "dd/MM/yyyy"
+              'dd/MM/yyyy',
             )}
           />
         </div>
@@ -69,13 +69,13 @@ export function OutsourcingReceiptDetailHeader({
 
       <OutsourcingReceiptDetailActions receipt={receipt} />
     </div>
-  )
+  );
 }
 
 type MetaFieldProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 function MetaField({ label, value }: MetaFieldProps) {
   return (
@@ -85,5 +85,5 @@ function MetaField({ label, value }: MetaFieldProps) {
       </p>
       <p className="truncate text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }

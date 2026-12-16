@@ -1,9 +1,9 @@
-import { isValid, parseISO } from "date-fns"
-import { z } from "zod"
+import { isValid, parseISO } from 'date-fns';
+import { z } from 'zod';
 
-import { vnZone } from "@/lib/time"
-import { InventoryRequisitionType } from "@/lib/types/inventory-requisition.type"
-import { emptyToNull, emptyToUndefined } from "@/lib/zod-transforms"
+import { vnZone } from '@/lib/time';
+import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
+import { emptyToNull, emptyToUndefined } from '@/lib/zod-transforms';
 
 // Snapshot dòng picker giữ trong form. Không chỉ để hiển thị: 2 `.refine` bên dưới đọc chính nó
 // để chặn E231/E232 ngay trên client thay vì round-trip lên server. Gom một key thay vì rải phẳng
@@ -21,39 +21,39 @@ const requisitionLineSnapshotSchema = z.object({
   reservedQuantity: z.number(),
   issuableQuantity: z.number(),
   availableQuantity: z.number(),
-})
+});
 
 // = CreateInventoryRequisitionItemReqDto + `line` (snapshot UI-only, strip ở server function).
 export const inventoryRequisitionItemFormSchema = z
   .object({
     itemId: z.uuid(),
     quantity: z
-      .number("Vui lòng nhập SL lãnh")
-      .positive("SL lãnh phải lớn hơn 0")
+      .number('Vui lòng nhập SL lãnh')
+      .positive('SL lãnh phải lớn hơn 0')
       .optional()
-      .pipe(z.number("Vui lòng nhập SL lãnh")),
+      .pipe(z.number('Vui lòng nhập SL lãnh')),
     note: z
       .string()
       .trim()
-      .max(500, "Ghi chú tối đa 500 ký tự")
+      .max(500, 'Ghi chú tối đa 500 ký tự')
       .transform(emptyToNull),
     line: requisitionLineSnapshotSchema,
   })
   .refine((item) => item.quantity <= item.line.issuableQuantity, {
-    message: "SL lãnh vượt SL có thể lãnh", // backend E231
-    path: ["quantity"],
+    message: 'SL lãnh vượt SL có thể lãnh', // backend E231
+    path: ['quantity'],
   })
   .refine(
     (item) =>
       item.line.bomQuantity === null ||
       item.quantity <=
         Math.max(0, item.line.bomQuantity - (item.line.issuedQuantity ?? 0)),
-    { message: "SL lãnh vượt SL BOM còn lại", path: ["quantity"] } // backend E232
-  )
+    { message: 'SL lãnh vượt SL BOM còn lại', path: ['quantity'] }, // backend E232
+  );
 
 export type InventoryRequisitionItemFormValue = z.input<
   typeof inventoryRequisitionItemFormSchema
->
+>;
 
 // Wire contract for POST /api/inventory-requisitions — also the client-side onSubmit validator
 // for CreateInventoryRequisitionForm. Field không bắt buộc dùng `emptyToUndefined` (POST —
@@ -64,13 +64,13 @@ export const createInventoryRequisitionSchema = z
     requisitionDate: z
       .string()
       .trim()
-      .min(1, "Vui lòng chọn ngày giờ lãnh")
+      .min(1, 'Vui lòng chọn ngày giờ lãnh')
       .refine(
         (value) => isValid(parseISO(value, { in: vnZone })),
-        "Ngày giờ lãnh không hợp lệ"
+        'Ngày giờ lãnh không hợp lệ',
       )
       .transform((value) =>
-        new Date(parseISO(value, { in: vnZone })).toISOString()
+        new Date(parseISO(value, { in: vnZone })).toISOString(),
       ),
     type: z.enum(InventoryRequisitionType),
     departmentId: z.string().trim().transform(emptyToUndefined),
@@ -79,49 +79,49 @@ export const createInventoryRequisitionSchema = z
     reason: z
       .string()
       .trim()
-      .max(500, "Lý do tối đa 500 ký tự")
+      .max(500, 'Lý do tối đa 500 ký tự')
       .transform(emptyToUndefined),
     note: z
       .string()
       .trim()
-      .max(1000, "Ghi chú tối đa 1000 ký tự")
+      .max(1000, 'Ghi chú tối đa 1000 ký tự')
       .transform(emptyToNull),
     items: z
       .array(inventoryRequisitionItemFormSchema)
-      .min(1, "Phiếu cần ít nhất một dòng vật tư"),
+      .min(1, 'Phiếu cần ít nhất một dòng vật tư'),
   })
   .refine(
     (value) =>
       value.type !== InventoryRequisitionType.PRODUCTION ||
       Boolean(value.productionJobId),
     {
-      message: "Vui lòng chọn Job cần lãnh vật tư", // backend E233
-      path: ["productionJobId"],
-    }
-  )
+      message: 'Vui lòng chọn Job cần lãnh vật tư', // backend E233
+      path: ['productionJobId'],
+    },
+  );
 
 export type CreateInventoryRequisitionSchema = z.input<
   typeof createInventoryRequisitionSchema
->
+>;
 
 export const createInventoryRequisitionFormDefaultValues: CreateInventoryRequisitionSchema =
   {
-    requisitionDate: "",
+    requisitionDate: '',
     type: InventoryRequisitionType.PRODUCTION,
-    departmentId: "",
-    productionOrderId: "",
-    productionJobId: "",
-    reason: "",
-    note: "",
+    departmentId: '',
+    productionOrderId: '',
+    productionJobId: '',
+    reason: '',
+    note: '',
     items: [],
-  }
+  };
 
 export type RequisitionLineLike = {
-  bomQuantity: number | null
-  issuedQuantity: number | null
-  issuableQuantity: number
-  suggestedQuantity?: number | null
-}
+  bomQuantity: number | null;
+  issuedQuantity: number | null;
+  issuableQuantity: number;
+  suggestedQuantity?: number | null;
+};
 
 /**
  * Tính SL lãnh mặc định cho dòng vật tư khi chọn vào phiếu:
@@ -129,24 +129,24 @@ export type RequisitionLineLike = {
  * - Nếu lãnh thủ công / khác: bằng SL có thể lãnh trong kho (issuableQuantity).
  */
 export function resolveDefaultRequisitionQuantity(
-  line: RequisitionLineLike
+  line: RequisitionLineLike,
 ): number | undefined {
   const bomRemaining =
     line.bomQuantity !== null
       ? Math.max(0, line.bomQuantity - (line.issuedQuantity ?? 0))
-      : null
+      : null;
 
   const maxIssuable =
     bomRemaining !== null
       ? Math.min(bomRemaining, line.issuableQuantity)
-      : line.issuableQuantity
+      : line.issuableQuantity;
 
   const candidate =
     line.suggestedQuantity !== undefined &&
     line.suggestedQuantity !== null &&
     line.suggestedQuantity > 0
       ? line.suggestedQuantity
-      : maxIssuable
+      : maxIssuable;
 
-  return candidate > 0 ? candidate : undefined
+  return candidate > 0 ? candidate : undefined;
 }

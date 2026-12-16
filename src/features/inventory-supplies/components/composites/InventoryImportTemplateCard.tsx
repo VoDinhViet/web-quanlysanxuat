@@ -1,20 +1,20 @@
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation } from "@tanstack/react-query"
-import { toast } from "sonner"
-import { Download, FileSpreadsheet, Loader2 } from "lucide-react"
+import { useMutation } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Download, FileSpreadsheet, Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
-import { downloadInventoryImportTemplate } from "@/features/inventory-supplies/api/server-functions/download-inventory-import-template.api"
-import { downloadBase64File, XLSX_MIME_TYPE } from "@/lib/download-file"
+import { Button } from '@/components/ui/button';
+import { downloadInventoryImportTemplate } from '@/features/inventory-supplies/api/server-functions/download-inventory-import-template.api';
+import { downloadBase64File, XLSX_MIME_TYPE } from '@/lib/download-file';
 
 export function InventoryImportTemplateCard() {
-  const templateFn = useServerFn(downloadInventoryImportTemplate)
+  const templateFn = useServerFn(downloadInventoryImportTemplate);
   const { mutate: downloadTemplate, isPending } = useMutation({
     mutationFn: () => templateFn(),
     onSuccess: ({ base64, filename }) =>
       downloadBase64File(base64, filename, XLSX_MIME_TYPE),
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   return (
     <div className="flex items-center gap-3 rounded-lg border border-border bg-muted/30 p-3">
@@ -44,5 +44,5 @@ export function InventoryImportTemplateCard() {
         Tải về
       </Button>
     </div>
-  )
+  );
 }

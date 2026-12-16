@@ -1,23 +1,22 @@
-import { createServerFn } from "@tanstack/react-start"
-import axios from "axios"
-import { z } from "zod"
+import { createServerFn } from '@tanstack/react-start';
+import axios from 'axios';
+import { z } from 'zod';
+import type { ApiErrorResponse } from '@/lib/http';
+import { http, logHttpError } from '@/lib/http';
+import type { PaginatedResponse } from '@/lib/types/pagination.type';
+import type { ProductLedgerEntry } from '@/lib/types/product-ledger.type';
+import { optional } from '@/lib/zod-transforms';
 
-import { http, logHttpError } from "@/lib/http"
-import type { ApiErrorResponse } from "@/lib/http"
-import type { ProductLedgerEntry } from "@/lib/types/product-ledger.type"
-import type { PaginatedResponse } from "@/lib/types/pagination.type"
-import { optional } from "@/lib/zod-transforms"
-
-const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
+const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveGetProductLedgerErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE
+    return GENERIC_ERROR_MESSAGE;
   }
 
   switch (error.response?.data.errorCode) {
     default:
-      return GENERIC_ERROR_MESSAGE
+      return GENERIC_ERROR_MESSAGE;
   }
 }
 
@@ -30,22 +29,22 @@ const getProductLedgerSchema = z.object({
   limit: z.number().int().min(1).optional(),
   startDate: optional(z.string().trim()),
   endDate: optional(z.string().trim()),
-})
+});
 
-export const getProductLedger = createServerFn({ method: "GET" })
+export const getProductLedger = createServerFn({ method: 'GET' })
   .validator(getProductLedgerSchema)
   .handler(async ({ data }): Promise<PaginatedResponse<ProductLedgerEntry>> => {
-    const { itemId, ...params } = data
+    const { itemId, ...params } = data;
     try {
       const response = await http.get<PaginatedResponse<ProductLedgerEntry>>(
         `/api/inventory-products/${itemId}/ledger`,
-        { params }
-      )
+        { params },
+      );
 
-      return response.data
+      return response.data;
     } catch (error) {
-      logHttpError(error, "getProductLedger")
+      logHttpError(error, 'getProductLedger');
 
-      throw new Error(resolveGetProductLedgerErrorMessage(error))
+      throw new Error(resolveGetProductLedgerErrorMessage(error));
     }
-  })
+  });

@@ -1,12 +1,12 @@
-import { Gallery } from "@solar-icons/react"
+import { Gallery } from '@solar-icons/react';
 
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import type { ImageFile } from "@/lib/file-url"
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import type { ImageFile } from '@/lib/file-url';
 
 type ItemImageCellProps = {
-  image: ImageFile | null | undefined
-  name: string
-}
+  image: ImageFile | null | undefined;
+  name: string;
+};
 
 // Ô ảnh vật tư/thành phẩm trong bảng: khung 40px, bấm vào để phóng to; không có ảnh thì hiện icon.
 export function ItemImageCell({ image, name }: ItemImageCellProps) {
@@ -18,5 +18,5 @@ export function ItemImageCell({ image, name }: ItemImageCellProps) {
         <Gallery className="size-4 text-muted-foreground/50" />
       )}
     </div>
-  )
+  );
 }

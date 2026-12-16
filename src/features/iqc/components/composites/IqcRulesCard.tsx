@@ -1,13 +1,13 @@
-import { DangerTriangle } from "@solar-icons/react"
+import { DangerTriangle } from '@solar-icons/react';
 
-import { IqcDetailSectionCard } from "@/features/iqc/components/layouts/IqcDetailSectionCard"
+import { IqcDetailSectionCard } from '@/features/iqc/components/layouts/IqcDetailSectionCard';
 
 const rules = [
-  "Kết quả PASS thì không được chọn phương án xử lý — chọn lại PASS sẽ xoá mọi lựa chọn xử lý đã nhập trước đó.",
-  "Chọn Phân loại thì SL OK + SL NG phải bằng đúng Tổng SL của phiếu.",
-  "Chọn Phân loại/Trả NCC và lưu sẽ tự sinh phiếu trả NCC (nháp) — sau đó không sửa lại được kết quả IQC nữa.",
-  "Phiếu nhập kho chỉ được nhập kho (post) sau khi mọi phiếu IQC liên quan đã Hoàn thành.",
-]
+  'Kết quả PASS thì không được chọn phương án xử lý — chọn lại PASS sẽ xoá mọi lựa chọn xử lý đã nhập trước đó.',
+  'Chọn Phân loại thì SL OK + SL NG phải bằng đúng Tổng SL của phiếu.',
+  'Chọn Phân loại/Trả NCC và lưu sẽ tự sinh phiếu trả NCC (nháp) — sau đó không sửa lại được kết quả IQC nữa.',
+  'Phiếu nhập kho chỉ được nhập kho (post) sau khi mọi phiếu IQC liên quan đã Hoàn thành.',
+];
 
 // QUY TẮC QUAN TRỌNG — tĩnh, không đọc dữ liệu.
 export function IqcRulesCard() {
@@ -28,5 +28,5 @@ export function IqcRulesCard() {
         ))}
       </ul>
     </IqcDetailSectionCard>
-  )
+  );
 }

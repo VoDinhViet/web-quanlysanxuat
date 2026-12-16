@@ -1,29 +1,28 @@
-import { revalidateLogic } from "@tanstack/react-form"
-import { TriangleAlert } from "lucide-react"
-
-import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Button } from "@/components/ui/button"
+import { revalidateLogic } from '@tanstack/react-form';
+import { TriangleAlert } from 'lucide-react';
+import { JobOperationReportEvidenceField } from '@/components/shared/composites/JobOperationReportEvidenceField';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
 import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { JobOperationReportEvidenceField } from "@/components/shared/composites/JobOperationReportEvidenceField"
-import { useCreateJobOperationReport } from "@/features/production-jobs/api"
-import { createJobOperationReportSchema } from "@/lib/create-job-operation-report.schema"
-import { useAppForm } from "@/hooks/use-app-form"
-import type { JobOperationReportRow } from "@/lib/types/production-job.type"
-import type { FileFieldValue } from "@/lib/file-field.schema"
+} from '@/components/ui/dialog';
+import { useCreateJobOperationReport } from '@/features/production-jobs/api';
+import { useAppForm } from '@/hooks/use-app-form';
+import { createJobOperationReportSchema } from '@/lib/create-job-operation-report.schema';
+import type { FileFieldValue } from '@/lib/file-field.schema';
+import type { JobOperationReportRow } from '@/lib/types/production-job.type';
 
 type JobOperationReportFormProps = {
-  row: JobOperationReportRow
+  row: JobOperationReportRow;
   // null = có thể báo cáo; ngược lại là lý do bị khoá, hiện thay cho khối input thay vì để người
   // dùng bấm rồi mới báo lỗi từ BE.
-  disabledReason: string | null
-  onClose: () => void
-}
+  disabledReason: string | null;
+  onClose: () => void;
+};
 
 // Nội dung dialog "Nhập báo cáo hoàn thành" — dùng chung bởi 2 màn (qua
 // JobOperationReportDialog.tsx bọc ngoài): bảng "DANH SÁCH COMPONENT" của "Thực hiện sản xuất"
@@ -35,22 +34,23 @@ export function JobOperationReportForm({
   disabledReason,
   onClose,
 }: JobOperationReportFormProps) {
-  const { bomItem, operation } = row
-  const { mutateAsync: createReport, isPending } = useCreateJobOperationReport()
+  const { bomItem, operation } = row;
+  const { mutateAsync: createReport, isPending } =
+    useCreateJobOperationReport();
 
   // SL hoàn thành còn lại tối đa được phép báo cáo để đạt đủ chỉ tiêu kế hoạch.
   // SL không đạt (NG) không bị giới hạn bởi kế hoạch (E256), cho phép nhập bù tới khi đạt đủ.
   const remainingPlanned = Math.max(
     0,
-    operation.plannedQuantity - operation.completedQuantity
-  )
+    operation.plannedQuantity - operation.completedQuantity,
+  );
 
   const form = useAppForm({
     defaultValues: {
       jobOperationId: operation.id,
       completedQuantityDelta: 0,
       rejectedQuantityDelta: 0,
-      note: "",
+      note: '',
       images: [] as FileFieldValue[],
     },
     validationLogic: revalidateLogic(),
@@ -59,25 +59,25 @@ export function JobOperationReportForm({
         .refine((value) => value.completedQuantityDelta <= remainingPlanned, {
           error:
             remainingPlanned === 0
-              ? `Công đoạn đã đạt đủ kế hoạch (${operation.plannedQuantity.toLocaleString("vi-VN")} pcs), không thể nhập thêm SL hoàn thành.`
-              : `SL hoàn thành lần này không được vượt quá ${remainingPlanned.toLocaleString("vi-VN")} pcs còn lại (kế hoạch: ${operation.plannedQuantity.toLocaleString("vi-VN")} pcs).`,
-          path: ["completedQuantityDelta"],
+              ? `Công đoạn đã đạt đủ kế hoạch (${operation.plannedQuantity.toLocaleString('vi-VN')} pcs), không thể nhập thêm SL hoàn thành.`
+              : `SL hoàn thành lần này không được vượt quá ${remainingPlanned.toLocaleString('vi-VN')} pcs còn lại (kế hoạch: ${operation.plannedQuantity.toLocaleString('vi-VN')} pcs).`,
+          path: ['completedQuantityDelta'],
         })
         .refine(
           (value) =>
             value.completedQuantityDelta > 0 || value.rejectedQuantityDelta > 0,
           {
-            error: "Vui lòng nhập SL đạt hoặc SL không đạt lớn hơn 0.",
-            path: ["completedQuantityDelta"],
-          }
+            error: 'Vui lòng nhập SL đạt hoặc SL không đạt lớn hơn 0.',
+            path: ['completedQuantityDelta'],
+          },
         ),
     },
     onSubmit: ({ value }) =>
       createReport(
         { ...value, note: value.note.trim() || undefined },
-        { onSuccess: onClose }
+        { onSuccess: onClose },
       ).catch(() => undefined),
-  })
+  });
 
   return (
     <>
@@ -86,7 +86,7 @@ export function JobOperationReportForm({
         <DialogDescription className="text-xs">
           <span className="font-mono">{bomItem.code}</span>
           <span className="mx-1.5">·</span>
-          Công đoạn:{" "}
+          Công đoạn:{' '}
           <span className="font-medium text-foreground">{operation.name}</span>
         </DialogDescription>
       </DialogHeader>
@@ -112,10 +112,10 @@ export function JobOperationReportForm({
         ) : (
           <form
             onSubmit={(event) => {
-              event.preventDefault()
-              event.stopPropagation()
-              if (form.state.isSubmitting) return
-              void form.handleSubmit()
+              event.preventDefault();
+              event.stopPropagation();
+              if (form.state.isSubmitting) return;
+              void form.handleSubmit();
             }}
             noValidate
             className="space-y-4"
@@ -127,8 +127,8 @@ export function JobOperationReportForm({
                     label="✓ SL đạt"
                     description={
                       remainingPlanned > 0
-                        ? `Còn lại: ${remainingPlanned.toLocaleString("vi-VN")} / ${operation.plannedQuantity.toLocaleString("vi-VN")} pcs`
-                        : `Đã đủ kế hoạch: ${operation.plannedQuantity.toLocaleString("vi-VN")} pcs`
+                        ? `Còn lại: ${remainingPlanned.toLocaleString('vi-VN')} / ${operation.plannedQuantity.toLocaleString('vi-VN')} pcs`
+                        : `Đã đủ kế hoạch: ${operation.plannedQuantity.toLocaleString('vi-VN')} pcs`
                     }
                     placeholder="0"
                     disabled={isPending}
@@ -179,12 +179,12 @@ export function JobOperationReportForm({
                 Hủy
               </Button>
               <Button type="submit" disabled={isPending}>
-                {isPending ? "Đang lưu..." : "Lưu báo cáo"}
+                {isPending ? 'Đang lưu...' : 'Lưu báo cáo'}
               </Button>
             </DialogFooter>
           </form>
         )}
       </PermissionGate>
     </>
-  )
+  );
 }

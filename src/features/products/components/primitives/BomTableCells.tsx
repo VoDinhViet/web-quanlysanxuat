@@ -1,14 +1,16 @@
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { Gallery } from "@solar-icons/react"
-
-import { bomItemTypeLabels } from "@/lib/types/bom-item.type"
-import { formatOperationSequence } from "@/lib/types/operation.type"
-import type { BomTree, TreeGuideType } from "@/features/products/utils/bom-tree"
+import { Gallery } from '@solar-icons/react';
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import type {
+  BomTree,
+  TreeGuideType,
+} from '@/features/products/utils/bom-tree';
+import { bomItemTypeLabels } from '@/lib/types/bom-item.type';
+import { formatOperationSequence } from '@/lib/types/operation.type';
 
 // Thước kẻ phân nhánh cây BOM (h-14 khớp đúng chiều cao hàng bảng, nối liền mạch giữa các dòng)
 export function TreeGuideLine({ type }: { type: TreeGuideType }) {
-  if (type === "blank") {
-    return <div className="w-5 shrink-0" aria-hidden="true" />
+  if (type === 'blank') {
+    return <div className="w-5 shrink-0" aria-hidden="true" />;
   }
 
   return (
@@ -19,16 +21,16 @@ export function TreeGuideLine({ type }: { type: TreeGuideType }) {
       stroke="currentColor"
       aria-hidden="true"
     >
-      {type === "vertical" && (
+      {type === 'vertical' && (
         <line x1="10" y1="0" x2="10" y2="56" strokeWidth="1.5" />
       )}
-      {type === "tee" && (
+      {type === 'tee' && (
         <>
           <line x1="10" y1="0" x2="10" y2="56" strokeWidth="1.5" />
           <path d="M10 28h10" strokeWidth="1.5" strokeLinecap="round" />
         </>
       )}
-      {type === "corner" && (
+      {type === 'corner' && (
         <path
           d="M10 0v20a8 8 0 0 0 8 8h2"
           strokeWidth="1.5"
@@ -36,7 +38,7 @@ export function TreeGuideLine({ type }: { type: TreeGuideType }) {
         />
       )}
     </svg>
-  )
+  );
 }
 
 // Cấp badge cho cột CẤP: 0 xanh lá, 1 xanh dương, 2+ hổ phách.
@@ -46,21 +48,21 @@ export function BomLevelBadge({ level }: { level: number }) {
       <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-400">
         <span className="size-2 rounded-full bg-emerald-500" />0
       </span>
-    )
+    );
   }
   if (level === 1) {
     return (
       <span className="inline-flex items-center gap-1.5 font-medium text-blue-700 dark:text-blue-400">
         <span className="size-2 rounded-full bg-blue-500" />1
       </span>
-    )
+    );
   }
   return (
     <span className="inline-flex items-center gap-1.5 font-medium text-amber-700 dark:text-amber-400">
       <span className="size-2 rounded-full bg-amber-500" />
       {level}
     </span>
-  )
+  );
 }
 
 // Ảnh + mã/tên — có thước kẻ phân nhánh cây hiển thị quan hệ cha-con trực quan, các chi tiết giữ đơn giản
@@ -97,12 +99,12 @@ export function BomCodeCell({ row }: { row: BomTree }) {
         </span>
       )}
     </div>
-  )
+  );
 }
 
 // Xem nhanh chuỗi công đoạn ngay trong bảng cây
 export function BomOperationsCell({ row }: { row: BomTree }) {
-  const sequence = formatOperationSequence(row.operations)
+  const sequence = formatOperationSequence(row.operations);
 
   return (
     <span
@@ -111,5 +113,5 @@ export function BomOperationsCell({ row }: { row: BomTree }) {
     >
       {sequence}
     </span>
-  )
+  );
 }

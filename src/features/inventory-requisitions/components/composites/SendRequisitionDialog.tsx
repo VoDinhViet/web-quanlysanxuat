@@ -1,56 +1,56 @@
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
-import { Send } from "lucide-react"
-import type { ReactElement } from "react"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Send } from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
 import {
   AlertDialog,
-  AlertDialogContent,
   AlertDialogAction,
   AlertDialogCancel,
+  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { sendInventoryRequisition } from "@/features/inventory-requisitions/api/server-functions/send-inventory-requisition.api"
-import type { InventoryRequisitionDetail } from "@/lib/types/inventory-requisition.type"
+} from '@/components/ui/alert-dialog';
+import { sendInventoryRequisition } from '@/features/inventory-requisitions/api/server-functions/send-inventory-requisition.api';
+import type { InventoryRequisitionDetail } from '@/lib/types/inventory-requisition.type';
 
 type SendRequisitionDialogProps = {
-  detail: InventoryRequisitionDetail
-  trigger: ReactElement
-}
+  detail: InventoryRequisitionDetail;
+  trigger: ReactElement;
+};
 
 // DRAFT/REJECTED → PENDING_APPROVAL — cùng khuôn SendQuotationDialog.tsx.
 export function SendRequisitionDialog({
   detail,
   trigger,
 }: SendRequisitionDialogProps) {
-  const [open, setOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const sendInventoryRequisitionFn = useServerFn(sendInventoryRequisition)
+  const [open, setOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const sendInventoryRequisitionFn = useServerFn(sendInventoryRequisition);
 
   const mutation = useMutation({
     mutationFn: () =>
       sendInventoryRequisitionFn({ data: { requisitionId: detail.id } }),
     onSuccess: async () => {
-      setOpen(false)
+      setOpen(false);
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["inventory-requisitions"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
-      ])
+        queryClient.invalidateQueries({ queryKey: ['inventory-requisitions'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
+      ]);
     },
-  })
+  });
 
   return (
     <AlertDialog
       open={open}
       onOpenChange={(next) => {
-        setOpen(next)
-        if (next) mutation.reset()
+        setOpen(next);
+        if (next) mutation.reset();
       }}
     >
       <AlertDialogTrigger render={trigger} />
@@ -77,10 +77,10 @@ export function SendRequisitionDialog({
             disabled={mutation.isPending}
             onClick={() => mutation.mutate()}
           >
-            {mutation.isPending ? "Đang xử lý..." : "Gửi duyệt"}
+            {mutation.isPending ? 'Đang xử lý...' : 'Gửi duyệt'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

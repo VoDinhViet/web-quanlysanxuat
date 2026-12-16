@@ -1,6 +1,4 @@
-import { format, parseISO } from "date-fns"
-import { useState } from "react"
-import { Link } from "@tanstack/react-router"
+import type { IconProps } from '@solar-icons/react';
 import {
   Buildings2,
   CalendarAdd,
@@ -16,26 +14,27 @@ import {
   RecordCircle,
   Ruler,
   User,
-} from "@solar-icons/react"
-import prettyBytes from "pretty-bytes"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType, ReactNode } from "react"
-
-import { ExternalLink } from "lucide-react"
+} from '@solar-icons/react';
+import { Link } from '@tanstack/react-router';
+import { format, parseISO } from 'date-fns';
+import { ExternalLink } from 'lucide-react';
+import prettyBytes from 'pretty-bytes';
+import type { ComponentType, ReactNode } from 'react';
+import { useState } from 'react';
 
 import {
   ProductStatusBadge,
   ProductTypeBadge,
-} from "@/features/products/components/primitives/ProductBadges"
-import { getDocumentTypeInfo } from "@/lib/document-type"
-import { resolveFileUrl, resolveThumbnailUrl } from "@/lib/file-url"
-import { vnZone } from "@/lib/time"
-import type { Item, ItemFile } from "@/lib/types/item.type"
-import type { FileResource } from "@/lib/types/file.type"
+} from '@/features/products/components/primitives/ProductBadges';
+import { getDocumentTypeInfo } from '@/lib/document-type';
+import { resolveFileUrl, resolveThumbnailUrl } from '@/lib/file-url';
+import { vnZone } from '@/lib/time';
+import type { FileResource } from '@/lib/types/file.type';
+import type { Item, ItemFile } from '@/lib/types/item.type';
 
 type ProductDetailSidebarProps = {
-  product: Item
-}
+  product: Item;
+};
 
 // Keeps the product's key facts, image and documents in view while the user
 // works in the supplies tab, where the info form isn't rendered. The BOM
@@ -50,7 +49,7 @@ export function ProductDetailSidebar({ product }: ProductDetailSidebarProps) {
           <SummaryRow
             icon={Buildings2}
             label="Khách hàng"
-            value={product.customer?.name ?? "—"}
+            value={product.customer?.name ?? '—'}
           />
           <SummaryRow
             icon={Ruler}
@@ -65,7 +64,7 @@ export function ProductDetailSidebar({ product }: ProductDetailSidebarProps) {
                 <Link
                   to="/manage/products/$productId"
                   params={{ productId: product.clonedFrom.id }}
-                  search={{ tab: "info" }}
+                  search={{ tab: 'info' }}
                   className="font-mono text-primary hover:underline"
                 >
                   {product.clonedFrom.code} · {product.clonedFrom.revision}
@@ -86,14 +85,14 @@ export function ProductDetailSidebar({ product }: ProductDetailSidebarProps) {
           <SummaryRow
             icon={User}
             label="Người tạo"
-            value={product.creator?.fullName ?? "—"}
+            value={product.creator?.fullName ?? '—'}
           />
           <SummaryRow
             icon={CalendarAdd}
             label="Ngày tạo"
             value={format(
               parseISO(product.createdAt, { in: vnZone }),
-              "dd/MM/yyyy"
+              'dd/MM/yyyy',
             )}
           />
           <SummaryRow
@@ -101,7 +100,7 @@ export function ProductDetailSidebar({ product }: ProductDetailSidebarProps) {
             label="Ngày cập nhật"
             value={format(
               parseISO(product.updatedAt, { in: vnZone }),
-              "dd/MM/yyyy"
+              'dd/MM/yyyy',
             )}
           />
         </dl>
@@ -114,7 +113,7 @@ export function ProductDetailSidebar({ product }: ProductDetailSidebarProps) {
             Ghi chú
           </p>
           <p className="mt-1.5 text-xs font-medium break-words text-foreground">
-            {product.note || "Chưa có ghi chú"}
+            {product.note || 'Chưa có ghi chú'}
           </p>
         </div>
       </SidebarSection>
@@ -133,16 +132,16 @@ export function ProductDetailSidebar({ product }: ProductDetailSidebarProps) {
         <ProductDocumentsList files={product.files} />
       </SidebarSection>
     </>
-  )
+  );
 }
 
 type SidebarSectionProps = {
-  title: string
-  icon: ComponentType<IconProps>
-  children: ReactNode
+  title: string;
+  icon: ComponentType<IconProps>;
+  children: ReactNode;
   // The summary list draws its own row padding; other sections need the box.
-  padded?: boolean
-}
+  padded?: boolean;
+};
 
 function SidebarSection({
   title,
@@ -158,17 +157,17 @@ function SidebarSection({
         <IconComponent className="size-4 text-muted-foreground" />
         {title}
       </h2>
-      <div className={padded ? "p-4" : "py-1"}>{children}</div>
+      <div className={padded ? 'p-4' : 'py-1'}>{children}</div>
     </div>
-  )
+  );
 }
 
 type SummaryRowProps = {
-  icon: ComponentType<IconProps>
-  label: string
-  value: ReactNode
-  mono?: boolean
-}
+  icon: ComponentType<IconProps>;
+  label: string;
+  value: ReactNode;
+  mono?: boolean;
+};
 
 function SummaryRow({
   icon: IconComponent,
@@ -185,19 +184,19 @@ function SummaryRow({
       <dd
         className={
           mono
-            ? "font-mono text-xs font-medium break-words text-foreground"
-            : "text-xs font-medium break-words text-foreground"
+            ? 'font-mono text-xs font-medium break-words text-foreground'
+            : 'text-xs font-medium break-words text-foreground'
         }
       >
         {value}
       </dd>
     </div>
-  )
+  );
 }
 
 type ProductDocumentsListProps = {
-  files: ItemFile[]
-}
+  files: ItemFile[];
+};
 
 // Chỉ-đọc — sửa/xoá tài liệu ở tab "Thông tin sản phẩm" (UploadProductDocuments). Không bọc card
 // riêng, ngồi thẳng trong `SidebarSection` như mọi khối khác của sidebar.
@@ -210,7 +209,7 @@ function ProductDocumentsList({ files }: ProductDocumentsListProps) {
           Chưa có tài liệu đính kèm
         </p>
       </div>
-    )
+    );
   }
 
   return (
@@ -218,9 +217,9 @@ function ProductDocumentsList({ files }: ProductDocumentsListProps) {
       {files.map((itemFile) => {
         const docInfo = getDocumentTypeInfo(
           itemFile.file.mimetype,
-          itemFile.file.originalName
-        )
-        const DocIcon = docInfo.icon
+          itemFile.file.originalName,
+        );
+        const DocIcon = docInfo.icon;
 
         return (
           <li key={itemFile.id}>
@@ -250,27 +249,27 @@ function ProductDocumentsList({ files }: ProductDocumentsListProps) {
               <ExternalLink className="size-3.5 shrink-0 text-muted-foreground/60 transition-colors group-hover:text-foreground" />
             </a>
           </li>
-        )
+        );
       })}
     </ul>
-  )
+  );
 }
 
 type ProductImagePreviewProps = {
-  image: FileResource | null
-  name: string
-}
+  image: FileResource | null;
+  name: string;
+};
 
 function ProductImagePreview({ image, name }: ProductImagePreviewProps) {
   // File đã upload nhưng bị dọn (orphan sweep/xoá) sẽ 404 khi hiển thị lại — bắt qua `onError` để
   // rơi về đúng fallback "chưa có hình ảnh" (link "Xem ảnh gốc" cũng vô nghĩa nếu ảnh đã mất).
   // Reset ngay trong lúc render khi đổi sản phẩm — "adjusting state when a prop changes" theo
   // khuyến nghị của React, không dùng effect vì compiler chặn setState đồng bộ trong effect.
-  const [isBroken, setIsBroken] = useState(false)
-  const [prevImageId, setPrevImageId] = useState(image?.id)
+  const [isBroken, setIsBroken] = useState(false);
+  const [prevImageId, setPrevImageId] = useState(image?.id);
   if (image?.id !== prevImageId) {
-    setPrevImageId(image?.id)
-    setIsBroken(false)
+    setPrevImageId(image?.id);
+    setIsBroken(false);
   }
 
   if (!image || isBroken) {
@@ -281,7 +280,7 @@ function ProductImagePreview({ image, name }: ProductImagePreviewProps) {
           Chưa có hình ảnh
         </p>
       </div>
-    )
+    );
   }
 
   return (
@@ -312,5 +311,5 @@ function ProductImagePreview({ image, name }: ProductImagePreviewProps) {
         {image.originalName}
       </p>
     </div>
-  )
+  );
 }

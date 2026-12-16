@@ -1,9 +1,9 @@
-import { Tabs, TabsContent } from "@/components/ui/tabs"
-import { CreateProductForm } from "@/features/products/components/sections/CreateProductForm"
-import { ProductDetailTabs } from "@/features/products/components/layouts/ProductDetailTabs"
+import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { ProductDetailTabs } from '@/features/products/components/layouts/ProductDetailTabs';
+import { CreateProductForm } from '@/features/products/components/sections/CreateProductForm';
 
 const lockedTabsHint =
-  "Lưu thông tin sản phẩm trước để mở khoá bước này — cấu trúc và vật tư cần mã sản phẩm đã tạo."
+  'Lưu thông tin sản phẩm trước để mở khoá bước này — cấu trúc và vật tư cần mã sản phẩm đã tạo.';
 
 export function CreateProductPage() {
   return (
@@ -13,7 +13,7 @@ export function CreateProductPage() {
           instead of the save jumping to a screen that looks unrelated. */}
       <Tabs value="info" className="gap-0">
         <ProductDetailTabs
-          lockedTabs={["boms", "supplies"]}
+          lockedTabs={['boms', 'supplies']}
           lockedHint={lockedTabsHint}
         />
 
@@ -27,5 +27,5 @@ export function CreateProductPage() {
         </TabsContent>
       </Tabs>
     </div>
-  )
+  );
 }

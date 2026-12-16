@@ -1,16 +1,16 @@
-import { useField } from "@tanstack/react-form"
+import { useField } from '@tanstack/react-form';
 
 import {
   computeOrderTotals,
   formatSignedAmount,
-} from "@/features/orders/constants/order-totals"
-import { updateOrderFormDefaultValues } from "@/features/orders/schemas/update-order.schema"
-import { withForm } from "@/hooks/use-app-form"
-import { currencyFormatter, vndFormatter } from "@/lib/currency"
-import { Currency, orderDiscountTypeLabels } from "@/lib/types/order.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
+} from '@/features/orders/constants/order-totals';
+import { updateOrderFormDefaultValues } from '@/features/orders/schemas/update-order.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { currencyFormatter, vndFormatter } from '@/lib/currency';
+import { Currency, orderDiscountTypeLabels } from '@/lib/types/order.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-const discountTypeOptions = buildOptionsFromLabels(orderDiscountTypeLabels)
+const discountTypeOptions = buildOptionsFromLabels(orderDiscountTypeLabels);
 
 // Bước ④ của wizard: 4 field tiền qua AppFormFields.tsx's kit + preview tổng tiền đọc trực tiếp
 // từ form qua form.Subscribe. Render bởi UpdateOrderConfirmSection.tsx — cùng khuôn
@@ -19,7 +19,7 @@ export const UpdateOrderTotalsSummary = withForm({
   defaultValues: updateOrderFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    const currency = useField({ form, name: "currency" }).state.value
+    const currency = useField({ form, name: 'currency' }).state.value;
 
     return (
       <div className="space-y-3">
@@ -77,9 +77,9 @@ export const UpdateOrderTotalsSummary = withForm({
 
         <OrderTotalsPreview form={form} />
       </div>
-    )
+    );
   },
-})
+});
 
 // `form.Subscribe` với selector trả **object** (không phải tuple — giữ đúng kiểu từng field,
 // tránh cast lại) vì cần nhiều field cùng lúc trong 1 lần render, đúng rule trong
@@ -115,8 +115,8 @@ const OrderTotalsPreview = withForm({
             discountValue ?? 0,
             vatPercent ?? 0,
             shippingFee ?? 0,
-            exchangeRate ?? 0
-          )
+            exchangeRate ?? 0,
+          );
 
           return (
             <div className="border-t border-dashed border-border pt-4">
@@ -130,19 +130,19 @@ const OrderTotalsPreview = withForm({
                 <div className="flex items-center justify-between">
                   <dt className="text-muted-foreground">Chiết khấu</dt>
                   <dd className="text-foreground tabular-nums">
-                    {formatSignedAmount(totals.discountAmount, "−")}
+                    {formatSignedAmount(totals.discountAmount, '−')}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between">
                   <dt className="text-muted-foreground">Thuế VAT</dt>
                   <dd className="text-foreground tabular-nums">
-                    {formatSignedAmount(totals.vatAmount, "+")}
+                    {formatSignedAmount(totals.vatAmount, '+')}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between">
                   <dt className="text-muted-foreground">Phí vận chuyển</dt>
                   <dd className="text-foreground tabular-nums">
-                    {formatSignedAmount(shippingFee ?? 0, "+")}
+                    {formatSignedAmount(shippingFee ?? 0, '+')}
                   </dd>
                 </div>
               </dl>
@@ -171,9 +171,9 @@ const OrderTotalsPreview = withForm({
                 Số liệu tạm tính, số cuối cùng lấy sau khi lưu đơn hàng.
               </p>
             </div>
-          )
+          );
         }}
       </form.Subscribe>
-    )
+    );
   },
-})
+});

@@ -1,5 +1,5 @@
-import { ManageJobDueDateTable } from "@/features/manage/components/composites/ManageJobDueDateTable"
-import { ManageProductionChart } from "@/features/manage/components/composites/ManageProductionChart"
+import { ManageJobDueDateTable } from '@/features/manage/components/composites/ManageJobDueDateTable';
+import { ManageProductionChart } from '@/features/manage/components/composites/ManageProductionChart';
 
 /** "Tiến độ sản xuất" + "Job trễ hạn". */
 export function ManageProductionRow() {
@@ -8,5 +8,5 @@ export function ManageProductionRow() {
       <ManageProductionChart />
       <ManageJobDueDateTable />
     </div>
-  )
+  );
 }

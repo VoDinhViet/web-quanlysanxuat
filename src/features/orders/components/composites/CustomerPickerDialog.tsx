@@ -1,35 +1,34 @@
-import { useRef, useState } from "react"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { Buildings2, Magnifer } from "@solar-icons/react"
-import { Plus, X } from "lucide-react"
-import { useDebounceValue } from "usehooks-ts"
-
-import { Button } from "@/components/ui/button"
+import { Buildings2, Magnifer } from '@solar-icons/react';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { Plus, X } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { useDebounceValue } from 'usehooks-ts';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { Input } from "@/components/ui/input"
-import { Skeleton } from "@/components/ui/skeleton"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { customersQueryOptions } from "@/features/customers/api"
-import { CustomerPickerOption } from "@/features/orders/components/composites/CustomerPickerOption"
-import type { Customer } from "@/lib/types/customer.type"
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Skeleton } from '@/components/ui/skeleton';
+import { customersQueryOptions } from '@/features/customers/api';
+import { CustomerPickerOption } from '@/features/orders/components/composites/CustomerPickerOption';
+import type { Customer } from '@/lib/types/customer.type';
 
 // Fixed page size — the list is a stack of tall rows, six fit without scrolling the dialog.
-const CUSTOMER_PICKER_PAGE_SIZE = 6
+const CUSTOMER_PICKER_PAGE_SIZE = 6;
 
 type CustomerPickerDialogProps = {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  selectedId: string | undefined
-  onSelect: (customer: Customer) => void
-}
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  selectedId: string | undefined;
+  onSelect: (customer: Customer) => void;
+};
 
 export function CustomerPickerDialog({
   open,
@@ -37,10 +36,10 @@ export function CustomerPickerDialog({
   selectedId,
   onSelect,
 }: CustomerPickerDialogProps) {
-  const [page, setPage] = useState(1)
-  const [q, setQ] = useState("")
-  const [debouncedQ] = useDebounceValue(q, 300)
-  const searchInputRef = useRef<HTMLInputElement>(null)
+  const [page, setPage] = useState(1);
+  const [q, setQ] = useState('');
+  const [debouncedQ] = useDebounceValue(q, 300);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const customersQuery = useQuery({
     ...customersQueryOptions({
@@ -50,10 +49,10 @@ export function CustomerPickerDialog({
     }),
     placeholderData: keepPreviousData,
     enabled: open,
-  })
+  });
 
-  const customers = customersQuery.data?.data ?? []
-  const pagination = customersQuery.data?.pagination
+  const customers = customersQuery.data?.data ?? [];
+  const pagination = customersQuery.data?.pagination;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -79,8 +78,8 @@ export function CustomerPickerDialog({
               placeholder="Tìm theo tên, mã khách hàng, người liên hệ, SĐT..."
               value={q}
               onChange={(event) => {
-                setQ(event.target.value)
-                setPage(1)
+                setQ(event.target.value);
+                setPage(1);
               }}
               ref={searchInputRef}
             />
@@ -92,8 +91,8 @@ export function CustomerPickerDialog({
                 size="icon-xs"
                 aria-label="Xóa từ khóa tìm kiếm"
                 onClick={() => {
-                  setQ("")
-                  setPage(1)
+                  setQ('');
+                  setPage(1);
                 }}
                 className="absolute top-1/2 right-1.5 -translate-y-1/2 text-muted-foreground hover:text-foreground"
               >
@@ -107,7 +106,7 @@ export function CustomerPickerDialog({
             <Button
               type="button"
               onClick={() =>
-                window.open("/manage/customers/create", "_blank", "noopener")
+                window.open('/manage/customers/create', '_blank', 'noopener')
               }
             >
               <Plus />
@@ -159,5 +158,5 @@ export function CustomerPickerDialog({
         )}
       </DialogContent>
     </Dialog>
-  )
+  );
 }

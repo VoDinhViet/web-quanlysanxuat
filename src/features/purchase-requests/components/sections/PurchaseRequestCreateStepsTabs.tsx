@@ -1,39 +1,39 @@
-import { ClipboardList, Package } from "lucide-react"
-import type { ComponentType } from "react"
-import type { LucideProps } from "lucide-react"
+import type { LucideProps } from 'lucide-react';
+import { ClipboardList, Package } from 'lucide-react';
+import type { ComponentType } from 'react';
 
-import { TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { cn } from "@/lib/utils"
-import type { WizardStepNavItem } from "@/lib/wizard-steps"
+import { TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { cn } from '@/lib/utils';
+import type { WizardStepNavItem } from '@/lib/wizard-steps';
 
-export type PurchaseRequestCreateWizardStep = "supplies" | "quantities"
+export type PurchaseRequestCreateWizardStep = 'supplies' | 'quantities';
 
 type PurchaseRequestCreateStepItem =
   WizardStepNavItem<PurchaseRequestCreateWizardStep> & {
-    label: string
-    icon: ComponentType<LucideProps>
-  }
+    label: string;
+    icon: ComponentType<LucideProps>;
+  };
 
 export const purchaseRequestCreateStepItems: PurchaseRequestCreateStepItem[] = [
   {
-    value: "supplies",
-    label: "1. Chọn vật tư",
+    value: 'supplies',
+    label: '1. Chọn vật tư',
     icon: Package,
-    nextLabel: "Tiếp tục: nhập số lượng",
+    nextLabel: 'Tiếp tục: nhập số lượng',
   },
   {
-    value: "quantities",
-    label: "2. Số lượng & thông tin",
+    value: 'quantities',
+    label: '2. Số lượng & thông tin',
     icon: ClipboardList,
-    prevLabel: "Quay lại chọn vật tư",
+    prevLabel: 'Quay lại chọn vật tư',
   },
-]
+];
 
 type PurchaseRequestCreateStepsTabsProps = {
   // Same gate as the "Tiếp tục" button below the picker — no jumping to step 2 before at
   // least 1 vật tư is picked. Step 1's tab is always reachable to go back.
-  canGoToQuantities: boolean
-}
+  canGoToQuantities: boolean;
+};
 
 // Chỉ vẽ dải trigger — Tabs root (selectedKey/onSelectionChange) + TabsContent panel sống ở
 // PurchaseRequestCreateForm.tsx, cùng cách tách ProductDetailTabs.tsx ("Only the triggers — the
@@ -53,7 +53,7 @@ export function PurchaseRequestCreateStepsTabs({
         className="w-full justify-start gap-1 rounded-none p-0 group-data-horizontal/tabs:h-auto"
       >
         {purchaseRequestCreateStepItems.map((item) => {
-          const disabled = item.value === "quantities" && !canGoToQuantities
+          const disabled = item.value === 'quantities' && !canGoToQuantities;
 
           return (
             <TabsTrigger
@@ -61,23 +61,23 @@ export function PurchaseRequestCreateStepsTabs({
               value={item.value}
               disabled={disabled}
               className={cn(
-                "h-12 flex-none gap-2 rounded-none px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/40 hover:text-foreground",
+                'h-12 flex-none gap-2 rounded-none px-4 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted/40 hover:text-foreground',
                 // Same override chain CreateQuotationStepsTabs.tsx documents: both the plain
                 // `data-selected:bg-*` and the line-variant-scoped one have to be repeated
                 // verbatim or tailwind-merge can't tell they're meant to replace the primitive's.
-                "data-selected:bg-primary/5 data-selected:text-primary",
-                "group-data-[variant=line]/tabs-list:data-selected:bg-primary/5",
-                "data-selected:hover:bg-muted",
-                "after:bg-primary group-data-horizontal/tabs:after:-bottom-px group-data-horizontal/tabs:after:h-0.5",
-                disabled && "cursor-not-allowed opacity-60"
+                'data-selected:bg-primary/5 data-selected:text-primary',
+                'group-data-[variant=line]/tabs-list:data-selected:bg-primary/5',
+                'data-selected:hover:bg-muted',
+                'after:bg-primary group-data-horizontal/tabs:after:-bottom-px group-data-horizontal/tabs:after:h-0.5',
+                disabled && 'cursor-not-allowed opacity-60',
               )}
             >
               <item.icon className="size-3.5" />
               {item.label}
             </TabsTrigger>
-          )
+          );
         })}
       </TabsList>
     </div>
-  )
+  );
 }

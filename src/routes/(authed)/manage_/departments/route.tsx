@@ -1,12 +1,12 @@
-import { Outlet, createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, Outlet } from '@tanstack/react-router';
 
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
 
 // Layout route for /manage/departments: renders the real header immediately (no loader, so
 // it never pends) and an Outlet for the list route, which owns the data loading.
-export const Route = createFileRoute("/(authed)/manage_/departments")({
+export const Route = createFileRoute('/(authed)/manage_/departments')({
   component: DepartmentsLayout,
-})
+});
 
 function DepartmentsLayout() {
   return (
@@ -14,13 +14,13 @@ function DepartmentsLayout() {
       <PageTitleBar
         title="Phòng ban"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Hệ thống" },
-          { label: "Phòng ban" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Hệ thống' },
+          { label: 'Phòng ban' },
         ]}
       />
 
       <Outlet />
     </main>
-  )
+  );
 }

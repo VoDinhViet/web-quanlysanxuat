@@ -6,24 +6,24 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import type { OutsourcingOrderItemTotals } from "@/features/outsourcing-orders/constants/outsourcing-order-item-totals"
-import type { StandaloneOutsourcingOrderItemValue } from "@/features/outsourcing-orders/schemas/standalone-outsourcing-order.schema"
+} from '@/components/ui/table';
+import type { OutsourcingOrderItemTotals } from '@/features/outsourcing-orders/constants/outsourcing-order-item-totals';
+import type { StandaloneOutsourcingOrderItemValue } from '@/features/outsourcing-orders/schemas/standalone-outsourcing-order.schema';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
-const decimalFormatter = new Intl.NumberFormat("vi-VN", {
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
+const decimalFormatter = new Intl.NumberFormat('vi-VN', {
   maximumFractionDigits: 2,
-})
+});
 
 function formatOptionalDecimal(value: number | undefined) {
-  return value === undefined ? "—" : decimalFormatter.format(value)
+  return value === undefined ? '—' : decimalFormatter.format(value);
 }
 
 type StandaloneOutsourcingOrderConfirmItemsTableProps = {
-  items: StandaloneOutsourcingOrderItemValue[]
-  unitNameById: Map<string, string>
-  totals: OutsourcingOrderItemTotals
-}
+  items: StandaloneOutsourcingOrderItemValue[];
+  unitNameById: Map<string, string>;
+  totals: OutsourcingOrderItemTotals;
+};
 
 // Bảng chỉ đọc ở bước ③: dòng do người dùng tự gõ, không có id nên key theo vị trí dòng.
 export function StandaloneOutsourcingOrderConfirmItemsTable({
@@ -56,7 +56,7 @@ export function StandaloneOutsourcingOrderConfirmItemsTable({
               <TableCell className="whitespace-normal">
                 {item.itemName}
               </TableCell>
-              <TableCell>{unitNameById.get(item.unitId) ?? "—"}</TableCell>
+              <TableCell>{unitNameById.get(item.unitId) ?? '—'}</TableCell>
               <TableCell className="text-right tabular-nums">
                 {quantityFormatter.format(item.quantity ?? 0)}
               </TableCell>
@@ -67,7 +67,7 @@ export function StandaloneOutsourcingOrderConfirmItemsTable({
                 {formatOptionalDecimal(item.area)}
               </TableCell>
               <TableCell className="whitespace-normal text-muted-foreground">
-                {item.note || "—"}
+                {item.note || '—'}
               </TableCell>
             </TableRow>
           ))}
@@ -91,5 +91,5 @@ export function StandaloneOutsourcingOrderConfirmItemsTable({
         </TableFooter>
       </Table>
     </div>
-  )
+  );
 }

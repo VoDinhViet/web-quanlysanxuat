@@ -1,25 +1,25 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute } from '@tanstack/react-router';
 
-import { PagePending } from "@/components/shared/layouts/PagePending"
-import { outsourcingReceiptsQueryOptions } from "@/features/outsourcing-receipts/api/options"
-import { OutsourcingReceiptsPage } from "@/features/outsourcing-receipts/pages/OutsourcingReceiptsPage"
-import { outsourcingReceiptsSearchSchema } from "@/features/outsourcing-receipts/schemas/outsourcing-receipts-search.schema"
-import { supplierOptionsQueryOptions } from "@/features/suppliers/api"
+import { PagePending } from '@/components/shared/layouts/PagePending';
+import { outsourcingReceiptsQueryOptions } from '@/features/outsourcing-receipts/api/options';
+import { OutsourcingReceiptsPage } from '@/features/outsourcing-receipts/pages/OutsourcingReceiptsPage';
+import { outsourcingReceiptsSearchSchema } from '@/features/outsourcing-receipts/schemas/outsourcing-receipts-search.schema';
+import { supplierOptionsQueryOptions } from '@/features/suppliers/api';
 
-export const Route = createFileRoute("/(authed)/manage_/outsourcing-receipts/")(
+export const Route = createFileRoute('/(authed)/manage_/outsourcing-receipts/')(
   {
     validateSearch: outsourcingReceiptsSearchSchema,
     loader: ({ context, location }) =>
       Promise.all([
         context.queryClient.query({
           ...outsourcingReceiptsQueryOptions(
-            outsourcingReceiptsSearchSchema.parse(location.search)
+            outsourcingReceiptsSearchSchema.parse(location.search),
           ),
-          staleTime: "static",
+          staleTime: 'static',
         }),
         context.queryClient.query({
           ...supplierOptionsQueryOptions(),
-          staleTime: "static",
+          staleTime: 'static',
         }),
       ]),
     component: OutsourcingReceiptsPage,
@@ -28,5 +28,5 @@ export const Route = createFileRoute("/(authed)/manage_/outsourcing-receipts/")(
     // LayoutPagePending's full-page header placeholder, which would stack
     // under the real one.
     pendingComponent: PagePending,
-  }
-)
+  },
+);

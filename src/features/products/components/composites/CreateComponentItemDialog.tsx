@@ -1,15 +1,15 @@
-import { useState } from "react"
-import { useSuspenseQuery } from "@tanstack/react-query"
-import { revalidateLogic } from "@tanstack/react-form"
-import { Radio } from "@base-ui/react/radio"
+import { Radio } from '@base-ui/react/radio';
 import {
   ArrowRightDown,
   CheckCircle,
   Layers,
   LayersMinimalistic,
-} from "@solar-icons/react"
+} from '@solar-icons/react';
+import { revalidateLogic } from '@tanstack/react-form';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -17,33 +17,33 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { RadioGroup } from "@/components/ui/radio-group"
-import { ProductImageField } from "@/features/products/components/composites/ProductImageField"
-import { useAppForm } from "@/hooks/use-app-form"
+} from '@/components/ui/dialog';
+import { RadioGroup } from '@/components/ui/radio-group';
+import { ProductImageField } from '@/features/products/components/composites/ProductImageField';
+import type { CreateComponentItemSchema } from '@/features/products/schemas/create-bom-item.schema';
 import {
   createComponentItemDefaultValues,
   createComponentItemSchema,
-} from "@/features/products/schemas/create-bom-item.schema"
-import { unitOptionsQueryOptions } from "@/features/units/api"
-import type { BomCreateTarget } from "@/features/products/utils/bom-tree"
-import { UploadType } from "@/lib/types/file.type"
-import { cn } from "@/lib/utils"
-import type { CreateComponentItemSchema } from "@/features/products/schemas/create-bom-item.schema"
+} from '@/features/products/schemas/create-bom-item.schema';
+import type { BomCreateTarget } from '@/features/products/utils/bom-tree';
+import { unitOptionsQueryOptions } from '@/features/units/api';
+import { useAppForm } from '@/hooks/use-app-form';
+import { UploadType } from '@/lib/types/file.type';
+import { cn } from '@/lib/utils';
 
 type CreateComponentItemDialogProps = {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  childTarget: BomCreateTarget
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  childTarget: BomCreateTarget;
   // null với dòng Cấp 0 — chỉ có đúng 1 dòng Cấp 0 nên không có "cùng cấp";
   // dialog bỏ qua bước chọn vị trí khi null.
-  siblingTarget: BomCreateTarget | null
+  siblingTarget: BomCreateTarget | null;
   onSubmit: (
     value: CreateComponentItemSchema,
-    target: BomCreateTarget
-  ) => Promise<unknown>
-  isSaving: boolean
-}
+    target: BomCreateTarget,
+  ) => Promise<unknown>;
+  isSaving: boolean;
+};
 
 // Chỉ còn tạo item COMPONENT (Part) — vật tư (SUPPLY) giờ thêm bằng dòng mở
 // tại chỗ ngay trong BomItemSuppliesTable, không qua dialog nữa. Dialog này
@@ -64,7 +64,7 @@ export function CreateComponentItemDialog({
             trí (placement) lẫn các field còn dở của lượt mở trước, kể cả khi
             mở lại từ một dòng khác. */}
         <CreatePartItemForm
-          key={open ? "open" : "closed"}
+          key={open ? 'open' : 'closed'}
           childTarget={childTarget}
           siblingTarget={siblingTarget}
           onSubmit={onSubmit}
@@ -73,21 +73,21 @@ export function CreateComponentItemDialog({
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
-type PlacementValue = "child" | "sibling"
+type PlacementValue = 'child' | 'sibling';
 
 type CreatePartItemFormProps = {
-  childTarget: BomCreateTarget
-  siblingTarget: BomCreateTarget | null
+  childTarget: BomCreateTarget;
+  siblingTarget: BomCreateTarget | null;
   onSubmit: (
     value: CreateComponentItemSchema,
-    target: BomCreateTarget
-  ) => Promise<unknown>
-  onCancel: () => void
-  isSaving: boolean
-}
+    target: BomCreateTarget,
+  ) => Promise<unknown>;
+  onCancel: () => void;
+  isSaving: boolean;
+};
 
 // COMPONENT: item Part — không có item liên kết để chọn, người dùng nhập thẳng mã/tên riêng
 // cho vị trí này trong cây (docs/decisions/wip-removal.md). "Thêm Part con" và "Thêm Part
@@ -102,47 +102,47 @@ function CreatePartItemForm({
   onCancel,
   isSaving,
 }: CreatePartItemFormProps) {
-  const [placement, setPlacement] = useState<PlacementValue>("child")
+  const [placement, setPlacement] = useState<PlacementValue>('child');
 
   const target =
-    placement === "sibling" && siblingTarget ? siblingTarget : childTarget
+    placement === 'sibling' && siblingTarget ? siblingTarget : childTarget;
 
   const placementOptions = [
     {
-      value: "child" as const,
+      value: 'child' as const,
       icon: ArrowRightDown,
-      title: "Thêm bên trong",
-      description: `Gắn làm Part con trong "${childTarget.parentLabel ?? "Sản phẩm gốc"}"`,
+      title: 'Thêm bên trong',
+      description: `Gắn làm Part con trong "${childTarget.parentLabel ?? 'Sản phẩm gốc'}"`,
     },
     {
-      value: "sibling" as const,
+      value: 'sibling' as const,
       icon: Layers,
-      title: "Thêm ngang hàng",
-      description: `Gắn cùng cấp trong "${siblingTarget?.parentLabel ?? "Sản phẩm gốc"}"`,
+      title: 'Thêm ngang hàng',
+      description: `Gắn cùng cấp trong "${siblingTarget?.parentLabel ?? 'Sản phẩm gốc'}"`,
     },
-  ]
+  ];
 
   // Route loader (`$productId.tsx`) đã prefetch danh sách này.
   const { data: unitSelectOptions } = useSuspenseQuery({
     ...unitOptionsQueryOptions(),
     select: (unitOptions) =>
       unitOptions.map((unit) => ({ value: unit.id, label: unit.name })),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: createComponentItemDefaultValues,
     validationLogic: revalidateLogic(),
     validators: { onDynamic: createComponentItemSchema },
     onSubmit: ({ value }) => onSubmit(value, target),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
@@ -166,24 +166,24 @@ function CreatePartItemForm({
           className="grid grid-cols-1 gap-3 sm:grid-cols-2"
         >
           {placementOptions.map((option) => {
-            const Icon = option.icon
-            const isChecked = placement === option.value
+            const Icon = option.icon;
+            const isChecked = placement === option.value;
 
             return (
               <Radio.Root
                 key={option.value}
                 value={option.value}
                 className={cn(
-                  "flex cursor-pointer items-start gap-3 rounded-lg border border-input p-3 text-start transition-colors",
-                  "hover:border-border hover:bg-muted/30",
-                  "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-                  isChecked && "border-primary bg-primary/5"
+                  'flex cursor-pointer items-start gap-3 rounded-lg border border-input p-3 text-start transition-colors',
+                  'hover:border-border hover:bg-muted/30',
+                  'data-disabled:cursor-not-allowed data-disabled:opacity-50',
+                  isChecked && 'border-primary bg-primary/5',
                 )}
               >
                 <span
                   className={cn(
-                    "flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground transition-colors",
-                    isChecked && "bg-primary text-primary-foreground"
+                    'flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground transition-colors',
+                    isChecked && 'bg-primary text-primary-foreground',
                   )}
                 >
                   <Icon className="size-4" />
@@ -197,16 +197,16 @@ function CreatePartItemForm({
                   </span>
                 </span>
               </Radio.Root>
-            )
+            );
           })}
         </RadioGroup>
       ) : (
         // Không có lựa chọn vị trí (dòng Cấp 0 không có "cùng cấp") — một
         // dòng chữ đơn giản, không cần thẻ như `placementOptions`.
         <p className="text-sm text-muted-foreground">
-          Thêm vào:{" "}
+          Thêm vào:{' '}
           <span className="font-medium text-foreground">
-            {childTarget.parentLabel ?? "Sản phẩm gốc"}
+            {childTarget.parentLabel ?? 'Sản phẩm gốc'}
           </span>
         </p>
       )}
@@ -291,5 +291,5 @@ function CreatePartItemForm({
         </Button>
       </DialogFooter>
     </form>
-  )
+  );
 }

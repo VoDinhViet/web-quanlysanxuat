@@ -1,29 +1,29 @@
-import { useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { CircleCheck, CirclePause } from "lucide-react"
-import type { ReactElement } from "react"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { CircleCheck, CirclePause } from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
 import {
   AlertDialog,
-  AlertDialogContent,
   AlertDialogAction,
   AlertDialogCancel,
+  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { updateSupplyStatus } from "@/features/supplies/api/server-functions/update-supply-status.api"
-import { ItemStatus } from "@/lib/types/item.type"
-import type { Supply } from "@/lib/types/supply.type"
+} from '@/components/ui/alert-dialog';
+import { updateSupplyStatus } from '@/features/supplies/api/server-functions/update-supply-status.api';
+import { ItemStatus } from '@/lib/types/item.type';
+import type { Supply } from '@/lib/types/supply.type';
 
 type ToggleSupplyStatusDialogProps = {
-  supply: Supply
-  trigger: ReactElement
-}
+  supply: Supply;
+  trigger: ReactElement;
+};
 
 // One dialog for both directions of the ACTIVE/INACTIVE toggle — the two
 // confirmations only differ in copy, not behavior, so a status-derived branch
@@ -33,27 +33,32 @@ function getStatusConfig(supply: Supply) {
     return {
       nextStatus: ItemStatus.INACTIVE,
       icon: CirclePause,
-      title: "Ngừng sử dụng vật tư này?",
+      title: 'Ngừng sử dụng vật tư này?',
       description: `"${supply.name}" sẽ chuyển sang trạng thái Ngừng sử dụng và không thể chọn khi tạo giao dịch mới.`,
-    }
+    };
   }
 
   return {
     nextStatus: ItemStatus.ACTIVE,
     icon: CircleCheck,
-    title: "Kích hoạt lại vật tư này?",
+    title: 'Kích hoạt lại vật tư này?',
     description: `"${supply.name}" sẽ chuyển về trạng thái Đang sử dụng.`,
-  }
+  };
 }
 
 export function ToggleSupplyStatusDialog({
   supply,
   trigger,
 }: ToggleSupplyStatusDialogProps) {
-  const [open, setOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const updateSupplyStatusFn = useServerFn(updateSupplyStatus)
-  const { nextStatus, icon: Icon, title, description } = getStatusConfig(supply)
+  const [open, setOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const updateSupplyStatusFn = useServerFn(updateSupplyStatus);
+  const {
+    nextStatus,
+    icon: Icon,
+    title,
+    description,
+  } = getStatusConfig(supply);
 
   const mutation = useMutation({
     mutationFn: () =>
@@ -61,18 +66,18 @@ export function ToggleSupplyStatusDialog({
         data: { supplyId: supply.id, status: nextStatus },
       }),
     onSuccess: async () => {
-      setOpen(false)
-      await queryClient.invalidateQueries({ queryKey: ["supplies"] })
+      setOpen(false);
+      await queryClient.invalidateQueries({ queryKey: ['supplies'] });
     },
-  })
+  });
 
   return (
     <AlertDialog
       open={open}
       onOpenChange={(next) => {
-        setOpen(next)
+        setOpen(next);
         // A previous failure shouldn't greet the user on reopen.
-        if (next) mutation.reset()
+        if (next) mutation.reset();
       }}
     >
       <AlertDialogTrigger render={trigger} />
@@ -97,10 +102,10 @@ export function ToggleSupplyStatusDialog({
             disabled={mutation.isPending}
             onClick={() => mutation.mutate()}
           >
-            {mutation.isPending ? "Đang xử lý..." : "Xác nhận"}
+            {mutation.isPending ? 'Đang xử lý...' : 'Xác nhận'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

@@ -1,14 +1,14 @@
-import { differenceInCalendarDays, parseISO } from "date-fns"
+import { differenceInCalendarDays, parseISO } from 'date-fns';
 
-import { vnZone } from "@/lib/time"
-import { PaymentRequestStatus } from "@/lib/types/payment-request.type"
-import type { PaymentRequestStatus as PaymentRequestStatusType } from "@/lib/types/payment-request.type"
+import { vnZone } from '@/lib/time';
+import type { PaymentRequestStatus as PaymentRequestStatusType } from '@/lib/types/payment-request.type';
+import { PaymentRequestStatus } from '@/lib/types/payment-request.type';
 
-export type PaymentRequestDueDateTone = "overdue" | "near-due" | "normal"
+export type PaymentRequestDueDateTone = 'overdue' | 'near-due' | 'normal';
 
 // Days before dueDate at which the countdown turns amber — same threshold as
 // orders' resolveDeliveryTone. Presentation-only.
-const nearDueDays = 3
+const nearDueDays = 3;
 
 // Duplicated (not imported) from orders'/production-orders' due-date tone logic — a feature may
 // only read another feature's data through its api/index.ts barrel, never its components/logic
@@ -21,25 +21,25 @@ const nearDueDays = 3
 export function resolvePaymentRequestDueDateTone(
   dueDate: string,
   status: PaymentRequestStatusType,
-  today: Date
+  today: Date,
 ): PaymentRequestDueDateTone | null {
   if (
     status === PaymentRequestStatus.PAID ||
     status === PaymentRequestStatus.CANCELLED
   ) {
-    return null
+    return null;
   }
 
   const daysLeft = differenceInCalendarDays(
     parseISO(dueDate, { in: vnZone }),
-    today
-  )
+    today,
+  );
 
   if (daysLeft < 0) {
-    return "overdue"
+    return 'overdue';
   }
 
-  return daysLeft <= nearDueDays ? "near-due" : "normal"
+  return daysLeft <= nearDueDays ? 'near-due' : 'normal';
 }
 
 // Paired display string for the tone above — `null` mirrors resolvePaymentRequestDueDateTone's
@@ -47,20 +47,20 @@ export function resolvePaymentRequestDueDateTone(
 export function formatPaymentRequestDueDateNote(
   dueDate: string,
   status: PaymentRequestStatusType,
-  today: Date
+  today: Date,
 ): string | null {
   if (resolvePaymentRequestDueDateTone(dueDate, status, today) === null) {
-    return null
+    return null;
   }
 
   const daysLeft = differenceInCalendarDays(
     parseISO(dueDate, { in: vnZone }),
-    today
-  )
+    today,
+  );
 
   if (daysLeft < 0) {
-    return `Quá hạn ${Math.abs(daysLeft)} ngày`
+    return `Quá hạn ${Math.abs(daysLeft)} ngày`;
   }
 
-  return daysLeft === 0 ? "Đến hạn hôm nay" : `Còn ${daysLeft} ngày`
+  return daysLeft === 0 ? 'Đến hạn hôm nay' : `Còn ${daysLeft} ngày`;
 }

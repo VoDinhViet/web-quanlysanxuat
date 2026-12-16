@@ -1,17 +1,17 @@
-import { Link } from "@tanstack/react-router"
-import { format, parseISO } from "date-fns"
-import { FileText, History } from "lucide-react"
+import { Link } from '@tanstack/react-router';
+import { format, parseISO } from 'date-fns';
+import { FileText, History } from 'lucide-react';
 
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { resolveFileUrl } from "@/lib/file-url"
-import { vnZone } from "@/lib/time"
-import { InventoryIssueType } from "@/lib/types/inventory-issue.type"
-import type { FileResource } from "@/lib/types/file.type"
-import type { InventoryIssueDetail } from "@/lib/types/inventory-issue.type"
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { resolveFileUrl } from '@/lib/file-url';
+import { vnZone } from '@/lib/time';
+import type { FileResource } from '@/lib/types/file.type';
+import type { InventoryIssueDetail } from '@/lib/types/inventory-issue.type';
+import { InventoryIssueType } from '@/lib/types/inventory-issue.type';
 
 type InventoryIssueDetailInfoCardProps = {
-  inventoryIssue: InventoryIssueDetail
-}
+  inventoryIssue: InventoryIssueDetail;
+};
 
 // Cùng khuôn InventoryReceiptDetailInfoCard/InventoryRequisitionInfoCard — gộp mốc thời gian thật
 // đang có (không dựng timeline giả nhiều bước), xem docs/domains/inventory.md.
@@ -19,7 +19,7 @@ export function InventoryIssueDetailInfoCard({
   inventoryIssue,
 }: InventoryIssueDetailInfoCardProps) {
   const isFromRequisition =
-    inventoryIssue.issueType === InventoryIssueType.PRODUCTION
+    inventoryIssue.issueType === InventoryIssueType.PRODUCTION;
 
   return (
     <section className="overflow-hidden rounded-lg bg-card shadow-card">
@@ -37,7 +37,7 @@ export function InventoryIssueDetailInfoCard({
             <Link
               to="/manage/outbound-orders/$outboundOrderId"
               params={{ outboundOrderId: inventoryIssue.outboundOrder.id }}
-              search={{ mode: "view" }}
+              search={{ mode: 'view' }}
               className="font-mono text-sm font-medium text-primary hover:underline"
             >
               {inventoryIssue.outboundOrder.code}
@@ -50,13 +50,13 @@ export function InventoryIssueDetailInfoCard({
 
         <InfoRow
           label="Tạo lúc"
-          value={`${format(parseISO(inventoryIssue.createdAt, { in: vnZone }), "dd/MM/yyyy HH:mm")}${inventoryIssue.creatorBy ? ` · ${inventoryIssue.creatorBy.fullName}` : ""}`}
+          value={`${format(parseISO(inventoryIssue.createdAt, { in: vnZone }), 'dd/MM/yyyy HH:mm')}${inventoryIssue.creatorBy ? ` · ${inventoryIssue.creatorBy.fullName}` : ''}`}
         />
 
         {inventoryIssue.postedAt && (
           <InfoRow
             label="Xuất kho lúc"
-            value={`${format(parseISO(inventoryIssue.postedAt, { in: vnZone }), "dd/MM/yyyy HH:mm")}${inventoryIssue.posterBy ? ` · ${inventoryIssue.posterBy.fullName}` : ""}`}
+            value={`${format(parseISO(inventoryIssue.postedAt, { in: vnZone }), 'dd/MM/yyyy HH:mm')}${inventoryIssue.posterBy ? ` · ${inventoryIssue.posterBy.fullName}` : ''}`}
           />
         )}
 
@@ -77,25 +77,25 @@ export function InventoryIssueDetailInfoCard({
           label="Cập nhật lần cuối"
           value={format(
             parseISO(inventoryIssue.updatedAt, { in: vnZone }),
-            "dd/MM/yyyy HH:mm"
+            'dd/MM/yyyy HH:mm',
           )}
         />
       </div>
 
       {isFromRequisition && (
         <p className="border-t border-border/60 px-4 py-3 text-xs text-muted-foreground sm:px-5">
-          Phiếu này được tự sinh khi duyệt một phiếu lãnh vật tư — xem{" "}
-          <span className="font-mono">docs/domains/inventory.md</span>{" "}
+          Phiếu này được tự sinh khi duyệt một phiếu lãnh vật tư — xem{' '}
+          <span className="font-mono">docs/domains/inventory.md</span>{' '}
           (be-quanlysanxuat).
         </p>
       )}
     </section>
-  )
+  );
 }
 
 type EvidenceGalleryProps = {
-  files: FileResource[]
-}
+  files: FileResource[];
+};
 
 // Images zoom in place (a phone photo is the usual proof); scanned slips open in a new tab.
 function EvidenceGallery({ files }: EvidenceGalleryProps) {
@@ -107,7 +107,7 @@ function EvidenceGallery({ files }: EvidenceGalleryProps) {
           title={file.originalName}
           className="aspect-square overflow-hidden rounded-md border border-border bg-muted/30"
         >
-          {file.mimetype.startsWith("image/") ? (
+          {file.mimetype.startsWith('image/') ? (
             <ZoomableImage image={file} alt={file.originalName} />
           ) : (
             <a
@@ -123,13 +123,13 @@ function EvidenceGallery({ files }: EvidenceGalleryProps) {
         </li>
       ))}
     </ul>
-  )
+  );
 }
 
 type InfoRowProps = {
-  label: string
-  value: string
-}
+  label: string;
+  value: string;
+};
 
 function InfoRow({ label, value }: InfoRowProps) {
   return (
@@ -139,5 +139,5 @@ function InfoRow({ label, value }: InfoRowProps) {
       </p>
       <p className="text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }

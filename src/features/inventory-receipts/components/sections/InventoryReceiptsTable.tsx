@@ -1,7 +1,7 @@
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { ArrowDownToLine } from "lucide-react"
-
+import { flexRender, useTable } from '@tanstack/react-table';
+import { ArrowDownToLine } from 'lucide-react';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
   Table,
   TableBody,
@@ -9,20 +9,19 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { useRoutePagination } from "@/hooks/use-route-pagination"
-import { inventoryReceiptsColumns } from "@/features/inventory-receipts/components/composites/InventoryReceiptsTableColumns"
-import { cn } from "@/lib/utils"
-import type { InventoryReceipt } from "@/lib/types/inventory-receipt.type"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
+} from '@/components/ui/table';
+import { inventoryReceiptsColumns } from '@/features/inventory-receipts/components/composites/InventoryReceiptsTableColumns';
+import { useRoutePagination } from '@/hooks/use-route-pagination';
+import { appTableFeatures } from '@/lib/table-features';
+import type { InventoryReceipt } from '@/lib/types/inventory-receipt.type';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
+import { cn } from '@/lib/utils';
 
 type InventoryReceiptsTableProps = {
-  rows: InventoryReceipt[]
-  pagination: PaginationMeta
-  isPending: boolean
-}
+  rows: InventoryReceipt[];
+  pagination: PaginationMeta;
+  isPending: boolean;
+};
 
 // Bảng danh sách phiếu nhập kho — tự dựng useReactTable/flexRender thay vì qua một khung DataTable
 // dùng chung, để mỗi trang danh sách tự do tiến hoá riêng.
@@ -36,15 +35,15 @@ export function InventoryReceiptsTable({
     columns: inventoryReceiptsColumns,
     getRowId: (inventoryReceipt) => inventoryReceipt.id,
     features: appTableFeatures,
-  })
+  });
 
-  const { onPageChange, onPageSizeChange } = useRoutePagination()
+  const { onPageChange, onPageSizeChange } = useRoutePagination();
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {rows.length === 0 ? (
@@ -66,7 +65,7 @@ export function InventoryReceiptsTable({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -85,7 +84,7 @@ export function InventoryReceiptsTable({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -105,5 +104,5 @@ export function InventoryReceiptsTable({
         className="pt-4"
       />
     </div>
-  )
+  );
 }

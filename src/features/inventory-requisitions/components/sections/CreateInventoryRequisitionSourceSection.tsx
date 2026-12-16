@@ -1,17 +1,17 @@
-import { useMemo, useState } from "react"
-import { useField } from "@tanstack/react-form"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { Factory, Info, PackageSearch, Search } from "lucide-react"
-import { Radio } from "@base-ui/react/radio"
-import { useDebounceValue } from "usehooks-ts"
-import type { ComponentType } from "react"
-import type { LucideProps } from "lucide-react"
+import { Radio } from '@base-ui/react/radio';
+import { useField } from '@tanstack/react-form';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { flexRender, useTable } from '@tanstack/react-table';
+import type { LucideProps } from 'lucide-react';
+import { Factory, Info, PackageSearch, Search } from 'lucide-react';
+import type { ComponentType } from 'react';
+import { useMemo, useState } from 'react';
+import { useDebounceValue } from 'usehooks-ts';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
-import { Field, FieldError, FieldLabel } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { RadioGroup } from "@/components/ui/radio-group"
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { RadioGroup } from '@/components/ui/radio-group';
 import {
   Table,
   TableBody,
@@ -19,26 +19,26 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { buildCreateInventoryRequisitionJobPickerColumns } from "@/features/inventory-requisitions/components/composites/CreateInventoryRequisitionJobPickerColumns"
-import { productionJobOptionsQueryOptions } from "@/features/production-jobs/api"
-import { createInventoryRequisitionFormDefaultValues } from "@/features/inventory-requisitions/schemas/create-inventory-requisition.schema"
-import { withForm } from "@/hooks/use-app-form"
-import { InventoryRequisitionType } from "@/lib/types/inventory-requisition.type"
-import { cn } from "@/lib/utils"
-import { ProductionJobStatus } from "@/lib/types/production-job.type"
+} from '@/components/ui/table';
+import { buildCreateInventoryRequisitionJobPickerColumns } from '@/features/inventory-requisitions/components/composites/CreateInventoryRequisitionJobPickerColumns';
+import { createInventoryRequisitionFormDefaultValues } from '@/features/inventory-requisitions/schemas/create-inventory-requisition.schema';
+import { productionJobOptionsQueryOptions } from '@/features/production-jobs/api';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
+import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
+import { ProductionJobStatus } from '@/lib/types/production-job.type';
+import { cn } from '@/lib/utils';
 
 type SourceOptionValue =
   | typeof InventoryRequisitionType.PRODUCTION
-  | typeof InventoryRequisitionType.OTHER
+  | typeof InventoryRequisitionType.OTHER;
 
 type SourceOption = {
-  value: SourceOptionValue
-  icon: ComponentType<LucideProps>
-  title: string
-  description: string
-}
+  value: SourceOptionValue;
+  icon: ComponentType<LucideProps>;
+  title: string;
+  description: string;
+};
 
 // 2 lựa chọn nguồn lãnh, mỗi lựa chọn dẫn tới cách khoanh vùng vật tư khác nhau ở bước ② — đáng
 // một thẻ chọn lớn có mô tả thay vì pill nhỏ như RadioPillField (dùng cho toggle 2 giá trị đơn
@@ -50,50 +50,50 @@ const sourceOptions: SourceOption[] = [
   {
     value: InventoryRequisitionType.PRODUCTION,
     icon: Factory,
-    title: "Lãnh từ LSX",
-    description: "Vật tư khoanh theo đúng định mức BOM của Job đã chọn.",
+    title: 'Lãnh từ LSX',
+    description: 'Vật tư khoanh theo đúng định mức BOM của Job đã chọn.',
   },
   {
     value: InventoryRequisitionType.OTHER,
     icon: PackageSearch,
-    title: "Lãnh thủ công",
-    description: "Chọn tự do trong mọi vật tư nguyên liệu tại kho.",
+    title: 'Lãnh thủ công',
+    description: 'Chọn tự do trong mọi vật tư nguyên liệu tại kho.',
   },
-]
+];
 
-const ACTIVE_JOB_STATUSES = [ProductionJobStatus.IN_PROGRESS]
+const ACTIVE_JOB_STATUSES = [ProductionJobStatus.IN_PROGRESS];
 
 export const CreateInventoryRequisitionSourceSection = withForm({
   defaultValues: createInventoryRequisitionFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    const type = useField({ form, name: "type" }).state.value
-    const isJobFlow = type === InventoryRequisitionType.PRODUCTION
+    const type = useField({ form, name: 'type' }).state.value;
+    const isJobFlow = type === InventoryRequisitionType.PRODUCTION;
 
     // Chọn Job bằng React Table đồng bộ với toàn hệ thống: backend lọc IN_PROGRESS trực tiếp qua statuses
     // — Job PENDING chưa có snapshot vật tư nào để lãnh (be-quanlysanxuat/docs/decisions/job-snapshot-at-start.md).
-    const [jobQ, setJobQ] = useState("")
-    const [debouncedJobQ] = useDebounceValue(jobQ, 300)
+    const [jobQ, setJobQ] = useState('');
+    const [debouncedJobQ] = useDebounceValue(jobQ, 300);
     const jobsQuery = useQuery({
       ...productionJobOptionsQueryOptions(
         debouncedJobQ,
         undefined,
-        ACTIVE_JOB_STATUSES
+        ACTIVE_JOB_STATUSES,
       ),
       placeholderData: keepPreviousData,
-    })
-    const jobs = useMemo(() => jobsQuery.data ?? [], [jobsQuery.data])
+    });
+    const jobs = useMemo(() => jobsQuery.data ?? [], [jobsQuery.data]);
 
     const columns = useMemo(
       () => buildCreateInventoryRequisitionJobPickerColumns({ disabled }),
-      [disabled]
-    )
+      [disabled],
+    );
 
     const table = useTable({
       data: jobs,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -120,23 +120,23 @@ export const CreateInventoryRequisitionSourceSection = withForm({
                 className="grid grid-cols-1 gap-3 sm:col-span-2 sm:grid-cols-2"
               >
                 {sourceOptions.map((option) => {
-                  const isChecked = field.state.value === option.value
+                  const isChecked = field.state.value === option.value;
 
                   return (
                     <Radio.Root
                       key={option.value}
                       value={option.value}
                       className={cn(
-                        "flex cursor-pointer items-start gap-3 rounded-lg border border-input p-4 transition-colors",
-                        "hover:border-border hover:bg-muted/30",
-                        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-                        isChecked && "border-primary bg-primary/5"
+                        'flex cursor-pointer items-start gap-3 rounded-lg border border-input p-4 transition-colors',
+                        'hover:border-border hover:bg-muted/30',
+                        'data-disabled:cursor-not-allowed data-disabled:opacity-50',
+                        isChecked && 'border-primary bg-primary/5',
                       )}
                     >
                       <span
                         className={cn(
-                          "flex size-10 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground transition-colors",
-                          isChecked && "bg-primary text-primary-foreground"
+                          'flex size-10 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground transition-colors',
+                          isChecked && 'bg-primary text-primary-foreground',
                         )}
                       >
                         <option.icon className="size-5" />
@@ -151,8 +151,8 @@ export const CreateInventoryRequisitionSourceSection = withForm({
                       </span>
                       <span
                         className={cn(
-                          "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border border-input transition-colors",
-                          isChecked && "border-primary bg-primary"
+                          'mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border border-input transition-colors',
+                          isChecked && 'border-primary bg-primary',
                         )}
                       >
                         {isChecked && (
@@ -160,7 +160,7 @@ export const CreateInventoryRequisitionSourceSection = withForm({
                         )}
                       </span>
                     </Radio.Root>
-                  )
+                  );
                 })}
               </RadioGroup>
             )}
@@ -171,12 +171,12 @@ export const CreateInventoryRequisitionSourceSection = withForm({
               {(field) => {
                 const isInvalid =
                   field.state.meta.isTouched &&
-                  field.state.meta.errors.length > 0
+                  field.state.meta.errors.length > 0;
 
                 return (
                   <Field data-invalid={isInvalid} className="sm:col-span-2">
                     <FieldLabel className="text-xs font-medium text-foreground">
-                      Job cần lãnh vật tư{" "}
+                      Job cần lãnh vật tư{' '}
                       <span className="text-destructive">*</span>
                     </FieldLabel>
 
@@ -212,14 +212,14 @@ export const CreateInventoryRequisitionSourceSection = withForm({
                                 {!header.isPlaceholder &&
                                   flexRender(
                                     header.column.columnDef.header,
-                                    header.getContext()
+                                    header.getContext(),
                                   )}
                               </TableHead>
                             ))}
                           </TableRow>
                         </TableHeader>
                         <TableBody
-                          className={cn(jobsQuery.isFetching && "opacity-50")}
+                          className={cn(jobsQuery.isFetching && 'opacity-50')}
                         >
                           {table.getRowModel().rows.length === 0 ? (
                             <TableRow>
@@ -228,8 +228,8 @@ export const CreateInventoryRequisitionSourceSection = withForm({
                                   colSpan={columns.length}
                                   title={
                                     jobsQuery.isPending
-                                      ? "Đang tải..."
-                                      : "Không tìm thấy Job"
+                                      ? 'Đang tải...'
+                                      : 'Không tìm thấy Job'
                                   }
                                 />
                               </TableCell>
@@ -237,14 +237,14 @@ export const CreateInventoryRequisitionSourceSection = withForm({
                           ) : (
                             table.getRowModel().rows.map((row) => {
                               const isSelected =
-                                field.state.value === row.original.id
+                                field.state.value === row.original.id;
 
                               return (
                                 <TableRow
                                   key={row.original.id}
                                   className={cn(
-                                    "h-12 cursor-pointer bg-card hover:bg-muted/25",
-                                    isSelected && "bg-primary/5"
+                                    'h-12 cursor-pointer bg-card hover:bg-muted/25',
+                                    isSelected && 'bg-primary/5',
                                   )}
                                   onClick={() =>
                                     !disabled &&
@@ -261,12 +261,12 @@ export const CreateInventoryRequisitionSourceSection = withForm({
                                     >
                                       {flexRender(
                                         cell.column.columnDef.cell,
-                                        cell.getContext()
+                                        cell.getContext(),
                                       )}
                                     </TableCell>
                                   ))}
                                 </TableRow>
-                              )
+                              );
                             })
                           )}
                         </TableBody>
@@ -275,7 +275,7 @@ export const CreateInventoryRequisitionSourceSection = withForm({
 
                     <FieldError errors={field.state.meta.errors} />
                   </Field>
-                )
+                );
               }}
             </form.Field>
           ) : (
@@ -289,6 +289,6 @@ export const CreateInventoryRequisitionSourceSection = withForm({
           )}
         </div>
       </div>
-    )
+    );
   },
-})
+});

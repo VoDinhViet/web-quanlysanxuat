@@ -1,9 +1,10 @@
-import { useMemo } from "react"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { AddCircle, Routing } from "@solar-icons/react"
-
-import { Button } from "@/components/ui/button"
+import { AddCircle, Routing } from '@solar-icons/react';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { useMemo } from 'react';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -11,22 +12,20 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { CreateOperationDialog } from "@/features/operations/components/composites/CreateOperationDialog"
-import { buildOperationColumns } from "@/features/operations/components/composites/OperationsTableColumns"
-import { useRoutePagination } from "@/hooks/use-route-pagination"
-import { cn } from "@/lib/utils"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
-import type { Operation } from "@/lib/types/operation.type"
+} from '@/components/ui/table';
+import { CreateOperationDialog } from '@/features/operations/components/composites/CreateOperationDialog';
+import { buildOperationColumns } from '@/features/operations/components/composites/OperationsTableColumns';
+import { useRoutePagination } from '@/hooks/use-route-pagination';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Operation } from '@/lib/types/operation.type';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
+import { cn } from '@/lib/utils';
 
 type OperationsTableProps = {
-  operations: Operation[]
-  pagination: PaginationMeta
-  isPending: boolean
-}
+  operations: Operation[];
+  pagination: PaginationMeta;
+  isPending: boolean;
+};
 
 // Bảng danh sách công đoạn — phân trang theo `page`/`limit` trên URL (GET /operations trả kèm `pagination`).
 export function OperationsTable({
@@ -34,25 +33,25 @@ export function OperationsTable({
   pagination,
   isPending,
 }: OperationsTableProps) {
-  const { onPageChange, onPageSizeChange } = useRoutePagination()
+  const { onPageChange, onPageSizeChange } = useRoutePagination();
   const columns = useMemo(
     () =>
       buildOperationColumns({
         offset: (pagination.currentPage - 1) * pagination.limit,
       }),
-    [pagination.currentPage, pagination.limit]
-  )
+    [pagination.currentPage, pagination.limit],
+  );
   const table = useTable({
     data: operations,
     columns,
     features: appTableFeatures,
-  })
+  });
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 transition-opacity",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 transition-opacity',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {operations.length === 0 ? (
@@ -88,7 +87,7 @@ export function OperationsTable({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -107,7 +106,7 @@ export function OperationsTable({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -127,5 +126,5 @@ export function OperationsTable({
         className="border-t border-border px-4 py-3 sm:px-5"
       />
     </div>
-  )
+  );
 }

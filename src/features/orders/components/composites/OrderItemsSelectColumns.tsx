@@ -1,18 +1,18 @@
-import { createColumnHelper } from "@tanstack/react-table"
-import type { appTableFeatures } from "@/lib/table-features"
-import { Gallery } from "@solar-icons/react"
-import { Info } from "lucide-react"
+import { Gallery } from '@solar-icons/react';
+import { createColumnHelper } from '@tanstack/react-table';
+import { Info } from 'lucide-react';
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
 
-import { Checkbox } from "@/components/ui/checkbox"
+import { Checkbox } from '@/components/ui/checkbox';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import type { ProductInventoryItem } from "@/lib/types/inventory-product.type"
+} from '@/components/ui/tooltip';
+import type { appTableFeatures } from '@/lib/table-features';
+import type { ProductInventoryItem } from '@/lib/types/inventory-product.type';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // Header có icon (i) giải thích khi hover thay vì rải chú thích thành văn bản choán chỗ trong
 // bảng — cùng khuôn ColumnHeaderWithHint của CreateInventoryRequisitionPickerColumns.tsx, viết
@@ -21,8 +21,8 @@ function ColumnHeaderWithHint({
   label,
   hint,
 }: {
-  label: string
-  hint: string
+  label: string;
+  hint: string;
 }) {
   return (
     <span className="inline-flex items-center gap-1">
@@ -36,7 +36,7 @@ function ColumnHeaderWithHint({
         <TooltipContent>{hint}</TooltipContent>
       </Tooltip>
     </span>
-  )
+  );
 }
 
 // Mỗi dòng bảng mang sẵn cờ isSelected đã tính (không tra cứu qua closure trong cell) — TanStack
@@ -45,28 +45,28 @@ function ColumnHeaderWithHint({
 // buộc `data` đổi tham chiếu mỗi khi chọn/bỏ chọn, nên cell luôn build lại đúng — cùng bài học từ
 // bug checkbox desync đã sửa ở phiên bản popup dialog trước đây (đã xoá).
 export type SelectableProduct = ProductInventoryItem & {
-  isSelected: boolean
-}
+  isSelected: boolean;
+};
 
 // Ảnh sản phẩm: `ZoomableImage` (`<img>` thường + lightbox) thay vì unpic `Image layout="fullWidth"`
 // (srcset/CDN transform làm ảnh vỡ ở bước chọn sản phẩm); ảnh 404 rơi về icon thay vì ô vỡ.
 function ProductThumbnail({ product }: { product: ProductInventoryItem }) {
   if (!product.image) {
-    return <Gallery className="size-5 text-muted-foreground/50" />
+    return <Gallery className="size-5 text-muted-foreground/50" />;
   }
-  return <ZoomableImage image={product.image} alt={product.name} />
+  return <ZoomableImage image={product.image} alt={product.name} />;
 }
 
 const orderItemsSelectColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   SelectableProduct
->()
+>();
 
 type BuildOrderItemsSelectColumnsArgs = {
-  allChecked: boolean
-  onToggleRow: (row: ProductInventoryItem) => void
-  onToggleAll: (checked: boolean) => void
-}
+  allChecked: boolean;
+  onToggleRow: (row: ProductInventoryItem) => void;
+  onToggleAll: (checked: boolean) => void;
+};
 
 // Bảng danh mục sản phẩm dùng chung cho bước "Chọn sản phẩm" của cả 2 wizard Tạo/Sửa đơn hàng —
 // tick chọn ĐÃ LÀ thêm thẳng vào `items` field-array của form (không còn khái niệm "đã có sẵn,
@@ -81,7 +81,7 @@ export function buildOrderItemsSelectColumns({
 }: BuildOrderItemsSelectColumnsArgs) {
   return orderItemsSelectColumnHelper.columns([
     orderItemsSelectColumnHelper.display({
-      id: "select",
+      id: 'select',
       header: () => (
         <Checkbox
           checked={allChecked}
@@ -91,9 +91,9 @@ export function buildOrderItemsSelectColumns({
       ),
       meta: {
         headerClassName:
-          "w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2",
+          'w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2',
         cellClassName:
-          "w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2",
+          'w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2',
       },
       cell: ({ row }) => (
         <Checkbox
@@ -104,11 +104,11 @@ export function buildOrderItemsSelectColumns({
       ),
     }),
     orderItemsSelectColumnHelper.display({
-      id: "product",
-      header: "Sản phẩm",
-      meta: { headerClassName: "min-w-72" },
+      id: 'product',
+      header: 'Sản phẩm',
+      meta: { headerClassName: 'min-w-72' },
       cell: ({ row }) => {
-        const product = row.original
+        const product = row.original;
 
         return (
           <div className="flex min-w-0 items-center gap-3 py-1.5">
@@ -124,26 +124,26 @@ export function buildOrderItemsSelectColumns({
               </p>
             </div>
           </div>
-        )
+        );
       },
     }),
-    orderItemsSelectColumnHelper.accessor("revision", {
-      header: "Rev",
+    orderItemsSelectColumnHelper.accessor('revision', {
+      header: 'Rev',
       meta: {
-        headerClassName: "min-w-16 text-center",
-        cellClassName: "text-center font-mono text-xs",
+        headerClassName: 'min-w-16 text-center',
+        cellClassName: 'text-center font-mono text-xs',
       },
-      cell: ({ getValue }) => getValue() || "—",
+      cell: ({ getValue }) => getValue() || '—',
     }),
     orderItemsSelectColumnHelper.accessor((row) => row.unit.name, {
-      id: "unit",
-      header: "ĐVT",
+      id: 'unit',
+      header: 'ĐVT',
       meta: {
-        headerClassName: "min-w-16 text-center",
-        cellClassName: "text-center",
+        headerClassName: 'min-w-16 text-center',
+        cellClassName: 'text-center',
       },
     }),
-    orderItemsSelectColumnHelper.accessor("onHand", {
+    orderItemsSelectColumnHelper.accessor('onHand', {
       header: () => (
         <ColumnHeaderWithHint
           label="Tồn kho"
@@ -151,12 +151,12 @@ export function buildOrderItemsSelectColumns({
         />
       ),
       meta: {
-        headerClassName: "min-w-20 text-right",
-        cellClassName: "text-right tabular-nums",
+        headerClassName: 'min-w-20 text-right',
+        cellClassName: 'text-right tabular-nums',
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
-    orderItemsSelectColumnHelper.accessor("reserved", {
+    orderItemsSelectColumnHelper.accessor('reserved', {
       header: () => (
         <ColumnHeaderWithHint
           label="Đã giữ"
@@ -164,33 +164,33 @@ export function buildOrderItemsSelectColumns({
         />
       ),
       meta: {
-        headerClassName: "min-w-20 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'min-w-20 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
-    orderItemsSelectColumnHelper.accessor("available", {
+    orderItemsSelectColumnHelper.accessor('available', {
       header: () => (
         <ColumnHeaderWithHint
           label="Khả dụng"
           hint="Tồn kho trừ Đã giữ và nhu cầu đơn hàng mở khác. Chỉ để tham khảo, có thể âm."
         />
       ),
-      meta: { headerClassName: "min-w-20 text-right" },
+      meta: { headerClassName: 'min-w-20 text-right' },
       cell: ({ getValue }) => {
-        const value = getValue()
+        const value = getValue();
         return (
           <span
             className={
               value < 0
-                ? "text-right text-xs text-destructive tabular-nums"
-                : "text-right text-xs font-medium text-foreground tabular-nums"
+                ? 'text-right text-xs text-destructive tabular-nums'
+                : 'text-right text-xs font-medium text-foreground tabular-nums'
             }
           >
             {quantityFormatter.format(value)}
           </span>
-        )
+        );
       },
     }),
-  ])
+  ]);
 }

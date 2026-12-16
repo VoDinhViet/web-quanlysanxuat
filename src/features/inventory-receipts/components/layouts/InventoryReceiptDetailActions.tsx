@@ -1,6 +1,3 @@
-import { useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
 import {
   AltArrowDown,
   CheckCircle,
@@ -8,11 +5,14 @@ import {
   DocumentText,
   FileDownload,
   Printer,
-} from "@solar-icons/react"
-import { Loader2 } from "lucide-react"
-import { toast } from "sonner"
-
-import { Button } from "@/components/ui/button"
+} from '@solar-icons/react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Loader2 } from 'lucide-react';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -20,7 +20,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
+} from '@/components/ui/dialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -28,160 +28,159 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { cancelInventoryReceipt } from "@/features/inventory-receipts/api/server-functions/cancel-inventory-receipt.api"
-import { confirmInventoryReceipt } from "@/features/inventory-receipts/api/server-functions/confirm-inventory-receipt.api"
-import { exportInventoryReceiptPdf } from "@/features/inventory-receipts/api/server-functions/export-inventory-receipt-pdf.api"
-import { postInventoryReceipt } from "@/features/inventory-receipts/api/server-functions/post-inventory-receipt.api"
-import { PostFinishedGoodsReceiptDialog } from "@/features/inventory-receipts/components/composites/PostFinishedGoodsReceiptDialog"
+} from '@/components/ui/dropdown-menu';
+import { cancelInventoryReceipt } from '@/features/inventory-receipts/api/server-functions/cancel-inventory-receipt.api';
+import { confirmInventoryReceipt } from '@/features/inventory-receipts/api/server-functions/confirm-inventory-receipt.api';
+import { exportInventoryReceiptPdf } from '@/features/inventory-receipts/api/server-functions/export-inventory-receipt-pdf.api';
+import { postInventoryReceipt } from '@/features/inventory-receipts/api/server-functions/post-inventory-receipt.api';
+import { PostFinishedGoodsReceiptDialog } from '@/features/inventory-receipts/components/composites/PostFinishedGoodsReceiptDialog';
 import {
   downloadBase64File,
   PDF_MIME_TYPE,
   printBase64Pdf,
-} from "@/lib/download-file"
+} from '@/lib/download-file';
+import type { InventoryReceiptDetail } from '@/lib/types/inventory-receipt.type';
 import {
   InventoryReceiptStatus,
   InventoryReceiptType,
   ReceiptStockKind,
-} from "@/lib/types/inventory-receipt.type"
-import type { InventoryReceiptDetail } from "@/lib/types/inventory-receipt.type"
+} from '@/lib/types/inventory-receipt.type';
 
 type InventoryReceiptDetailActionsProps = {
-  inventoryReceipt: InventoryReceiptDetail
-}
+  inventoryReceipt: InventoryReceiptDetail;
+};
 
-type ConfirmAction = "confirm" | "post" | "cancel" | null
+type ConfirmAction = 'confirm' | 'post' | 'cancel' | null;
 
 export function InventoryReceiptDetailActions({
   inventoryReceipt,
 }: InventoryReceiptDetailActionsProps) {
-  const [confirmAction, setConfirmAction] = useState<ConfirmAction>(null)
-  const queryClient = useQueryClient()
-  const confirmInventoryReceiptFn = useServerFn(confirmInventoryReceipt)
-  const postInventoryReceiptFn = useServerFn(postInventoryReceipt)
-  const cancelInventoryReceiptFn = useServerFn(cancelInventoryReceipt)
+  const [confirmAction, setConfirmAction] = useState<ConfirmAction>(null);
+  const queryClient = useQueryClient();
+  const confirmInventoryReceiptFn = useServerFn(confirmInventoryReceipt);
+  const postInventoryReceiptFn = useServerFn(postInventoryReceipt);
+  const cancelInventoryReceiptFn = useServerFn(cancelInventoryReceipt);
 
-  const exportInventoryReceiptPdfFn = useServerFn(exportInventoryReceiptPdf)
+  const exportInventoryReceiptPdfFn = useServerFn(exportInventoryReceiptPdf);
 
-  const { id: receiptId, stockKind } = inventoryReceipt
-  const isFinishedGoods = stockKind === ReceiptStockKind.FINISHED_GOODS
+  const { id: receiptId, stockKind } = inventoryReceipt;
+  const isFinishedGoods = stockKind === ReceiptStockKind.FINISHED_GOODS;
   // Phiếu thành phẩm từ OQC: kho nhập SL thực đếm khi ghi sổ (xem PostFinishedGoodsReceiptDialog).
   const needsCounting =
     isFinishedGoods &&
-    inventoryReceipt.receiptType === InventoryReceiptType.PRODUCTION
-  const isCountingPost = confirmAction === "post" && needsCounting
+    inventoryReceipt.receiptType === InventoryReceiptType.PRODUCTION;
+  const isCountingPost = confirmAction === 'post' && needsCounting;
   const readPermission = isFinishedGoods
-    ? "finished-goods-receipts:read"
-    : "inventory:read"
+    ? 'finished-goods-receipts:read'
+    : 'inventory:read';
   const updatePermission = isFinishedGoods
-    ? "finished-goods-receipts:update"
-    : "inventory:update"
+    ? 'finished-goods-receipts:update'
+    : 'inventory:update';
 
   const { mutateAsync: fetchPdf, isPending: isFetchingPdf } = useMutation({
     mutationFn: () =>
       exportInventoryReceiptPdfFn({ data: { receiptId, stockKind } }),
-  })
+  });
 
   const handlePrint = () => {
     toast.promise(
       fetchPdf().then(({ base64 }) => {
-        printBase64Pdf(base64)
+        printBase64Pdf(base64);
       }),
       {
-        loading: "Đang tải dữ liệu in...",
-        success: "Đã mở bản in phiếu nhập kho",
-        error: (error) => error.message || "In thất bại",
-      }
-    )
-  }
+        loading: 'Đang tải dữ liệu in...',
+        success: 'Đã mở bản in phiếu nhập kho',
+        error: (error) => error.message || 'In thất bại',
+      },
+    );
+  };
 
   const handleExportPdf = () => {
     toast.promise(
       fetchPdf().then(({ base64, filename }) => {
-        downloadBase64File(base64, filename, PDF_MIME_TYPE)
+        downloadBase64File(base64, filename, PDF_MIME_TYPE);
       }),
       {
-        loading: "Đang tạo phiếu nhập kho...",
-        success: "Đã xuất phiếu nhập kho",
-        error: (error) => error.message || "Xuất file thất bại",
-      }
-    )
-  }
+        loading: 'Đang tạo phiếu nhập kho...',
+        success: 'Đã xuất phiếu nhập kho',
+        error: (error) => error.message || 'Xuất file thất bại',
+      },
+    );
+  };
 
   // Confirming/posting a receipt moves stock, opens IQC inspections and advances the
   // production order/job it was received for. Cancelling also cancels its draft supplier returns.
   const invalidate = () =>
     Promise.all([
-      queryClient.invalidateQueries({ queryKey: ["inventory-receipts"] }),
-      queryClient.invalidateQueries({ queryKey: ["supplier-returns"] }),
-      queryClient.invalidateQueries({ queryKey: ["inventory-products"] }),
-      queryClient.invalidateQueries({ queryKey: ["iqc"] }),
-      queryClient.invalidateQueries({ queryKey: ["ncrs"] }),
-      queryClient.invalidateQueries({ queryKey: ["production-orders"] }),
-      queryClient.invalidateQueries({ queryKey: ["production-jobs"] }),
-      queryClient.invalidateQueries({ queryKey: ["purchase-orders"] }),
-      queryClient.invalidateQueries({ queryKey: ["purchase-ledger"] }),
-      queryClient.invalidateQueries({ queryKey: ["payment-requests"] }),
-      queryClient.invalidateQueries({ queryKey: ["reports"] }),
-    ])
+      queryClient.invalidateQueries({ queryKey: ['inventory-receipts'] }),
+      queryClient.invalidateQueries({ queryKey: ['supplier-returns'] }),
+      queryClient.invalidateQueries({ queryKey: ['inventory-products'] }),
+      queryClient.invalidateQueries({ queryKey: ['iqc'] }),
+      queryClient.invalidateQueries({ queryKey: ['ncrs'] }),
+      queryClient.invalidateQueries({ queryKey: ['production-orders'] }),
+      queryClient.invalidateQueries({ queryKey: ['production-jobs'] }),
+      queryClient.invalidateQueries({ queryKey: ['purchase-orders'] }),
+      queryClient.invalidateQueries({ queryKey: ['purchase-ledger'] }),
+      queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
+      queryClient.invalidateQueries({ queryKey: ['reports'] }),
+    ]);
 
   const confirmMutation = useMutation({
     mutationFn: () =>
       confirmInventoryReceiptFn({ data: { receiptId, stockKind } }),
     onSuccess: async () => {
-      await invalidate()
-      setConfirmAction(null)
+      await invalidate();
+      setConfirmAction(null);
     },
-  })
+  });
 
   const postMutation = useMutation({
     mutationFn: () =>
       postInventoryReceiptFn({ data: { receiptId, stockKind } }),
     onSuccess: async () => {
-      await invalidate()
-      setConfirmAction(null)
+      await invalidate();
+      setConfirmAction(null);
     },
-  })
+  });
 
   const cancelMutation = useMutation({
     mutationFn: () =>
       cancelInventoryReceiptFn({ data: { receiptId, stockKind } }),
     onSuccess: async () => {
-      await invalidate()
-      setConfirmAction(null)
+      await invalidate();
+      setConfirmAction(null);
     },
-  })
+  });
 
-  const isDraft = inventoryReceipt.status === InventoryReceiptStatus.DRAFT
+  const isDraft = inventoryReceipt.status === InventoryReceiptStatus.DRAFT;
   const isPendingIqc =
-    inventoryReceipt.status === InventoryReceiptStatus.PENDING_IQC
-  const isPosted = inventoryReceipt.status === InventoryReceiptStatus.POSTED
+    inventoryReceipt.status === InventoryReceiptStatus.PENDING_IQC;
+  const isPosted = inventoryReceipt.status === InventoryReceiptStatus.POSTED;
   const isCancelled =
-    inventoryReceipt.status === InventoryReceiptStatus.CANCELLED
+    inventoryReceipt.status === InventoryReceiptStatus.CANCELLED;
   // `post` accepts PENDING_RECEIPT, PENDING_IQC and IQC_COMPLETED (backend re-checks IQC
   // completion itself, E153 if not done yet) — same button for all, no local IQC-completion
   // lookup needed.
   const canPost =
     inventoryReceipt.status === InventoryReceiptStatus.PENDING_RECEIPT ||
     inventoryReceipt.status === InventoryReceiptStatus.IQC_COMPLETED ||
-    isPendingIqc
+    isPendingIqc;
 
   const activeMutation =
-    confirmAction === "confirm"
+    confirmAction === 'confirm'
       ? confirmMutation
-      : confirmAction === "post"
+      : confirmAction === 'post'
         ? postMutation
-        : cancelMutation
+        : cancelMutation;
 
   const closeConfirm = (open: boolean) => {
     if (!open) {
-      setConfirmAction(null)
-      confirmMutation.reset()
-      postMutation.reset()
-      cancelMutation.reset()
+      setConfirmAction(null);
+      confirmMutation.reset();
+      postMutation.reset();
+      cancelMutation.reset();
     }
-  }
+  };
 
   return (
     <div className="flex shrink-0 flex-col items-end gap-2">
@@ -243,7 +242,7 @@ export function InventoryReceiptDetailActions({
 
         {isDraft && (
           <PermissionGate permission={updatePermission}>
-            <Button type="button" onClick={() => setConfirmAction("confirm")}>
+            <Button type="button" onClick={() => setConfirmAction('confirm')}>
               <CheckCircle className="size-4" />
               Xác nhận
             </Button>
@@ -252,7 +251,7 @@ export function InventoryReceiptDetailActions({
 
         {canPost && (
           <PermissionGate permission={updatePermission}>
-            <Button type="button" onClick={() => setConfirmAction("post")}>
+            <Button type="button" onClick={() => setConfirmAction('post')}>
               <CheckCircle className="size-4" />
               Xác nhận nhập kho
             </Button>
@@ -265,7 +264,7 @@ export function InventoryReceiptDetailActions({
               type="button"
               variant="outline"
               className="border-destructive/40 text-destructive"
-              onClick={() => setConfirmAction("cancel")}
+              onClick={() => setConfirmAction('cancel')}
             >
               <CloseCircle className="size-4" />
               Hủy phiếu
@@ -293,36 +292,36 @@ export function InventoryReceiptDetailActions({
           <DialogContent>
             <DialogHeader>
               <DialogTitle>
-                {confirmAction === "confirm"
-                  ? "Xác nhận phiếu nhập kho"
-                  : confirmAction === "post"
-                    ? "Xác nhận nhập kho"
-                    : "Hủy phiếu nhập kho"}
+                {confirmAction === 'confirm'
+                  ? 'Xác nhận phiếu nhập kho'
+                  : confirmAction === 'post'
+                    ? 'Xác nhận nhập kho'
+                    : 'Hủy phiếu nhập kho'}
               </DialogTitle>
               <DialogDescription>
-                {confirmAction === "confirm" ? (
+                {confirmAction === 'confirm' ? (
                   <>
-                    Xác nhận phiếu{" "}
+                    Xác nhận phiếu{' '}
                     <span className="font-mono font-medium text-foreground">
                       {inventoryReceipt.code}
-                    </span>{" "}
+                    </span>{' '}
                     — nếu phiếu yêu cầu QC sẽ chuyển sang chờ kiểm tra chất
                     lượng (IQC), ngược lại chuyển thẳng sang chờ nhập kho. Chưa
                     cộng tồn kho ở bước này.
                   </>
-                ) : confirmAction === "post" ? (
+                ) : confirmAction === 'post' ? (
                   <>
-                    Xác nhận phiếu{" "}
+                    Xác nhận phiếu{' '}
                     <span className="font-mono font-medium text-foreground">
                       {inventoryReceipt.code}
-                    </span>{" "}
-                    sẽ cộng tồn kho theo các dòng{" "}
-                    {isFinishedGoods ? "thành phẩm" : "vật tư"} đã khai báo. Sau
+                    </span>{' '}
+                    sẽ cộng tồn kho theo các dòng{' '}
+                    {isFinishedGoods ? 'thành phẩm' : 'vật tư'} đã khai báo. Sau
                     khi xác nhận, phiếu không thể sửa được nữa.
                   </>
                 ) : (
                   <>
-                    Bạn chắc chắn muốn hủy phiếu{" "}
+                    Bạn chắc chắn muốn hủy phiếu{' '}
                     <span className="font-mono font-medium text-foreground">
                       {inventoryReceipt.code}
                     </span>
@@ -348,24 +347,24 @@ export function InventoryReceiptDetailActions({
                 Đóng
               </Button>
               <Button
-                variant={confirmAction === "cancel" ? "destructive" : "default"}
+                variant={confirmAction === 'cancel' ? 'destructive' : 'default'}
                 onClick={() => {
-                  if (confirmAction === "confirm") {
-                    confirmMutation.mutate()
-                  } else if (confirmAction === "post") {
-                    postMutation.mutate()
+                  if (confirmAction === 'confirm') {
+                    confirmMutation.mutate();
+                  } else if (confirmAction === 'post') {
+                    postMutation.mutate();
                   } else {
-                    cancelMutation.mutate()
+                    cancelMutation.mutate();
                   }
                 }}
                 disabled={activeMutation.isPending}
               >
-                {activeMutation.isPending ? "Đang xử lý…" : "Xác nhận"}
+                {activeMutation.isPending ? 'Đang xử lý…' : 'Xác nhận'}
               </Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
       )}
     </div>
-  )
+  );
 }

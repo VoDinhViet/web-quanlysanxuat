@@ -1,23 +1,23 @@
-import { createServerFn } from "@tanstack/react-start"
-import axios from "axios"
+import { createServerFn } from '@tanstack/react-start';
+import axios from 'axios';
 
-import { iqcSearchSchema } from "@/features/iqc/schemas/iqc-search.schema"
-import { http, logHttpError } from "@/lib/http"
-import type { ApiErrorResponse } from "@/lib/http"
+import { iqcSearchSchema } from '@/features/iqc/schemas/iqc-search.schema';
+import type { ApiErrorResponse } from '@/lib/http';
+import { http, logHttpError } from '@/lib/http';
 
-const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
-const defaultExportFilename = "iqc.xlsx"
+const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
+const defaultExportFilename = 'iqc.xlsx';
 
 function resolveExportIqcErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE
+    return GENERIC_ERROR_MESSAGE;
   }
 
   switch (error.response?.data.errorCode) {
-    case "auth.error.forbidden":
-      return "Bạn không có quyền xuất Excel danh sách IQC."
+    case 'auth.error.forbidden':
+      return 'Bạn không có quyền xuất Excel danh sách IQC.';
     default:
-      return GENERIC_ERROR_MESSAGE
+      return GENERIC_ERROR_MESSAGE;
   }
 }
 
@@ -28,36 +28,36 @@ const exportIqcParamsSchema = iqcSearchSchema.pick({
   supplierId: true,
   result: true,
   status: true,
-})
+});
 
-export type ExportIqcResult = { base64: string; filename: string }
+export type ExportIqcResult = { base64: string; filename: string };
 
 // `responseType: "arraybuffer"` vì server function chạy Node, không có Blob của DOM — decode
 // base64 thành Blob ở client qua `downloadBase64File`. Filename đọc từ `Content-Disposition` backend
 // trả sẵn, không tự sinh lại ở FE.
-export const exportIqc = createServerFn({ method: "GET" })
+export const exportIqc = createServerFn({ method: 'GET' })
   .validator(exportIqcParamsSchema)
   .handler(async ({ data }): Promise<ExportIqcResult> => {
     try {
-      const response = await http.get<ArrayBuffer>("/api/iqc/export", {
+      const response = await http.get<ArrayBuffer>('/api/iqc/export', {
         params: data,
-        responseType: "arraybuffer",
-      })
+        responseType: 'arraybuffer',
+      });
 
-      const disposition = response.headers["content-disposition"] as
+      const disposition = response.headers['content-disposition'] as
         | string
-        | undefined
+        | undefined;
       const filename =
-        /filename="?([^"]+)"?/.exec(disposition ?? "")?.[1] ??
-        defaultExportFilename
+        /filename="?([^"]+)"?/.exec(disposition ?? '')?.[1] ??
+        defaultExportFilename;
 
       return {
-        base64: Buffer.from(response.data).toString("base64"),
+        base64: Buffer.from(response.data).toString('base64'),
         filename,
-      }
+      };
     } catch (error) {
-      logHttpError(error, "exportIqc")
+      logHttpError(error, 'exportIqc');
 
-      throw new Error(resolveExportIqcErrorMessage(error))
+      throw new Error(resolveExportIqcErrorMessage(error));
     }
-  })
+  });

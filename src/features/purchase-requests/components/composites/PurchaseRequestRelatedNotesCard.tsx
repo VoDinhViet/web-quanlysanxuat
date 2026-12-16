@@ -1,22 +1,22 @@
-import { useQuery } from "@tanstack/react-query"
+import { useQuery } from '@tanstack/react-query';
 
-import { RelatedNotesCard } from "@/components/shared/composites/RelatedNotesCard"
-import { purchaseRequestRelatedNotesQueryOptions } from "@/features/purchase-requests/api/options"
+import { RelatedNotesCard } from '@/components/shared/composites/RelatedNotesCard';
+import { purchaseRequestRelatedNotesQueryOptions } from '@/features/purchase-requests/api/options';
 
 type PurchaseRequestRelatedNotesCardProps = {
-  purchaseRequestId: string
-}
+  purchaseRequestId: string;
+};
 
 export function PurchaseRequestRelatedNotesCard({
   purchaseRequestId,
 }: PurchaseRequestRelatedNotesCardProps) {
   const { data } = useQuery(
-    purchaseRequestRelatedNotesQueryOptions(purchaseRequestId)
-  )
+    purchaseRequestRelatedNotesQueryOptions(purchaseRequestId),
+  );
 
   if (!data) {
-    return null
+    return null;
   }
 
-  return <RelatedNotesCard data={data} excludeId={purchaseRequestId} />
+  return <RelatedNotesCard data={data} excludeId={purchaseRequestId} />;
 }

@@ -1,33 +1,33 @@
-import { useMemo, useState } from "react"
 import {
   CheckCircle,
   DangerCircle,
   Import,
   ListCheck,
-} from "@solar-icons/react"
+} from '@solar-icons/react';
+import { useMemo, useState } from 'react';
 
-import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
-import { Spinner } from "@/components/ui/spinner"
-import { Label } from "@/components/ui/label"
-import { ImportSuppliesRowDialog } from "@/features/supplies/components/composites/ImportSuppliesRowDialog"
-import { ImportSuppliesPreviewTable } from "@/features/supplies/components/composites/ImportSuppliesPreviewTable"
-import { hasRowErrors } from "@/features/supplies/constants/import-supply-rows"
-import { supplyImportFields } from "@/lib/types/supply.type"
-import type { SupplyImportPreviewRow } from "@/lib/types/supply.type"
-import { cn } from "@/lib/utils"
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
+import { Spinner } from '@/components/ui/spinner';
+import { ImportSuppliesPreviewTable } from '@/features/supplies/components/composites/ImportSuppliesPreviewTable';
+import { ImportSuppliesRowDialog } from '@/features/supplies/components/composites/ImportSuppliesRowDialog';
+import { hasRowErrors } from '@/features/supplies/constants/import-supply-rows';
+import type { SupplyImportPreviewRow } from '@/lib/types/supply.type';
+import { supplyImportFields } from '@/lib/types/supply.type';
+import { cn } from '@/lib/utils';
 
 type ImportSuppliesPreviewCardProps = {
-  rows: SupplyImportPreviewRow[]
-  isPending: boolean
+  rows: SupplyImportPreviewRow[];
+  isPending: boolean;
   onRowSave: (
     rowNumber: number,
-    values: SupplyImportPreviewRow["values"]
-  ) => void
-  onDeleteRow: (rowNumber: number) => void
-  onCancel: () => void
-  onSubmit: () => void
-}
+    values: SupplyImportPreviewRow['values'],
+  ) => void;
+  onDeleteRow: (rowNumber: number) => void;
+  onCancel: () => void;
+  onSubmit: () => void;
+};
 
 export function ImportSuppliesPreviewCard({
   rows,
@@ -37,13 +37,13 @@ export function ImportSuppliesPreviewCard({
   onCancel,
   onSubmit,
 }: ImportSuppliesPreviewCardProps) {
-  const [onlyInvalid, setOnlyInvalid] = useState(false)
-  const [editingRowNumber, setEditingRowNumber] = useState<number | null>(null)
+  const [onlyInvalid, setOnlyInvalid] = useState(false);
+  const [editingRowNumber, setEditingRowNumber] = useState<number | null>(null);
   const editingRow =
-    rows.find((row) => row.rowNumber === editingRowNumber) ?? null
-  const invalidRows = useMemo(() => rows.filter(hasRowErrors), [rows])
-  const invalidCount = invalidRows.length
-  const visibleRows = onlyInvalid ? invalidRows : rows
+    rows.find((row) => row.rowNumber === editingRowNumber) ?? null;
+  const invalidRows = useMemo(() => rows.filter(hasRowErrors), [rows]);
+  const invalidCount = invalidRows.length;
+  const visibleRows = onlyInvalid ? invalidRows : rows;
 
   return (
     <section>
@@ -119,7 +119,7 @@ export function ImportSuppliesPreviewCard({
             ) : (
               <Import className="size-4" />
             )}
-            {isPending ? "Đang nhập..." : `Nhập ${rows.length} vật tư`}
+            {isPending ? 'Đang nhập...' : `Nhập ${rows.length} vật tư`}
           </Button>
         </div>
       </div>
@@ -128,12 +128,12 @@ export function ImportSuppliesPreviewCard({
         row={editingRow}
         onClose={() => setEditingRowNumber(null)}
         onSave={(rowNumber, values) => {
-          onRowSave(rowNumber, values)
-          setEditingRowNumber(null)
+          onRowSave(rowNumber, values);
+          setEditingRowNumber(null);
         }}
       />
     </section>
-  )
+  );
 }
 
 function PreviewEmpty() {
@@ -152,14 +152,14 @@ function PreviewEmpty() {
           <span
             key={field.key}
             className={cn(
-              "rounded-full border px-2.5 py-0.5 text-xs",
+              'rounded-full border px-2.5 py-0.5 text-xs',
               field.required
-                ? "border-primary/30 bg-primary/10 font-medium text-primary"
-                : "text-muted-foreground"
+                ? 'border-primary/30 bg-primary/10 font-medium text-primary'
+                : 'text-muted-foreground',
             )}
           >
             {field.label}
-            {field.required && " *"}
+            {field.required && ' *'}
           </span>
         ))}
       </div>
@@ -167,5 +167,5 @@ function PreviewEmpty() {
         <span className="font-medium text-primary">*</span> là cột bắt buộc
       </p>
     </div>
-  )
+  );
 }

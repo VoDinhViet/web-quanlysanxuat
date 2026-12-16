@@ -1,8 +1,15 @@
-import { ClipboardCheck, SendSquare } from "@solar-icons/react"
-import { ClipboardList } from "lucide-react"
-
-import { Badge } from "@/components/ui/badge"
-import { Button, LinkButton } from "@/components/ui/button"
+import { ClipboardCheck, SendSquare } from '@solar-icons/react';
+import { ClipboardList } from 'lucide-react';
+import { formatJobOperationDueDate } from '@/components/shared/composites/JobOperationDueDateCell';
+import {
+  JobOperationReportDialog,
+  resolveJobOperationReportDisabledReason,
+} from '@/components/shared/composites/JobOperationReportDialog';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Badge } from '@/components/ui/badge';
+import { Button, LinkButton } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -10,37 +17,29 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
+} from '@/components/ui/table';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import {
-  JobOperationReportDialog,
-  resolveJobOperationReportDisabledReason,
-} from "@/components/shared/composites/JobOperationReportDialog"
-import { formatJobOperationDueDate } from "@/components/shared/composites/JobOperationDueDateCell"
-import { ProductionExecutionImageCell } from "@/features/production-execution/components/primitives/ProductionExecutionJobTableCells"
-import { OperationType } from "@/lib/types/operation.type"
-import type { PartRow } from "@/features/production-execution/constants/production-execution-parts"
-import type { OutsourceableOperation } from "@/lib/types/outsourcing-order.type"
-import type { ProductionJobStatus } from "@/lib/types/production-job.type"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/tooltip';
+import { ProductionExecutionImageCell } from '@/features/production-execution/components/primitives/ProductionExecutionJobTableCells';
+import type { PartRow } from '@/features/production-execution/constants/production-execution-parts';
+import { OperationType } from '@/lib/types/operation.type';
+import type { OutsourceableOperation } from '@/lib/types/outsourcing-order.type';
+import type { ProductionJobStatus } from '@/lib/types/production-job.type';
+import { cn } from '@/lib/utils';
 
-const columnCount = 11
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const columnCount = 11;
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type ProductionExecutionPartsTableProps = {
-  productionJobId: string
-  rows: PartRow[]
-  jobStatus: ProductionJobStatus
-  outsourceableByOperationId: Map<string, OutsourceableOperation>
-  hasSearchTerm: boolean
-}
+  productionJobId: string;
+  rows: PartRow[];
+  jobStatus: ProductionJobStatus;
+  outsourceableByOperationId: Map<string, OutsourceableOperation>;
+  hasSearchTerm: boolean;
+};
 
 // Một dòng / Part của công đoạn đang chọn. Bước Lắp ráp (node itemType = 'FG') chỉ mở khi mọi
 // chi tiết khác (non-FG) đã hoàn thành (E210) — tính từ chính `rows` (mỗi Part có đúng công
@@ -54,8 +53,8 @@ export function ProductionExecutionPartsTable({
 }: ProductionExecutionPartsTableProps) {
   const hasPendingNonFgOperations = rows.some(
     ({ bomItem, operation }) =>
-      bomItem.itemType !== "FG" && operation.completedDate === null
-  )
+      bomItem.itemType !== 'FG' && operation.completedDate === null,
+  );
 
   return (
     <div className="overflow-x-auto rounded-md border border-border/50 bg-card">
@@ -106,8 +105,8 @@ export function ProductionExecutionPartsTable({
                   icon={ClipboardList}
                   title={
                     hasSearchTerm
-                      ? "Không có sản phẩm nào khớp từ khóa."
-                      : "Công đoạn này chưa có sản phẩm nào trong Job."
+                      ? 'Không có sản phẩm nào khớp từ khóa.'
+                      : 'Công đoạn này chưa có sản phẩm nào trong Job.'
                   }
                 />
               </TableCell>
@@ -121,7 +120,7 @@ export function ProductionExecutionPartsTable({
                 index={index}
                 jobStatus={jobStatus}
                 isAssemblyBlocked={
-                  row.bomItem.itemType === "FG" && hasPendingNonFgOperations
+                  row.bomItem.itemType === 'FG' && hasPendingNonFgOperations
                 }
                 outsourceableByOperationId={outsourceableByOperationId}
               />
@@ -130,17 +129,17 @@ export function ProductionExecutionPartsTable({
         </TableBody>
       </Table>
     </div>
-  )
+  );
 }
 
 type PartTableRowProps = {
-  productionJobId: string
-  row: PartRow
-  index: number
-  jobStatus: ProductionJobStatus
-  isAssemblyBlocked: boolean
-  outsourceableByOperationId: Map<string, OutsourceableOperation>
-}
+  productionJobId: string;
+  row: PartRow;
+  index: number;
+  jobStatus: ProductionJobStatus;
+  isAssemblyBlocked: boolean;
+  outsourceableByOperationId: Map<string, OutsourceableOperation>;
+};
 
 function PartTableRow({
   productionJobId,
@@ -150,11 +149,11 @@ function PartTableRow({
   isAssemblyBlocked,
   outsourceableByOperationId,
 }: PartTableRowProps) {
-  const { bomItem, operation } = row
+  const { bomItem, operation } = row;
   const outsourceable =
     operation.type === OperationType.OUTSOURCE
       ? outsourceableByOperationId.get(operation.id)
-      : undefined
+      : undefined;
 
   return (
     <TableRow className="h-16 bg-card hover:bg-muted/25">
@@ -191,10 +190,10 @@ function PartTableRow({
       </TableCell>
       <TableCell
         className={cn(
-          "text-center tabular-nums",
+          'text-center tabular-nums',
           operation.rejectedQuantity > 0
-            ? "font-medium text-destructive"
-            : "text-muted-foreground"
+            ? 'font-medium text-destructive'
+            : 'text-muted-foreground',
         )}
       >
         {quantityFormatter.format(operation.rejectedQuantity)}
@@ -206,7 +205,7 @@ function PartTableRow({
         {formatJobOperationDueDate(operation.dueDate)}
       </TableCell>
       <TableCell className="text-center">
-        {operation.nextOperationName ?? "—"}
+        {operation.nextOperationName ?? '—'}
       </TableCell>
       <TableCell className="text-center">
         <PartActionCell
@@ -218,16 +217,16 @@ function PartTableRow({
         />
       </TableCell>
     </TableRow>
-  )
+  );
 }
 
 type PartActionCellProps = {
-  productionJobId: string
-  row: PartRow
-  jobStatus: ProductionJobStatus
-  isAssemblyBlocked: boolean
-  outsourceable: OutsourceableOperation | undefined
-}
+  productionJobId: string;
+  row: PartRow;
+  jobStatus: ProductionJobStatus;
+  isAssemblyBlocked: boolean;
+  outsourceable: OutsourceableOperation | undefined;
+};
 
 function PartActionCell({
   productionJobId,
@@ -236,7 +235,7 @@ function PartActionCell({
   isAssemblyBlocked,
   outsourceable,
 }: PartActionCellProps) {
-  const { operation } = row
+  const { operation } = row;
 
   if (operation.type === OperationType.OUTSOURCE) {
     return (
@@ -247,14 +246,14 @@ function PartActionCell({
           outsourceable !== undefined && outsourceable.remainingQuantity <= 0
         }
       />
-    )
+    );
   }
 
   const disabledReason = resolveJobOperationReportDisabledReason(
     jobStatus,
     operation.type,
-    isAssemblyBlocked
-  )
+    isAssemblyBlocked,
+  );
 
   return (
     <PermissionGate permission="production-execution:report">
@@ -274,18 +273,18 @@ function PartActionCell({
           }
         />
         <TooltipContent>
-          {disabledReason ?? "Nhập báo cáo hoàn thành"}
+          {disabledReason ?? 'Nhập báo cáo hoàn thành'}
         </TooltipContent>
       </Tooltip>
     </PermissionGate>
-  )
+  );
 }
 
 type OutsourceSendButtonProps = {
-  productionJobId: string
-  operationId: string | null
-  isFullySent: boolean
-}
+  productionJobId: string;
+  operationId: string | null;
+  isFullySent: boolean;
+};
 
 function OutsourceSendButton({
   productionJobId,
@@ -293,10 +292,10 @@ function OutsourceSendButton({
   isFullySent,
 }: OutsourceSendButtonProps) {
   const className = cn(
-    "text-xs",
+    'text-xs',
     !isFullySent &&
-      "border-amber-200 bg-amber-50 text-amber-700 hover:border-amber-300 hover:bg-amber-100 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-400 dark:hover:bg-amber-500/20"
-  )
+      'border-amber-200 bg-amber-50 text-amber-700 hover:border-amber-300 hover:bg-amber-100 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-400 dark:hover:bg-amber-500/20',
+  );
 
   const button = isFullySent ? (
     <Button type="button" size="sm" disabled className={className}>
@@ -315,7 +314,7 @@ function OutsourceSendButton({
       <SendSquare className="size-3.5" />
       Gửi gia công ngoài
     </LinkButton>
-  )
+  );
 
   return (
     <RoutePermissionGate route="/manage/outsourcing-orders/create">
@@ -330,5 +329,5 @@ function OutsourceSendButton({
         button
       )}
     </RoutePermissionGate>
-  )
+  );
 }

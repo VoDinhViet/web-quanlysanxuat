@@ -1,10 +1,10 @@
-import { Link } from "@tanstack/react-router"
-import { Info, PackageOpen, PackageSearch, TriangleAlert } from "lucide-react"
-import { AddCircle } from "@solar-icons/react"
-import { useMemo } from "react"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-
+import { AddCircle } from '@solar-icons/react';
+import { Link } from '@tanstack/react-router';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Info, PackageOpen, PackageSearch, TriangleAlert } from 'lucide-react';
+import { useMemo } from 'react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -12,18 +12,17 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Button } from "@/components/ui/button"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { CreatePurchaseRequestItemsDialog } from "@/features/purchase-requests/components/composites/CreatePurchaseRequestItemsDialog"
-import { buildPurchaseRequestItemColumns } from "@/features/purchase-requests/components/composites/PurchaseRequestItemsTableColumns"
-import { PurchaseRequestStatus } from "@/lib/types/purchase-request.type"
-import type { PurchaseRequestDetail } from "@/lib/types/purchase-request.type"
+} from '@/components/ui/table';
+import { CreatePurchaseRequestItemsDialog } from '@/features/purchase-requests/components/composites/CreatePurchaseRequestItemsDialog';
+import { buildPurchaseRequestItemColumns } from '@/features/purchase-requests/components/composites/PurchaseRequestItemsTableColumns';
+import { appTableFeatures } from '@/lib/table-features';
+import type { PurchaseRequestDetail } from '@/lib/types/purchase-request.type';
+import { PurchaseRequestStatus } from '@/lib/types/purchase-request.type';
 
 type PurchaseRequestItemsSectionProps = {
-  purchaseRequest: PurchaseRequestDetail
-  canUpdate: boolean
-}
+  purchaseRequest: PurchaseRequestDetail;
+  canUpdate: boolean;
+};
 
 // Section header + table, same "tiêu đề dải" idiom as InfoSection in ProductionJobInfoTab.tsx —
 // a single-section screen doesn't earn a Tabs strip (rule "no abstraction until the 3rd use").
@@ -31,24 +30,24 @@ export function PurchaseRequestItemsSection({
   purchaseRequest,
   canUpdate,
 }: PurchaseRequestItemsSectionProps) {
-  const { items: rows, status } = purchaseRequest
+  const { items: rows, status } = purchaseRequest;
   // Sửa/xoá/thêm dòng cùng cửa ở backend: Nháp hoặc Bị từ chối (Bị từ chối tự về Nháp).
   const editable =
     canUpdate &&
     (status === PurchaseRequestStatus.DRAFT ||
-      status === PurchaseRequestStatus.REJECTED)
+      status === PurchaseRequestStatus.REJECTED);
 
   const columns = useMemo(
     () => buildPurchaseRequestItemColumns({ status, canUpdate }),
-    [status, canUpdate]
-  )
+    [status, canUpdate],
+  );
 
   const table = useTable({
     data: rows,
     columns,
     getRowId: (purchaseRequestItem) => purchaseRequestItem.id,
     features: appTableFeatures,
-  })
+  });
 
   return (
     <div className="not-first:border-t not-first:border-border">
@@ -88,7 +87,7 @@ export function PurchaseRequestItemsSection({
                   {!header.isPlaceholder &&
                     flexRender(
                       header.column.columnDef.header,
-                      header.getContext()
+                      header.getContext(),
                     )}
                 </TableHead>
               ))}
@@ -119,10 +118,10 @@ export function PurchaseRequestItemsSection({
           <span>
             <span className="font-medium text-foreground">
               Tồn thực tế, Nhu cầu BOM, Tồn khả dụng, Đã báo tồn
-            </span>{" "}
-            đọc trực tiếp lúc xem;{" "}
+            </span>{' '}
+            đọc trực tiếp lúc xem;{' '}
             <span className="font-medium text-foreground">SL đề xuất</span> là
-            phần thiếu đã chốt lúc tạo phiếu. Xem thêm tại{" "}
+            phần thiếu đã chốt lúc tạo phiếu. Xem thêm tại{' '}
             <Link
               to="/manage/inventory-supplies"
               search={{ page: 1, limit: 10 }}
@@ -137,7 +136,7 @@ export function PurchaseRequestItemsSection({
           <p className="flex items-start gap-2">
             <TriangleAlert className="mt-0.5 size-3.5 shrink-0 text-warning" />
             <span>
-              Sửa/xóa dòng được khi phiếu ở trạng thái{" "}
+              Sửa/xóa dòng được khi phiếu ở trạng thái{' '}
               <span className="font-medium text-foreground">
                 Nháp hoặc Bị từ chối
               </span>
@@ -147,5 +146,5 @@ export function PurchaseRequestItemsSection({
         )}
       </div>
     </div>
-  )
+  );
 }

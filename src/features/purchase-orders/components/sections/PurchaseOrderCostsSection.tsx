@@ -1,5 +1,3 @@
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
 import {
   BillList,
   Delivery,
@@ -8,37 +6,38 @@ import {
   Notes,
   Sale,
   WalletMoney,
-} from "@solar-icons/react"
-import { useState } from "react"
-import type { ComponentType, ReactNode } from "react"
-import { toast } from "sonner"
+} from '@solar-icons/react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import type { ComponentType, ReactNode } from 'react';
+import { useState } from 'react';
+import { NumericFormat } from 'react-number-format';
+import { toast } from 'sonner';
 
-import { NumericFormat } from "react-number-format"
-
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { updatePurchaseOrder } from "@/features/purchase-orders/api/server-functions/update-purchase-order.api"
-import { updatePurchaseOrderAdvancePayment } from "@/features/purchase-orders/api/server-functions/update-purchase-order-advance-payment.api"
-import { currencyFormatter } from "@/lib/currency"
-import { cn } from "@/lib/utils"
-import { toVietnameseCurrencyWords } from "@/lib/vietnamese-number-words"
-import type { PurchaseOrderDetail } from "@/lib/types/purchase-order.type"
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { updatePurchaseOrder } from '@/features/purchase-orders/api/server-functions/update-purchase-order.api';
+import { updatePurchaseOrderAdvancePayment } from '@/features/purchase-orders/api/server-functions/update-purchase-order-advance-payment.api';
+import { currencyFormatter } from '@/lib/currency';
+import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
+import { cn } from '@/lib/utils';
+import { toVietnameseCurrencyWords } from '@/lib/vietnamese-number-words';
 
 type PurchaseOrderCostsSectionProps = {
-  purchaseOrder: PurchaseOrderDetail
-  editable: boolean
+  purchaseOrder: PurchaseOrderDetail;
+  editable: boolean;
   // Tạm ứng NCC sửa được rộng hơn VAT/chi phí khác: cả khi PO đã đặt, tới khi YCTT đã chi.
-  advancePaymentEditable: boolean
-}
+  advancePaymentEditable: boolean;
+};
 
 type CostFieldsPayload = Partial<
-  Pick<PurchaseOrderDetail, "vatPercent" | "otherCost" | "otherCostNote">
->
+  Pick<PurchaseOrderDetail, 'vatPercent' | 'otherCost' | 'otherCostNote'>
+>;
 
 type SuffixedInputProps = {
-  suffix: string
-  children: ReactNode
-}
+  suffix: string;
+  children: ReactNode;
+};
 
 // Đơn vị nằm trong ô (đè lên mép phải) để người nhập biết ô này nhập % hay tiền VNĐ.
 function SuffixedInput({ suffix, children }: SuffixedInputProps) {
@@ -49,17 +48,17 @@ function SuffixedInput({ suffix, children }: SuffixedInputProps) {
         {suffix}
       </span>
     </div>
-  )
+  );
 }
 
 type CostRowProps = {
-  icon: ComponentType<{ className?: string }>
-  label: string
-  amount?: string
-  control?: ReactNode
+  icon: ComponentType<{ className?: string }>;
+  label: string;
+  amount?: string;
+  control?: ReactNode;
   // Ô nhập chiếm luôn cột số tiền (dòng "Chi phí khác": ô nhập chính là số tiền).
-  controlSpansAmount?: boolean
-}
+  controlSpansAmount?: boolean;
+};
 
 // Một dòng tiền: ô icon + nhãn, rồi 2 cột cố định (ô nhập | số tiền) để mép số tiền luôn thẳng
 // hàng giữa các dòng dù dòng đó có ô nhập hay không.
@@ -78,8 +77,8 @@ function CostRow({
       </dt>
       <dd
         className={cn(
-          "flex items-center justify-end gap-1.5",
-          controlSpansAmount ? "col-span-2" : "col-start-2"
+          'flex items-center justify-end gap-1.5',
+          controlSpansAmount ? 'col-span-2' : 'col-start-2',
         )}
       >
         {control}
@@ -90,7 +89,7 @@ function CostRow({
         </dd>
       )}
     </div>
-  )
+  );
 }
 
 // Khối thanh toán: trái là diễn giải + số tiền bằng chữ, phải là các dòng tiền (mỗi dòng một icon)
@@ -102,63 +101,63 @@ export function PurchaseOrderCostsSection({
   editable,
   advancePaymentEditable,
 }: PurchaseOrderCostsSectionProps) {
-  const queryClient = useQueryClient()
-  const updatePurchaseOrderFn = useServerFn(updatePurchaseOrder)
-  const updateAdvancePaymentFn = useServerFn(updatePurchaseOrderAdvancePayment)
+  const queryClient = useQueryClient();
+  const updatePurchaseOrderFn = useServerFn(updatePurchaseOrder);
+  const updateAdvancePaymentFn = useServerFn(updatePurchaseOrderAdvancePayment);
   const [advancePaymentAmount, setAdvancePaymentAmount] = useState<
     number | undefined
-  >(purchaseOrder.advancePaymentAmount)
+  >(purchaseOrder.advancePaymentAmount);
   const [advancePaymentNote, setAdvancePaymentNote] = useState(
-    purchaseOrder.advancePaymentNote ?? ""
-  )
-  const hasAdvancePayment = purchaseOrder.advancePaymentAmount > 0
+    purchaseOrder.advancePaymentNote ?? '',
+  );
+  const hasAdvancePayment = purchaseOrder.advancePaymentAmount > 0;
   // Ẩn hẳn khối tạm ứng khi không sửa được và chưa có tạm ứng — giữ giao diện cũ cho PO không dùng.
-  const showAdvancePayment = advancePaymentEditable || hasAdvancePayment
-  const payableAmount = purchaseOrder.balanceDue
+  const showAdvancePayment = advancePaymentEditable || hasAdvancePayment;
+  const payableAmount = purchaseOrder.balanceDue;
 
   const { mutate: saveAdvancePayment } = useMutation({
     mutationFn: (payload: {
-      advancePaymentAmount: number
-      advancePaymentNote: string | null
+      advancePaymentAmount: number;
+      advancePaymentNote: string | null;
     }) =>
       updateAdvancePaymentFn({
         data: { purchaseOrderId: purchaseOrder.id, ...payload },
       }),
     onSuccess: async () => {
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["purchase-orders"] }),
-        queryClient.invalidateQueries({ queryKey: ["payment-requests"] }),
-      ])
+        queryClient.invalidateQueries({ queryKey: ['purchase-orders'] }),
+        queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
+      ]);
     },
     onError: (error) => {
-      toast.error(error.message)
-      setAdvancePaymentAmount(purchaseOrder.advancePaymentAmount)
-      setAdvancePaymentNote(purchaseOrder.advancePaymentNote ?? "")
+      toast.error(error.message);
+      setAdvancePaymentAmount(purchaseOrder.advancePaymentAmount);
+      setAdvancePaymentNote(purchaseOrder.advancePaymentNote ?? '');
     },
-  })
+  });
 
   function submitAdvancePayment(next: { amount: number; note: string }) {
-    const nextNote = next.note.trim() || null
+    const nextNote = next.note.trim() || null;
     if (
       next.amount === purchaseOrder.advancePaymentAmount &&
       nextNote === purchaseOrder.advancePaymentNote
     ) {
-      return
+      return;
     }
     saveAdvancePayment({
       advancePaymentAmount: next.amount,
       advancePaymentNote: nextNote,
-    })
+    });
   }
   const [vatPercent, setVatPercent] = useState<number | undefined>(
-    purchaseOrder.vatPercent
-  )
+    purchaseOrder.vatPercent,
+  );
   const [otherCost, setOtherCost] = useState<number | undefined>(
-    purchaseOrder.otherCost
-  )
+    purchaseOrder.otherCost,
+  );
   const [otherCostNote, setOtherCostNote] = useState(
-    purchaseOrder.otherCostNote ?? ""
-  )
+    purchaseOrder.otherCostNote ?? '',
+  );
 
   const { mutate: save } = useMutation({
     mutationFn: (payload: CostFieldsPayload) =>
@@ -166,14 +165,14 @@ export function PurchaseOrderCostsSection({
         data: { purchaseOrderId: purchaseOrder.id, ...payload },
       }),
     onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: ["purchase-orders"] }),
+      queryClient.invalidateQueries({ queryKey: ['purchase-orders'] }),
     onError: (error) => {
-      toast.error(error.message)
-      setVatPercent(purchaseOrder.vatPercent)
-      setOtherCost(purchaseOrder.otherCost)
-      setOtherCostNote(purchaseOrder.otherCostNote ?? "")
+      toast.error(error.message);
+      setVatPercent(purchaseOrder.vatPercent);
+      setOtherCost(purchaseOrder.otherCost);
+      setOtherCostNote(purchaseOrder.otherCostNote ?? '');
     },
-  })
+  });
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-10">
@@ -196,9 +195,9 @@ export function PurchaseOrderCostsSection({
                 value={otherCostNote}
                 onChange={(event) => setOtherCostNote(event.target.value)}
                 onBlur={() => {
-                  const nextNote = otherCostNote.trim() || null
-                  if (nextNote === purchaseOrder.otherCostNote) return
-                  save({ otherCostNote: nextNote })
+                  const nextNote = otherCostNote.trim() || null;
+                  if (nextNote === purchaseOrder.otherCostNote) return;
+                  save({ otherCostNote: nextNote });
                 }}
               />
               <p className="text-xs text-muted-foreground">
@@ -207,7 +206,7 @@ export function PurchaseOrderCostsSection({
             </>
           ) : (
             <p className="rounded-md bg-muted/40 px-3 py-2.5 text-sm leading-relaxed whitespace-pre-line text-muted-foreground">
-              {purchaseOrder.otherCostNote ?? "Không có diễn giải."}
+              {purchaseOrder.otherCostNote ?? 'Không có diễn giải.'}
             </p>
           )}
         </div>
@@ -218,7 +217,7 @@ export function PurchaseOrderCostsSection({
             <span className="text-muted-foreground">Bằng chữ: </span>
             <span className="font-medium text-foreground italic">
               {toVietnameseCurrencyWords(
-                showAdvancePayment ? payableAmount : purchaseOrder.totalAmount
+                showAdvancePayment ? payableAmount : purchaseOrder.totalAmount,
               )}
             </span>
           </p>
@@ -250,7 +249,7 @@ export function PurchaseOrderCostsSection({
               />
             ) : (
               <p className="rounded-md bg-muted/40 px-3 py-2.5 text-sm leading-relaxed whitespace-pre-line text-muted-foreground">
-                {purchaseOrder.advancePaymentNote ?? "Không có diễn giải."}
+                {purchaseOrder.advancePaymentNote ?? 'Không có diễn giải.'}
               </p>
             )}
           </div>
@@ -275,7 +274,7 @@ export function PurchaseOrderCostsSection({
                     customInput={Input}
                     className="pr-8 text-right tabular-nums"
                     placeholder="0"
-                    value={vatPercent ?? ""}
+                    value={vatPercent ?? ''}
                     decimalSeparator=","
                     thousandSeparator="."
                     decimalScale={2}
@@ -285,9 +284,9 @@ export function PurchaseOrderCostsSection({
                     }
                     onValueChange={(values) => setVatPercent(values.floatValue)}
                     onBlur={() => {
-                      const nextVatPercent = vatPercent ?? 0
-                      if (nextVatPercent === purchaseOrder.vatPercent) return
-                      save({ vatPercent: nextVatPercent })
+                      const nextVatPercent = vatPercent ?? 0;
+                      if (nextVatPercent === purchaseOrder.vatPercent) return;
+                      save({ vatPercent: nextVatPercent });
                     }}
                   />
                 </SuffixedInput>
@@ -314,16 +313,16 @@ export function PurchaseOrderCostsSection({
                     customInput={Input}
                     className="pr-12 text-right tabular-nums"
                     placeholder="0"
-                    value={otherCost ?? ""}
+                    value={otherCost ?? ''}
                     decimalSeparator=","
                     thousandSeparator="."
                     decimalScale={2}
                     allowNegative={false}
                     onValueChange={(values) => setOtherCost(values.floatValue)}
                     onBlur={() => {
-                      const nextOtherCost = otherCost ?? 0
-                      if (nextOtherCost === purchaseOrder.otherCost) return
-                      save({ otherCost: nextOtherCost })
+                      const nextOtherCost = otherCost ?? 0;
+                      if (nextOtherCost === purchaseOrder.otherCost) return;
+                      save({ otherCost: nextOtherCost });
                     }}
                   />
                 </SuffixedInput>
@@ -364,7 +363,7 @@ export function PurchaseOrderCostsSection({
                         customInput={Input}
                         className="pr-12 text-right tabular-nums"
                         placeholder="0"
-                        value={advancePaymentAmount ?? ""}
+                        value={advancePaymentAmount ?? ''}
                         decimalSeparator=","
                         thousandSeparator="."
                         decimalScale={2}
@@ -402,5 +401,5 @@ export function PurchaseOrderCostsSection({
         )}
       </div>
     </div>
-  )
+  );
 }

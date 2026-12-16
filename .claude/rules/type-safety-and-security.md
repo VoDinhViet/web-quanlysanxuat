@@ -2,7 +2,7 @@
 
 ## Type safety
 
-- ESLint flags `any`, `@ts-*` comments and non-null `!` (the last as a warning while old uses remain) and enforces `import type`. An `as` cast needs a reason the type checker genuinely cannot know.
+- Biome flags `any`, `@ts-ignore` and non-null `!`, and enforces `import type`; `@ts-expect-error` is not flagged, so it is left to review. An `as` cast needs a reason the type checker genuinely cannot know.
 - Outside `src/components/ui/`, import named exports from `react` (`import { useState } from "react"`).
 - `interface` for a named object-shaped public contract meant to be read or extended (a hook's `UseXResult`, `declare`-merged globals); `type` for unions, intersections, mapped types and aliases. When both fit, follow the surrounding code (mostly `type`).
 - Declare a named object type above its use instead of inlining it in a generic or parameter: `type StatusBadgeStyle = {...}` then `Record<ProductStatus, StatusBadgeStyle>`; component props are `type FooProps = {...}`.

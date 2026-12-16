@@ -1,10 +1,10 @@
-import { StatusNotice } from "@/components/shared/composites/StatusNotice"
-import { PurchaseRequestStatus } from "@/lib/types/purchase-request.type"
-import type { PurchaseRequestDetail } from "@/lib/types/purchase-request.type"
+import { StatusNotice } from '@/components/shared/composites/StatusNotice';
+import type { PurchaseRequestDetail } from '@/lib/types/purchase-request.type';
+import { PurchaseRequestStatus } from '@/lib/types/purchase-request.type';
 
 type PurchaseRequestRejectionNoticeProps = {
-  purchaseRequest: PurchaseRequestDetail
-}
+  purchaseRequest: PurchaseRequestDetail;
+};
 
 // Mirrors OrderRejectionNotice.tsx, but the status gate differs: rejecting an order sends it
 // straight back to DRAFT, so that notice only checks `status === DRAFT`. Rejecting a purchase
@@ -17,10 +17,10 @@ export function PurchaseRequestRejectionNotice({
 }: PurchaseRequestRejectionNoticeProps) {
   const isUnresolved =
     purchaseRequest.status === PurchaseRequestStatus.REJECTED ||
-    purchaseRequest.status === PurchaseRequestStatus.DRAFT
+    purchaseRequest.status === PurchaseRequestStatus.DRAFT;
 
   if (!isUnresolved || !purchaseRequest.rejectionReason) {
-    return null
+    return null;
   }
 
   return (
@@ -38,5 +38,5 @@ export function PurchaseRequestRejectionNotice({
         ) : null
       }
     />
-  )
+  );
 }

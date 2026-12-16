@@ -1,18 +1,18 @@
-import { CloseCircle } from "@solar-icons/react"
+import { CloseCircle } from '@solar-icons/react';
 
-import { Button } from "@/components/ui/button"
-import { ApproveQuotationDialog } from "@/features/purchase-quotations/components/composites/ApproveQuotationDialog"
-import { RejectQuotationDialog } from "@/features/purchase-quotations/components/composites/RejectQuotationDialog"
+import { Button } from '@/components/ui/button';
+import { ApproveQuotationDialog } from '@/features/purchase-quotations/components/composites/ApproveQuotationDialog';
+import { RejectQuotationDialog } from '@/features/purchase-quotations/components/composites/RejectQuotationDialog';
 import type {
   PurchaseQuotationDetail,
   PurchaseQuotationSupplierSelection,
-} from "@/lib/types/purchase-quotation.type"
+} from '@/lib/types/purchase-quotation.type';
 
 type PurchaseQuotationApprovalBarProps = {
-  purchaseQuotation: PurchaseQuotationDetail
-  selectedSuppliers: PurchaseQuotationSupplierSelection
-  totalItems: number
-}
+  purchaseQuotation: PurchaseQuotationDetail;
+  selectedSuppliers: PurchaseQuotationSupplierSelection;
+  totalItems: number;
+};
 
 // Sticky decision bar shown only while selecting suppliers (PENDING_APPROVAL +
 // purchasing:approve — see PurchaseQuotationDetailQuotesSection's `selectable`). Từ chối is
@@ -24,9 +24,9 @@ export function PurchaseQuotationApprovalBar({
   selectedSuppliers,
   totalItems,
 }: PurchaseQuotationApprovalBarProps) {
-  const selectedItemCount = Object.keys(selectedSuppliers).length
-  const distinctSupplierCount = new Set(Object.values(selectedSuppliers)).size
-  const isComplete = selectedItemCount === totalItems && totalItems > 0
+  const selectedItemCount = Object.keys(selectedSuppliers).length;
+  const distinctSupplierCount = new Set(Object.values(selectedSuppliers)).size;
+  const isComplete = selectedItemCount === totalItems && totalItems > 0;
 
   return (
     <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-3 border-t border-border bg-card px-4 py-4 sm:px-5">
@@ -36,8 +36,8 @@ export function PurchaseQuotationApprovalBar({
         </span>
         {selectedItemCount > 0 && (
           <span>
-            {" "}
-            — sẽ tạo {distinctSupplierCount} đơn đặt hàng nháp cho{" "}
+            {' '}
+            — sẽ tạo {distinctSupplierCount} đơn đặt hàng nháp cho{' '}
             {distinctSupplierCount} NCC
           </span>
         )}
@@ -68,5 +68,5 @@ export function PurchaseQuotationApprovalBar({
         />
       </div>
     </div>
-  )
+  );
 }

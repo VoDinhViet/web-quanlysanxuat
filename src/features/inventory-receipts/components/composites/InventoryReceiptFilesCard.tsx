@@ -1,28 +1,28 @@
-import { useQueryClient } from "@tanstack/react-query"
-import { useServerFn } from "@tanstack/react-start"
+import { useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
 
-import { DocumentFilesCard } from "@/components/shared/composites/DocumentFilesCard"
-import { inventoryReceiptQueryOptions } from "@/features/inventory-receipts/api/options"
-import { updateInventoryReceiptFiles } from "@/features/inventory-receipts/api/server-functions/update-inventory-receipt-files.api"
-import { UploadType } from "@/lib/types/file.type"
+import { DocumentFilesCard } from '@/components/shared/composites/DocumentFilesCard';
+import { inventoryReceiptQueryOptions } from '@/features/inventory-receipts/api/options';
+import { updateInventoryReceiptFiles } from '@/features/inventory-receipts/api/server-functions/update-inventory-receipt-files.api';
+import { UploadType } from '@/lib/types/file.type';
+import type { InventoryReceiptDetail } from '@/lib/types/inventory-receipt.type';
 import {
   InventoryReceiptStatus,
   ReceiptStockKind,
-} from "@/lib/types/inventory-receipt.type"
-import type { InventoryReceiptDetail } from "@/lib/types/inventory-receipt.type"
+} from '@/lib/types/inventory-receipt.type';
 
 type InventoryReceiptFilesCardProps = {
   inventoryReceipt: Pick<
     InventoryReceiptDetail,
-    "id" | "status" | "files" | "stockKind"
-  >
-}
+    'id' | 'status' | 'files' | 'stockKind'
+  >;
+};
 
 export function InventoryReceiptFilesCard({
   inventoryReceipt,
 }: InventoryReceiptFilesCardProps) {
-  const queryClient = useQueryClient()
-  const updateFilesFn = useServerFn(updateInventoryReceiptFiles)
+  const queryClient = useQueryClient();
+  const updateFilesFn = useServerFn(updateInventoryReceiptFiles);
 
   return (
     <DocumentFilesCard
@@ -31,8 +31,8 @@ export function InventoryReceiptFilesCard({
       uploadType={UploadType.INVENTORY_RECEIPT_DOCUMENT}
       permission={
         inventoryReceipt.stockKind === ReceiptStockKind.FINISHED_GOODS
-          ? "finished-goods-receipts:update"
-          : "inventory:update"
+          ? 'finished-goods-receipts:update'
+          : 'inventory:update'
       }
       isLocked={inventoryReceipt.status === InventoryReceiptStatus.CANCELLED}
       onSave={async (fileIds) => {
@@ -42,14 +42,14 @@ export function InventoryReceiptFilesCard({
             stockKind: inventoryReceipt.stockKind,
             fileIds,
           },
-        })
+        });
         await queryClient.invalidateQueries({
           queryKey: inventoryReceiptQueryOptions(
             inventoryReceipt.id,
-            inventoryReceipt.stockKind
+            inventoryReceipt.stockKind,
           ).queryKey,
-        })
+        });
       }}
     />
-  )
+  );
 }

@@ -1,19 +1,19 @@
-import { useSuspenseQuery } from "@tanstack/react-query"
-import { ExternalLink } from "lucide-react"
-import { Gallery } from "@solar-icons/react"
-import type { ReactNode } from "react"
+import { Gallery } from '@solar-icons/react';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { ExternalLink } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-import { LinkButton } from "@/components/ui/button"
-import { itemQueryOptions } from "@/features/products/api"
-import { resolveFileUrl, resolveThumbnailUrl } from "@/lib/file-url"
-import type { IqcDetail } from "@/lib/types/iqc.type"
-import type { FileResource } from "@/lib/types/file.type"
+import { LinkButton } from '@/components/ui/button';
+import { itemQueryOptions } from '@/features/products/api';
+import { resolveFileUrl, resolveThumbnailUrl } from '@/lib/file-url';
+import type { FileResource } from '@/lib/types/file.type';
+import type { IqcDetail } from '@/lib/types/iqc.type';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type IqcSupplyStripProps = {
-  iqc: IqcDetail
-}
+  iqc: IqcDetail;
+};
 
 // Dải vật tư nổi bật ở đầu THÔNG TIN CHUNG — icon/ảnh + lưới nhãn/giá trị phẳng (không khung/nền
 // riêng), cùng khuôn "MetaField" đã dùng ở IqcDetailHeader.tsx/PurchaseOrderDetailHeader.tsx: mã
@@ -27,19 +27,19 @@ export function IqcSupplyStrip({ iqc }: IqcSupplyStripProps) {
     <IqcItemSupplyStrip iqc={iqc} itemRef={iqc.item} />
   ) : (
     <IqcSnapshotSupplyStrip iqc={iqc} />
-  )
+  );
 }
 
 type IqcItemSupplyStripProps = {
-  iqc: IqcDetail
-  itemRef: NonNullable<IqcDetail["item"]>
-}
+  iqc: IqcDetail;
+  itemRef: NonNullable<IqcDetail['item']>;
+};
 
 // Tên/mã/đvt/SL đọc thẳng từ `iqc.item`/`iqc.quantity` (đã có sẵn trong response IQC); ảnh + ghi
 // chú vật tư cần `GET /api/items/:id` (itemQueryOptions, prefetch phụ thuộc ở route loader — xem
 // $iqcId.tsx).
 function IqcItemSupplyStrip({ iqc, itemRef }: IqcItemSupplyStripProps) {
-  const { data: item } = useSuspenseQuery(itemQueryOptions(itemRef.id))
+  const { data: item } = useSuspenseQuery(itemQueryOptions(itemRef.id));
 
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -62,7 +62,7 @@ function IqcItemSupplyStrip({ iqc, itemRef }: IqcItemSupplyStripProps) {
         />
         <InfoField
           label="Ghi chú"
-          value={item.note ?? "—"}
+          value={item.note ?? '—'}
           className="col-span-2 sm:col-span-4"
         />
       </dl>
@@ -78,7 +78,7 @@ function IqcItemSupplyStrip({ iqc, itemRef }: IqcItemSupplyStripProps) {
         <ExternalLink className="size-4" />
       </LinkButton>
     </div>
-  )
+  );
 }
 
 function IqcSnapshotSupplyStrip({ iqc }: IqcSupplyStripProps) {
@@ -104,14 +104,14 @@ function IqcSnapshotSupplyStrip({ iqc }: IqcSupplyStripProps) {
         />
       </dl>
     </div>
-  )
+  );
 }
 
 type InfoFieldProps = {
-  label: string
-  value: ReactNode
-  className?: string
-}
+  label: string;
+  value: ReactNode;
+  className?: string;
+};
 
 function InfoField({ label, value, className }: InfoFieldProps) {
   return (
@@ -123,13 +123,13 @@ function InfoField({ label, value, className }: InfoFieldProps) {
         {value}
       </dd>
     </div>
-  )
+  );
 }
 
 type ItemImagePreviewProps = {
-  image: FileResource | null
-  name: string
-}
+  image: FileResource | null;
+  name: string;
+};
 
 function ItemImagePreview({ image, name }: ItemImagePreviewProps) {
   if (!image) {
@@ -137,7 +137,7 @@ function ItemImagePreview({ image, name }: ItemImagePreviewProps) {
       <div className="flex size-14 shrink-0 items-center justify-center rounded-lg border border-dashed border-border bg-muted/30">
         <Gallery className="size-5 text-muted-foreground/40" />
       </div>
-    )
+    );
   }
 
   return (
@@ -153,5 +153,5 @@ function ItemImagePreview({ image, name }: ItemImagePreviewProps) {
         className="size-full object-cover"
       />
     </a>
-  )
+  );
 }

@@ -1,13 +1,13 @@
-import { LockKeyhole, Notes } from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType, ReactNode } from "react"
+import type { IconProps } from '@solar-icons/react';
+import { LockKeyhole, Notes } from '@solar-icons/react';
+import type { ComponentType, ReactNode } from 'react';
 
-import { OrderDetailSectionCard } from "@/features/orders/components/layouts/OrderDetailSectionCard"
-import type { OrderDetail } from "@/lib/types/order.type"
+import { OrderDetailSectionCard } from '@/features/orders/components/layouts/OrderDetailSectionCard';
+import type { OrderDetail } from '@/lib/types/order.type';
 
 type OrderDetailNotesCardProps = {
-  order: OrderDetail
-}
+  order: OrderDetail;
+};
 
 export function OrderDetailNotesCard({ order }: OrderDetailNotesCardProps) {
   return (
@@ -15,13 +15,13 @@ export function OrderDetailNotesCard({ order }: OrderDetailNotesCardProps) {
       <div className="space-y-5">
         <NoteBlock icon={Notes} title="Ghi chú">
           <p className="text-sm text-foreground">
-            {order.note || "Chưa có ghi chú"}
+            {order.note || 'Chưa có ghi chú'}
           </p>
         </NoteBlock>
 
         <NoteBlock icon={LockKeyhole} title="Ghi chú nội bộ">
           <p className="text-sm text-foreground">
-            {order.internalNote || "Chưa có ghi chú nội bộ"}
+            {order.internalNote || 'Chưa có ghi chú nội bộ'}
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
             Không hiển thị cho khách hàng.
@@ -29,14 +29,14 @@ export function OrderDetailNotesCard({ order }: OrderDetailNotesCardProps) {
         </NoteBlock>
       </div>
     </OrderDetailSectionCard>
-  )
+  );
 }
 
 type NoteBlockProps = {
-  icon: ComponentType<IconProps>
-  title: string
-  children: ReactNode
-}
+  icon: ComponentType<IconProps>;
+  title: string;
+  children: ReactNode;
+};
 
 function NoteBlock({ icon: IconComponent, title, children }: NoteBlockProps) {
   return (
@@ -47,5 +47,5 @@ function NoteBlock({ icon: IconComponent, title, children }: NoteBlockProps) {
       </h3>
       <div className="mt-2">{children}</div>
     </section>
-  )
+  );
 }

@@ -1,29 +1,28 @@
-import { useField } from "@tanstack/react-form"
-import { useQuery } from "@tanstack/react-query"
-
-import { getReceiptDateRange } from "@/features/inventory-receipts/constants/receipt-date"
-import { InventoryReceiptStatusBadge } from "@/features/inventory-receipts/components/primitives/InventoryReceiptBadges"
-import { createInventoryReceiptPurchaseFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema"
-import { supplierQueryOptions } from "@/features/suppliers/api"
-import { withForm } from "@/hooks/use-app-form"
+import { useField } from '@tanstack/react-form';
+import { useQuery } from '@tanstack/react-query';
+import { InventoryReceiptStatusBadge } from '@/features/inventory-receipts/components/primitives/InventoryReceiptBadges';
+import { getReceiptDateRange } from '@/features/inventory-receipts/constants/receipt-date';
+import { createInventoryReceiptPurchaseFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema';
+import { supplierQueryOptions } from '@/features/suppliers/api';
+import { withForm } from '@/hooks/use-app-form';
 import {
   InventoryReceiptStatus,
   inventoryReceiptAssetTypeLabels,
   inventoryReceiptStatusDescriptions,
-} from "@/lib/types/inventory-receipt.type"
-import { getPrimaryRepresentative } from "@/lib/types/supplier.type"
-import type { PurchaseOrderDetail } from "@/lib/types/purchase-order.type"
+} from '@/lib/types/inventory-receipt.type';
+import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
+import { getPrimaryRepresentative } from '@/lib/types/supplier.type';
 
 const previewStatuses = [
   InventoryReceiptStatus.DRAFT,
   InventoryReceiptStatus.PENDING_RECEIPT,
   InventoryReceiptStatus.PENDING_IQC,
-] as const
+] as const;
 
 type PreviewFieldProps = {
-  label: string
-  value: string
-}
+  label: string;
+  value: string;
+};
 
 function PreviewField({ label, value }: PreviewFieldProps) {
   return (
@@ -31,7 +30,7 @@ function PreviewField({ label, value }: PreviewFieldProps) {
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }
 
 // Phần dưới của bước ③ — xem lại thông tin phiếu sẽ tạo trước khi Lưu nháp/Xác nhận. Mọi field ở đây tự suy ra
@@ -44,20 +43,20 @@ export const CreateInventoryReceiptPurchaseConfirmSection = withForm({
   props: { disabled: false, purchaseOrders: [] as PurchaseOrderDetail[] },
   render: function Render({ form, purchaseOrders }) {
     const requiresIqc =
-      useField({ form, name: "requiresIqc" }).state.value === "yes"
-    const assetType = useField({ form, name: "assetType" }).state.value
+      useField({ form, name: 'requiresIqc' }).state.value === 'yes';
+    const assetType = useField({ form, name: 'assetType' }).state.value;
 
-    const purchaseOrderSupplier = purchaseOrders.at(0)?.supplier
+    const purchaseOrderSupplier = purchaseOrders.at(0)?.supplier;
     const { data: supplier } = useQuery({
-      ...supplierQueryOptions(purchaseOrderSupplier?.id ?? ""),
+      ...supplierQueryOptions(purchaseOrderSupplier?.id ?? ''),
       enabled: Boolean(purchaseOrderSupplier),
-    })
+    });
 
     const representative = supplier
       ? getPrimaryRepresentative(supplier.representatives)
-      : undefined
+      : undefined;
 
-    const { min, max } = getReceiptDateRange()
+    const { min, max } = getReceiptDateRange();
 
     return (
       <div className="border-t border-border px-4 py-5 sm:px-5">
@@ -92,18 +91,18 @@ export const CreateInventoryReceiptPurchaseConfirmSection = withForm({
               purchaseOrderSupplier
                 ? `${purchaseOrders
                     .map((purchaseOrder) => purchaseOrder.code)
-                    .join(", ")} — ${purchaseOrderSupplier.name}`
-                : "—"
+                    .join(', ')} — ${purchaseOrderSupplier.name}`
+                : '—'
             }
           />
           <PreviewField
             label="Nhà cung cấp"
-            value={purchaseOrderSupplier?.name ?? "—"}
+            value={purchaseOrderSupplier?.name ?? '—'}
           />
-          <PreviewField label="Liên hệ" value={representative?.name ?? "—"} />
+          <PreviewField label="Liên hệ" value={representative?.name ?? '—'} />
           <PreviewField
             label="Điện thoại"
-            value={representative?.phoneNumber ?? supplier?.phoneNumber ?? "—"}
+            value={representative?.phoneNumber ?? supplier?.phoneNumber ?? '—'}
           />
         </div>
 
@@ -127,14 +126,14 @@ export const CreateInventoryReceiptPurchaseConfirmSection = withForm({
         </div>
 
         <p className="mt-3 text-xs text-muted-foreground">
-          Phiếu sẽ ở trạng thái{" "}
+          Phiếu sẽ ở trạng thái{' '}
           <strong className="font-medium text-foreground">
-            {requiresIqc ? "Chờ IQC" : "Chờ nhập kho"}
-          </strong>{" "}
+            {requiresIqc ? 'Chờ IQC' : 'Chờ nhập kho'}
+          </strong>{' '}
           nếu bạn bấm Xác nhận — đổi lựa chọn "Yêu cầu QC" ở bước ③ nếu muốn
           khác.
         </p>
       </div>
-    )
+    );
   },
-})
+});

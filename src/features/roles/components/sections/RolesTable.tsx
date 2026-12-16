@@ -1,8 +1,8 @@
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { Plus, ShieldCheck } from "lucide-react"
-
-import { LinkButton } from "@/components/ui/button"
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Plus, ShieldCheck } from 'lucide-react';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { LinkButton } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -10,17 +10,16 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { roleColumns } from "@/features/roles/components/composites/RolesTableColumns"
-import { cn } from "@/lib/utils"
-import type { Role } from "@/lib/types/role.type"
+} from '@/components/ui/table';
+import { roleColumns } from '@/features/roles/components/composites/RolesTableColumns';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Role } from '@/lib/types/role.type';
+import { cn } from '@/lib/utils';
 
 type RolesTableProps = {
-  roles: Role[]
-  isPending: boolean
-}
+  roles: Role[];
+  isPending: boolean;
+};
 
 // Bảng danh sách vai trò — không phân trang, vì GET /roles trả cả danh mục (không quá vài chục
 // dòng) chứ không phải offset/limit như các danh sách khác.
@@ -29,13 +28,13 @@ export function RolesTable({ roles, isPending }: RolesTableProps) {
     data: roles,
     columns: roleColumns,
     features: appTableFeatures,
-  })
+  });
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {roles.length === 0 ? (
@@ -69,7 +68,7 @@ export function RolesTable({ roles, isPending }: RolesTableProps) {
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -88,7 +87,7 @@ export function RolesTable({ roles, isPending }: RolesTableProps) {
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -99,5 +98,5 @@ export function RolesTable({ roles, isPending }: RolesTableProps) {
         </div>
       )}
     </div>
-  )
+  );
 }

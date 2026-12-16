@@ -1,28 +1,28 @@
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
-import { SendSquare } from "@solar-icons/react"
-import type { ReactElement } from "react"
+import { SendSquare } from '@solar-icons/react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
 import {
   AlertDialog,
-  AlertDialogContent,
   AlertDialogAction,
   AlertDialogCancel,
+  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { sendOutboundOrder } from "@/features/outbound-orders/api/server-functions/send-outbound-order.api"
-import type { OutboundOrderDetail } from "@/lib/types/outbound-order.type"
+} from '@/components/ui/alert-dialog';
+import { sendOutboundOrder } from '@/features/outbound-orders/api/server-functions/send-outbound-order.api';
+import type { OutboundOrderDetail } from '@/lib/types/outbound-order.type';
 
 type OutboundOrderSendDialogProps = {
-  order: OutboundOrderDetail
-  trigger: ReactElement
-}
+  order: OutboundOrderDetail;
+  trigger: ReactElement;
+};
 
 // DRAFT/REJECTED → PENDING_APPROVAL. Không tự pre-check gate OQC phía client — cùng nguyên tắc
 // OutboundOrderApproveDialog.tsx/ApproveRequisitionDialog.tsx: chỉ hiện lỗi backend trả về.
@@ -30,25 +30,25 @@ export function OutboundOrderSendDialog({
   order,
   trigger,
 }: OutboundOrderSendDialogProps) {
-  const [open, setOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const sendOutboundOrderFn = useServerFn(sendOutboundOrder)
+  const [open, setOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const sendOutboundOrderFn = useServerFn(sendOutboundOrder);
 
   const mutation = useMutation({
     mutationFn: () =>
       sendOutboundOrderFn({ data: { outboundOrderId: order.id } }),
     onSuccess: async () => {
-      setOpen(false)
-      await queryClient.invalidateQueries({ queryKey: ["outbound-orders"] })
+      setOpen(false);
+      await queryClient.invalidateQueries({ queryKey: ['outbound-orders'] });
     },
-  })
+  });
 
   return (
     <AlertDialog
       open={open}
       onOpenChange={(next) => {
-        setOpen(next)
-        if (next) mutation.reset()
+        setOpen(next);
+        if (next) mutation.reset();
       }}
     >
       <AlertDialogTrigger render={trigger} />
@@ -75,10 +75,10 @@ export function OutboundOrderSendDialog({
             disabled={mutation.isPending}
             onClick={() => mutation.mutate()}
           >
-            {mutation.isPending ? "Đang xử lý..." : "Gửi duyệt"}
+            {mutation.isPending ? 'Đang xử lý...' : 'Gửi duyệt'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

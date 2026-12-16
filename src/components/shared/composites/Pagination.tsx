@@ -1,40 +1,40 @@
-import { ChevronLeft, ChevronRight } from "lucide-react"
-import type { ReactNode } from "react"
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/select';
+import { cn } from '@/lib/utils';
 
-const pageSizeOptions = [10, 20, 50] as const
-export type PageSize = (typeof pageSizeOptions)[number]
+const pageSizeOptions = [10, 20, 50] as const;
+export type PageSize = (typeof pageSizeOptions)[number];
 
 function getPageWindow(current: number, totalPages: number, size: number) {
-  const windowSize = Math.min(size, totalPages)
+  const windowSize = Math.min(size, totalPages);
   const start = Math.min(
     Math.max(1, current - Math.floor(windowSize / 2)),
-    totalPages - windowSize + 1
-  )
+    totalPages - windowSize + 1,
+  );
 
-  return Array.from({ length: windowSize }, (_, index) => start + index)
+  return Array.from({ length: windowSize }, (_, index) => start + index);
 }
 
 type PaginationProps = {
-  page: number
-  pageSize: number
-  total: number
-  onPageChange: (page: number) => void
+  page: number;
+  pageSize: number;
+  total: number;
+  onPageChange: (page: number) => void;
   // Omit entirely to render without a page-size selector (a fixed-page-size feed/dialog) —
   // not a separate boolean flag.
-  onPageSizeChange?: (pageSize: PageSize) => void
-  disabled?: boolean
-  className?: string
-}
+  onPageSizeChange?: (pageSize: PageSize) => void;
+  disabled?: boolean;
+  className?: string;
+};
 
 // The one pagination control every table/list/feed in the app renders — page-number buttons +
 // prev/next, an optional page-size selector, route-agnostic (the caller supplies
@@ -49,16 +49,16 @@ export function Pagination({
   disabled,
   className,
 }: PaginationProps) {
-  const totalPages = Math.max(1, Math.ceil(total / pageSize))
-  const rangeStart = total === 0 ? 0 : (page - 1) * pageSize + 1
-  const rangeEnd = Math.min(page * pageSize, total)
-  const pageWindow = getPageWindow(page, totalPages, 4)
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const rangeStart = total === 0 ? 0 : (page - 1) * pageSize + 1;
+  const rangeEnd = Math.min(page * pageSize, total);
+  const pageWindow = getPageWindow(page, totalPages, 4);
 
   return (
     <div
       className={cn(
-        "flex flex-col gap-3 text-xs font-medium text-muted-foreground sm:flex-row sm:items-center sm:justify-between",
-        className
+        'flex flex-col gap-3 text-xs font-medium text-muted-foreground sm:flex-row sm:items-center sm:justify-between',
+        className,
       )}
     >
       <p>
@@ -78,11 +78,11 @@ export function Pagination({
             <Button
               key={pageNumber}
               type="button"
-              variant={pageNumber === page ? "default" : "outline"}
+              variant={pageNumber === page ? 'default' : 'outline'}
               size="icon-sm"
               className={cn(
-                "text-xs font-medium",
-                pageNumber !== page && "bg-card text-foreground"
+                'text-xs font-medium',
+                pageNumber !== page && 'bg-card text-foreground',
               )}
               disabled={disabled}
               onClick={() => onPageChange(pageNumber)}
@@ -123,7 +123,7 @@ export function Pagination({
         )}
       </div>
     </div>
-  )
+  );
 }
 
 function PaginationButton({
@@ -132,10 +132,10 @@ function PaginationButton({
   onClick,
   children,
 }: {
-  ariaLabel: string
-  disabled?: boolean
-  onClick: () => void
-  children: ReactNode
+  ariaLabel: string;
+  disabled?: boolean;
+  onClick: () => void;
+  children: ReactNode;
 }) {
   return (
     <Button
@@ -149,5 +149,5 @@ function PaginationButton({
     >
       {children}
     </Button>
-  )
+  );
 }

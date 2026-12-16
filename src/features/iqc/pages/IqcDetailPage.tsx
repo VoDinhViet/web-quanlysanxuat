@@ -1,23 +1,23 @@
-import { useParams } from "@tanstack/react-router"
-import { useSuspenseQuery } from "@tanstack/react-query"
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useParams } from '@tanstack/react-router';
 
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { iqcQueryOptions } from "@/features/iqc/api/options"
-import { IqcDetailForm } from "@/features/iqc/components/sections/IqcDetailForm"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
+import { iqcQueryOptions } from '@/features/iqc/api/options';
+import { IqcDetailForm } from '@/features/iqc/components/sections/IqcDetailForm';
 
 export function IqcDetailPage() {
-  const { iqcId } = useParams({ from: "/(authed)/manage_/iqc_/$iqcId" })
+  const { iqcId } = useParams({ from: '/(authed)/manage_/iqc_/$iqcId' });
 
-  const { data: iqc } = useSuspenseQuery(iqcQueryOptions(iqcId))
+  const { data: iqc } = useSuspenseQuery(iqcQueryOptions(iqcId));
 
   return (
     <main className="min-h-svh bg-background text-foreground">
       <PageTitleBar
         title="Chi tiết IQC"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Kiểm tra chất lượng (QC)" },
-          { label: "IQC", href: "/manage/iqc" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Kiểm tra chất lượng (QC)' },
+          { label: 'IQC', href: '/manage/iqc' },
           { label: iqc.code },
         ]}
       />
@@ -26,5 +26,5 @@ export function IqcDetailPage() {
         <IqcDetailForm iqc={iqc} />
       </div>
     </main>
-  )
+  );
 }

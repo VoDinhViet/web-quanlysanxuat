@@ -1,19 +1,24 @@
-import { useMemo, useState } from "react"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { CloseCircle, Magnifer, UsersGroupRounded } from "@solar-icons/react"
-import { useDebounceCallback } from "usehooks-ts"
-
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { CloseCircle, Magnifer, UsersGroupRounded } from '@solar-icons/react';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { useMemo, useState } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
+import type { PageSize } from '@/components/shared/composites/Pagination';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { Surface } from '@/components/shared/layouts/Surface';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { TableQueryError } from '@/components/shared/primitives/TableQueryError';
+import { TableQueryLoading } from '@/components/shared/primitives/TableQueryLoading';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
+} from '@/components/ui/select';
 import {
   Table,
   TableBody,
@@ -21,65 +26,59 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { Surface } from "@/components/shared/layouts/Surface"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
-import { TableQueryLoading } from "@/components/shared/primitives/TableQueryLoading"
-import { departmentOptionsQueryOptions } from "@/features/departments/api"
-import { operationAssignmentsQueryOptions } from "@/features/operations/api/options"
-import { positionOptionsQueryOptions } from "@/features/positions/api"
-import { OperationAssignmentsDialog } from "@/features/operations/components/composites/OperationAssignmentsDialog"
-import { buildOperationAssignmentColumns } from "@/features/operations/components/composites/OperationAssignmentsTableColumns"
-import { cn } from "@/lib/utils"
-import type { SelectOption } from "@/lib/utils"
-import type { PageSize } from "@/components/shared/composites/Pagination"
+} from '@/components/ui/table';
+import { departmentOptionsQueryOptions } from '@/features/departments/api';
+import { operationAssignmentsQueryOptions } from '@/features/operations/api/options';
+import { OperationAssignmentsDialog } from '@/features/operations/components/composites/OperationAssignmentsDialog';
+import { buildOperationAssignmentColumns } from '@/features/operations/components/composites/OperationAssignmentsTableColumns';
+import { positionOptionsQueryOptions } from '@/features/positions/api';
+import { appTableFeatures } from '@/lib/table-features';
+import type { SelectOption } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 
 type OperationAssignmentsSectionProps = {
-  operationId: string
-  operationName: string
-}
+  operationId: string;
+  operationName: string;
+};
 
 export function OperationAssignmentsSection({
   operationId,
   operationName,
 }: OperationAssignmentsSectionProps) {
-  const [page, setPage] = useState(1)
-  const [limit, setLimit] = useState<PageSize>(10)
-  const [searchText, setSearchText] = useState("")
-  const [q, setQ] = useState<string | undefined>(undefined)
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState<PageSize>(10);
+  const [searchText, setSearchText] = useState('');
+  const [q, setQ] = useState<string | undefined>(undefined);
 
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
-    setQ(trimmed.length > 0 ? trimmed : undefined)
-    setPage(1)
-  }, 300)
+    const trimmed = term.trim();
+    setQ(trimmed.length > 0 ? trimmed : undefined);
+    setPage(1);
+  }, 300);
 
-  const [departmentId, setDepartmentId] = useState<string | undefined>()
-  const [positionId, setPositionId] = useState<string | undefined>()
+  const [departmentId, setDepartmentId] = useState<string | undefined>();
+  const [positionId, setPositionId] = useState<string | undefined>();
 
-  const departmentsQuery = useQuery(departmentOptionsQueryOptions())
+  const departmentsQuery = useQuery(departmentOptionsQueryOptions());
   // Chức vụ thuộc đúng một phòng ban, nên chỉ tải khi đã chọn phòng ban.
   const positionsQuery = useQuery({
-    ...positionOptionsQueryOptions(departmentId ?? ""),
+    ...positionOptionsQueryOptions(departmentId ?? ''),
     enabled: Boolean(departmentId),
-  })
+  });
   const departmentOptions: SelectOption[] = [
-    { value: "all", label: "Tất cả phòng ban" },
+    { value: 'all', label: 'Tất cả phòng ban' },
     ...(departmentsQuery.data ?? []).map((department) => ({
       value: department.id,
       label: department.name,
     })),
-  ]
+  ];
   const positionOptions: SelectOption[] = [
-    { value: "all", label: "Tất cả chức vụ" },
+    { value: 'all', label: 'Tất cả chức vụ' },
     ...(positionsQuery.data ?? []).map((position) => ({
       value: position.id,
       label: position.name,
     })),
-  ]
+  ];
 
   const assignmentsQuery = useQuery({
     ...operationAssignmentsQueryOptions({
@@ -91,11 +90,11 @@ export function OperationAssignmentsSection({
       positionId,
     }),
     placeholderData: keepPreviousData,
-  })
-  const assignments = assignmentsQuery.data?.data ?? []
-  const total = assignmentsQuery.data?.pagination.totalRecords ?? 0
+  });
+  const assignments = assignmentsQuery.data?.data ?? [];
+  const total = assignmentsQuery.data?.pagination.totalRecords ?? 0;
   const hasSearch =
-    q !== undefined || departmentId !== undefined || positionId !== undefined
+    q !== undefined || departmentId !== undefined || positionId !== undefined;
 
   const columns = useMemo(
     () =>
@@ -103,14 +102,14 @@ export function OperationAssignmentsSection({
         operationId,
         offset: (page - 1) * limit,
       }),
-    [operationId, page, limit]
-  )
+    [operationId, page, limit],
+  );
 
   const table = useTable({
     data: assignments,
     columns,
     features: appTableFeatures,
-  })
+  });
 
   const assignButton = (
     <PermissionGate permission="operations:update">
@@ -125,7 +124,7 @@ export function OperationAssignmentsSection({
         }
       />
     </PermissionGate>
-  )
+  );
 
   return (
     <Surface>
@@ -147,8 +146,8 @@ export function OperationAssignmentsSection({
               placeholder="Tìm theo mã hoặc tên..."
               value={searchText}
               onChange={(event) => {
-                setSearchText(event.target.value)
-                handleSearch(event.target.value)
+                setSearchText(event.target.value);
+                handleSearch(event.target.value);
               }}
             />
             <Magnifer className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -160,12 +159,12 @@ export function OperationAssignmentsSection({
       <div className="flex flex-wrap items-center gap-2 border-b border-border px-4 py-3 sm:px-5">
         <Select
           items={departmentOptions}
-          value={departmentId ?? "all"}
+          value={departmentId ?? 'all'}
           onValueChange={(value) => {
-            if (value === null) return
-            setDepartmentId(value === "all" ? undefined : value)
-            setPositionId(undefined)
-            setPage(1)
+            if (value === null) return;
+            setDepartmentId(value === 'all' ? undefined : value);
+            setPositionId(undefined);
+            setPage(1);
           }}
         >
           <SelectTrigger
@@ -184,12 +183,12 @@ export function OperationAssignmentsSection({
         </Select>
         <Select
           items={positionOptions}
-          value={positionId ?? "all"}
+          value={positionId ?? 'all'}
           disabled={!departmentId}
           onValueChange={(value) => {
-            if (value === null) return
-            setPositionId(value === "all" ? undefined : value)
-            setPage(1)
+            if (value === null) return;
+            setPositionId(value === 'all' ? undefined : value);
+            setPage(1);
           }}
         >
           <SelectTrigger aria-label="Lọc theo chức vụ" className="w-48 text-xs">
@@ -209,9 +208,9 @@ export function OperationAssignmentsSection({
             variant="ghost"
             className="text-xs text-muted-foreground"
             onClick={() => {
-              setDepartmentId(undefined)
-              setPositionId(undefined)
-              setPage(1)
+              setDepartmentId(undefined);
+              setPositionId(undefined);
+              setPage(1);
             }}
           >
             <CloseCircle className="size-4" />
@@ -231,12 +230,12 @@ export function OperationAssignmentsSection({
         <TableEmpty
           icon={UsersGroupRounded}
           title={
-            hasSearch ? "Không tìm thấy nhân sự phù hợp" : "Chưa có nhân sự nào"
+            hasSearch ? 'Không tìm thấy nhân sự phù hợp' : 'Chưa có nhân sự nào'
           }
           description={
             hasSearch
               ? undefined
-              : "Phân công nhân sự làm việc ở công đoạn này."
+              : 'Phân công nhân sự làm việc ở công đoạn này.'
           }
           action={hasSearch ? undefined : assignButton}
           className="border-0"
@@ -245,8 +244,8 @@ export function OperationAssignmentsSection({
         <>
           <div
             className={cn(
-              "overflow-x-auto transition-opacity",
-              assignmentsQuery.isFetching && "opacity-60"
+              'overflow-x-auto transition-opacity',
+              assignmentsQuery.isFetching && 'opacity-60',
             )}
           >
             <Table aria-label="Danh sách nhân sự của công đoạn">
@@ -260,7 +259,7 @@ export function OperationAssignmentsSection({
                       {!header.isPlaceholder &&
                         flexRender(
                           header.column.columnDef.header,
-                          header.getContext()
+                          header.getContext(),
                         )}
                     </TableHead>
                   ))}
@@ -279,7 +278,7 @@ export function OperationAssignmentsSection({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
@@ -295,8 +294,8 @@ export function OperationAssignmentsSection({
             total={total}
             onPageChange={setPage}
             onPageSizeChange={(nextLimit) => {
-              setLimit(nextLimit)
-              setPage(1)
+              setLimit(nextLimit);
+              setPage(1);
             }}
             disabled={assignmentsQuery.isFetching}
             className="border-t border-border px-4 py-3 sm:px-5"
@@ -304,5 +303,5 @@ export function OperationAssignmentsSection({
         </>
       )}
     </Surface>
-  )
+  );
 }

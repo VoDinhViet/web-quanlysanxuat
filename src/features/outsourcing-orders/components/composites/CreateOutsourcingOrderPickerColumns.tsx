@@ -1,29 +1,29 @@
-import { createColumnHelper } from "@tanstack/react-table"
-import type { appTableFeatures } from "@/lib/table-features"
+import { createColumnHelper } from '@tanstack/react-table';
+import { ItemImageCell } from '@/components/shared/primitives/ItemImageCell';
 
-import { Checkbox } from "@/components/ui/checkbox"
-import type { OutsourceableOperation } from "@/lib/types/outsourcing-order.type"
-import { ItemImageCell } from "@/components/shared/primitives/ItemImageCell"
+import { Checkbox } from '@/components/ui/checkbox';
+import type { appTableFeatures } from '@/lib/table-features';
+import type { OutsourceableOperation } from '@/lib/types/outsourcing-order.type';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const outsourcingOrderPickerColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   OutsourceableOperation
->()
+>();
 
 type BuildCreateOutsourcingOrderPickerColumnsArgs = {
-  pickedOperationIds: Set<string>
-  disabled: boolean
-  allChecked: boolean
+  pickedOperationIds: Set<string>;
+  disabled: boolean;
+  allChecked: boolean;
   // "Chọn tất cả" chỉ dùng được khi mọi dòng chọn được trên trang cùng 1 công đoạn (hoặc đã khóa
   // công đoạn) — một phiếu chỉ gửi 1 công đoạn.
-  canToggleAll: boolean
+  canToggleAll: boolean;
   // Đã gửi đủ định mức, hoặc khác công đoạn đang chọn của phiếu.
-  isRowLocked: (row: OutsourceableOperation) => boolean
-  onToggleRow: (row: OutsourceableOperation) => void
-  onToggleAll: (checked: boolean) => void
-}
+  isRowLocked: (row: OutsourceableOperation) => boolean;
+  onToggleRow: (row: OutsourceableOperation) => void;
+  onToggleAll: (checked: boolean) => void;
+};
 
 // Own useReactTable columns, independent of the shared DataTable — same reasoning as
 // PurchaseRequestCreateSupplyPickerColumns.tsx (the repo's other checkbox-column picker). A row
@@ -39,7 +39,7 @@ export function buildCreateOutsourcingOrderPickerColumns({
 }: BuildCreateOutsourcingOrderPickerColumnsArgs) {
   return outsourcingOrderPickerColumnHelper.columns([
     outsourcingOrderPickerColumnHelper.display({
-      id: "select",
+      id: 'select',
       header: () => (
         <Checkbox
           checked={allChecked}
@@ -49,20 +49,20 @@ export function buildCreateOutsourcingOrderPickerColumns({
           title={
             canToggleAll
               ? undefined
-              : "Chọn 1 công đoạn (hoặc tích 1 dòng) để chọn tất cả"
+              : 'Chọn 1 công đoạn (hoặc tích 1 dòng) để chọn tất cả'
           }
         />
       ),
       meta: {
         headerClassName:
-          "w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2",
+          'w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2',
         cellClassName:
-          "w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2",
+          'w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2',
       },
       cell: ({ row }) => (
         <Checkbox
           checked={pickedOperationIds.has(
-            row.original.productionJobOperationId
+            row.original.productionJobOperationId,
           )}
           disabled={disabled || isRowLocked(row.original)}
           onCheckedChange={() => onToggleRow(row.original)}
@@ -71,17 +71,17 @@ export function buildCreateOutsourcingOrderPickerColumns({
       ),
     }),
     outsourcingOrderPickerColumnHelper.accessor((row) => row.job.code, {
-      id: "job",
-      header: "Job",
+      id: 'job',
+      header: 'Job',
       meta: {
-        headerClassName: "min-w-24",
-        cellClassName: "font-mono text-xs text-muted-foreground",
+        headerClassName: 'min-w-24',
+        cellClassName: 'font-mono text-xs text-muted-foreground',
       },
     }),
     outsourcingOrderPickerColumnHelper.display({
-      id: "image",
-      header: "Hình ảnh",
-      meta: { headerClassName: "w-20 text-center" },
+      id: 'image',
+      header: 'Hình ảnh',
+      meta: { headerClassName: 'w-20 text-center' },
       cell: ({ row }) => (
         <ItemImageCell
           image={row.original.image}
@@ -90,9 +90,9 @@ export function buildCreateOutsourcingOrderPickerColumns({
       ),
     }),
     outsourcingOrderPickerColumnHelper.display({
-      id: "item",
-      header: "Chi tiết",
-      meta: { headerClassName: "min-w-48" },
+      id: 'item',
+      header: 'Chi tiết',
+      meta: { headerClassName: 'min-w-48' },
       cell: ({ row }) => (
         <div>
           <p className="text-xs font-medium text-foreground">
@@ -105,41 +105,41 @@ export function buildCreateOutsourcingOrderPickerColumns({
       ),
     }),
     outsourcingOrderPickerColumnHelper.accessor((row) => row.operation.name, {
-      id: "operation",
-      header: "Công đoạn",
-      meta: { headerClassName: "min-w-32" },
+      id: 'operation',
+      header: 'Công đoạn',
+      meta: { headerClassName: 'min-w-32' },
     }),
     outsourcingOrderPickerColumnHelper.accessor(
-      (row) => row.unit?.name ?? "—",
+      (row) => row.unit?.name ?? '—',
       {
-        id: "unit",
-        header: "ĐVT",
+        id: 'unit',
+        header: 'ĐVT',
         meta: {
-          headerClassName: "w-16",
-          cellClassName: "text-muted-foreground",
+          headerClassName: 'w-16',
+          cellClassName: 'text-muted-foreground',
         },
-      }
+      },
     ),
-    outsourcingOrderPickerColumnHelper.accessor("plannedQuantity", {
-      header: "SL định mức",
+    outsourcingOrderPickerColumnHelper.accessor('plannedQuantity', {
+      header: 'SL định mức',
       meta: {
-        headerClassName: "w-28 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'w-28 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
-    outsourcingOrderPickerColumnHelper.accessor("sentQuantity", {
-      header: "Đã gửi",
+    outsourcingOrderPickerColumnHelper.accessor('sentQuantity', {
+      header: 'Đã gửi',
       meta: {
-        headerClassName: "w-24 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'w-24 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
     outsourcingOrderPickerColumnHelper.display({
-      id: "remaining",
-      header: "Còn được phép gửi",
-      meta: { headerClassName: "w-36 text-right", cellClassName: "text-right" },
+      id: 'remaining',
+      header: 'Còn được phép gửi',
+      meta: { headerClassName: 'w-36 text-right', cellClassName: 'text-right' },
       cell: ({ row }) =>
         row.original.remainingQuantity > 0 ? (
           <span className="font-medium text-foreground tabular-nums">
@@ -151,5 +151,5 @@ export function buildCreateOutsourcingOrderPickerColumns({
           </span>
         ),
     }),
-  ])
+  ]);
 }

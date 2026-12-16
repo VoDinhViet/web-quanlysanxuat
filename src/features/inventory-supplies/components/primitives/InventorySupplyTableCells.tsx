@@ -1,10 +1,9 @@
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { Gallery } from "@solar-icons/react"
+import { Gallery } from '@solar-icons/react';
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import type { SupplyInventoryItem } from '@/lib/types/inventory-supply.type';
+import { cn } from '@/lib/utils';
 
-import { cn } from "@/lib/utils"
-import type { SupplyInventoryItem } from "@/lib/types/inventory-supply.type"
-
-const numberFormatter = new Intl.NumberFormat("vi-VN")
+const numberFormatter = new Intl.NumberFormat('vi-VN');
 
 // Local twin of inventory-products' ProductImageCell (features don't import each other's
 // components) — but with the real signed-URL path (`resolveFileUrl` + `@unpic/react`'s `Image`),
@@ -19,10 +18,10 @@ export function SupplyImageCell({ item }: { item: SupplyInventoryItem }) {
         <Gallery className="size-4 text-muted-foreground/50" />
       )}
     </div>
-  )
+  );
 }
 
-type SupplyQuantityCellVariant = "blue" | "orange" | "green" | "available"
+type SupplyQuantityCellVariant = 'blue' | 'orange' | 'green' | 'available';
 
 // Local twin of inventory-products' QuantityCell — same 4 variants (`available` turns rose/bold
 // when negative; the others are a flat color per column). Kept local rather than imported for the
@@ -31,23 +30,23 @@ export function SupplyQuantityCell({
   value,
   variant,
 }: {
-  value: number
-  variant: SupplyQuantityCellVariant
+  value: number;
+  variant: SupplyQuantityCellVariant;
 }) {
   const colorClassName =
-    variant === "blue"
-      ? "text-blue-600 dark:text-blue-400 font-medium"
-      : variant === "orange"
-        ? "text-amber-600 dark:text-amber-400 font-medium"
-        : variant === "green"
-          ? "text-emerald-600 dark:text-emerald-400 font-medium"
+    variant === 'blue'
+      ? 'text-blue-600 dark:text-blue-400 font-medium'
+      : variant === 'orange'
+        ? 'text-amber-600 dark:text-amber-400 font-medium'
+        : variant === 'green'
+          ? 'text-emerald-600 dark:text-emerald-400 font-medium'
           : value < 0
-            ? "text-rose-600 dark:text-rose-400 font-semibold"
-            : "text-foreground font-medium"
+            ? 'text-rose-600 dark:text-rose-400 font-semibold'
+            : 'text-foreground font-medium';
 
   return (
-    <span className={cn("text-xs tabular-nums", colorClassName)}>
+    <span className={cn('text-xs tabular-nums', colorClassName)}>
       {numberFormatter.format(value)}
     </span>
-  )
+  );
 }

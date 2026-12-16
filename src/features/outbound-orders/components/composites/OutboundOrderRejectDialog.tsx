@@ -1,11 +1,11 @@
-import { useState } from "react"
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { CloseCircle } from "@solar-icons/react"
-import type { ReactElement } from "react"
+import { CloseCircle } from '@solar-icons/react';
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -14,16 +14,16 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { useAppForm } from "@/hooks/use-app-form"
-import { rejectOutboundOrder } from "@/features/outbound-orders/api/server-functions/reject-outbound-order.api"
-import { rejectOutboundOrderSchema } from "@/features/outbound-orders/schemas/reject-outbound-order.schema"
-import type { OutboundOrderDetail } from "@/lib/types/outbound-order.type"
+} from '@/components/ui/dialog';
+import { rejectOutboundOrder } from '@/features/outbound-orders/api/server-functions/reject-outbound-order.api';
+import { rejectOutboundOrderSchema } from '@/features/outbound-orders/schemas/reject-outbound-order.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import type { OutboundOrderDetail } from '@/lib/types/outbound-order.type';
 
 type OutboundOrderRejectDialogProps = {
-  order: OutboundOrderDetail
-  trigger: ReactElement
-}
+  order: OutboundOrderDetail;
+  trigger: ReactElement;
+};
 
 // PENDING_APPROVAL → REJECTED, reason required — director-level (outbound:approve). A Dialog (not
 // AlertDialog) because it needs an input field, not just a confirm/cancel choice.
@@ -31,7 +31,7 @@ export function OutboundOrderRejectDialog({
   order,
   trigger,
 }: OutboundOrderRejectDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -42,47 +42,47 @@ export function OutboundOrderRejectDialog({
         <OutboundOrderRejectForm order={order} onClose={() => setOpen(false)} />
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 type OutboundOrderRejectFormProps = {
-  order: OutboundOrderDetail
-  onClose: () => void
-}
+  order: OutboundOrderDetail;
+  onClose: () => void;
+};
 
 function OutboundOrderRejectForm({
   order,
   onClose,
 }: OutboundOrderRejectFormProps) {
-  const queryClient = useQueryClient()
-  const rejectOutboundOrderFn = useServerFn(rejectOutboundOrder)
+  const queryClient = useQueryClient();
+  const rejectOutboundOrderFn = useServerFn(rejectOutboundOrder);
 
   const mutation = useMutation({
     mutationFn: (reason: string) =>
       rejectOutboundOrderFn({ data: { outboundOrderId: order.id, reason } }),
     onSuccess: async () => {
-      onClose()
-      await queryClient.invalidateQueries({ queryKey: ["outbound-orders"] })
+      onClose();
+      await queryClient.invalidateQueries({ queryKey: ['outbound-orders'] });
     },
-  })
+  });
 
   const form = useAppForm({
-    defaultValues: { reason: "" },
+    defaultValues: { reason: '' },
     validationLogic: revalidateLogic(),
     validators: {
       onDynamic: rejectOutboundOrderSchema.pick({ reason: true }),
     },
     onSubmit: ({ value }) =>
       mutation.mutateAsync(value.reason).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
@@ -126,9 +126,9 @@ function OutboundOrderRejectForm({
           variant="destructive"
           disabled={mutation.isPending}
         >
-          {mutation.isPending ? "Đang xử lý..." : "Từ chối"}
+          {mutation.isPending ? 'Đang xử lý...' : 'Từ chối'}
         </Button>
       </DialogFooter>
     </form>
-  )
+  );
 }

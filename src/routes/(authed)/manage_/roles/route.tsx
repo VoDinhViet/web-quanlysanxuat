@@ -1,12 +1,12 @@
-import { Outlet, createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, Outlet } from '@tanstack/react-router';
 
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
 
 // Layout route for /manage/roles: renders the real header immediately (no loader, so it
 // never pends) and an Outlet for the list route, which owns the data loading.
-export const Route = createFileRoute("/(authed)/manage_/roles")({
+export const Route = createFileRoute('/(authed)/manage_/roles')({
   component: RolesLayout,
-})
+});
 
 function RolesLayout() {
   return (
@@ -14,13 +14,13 @@ function RolesLayout() {
       <PageTitleBar
         title="Danh sách vai trò"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Hệ thống" },
-          { label: "Danh sách vai trò" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Hệ thống' },
+          { label: 'Danh sách vai trò' },
         ]}
       />
 
       <Outlet />
     </main>
-  )
+  );
 }

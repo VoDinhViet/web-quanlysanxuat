@@ -1,26 +1,25 @@
+import type { Table } from '@tanstack/react-table';
 import {
   createColumnHelper,
   metaHelper,
   tableFeatures,
-} from "@tanstack/react-table"
-import type { Table } from "@tanstack/react-table"
-
-import { appTableFeatures } from "@/lib/table-features"
+} from '@tanstack/react-table';
+import { PermissionGrantCheckbox } from '@/features/roles/components/primitives/PermissionGrantCheckbox';
+import { SpecialPermissionChip } from '@/features/roles/components/primitives/SpecialPermissionChip';
+import type { PermissionFeature } from '@/features/roles/constants/permission-matrix';
 import {
-  permissionCodes,
   gridActions,
-} from "@/features/roles/constants/permission-matrix"
-import type { PermissionFeature } from "@/features/roles/constants/permission-matrix"
-import { PermissionGrantCheckbox } from "@/features/roles/components/primitives/PermissionGrantCheckbox"
-import { SpecialPermissionChip } from "@/features/roles/components/primitives/SpecialPermissionChip"
-import type { PermissionCode } from "@/lib/types/permission.type"
-import { cn } from "@/lib/utils"
+  permissionCodes,
+} from '@/features/roles/constants/permission-matrix';
+import { appTableFeatures } from '@/lib/table-features';
+import type { PermissionCode } from '@/lib/types/permission.type';
+import { cn } from '@/lib/utils';
 
 type RolePermissionsTableMeta = {
-  selected: Set<PermissionCode>
-  disabled?: boolean
-  onToggleCodes: (codes: PermissionCode[], checked: boolean) => void
-}
+  selected: Set<PermissionCode>;
+  disabled?: boolean;
+  onToggleCodes: (codes: PermissionCode[], checked: boolean) => void;
+};
 
 // Extends the app-wide `appTableFeatures` (src/lib/table-features.ts) with a `tableMeta` slot
 // — `tableMeta` is per-table by design (see `metaHelper`'s doc comment), since
@@ -28,39 +27,39 @@ type RolePermissionsTableMeta = {
 export const rolePermissionsTableFeatures = tableFeatures({
   ...appTableFeatures,
   tableMeta: metaHelper<RolePermissionsTableMeta>(),
-})
+});
 
 function getTableMeta(
-  table: Table<typeof rolePermissionsTableFeatures, PermissionFeature>
+  table: Table<typeof rolePermissionsTableFeatures, PermissionFeature>,
 ): RolePermissionsTableMeta {
-  const { meta } = table.options
+  const { meta } = table.options;
   if (!meta) {
-    throw new Error("RolePermissionsTable: table.options.meta is required")
+    throw new Error('RolePermissionsTable: table.options.meta is required');
   }
-  return meta
+  return meta;
 }
 
 const columnHelper = createColumnHelper<
   typeof rolePermissionsTableFeatures,
   PermissionFeature
->()
+>();
 
 export const rolePermissionsColumns = columnHelper.columns([
   columnHelper.display({
-    id: "feature",
-    header: "Phân hệ / Chức năng",
+    id: 'feature',
+    header: 'Phân hệ / Chức năng',
     meta: {
       headerClassName:
-        "sticky left-0 z-30 h-14 bg-card px-4 text-left align-middle text-sm font-medium text-foreground normal-case",
+        'sticky left-0 z-30 h-14 bg-card px-4 text-left align-middle text-sm font-medium text-foreground normal-case',
       cellClassName:
-        "sticky left-0 z-1 bg-card px-4 py-3 align-middle whitespace-normal",
+        'sticky left-0 z-1 bg-card px-4 py-3 align-middle whitespace-normal',
     },
     cell: ({ row, table }) => {
-      const feature = row.original
-      const { selected, disabled, onToggleCodes } = getTableMeta(table)
+      const feature = row.original;
+      const { selected, disabled, onToggleCodes } = getTableMeta(table);
 
-      const codes = permissionCodes([feature])
-      const grantedCount = codes.filter((code) => selected.has(code)).length
+      const codes = permissionCodes([feature]);
+      const grantedCount = codes.filter((code) => selected.has(code)).length;
 
       return (
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
@@ -95,20 +94,20 @@ export const rolePermissionsColumns = columnHelper.columns([
           </div>
           <span
             className={cn(
-              "min-w-10 shrink-0 rounded-full px-2 py-0.5 text-center text-xs font-medium tabular-nums",
-              grantedCount === 0 && "bg-muted text-muted-foreground",
+              'min-w-10 shrink-0 rounded-full px-2 py-0.5 text-center text-xs font-medium tabular-nums',
+              grantedCount === 0 && 'bg-muted text-muted-foreground',
               grantedCount > 0 &&
                 grantedCount < codes.length &&
-                "bg-primary/10 text-primary",
+                'bg-primary/10 text-primary',
               grantedCount === codes.length &&
                 codes.length > 0 &&
-                "bg-success/15 text-success"
+                'bg-success/15 text-success',
             )}
           >
             {grantedCount}/{codes.length}
           </span>
         </div>
-      )
+      );
     },
   }),
 
@@ -118,7 +117,7 @@ export const rolePermissionsColumns = columnHelper.columns([
       header: () => (
         <span className="flex items-center justify-center gap-2.5 px-2 text-left">
           <action.icon
-            className={cn("size-5 shrink-0", action.iconClassName)}
+            className={cn('size-5 shrink-0', action.iconClassName)}
           />
           <span className="flex min-w-0 flex-col leading-tight">
             <span className="text-xs font-semibold tracking-wide text-foreground uppercase">
@@ -132,19 +131,19 @@ export const rolePermissionsColumns = columnHelper.columns([
       ),
       meta: {
         headerClassName: cn(
-          "h-14 border-b-2 p-0 text-center align-middle",
-          action.headerAccentClassName
+          'h-14 border-b-2 p-0 text-center align-middle',
+          action.headerAccentClassName,
         ),
-        cellClassName: "p-0 text-center align-middle",
+        cellClassName: 'p-0 text-center align-middle',
       },
       cell: ({ row, table }) => {
-        const feature = row.original
-        const { selected, disabled, onToggleCodes } = getTableMeta(table)
-        const permission = feature.byAction[action.key]
+        const feature = row.original;
+        const { selected, disabled, onToggleCodes } = getTableMeta(table);
+        const permission = feature.byAction[action.key];
 
         // Phân hệ không có quyền ở cột này: để trống, không vẽ ô checkbox giả.
         if (!permission) {
-          return <div className="h-11" />
+          return <div className="h-11" />;
         }
 
         return (
@@ -156,8 +155,8 @@ export const rolePermissionsColumns = columnHelper.columns([
               label={`Quyền ${action.label} của phân hệ ${feature.label}`}
             />
           </div>
-        )
+        );
       },
-    })
+    }),
   ),
-])
+]);

@@ -1,10 +1,10 @@
-import { useMemo, useState } from "react"
-import { useField } from "@tanstack/react-form"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { Magnifer } from "@solar-icons/react"
+import { Magnifer } from '@solar-icons/react';
+import { useField } from '@tanstack/react-form';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { useMemo, useState } from 'react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
-import { Input } from "@/components/ui/input"
+import { Input } from '@/components/ui/input';
 import {
   Table,
   TableBody,
@@ -12,16 +12,18 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { buildCreateInventoryReceiptPurchaseItemColumns } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptPurchaseItemsColumns"
-import { createInventoryReceiptPurchaseFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema"
-import { withForm } from "@/hooks/use-app-form"
-import { inventoryReceiptAssetTypeLabels } from "@/lib/types/inventory-receipt.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
+} from '@/components/ui/table';
+import { buildCreateInventoryReceiptPurchaseItemColumns } from '@/features/inventory-receipts/components/composites/CreateInventoryReceiptPurchaseItemsColumns';
+import { createInventoryReceiptPurchaseFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
+import { inventoryReceiptAssetTypeLabels } from '@/lib/types/inventory-receipt.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
-const assetTypeOptions = buildOptionsFromLabels(inventoryReceiptAssetTypeLabels)
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
+const assetTypeOptions = buildOptionsFromLabels(
+  inventoryReceiptAssetTypeLabels,
+);
 
 // Bước ③ — bật/tắt yêu cầu QC (IQC) cho cả phiếu, rồi nhập SL nhận thực tế + ghi chú cho từng
 // dòng đã seed từ bước ②. Footer + 2 khối ghi chú nghiệp vụ theo đúng ảnh mẫu.
@@ -29,24 +31,24 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
   defaultValues: createInventoryReceiptPurchaseFormDefaultValues,
   props: { disabled: false, isPoFetching: false },
   render: function Render({ form, disabled, isPoFetching }) {
-    const [itemSearch, setItemSearch] = useState("")
+    const [itemSearch, setItemSearch] = useState('');
     const hasPurchaseOrder =
-      useField({ form, name: "purchaseOrderIds" }).state.value.length > 0
+      useField({ form, name: 'purchaseOrderIds' }).state.value.length > 0;
 
-    const itemsField = useField({ form, name: "items" })
-    const items = itemsField.state.value
+    const itemsField = useField({ form, name: 'items' });
+    const items = itemsField.state.value;
 
-    const searchTerm = itemSearch.trim()
+    const searchTerm = itemSearch.trim();
 
     const filteredItems = useMemo(() => {
-      const term = searchTerm.toLowerCase()
-      if (!term) return items
+      const term = searchTerm.toLowerCase();
+      if (!term) return items;
       return items.filter(
         (item) =>
           item.itemLabel.toLowerCase().includes(term) ||
-          item.note.toLowerCase().includes(term)
-      )
-    }, [items, searchTerm])
+          item.note.toLowerCase().includes(term),
+      );
+    }, [items, searchTerm]);
 
     const columns = useMemo(
       () =>
@@ -54,19 +56,19 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
           itemsField,
           disabled,
         }),
-      [itemsField, disabled]
-    )
+      [itemsField, disabled],
+    );
 
     const table = useTable({
       data: filteredItems,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     const totalQuantity = items.reduce(
       (sum, item) => sum + (item.quantity ?? 0),
-      0
-    )
+      0,
+    );
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -88,8 +90,8 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
                 required
                 disabled={disabled}
                 options={[
-                  { value: "no", label: "Không yêu cầu QC" },
-                  { value: "yes", label: "Yêu cầu QC" },
+                  { value: 'no', label: 'Không yêu cầu QC' },
+                  { value: 'yes', label: 'Yêu cầu QC' },
                 ]}
               />
             )}
@@ -140,7 +142,7 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -154,19 +156,19 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
                       colSpan={columns.length}
                       title={
                         isPoFetching
-                          ? "Đang tải danh sách vật tư..."
+                          ? 'Đang tải danh sách vật tư...'
                           : searchTerm
-                            ? "Không tìm thấy vật tư phù hợp"
-                            : "Chưa có dòng nào"
+                            ? 'Không tìm thấy vật tư phù hợp'
+                            : 'Chưa có dòng nào'
                       }
                       description={
                         isPoFetching
-                          ? "Vui lòng chờ trong giây lát"
+                          ? 'Vui lòng chờ trong giây lát'
                           : searchTerm
-                            ? "Thử tìm kiếm với tên hoặc mã vật tư khác."
+                            ? 'Thử tìm kiếm với tên hoặc mã vật tư khác.'
                             : hasPurchaseOrder
-                              ? "Các đơn đặt hàng NCC đã chọn không còn vật tư nào cần nhập (đã nhận đủ)."
-                              : "Quay lại bước ① để chọn PO."
+                              ? 'Các đơn đặt hàng NCC đã chọn không còn vật tư nào cần nhập (đã nhận đủ).'
+                              : 'Quay lại bước ① để chọn PO.'
                       }
                     />
                   </TableCell>
@@ -184,7 +186,7 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
@@ -198,7 +200,7 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
           <span>Tổng số dòng: {items.length}</span>
           <span>
-            Tổng số lượng nhận lần này:{" "}
+            Tổng số lượng nhận lần này:{' '}
             <span className="font-medium text-foreground tabular-nums">
               {quantityFormatter.format(totalQuantity)}
             </span>
@@ -220,6 +222,6 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
           </ul>
         </div>
       </div>
-    )
+    );
   },
-})
+});

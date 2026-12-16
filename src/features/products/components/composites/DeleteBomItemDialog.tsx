@@ -1,4 +1,4 @@
-import { Trash2 } from "lucide-react"
+import { Trash2 } from 'lucide-react';
 
 import {
   AlertDialog,
@@ -10,17 +10,17 @@ import {
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
-import { bomItemTypeLabels } from "@/lib/types/bom-item.type"
-import type { BomItem } from "@/lib/types/bom-item.type"
+} from '@/components/ui/alert-dialog';
+import type { BomItem } from '@/lib/types/bom-item.type';
+import { bomItemTypeLabels } from '@/lib/types/bom-item.type';
 
-const partLabel = bomItemTypeLabels.COMPONENT
+const partLabel = bomItemTypeLabels.COMPONENT;
 
 type DeleteBomItemDialogProps = {
-  bomItem: BomItem | null
-  onOpenChange: (open: boolean) => void
-  onConfirm: () => void
-}
+  bomItem: BomItem | null;
+  onOpenChange: (open: boolean) => void;
+  onConfirm: () => void;
+};
 
 export function DeleteBomItemDialog({
   bomItem,
@@ -38,7 +38,7 @@ export function DeleteBomItemDialog({
           <AlertDialogDescription>
             {bomItem
               ? `"${bomItem.name}" (${bomItem.code}) và toàn bộ ${partLabel} con bên trong sẽ bị xoá khỏi cấu trúc sản phẩm.`
-              : ""}
+              : ''}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
@@ -49,5 +49,5 @@ export function DeleteBomItemDialog({
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

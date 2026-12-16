@@ -1,9 +1,8 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { inventoryReceiptItemFormSchema } from "@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema"
-import { emptyToNull, toIsoDate } from "@/lib/zod-transforms"
-
-import { InventoryReceiptType } from "@/lib/types/inventory-receipt.type"
+import { inventoryReceiptItemFormSchema } from '@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema';
+import { InventoryReceiptType } from '@/lib/types/inventory-receipt.type';
+import { emptyToNull, toIsoDate } from '@/lib/zod-transforms';
 
 // Wire contract for PATCH /api/inventory-receipts/:receiptId — chỉ hợp lệ khi phiếu
 // còn DRAFT (`E098`). `code` bất biến nên không có ở đây. Form luôn hiện
@@ -15,7 +14,7 @@ export const updateInventoryReceiptSchema = z.object({
   receiptType: z.enum(InventoryReceiptType),
   receiptDate: z
     .string()
-    .min(1, "Vui lòng chọn ngày chứng từ")
+    .min(1, 'Vui lòng chọn ngày chứng từ')
     .transform(toIsoDate),
   supplierId: z.string().trim().transform(emptyToNull),
   customerId: z.string().trim().transform(emptyToNull),
@@ -25,33 +24,33 @@ export const updateInventoryReceiptSchema = z.object({
   note: z
     .string()
     .trim()
-    .max(1000, "Ghi chú tối đa 1000 ký tự")
+    .max(1000, 'Ghi chú tối đa 1000 ký tự')
     .transform(emptyToNull),
   reason: z
     .string()
     .trim()
-    .max(500, "Lý do tối đa 500 ký tự")
+    .max(500, 'Lý do tối đa 500 ký tự')
     .transform(emptyToNull),
   items: z
     .array(inventoryReceiptItemFormSchema)
-    .min(1, "Phiếu cần ít nhất một dòng vật tư"),
-})
+    .min(1, 'Phiếu cần ít nhất một dòng vật tư'),
+});
 
 export type UpdateInventoryReceiptSchema = z.input<
   typeof updateInventoryReceiptSchema
->
+>;
 
 export const updateInventoryReceiptFormDefaultValues: UpdateInventoryReceiptSchema =
   {
-    receiptId: "",
+    receiptId: '',
     receiptType: InventoryReceiptType.PURCHASE,
-    receiptDate: "",
-    supplierId: "",
-    customerId: "",
-    purchaseRequestId: "",
-    productionOrderId: "",
-    productionJobId: "",
-    note: "",
-    reason: "",
+    receiptDate: '',
+    supplierId: '',
+    customerId: '',
+    purchaseRequestId: '',
+    productionOrderId: '',
+    productionJobId: '',
+    note: '',
+    reason: '',
     items: [],
-  }
+  };

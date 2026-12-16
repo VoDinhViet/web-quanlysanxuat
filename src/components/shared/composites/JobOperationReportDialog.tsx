@@ -1,17 +1,16 @@
-import { useState } from "react"
-import type { ReactElement } from "react"
-
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"
-import { JobOperationReportForm } from "@/components/shared/composites/JobOperationReportForm"
-import { OperationType } from "@/lib/types/operation.type"
-import { ProductionJobStatus } from "@/lib/types/production-job.type"
-import type { JobOperationReportRow } from "@/lib/types/production-job.type"
+import type { ReactElement } from 'react';
+import { useState } from 'react';
+import { JobOperationReportForm } from '@/components/shared/composites/JobOperationReportForm';
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
+import { OperationType } from '@/lib/types/operation.type';
+import type { JobOperationReportRow } from '@/lib/types/production-job.type';
+import { ProductionJobStatus } from '@/lib/types/production-job.type';
 
 type JobOperationReportDialogProps = {
-  row: JobOperationReportRow
-  disabledReason: string | null
-  trigger: ReactElement
-}
+  row: JobOperationReportRow;
+  disabledReason: string | null;
+  trigger: ReactElement;
+};
 
 // Bấm "Nhập báo cáo" ở một dòng → mở dialog nhập ngay cho đúng công đoạn của dòng đó. Dialog
 // unmounts nội dung khi đóng, nên form (và state mutation của nó) luôn khởi tạo mới mỗi lần mở,
@@ -29,7 +28,7 @@ export function JobOperationReportDialog({
   disabledReason,
   trigger,
 }: JobOperationReportDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -42,7 +41,7 @@ export function JobOperationReportDialog({
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 // Gộp 2 tầng lý do khoá đang tách rời trước migration này: job-level (Job chưa `start`/đã xong)
@@ -51,19 +50,19 @@ export function JobOperationReportDialog({
 export function resolveJobOperationReportDisabledReason(
   jobStatus: ProductionJobStatus,
   operationType: OperationType,
-  isAssemblyBlocked?: boolean
+  isAssemblyBlocked?: boolean,
 ): string | null {
   if (jobStatus === ProductionJobStatus.PENDING) {
-    return 'Job chưa bắt đầu sản xuất — bấm "Xác nhận" ở trang Quản lý sản xuất trước.'
+    return 'Job chưa bắt đầu sản xuất — bấm "Xác nhận" ở trang Quản lý sản xuất trước.';
   }
   if (jobStatus !== ProductionJobStatus.IN_PROGRESS) {
-    return "Job đã hoàn thành mọi công đoạn — không thể báo cáo thêm."
+    return 'Job đã hoàn thành mọi công đoạn — không thể báo cáo thêm.';
   }
   if (operationType === OperationType.OUTSOURCE) {
-    return "Công đoạn gia công ngoài tự cập nhật khi nhận hàng (OS-IN), không nhập tay."
+    return 'Công đoạn gia công ngoài tự cập nhật khi nhận hàng (OS-IN), không nhập tay.';
   }
   if (isAssemblyBlocked) {
-    return "Chưa thể báo cáo Lắp ráp vì vẫn còn chi tiết khác trong Job chưa hoàn thành."
+    return 'Chưa thể báo cáo Lắp ráp vì vẫn còn chi tiết khác trong Job chưa hoàn thành.';
   }
-  return null
+  return null;
 }

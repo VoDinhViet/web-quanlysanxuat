@@ -1,6 +1,8 @@
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { Gallery, TrashBinTrash } from "@solar-icons/react"
-
+import { Gallery, TrashBinTrash } from '@solar-icons/react';
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
+import { TableTextCellInput } from '@/components/shared/primitives/TableTextCellInput';
+import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -8,30 +10,27 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Button } from "@/components/ui/button"
-import { NumericCellInput } from "@/components/shared/primitives/NumericCellInput"
-import { TableTextCellInput } from "@/components/shared/primitives/TableTextCellInput"
+} from '@/components/ui/table';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import type { SupplyPickerRow } from "@/features/products/components/composites/SupplyPickerColumns"
+} from '@/components/ui/tooltip';
+import type { SupplyPickerRow } from '@/features/products/components/composites/SupplyPickerColumns';
 
 export type SupplyDraftItem = {
-  row: SupplyPickerRow
-  quantity: number | undefined
-  note: string
-}
+  row: SupplyPickerRow;
+  quantity: number | undefined;
+  note: string;
+};
 
 type CreateSupplyDetailsTableProps = {
-  items: SupplyDraftItem[]
-  disabled: boolean
-  onQuantityChange: (itemId: string, quantity: number | undefined) => void
-  onNoteChange: (itemId: string, note: string) => void
-  onRemove: (itemId: string) => void
-}
+  items: SupplyDraftItem[];
+  disabled: boolean;
+  onQuantityChange: (itemId: string, quantity: number | undefined) => void;
+  onNoteChange: (itemId: string, note: string) => void;
+  onRemove: (itemId: string) => void;
+};
 
 // Bước 2 (nhập số lượng & ghi chú) — danh sách phẳng đúng các dòng đã chọn ở bước 1, không phân
 // trang/tìm kiếm (đã là tập con nhỏ). Cho bỏ chọn ngay tại đây (nút xoá cuối dòng) thay vì bắt
@@ -124,5 +123,5 @@ export function CreateSupplyDetailsTable({
         </TableBody>
       </Table>
     </div>
-  )
+  );
 }

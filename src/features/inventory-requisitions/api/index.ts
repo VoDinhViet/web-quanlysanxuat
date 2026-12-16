@@ -3,5 +3,7 @@
 // import rule) — never reach into `api/server-functions/` or
 // `api/options/` directly. `requisitionLinesQueryOptions` is this feature's own detail-page
 // sub-resource read, not exported here.
-export { inventoryRequisitionsQueryOptions } from "@/features/inventory-requisitions/api/options"
-export { inventoryRequisitionQueryOptions } from "@/features/inventory-requisitions/api/options"
+export {
+  inventoryRequisitionQueryOptions,
+  inventoryRequisitionsQueryOptions,
+} from '@/features/inventory-requisitions/api/options';

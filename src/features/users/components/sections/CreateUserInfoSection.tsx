@@ -1,10 +1,10 @@
-import { withForm } from "@/hooks/use-app-form"
-import { ImageUploader } from "@/features/users/components/composites/ImageUploader"
-import { createUserFormDefaultValues } from "@/features/users/schemas/create-user.schema"
-import { genderLabels } from "@/lib/types/user.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
+import { ImageUploader } from '@/features/users/components/composites/ImageUploader';
+import { createUserFormDefaultValues } from '@/features/users/schemas/create-user.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { genderLabels } from '@/lib/types/user.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-const genderOptions = buildOptionsFromLabels(genderLabels)
+const genderOptions = buildOptionsFromLabels(genderLabels);
 
 export const CreateUserInfoSection = withForm({
   defaultValues: createUserFormDefaultValues,
@@ -100,6 +100,6 @@ export const CreateUserInfoSection = withForm({
           </div>
         </div>
       </div>
-    )
+    );
   },
-})
+});

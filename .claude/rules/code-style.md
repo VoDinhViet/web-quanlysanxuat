@@ -43,4 +43,4 @@
   - Ranges and compound conditions stay `if`/`else` (`quantity > 100`, `isOwner && draft`); `resolve<Thing>ErrorMessage` stays a `switch` on `errorCode`.
 
 - A numeric `cond` in JSX needs an explicit comparison: `count && <Badge/>` renders a literal `0`, so write `count > 0 && <Badge/>`. For a branch with no else, follow the surrounding file (`&&` and `: null` both appear throughout).
-- Fix the cause of an eslint or tsconfig complaint; inline `eslint-disable` and config overrides stay out.
+- Fix the cause of a Biome or tsconfig complaint; `biome.json` overrides stay out. A `biome-ignore` with its reason is only for code that is intentional, and is the user's call.

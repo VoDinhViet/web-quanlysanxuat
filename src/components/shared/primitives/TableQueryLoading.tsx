@@ -1,8 +1,8 @@
-import { Spinner } from "@/components/ui/spinner"
+import { Spinner } from '@/components/ui/spinner';
 
 type TableQueryLoadingProps = {
-  rows: number
-}
+  rows: number;
+};
 
 // Centered spinner for a list page's table region while its client-driven
 // useQuery is pending — sized to the real table's height (header h-12 + rows
@@ -17,5 +17,5 @@ export function TableQueryLoading({ rows }: TableQueryLoadingProps) {
     >
       <Spinner className="size-8" />
     </div>
-  )
+  );
 }

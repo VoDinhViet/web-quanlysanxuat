@@ -1,17 +1,16 @@
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType, ReactNode } from "react"
-
-import { NcrIconTile } from "@/features/ncrs/components/primitives/NcrIconTile"
-import type { NcrTone } from "@/features/ncrs/components/primitives/NcrIconTile"
+import type { IconProps } from '@solar-icons/react';
+import type { ComponentType, ReactNode } from 'react';
+import type { NcrTone } from '@/features/ncrs/components/primitives/NcrIconTile';
+import { NcrIconTile } from '@/features/ncrs/components/primitives/NcrIconTile';
 
 type NcrSectionCardProps = {
-  title: string
-  description?: string
-  icon?: ComponentType<IconProps>
-  tone?: NcrTone
-  action?: ReactNode
-  children: ReactNode
-}
+  title: string;
+  description?: string;
+  icon?: ComponentType<IconProps>;
+  tone?: NcrTone;
+  action?: ReactNode;
+  children: ReactNode;
+};
 
 export function NcrSectionCard({
   title,
@@ -37,5 +36,5 @@ export function NcrSectionCard({
       </div>
       <div className="p-4 sm:p-5">{children}</div>
     </section>
-  )
+  );
 }

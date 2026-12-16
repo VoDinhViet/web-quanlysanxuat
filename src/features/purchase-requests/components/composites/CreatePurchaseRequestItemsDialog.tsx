@@ -1,11 +1,11 @@
-import { useCallback, useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { ArrowLeft, ArrowRight, Box, CheckCircle } from "@solar-icons/react"
-import { toast } from "sonner"
-import type { ReactElement } from "react"
+import { ArrowLeft, ArrowRight, Box, CheckCircle } from '@solar-icons/react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import type { ReactElement } from 'react';
+import { useCallback, useState } from 'react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -13,25 +13,25 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { Tabs, TabsContent } from "@/components/ui/tabs"
-import { createPurchaseRequestItems } from "@/features/purchase-requests/api/server-functions/create-purchase-request-items.api"
-import { CreatePurchaseRequestItemsDetailsTable } from "@/features/purchase-requests/components/composites/CreatePurchaseRequestItemsDetailsTable"
-import type { PurchaseRequestItemDraft } from "@/features/purchase-requests/components/composites/CreatePurchaseRequestItemsDetailsTable"
-import { CreatePurchaseRequestItemsPicker } from "@/features/purchase-requests/components/composites/CreatePurchaseRequestItemsPicker"
+} from '@/components/ui/dialog';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { createPurchaseRequestItems } from '@/features/purchase-requests/api/server-functions/create-purchase-request-items.api';
+import type { PurchaseRequestItemDraft } from '@/features/purchase-requests/components/composites/CreatePurchaseRequestItemsDetailsTable';
+import { CreatePurchaseRequestItemsDetailsTable } from '@/features/purchase-requests/components/composites/CreatePurchaseRequestItemsDetailsTable';
+import { CreatePurchaseRequestItemsPicker } from '@/features/purchase-requests/components/composites/CreatePurchaseRequestItemsPicker';
+import type { CreatePurchaseRequestItemsStep } from '@/features/purchase-requests/components/composites/CreatePurchaseRequestItemsStepsTabs';
 import {
   CreatePurchaseRequestItemsStepsTabs,
   createPurchaseRequestItemsStepItems,
-} from "@/features/purchase-requests/components/composites/CreatePurchaseRequestItemsStepsTabs"
-import type { CreatePurchaseRequestItemsStep } from "@/features/purchase-requests/components/composites/CreatePurchaseRequestItemsStepsTabs"
-import { getStepNav } from "@/lib/wizard-steps"
-import type { Supply } from "@/lib/types/supply.type"
-import type { PurchaseRequestDetail } from "@/lib/types/purchase-request.type"
+} from '@/features/purchase-requests/components/composites/CreatePurchaseRequestItemsStepsTabs';
+import type { PurchaseRequestDetail } from '@/lib/types/purchase-request.type';
+import type { Supply } from '@/lib/types/supply.type';
+import { getStepNav } from '@/lib/wizard-steps';
 
 type CreatePurchaseRequestItemsDialogProps = {
-  purchaseRequest: PurchaseRequestDetail
-  trigger: ReactElement
-}
+  purchaseRequest: PurchaseRequestDetail;
+  trigger: ReactElement;
+};
 
 // Adds one or many items to this purchase request (DRAFT/REJECTED — backend flips REJECTED back to
 // DRAFT), same 2-step flow as the Job's "Thêm vật tư": ① pick from a searchable table, ② enter
@@ -40,9 +40,9 @@ export function CreatePurchaseRequestItemsDialog({
   purchaseRequest,
   trigger,
 }: CreatePurchaseRequestItemsDialogProps) {
-  const [open, setOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const createItemsFn = useServerFn(createPurchaseRequestItems)
+  const [open, setOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const createItemsFn = useServerFn(createPurchaseRequestItems);
 
   const { mutate: createItems, isPending } = useMutation({
     mutationFn: (drafts: PurchaseRequestItemDraft[]) =>
@@ -56,15 +56,15 @@ export function CreatePurchaseRequestItemsDialog({
         },
       }),
     onSuccess: async (_data, drafts) => {
-      setOpen(false)
+      setOpen(false);
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["purchase-requests"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
-      ])
-      toast.success(`Đã thêm ${drafts.length} vật tư vào đề xuất`)
+        queryClient.invalidateQueries({ queryKey: ['purchase-requests'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
+      ]);
+      toast.success(`Đã thêm ${drafts.length} vật tư vào đề xuất`);
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -72,7 +72,7 @@ export function CreatePurchaseRequestItemsDialog({
       <DialogContent className="max-h-[88vh] overflow-y-auto shadow-lg ring-0 sm:max-w-4xl">
         {/* `key` remounts on every open — resets the step and any half-done selection. */}
         <CreatePurchaseRequestItemsWizard
-          key={open ? "open" : "closed"}
+          key={open ? 'open' : 'closed'}
           purchaseRequest={purchaseRequest}
           onSubmit={createItems}
           onCancel={() => setOpen(false)}
@@ -80,15 +80,15 @@ export function CreatePurchaseRequestItemsDialog({
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 type CreatePurchaseRequestItemsWizardProps = {
-  purchaseRequest: PurchaseRequestDetail
-  onSubmit: (drafts: PurchaseRequestItemDraft[]) => void
-  onCancel: () => void
-  isSaving: boolean
-}
+  purchaseRequest: PurchaseRequestDetail;
+  onSubmit: (drafts: PurchaseRequestItemDraft[]) => void;
+  onCancel: () => void;
+  isSaving: boolean;
+};
 
 function CreatePurchaseRequestItemsWizard({
   purchaseRequest,
@@ -96,55 +96,55 @@ function CreatePurchaseRequestItemsWizard({
   onCancel,
   isSaving,
 }: CreatePurchaseRequestItemsWizardProps) {
-  const [step, setStep] = useState<CreatePurchaseRequestItemsStep>("select")
+  const [step, setStep] = useState<CreatePurchaseRequestItemsStep>('select');
   // Single source for both the selection (step 1) and the quantities (step 2), keyed by itemId.
   const [picked, setPicked] = useState<Map<string, PurchaseRequestItemDraft>>(
-    new Map()
-  )
+    new Map(),
+  );
   const existingItemIds = new Set(
-    purchaseRequest.items.map((line) => line.item.id)
-  )
+    purchaseRequest.items.map((line) => line.item.id),
+  );
 
-  const canGoToDetails = picked.size > 0
+  const canGoToDetails = picked.size > 0;
   const canSubmit =
     picked.size > 0 &&
     Array.from(picked.values()).every(
-      (draft) => draft.quantity !== undefined && draft.quantity > 0
-    )
+      (draft) => draft.quantity !== undefined && draft.quantity > 0,
+    );
 
   const { prevStep, prevLabel, nextStep, nextLabel } = getStepNav(
     createPurchaseRequestItemsStepItems,
-    step
-  )
+    step,
+  );
 
   const toggleRow = useCallback((supply: Supply) => {
     setPicked((prev) => {
-      const next = new Map(prev)
+      const next = new Map(prev);
       if (next.has(supply.id)) {
-        next.delete(supply.id)
+        next.delete(supply.id);
       } else {
-        next.set(supply.id, { supply, quantity: 1 })
+        next.set(supply.id, { supply, quantity: 1 });
       }
-      return next
-    })
-  }, [])
+      return next;
+    });
+  }, []);
 
   function removeRow(itemId: string) {
     setPicked((prev) => {
-      const next = new Map(prev)
-      next.delete(itemId)
-      return next
-    })
+      const next = new Map(prev);
+      next.delete(itemId);
+      return next;
+    });
   }
 
   function changeQuantity(itemId: string, quantity: number | undefined) {
     setPicked((prev) => {
-      const current = prev.get(itemId)
-      if (!current) return prev
-      const next = new Map(prev)
-      next.set(itemId, { ...current, quantity })
-      return next
-    })
+      const current = prev.get(itemId);
+      if (!current) return prev;
+      const next = new Map(prev);
+      next.set(itemId, { ...current, quantity });
+      return next;
+    });
   }
 
   return (
@@ -165,9 +165,9 @@ function CreatePurchaseRequestItemsWizard({
         value={step}
         onValueChange={(value) => {
           const target = createPurchaseRequestItemsStepItems.find(
-            (item) => item.value === value
-          )
-          if (target) setStep(target.value)
+            (item) => item.value === value,
+          );
+          if (target) setStep(target.value);
         }}
         className="gap-0"
       >
@@ -239,10 +239,10 @@ function CreatePurchaseRequestItemsWizard({
             onClick={() => onSubmit(Array.from(picked.values()))}
           >
             <CheckCircle className="size-4" />
-            {picked.size > 0 ? `Thêm ${picked.size} vật tư` : "Thêm vật tư"}
+            {picked.size > 0 ? `Thêm ${picked.size} vật tư` : 'Thêm vật tư'}
           </Button>
         )}
       </div>
     </div>
-  )
+  );
 }

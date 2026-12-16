@@ -1,9 +1,9 @@
-import { format, isValid, parseISO } from "date-fns"
-import { IconCheck, IconTrash } from "@tabler/icons-react"
-
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Label } from "@/components/ui/label"
+import { IconCheck, IconTrash } from '@tabler/icons-react';
+import { format, isValid, parseISO } from 'date-fns';
+import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
+import { TableTextCellInput } from '@/components/shared/primitives/TableTextCellInput';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -11,35 +11,34 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { Textarea } from "@/components/ui/textarea"
-import { NumericCellInput } from "@/components/shared/primitives/NumericCellInput"
-import { TableTextCellInput } from "@/components/shared/primitives/TableTextCellInput"
-import { QuotationSupplierAttachment } from "@/features/purchase-quotations/components/composites/QuotationSupplierAttachment"
-import { vnZone } from "@/lib/time"
-import { hasPendingUploads } from "@/lib/upload-file"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { QuotationSupplierAttachment } from '@/features/purchase-quotations/components/composites/QuotationSupplierAttachment';
 import type {
   PickedQuotationItemValue,
   QuotationItemSupplierValue,
-} from "@/features/purchase-quotations/schemas/create-purchase-quotation.schema"
-import type { PurchaseQuotationLastPurchase } from "@/lib/types/purchase-quotation.type"
+} from '@/features/purchase-quotations/schemas/create-purchase-quotation.schema';
+import { vnZone } from '@/lib/time';
+import type { PurchaseQuotationLastPurchase } from '@/lib/types/purchase-quotation.type';
+import { hasPendingUploads } from '@/lib/upload-file';
+import { cn } from '@/lib/utils';
 
-const priceFormatter = new Intl.NumberFormat("vi-VN", {
-  style: "currency",
-  currency: "VND",
-})
+const priceFormatter = new Intl.NumberFormat('vi-VN', {
+  style: 'currency',
+  currency: 'VND',
+});
 
 type QuotationSupplierQuoteDialogProps = {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  supplier: QuotationItemSupplierValue | null
-  item: PickedQuotationItemValue | null
-  lastPurchase?: PurchaseQuotationLastPurchase
-  disabled?: boolean
-  onChange: (patch: Partial<QuotationItemSupplierValue>) => void
-  onRemove?: () => void
-}
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  supplier: QuotationItemSupplierValue | null;
+  item: PickedQuotationItemValue | null;
+  lastPurchase?: PurchaseQuotationLastPurchase;
+  disabled?: boolean;
+  onChange: (patch: Partial<QuotationItemSupplierValue>) => void;
+  onRemove?: () => void;
+};
 
 export function QuotationSupplierQuoteDialog({
   open,
@@ -52,27 +51,27 @@ export function QuotationSupplierQuoteDialog({
   onRemove,
 }: QuotationSupplierQuoteDialogProps) {
   if (!supplier || !item) {
-    return null
+    return null;
   }
 
   // SL cần mua gốc tính từ tổng phân bổ các dòng ĐXMH
   const baseQuantity = item.allocations.reduce(
     (sum, a) => sum + (a.quantity ?? a.requestedQuantity),
-    0
-  )
-  const quantity = supplier.quotationQuantity ?? baseQuantity
-  const hasPrice = supplier.unitPrice != null
-  const total = hasPrice ? supplier.unitPrice! * quantity : null
+    0,
+  );
+  const quantity = supplier.quotationQuantity ?? baseQuantity;
+  const hasPrice = supplier.unitPrice != null;
+  const total = hasPrice ? supplier.unitPrice! * quantity : null;
   const isIncompleteSpec =
     Boolean(supplier.quotationUnit?.trim()) !==
-    (supplier.quotationQuantity != null)
+    (supplier.quotationQuantity != null);
   const lastPurchaseDate =
-    lastPurchase && parseISO(lastPurchase.orderDate, { in: vnZone })
+    lastPurchase && parseISO(lastPurchase.orderDate, { in: vnZone });
 
   // Closing unmounts the attachment field, and a late upload would then overwrite the list.
   const handleOpenChange = (next: boolean) => {
-    if (next || !hasPendingUploads()) onOpenChange(next)
-  }
+    if (next || !hasPendingUploads()) onOpenChange(next);
+  };
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -84,17 +83,17 @@ export function QuotationSupplierQuoteDialog({
               Báo giá NCC — {supplier.supplierLabel}
             </DialogTitle>
             <Badge
-              variant={hasPrice ? "success" : "warning"}
+              variant={hasPrice ? 'success' : 'warning'}
               appearance="soft"
               className="gap-1 text-xs"
             >
               <span
                 className={cn(
-                  "size-1.5 rounded-full",
-                  hasPrice ? "bg-success" : "bg-warning"
+                  'size-1.5 rounded-full',
+                  hasPrice ? 'bg-success' : 'bg-warning',
                 )}
               />
-              {hasPrice ? "Đã có giá" : "Chưa có giá"}
+              {hasPrice ? 'Đã có giá' : 'Chưa có giá'}
             </Badge>
           </div>
 
@@ -106,7 +105,7 @@ export function QuotationSupplierQuoteDialog({
             <span className="font-medium text-foreground">{item.itemName}</span>
             <span>· Cần mua:</span>
             <strong className="text-foreground">
-              {baseQuantity.toLocaleString("vi-VN")} {item.unit}
+              {baseQuantity.toLocaleString('vi-VN')} {item.unit}
             </strong>
             {lastPurchase && (
               <>
@@ -116,7 +115,7 @@ export function QuotationSupplierQuoteDialog({
                 </strong>
                 {lastPurchaseDate &&
                   isValid(lastPurchaseDate) &&
-                  ` (${format(lastPurchaseDate, "dd/MM/yyyy")})`}
+                  ` (${format(lastPurchaseDate, 'dd/MM/yyyy')})`}
                 {lastPurchase.supplier.id !== supplier.supplierId &&
                   ` · ${lastPurchase.supplier.name}`}
               </>
@@ -140,8 +139,8 @@ export function QuotationSupplierQuoteDialog({
               min={0}
               disabled={disabled}
               className={cn(
-                "h-9 w-full text-right font-medium tabular-nums",
-                !hasPrice && "border-warning/60 placeholder:text-warning/70"
+                'h-9 w-full text-right font-medium tabular-nums',
+                !hasPrice && 'border-warning/60 placeholder:text-warning/70',
               )}
               onValueChange={(unitPrice) => onChange({ unitPrice })}
             />
@@ -155,11 +154,11 @@ export function QuotationSupplierQuoteDialog({
             <div className="flex h-9 items-center justify-between rounded-md bg-muted/40 px-3 text-xs">
               <span className="truncate text-muted-foreground">
                 {total != null
-                  ? `= ${priceFormatter.format(supplier.unitPrice!)} × ${quantity.toLocaleString("vi-VN")} ${supplier.quotationUnit || item.unit}`
-                  : "Chưa có giá"}
+                  ? `= ${priceFormatter.format(supplier.unitPrice!)} × ${quantity.toLocaleString('vi-VN')} ${supplier.quotationUnit || item.unit}`
+                  : 'Chưa có giá'}
               </span>
               <span className="shrink-0 text-sm font-semibold text-primary tabular-nums">
-                {total != null ? priceFormatter.format(total) : "0 ₫"}
+                {total != null ? priceFormatter.format(total) : '0 ₫'}
               </span>
             </div>
           </div>
@@ -201,10 +200,10 @@ export function QuotationSupplierQuoteDialog({
                 min={0}
                 disabled={disabled}
                 className={cn(
-                  "h-9 text-right tabular-nums",
+                  'h-9 text-right tabular-nums',
                   isIncompleteSpec &&
                     !supplier.quotationQuantity &&
-                    "border-warning/60"
+                    'border-warning/60',
                 )}
                 onValueChange={(quotationQuantity) => {
                   onChange({
@@ -214,22 +213,22 @@ export function QuotationSupplierQuoteDialog({
                     item.unit
                       ? { quotationUnit: item.unit }
                       : {}),
-                  })
+                  });
                 }}
               />
               <TableTextCellInput
-                value={supplier.quotationUnit ?? ""}
-                placeholder={item.unit || "ĐVT"}
+                value={supplier.quotationUnit ?? ''}
+                placeholder={item.unit || 'ĐVT'}
                 disabled={disabled}
                 className={cn(
-                  "h-9 text-center",
+                  'h-9 text-center',
                   isIncompleteSpec &&
                     !supplier.quotationUnit?.trim() &&
-                    "border-warning/60"
+                    'border-warning/60',
                 )}
                 onValueChange={(val) => {
-                  const quotationUnit = val.trim() || undefined
-                  onChange({ quotationUnit })
+                  const quotationUnit = val.trim() || undefined;
+                  onChange({ quotationUnit });
                 }}
               />
             </div>
@@ -281,9 +280,9 @@ export function QuotationSupplierQuoteDialog({
                 className="gap-1.5 text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
                 onClick={() => {
                   // The finishing upload would write the removed supplier back.
-                  if (hasPendingUploads()) return
-                  onRemove()
-                  onOpenChange(false)
+                  if (hasPendingUploads()) return;
+                  onRemove();
+                  onOpenChange(false);
                 }}
               >
                 <IconTrash className="size-3.5" />
@@ -315,5 +314,5 @@ export function QuotationSupplierQuoteDialog({
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  )
+  );
 }

@@ -1,8 +1,11 @@
-import { useState } from "react"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { AddCircle, Tag } from "@solar-icons/react"
-
+import { AddCircle, Tag } from '@solar-icons/react';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { useState } from 'react';
+import type { PageSize } from '@/components/shared/composites/Pagination';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -10,22 +13,18 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import type { PageSize } from "@/components/shared/composites/Pagination"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { CreateItemCategoryDialog } from "@/features/item-categories/components/composites/CreateItemCategoryDialog"
-import { itemCategoryColumns } from "@/features/item-categories/components/composites/ItemCategoriesTableColumns"
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-import type { ItemCategory } from "@/lib/types/item-category.type"
+} from '@/components/ui/table';
+import { CreateItemCategoryDialog } from '@/features/item-categories/components/composites/CreateItemCategoryDialog';
+import { itemCategoryColumns } from '@/features/item-categories/components/composites/ItemCategoriesTableColumns';
+import { appTableFeatures } from '@/lib/table-features';
+import type { ItemCategory } from '@/lib/types/item-category.type';
+import { cn } from '@/lib/utils';
 
 type ItemCategoriesTableProps = {
-  itemCategories: ItemCategory[]
-  isPending: boolean
-  hasFilter: boolean
-}
+  itemCategories: ItemCategory[];
+  isPending: boolean;
+  hasFilter: boolean;
+};
 
 // No server pagination: GET /item-categories returns the whole (small) catalogue, so paging is
 // local.
@@ -34,28 +33,28 @@ export function ItemCategoriesTable({
   isPending,
   hasFilter,
 }: ItemCategoriesTableProps) {
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState<PageSize>(10)
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState<PageSize>(10);
 
   // Clamp so deleting the last row of the last page doesn't strand the user on an empty page.
-  const lastPage = Math.max(1, Math.ceil(itemCategories.length / pageSize))
-  const currentPage = Math.min(page, lastPage)
+  const lastPage = Math.max(1, Math.ceil(itemCategories.length / pageSize));
+  const currentPage = Math.min(page, lastPage);
   const pageItemCategories = itemCategories.slice(
     (currentPage - 1) * pageSize,
-    currentPage * pageSize
-  )
+    currentPage * pageSize,
+  );
 
   const table = useTable({
     data: pageItemCategories,
     columns: itemCategoryColumns,
     features: appTableFeatures,
-  })
+  });
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 transition-opacity",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 transition-opacity',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {itemCategories.length === 0 ? (
@@ -64,13 +63,13 @@ export function ItemCategoriesTable({
             icon={Tag}
             title={
               hasFilter
-                ? "Không tìm thấy nhóm phù hợp"
-                : "Chưa có nhóm vật tư nào"
+                ? 'Không tìm thấy nhóm phù hợp'
+                : 'Chưa có nhóm vật tư nào'
             }
             description={
               hasFilter
-                ? "Thử đổi từ khoá tìm kiếm hoặc xoá bộ lọc."
-                : "Bắt đầu bằng cách thêm nhóm vật tư đầu tiên, vd. Vật tư hàn, Bulong, Thép."
+                ? 'Thử đổi từ khoá tìm kiếm hoặc xoá bộ lọc.'
+                : 'Bắt đầu bằng cách thêm nhóm vật tư đầu tiên, vd. Vật tư hàn, Bulong, Thép.'
             }
             action={
               hasFilter ? undefined : (
@@ -101,7 +100,7 @@ export function ItemCategoriesTable({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -120,7 +119,7 @@ export function ItemCategoriesTable({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -138,13 +137,13 @@ export function ItemCategoriesTable({
               total={itemCategories.length}
               onPageChange={setPage}
               onPageSizeChange={(size) => {
-                setPageSize(size)
-                setPage(1)
+                setPageSize(size);
+                setPage(1);
               }}
             />
           </div>
         </div>
       )}
     </div>
-  )
+  );
 }

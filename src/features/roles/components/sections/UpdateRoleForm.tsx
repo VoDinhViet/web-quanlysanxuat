@@ -1,49 +1,49 @@
-import { useNavigate } from "@tanstack/react-router"
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Loader2, Save } from "lucide-react"
-import { toast } from "sonner"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { Loader2, Save } from 'lucide-react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
-import { Field, FieldError } from "@/components/ui/field"
-import { useAppForm } from "@/hooks/use-app-form"
-import { currentPermissionsQueryOptions } from "@/features/auth/api"
-import { RolePermissionMatrix } from "@/features/roles/components/composites/RolePermissionMatrix"
-import { updateRole } from "@/features/roles/api/server-functions/update-role.api"
+import { Button } from '@/components/ui/button';
+import { Field, FieldError } from '@/components/ui/field';
+import { currentPermissionsQueryOptions } from '@/features/auth/api';
+import { updateRole } from '@/features/roles/api/server-functions/update-role.api';
+import { RolePermissionMatrix } from '@/features/roles/components/composites/RolePermissionMatrix';
+import type { UpdateRoleSchema } from '@/features/roles/schemas/update-role.schema';
 import {
   getUpdateRoleDefaultValues,
   updateRoleSchema,
-} from "@/features/roles/schemas/update-role.schema"
-import type { UpdateRoleSchema } from "@/features/roles/schemas/update-role.schema"
-import type { Role } from "@/lib/types/role.type"
+} from '@/features/roles/schemas/update-role.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import type { Role } from '@/lib/types/role.type';
 
 type UpdateRoleFormProps = {
-  role: Role
-}
+  role: Role;
+};
 
 export function UpdateRoleForm({ role }: UpdateRoleFormProps) {
-  const navigate = useNavigate({ from: "/manage/roles/$roleId/update" })
-  const queryClient = useQueryClient()
-  const updateRoleFn = useServerFn(updateRole)
+  const navigate = useNavigate({ from: '/manage/roles/$roleId/update' });
+  const queryClient = useQueryClient();
+  const updateRoleFn = useServerFn(updateRole);
 
   const readOnlyReason = role.isSystem
-    ? "Đây là vai trò mặc định của hệ thống. Bạn có thể xem quyền hạn nhưng không thể lưu thay đổi."
-    : undefined
+    ? 'Đây là vai trò mặc định của hệ thống. Bạn có thể xem quyền hạn nhưng không thể lưu thay đổi.'
+    : undefined;
 
   const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateRoleSchema) => updateRoleFn({ data: value }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["roles"] })
+      await queryClient.invalidateQueries({ queryKey: ['roles'] });
       await queryClient.invalidateQueries({
         queryKey: currentPermissionsQueryOptions.queryKey,
-      })
-      await navigate({ to: "/manage/roles" })
+      });
+      await navigate({ to: '/manage/roles' });
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
-  const isLocked = isPending || role.isSystem
+  const isLocked = isPending || role.isSystem;
 
   const form = useAppForm({
     defaultValues: getUpdateRoleDefaultValues(role),
@@ -52,15 +52,15 @@ export function UpdateRoleForm({ role }: UpdateRoleFormProps) {
       onDynamic: updateRoleSchema,
     },
     onSubmit: ({ value }) => update(value).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="space-y-6"
@@ -132,7 +132,7 @@ export function UpdateRoleForm({ role }: UpdateRoleFormProps) {
             type="button"
             variant="outline"
             disabled={isPending}
-            onClick={() => void navigate({ to: "/manage/roles" })}
+            onClick={() => void navigate({ to: '/manage/roles' })}
           >
             Thoát
           </Button>
@@ -161,5 +161,5 @@ export function UpdateRoleForm({ role }: UpdateRoleFormProps) {
         </div>
       </div>
     </form>
-  )
+  );
 }

@@ -1,22 +1,22 @@
-import { Diskette, MenuDots } from "@solar-icons/react"
+import { Diskette, MenuDots } from '@solar-icons/react';
 
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { Button } from "@/components/ui/button"
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuLinkItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import type { IqcDetailFormApi } from "@/features/iqc/hooks/use-iqc-detail-form"
-import type { IqcDetail } from "@/lib/types/iqc.type"
+} from '@/components/ui/dropdown-menu';
+import type { IqcDetailFormApi } from '@/features/iqc/hooks/use-iqc-detail-form';
+import type { IqcDetail } from '@/lib/types/iqc.type';
 
 type IqcDetailActionsProps = {
-  form: IqcDetailFormApi
-  iqc: IqcDetail
-  isLocked: boolean
-  isPending: boolean
-}
+  form: IqcDetailFormApi;
+  iqc: IqcDetail;
+  isLocked: boolean;
+  isPending: boolean;
+};
 
 // "Khác" (link sang PNK/PO/phiếu trả NCC liên quan, chỉ hiện mục nào thật sự có) +
 // "Lưu" (`type="submit"`, nằm trong <form> bọc cả trang ở IqcDetailForm.tsx). Ẩn hẳn nút Lưu khi
@@ -27,9 +27,9 @@ export function IqcDetailActions({
   isLocked,
   isPending,
 }: IqcDetailActionsProps) {
-  const { inventoryReceipt, purchaseOrder, supplierReturn } = iqc
+  const { inventoryReceipt, purchaseOrder, supplierReturn } = iqc;
   const hasOtherLinks =
-    !!inventoryReceipt || !!purchaseOrder || !!supplierReturn
+    !!inventoryReceipt || !!purchaseOrder || !!supplierReturn;
 
   return (
     <div className="flex flex-col items-end gap-2">
@@ -88,7 +88,7 @@ export function IqcDetailActions({
                   disabled={!canSubmit || isSubmitting || isPending}
                 >
                   <Diskette className="size-4" />
-                  {isSubmitting || isPending ? "Đang lưu..." : "Lưu"}
+                  {isSubmitting || isPending ? 'Đang lưu...' : 'Lưu'}
                 </Button>
               )}
             </form.Subscribe>
@@ -102,5 +102,5 @@ export function IqcDetailActions({
         </p>
       )}
     </div>
-  )
+  );
 }

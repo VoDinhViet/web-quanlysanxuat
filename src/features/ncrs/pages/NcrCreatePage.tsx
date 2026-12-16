@@ -1,5 +1,5 @@
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { NcrCreateForm } from "@/features/ncrs/components/sections/NcrCreateForm"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
+import { NcrCreateForm } from '@/features/ncrs/components/sections/NcrCreateForm';
 
 export function NcrCreatePage() {
   return (
@@ -7,10 +7,10 @@ export function NcrCreatePage() {
       <PageTitleBar
         title="Tạo NCR"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Kiểm tra chất lượng (QC)" },
-          { label: "NCR", href: "/manage/ncrs" },
-          { label: "Tạo NCR" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Kiểm tra chất lượng (QC)' },
+          { label: 'NCR', href: '/manage/ncrs' },
+          { label: 'Tạo NCR' },
         ]}
       />
 
@@ -18,5 +18,5 @@ export function NcrCreatePage() {
         <NcrCreateForm />
       </div>
     </main>
-  )
+  );
 }

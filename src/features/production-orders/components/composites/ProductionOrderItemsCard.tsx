@@ -1,12 +1,12 @@
-import { Box } from "@solar-icons/react"
-import { PackageSearch, TriangleAlert } from "lucide-react"
-import { useMemo } from "react"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-
-import { Alert, AlertDescription } from "@/components/ui/alert"
-import { FieldError } from "@/components/ui/field"
-import { NumericCellInput } from "@/components/shared/primitives/NumericCellInput"
+import { Box } from '@solar-icons/react';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { PackageSearch, TriangleAlert } from 'lucide-react';
+import { useMemo } from 'react';
+import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { FieldError } from '@/components/ui/field';
 import {
   Table,
   TableBody,
@@ -15,25 +15,24 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { withForm } from "@/hooks/use-app-form"
-import { getChangedProductionItems } from "@/features/production-orders/constants/production-order-decision"
-import { buildProductionOrderItemsColumns } from "@/features/production-orders/components/composites/ProductionOrderItemsColumns"
-import { updateProductionOrderFormDefaultValues } from "@/features/production-orders/schemas/update-production-order.schema"
+} from '@/components/ui/table';
+import { buildProductionOrderItemsColumns } from '@/features/production-orders/components/composites/ProductionOrderItemsColumns';
+import { getChangedProductionItems } from '@/features/production-orders/constants/production-order-decision';
+import { updateProductionOrderFormDefaultValues } from '@/features/production-orders/schemas/update-production-order.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
+import type { ProductionOrderDetail } from '@/lib/types/production-order.type';
 import {
   ProductionOrderSourceType,
   ProductionOrderStatus,
-} from "@/lib/types/production-order.type"
-import type { ProductionOrderDetail } from "@/lib/types/production-order.type"
-import { cn } from "@/lib/utils"
+} from '@/lib/types/production-order.type';
+import { cn } from '@/lib/utils';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type ProductionOrderQuantityStaticProps = {
-  quantity: number
-}
+  quantity: number;
+};
 
 function ProductionOrderQuantityStatic({
   quantity,
@@ -41,13 +40,13 @@ function ProductionOrderQuantityStatic({
   return (
     <span
       className={cn(
-        "font-medium tabular-nums",
-        quantity > 0 ? "text-destructive" : "text-success"
+        'font-medium tabular-nums',
+        quantity > 0 ? 'text-destructive' : 'text-success',
       )}
     >
       {quantityFormatter.format(quantity)}
     </span>
-  )
+  );
 }
 
 export const ProductionOrderItemsCard = withForm({
@@ -57,19 +56,19 @@ export const ProductionOrderItemsCard = withForm({
     isSaving: false,
   },
   render: function Render({ form, production, isSaving }) {
-    const isPending = production.status === ProductionOrderStatus.PENDING
-    const { items } = production
+    const isPending = production.status === ProductionOrderStatus.PENDING;
+    const { items } = production;
 
-    const totalOrderQty = items.reduce((sum, item) => sum + item.orderQty, 0)
-    const totalOnHandQty = items.reduce((sum, item) => sum + item.onHandQty, 0)
+    const totalOrderQty = items.reduce((sum, item) => sum + item.orderQty, 0);
+    const totalOnHandQty = items.reduce((sum, item) => sum + item.onHandQty, 0);
     const totalAvailableQty = items.reduce(
       (sum, item) => sum + item.availableQty,
-      0
-    )
+      0,
+    );
     const totalFromStockQty = items.reduce(
       (sum, item) => sum + item.fromStockQty,
-      0
-    )
+      0,
+    );
 
     const columns = useMemo(
       () =>
@@ -103,22 +102,22 @@ export const ProductionOrderItemsCard = withForm({
               <ProductionOrderQuantityStatic quantity={item.quantity} />
             ),
         }),
-      [form, isPending, isSaving]
-    )
+      [form, isPending, isSaving],
+    );
 
     const table = useTable({
       data: items,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     return (
       <form
         onSubmit={(event) => {
-          event.preventDefault()
-          event.stopPropagation()
-          if (form.state.isSubmitting) return
-          form.handleSubmit()
+          event.preventDefault();
+          event.stopPropagation();
+          if (form.state.isSubmitting) return;
+          form.handleSubmit();
         }}
         noValidate
       >
@@ -139,7 +138,7 @@ export const ProductionOrderItemsCard = withForm({
             production.sourceType === ProductionOrderSourceType.NCR ? (
               <TableEmpty
                 icon={PackageSearch}
-                title={`LSX phụ từ NCR ${production.ncrCode ?? ""} không có dòng đơn hàng`}
+                title={`LSX phụ từ NCR ${production.ncrCode ?? ''} không có dòng đơn hàng`}
                 description="LSX này sản xuất theo Job đã tạo khi duyệt (sửa chữa / làm mới). Theo dõi tiến độ, báo cáo và yêu cầu OQC tại Quản lý sản xuất với cùng mã LSX."
               />
             ) : (
@@ -165,7 +164,7 @@ export const ProductionOrderItemsCard = withForm({
                           {!header.isPlaceholder &&
                             flexRender(
                               header.column.columnDef.header,
-                              header.getContext()
+                              header.getContext(),
                             )}
                         </TableHead>
                       ))}
@@ -186,7 +185,7 @@ export const ProductionOrderItemsCard = withForm({
                           >
                             {flexRender(
                               cell.column.columnDef.cell,
-                              cell.getContext()
+                              cell.getContext(),
                             )}
                           </TableCell>
                         ))}
@@ -214,8 +213,8 @@ export const ProductionOrderItemsCard = withForm({
                               formItems.reduce(
                                 (sum, formItem) =>
                                   sum + (formItem.quantity ?? 0),
-                                0
-                              )
+                                0,
+                              ),
                             )
                           }
                         </form.Subscribe>
@@ -258,6 +257,6 @@ export const ProductionOrderItemsCard = withForm({
           )}
         </div>
       </form>
-    )
+    );
   },
-})
+});

@@ -1,15 +1,15 @@
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType, ReactNode } from "react"
+import type { IconProps } from '@solar-icons/react';
+import type { ComponentType, ReactNode } from 'react';
 
 type OqcDetailSectionCardProps = {
-  icon: ComponentType<IconProps>
-  title: string
-  description?: string
+  icon: ComponentType<IconProps>;
+  title: string;
+  description?: string;
   // Inline after the title (vd mã phiếu + badge) và slot hành động bên phải header.
-  titleExtra?: ReactNode
-  action?: ReactNode
-  children: ReactNode
-}
+  titleExtra?: ReactNode;
+  action?: ReactNode;
+  children: ReactNode;
+};
 
 // Shared shell for every content card on this detail page — icon chip + title (+ optional
 // subtitle), same idiom as SupplierReturnDetailSectionCard.tsx/IqcDetailSectionCard.tsx.
@@ -44,5 +44,5 @@ export function OqcDetailSectionCard({
       </div>
       <div className="p-4 sm:p-5">{children}</div>
     </section>
-  )
+  );
 }

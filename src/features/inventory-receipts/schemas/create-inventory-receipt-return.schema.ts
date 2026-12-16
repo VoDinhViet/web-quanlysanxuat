@@ -1,12 +1,12 @@
+import type { CreateInventoryReceiptSchema } from '@/features/inventory-receipts/schemas/create-inventory-receipt.schema';
 import {
   createInventoryReceiptFormDefaultValues,
   createInventoryReceiptSchema,
-} from "@/features/inventory-receipts/schemas/create-inventory-receipt.schema"
-import type { CreateInventoryReceiptSchema } from "@/features/inventory-receipts/schemas/create-inventory-receipt.schema"
+} from '@/features/inventory-receipts/schemas/create-inventory-receipt.schema';
 import {
   InventoryReceiptAssetType,
   InventoryReceiptType,
-} from "@/lib/types/inventory-receipt.type"
+} from '@/lib/types/inventory-receipt.type';
 
 // Validator cho làn "Khách hàng" (?lane=return trên route create-receipt,
 // CreateInventoryReceiptReturnForm.tsx) — dùng lại nguyên createInventoryReceiptSchema, chỉ
@@ -18,13 +18,13 @@ import {
 // tái dùng được thẳng, không phải ép kiểu ở call site.
 export const createInventoryReceiptReturnSchema = createInventoryReceiptSchema
   .refine((value) => Boolean(value.customerId), {
-    message: "Vui lòng chọn khách hàng",
-    path: ["customerId"],
+    message: 'Vui lòng chọn khách hàng',
+    path: ['customerId'],
   })
   .refine((value) => Boolean(value.reason), {
-    message: "Vui lòng nhập PO / Lý do nhập",
-    path: ["reason"],
-  })
+    message: 'Vui lòng nhập PO / Lý do nhập',
+    path: ['reason'],
+  });
 
 // receiptType cố định RETURN, requiresIqc khởi tạo false (radio QC ở
 // CreateInventoryReceiptReturnHeaderSection.tsx) — annotate kiểu tường minh thay vì suy luận:
@@ -36,4 +36,4 @@ export const createInventoryReceiptReturnFormDefaultValues: CreateInventoryRecei
     receiptType: InventoryReceiptType.RETURN,
     assetType: InventoryReceiptAssetType.CUSTOMER,
     requiresIqc: false,
-  }
+  };

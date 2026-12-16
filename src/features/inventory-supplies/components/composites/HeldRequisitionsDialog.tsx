@@ -1,13 +1,13 @@
-import { useState } from "react"
 import {
   keepPreviousData,
   useQuery,
   useQueryClient,
-} from "@tanstack/react-query"
+} from '@tanstack/react-query';
+import { useState } from 'react';
 
-import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
-import { TableQueryLoading } from "@/components/shared/primitives/TableQueryLoading"
-import { Button } from "@/components/ui/button"
+import { TableQueryError } from '@/components/shared/primitives/TableQueryError';
+import { TableQueryLoading } from '@/components/shared/primitives/TableQueryLoading';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -15,25 +15,25 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { heldRequisitionsQueryOptions } from "@/features/inventory-supplies/api"
-import { HeldRequisitionsTable } from "@/features/inventory-supplies/components/composites/HeldRequisitionsTable"
-import { InventorySupplyInfoCard } from "@/features/inventory-supplies/components/composites/InventorySupplyInfoCard"
-import { InventorySupplyStockBox } from "@/features/inventory-supplies/components/composites/InventorySupplyStockBox"
-import { HeldRequisitionsFilter } from "@/features/inventory-supplies/components/sections/HeldRequisitionsFilter"
-import { HELD_REQUISITIONS_PAGE_SIZE } from "@/lib/types/held-requisition.type"
-import type { HeldRequisitionsSearch } from "@/lib/types/held-requisition.type"
-import type { SupplyInventoryItem } from "@/lib/types/inventory-supply.type"
+} from '@/components/ui/dialog';
+import { heldRequisitionsQueryOptions } from '@/features/inventory-supplies/api';
+import { HeldRequisitionsTable } from '@/features/inventory-supplies/components/composites/HeldRequisitionsTable';
+import { InventorySupplyInfoCard } from '@/features/inventory-supplies/components/composites/InventorySupplyInfoCard';
+import { InventorySupplyStockBox } from '@/features/inventory-supplies/components/composites/InventorySupplyStockBox';
+import { HeldRequisitionsFilter } from '@/features/inventory-supplies/components/sections/HeldRequisitionsFilter';
+import type { HeldRequisitionsSearch } from '@/lib/types/held-requisition.type';
+import { HELD_REQUISITIONS_PAGE_SIZE } from '@/lib/types/held-requisition.type';
+import type { SupplyInventoryItem } from '@/lib/types/inventory-supply.type';
 
 const INITIAL_SEARCH: HeldRequisitionsSearch = {
   page: 1,
   limit: HELD_REQUISITIONS_PAGE_SIZE,
-}
+};
 
 type HeldRequisitionsDialogProps = {
-  item: SupplyInventoryItem | null
-  onClose: () => void
-}
+  item: SupplyInventoryItem | null;
+  onClose: () => void;
+};
 
 // "Chi tiết số lượng đã giữ" của một vật tư, mở từ dòng của Tồn kho vật tư. `item` là dòng của
 // danh sách nên số Tồn/Đã giữ luôn khớp danh sách và tự cập nhật khi danh sách được đọc lại.
@@ -46,7 +46,7 @@ export function HeldRequisitionsDialog({
       open={item !== null}
       onOpenChange={(open) => {
         if (!open) {
-          onClose()
+          onClose();
         }
       }}
     >
@@ -60,36 +60,36 @@ export function HeldRequisitionsDialog({
         )}
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 type HeldRequisitionsDialogBodyProps = {
-  item: SupplyInventoryItem
-  onClose: () => void
-}
+  item: SupplyInventoryItem;
+  onClose: () => void;
+};
 
 // Tách khỏi dialog để `key={item.id}` đặt lại bộ lọc và trang khi mở vật tư khác.
 function HeldRequisitionsDialogBody({
   item,
   onClose,
 }: HeldRequisitionsDialogBodyProps) {
-  const queryClient = useQueryClient()
-  const [search, setSearch] = useState<HeldRequisitionsSearch>(INITIAL_SEARCH)
+  const queryClient = useQueryClient();
+  const [search, setSearch] = useState<HeldRequisitionsSearch>(INITIAL_SEARCH);
 
   const heldRequisitionsQuery = useQuery({
     ...heldRequisitionsQueryOptions(item.id, search),
     placeholderData: keepPreviousData,
-  })
+  });
 
   // Đổi bộ lọc thì quay về trang 1.
   const handleSearchChange = (patch: Partial<HeldRequisitionsSearch>) =>
-    setSearch((prev) => ({ ...prev, ...patch, page: 1 }))
+    setSearch((prev) => ({ ...prev, ...patch, page: 1 }));
 
   // Cùng gốc khoá với danh sách tồn: đọc lại cả số Tồn/Đã giữ lẫn bảng này.
   const handleRefresh = () => {
-    setSearch(INITIAL_SEARCH)
-    void queryClient.invalidateQueries({ queryKey: ["inventory-supplies"] })
-  }
+    setSearch(INITIAL_SEARCH);
+    void queryClient.invalidateQueries({ queryKey: ['inventory-supplies'] });
+  };
 
   return (
     <>
@@ -140,5 +140,5 @@ function HeldRequisitionsDialogBody({
         </Button>
       </DialogFooter>
     </>
-  )
+  );
 }

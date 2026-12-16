@@ -1,48 +1,47 @@
-import { useMemo, useState } from "react"
-import { Navigate, useParams, useSearch } from "@tanstack/react-router"
-import { useQuery, useSuspenseQuery } from "@tanstack/react-query"
-import { DocumentText, History, Layers, Magnifer } from "@solar-icons/react"
-import { format } from "date-fns"
-
-import { Badge } from "@/components/ui/badge"
-import { Input } from "@/components/ui/input"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { ProductDocumentList } from "@/components/shared/composites/ProductDocumentList"
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { Surface } from "@/components/shared/layouts/Surface"
-import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
-import { TableQueryLoading } from "@/components/shared/primitives/TableQueryLoading"
-import { ProductionExecutionJobHeader } from "@/features/production-execution/components/layouts/ProductionExecutionJobHeader"
-import { ProductionExecutionPartsTable } from "@/features/production-execution/components/sections/ProductionExecutionPartsTable"
-import { ProductionExecutionOperationsLegend } from "@/features/production-execution/components/sections/ProductionExecutionOperationsLegend"
-import { ProductionExecutionReportHistoryTable } from "@/features/production-execution/components/sections/ProductionExecutionReportHistoryTable"
-import type { PageSize } from "@/components/shared/composites/Pagination"
+import { DocumentText, History, Layers, Magnifer } from '@solar-icons/react';
+import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
+import { Navigate, useParams, useSearch } from '@tanstack/react-router';
+import { format } from 'date-fns';
+import { useMemo, useState } from 'react';
+import type { PageSize } from '@/components/shared/composites/Pagination';
+import { ProductDocumentList } from '@/components/shared/composites/ProductDocumentList';
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
+import { Surface } from '@/components/shared/layouts/Surface';
+import { TableQueryError } from '@/components/shared/primitives/TableQueryError';
+import { TableQueryLoading } from '@/components/shared/primitives/TableQueryLoading';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { outsourceableOperationsQueryOptions } from '@/features/outsourcing-orders/api';
 import {
   jobOperationReportsQueryOptions,
   productionExecutionJobOperationsQueryOptions,
   productionExecutionJobQueryOptions,
-} from "@/features/production-execution/api"
+} from '@/features/production-execution/api';
+import { ProductionExecutionJobHeader } from '@/features/production-execution/components/layouts/ProductionExecutionJobHeader';
+import { ProductionExecutionOperationsLegend } from '@/features/production-execution/components/sections/ProductionExecutionOperationsLegend';
+import { ProductionExecutionPartsTable } from '@/features/production-execution/components/sections/ProductionExecutionPartsTable';
+import { ProductionExecutionReportHistoryTable } from '@/features/production-execution/components/sections/ProductionExecutionReportHistoryTable';
 import {
   buildPartRows,
   isAllPartsCompleted,
   resolveLatestDueDate,
-} from "@/features/production-execution/constants/production-execution-parts"
-import { outsourceableOperationsQueryOptions } from "@/features/outsourcing-orders/api"
-import { useHasPermission } from "@/hooks/use-permissions"
-import { vnZone } from "@/lib/time"
-import { ProductionJobStatus } from "@/lib/types/production-job.type"
-import type { OutsourceableOperation } from "@/lib/types/outsourcing-order.type"
+} from '@/features/production-execution/constants/production-execution-parts';
+import { useHasPermission } from '@/hooks/use-permissions';
+import { vnZone } from '@/lib/time';
+import type { OutsourceableOperation } from '@/lib/types/outsourcing-order.type';
+import { ProductionJobStatus } from '@/lib/types/production-job.type';
 
 const tabTriggerClassName =
-  "h-12 flex-none gap-2 rounded-none px-4 text-sm font-medium text-muted-foreground transition-colors after:bg-primary group-data-horizontal/tabs:after:-bottom-px group-data-horizontal/tabs:after:h-0.5 hover:bg-muted/40 hover:text-foreground data-selected:bg-primary/5 data-selected:text-primary group-data-[variant=line]/tabs-list:data-selected:bg-primary/5 data-selected:hover:bg-muted"
+  'h-12 flex-none gap-2 rounded-none px-4 text-sm font-medium text-muted-foreground transition-colors after:bg-primary group-data-horizontal/tabs:after:-bottom-px group-data-horizontal/tabs:after:h-0.5 hover:bg-muted/40 hover:text-foreground data-selected:bg-primary/5 data-selected:text-primary group-data-[variant=line]/tabs-list:data-selected:bg-primary/5 data-selected:hover:bg-muted';
 
 export function ProductionExecutionJobPage() {
   const { productionJobId } = useParams({
-    from: "/(authed)/manage_/production-execution_/$productionJobId",
-  })
+    from: '/(authed)/manage_/production-execution_/$productionJobId',
+  });
   const { operationId } = useSearch({
-    from: "/(authed)/manage_/production-execution_/$productionJobId",
-  })
+    from: '/(authed)/manage_/production-execution_/$productionJobId',
+  });
 
   // Mọi dữ liệu của trang phụ thuộc công đoạn đang chọn — thiếu thì quay về màn chọn công đoạn.
   if (!operationId) {
@@ -52,7 +51,7 @@ export function ProductionExecutionJobPage() {
         search={{ page: 1, limit: 10 }}
         replace
       />
-    )
+    );
   }
 
   return (
@@ -60,43 +59,43 @@ export function ProductionExecutionJobPage() {
       productionJobId={productionJobId}
       operationId={operationId}
     />
-  )
+  );
 }
 
 type ProductionExecutionJobContentProps = {
-  productionJobId: string
-  operationId: string
-}
+  productionJobId: string;
+  operationId: string;
+};
 
 function ProductionExecutionJobContent({
   productionJobId,
   operationId,
 }: ProductionExecutionJobContentProps) {
-  const [activeTab, setActiveTab] = useState<string>("parts")
-  const [partSearch, setPartSearch] = useState("")
+  const [activeTab, setActiveTab] = useState<string>('parts');
+  const [partSearch, setPartSearch] = useState('');
   const [selectedBomItemId, setSelectedBomItemId] = useState<string | null>(
-    null
-  )
-  const [reportPage, setReportPage] = useState(1)
-  const [reportPageSize, setReportPageSize] = useState<PageSize>(10)
+    null,
+  );
+  const [reportPage, setReportPage] = useState(1);
+  const [reportPageSize, setReportPageSize] = useState<PageSize>(10);
 
   // Header Job kèm ảnh sản phẩm tổng — BE kiểm công đoạn đang chọn nằm trong phạm vi được phân công.
   const { data: job } = useSuspenseQuery(
-    productionExecutionJobQueryOptions(productionJobId, operationId)
-  )
+    productionExecutionJobQueryOptions(productionJobId, operationId),
+  );
 
   // BE lọc sẵn theo công đoạn đang chọn (`operationId` trên URL), mỗi Part kèm công đoạn kế tiếp.
   const operationsQuery = useQuery(
-    productionExecutionJobOperationsQueryOptions(productionJobId, operationId)
-  )
+    productionExecutionJobOperationsQueryOptions(productionJobId, operationId),
+  );
 
   const groups = useMemo(
     () => operationsQuery.data ?? [],
-    [operationsQuery.data]
-  )
+    [operationsQuery.data],
+  );
 
   // Thông tin số lượng đã gửi cho công đoạn gia công ngoài — cần quyền xem gia công ngoài.
-  const canReadOutsourcing = useHasPermission("outsourcing:read")
+  const canReadOutsourcing = useHasPermission('outsourcing:read');
   const outsourceableQuery = useQuery({
     ...outsourceableOperationsQueryOptions({
       productionJobId,
@@ -105,7 +104,7 @@ function ProductionExecutionJobContent({
     }),
     enabled:
       job.status === ProductionJobStatus.IN_PROGRESS && canReadOutsourcing,
-  })
+  });
 
   const outsourceableByOperationId = useMemo(
     () =>
@@ -113,10 +112,10 @@ function ProductionExecutionJobContent({
         (outsourceableQuery.data?.data ?? []).map((row) => [
           row.productionJobOperationId,
           row,
-        ])
+        ]),
       ),
-    [outsourceableQuery.data]
-  )
+    [outsourceableQuery.data],
+  );
 
   // Lịch sử các lần báo cáo hoàn thành
   const reportsQuery = useQuery(
@@ -126,28 +125,28 @@ function ProductionExecutionJobContent({
       bomItemId: selectedBomItemId ?? undefined,
       page: reportPage,
       limit: reportPageSize,
-    })
-  )
+    }),
+  );
 
-  const partRows = useMemo(() => buildPartRows(groups), [groups])
+  const partRows = useMemo(() => buildPartRows(groups), [groups]);
 
-  const searchTerm = partSearch.trim().toLowerCase()
+  const searchTerm = partSearch.trim().toLowerCase();
   const visiblePartRows = useMemo(() => {
-    const term = searchTerm
-    if (term.length === 0) return partRows
+    const term = searchTerm;
+    if (term.length === 0) return partRows;
 
     return partRows.filter(
       ({ bomItem }) =>
         bomItem.code.toLowerCase().includes(term) ||
-        bomItem.name.toLowerCase().includes(term)
-    )
-  }, [partRows, searchTerm])
+        bomItem.name.toLowerCase().includes(term),
+    );
+  }, [partRows, searchTerm]);
 
-  const latestDueDate = resolveLatestDueDate(partRows)
+  const latestDueDate = resolveLatestDueDate(partRows);
   const isDueDateOverdue =
     latestDueDate !== null &&
     !isAllPartsCompleted(partRows) &&
-    latestDueDate < format(new Date(), "yyyy-MM-dd", { in: vnZone })
+    latestDueDate < format(new Date(), 'yyyy-MM-dd', { in: vnZone });
 
   const partOptions = useMemo(
     () =>
@@ -156,19 +155,19 @@ function ProductionExecutionJobContent({
         code: group.code,
         name: group.name,
       })),
-    [groups]
-  )
+    [groups],
+  );
 
   const image =
-    job.image ?? groups.find((group) => group.itemType === "FG")?.image ?? null
+    job.image ?? groups.find((group) => group.itemType === 'FG')?.image ?? null;
 
   return (
     <main className="min-h-svh bg-background text-foreground">
       <PageTitleBar
         title="Thực hiện sản xuất"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Thực hiện sản xuất", href: "/manage/production-execution" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Thực hiện sản xuất', href: '/manage/production-execution' },
           { label: job.code },
         ]}
       />
@@ -265,8 +264,8 @@ function ProductionExecutionJobContent({
                 pagination={reportsQuery.data?.pagination}
                 onPageChange={setReportPage}
                 onPageSizeChange={(size) => {
-                  setReportPageSize(size)
-                  setReportPage(1)
+                  setReportPageSize(size);
+                  setReportPage(1);
                 }}
                 isPending={reportsQuery.isPending}
                 isError={reportsQuery.isError}
@@ -275,8 +274,8 @@ function ProductionExecutionJobContent({
                 partOptions={partOptions}
                 selectedBomItemId={selectedBomItemId}
                 onSelectBomItemId={(bomItemId) => {
-                  setSelectedBomItemId(bomItemId)
-                  setReportPage(1)
+                  setSelectedBomItemId(bomItemId);
+                  setReportPage(1);
                 }}
               />
             </TabsContent>
@@ -291,5 +290,5 @@ function ProductionExecutionJobContent({
         </Surface>
       </div>
     </main>
-  )
+  );
 }

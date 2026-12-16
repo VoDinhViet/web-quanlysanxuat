@@ -1,39 +1,38 @@
-import { useQuery } from "@tanstack/react-query"
-import { format, parseISO } from "date-fns"
-import * as RechartsPrimitive from "recharts"
-
+import { useQuery } from '@tanstack/react-query';
+import { format, parseISO } from 'date-fns';
+import * as RechartsPrimitive from 'recharts';
+import type { ChartConfig } from '@/components/ui/chart';
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-} from "@/components/ui/chart"
-import type { ChartConfig } from "@/components/ui/chart"
-import { Skeleton } from "@/components/ui/skeleton"
-import { qcPassRateQueryOptions } from "@/features/reports/api"
-import { vnZone } from "@/lib/time"
+} from '@/components/ui/chart';
+import { Skeleton } from '@/components/ui/skeleton';
+import { qcPassRateQueryOptions } from '@/features/reports/api';
+import { vnZone } from '@/lib/time';
 
-const iqcColor = "var(--color-chart-1)"
-const oqcColor = "var(--color-chart-2)"
+const iqcColor = 'var(--color-chart-1)';
+const oqcColor = 'var(--color-chart-2)';
 
 const chartConfig: ChartConfig = {
-  iqcPassRate: { label: "IQC đạt (%)", color: iqcColor },
-  oqcPassRate: { label: "OQC đạt (%)", color: oqcColor },
-}
+  iqcPassRate: { label: 'IQC đạt (%)', color: iqcColor },
+  oqcPassRate: { label: 'OQC đạt (%)', color: oqcColor },
+};
 
 const qcRateSeries = [
-  { key: "iqcPassRate", label: "IQC đạt (%)", color: iqcColor },
-  { key: "oqcPassRate", label: "OQC đạt (%)", color: oqcColor },
-]
+  { key: 'iqcPassRate', label: 'IQC đạt (%)', color: iqcColor },
+  { key: 'oqcPassRate', label: 'OQC đạt (%)', color: oqcColor },
+];
 
 function formatDay(value: string): string {
-  return format(parseISO(value, { in: vnZone }), "dd/MM")
+  return format(parseISO(value, { in: vnZone }), 'dd/MM');
 }
 
 export function ManageQcRateChart() {
-  const query = useQuery(qcPassRateQueryOptions())
+  const query = useQuery(qcPassRateQueryOptions());
 
   if (query.isPending) {
-    return <Skeleton className="h-64 w-full" />
+    return <Skeleton className="h-64 w-full" />;
   }
 
   if (query.isError) {
@@ -41,7 +40,7 @@ export function ManageQcRateChart() {
       <p className="py-8 text-center text-xs text-muted-foreground">
         Không tải được dữ liệu tỷ lệ đạt QC.
       </p>
-    )
+    );
   }
 
   return (
@@ -88,7 +87,7 @@ export function ManageQcRateChart() {
             content={
               <ChartTooltipContent
                 labelFormatter={(value) =>
-                  typeof value === "string" ? formatDay(value) : value
+                  typeof value === 'string' ? formatDay(value) : value
                 }
               />
             }
@@ -114,5 +113,5 @@ export function ManageQcRateChart() {
         </RechartsPrimitive.LineChart>
       </ChartContainer>
     </div>
-  )
+  );
 }

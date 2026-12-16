@@ -1,8 +1,8 @@
-import { Fragment, useMemo, useState } from "react"
-import { useField } from "@tanstack/react-form"
-import { useQuery } from "@tanstack/react-query"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
+import { useField } from '@tanstack/react-form';
+import { useQuery } from '@tanstack/react-query';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Fragment, useMemo, useState } from 'react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
 import {
   Table,
@@ -11,117 +11,117 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { purchaseQuotationLastPurchasesQueryOptions } from "@/features/purchase-quotations/api/options"
-import { QuotationAddSupplierInlineRow } from "@/features/purchase-quotations/components/composites/QuotationAddSupplierInlineRow"
-import { QuotationAdjustmentReasonRow } from "@/features/purchase-quotations/components/composites/QuotationAdjustmentReasonRow"
-import { buildQuotationItemsColumns } from "@/features/purchase-quotations/components/composites/QuotationItemsColumns"
-import { QuotationSupplierQuoteDialog } from "@/features/purchase-quotations/components/composites/QuotationSupplierQuoteDialog"
-import { QuotationItemSupplierRow } from "@/features/purchase-quotations/components/composites/QuotationItemSupplierRow"
-import { getQuotationItemStatus } from "@/features/purchase-quotations/constants/quotation-item-status"
-import { createQuotationFormDefaultValues } from "@/features/purchase-quotations/schemas/create-purchase-quotation.schema"
-import { withForm } from "@/hooks/use-app-form"
-import { cn } from "@/lib/utils"
-import type { QuotationItemSupplierValue } from "@/features/purchase-quotations/schemas/create-purchase-quotation.schema"
-import type { PurchaseQuotationLastPurchase } from "@/lib/types/purchase-quotation.type"
+} from '@/components/ui/table';
+import { purchaseQuotationLastPurchasesQueryOptions } from '@/features/purchase-quotations/api/options';
+import { QuotationAddSupplierInlineRow } from '@/features/purchase-quotations/components/composites/QuotationAddSupplierInlineRow';
+import { QuotationAdjustmentReasonRow } from '@/features/purchase-quotations/components/composites/QuotationAdjustmentReasonRow';
+import { QuotationItemSupplierRow } from '@/features/purchase-quotations/components/composites/QuotationItemSupplierRow';
+import { buildQuotationItemsColumns } from '@/features/purchase-quotations/components/composites/QuotationItemsColumns';
+import { QuotationSupplierQuoteDialog } from '@/features/purchase-quotations/components/composites/QuotationSupplierQuoteDialog';
+import { getQuotationItemStatus } from '@/features/purchase-quotations/constants/quotation-item-status';
+import type { QuotationItemSupplierValue } from '@/features/purchase-quotations/schemas/create-purchase-quotation.schema';
+import { createQuotationFormDefaultValues } from '@/features/purchase-quotations/schemas/create-purchase-quotation.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
+import type { PurchaseQuotationLastPurchase } from '@/lib/types/purchase-quotation.type';
+import { cn } from '@/lib/utils';
 
 // Tra cứu lần mua gần nhất của vật tư: ưu tiên lần mua với chính NCC đó, nếu chưa có thì lấy lần mua gần nhất chung.
 function findLastPurchase(
   lastPurchases: PurchaseQuotationLastPurchase[],
   itemId: string,
-  supplierId: string
+  supplierId: string,
 ) {
-  const ofItem = lastPurchases.filter((purchase) => purchase.itemId === itemId)
+  const ofItem = lastPurchases.filter((purchase) => purchase.itemId === itemId);
   return (
     ofItem.find((purchase) => purchase.supplier.id === supplierId) ?? ofItem[0]
-  )
+  );
 }
 
 export const CreateQuotationSuppliersSection = withForm({
   defaultValues: createQuotationFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    const itemsField = useField({ form, name: "items" })
-    const items = itemsField.state.value
+    const itemsField = useField({ form, name: 'items' });
+    const items = itemsField.state.value;
 
     // Lịch sử giá mua gần nhất của các vật tư trong phiếu báo giá
     const { data: lastPurchases = [] } = useQuery(
       purchaseQuotationLastPurchasesQueryOptions(
-        items.map((item) => item.itemId)
-      )
-    )
+        items.map((item) => item.itemId),
+      ),
+    );
 
     // Trạng thái modal chi tiết báo giá NCC đang được chỉnh sửa
     const [editingQuoteTarget, setEditingQuoteTarget] = useState<{
-      itemIndex: number
-      supplierIndex: number
-    } | null>(null)
+      itemIndex: number;
+      supplierIndex: number;
+    } | null>(null);
 
     // Quản lý đóng / mở cây vật tư (mặc định mở tất cả)
     const [collapsedItemIds, setCollapsedItemIds] = useState<
       ReadonlySet<string>
-    >(() => new Set())
+    >(() => new Set());
 
     const handleToggleItem = (itemId: string) => {
       setCollapsedItemIds((previous) => {
-        const next = new Set(previous)
-        if (!next.delete(itemId)) next.add(itemId)
-        return next
-      })
-    }
+        const next = new Set(previous);
+        if (!next.delete(itemId)) next.add(itemId);
+        return next;
+      });
+    };
 
     // Các nghiệp vụ quản lý báo giá NCC (Business Operations)
     const updateSupplierQuote = (
       itemIndex: number,
       supplierIndex: number,
-      patch: Partial<QuotationItemSupplierValue>
+      patch: Partial<QuotationItemSupplierValue>,
     ) => {
-      const targetItem = items[itemIndex]
+      const targetItem = items[itemIndex];
       itemsField.replaceValue(itemIndex, {
         ...targetItem,
         suppliers: targetItem.suppliers.map((quote, idx) =>
-          idx === supplierIndex ? { ...quote, ...patch } : quote
+          idx === supplierIndex ? { ...quote, ...patch } : quote,
         ),
-      })
-    }
+      });
+    };
 
     const removeSupplierQuote = (itemIndex: number, supplierIndex: number) => {
-      const targetItem = items[itemIndex]
+      const targetItem = items[itemIndex];
       itemsField.replaceValue(itemIndex, {
         ...targetItem,
         suppliers: targetItem.suppliers.filter(
-          (_, idx) => idx !== supplierIndex
+          (_, idx) => idx !== supplierIndex,
         ),
-      })
-    }
+      });
+    };
 
     const addSupplierQuote = (
       itemIndex: number,
-      newQuote: QuotationItemSupplierValue
+      newQuote: QuotationItemSupplierValue,
     ) => {
-      const targetItem = items[itemIndex]
-      const updatedSuppliers = [...targetItem.suppliers, newQuote]
+      const targetItem = items[itemIndex];
+      const updatedSuppliers = [...targetItem.suppliers, newQuote];
       itemsField.replaceValue(itemIndex, {
         ...targetItem,
         suppliers: updatedSuppliers,
-      })
+      });
       // Tự động mở Dialog nhập chi tiết cho NCC vừa thêm
       setEditingQuoteTarget({
         itemIndex,
         supplierIndex: updatedSuppliers.length - 1,
-      })
-    }
+      });
+    };
 
     const updateAdjustmentReason = (itemIndex: number, reason: string) => {
-      const targetItem = items[itemIndex]
-      const allocation = targetItem.allocations.at(0)
-      if (!allocation) return
+      const targetItem = items[itemIndex];
+      const allocation = targetItem.allocations.at(0);
+      if (!allocation) return;
       itemsField.replaceValue(itemIndex, {
         ...targetItem,
         allocations: [{ ...allocation, quantityAdjustmentReason: reason }],
-      })
-    }
+      });
+    };
 
     const columns = useMemo(
       () =>
@@ -131,26 +131,26 @@ export const CreateQuotationSuppliersSection = withForm({
           collapsedIds: collapsedItemIds,
           onToggleItem: handleToggleItem,
         }),
-      [itemsField, disabled, collapsedItemIds]
-    )
+      [itemsField, disabled, collapsedItemIds],
+    );
 
     const table = useTable({
       data: items,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     const suppliedCount = items.filter(
-      (item) => item.suppliers.length > 0
-    ).length
-    const isComplete = items.length > 0 && suppliedCount === items.length
+      (item) => item.suppliers.length > 0,
+    ).length;
+    const isComplete = items.length > 0 && suppliedCount === items.length;
 
     // Báo giá NCC đang chỉnh sửa trong Dialog
     const editingItem = editingQuoteTarget
       ? items[editingQuoteTarget.itemIndex]
-      : null
+      : null;
     const editingSupplier =
-      editingItem?.suppliers[editingQuoteTarget?.supplierIndex ?? -1]
+      editingItem?.suppliers[editingQuoteTarget?.supplierIndex ?? -1];
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -161,7 +161,7 @@ export const CreateQuotationSuppliersSection = withForm({
             </h2>
             <p className="text-sm text-muted-foreground">
               Mỗi vật tư có các nhà cung cấp ngay bên dưới — chọn NCC ở dòng
-              cuối để thêm. Bạn có thể nhập nhanh giá tại bảng hoặc bấm{" "}
+              cuối để thêm. Bạn có thể nhập nhanh giá tại bảng hoặc bấm{' '}
               <strong>&ldquo;Chi tiết&rdquo;</strong> để mở hộp thoại nhập đầy
               đủ quy cách riêng, lead time, ghi chú và tệp báo giá đính kèm.
             </p>
@@ -169,10 +169,10 @@ export const CreateQuotationSuppliersSection = withForm({
           <div className="flex flex-wrap items-center gap-2">
             <span
               className={cn(
-                "inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium",
+                'inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium',
                 isComplete
-                  ? "bg-success/10 text-success"
-                  : "bg-warning/10 text-warning"
+                  ? 'bg-success/10 text-success'
+                  : 'bg-warning/10 text-warning',
               )}
             >
               {suppliedCount}/{items.length} vật tư đã có NCC
@@ -192,7 +192,7 @@ export const CreateQuotationSuppliersSection = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -210,39 +210,39 @@ export const CreateQuotationSuppliersSection = withForm({
                 </TableRow>
               ) : (
                 table.getRowModel().rows.map((row) => {
-                  const item = row.original
-                  const itemIndex = row.index
-                  const status = getQuotationItemStatus(item)
-                  const isExpanded = !collapsedItemIds.has(item.itemId)
+                  const item = row.original;
+                  const itemIndex = row.index;
+                  const status = getQuotationItemStatus(item);
+                  const isExpanded = !collapsedItemIds.has(item.itemId);
 
                   return (
                     <Fragment key={item.itemId}>
                       <TableRow className="h-14 bg-card hover:bg-card">
                         {row.getVisibleCells().map((cell) => {
-                          const columnId = cell.column.id
+                          const columnId = cell.column.id;
                           // Tóm tắt tiến độ NCC trải rộng qua 4 cột (unitPrice, totalAmount, leadTime, note)
                           if (
-                            columnId === "totalAmount" ||
-                            columnId === "leadTime" ||
-                            columnId === "note"
+                            columnId === 'totalAmount' ||
+                            columnId === 'leadTime' ||
+                            columnId === 'note'
                           ) {
-                            return null
+                            return null;
                           }
                           return (
                             <TableCell
                               key={cell.id}
-                              colSpan={columnId === "unitPrice" ? 4 : undefined}
+                              colSpan={columnId === 'unitPrice' ? 4 : undefined}
                               className={cn(
                                 cell.column.columnDef.meta?.cellClassName,
-                                columnId === "unitPrice" && "text-left"
+                                columnId === 'unitPrice' && 'text-left',
                               )}
                             >
                               {flexRender(
                                 cell.column.columnDef.cell,
-                                cell.getContext()
+                                cell.getContext(),
                               )}
                             </TableCell>
-                          )
+                          );
                         })}
                       </TableRow>
 
@@ -268,14 +268,14 @@ export const CreateQuotationSuppliersSection = withForm({
                             lastPurchase={findLastPurchase(
                               lastPurchases,
                               item.itemId,
-                              supplier.supplierId
+                              supplier.supplierId,
                             )}
                             disabled={disabled}
                             onChange={(patch) =>
                               updateSupplierQuote(
                                 itemIndex,
                                 supplierIndex,
-                                patch
+                                patch,
                               )
                             }
                             onRemove={() =>
@@ -305,7 +305,7 @@ export const CreateQuotationSuppliersSection = withForm({
                         />
                       )}
                     </Fragment>
-                  )
+                  );
                 })
               )}
             </TableBody>
@@ -328,33 +328,33 @@ export const CreateQuotationSuppliersSection = withForm({
           <QuotationSupplierQuoteDialog
             open
             onOpenChange={(open) => {
-              if (!open) setEditingQuoteTarget(null)
+              if (!open) setEditingQuoteTarget(null);
             }}
             supplier={editingSupplier}
             item={editingItem}
             lastPurchase={findLastPurchase(
               lastPurchases,
               editingItem.itemId,
-              editingSupplier.supplierId
+              editingSupplier.supplierId,
             )}
             disabled={disabled}
             onChange={(patch) =>
               updateSupplierQuote(
                 editingQuoteTarget.itemIndex,
                 editingQuoteTarget.supplierIndex,
-                patch
+                patch,
               )
             }
             onRemove={() => {
               removeSupplierQuote(
                 editingQuoteTarget.itemIndex,
-                editingQuoteTarget.supplierIndex
-              )
-              setEditingQuoteTarget(null)
+                editingQuoteTarget.supplierIndex,
+              );
+              setEditingQuoteTarget(null);
             }}
           />
         )}
       </div>
-    )
+    );
   },
-})
+});

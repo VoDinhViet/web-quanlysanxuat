@@ -1,14 +1,14 @@
-import { Info } from "lucide-react"
+import { Info } from 'lucide-react';
 
-import { purchaseQuotationStatusStyles } from "@/features/purchase-quotations/components/primitives/PurchaseQuotationBadges"
+import { purchaseQuotationStatusStyles } from '@/features/purchase-quotations/components/primitives/PurchaseQuotationBadges';
 import {
+  PurchaseQuotationStatus,
   purchaseQuotationStatusDescriptions,
   purchaseQuotationStatusLabels,
-  PurchaseQuotationStatus,
-} from "@/lib/types/purchase-quotation.type"
-import { cn } from "@/lib/utils"
+} from '@/lib/types/purchase-quotation.type';
+import { cn } from '@/lib/utils';
 
-const statusTones = Object.values(PurchaseQuotationStatus)
+const statusTones = Object.values(PurchaseQuotationStatus);
 
 export function PurchaseQuotationLegend() {
   return (
@@ -24,8 +24,8 @@ export function PurchaseQuotationLegend() {
             <dt className="flex items-center gap-1.5 text-xs font-medium text-foreground">
               <span
                 className={cn(
-                  "size-2 shrink-0 rounded-full",
-                  purchaseQuotationStatusStyles[status].dot
+                  'size-2 shrink-0 rounded-full',
+                  purchaseQuotationStatusStyles[status].dot,
                 )}
               />
               {purchaseQuotationStatusLabels[status]}
@@ -37,5 +37,5 @@ export function PurchaseQuotationLegend() {
         ))}
       </dl>
     </section>
-  )
+  );
 }

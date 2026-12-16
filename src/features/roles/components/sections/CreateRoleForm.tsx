@@ -1,42 +1,42 @@
-import { useEffect, useRef } from "react"
-import { useNavigate } from "@tanstack/react-router"
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { FileText, Loader2, RotateCcw, Save } from "lucide-react"
-import { toast } from "sonner"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { FileText, Loader2, RotateCcw, Save } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
-import { Field, FieldError } from "@/components/ui/field"
-import { useAppForm } from "@/hooks/use-app-form"
-import { restoreFormDraft, useFormDraft } from "@/hooks/use-form-draft"
-import { RolePermissionMatrix } from "@/features/roles/components/composites/RolePermissionMatrix"
-import { createRole } from "@/features/roles/api/server-functions/create-role.api"
+import { Button } from '@/components/ui/button';
+import { Field, FieldError } from '@/components/ui/field';
+import { createRole } from '@/features/roles/api/server-functions/create-role.api';
+import { RolePermissionMatrix } from '@/features/roles/components/composites/RolePermissionMatrix';
+import type { CreateRoleSchema } from '@/features/roles/schemas/create-role.schema';
 import {
   createRoleFormDefaultValues,
   createRoleSchema,
-} from "@/features/roles/schemas/create-role.schema"
-import type { CreateRoleSchema } from "@/features/roles/schemas/create-role.schema"
+} from '@/features/roles/schemas/create-role.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import { restoreFormDraft, useFormDraft } from '@/hooks/use-form-draft';
 
 export function CreateRoleForm() {
-  const navigate = useNavigate({ from: "/manage/roles/create" })
-  const queryClient = useQueryClient()
-  const createRoleFn = useServerFn(createRole)
+  const navigate = useNavigate({ from: '/manage/roles/create' });
+  const queryClient = useQueryClient();
+  const createRoleFn = useServerFn(createRole);
 
   const { draft, saveDraft, clearDraft } = useFormDraft<CreateRoleSchema>(
-    "qlsx:draft:create-role"
-  )
-  const draftRestoredRef = useRef(false)
+    'qlsx:draft:create-role',
+  );
+  const draftRestoredRef = useRef(false);
 
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateRoleSchema) => createRoleFn({ data: value }),
     onSuccess: async () => {
-      clearDraft()
-      await queryClient.invalidateQueries({ queryKey: ["roles"] })
-      await navigate({ to: "/manage/roles" })
+      clearDraft();
+      await queryClient.invalidateQueries({ queryKey: ['roles'] });
+      await navigate({ to: '/manage/roles' });
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: createRoleFormDefaultValues,
@@ -45,23 +45,23 @@ export function CreateRoleForm() {
       onDynamic: createRoleSchema,
     },
     onSubmit: ({ value }) => create(value).catch(() => undefined),
-  })
+  });
 
   // Auto-restore a saved draft into the form once, after localStorage hydrates.
   useEffect(() => {
     if (!draftRestoredRef.current && draft) {
-      draftRestoredRef.current = true
-      restoreFormDraft(form, draft)
+      draftRestoredRef.current = true;
+      restoreFormDraft(form, draft);
     }
-  }, [draft, form])
+  }, [draft, form]);
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="space-y-6"
@@ -136,7 +136,7 @@ export function CreateRoleForm() {
             variant="ghost"
             className="text-muted-foreground hover:text-foreground"
             disabled={isPending}
-            onClick={() => void navigate({ to: "/manage/roles" })}
+            onClick={() => void navigate({ to: '/manage/roles' })}
           >
             Thoát
           </Button>
@@ -147,9 +147,9 @@ export function CreateRoleForm() {
               variant="ghost"
               disabled={isPending}
               onClick={() => {
-                form.reset()
-                restoreFormDraft(form, createRoleFormDefaultValues)
-                clearDraft()
+                form.reset();
+                restoreFormDraft(form, createRoleFormDefaultValues);
+                clearDraft();
               }}
             >
               <RotateCcw className="size-4" />
@@ -161,8 +161,8 @@ export function CreateRoleForm() {
               variant="outline"
               disabled={isPending}
               onClick={() => {
-                saveDraft(form.state.values)
-                toast.success("Đã lưu nháp vai trò")
+                saveDraft(form.state.values);
+                toast.success('Đã lưu nháp vai trò');
               }}
             >
               <FileText className="size-4" />
@@ -195,5 +195,5 @@ export function CreateRoleForm() {
         </div>
       </div>
     </form>
-  )
+  );
 }

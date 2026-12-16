@@ -1,10 +1,10 @@
-import { useField } from "@tanstack/react-form"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { format, parseISO } from "date-fns"
-import { FileText } from "lucide-react"
+import { useField } from '@tanstack/react-form';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { format, parseISO } from 'date-fns';
+import { FileText } from 'lucide-react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
-import { Badge } from "@/components/ui/badge"
+import { Badge } from '@/components/ui/badge';
 import {
   Table,
   TableBody,
@@ -13,24 +13,24 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { createOutsourcingReceiptConfirmColumns } from "@/features/outsourcing-receipts/components/composites/CreateOutsourcingReceiptConfirmColumns"
-import { sumOutsourcingReceiptItemTotals } from "@/features/outsourcing-receipts/constants/outsourcing-receipt-item-totals"
-import { createOutsourcingReceiptFormDefaultValues } from "@/features/outsourcing-receipts/schemas/create-outsourcing-receipt.schema"
-import { withForm } from "@/hooks/use-app-form"
-import { vnZone } from "@/lib/time"
+} from '@/components/ui/table';
+import { createOutsourcingReceiptConfirmColumns } from '@/features/outsourcing-receipts/components/composites/CreateOutsourcingReceiptConfirmColumns';
+import { sumOutsourcingReceiptItemTotals } from '@/features/outsourcing-receipts/constants/outsourcing-receipt-item-totals';
+import { createOutsourcingReceiptFormDefaultValues } from '@/features/outsourcing-receipts/schemas/create-outsourcing-receipt.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
+import { vnZone } from '@/lib/time';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
-const decimalFormatter = new Intl.NumberFormat("vi-VN", {
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
+const decimalFormatter = new Intl.NumberFormat('vi-VN', {
   maximumFractionDigits: 2,
-})
+});
 
 type PreviewFieldProps = {
-  label: string
-  value: string
-  className?: string
-}
+  label: string;
+  value: string;
+  className?: string;
+};
 
 function PreviewField({ label, value, className }: PreviewFieldProps) {
   return (
@@ -38,7 +38,7 @@ function PreviewField({ label, value, className }: PreviewFieldProps) {
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }
 
 // Bước ③ — xem lại toàn bộ phiếu trước khi tạo, cùng aesthetic "phiếu kho" của
@@ -49,21 +49,21 @@ export const CreateOutsourcingReceiptConfirmSection = withForm({
   defaultValues: createOutsourcingReceiptFormDefaultValues,
   props: {},
   render: function Render({ form }) {
-    const receiptDate = useField({ form, name: "receiptDate" }).state.value
-    const requiresIqc = useField({ form, name: "requiresIqc" }).state.value
-    const items = useField({ form, name: "items" }).state.value
+    const receiptDate = useField({ form, name: 'receiptDate' }).state.value;
+    const requiresIqc = useField({ form, name: 'requiresIqc' }).state.value;
+    const items = useField({ form, name: 'items' }).state.value;
 
-    const supplierName = items.length > 0 ? items[0].supplierName : undefined
+    const supplierName = items.length > 0 ? items[0].supplierName : undefined;
 
     const { totalQuantity, totalWeight, totalArea } =
-      sumOutsourcingReceiptItemTotals(items)
-    const today = format(new Date(), "dd/MM/yyyy HH:mm", { in: vnZone })
+      sumOutsourcingReceiptItemTotals(items);
+    const today = format(new Date(), 'dd/MM/yyyy HH:mm', { in: vnZone });
 
     const table = useTable({
       data: items,
       columns: createOutsourcingReceiptConfirmColumns,
       features: appTableFeatures,
-    })
+    });
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -95,34 +95,34 @@ export const CreateOutsourcingReceiptConfirmSection = withForm({
           </div>
 
           <div className="grid grid-cols-1 gap-4 p-4 sm:grid-cols-3">
-            <PreviewField label="Nhà cung cấp" value={supplierName ?? "—"} />
+            <PreviewField label="Nhà cung cấp" value={supplierName ?? '—'} />
             <PreviewField
               label="Ngày nhận"
               value={
                 receiptDate
-                  ? format(parseISO(receiptDate, { in: vnZone }), "dd/MM/yyyy")
-                  : "—"
+                  ? format(parseISO(receiptDate, { in: vnZone }), 'dd/MM/yyyy')
+                  : '—'
               }
             />
             <PreviewField
               label="Yêu cầu QC"
-              value={requiresIqc ? "Có" : "Không"}
+              value={requiresIqc ? 'Có' : 'Không'}
             />
           </div>
 
           <div className="grid grid-cols-2 divide-x divide-border/50 border-y border-border/50 bg-muted/20 sm:grid-cols-4">
             {[
-              { label: "Số dòng", value: String(items.length) },
+              { label: 'Số dòng', value: String(items.length) },
               {
-                label: "Tổng SL nhận",
+                label: 'Tổng SL nhận',
                 value: quantityFormatter.format(totalQuantity),
               },
               {
-                label: "Tổng trọng lượng",
+                label: 'Tổng trọng lượng',
                 value: `${decimalFormatter.format(totalWeight)} kg`,
               },
               {
-                label: "Tổng diện tích",
+                label: 'Tổng diện tích',
                 value: `${decimalFormatter.format(totalArea)} m²`,
               },
             ].map((stat) => (
@@ -150,7 +150,7 @@ export const CreateOutsourcingReceiptConfirmSection = withForm({
                       {!header.isPlaceholder &&
                         flexRender(
                           header.column.columnDef.header,
-                          header.getContext()
+                          header.getContext(),
                         )}
                     </TableHead>
                   ))}
@@ -178,7 +178,7 @@ export const CreateOutsourcingReceiptConfirmSection = withForm({
                         >
                           {flexRender(
                             cell.column.columnDef.cell,
-                            cell.getContext()
+                            cell.getContext(),
                           )}
                         </TableCell>
                       ))}
@@ -224,6 +224,6 @@ export const CreateOutsourcingReceiptConfirmSection = withForm({
           }
         </form.Subscribe>
       </div>
-    )
+    );
   },
-})
+});

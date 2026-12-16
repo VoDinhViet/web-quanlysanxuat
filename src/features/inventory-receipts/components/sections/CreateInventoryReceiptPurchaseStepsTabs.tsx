@@ -1,44 +1,44 @@
-import { Box, CheckCircle, Eye } from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType } from "react"
+import type { IconProps } from '@solar-icons/react';
+import { Box, CheckCircle, Eye } from '@solar-icons/react';
+import type { ComponentType } from 'react';
 
-import { TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { cn } from "@/lib/utils"
-import type { WizardStepNavItem } from "@/lib/wizard-steps"
+import { TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { cn } from '@/lib/utils';
+import type { WizardStepNavItem } from '@/lib/wizard-steps';
 
-export type InventoryReceiptPurchaseWizardStep = "po" | "preview" | "items"
+export type InventoryReceiptPurchaseWizardStep = 'po' | 'preview' | 'items';
 
 type StepItem = WizardStepNavItem<InventoryReceiptPurchaseWizardStep> & {
-  label: string
-  icon: ComponentType<IconProps>
-}
+  label: string;
+  icon: ComponentType<IconProps>;
+};
 
 export const stepItems: StepItem[] = [
   {
-    value: "po",
-    label: "1. Chọn PO cần nhập",
+    value: 'po',
+    label: '1. Chọn PO cần nhập',
     icon: Box,
-    nextLabel: "Tiếp theo: Xem trước đơn đặt hàng NCC",
+    nextLabel: 'Tiếp theo: Xem trước đơn đặt hàng NCC',
   },
   {
-    value: "preview",
-    label: "2. Xem trước đơn đặt hàng NCC",
+    value: 'preview',
+    label: '2. Xem trước đơn đặt hàng NCC',
     icon: Eye,
-    prevLabel: "Quay lại chọn PO",
-    nextLabel: "Tiếp theo: Nhập SL & Xác nhận",
+    prevLabel: 'Quay lại chọn PO',
+    nextLabel: 'Tiếp theo: Nhập SL & Xác nhận',
   },
   {
-    value: "items",
-    label: "3. Nhập SL & Xác nhận",
+    value: 'items',
+    label: '3. Nhập SL & Xác nhận',
     icon: CheckCircle,
-    prevLabel: "Quay lại xem trước đơn đặt hàng NCC",
+    prevLabel: 'Quay lại xem trước đơn đặt hàng NCC',
   },
-]
+];
 
 type CreateInventoryReceiptPurchaseStepsTabsProps = {
-  canGoToPreview: boolean
-  canGoToItems: boolean
-}
+  canGoToPreview: boolean;
+  canGoToItems: boolean;
+};
 
 // Chỉ vẽ dải trigger — Tabs root (value/onValueChange) + TabsContent panel sống ở
 // CreateInventoryReceiptPurchaseForm.tsx, cùng cách tách ProductDetailTabs.tsx ("Only the triggers
@@ -52,7 +52,7 @@ export function CreateInventoryReceiptPurchaseStepsTabs({
     po: false,
     preview: !canGoToPreview,
     items: !canGoToItems,
-  }
+  };
 
   return (
     <div className="border-b border-border">
@@ -61,7 +61,7 @@ export function CreateInventoryReceiptPurchaseStepsTabs({
         className="w-full justify-start gap-1 rounded-none p-0 group-data-horizontal/tabs:h-auto"
       >
         {stepItems.map((item) => {
-          const disabled = disabledByStep[item.value]
+          const disabled = disabledByStep[item.value];
 
           return (
             <TabsTrigger
@@ -69,19 +69,19 @@ export function CreateInventoryReceiptPurchaseStepsTabs({
               value={item.value}
               disabled={disabled}
               className={cn(
-                "h-12 flex-none gap-2 rounded-none px-4 hover:bg-muted/40",
-                "data-active:text-primary",
-                "group-data-[variant=line]/tabs-list:data-active:bg-primary/5",
-                "after:bg-primary group-data-horizontal/tabs:after:-bottom-px group-data-horizontal/tabs:after:h-0.5",
-                disabled && "cursor-not-allowed opacity-60"
+                'h-12 flex-none gap-2 rounded-none px-4 hover:bg-muted/40',
+                'data-active:text-primary',
+                'group-data-[variant=line]/tabs-list:data-active:bg-primary/5',
+                'after:bg-primary group-data-horizontal/tabs:after:-bottom-px group-data-horizontal/tabs:after:h-0.5',
+                disabled && 'cursor-not-allowed opacity-60',
               )}
             >
               <item.icon className="size-3.5" />
               {item.label}
             </TabsTrigger>
-          )
+          );
         })}
       </TabsList>
     </div>
-  )
+  );
 }

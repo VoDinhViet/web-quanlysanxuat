@@ -1,15 +1,16 @@
-import { useMemo, useState } from "react"
-import { useField } from "@tanstack/react-form"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { useDebounceValue } from "usehooks-ts"
-import { Magnifer } from "@solar-icons/react"
-import { RotateCw } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Pagination } from "@/components/shared/composites/Pagination"
+import { Magnifer } from '@solar-icons/react';
+import { useField } from '@tanstack/react-form';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { RotateCw } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { useDebounceValue } from 'usehooks-ts';
+import type { PageSize } from '@/components/shared/composites/Pagination';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Table,
   TableBody,
@@ -17,19 +18,17 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Label } from "@/components/ui/label"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { CreateInventoryReceiptPurchaseItemsDialog } from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptPurchaseItemsDialog"
+} from '@/components/ui/table';
+import { CreateInventoryReceiptPurchaseItemsDialog } from '@/features/inventory-receipts/components/composites/CreateInventoryReceiptPurchaseItemsDialog';
 import {
   buildCreateInventoryReceiptPurchasePickerColumns,
   isOtherSupplierPurchaseOrder,
-} from "@/features/inventory-receipts/components/composites/CreateInventoryReceiptPurchasePickerColumns"
-import { createInventoryReceiptPurchaseFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema"
-import { purchaseOrdersQueryOptions } from "@/features/purchase-orders/api"
-import { withForm } from "@/hooks/use-app-form"
-import { cn } from "@/lib/utils"
-import type { PageSize } from "@/components/shared/composites/Pagination"
+} from '@/features/inventory-receipts/components/composites/CreateInventoryReceiptPurchasePickerColumns';
+import { createInventoryReceiptPurchaseFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema';
+import { purchaseOrdersQueryOptions } from '@/features/purchase-orders/api';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
+import { cn } from '@/lib/utils';
 
 // Bước ① của wizard — tick chọn một hay nhiều PO cùng NCC, đã ORDERED và còn hàng chưa nhận đủ
 // (`hasRemainingReceipt: true`, xem purchase-orders-search.schema.ts). Hỗ trợ tìm theo mã PO
@@ -37,22 +36,22 @@ import type { PageSize } from "@/components/shared/composites/Pagination"
 // khóa; `lockedSupplierId` lấy từ PO đã fetch ở form cha vì PO đã chọn có thể nằm ở trang khác.
 export const CreateInventoryReceiptPurchasePickerSection = withForm({
   defaultValues: createInventoryReceiptPurchaseFormDefaultValues,
-  props: { disabled: false, lockedSupplierId: "" },
+  props: { disabled: false, lockedSupplierId: '' },
   render: function Render({ form, disabled, lockedSupplierId }) {
-    const [page, setPage] = useState(1)
-    const [pageSize, setPageSize] = useState<PageSize>(10)
-    const [q, setQ] = useState("")
-    const [debouncedQ] = useDebounceValue(q, 300)
-    const [supplyKeyword, setSupplyKeyword] = useState("")
-    const [debouncedSupplyKeyword] = useDebounceValue(supplyKeyword, 300)
+    const [page, setPage] = useState(1);
+    const [pageSize, setPageSize] = useState<PageSize>(10);
+    const [q, setQ] = useState('');
+    const [debouncedQ] = useDebounceValue(q, 300);
+    const [supplyKeyword, setSupplyKeyword] = useState('');
+    const [debouncedSupplyKeyword] = useDebounceValue(supplyKeyword, 300);
     // PO đang mở dialog "xem nhanh" — một id thay vì boolean mỗi hàng, để chỉ mở được 1 lúc.
     const [peekPurchaseOrderId, setPeekPurchaseOrderId] = useState<
       string | null
-    >(null)
+    >(null);
 
-    const purchaseOrderIdsField = useField({ form, name: "purchaseOrderIds" })
-    const selectedPurchaseOrderIds = purchaseOrderIdsField.state.value
-    const { handleChange: setPurchaseOrderIds } = purchaseOrderIdsField
+    const purchaseOrderIdsField = useField({ form, name: 'purchaseOrderIds' });
+    const selectedPurchaseOrderIds = purchaseOrderIdsField.state.value;
+    const { handleChange: setPurchaseOrderIds } = purchaseOrderIdsField;
 
     const columns = useMemo(
       () =>
@@ -65,8 +64,8 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
               checked
                 ? [...selectedPurchaseOrderIds, purchaseOrderId]
                 : selectedPurchaseOrderIds.filter(
-                    (selectedId) => selectedId !== purchaseOrderId
-                  )
+                    (selectedId) => selectedId !== purchaseOrderId,
+                  ),
             ),
         }),
       [
@@ -74,8 +73,8 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
         lockedSupplierId,
         disabled,
         setPurchaseOrderIds,
-      ]
-    )
+      ],
+    );
 
     const poQuery = useQuery({
       ...purchaseOrdersQueryOptions({
@@ -86,26 +85,26 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
         hasRemainingReceipt: true,
       }),
       placeholderData: keepPreviousData,
-    })
+    });
 
     // Trim giống hệt query bên trên: gõ toàn khoảng trắng không lọc gì, nên cũng không hiện
     // nút "Xóa tìm kiếm" lẫn empty state "không tìm thấy".
-    const hasFilter = Boolean(q.trim() || supplyKeyword.trim())
+    const hasFilter = Boolean(q.trim() || supplyKeyword.trim());
 
     const handleResetSearch = () => {
-      setQ("")
-      setSupplyKeyword("")
-      setPage(1)
-    }
+      setQ('');
+      setSupplyKeyword('');
+      setPage(1);
+    };
 
-    const purchaseOrdersPage = poQuery.data?.data ?? []
-    const pagination = poQuery.data?.pagination
+    const purchaseOrdersPage = poQuery.data?.data ?? [];
+    const pagination = poQuery.data?.pagination;
 
     const reactTable = useTable({
       data: purchaseOrdersPage,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -135,8 +134,8 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
                 value={q}
                 disabled={disabled}
                 onChange={(event) => {
-                  setQ(event.target.value)
-                  setPage(1)
+                  setQ(event.target.value);
+                  setPage(1);
                 }}
               />
               <Magnifer className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -158,8 +157,8 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
                 value={supplyKeyword}
                 disabled={disabled}
                 onChange={(event) => {
-                  setSupplyKeyword(event.target.value)
-                  setPage(1)
+                  setSupplyKeyword(event.target.value);
+                  setPage(1);
                 }}
               />
               <Magnifer className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -193,7 +192,7 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -207,14 +206,14 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
                       colSpan={columns.length}
                       title={
                         poQuery.isPending
-                          ? "Đang tải..."
+                          ? 'Đang tải...'
                           : hasFilter
-                            ? "Không tìm thấy đơn đặt hàng NCC phù hợp"
-                            : "Không có PO nào cần nhập kho"
+                            ? 'Không tìm thấy đơn đặt hàng NCC phù hợp'
+                            : 'Không có PO nào cần nhập kho'
                       }
                       description={
                         hasFilter
-                          ? "Thử tìm kiếm với từ khóa khác hoặc xóa tìm kiếm."
+                          ? 'Thử tìm kiếm với từ khóa khác hoặc xóa tìm kiếm.'
                           : undefined
                       }
                     />
@@ -225,11 +224,11 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
                   <TableRow
                     key={row.id}
                     className={cn(
-                      "h-14 cursor-pointer bg-card hover:bg-muted/25",
+                      'h-14 cursor-pointer bg-card hover:bg-muted/25',
                       isOtherSupplierPurchaseOrder(row.original, {
                         selectedPurchaseOrderIds,
                         lockedSupplierId,
-                      }) && "opacity-50"
+                      }) && 'opacity-50',
                     )}
                     onClick={() => setPeekPurchaseOrderId(row.original.id)}
                   >
@@ -240,14 +239,14 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
                         // Ô checkbox là nút chọn PO, không phải vùng mở xem nhanh — chặn bubble
                         // để click checkbox không bật dialog cùng lúc.
                         onClick={
-                          cell.column.id === "select"
+                          cell.column.id === 'select'
                             ? (event) => event.stopPropagation()
                             : undefined
                         }
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
@@ -265,8 +264,8 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
             total={pagination.totalRecords}
             onPageChange={setPage}
             onPageSizeChange={(nextPageSize) => {
-              setPageSize(nextPageSize)
-              setPage(1)
+              setPageSize(nextPageSize);
+              setPage(1);
             }}
             disabled={disabled}
             className="mt-3"
@@ -278,6 +277,6 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
           onClose={() => setPeekPurchaseOrderId(null)}
         />
       </div>
-    )
+    );
   },
-})
+});

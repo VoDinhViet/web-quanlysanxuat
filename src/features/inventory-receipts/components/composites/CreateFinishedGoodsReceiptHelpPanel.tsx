@@ -1,39 +1,39 @@
-import { CheckCircle, Info } from "lucide-react"
+import { CheckCircle, Info } from 'lucide-react';
 
 type HelpStep = {
-  title: string
-  tips: string[]
-}
+  title: string;
+  tips: string[];
+};
 
 const helpSteps: HelpStep[] = [
   {
-    title: "1. Nhập thông tin chung",
-    tips: ["Nhập “Lý do nhập” (bắt buộc) để truy vết vì sao nhập kho."],
+    title: '1. Nhập thông tin chung',
+    tips: ['Nhập “Lý do nhập” (bắt buộc) để truy vết vì sao nhập kho.'],
   },
   {
-    title: "2. Chọn thành phẩm",
+    title: '2. Chọn thành phẩm',
     tips: [
-      "Tích chọn một hoặc nhiều thành phẩm cần nhập trong danh mục.",
-      "Có thể tìm theo tên hoặc mã thành phẩm, chọn qua nhiều trang.",
+      'Tích chọn một hoặc nhiều thành phẩm cần nhập trong danh mục.',
+      'Có thể tìm theo tên hoặc mã thành phẩm, chọn qua nhiều trang.',
     ],
   },
   {
-    title: "3. Nhập số lượng & xác nhận",
+    title: '3. Nhập số lượng & xác nhận',
     tips: [
-      "Nhập số lượng nhập kho cho từng thành phẩm đã chọn.",
-      "Lưu nháp: phiếu ở trạng thái Draft.",
-      "Xác nhận (Chờ nhập kho): kho bấm “Xác nhận nhập kho” ở trang chi tiết để cộng tồn.",
+      'Nhập số lượng nhập kho cho từng thành phẩm đã chọn.',
+      'Lưu nháp: phiếu ở trạng thái Draft.',
+      'Xác nhận (Chờ nhập kho): kho bấm “Xác nhận nhập kho” ở trang chi tiết để cộng tồn.',
     ],
   },
-]
+];
 
 const processingLogic = [
-  "Dùng cho thành phẩm nhập ngoài luồng sản xuất (tồn đầu kỳ, thu hồi...). Thành phẩm từ lệnh sản xuất tự có phiếu sau OQC.",
-  "Phiếu thành phẩm không qua IQC.",
-  "Phiếu đã nhập kho không huỷ được; muốn đảo thì lập phiếu Điều chỉnh tồn giảm.",
-  "Không cho lưu nếu chưa có ít nhất 1 dòng thành phẩm.",
-  "Số lượng nhập được phép là số dương (> 0).",
-]
+  'Dùng cho thành phẩm nhập ngoài luồng sản xuất (tồn đầu kỳ, thu hồi...). Thành phẩm từ lệnh sản xuất tự có phiếu sau OQC.',
+  'Phiếu thành phẩm không qua IQC.',
+  'Phiếu đã nhập kho không huỷ được; muốn đảo thì lập phiếu Điều chỉnh tồn giảm.',
+  'Không cho lưu nếu chưa có ít nhất 1 dòng thành phẩm.',
+  'Số lượng nhập được phép là số dương (> 0).',
+];
 
 // Sidebar tĩnh cạnh form nhập kho thành phẩm, cùng khuôn CreateInventoryReceiptOtherHelpPanel.tsx.
 export function CreateFinishedGoodsReceiptHelpPanel() {
@@ -73,5 +73,5 @@ export function CreateFinishedGoodsReceiptHelpPanel() {
         </ul>
       </div>
     </div>
-  )
+  );
 }

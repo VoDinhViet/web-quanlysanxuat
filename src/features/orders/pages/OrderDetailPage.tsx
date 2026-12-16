@@ -1,35 +1,35 @@
-import { useParams } from "@tanstack/react-router"
-import { useSuspenseQuery } from "@tanstack/react-query"
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useParams } from '@tanstack/react-router';
 
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { OrderDetailAddressCard } from "@/features/orders/components/composites/OrderDetailAddressCard"
-import { OrderDetailFilesCard } from "@/features/orders/components/composites/OrderDetailFilesCard"
-import { OrderDetailInfoCard } from "@/features/orders/components/composites/OrderDetailInfoCard"
-import { OrderDetailItemsCard } from "@/features/orders/components/composites/OrderDetailItemsCard"
-import { OrderDetailNotesCard } from "@/features/orders/components/composites/OrderDetailNotesCard"
-import { OrderRejectionNotice } from "@/features/orders/components/composites/OrderRejectionNotice"
-import { OrderDetailSummaryCard } from "@/features/orders/components/composites/OrderDetailSummaryCard"
-import { OrderDetailTimelineCard } from "@/features/orders/components/composites/OrderDetailTimelineCard"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
 import {
   orderItemsQueryOptions,
   orderQueryOptions,
-} from "@/features/orders/api/options"
+} from '@/features/orders/api/options';
+import { OrderDetailAddressCard } from '@/features/orders/components/composites/OrderDetailAddressCard';
+import { OrderDetailFilesCard } from '@/features/orders/components/composites/OrderDetailFilesCard';
+import { OrderDetailInfoCard } from '@/features/orders/components/composites/OrderDetailInfoCard';
+import { OrderDetailItemsCard } from '@/features/orders/components/composites/OrderDetailItemsCard';
+import { OrderDetailNotesCard } from '@/features/orders/components/composites/OrderDetailNotesCard';
+import { OrderDetailSummaryCard } from '@/features/orders/components/composites/OrderDetailSummaryCard';
+import { OrderDetailTimelineCard } from '@/features/orders/components/composites/OrderDetailTimelineCard';
+import { OrderRejectionNotice } from '@/features/orders/components/composites/OrderRejectionNotice';
 
 export function OrderDetailPage() {
   const { orderId } = useParams({
-    from: "/(authed)/manage_/orders_/$orderId",
-  })
+    from: '/(authed)/manage_/orders_/$orderId',
+  });
 
-  const { data: order } = useSuspenseQuery(orderQueryOptions(orderId))
-  const { data: items } = useSuspenseQuery(orderItemsQueryOptions(orderId))
+  const { data: order } = useSuspenseQuery(orderQueryOptions(orderId));
+  const { data: items } = useSuspenseQuery(orderItemsQueryOptions(orderId));
 
   return (
     <main className="min-h-svh bg-background text-foreground">
       <PageTitleBar
         title="Chi tiết đơn hàng"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Đơn hàng (SO)", href: "/manage/orders" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Đơn hàng (SO)', href: '/manage/orders' },
           { label: order.code },
         ]}
       />
@@ -58,5 +58,5 @@ export function OrderDetailPage() {
         </div>
       </div>
     </main>
-  )
+  );
 }

@@ -1,29 +1,29 @@
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useState } from "react"
-import { Send } from "lucide-react"
-import type { ReactElement } from "react"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Send } from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
 import {
   AlertDialog,
-  AlertDialogContent,
   AlertDialogAction,
   AlertDialogCancel,
+  AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { sendPaymentRequest } from "@/features/payment-requests/api/server-functions/send-payment-request.api"
-import { PaymentRequestStatus } from "@/lib/types/payment-request.type"
-import type { PaymentRequestDetail } from "@/lib/types/payment-request.type"
+} from '@/components/ui/alert-dialog';
+import { sendPaymentRequest } from '@/features/payment-requests/api/server-functions/send-payment-request.api';
+import type { PaymentRequestDetail } from '@/lib/types/payment-request.type';
+import { PaymentRequestStatus } from '@/lib/types/payment-request.type';
 
 type SendPaymentRequestDialogProps = {
-  paymentRequest: PaymentRequestDetail
-  trigger: ReactElement
-}
+  paymentRequest: PaymentRequestDetail;
+  trigger: ReactElement;
+};
 
 // DRAFT / REJECTED → PENDING — needs purchasing:update (người mua), kế toán duyệt ở bước sau
 // bằng purchasing:approve. Mirrors SendPurchaseRequestDialog.tsx.
@@ -31,13 +31,13 @@ export function SendPaymentRequestDialog({
   paymentRequest,
   trigger,
 }: SendPaymentRequestDialogProps) {
-  const [open, setOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const sendPaymentRequestFn = useServerFn(sendPaymentRequest)
+  const [open, setOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const sendPaymentRequestFn = useServerFn(sendPaymentRequest);
   const actionLabel =
     paymentRequest.status === PaymentRequestStatus.REJECTED
-      ? "Đề nghị lại"
-      : "Đề nghị thanh toán"
+      ? 'Đề nghị lại'
+      : 'Đề nghị thanh toán';
 
   const mutation = useMutation({
     mutationFn: () =>
@@ -45,24 +45,24 @@ export function SendPaymentRequestDialog({
         data: { paymentRequestId: paymentRequest.id },
       }),
     onSuccess: async () => {
-      setOpen(false)
+      setOpen(false);
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["payment-requests"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
-      ])
+        queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
+      ]);
     },
     // Same stale-status guard as PaymentRequestRejectDialog.
     onError: () =>
-      queryClient.invalidateQueries({ queryKey: ["payment-requests"] }),
-  })
+      queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
+  });
 
   return (
     <AlertDialog
       open={open}
       onOpenChange={(next) => {
-        setOpen(next)
+        setOpen(next);
         // A previous failure shouldn't greet the user on reopen.
-        if (next) mutation.reset()
+        if (next) mutation.reset();
       }}
     >
       <AlertDialogTrigger render={trigger} />
@@ -89,10 +89,10 @@ export function SendPaymentRequestDialog({
             disabled={mutation.isPending}
             onClick={() => mutation.mutate()}
           >
-            {mutation.isPending ? "Đang xử lý..." : actionLabel}
+            {mutation.isPending ? 'Đang xử lý...' : actionLabel}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

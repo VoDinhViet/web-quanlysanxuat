@@ -1,11 +1,11 @@
-import { useMemo } from "react"
-import { useField } from "@tanstack/react-form"
-import { useQuery } from "@tanstack/react-query"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { Plus } from "lucide-react"
+import { useField } from '@tanstack/react-form';
+import { useQuery } from '@tanstack/react-query';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Plus } from 'lucide-react';
+import { useMemo } from 'react';
 
-import { Button } from "@/components/ui/button"
-import { FieldError } from "@/components/ui/field"
+import { Button } from '@/components/ui/button';
+import { FieldError } from '@/components/ui/field';
 import {
   Table,
   TableBody,
@@ -13,21 +13,21 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { buildStandaloneOutsourcingOrderItemColumns } from "@/features/outsourcing-orders/components/composites/StandaloneOutsourcingOrderItemsColumns"
-import { sumOutsourcingOrderItemTotals } from "@/features/outsourcing-orders/constants/outsourcing-order-item-totals"
+} from '@/components/ui/table';
+import { buildStandaloneOutsourcingOrderItemColumns } from '@/features/outsourcing-orders/components/composites/StandaloneOutsourcingOrderItemsColumns';
+import { sumOutsourcingOrderItemTotals } from '@/features/outsourcing-orders/constants/outsourcing-order-item-totals';
 import {
   emptyStandaloneOutsourcingOrderItem,
   standaloneOutsourcingOrderFormDefaultValues,
-} from "@/features/outsourcing-orders/schemas/standalone-outsourcing-order.schema"
-import { unitOptionsQueryOptions } from "@/features/units/api"
-import { withForm } from "@/hooks/use-app-form"
-import { appTableFeatures } from "@/lib/table-features"
+} from '@/features/outsourcing-orders/schemas/standalone-outsourcing-order.schema';
+import { unitOptionsQueryOptions } from '@/features/units/api';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
-const decimalFormatter = new Intl.NumberFormat("vi-VN", {
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
+const decimalFormatter = new Intl.NumberFormat('vi-VN', {
   maximumFractionDigits: 2,
-})
+});
 
 // Bước ②: bảng nhập hàng gửi gia công, mỗi dòng một mã hàng người dùng tự gõ.
 export const StandaloneOutsourcingOrderItemsSection = withForm({
@@ -35,18 +35,18 @@ export const StandaloneOutsourcingOrderItemsSection = withForm({
   props: { disabled: false },
   render: function Render({ form, disabled }) {
     const { data: units, isPending: isUnitsPending } = useQuery(
-      unitOptionsQueryOptions()
-    )
+      unitOptionsQueryOptions(),
+    );
     // `useField` thay vì render-prop `form.Field`: useMemo/useTable bên dưới là hook thật.
-    const itemsField = useField({ form, name: "items" })
-    const items = itemsField.state.value
+    const itemsField = useField({ form, name: 'items' });
+    const items = itemsField.state.value;
 
     const columns = useMemo(
       () =>
         buildStandaloneOutsourcingOrderItemColumns({
           form,
           onRemoveItem: (itemIndex) =>
-            void form.removeFieldValue("items", itemIndex),
+            void form.removeFieldValue('items', itemIndex),
           unitOptions: (units ?? []).map((unit) => ({
             value: unit.id,
             label: unit.name,
@@ -54,16 +54,16 @@ export const StandaloneOutsourcingOrderItemsSection = withForm({
           isUnitsPending,
           disabled,
         }),
-      [form, units, isUnitsPending, disabled]
-    )
+      [form, units, isUnitsPending, disabled],
+    );
     const table = useTable({
       data: items,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     const { totalQuantity, totalWeight, totalArea } =
-      sumOutsourcingOrderItemTotals(items)
+      sumOutsourcingOrderItemTotals(items);
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -89,7 +89,7 @@ export const StandaloneOutsourcingOrderItemsSection = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -105,7 +105,7 @@ export const StandaloneOutsourcingOrderItemsSection = withForm({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -132,25 +132,25 @@ export const StandaloneOutsourcingOrderItemsSection = withForm({
           </Button>
           <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
             <span>
-              Số dòng:{" "}
+              Số dòng:{' '}
               <span className="font-medium text-foreground tabular-nums">
                 {items.length}
               </span>
             </span>
             <span>
-              Tổng SL gửi:{" "}
+              Tổng SL gửi:{' '}
               <span className="font-medium text-foreground tabular-nums">
                 {quantityFormatter.format(totalQuantity)}
               </span>
             </span>
             <span>
-              Tổng trọng lượng:{" "}
+              Tổng trọng lượng:{' '}
               <span className="font-medium text-foreground tabular-nums">
                 {decimalFormatter.format(totalWeight)} kg
               </span>
             </span>
             <span>
-              Tổng diện tích:{" "}
+              Tổng diện tích:{' '}
               <span className="font-medium text-foreground tabular-nums">
                 {decimalFormatter.format(totalArea)} m²
               </span>
@@ -158,6 +158,6 @@ export const StandaloneOutsourcingOrderItemsSection = withForm({
           </div>
         </div>
       </div>
-    )
+    );
   },
-})
+});

@@ -1,42 +1,41 @@
-import { Loader2 } from "lucide-react"
 import {
   AltArrowLeft,
   Diskette,
   LayersMinimalistic,
   TrashBinTrash,
-} from "@solar-icons/react"
+} from '@solar-icons/react';
+import { Loader2 } from 'lucide-react';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Badge } from '@/components/ui/badge';
+import { Button, LinkButton } from '@/components/ui/button';
+import { BomItemDetailTabs } from '@/features/products/components/layouts/BomItemDetailTabs';
+import { useBrokenImage } from '@/features/products/hooks/use-broken-image';
+import type { BomItemDetailTab } from '@/features/products/schemas/bom-item-detail-search.schema';
+import { resolveThumbnailUrl } from '@/lib/file-url';
+import type { BomItem, BomItemType } from '@/lib/types/bom-item.type';
+import { bomItemTypeLabels } from '@/lib/types/bom-item.type';
+import type { FileResource } from '@/lib/types/file.type';
+import type { Item } from '@/lib/types/item.type';
 
-import { Badge } from "@/components/ui/badge"
-import { Button, LinkButton } from "@/components/ui/button"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { BomItemDetailTabs } from "@/features/products/components/layouts/BomItemDetailTabs"
-import { useBrokenImage } from "@/features/products/hooks/use-broken-image"
-import { resolveThumbnailUrl } from "@/lib/file-url"
-import { bomItemTypeLabels } from "@/lib/types/bom-item.type"
-import type { BomItemDetailTab } from "@/features/products/schemas/bom-item-detail-search.schema"
-import type { BomItem, BomItemType } from "@/lib/types/bom-item.type"
-import type { FileResource } from "@/lib/types/file.type"
-import type { Item } from "@/lib/types/item.type"
-
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // Tint recipe mirrors ProductOperationsPanel's OperationTypeBadge: shadcn Badge
 // (variant="outline") + a bg-<token>/15 text-<token> tint per node type.
 const bomItemTypeStyles: Record<BomItemType, string> = {
-  COMPONENT: "bg-primary/15 text-primary",
-  SUPPLY: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
-}
+  COMPONENT: 'bg-primary/15 text-primary',
+  SUPPLY: 'bg-amber-500/15 text-amber-700 dark:text-amber-400',
+};
 
 type BomItemDetailHeaderProps = {
-  product: Item
-  bomItem: BomItem
-  activeTab: BomItemDetailTab
-  isSaving: boolean
-  onSave: () => void
-  onRequestDelete: (bomItem: BomItem) => void
-  lockedTabs?: BomItemDetailTab[]
-  lockedHint?: string
-}
+  product: Item;
+  bomItem: BomItem;
+  activeTab: BomItemDetailTab;
+  isSaving: boolean;
+  onSave: () => void;
+  onRequestDelete: (bomItem: BomItem) => void;
+  lockedTabs?: BomItemDetailTab[];
+  lockedHint?: string;
+};
 
 // Identity, the facts the form doesn't edit, and the tab strip read as one unit,
 // so they share a single card instead of floating as three separate blocks —
@@ -58,7 +57,7 @@ export function BomItemDetailHeader({
           <LinkButton
             to="/manage/products/$productId"
             params={{ productId: product.id }}
-            search={{ tab: "boms" }}
+            search={{ tab: 'boms' }}
             variant="ghost"
             className="-ml-1.5 gap-1.5 text-muted-foreground hover:text-foreground"
             aria-label="Quay lại cấu trúc sản phẩm"
@@ -83,12 +82,12 @@ export function BomItemDetailHeader({
               <Dot />
               <span>Cấp {bomItem.level}</span>
               <Dot />
-              <span>ĐVT: {bomItem.unit?.name ?? "—"}</span>
+              <span>ĐVT: {bomItem.unit?.name ?? '—'}</span>
               <Dot />
               <span>SL: {quantityFormatter.format(bomItem.quantity)}</span>
               <Dot />
               <span>
-                Sản phẩm:{" "}
+                Sản phẩm:{' '}
                 <span className="font-mono font-medium text-foreground">
                   {product.code} · {product.revision}
                 </span>
@@ -110,7 +109,7 @@ export function BomItemDetailHeader({
           {/* Only the info tab buffers edits in a form. The supplies and
               operations tabs write on each action, so a shared "Lưu" there would
               either do nothing or silently submit a different tab's data. */}
-          {activeTab === "info" ? (
+          {activeTab === 'info' ? (
             <PermissionGate permission="items:bom-manage">
               <Button type="button" disabled={isSaving} onClick={onSave}>
                 {isSaving ? (
@@ -148,28 +147,28 @@ export function BomItemDetailHeader({
 
       <BomItemDetailTabs lockedTabs={lockedTabs} lockedHint={lockedHint} />
     </>
-  )
+  );
 }
 
 // A dot separator between the inline meta facts.
 function Dot() {
-  return <span className="text-border">•</span>
+  return <span className="text-border">•</span>;
 }
 
 type BomItemHeaderThumbnailProps = {
-  image: FileResource | null
-  name: string
-}
+  image: FileResource | null;
+  name: string;
+};
 
 function BomItemHeaderThumbnail({ image, name }: BomItemHeaderThumbnailProps) {
-  const [isBroken, markBroken] = useBrokenImage(image?.id)
+  const [isBroken, markBroken] = useBrokenImage(image?.id);
 
   if (!image || isBroken) {
     return (
       <div className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
         <LayersMinimalistic className="size-5" />
       </div>
-    )
+    );
   }
 
   return (
@@ -181,5 +180,5 @@ function BomItemHeaderThumbnail({ image, name }: BomItemHeaderThumbnailProps) {
         onError={markBroken}
       />
     </div>
-  )
+  );
 }

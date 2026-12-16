@@ -1,42 +1,45 @@
-import { useEffect, useRef } from "react"
-import { useNavigate } from "@tanstack/react-router"
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { FileText, Loader2, RotateCcw, Save } from "lucide-react"
-import { toast } from "sonner"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { FileText, Loader2, RotateCcw, Save } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
-import { useAppForm } from "@/hooks/use-app-form"
-import { restoreFormDraft, useFormDraft } from "@/hooks/use-form-draft"
-import { CreateProductInfoSection } from "@/features/products/components/sections/CreateProductInfoSection"
+import { Button } from '@/components/ui/button';
+import { createItem } from '@/features/products/api/server-functions/create-item.api';
+import { CreateProductInfoSection } from '@/features/products/components/sections/CreateProductInfoSection';
+import type { CreateProductSchema } from '@/features/products/schemas/create-product.schema';
 import {
   createProductFormDefaultValues,
   createProductSchema,
-} from "@/features/products/schemas/create-product.schema"
-import { createItem } from "@/features/products/api/server-functions/create-item.api"
-import type { CreateProductSchema } from "@/features/products/schemas/create-product.schema"
-import { hasPendingUploads } from "@/lib/upload-file"
+} from '@/features/products/schemas/create-product.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import { restoreFormDraft, useFormDraft } from '@/hooks/use-form-draft';
+import { hasPendingUploads } from '@/lib/upload-file';
 
 export function CreateProductForm() {
-  const navigate = useNavigate({ from: "/manage/products/create/" })
-  const queryClient = useQueryClient()
-  const createItemFn = useServerFn(createItem)
+  const navigate = useNavigate({ from: '/manage/products/create/' });
+  const queryClient = useQueryClient();
+  const createItemFn = useServerFn(createItem);
 
   const { draft, saveDraft, clearDraft } = useFormDraft<CreateProductSchema>(
-    "qlsx:draft:create-product"
-  )
-  const draftRestoredRef = useRef(false)
+    'qlsx:draft:create-product',
+  );
+  const draftRestoredRef = useRef(false);
 
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateProductSchema) => createItemFn({ data: value }),
     onSuccess: async () => {
-      clearDraft()
-      await queryClient.invalidateQueries({ queryKey: ["items"] })
-      await navigate({ to: "/manage/products", search: { page: 1, limit: 10 } })
+      clearDraft();
+      await queryClient.invalidateQueries({ queryKey: ['items'] });
+      await navigate({
+        to: '/manage/products',
+        search: { page: 1, limit: 10 },
+      });
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: createProductFormDefaultValues,
@@ -45,23 +48,23 @@ export function CreateProductForm() {
       onDynamic: createProductSchema,
     },
     onSubmit: ({ value }) => create(value).catch(() => undefined),
-  })
+  });
 
   // Auto-restore a saved draft into the form once, after localStorage hydrates.
   useEffect(() => {
     if (!draftRestoredRef.current && draft) {
-      draftRestoredRef.current = true
-      restoreFormDraft(form, draft)
+      draftRestoredRef.current = true;
+      restoreFormDraft(form, draft);
     }
-  }, [draft, form])
+  }, [draft, form]);
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="space-y-6"
@@ -77,7 +80,7 @@ export function CreateProductForm() {
             disabled={isPending}
             onClick={() =>
               void navigate({
-                to: "/manage/products",
+                to: '/manage/products',
                 search: { page: 1, limit: 10 },
               })
             }
@@ -90,9 +93,9 @@ export function CreateProductForm() {
               variant="ghost"
               disabled={isPending}
               onClick={() => {
-                form.reset()
-                restoreFormDraft(form, createProductFormDefaultValues)
-                clearDraft()
+                form.reset();
+                restoreFormDraft(form, createProductFormDefaultValues);
+                clearDraft();
               }}
             >
               <RotateCcw className="size-4" />
@@ -104,9 +107,9 @@ export function CreateProductForm() {
               disabled={isPending}
               onClick={() => {
                 // A file still uploading would be missing from the draft.
-                if (hasPendingUploads()) return
-                saveDraft(form.state.values)
-                toast.success("Đã lưu nháp")
+                if (hasPendingUploads()) return;
+                saveDraft(form.state.values);
+                toast.success('Đã lưu nháp');
               }}
             >
               <FileText className="size-4" />
@@ -138,5 +141,5 @@ export function CreateProductForm() {
         </div>
       </div>
     </form>
-  )
+  );
 }

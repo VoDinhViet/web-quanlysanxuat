@@ -1,22 +1,22 @@
-import { Link } from "@tanstack/react-router"
-import { Gallery } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
-import type { ReactNode } from "react"
+import { Gallery } from '@solar-icons/react';
+import { Link } from '@tanstack/react-router';
+import { format, parseISO } from 'date-fns';
+import type { ReactNode } from 'react';
 
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { NcrSectionCard } from "@/features/ncrs/components/layouts/NcrSectionCard"
-import { vnZone } from "@/lib/time"
-import { ncrOriginTypeLabels } from "@/lib/types/ncr.type"
-import type { NcrDetail } from "@/lib/types/ncr.type"
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { NcrSectionCard } from '@/features/ncrs/components/layouts/NcrSectionCard';
+import { vnZone } from '@/lib/time';
+import type { NcrDetail } from '@/lib/types/ncr.type';
+import { ncrOriginTypeLabels } from '@/lib/types/ncr.type';
 
 type NcrInfoCardProps = {
-  ncr: NcrDetail
-}
+  ncr: NcrDetail;
+};
 
 type InfoItemProps = {
-  label: string
-  children: ReactNode
-}
+  label: string;
+  children: ReactNode;
+};
 
 function InfoItem({ label, children }: InfoItemProps) {
   return (
@@ -26,17 +26,17 @@ function InfoItem({ label, children }: InfoItemProps) {
         {children}
       </dd>
     </div>
-  )
+  );
 }
 
 function formatDateTime(isoDate: string | null): string {
   return isoDate
-    ? format(parseISO(isoDate, { in: vnZone }), "dd/MM/yyyy HH:mm")
-    : "—"
+    ? format(parseISO(isoDate, { in: vnZone }), 'dd/MM/yyyy HH:mm')
+    : '—';
 }
 
 export function NcrInfoCard({ ncr }: NcrInfoCardProps) {
-  const { item } = ncr
+  const { item } = ncr;
 
   return (
     <NcrSectionCard
@@ -64,7 +64,7 @@ export function NcrInfoCard({ ncr }: NcrInfoCardProps) {
           </div>
 
           <dl className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-            <InfoItem label="Khách hàng">{ncr.customer?.name ?? "—"}</InfoItem>
+            <InfoItem label="Khách hàng">{ncr.customer?.name ?? '—'}</InfoItem>
             <InfoItem label="Đơn hàng (SO)">
               {ncr.order ? (
                 <Link
@@ -75,7 +75,7 @@ export function NcrInfoCard({ ncr }: NcrInfoCardProps) {
                   {ncr.order.code}
                 </Link>
               ) : (
-                "—"
+                '—'
               )}
             </InfoItem>
             <InfoItem label="Job gốc">
@@ -83,17 +83,17 @@ export function NcrInfoCard({ ncr }: NcrInfoCardProps) {
                 <Link
                   to="/manage/production-jobs/$productionJobId"
                   params={{ productionJobId: ncr.productionJob.id }}
-                  search={{ tab: "info" }}
+                  search={{ tab: 'info' }}
                   className="font-mono text-primary hover:underline"
                 >
                   {ncr.productionJob.code}
                 </Link>
               ) : (
-                "—"
+                '—'
               )}
             </InfoItem>
             <InfoItem label="Bộ phận phát sinh">
-              {ncr.department?.name ?? "—"}
+              {ncr.department?.name ?? '—'}
             </InfoItem>
             <InfoItem label="Nguồn">
               {ncrOriginTypeLabels[ncr.originType]}
@@ -110,12 +110,12 @@ export function NcrInfoCard({ ncr }: NcrInfoCardProps) {
                   </span>
                 </>
               ) : (
-                "Chưa duyệt"
+                'Chưa duyệt'
               )}
             </InfoItem>
           </dl>
         </div>
       </div>
     </NcrSectionCard>
-  )
+  );
 }

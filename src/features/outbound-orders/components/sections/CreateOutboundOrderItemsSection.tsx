@@ -1,10 +1,10 @@
-import { useMemo } from "react"
-import { useField } from "@tanstack/react-form"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { Trash2 } from "lucide-react"
+import { useField } from '@tanstack/react-form';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { Trash2 } from 'lucide-react';
+import { useMemo } from 'react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -12,18 +12,18 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { buildCreateOutboundOrderItemColumns } from "@/features/outbound-orders/components/composites/CreateOutboundOrderItemsColumns"
-import { useUnfulfilledOrderItemLookup } from "@/features/outbound-orders/hooks/use-unfulfilled-order-item-lookup"
-import { createOutboundOrderFormDefaultValues } from "@/features/outbound-orders/schemas/create-outbound-order.schema"
-import { withForm } from "@/hooks/use-app-form"
-import { fulfillmentTypeLabels } from "@/lib/types/outbound-order.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
+} from '@/components/ui/table';
+import { buildCreateOutboundOrderItemColumns } from '@/features/outbound-orders/components/composites/CreateOutboundOrderItemsColumns';
+import { useUnfulfilledOrderItemLookup } from '@/features/outbound-orders/hooks/use-unfulfilled-order-item-lookup';
+import { createOutboundOrderFormDefaultValues } from '@/features/outbound-orders/schemas/create-outbound-order.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
+import { fulfillmentTypeLabels } from '@/lib/types/outbound-order.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
-const fulfillmentTypeOptions = buildOptionsFromLabels(fulfillmentTypeLabels)
+const fulfillmentTypeOptions = buildOptionsFromLabels(fulfillmentTypeLabels);
 
 // Bước ② — bảng nhập SL giao cho từng dòng đã chọn ở bước ①, cộng ngày giao/hình thức giao/ghi
 // chú cho cả phiếu ở cuối bước (khớp cách CreateOutsourcingReceiptItemsSection.tsx gộp header
@@ -36,9 +36,9 @@ export const CreateOutboundOrderItemsSection = withForm({
   render: function Render({ form, disabled }) {
     // `useField`, không phải `form.Field`'s render-prop — useReactTable/useMemo bên dưới là hook
     // thật, cùng lý do CreateOutboundOrderPickerSection.tsx.
-    const itemsField = useField({ form, name: "items" })
-    const items = itemsField.state.value
-    const lookupUnfulfilledOrderItem = useUnfulfilledOrderItemLookup()
+    const itemsField = useField({ form, name: 'items' });
+    const items = itemsField.state.value;
+    const lookupUnfulfilledOrderItem = useUnfulfilledOrderItemLookup();
 
     const columns = useMemo(
       () =>
@@ -47,19 +47,19 @@ export const CreateOutboundOrderItemsSection = withForm({
           disabled,
           lookupUnfulfilledOrderItem,
         }),
-      [itemsField, disabled, lookupUnfulfilledOrderItem]
-    )
+      [itemsField, disabled, lookupUnfulfilledOrderItem],
+    );
 
     const table = useTable({
       data: items,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     const totalQuantity = items.reduce(
       (sum, item) => sum + (item.quantity ?? 0),
-      0
-    )
+      0,
+    );
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -102,7 +102,7 @@ export const CreateOutboundOrderItemsSection = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -132,7 +132,7 @@ export const CreateOutboundOrderItemsSection = withForm({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
@@ -146,7 +146,7 @@ export const CreateOutboundOrderItemsSection = withForm({
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
           <span>Tổng số dòng: {items.length}</span>
           <span>
-            Tổng SL giao:{" "}
+            Tổng SL giao:{' '}
             <span className="font-medium text-foreground tabular-nums">
               {quantityFormatter.format(totalQuantity)}
             </span>
@@ -223,6 +223,6 @@ export const CreateOutboundOrderItemsSection = withForm({
           </form.AppField>
         </div>
       </div>
-    )
+    );
   },
-})
+});

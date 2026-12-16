@@ -5,9 +5,10 @@ import {
   Layers,
   PenNewSquare,
   TrashBinTrash,
-} from "@solar-icons/react"
-
-import { Button, LinkButton } from "@/components/ui/button"
+} from '@solar-icons/react';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,34 +16,32 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from '@/components/ui/dropdown-menu';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
+} from '@/components/ui/tooltip';
 import type {
   BomCreateOptions,
   BomTree,
-} from "@/features/products/utils/bom-tree"
-import { bomItemTypeLabels } from "@/lib/types/bom-item.type"
-import type { BomItem } from "@/lib/types/bom-item.type"
+} from '@/features/products/utils/bom-tree';
+import type { BomItem } from '@/lib/types/bom-item.type';
+import { bomItemTypeLabels } from '@/lib/types/bom-item.type';
 
-const partLabel = bomItemTypeLabels.COMPONENT
-const extraLabel = bomItemTypeLabels.SUPPLY
+const partLabel = bomItemTypeLabels.COMPONENT;
+const extraLabel = bomItemTypeLabels.SUPPLY;
 
 // Chỉ còn tạo COMPONENT (con hoặc cùng cấp trong cây) và xoá — Sửa hạng mục
 // giờ mở ở trang BomItemDetailPage (Xem chi tiết), không còn dialog Sửa riêng
 // ở bảng cây nữa; vật tư (SUPPLY) cũng không tạo được từ bảng cây, chỉ tạo
 // qua tab Vật tư trong trang chi tiết.
 export type BomTableActions = {
-  onCreate: (options: BomCreateOptions) => void
-  onDelete: (bomItem: BomItem) => void
+  onCreate: (options: BomCreateOptions) => void;
+  onDelete: (bomItem: BomItem) => void;
   // Vật tư ngoài cấu trúc: `bomItemId` undefined = gắn cho sản phẩm chính (dòng Cấp 0).
-  onCreateExtra: (bomItemId: string | undefined) => void
-}
+  onCreateExtra: (bomItemId: string | undefined) => void;
+};
 
 // "Xem chi tiết" mở trang BomItemDetailPage (thông tin, vật tư, công đoạn) —
 // chỉ COMPONENT có trang chi tiết riêng; dòng Cấp 0 (`bomItem: null`, xem
@@ -55,14 +54,14 @@ export function ViewDetailAction({
   productId,
   row,
 }: {
-  productId: string
-  row: BomTree
+  productId: string;
+  row: BomTree;
 }) {
   if (row.bomItem === null || row.bomItem.isOffStructure) {
-    return null
+    return null;
   }
 
-  const label = `Xem chi tiết ${partLabel}`
+  const label = `Xem chi tiết ${partLabel}`;
 
   return (
     <Tooltip>
@@ -71,7 +70,7 @@ export function ViewDetailAction({
           <LinkButton
             to="/manage/products/$productId/bom/$bomItemId"
             params={{ productId, bomItemId: row.bomItem.id }}
-            search={{ tab: "info" }}
+            search={{ tab: 'info' }}
             variant="outline"
             size="icon-sm"
             aria-label={label}
@@ -82,7 +81,7 @@ export function ViewDetailAction({
       />
       <TooltipContent>{label}</TooltipContent>
     </Tooltip>
-  )
+  );
 }
 
 // "Thêm" — một nút dropdown gộp "Thêm Part" và "Thêm vật tư" (trước đây 2 nút riêng
@@ -93,8 +92,8 @@ export function CreateActionsMenu({
   row,
   actions,
 }: {
-  row: BomTree
-  actions: BomTableActions
+  row: BomTree;
+  actions: BomTableActions;
 }) {
   return (
     <PermissionGate permission="items:bom-manage">
@@ -143,7 +142,7 @@ export function CreateActionsMenu({
         </DropdownMenuContent>
       </DropdownMenu>
     </PermissionGate>
-  )
+  );
 }
 
 // Xoá — chỉ hợp lệ cho node COMPONENT/SUPPLY thật (dòng Cấp 0 không xoá
@@ -152,10 +151,10 @@ export function DeletePartAction({
   bomItem,
   actions,
 }: {
-  bomItem: BomItem
-  actions: BomTableActions
+  bomItem: BomItem;
+  actions: BomTableActions;
 }) {
-  const label = `Xoá ${partLabel}`
+  const label = `Xoá ${partLabel}`;
 
   return (
     <PermissionGate permission="items:bom-manage">
@@ -177,7 +176,7 @@ export function DeletePartAction({
         <TooltipContent>{label}</TooltipContent>
       </Tooltip>
     </PermissionGate>
-  )
+  );
 }
 
 // Xoá một dòng vật tư trực tiếp — cũng là một node `bom_items` (`row.bomItem`), dùng chung hộp thoại xác nhận với Part.
@@ -185,10 +184,10 @@ export function DeleteSupplyAction({
   row,
   actions,
 }: {
-  row: BomTree
-  actions: BomTableActions
+  row: BomTree;
+  actions: BomTableActions;
 }) {
-  const label = "Xoá vật tư"
+  const label = 'Xoá vật tư';
 
   return (
     <PermissionGate permission="items:bom-manage">
@@ -210,17 +209,17 @@ export function DeleteSupplyAction({
         <TooltipContent>{label}</TooltipContent>
       </Tooltip>
     </PermissionGate>
-  )
+  );
 }
 
 // "Chỉnh sửa vật tư" — mở trang UpdateSupplyPage cho dòng vật tư trực tiếp ngoài cấu trúc.
 export function EditSupplyAction({ row }: { row: BomTree }) {
-  const supplyId = row.bomItem?.itemId
+  const supplyId = row.bomItem?.itemId;
   if (!supplyId) {
-    return null
+    return null;
   }
 
-  const label = "Chỉnh sửa vật tư"
+  const label = 'Chỉnh sửa vật tư';
 
   return (
     <RoutePermissionGate route="/manage/supplies/$supplyId/update">
@@ -242,5 +241,5 @@ export function EditSupplyAction({ row }: { row: BomTree }) {
         <TooltipContent>{label}</TooltipContent>
       </Tooltip>
     </RoutePermissionGate>
-  )
+  );
 }

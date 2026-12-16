@@ -1,11 +1,11 @@
-import { Info } from "lucide-react"
+import { Info } from 'lucide-react';
 
 import {
   PRODUCTION_OPERATION_DUE_SOON_DAYS,
   productionOperationProgressStatusDescriptions,
   productionOperationProgressStatusLabels,
   productionOperationProgressStatusOrder,
-} from "@/lib/types/production-job.type"
+} from '@/lib/types/production-job.type';
 
 export function ProductionExecutionLegend() {
   return (
@@ -17,22 +17,22 @@ export function ProductionExecutionLegend() {
       <ul className="space-y-1.5 text-muted-foreground">
         {productionOperationProgressStatusOrder.map((status) => (
           <li key={status}>
-            •{" "}
+            •{' '}
             <strong className="font-medium text-foreground">
               Trạng thái {productionOperationProgressStatusLabels[status]}:
-            </strong>{" "}
+            </strong>{' '}
             {productionOperationProgressStatusDescriptions[status]}
           </li>
         ))}
         <li>
-          •{" "}
+          •{' '}
           <strong className="font-medium text-warning-ink">
             Hạn hoàn thành màu vàng:
-          </strong>{" "}
-          công đoạn chưa xong có hạn hoàn thành rơi vào hôm nay hoặc trong{" "}
+          </strong>{' '}
+          công đoạn chưa xong có hạn hoàn thành rơi vào hôm nay hoặc trong{' '}
           {PRODUCTION_OPERATION_DUE_SOON_DAYS} ngày tới.
         </li>
       </ul>
     </div>
-  )
+  );
 }

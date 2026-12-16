@@ -1,8 +1,8 @@
-import { flexRender, useTable } from "@tanstack/react-table"
-import { ClipboardList } from "lucide-react"
+import { flexRender, useTable } from '@tanstack/react-table';
+import { ClipboardList } from 'lucide-react';
 
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
   Table,
   TableBody,
@@ -11,23 +11,23 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
+} from '@/components/ui/table';
 import {
   buildHeldRequisitionsColumns,
   heldQuantityFormatter,
-} from "@/features/inventory-supplies/components/composites/HeldRequisitionsTableColumns"
-import { appTableFeatures } from "@/lib/table-features"
-import type { HeldRequisitionsResult } from "@/lib/types/held-requisition.type"
-import type { UnitRef } from "@/lib/types/unit.type"
-import { cn } from "@/lib/utils"
+} from '@/features/inventory-supplies/components/composites/HeldRequisitionsTableColumns';
+import { appTableFeatures } from '@/lib/table-features';
+import type { HeldRequisitionsResult } from '@/lib/types/held-requisition.type';
+import type { UnitRef } from '@/lib/types/unit.type';
+import { cn } from '@/lib/utils';
 
 type HeldRequisitionsTableProps = {
-  heldRequisitions: HeldRequisitionsResult
-  unit: UnitRef
-  isFetching: boolean
-  hasFilters: boolean
-  onPageChange: (page: number) => void
-}
+  heldRequisitions: HeldRequisitionsResult;
+  unit: UnitRef;
+  isFetching: boolean;
+  hasFilters: boolean;
+  onPageChange: (page: number) => void;
+};
 
 // Bảng "Chi tiết số lượng đã giữ". Dòng TỔNG CỘNG lấy `totalQuantity` của backend (toàn bộ kết
 // quả lọc, mọi trang), không cộng các dòng đang hiển thị.
@@ -42,20 +42,20 @@ export function HeldRequisitionsTable({
     data: heldRequisitionLines,
     pagination,
     totalQuantity,
-  } = heldRequisitions
+  } = heldRequisitions;
   const table = useTable({
     data: heldRequisitionLines,
     columns: buildHeldRequisitionsColumns(
-      (pagination.currentPage - 1) * pagination.limit + 1
+      (pagination.currentPage - 1) * pagination.limit + 1,
     ),
     features: appTableFeatures,
-  })
+  });
 
   return (
     <div
       className={cn(
-        "min-w-0 transition-opacity",
-        isFetching && "pointer-events-none opacity-50"
+        'min-w-0 transition-opacity',
+        isFetching && 'pointer-events-none opacity-50',
       )}
     >
       {heldRequisitionLines.length === 0 ? (
@@ -63,13 +63,13 @@ export function HeldRequisitionsTable({
           icon={ClipboardList}
           title={
             hasFilters
-              ? "Không có phiếu lĩnh phù hợp"
-              : "Không có phiếu lĩnh nào đang giữ vật tư"
+              ? 'Không có phiếu lĩnh phù hợp'
+              : 'Không có phiếu lĩnh nào đang giữ vật tư'
           }
           description={
             hasFilters
-              ? "Thử đổi hoặc xóa bộ lọc để xem các phiếu khác."
-              : "Phiếu lĩnh đã duyệt và chưa xuất kho sẽ hiển thị tại đây."
+              ? 'Thử đổi hoặc xóa bộ lọc để xem các phiếu khác.'
+              : 'Phiếu lĩnh đã duyệt và chưa xuất kho sẽ hiển thị tại đây.'
           }
         />
       ) : (
@@ -88,7 +88,7 @@ export function HeldRequisitionsTable({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -107,7 +107,7 @@ export function HeldRequisitionsTable({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -140,5 +140,5 @@ export function HeldRequisitionsTable({
         className="pt-4"
       />
     </div>
-  )
+  );
 }

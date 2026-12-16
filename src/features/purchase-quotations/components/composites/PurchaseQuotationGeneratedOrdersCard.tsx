@@ -1,17 +1,17 @@
-import { Link } from "@tanstack/react-router"
-import { useQuery } from "@tanstack/react-query"
-import { Bill } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
+import { Bill } from '@solar-icons/react';
+import { useQuery } from '@tanstack/react-query';
+import { Link } from '@tanstack/react-router';
+import { format, parseISO } from 'date-fns';
 
-import { purchaseOrdersByQuotationOptions } from "@/features/purchase-orders/api"
-import { vnZone } from "@/lib/time"
-import { purchaseOrderStatusLabels } from "@/lib/types/purchase-order.type"
-import { PurchaseQuotationStatus } from "@/lib/types/purchase-quotation.type"
-import type { PurchaseQuotationDetail } from "@/lib/types/purchase-quotation.type"
+import { purchaseOrdersByQuotationOptions } from '@/features/purchase-orders/api';
+import { vnZone } from '@/lib/time';
+import { purchaseOrderStatusLabels } from '@/lib/types/purchase-order.type';
+import type { PurchaseQuotationDetail } from '@/lib/types/purchase-quotation.type';
+import { PurchaseQuotationStatus } from '@/lib/types/purchase-quotation.type';
 
 type PurchaseQuotationGeneratedOrdersCardProps = {
-  purchaseQuotation: PurchaseQuotationDetail
-}
+  purchaseQuotation: PurchaseQuotationDetail;
+};
 
 // Chỉ có ý nghĩa sau khi RFQ đã APPROVED (approve mới sinh PO nháp) — client-interactive read
 // (không loader-prefetch, mirror use-get-customer-options.ts idiom cho reads bật theo điều kiện).
@@ -23,17 +23,17 @@ export function PurchaseQuotationGeneratedOrdersCard({
   purchaseQuotation,
 }: PurchaseQuotationGeneratedOrdersCardProps) {
   const isApproved =
-    purchaseQuotation.status === PurchaseQuotationStatus.APPROVED
+    purchaseQuotation.status === PurchaseQuotationStatus.APPROVED;
 
   const ordersQuery = useQuery({
     ...purchaseOrdersByQuotationOptions(purchaseQuotation.id),
     enabled: isApproved,
-  })
+  });
 
-  const orders = ordersQuery.data ?? []
+  const orders = ordersQuery.data ?? [];
 
   if (!isApproved || orders.length === 0) {
-    return null
+    return null;
   }
 
   return (
@@ -58,12 +58,12 @@ export function PurchaseQuotationGeneratedOrdersCard({
               </span>
             </div>
             <p className="text-xs text-muted-foreground">
-              {order.supplier.name} · {order.itemCount} dòng ·{" "}
-              {format(parseISO(order.orderDate, { in: vnZone }), "dd/MM/yyyy")}
+              {order.supplier.name} · {order.itemCount} dòng ·{' '}
+              {format(parseISO(order.orderDate, { in: vnZone }), 'dd/MM/yyyy')}
             </p>
           </li>
         ))}
       </ul>
     </section>
-  )
+  );
 }

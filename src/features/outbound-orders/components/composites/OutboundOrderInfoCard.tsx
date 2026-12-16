@@ -1,5 +1,6 @@
-import { Link } from "@tanstack/react-router"
-import { format, parseISO } from "date-fns"
+import { Link } from '@tanstack/react-router';
+import { format, parseISO } from 'date-fns';
+import type { LucideIcon } from 'lucide-react';
 import {
   CalendarCheck,
   Info,
@@ -7,17 +8,16 @@ import {
   StickyNote,
   User,
   UserCheck,
-} from "lucide-react"
-import type { LucideIcon } from "lucide-react"
-import type { ReactNode } from "react"
+} from 'lucide-react';
+import type { ReactNode } from 'react';
 
-import { vnZone } from "@/lib/time"
-import { inventoryIssueStatusLabels } from "@/lib/types/inventory-issue.type"
-import type { OutboundOrderDetail } from "@/lib/types/outbound-order.type"
+import { vnZone } from '@/lib/time';
+import { inventoryIssueStatusLabels } from '@/lib/types/inventory-issue.type';
+import type { OutboundOrderDetail } from '@/lib/types/outbound-order.type';
 
 type OutboundOrderInfoCardProps = {
-  order: OutboundOrderDetail
-}
+  order: OutboundOrderDetail;
+};
 
 // Ghi chú + người tạo + người/ngày duyệt (ẩn khi chưa duyệt) — hai field thật còn lại chưa có chỗ
 // hiển thị (customer/fulfillmentDate/fulfillmentType đã có ở header's meta grid). Địa chỉ giao/tài
@@ -32,11 +32,11 @@ export function OutboundOrderInfoCard({ order }: OutboundOrderInfoCardProps) {
       </div>
 
       <div className="flex flex-col gap-3 px-4 py-3.5 sm:px-5">
-        <InfoTile icon={StickyNote} label="Ghi chú" value={order.note ?? "—"} />
+        <InfoTile icon={StickyNote} label="Ghi chú" value={order.note ?? '—'} />
         <InfoTile
           icon={User}
           label="Người tạo"
-          value={order.creatorBy?.fullName ?? "—"}
+          value={order.creatorBy?.fullName ?? '—'}
         />
 
         {order.inventoryIssue && (
@@ -74,20 +74,20 @@ export function OutboundOrderInfoCard({ order }: OutboundOrderInfoCardProps) {
             label="Ngày duyệt"
             value={format(
               parseISO(order.approvedAt, { in: vnZone }),
-              "dd/MM/yyyy HH:mm"
+              'dd/MM/yyyy HH:mm',
             )}
           />
         )}
       </div>
     </section>
-  )
+  );
 }
 
 type InfoTileProps = {
-  icon: LucideIcon
-  label: string
-  value: ReactNode
-}
+  icon: LucideIcon;
+  label: string;
+  value: ReactNode;
+};
 
 function InfoTile({ icon: Icon, label, value }: InfoTileProps) {
   return (
@@ -98,5 +98,5 @@ function InfoTile({ icon: Icon, label, value }: InfoTileProps) {
       </p>
       <p className="text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }

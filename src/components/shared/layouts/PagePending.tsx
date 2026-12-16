@@ -1,4 +1,4 @@
-import { Spinner } from "@/components/ui/spinner"
+import { Spinner } from '@/components/ui/spinner';
 
 // The content-only spinner — a route's own pendingComponent when it's the
 // data-owning child of a layout route that already renders a real header
@@ -11,5 +11,5 @@ export function PagePending() {
     <div className="flex min-h-[calc(100svh-5.5rem)] w-full items-center justify-center p-4 sm:p-5 lg:p-6">
       <Spinner className="size-8" />
     </div>
-  )
+  );
 }

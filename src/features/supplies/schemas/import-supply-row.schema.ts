@@ -1,14 +1,14 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { IMPORT_MAX_ROWS } from "@/features/supplies/constants/import-supply-template"
-import { emptyToUndefined } from "@/lib/zod-transforms"
+import { IMPORT_MAX_ROWS } from '@/features/supplies/constants/import-supply-template';
+import { emptyToUndefined } from '@/lib/zod-transforms';
 
 function requiredText(max: number) {
   return z
     .string()
     .trim()
-    .min(1, "Không được để trống")
-    .max(max, `Tối đa ${max} ký tự`)
+    .min(1, 'Không được để trống')
+    .max(max, `Tối đa ${max} ký tự`);
 }
 
 function optionalText(max: number) {
@@ -16,11 +16,11 @@ function optionalText(max: number) {
     .string()
     .trim()
     .max(max, `Tối đa ${max} ký tự`)
-    .transform(emptyToUndefined)
+    .transform(emptyToUndefined);
 }
 
 function parseCellNumber(value: string): number {
-  return Number(value.replace(/,/g, ""))
+  return Number(value.replace(/,/g, ''));
 }
 
 const optionalNumber = z
@@ -28,11 +28,11 @@ const optionalNumber = z
   .trim()
   .refine(
     (value) =>
-      value === "" ||
+      value === '' ||
       (Number.isFinite(parseCellNumber(value)) && parseCellNumber(value) >= 0),
-    "Phải là số không âm"
+    'Phải là số không âm',
   )
-  .transform((value) => (value === "" ? undefined : parseCellNumber(value)))
+  .transform((value) => (value === '' ? undefined : parseCellNumber(value)));
 
 // One Excel row as the user edits it (all cells are strings). Limits mirror the backend's
 // ITEM_IMPORT_FIELDS; the parsed output is already the wire shape for POST /api/items/import.
@@ -54,13 +54,13 @@ export const importSupplyRowSchema = z.object({
   leadTime: optionalText(100),
   description: optionalText(2000),
   note: optionalText(1000),
-})
+});
 
 export const importSuppliesSchema = z.object({
   rows: z
     .array(importSupplyRowSchema.extend({ rowNumber: z.number().int() }))
-    .min(1, "Không có dòng nào để nhập")
+    .min(1, 'Không có dòng nào để nhập')
     .max(IMPORT_MAX_ROWS, `Tối đa ${IMPORT_MAX_ROWS} dòng`),
-})
+});
 
-export type ImportSuppliesInput = z.output<typeof importSuppliesSchema>
+export type ImportSuppliesInput = z.output<typeof importSuppliesSchema>;

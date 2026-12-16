@@ -1,17 +1,17 @@
-import { useState } from "react"
-import type { ReactElement } from "react"
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"
-import { UpdateUnitForm } from "@/features/units/components/composites/UpdateUnitForm"
-import type { Unit } from "@/lib/types/unit.type"
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
+import { UpdateUnitForm } from '@/features/units/components/composites/UpdateUnitForm';
+import type { Unit } from '@/lib/types/unit.type';
 
 type UpdateUnitDialogProps = {
-  unit: Unit
-  trigger: ReactElement
-}
+  unit: Unit;
+  trigger: ReactElement;
+};
 
 export function UpdateUnitDialog({ unit, trigger }: UpdateUnitDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -26,5 +26,5 @@ export function UpdateUnitDialog({ unit, trigger }: UpdateUnitDialogProps) {
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }

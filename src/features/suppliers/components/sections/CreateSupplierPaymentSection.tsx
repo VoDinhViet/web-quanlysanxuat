@@ -1,11 +1,11 @@
-import { withForm } from "@/hooks/use-app-form"
-import { createSupplierFormDefaultValues } from "@/features/suppliers/schemas/create-supplier.schema"
-import { paymentMethodLabels } from "@/lib/types/supplier.type"
-import { paymentTermLabels } from "@/lib/types/payment-term.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
+import { createSupplierFormDefaultValues } from '@/features/suppliers/schemas/create-supplier.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { paymentTermLabels } from '@/lib/types/payment-term.type';
+import { paymentMethodLabels } from '@/lib/types/supplier.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
-const paymentMethodOptions = buildOptionsFromLabels(paymentMethodLabels)
-const paymentTermOptions = buildOptionsFromLabels(paymentTermLabels)
+const paymentMethodOptions = buildOptionsFromLabels(paymentMethodLabels);
+const paymentTermOptions = buildOptionsFromLabels(paymentTermLabels);
 
 export const CreateSupplierPaymentSection = withForm({
   defaultValues: createSupplierFormDefaultValues,
@@ -107,6 +107,6 @@ export const CreateSupplierPaymentSection = withForm({
           </form.AppField>
         </div>
       </div>
-    )
+    );
   },
-})
+});

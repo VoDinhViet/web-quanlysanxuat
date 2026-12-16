@@ -1,9 +1,9 @@
-import { ComboboxField } from "@/components/shared/composites/ComboboxField"
-import type { ComboboxOption } from "@/components/shared/composites/ComboboxField"
-import { useGetOperationOptions } from "@/features/operations/api"
-import { standaloneOutsourcingOrderFormDefaultValues } from "@/features/outsourcing-orders/schemas/standalone-outsourcing-order.schema"
-import { useGetSupplierOptions } from "@/features/suppliers/api"
-import { withForm } from "@/hooks/use-app-form"
+import type { ComboboxOption } from '@/components/shared/composites/ComboboxField';
+import { ComboboxField } from '@/components/shared/composites/ComboboxField';
+import { useGetOperationOptions } from '@/features/operations/api';
+import { standaloneOutsourcingOrderFormDefaultValues } from '@/features/outsourcing-orders/schemas/standalone-outsourcing-order.schema';
+import { useGetSupplierOptions } from '@/features/suppliers/api';
+import { withForm } from '@/hooks/use-app-form';
 
 // Thông tin phiếu thủ công: NCC, công đoạn gia công (áp cho cả phiếu), ngày gửi/nhận và ghi chú.
 export const StandaloneOutsourcingOrderInfoSection = withForm({
@@ -20,9 +20,9 @@ export const StandaloneOutsourcingOrderInfoSection = withForm({
     initialSupplierOption,
     initialOperationOption,
   }) {
-    const supplierPicker = useGetSupplierOptions()
+    const supplierPicker = useGetSupplierOptions();
     // Phiếu thủ công không gắn Job nên chọn được mọi công đoạn đang hoạt động.
-    const operationPicker = useGetOperationOptions()
+    const operationPicker = useGetOperationOptions();
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -42,7 +42,7 @@ export const StandaloneOutsourcingOrderInfoSection = withForm({
                 required
                 placeholder="Chọn nhà cung cấp"
                 value={field.state.value || undefined}
-                onValueChange={(next) => field.handleChange(next ?? "")}
+                onValueChange={(next) => field.handleChange(next ?? '')}
                 onBlur={field.handleBlur}
                 initialOption={initialSupplierOption}
                 options={supplierPicker.options}
@@ -67,7 +67,7 @@ export const StandaloneOutsourcingOrderInfoSection = withForm({
                 required
                 placeholder="Chọn công đoạn"
                 value={field.state.value || undefined}
-                onValueChange={(next) => field.handleChange(next ?? "")}
+                onValueChange={(next) => field.handleChange(next ?? '')}
                 onBlur={field.handleBlur}
                 initialOption={initialOperationOption}
                 options={operationPicker.options}
@@ -111,6 +111,6 @@ export const StandaloneOutsourcingOrderInfoSection = withForm({
           </form.AppField>
         </div>
       </div>
-    )
+    );
   },
-})
+});

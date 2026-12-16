@@ -1,13 +1,13 @@
-import { Calculator } from "lucide-react"
+import { Calculator } from 'lucide-react';
 
-import { currencyFormatter } from "@/lib/currency"
-import type { PurchaseOrderDetail } from "@/lib/types/purchase-order.type"
+import { currencyFormatter } from '@/lib/currency';
+import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 
 type PurchaseOrderSummaryCardProps = {
-  purchaseOrder: PurchaseOrderDetail
-}
+  purchaseOrder: PurchaseOrderDetail;
+};
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
@@ -15,7 +15,7 @@ function SummaryRow({ label, value }: { label: string; value: string }) {
       <span className="text-muted-foreground">{label}</span>
       <span className="font-medium text-foreground tabular-nums">{value}</span>
     </div>
-  )
+  );
 }
 
 // Tiền hàng/VAT/tổng tiền do BE tính (cùng công thức với số yêu cầu thanh toán chốt); dòng chưa có
@@ -25,16 +25,16 @@ export function PurchaseOrderSummaryCard({
 }: PurchaseOrderSummaryCardProps) {
   const totalQuantity = purchaseOrder.items.reduce(
     (sum, item) => sum + item.quantity,
-    0
-  )
+    0,
+  );
   const totalReceived = purchaseOrder.items.reduce(
     (sum, item) => sum + item.receivedQuantity,
-    0
-  )
-  const totalRemaining = Math.max(totalQuantity - totalReceived, 0)
+    0,
+  );
+  const totalRemaining = Math.max(totalQuantity - totalReceived, 0);
   const missingUnitPriceCount = purchaseOrder.items.filter(
-    (item) => item.unitPrice === null
-  ).length
+    (item) => item.unitPrice === null,
+  ).length;
 
   return (
     <section className="overflow-hidden rounded-lg bg-card shadow-card">
@@ -102,5 +102,5 @@ export function PurchaseOrderSummaryCard({
         </div>
       </div>
     </section>
-  )
+  );
 }

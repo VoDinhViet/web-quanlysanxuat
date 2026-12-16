@@ -1,20 +1,20 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { fileFieldSchema, imageFieldSchema } from "@/lib/file-field.schema"
+import { fileFieldSchema, imageFieldSchema } from '@/lib/file-field.schema';
+import { PaymentTerm } from '@/lib/types/payment-term.type';
+
+import {
+  PaymentMethod,
+  SupplierStatus,
+  SupplierType,
+} from '@/lib/types/supplier.type';
 import {
   emptyToNull,
   emptyToUndefined,
   optionalEmail,
   optionalEnumNullable,
   toIsoDate,
-} from "@/lib/zod-transforms"
-
-import {
-  PaymentMethod,
-  SupplierStatus,
-  SupplierType,
-} from "@/lib/types/supplier.type"
-import { PaymentTerm } from "@/lib/types/payment-term.type"
+} from '@/lib/zod-transforms';
 
 // Wire contract for PATCH /api/suppliers/:id — also the client-side onSubmit validator for
 // UpdateSupplierForm. `supplierId` lives directly in the form's own state (the update flow's
@@ -31,28 +31,28 @@ export const updateSupplierSchema = z.object({
   code: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập mã nhà cung cấp")
-    .max(50, "Mã nhà cung cấp tối đa 50 ký tự"),
+    .min(1, 'Vui lòng nhập mã nhà cung cấp')
+    .max(50, 'Mã nhà cung cấp tối đa 50 ký tự'),
   name: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập tên nhà cung cấp")
-    .max(255, "Tên nhà cung cấp tối đa 255 ký tự"),
+    .min(1, 'Vui lòng nhập tên nhà cung cấp')
+    .max(255, 'Tên nhà cung cấp tối đa 255 ký tự'),
   supplierGroupId: z.string().trim().transform(emptyToNull),
   type: z.enum(SupplierType),
   taxCode: z
     .string()
     .trim()
-    .max(50, "Mã số thuế tối đa 50 ký tự")
+    .max(50, 'Mã số thuế tối đa 50 ký tự')
     .transform(emptyToNull),
   phoneNumber: z
     .string()
     .trim()
     .refine(
-      (value) => value === "" || /^\+?\d{8,15}$/.test(value),
-      'Số điện thoại không hợp lệ — chỉ nhận chữ số (có thể có dấu "+" ở đầu), 8-15 chữ số.'
+      (value) => value === '' || /^\+?\d{8,15}$/.test(value),
+      'Số điện thoại không hợp lệ — chỉ nhận chữ số (có thể có dấu "+" ở đầu), 8-15 chữ số.',
     )
-    .max(30, "Số điện thoại tối đa 30 ký tự")
+    .max(30, 'Số điện thoại tối đa 30 ký tự')
     .transform(emptyToNull),
   // optionalEmail() transforms ""→undefined; a PATCH needs an explicit null to actually clear
   // the field (an omitted key means "leave unchanged"), so re-map the last step.
@@ -65,19 +65,19 @@ export const updateSupplierSchema = z.object({
     .string()
     .trim()
     .refine(
-      (value) => value === "" || /^\+?\d{8,15}$/.test(value),
-      'Số điện thoại không hợp lệ — chỉ nhận chữ số (có thể có dấu "+" ở đầu), 8-15 chữ số.'
+      (value) => value === '' || /^\+?\d{8,15}$/.test(value),
+      'Số điện thoại không hợp lệ — chỉ nhận chữ số (có thể có dấu "+" ở đầu), 8-15 chữ số.',
     )
     .transform(emptyToUndefined),
   address: z
     .string()
     .trim()
-    .min(1, "Vui lòng nhập địa chỉ")
-    .max(500, "Địa chỉ tối đa 500 ký tự"),
+    .min(1, 'Vui lòng nhập địa chỉ')
+    .max(500, 'Địa chỉ tối đa 500 ký tự'),
   note: z
     .string()
     .trim()
-    .max(1000, "Ghi chú tối đa 1000 ký tự")
+    .max(1000, 'Ghi chú tối đa 1000 ký tự')
     .transform(emptyToNull),
   logo: imageFieldSchema,
   countryId: z.string().trim().transform(emptyToNull),
@@ -85,7 +85,7 @@ export const updateSupplierSchema = z.object({
   internalNote: z
     .string()
     .trim()
-    .max(1000, "Ghi chú nội bộ tối đa 1000 ký tự")
+    .max(1000, 'Ghi chú nội bộ tối đa 1000 ký tự')
     .transform(emptyToNull),
   files: z.array(fileFieldSchema),
   payment: z.object({
@@ -96,9 +96,9 @@ export const updateSupplierSchema = z.object({
     defaultPaymentMethod: optionalEnumNullable(PaymentMethod),
     defaultPaymentTerm: optionalEnumNullable(PaymentTerm),
     creditLimit: z
-      .number("Hạn mức công nợ phải là số nguyên")
-      .int("Hạn mức công nợ phải là số nguyên")
-      .min(0, "Hạn mức công nợ không được âm")
+      .number('Hạn mức công nợ phải là số nguyên')
+      .int('Hạn mức công nợ phải là số nguyên')
+      .min(0, 'Hạn mức công nợ không được âm')
       .optional()
       .transform((value) => value ?? null),
     creditLimitStartDate: z
@@ -106,38 +106,38 @@ export const updateSupplierSchema = z.object({
       .trim()
       .transform((value) => (value.length > 0 ? toIsoDate(value) : null)),
   }),
-})
+});
 
-export type UpdateSupplierSchema = z.input<typeof updateSupplierSchema>
+export type UpdateSupplierSchema = z.input<typeof updateSupplierSchema>;
 
 // Only used for withForm's type inference in the update flow's own sections — the real values
 // always come from UpdateSupplierForm's own `defaultValues`, so placeholders here are harmless.
 export const updateSupplierFormDefaultValues: UpdateSupplierSchema = {
-  supplierId: "",
-  code: "",
-  name: "",
-  supplierGroupId: "",
+  supplierId: '',
+  code: '',
+  name: '',
+  supplierGroupId: '',
   type: SupplierType.COMPANY,
-  taxCode: "",
-  phoneNumber: "",
-  email: "",
-  representativeName: "",
-  representativePhone: "",
-  address: "",
-  note: "",
+  taxCode: '',
+  phoneNumber: '',
+  email: '',
+  representativeName: '',
+  representativePhone: '',
+  address: '',
+  note: '',
   logo: null,
-  countryId: "",
+  countryId: '',
   status: SupplierStatus.ACTIVE,
-  internalNote: "",
+  internalNote: '',
   files: [],
   payment: {
-    bankName: "",
-    bankAccountNumber: "",
-    bankAccountHolder: "",
-    bankBranch: "",
-    defaultPaymentMethod: "",
-    defaultPaymentTerm: "",
+    bankName: '',
+    bankAccountNumber: '',
+    bankAccountHolder: '',
+    bankBranch: '',
+    defaultPaymentMethod: '',
+    defaultPaymentTerm: '',
     creditLimit: undefined,
-    creditLimitStartDate: "",
+    creditLimitStartDate: '',
   },
-}
+};

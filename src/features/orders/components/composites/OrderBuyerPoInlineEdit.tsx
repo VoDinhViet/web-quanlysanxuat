@@ -1,53 +1,52 @@
-import { useEffect, useRef, useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Check, Loader2, Pencil, X } from "lucide-react"
-import { toast } from "sonner"
-import type { KeyboardEvent, SubmitEvent } from "react"
-
-import { Button } from "@/components/ui/button"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Check, Loader2, Pencil, X } from 'lucide-react';
+import type { KeyboardEvent, SubmitEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { toast } from 'sonner';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@/components/ui/input-group"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { updateOrderBuyerPo } from "@/features/orders/api/server-functions/update-order-buyer-po.api"
-import { updateOrderBuyerPoSchema } from "@/features/orders/schemas/update-order-buyer-po.schema"
-import { canUpdateOrderBuyerPo } from "@/lib/types/order.type"
-import type { OrderDetail } from "@/lib/types/order.type"
+} from '@/components/ui/input-group';
+import { updateOrderBuyerPo } from '@/features/orders/api/server-functions/update-order-buyer-po.api';
+import { updateOrderBuyerPoSchema } from '@/features/orders/schemas/update-order-buyer-po.schema';
+import type { OrderDetail } from '@/lib/types/order.type';
+import { canUpdateOrderBuyerPo } from '@/lib/types/order.type';
 
 // Every screen below prints the PO it reads through the order, and each keeps its own cache.
 const BUYER_PO_QUERY_ROOTS = [
-  "orders",
-  "production-orders",
-  "production-jobs",
-  "production-execution",
-  "oqc",
-  "outbound-orders",
-  "inventory-receipts",
-  "inventory-issues",
-  "inventory-requisitions",
-  "purchase-requests",
-  "purchase-ledger",
-  "ncrs",
-] as const
+  'orders',
+  'production-orders',
+  'production-jobs',
+  'production-execution',
+  'oqc',
+  'outbound-orders',
+  'inventory-receipts',
+  'inventory-issues',
+  'inventory-requisitions',
+  'purchase-requests',
+  'purchase-ledger',
+  'ncrs',
+] as const;
 
 type OrderBuyerPoInlineEditProps = {
-  order: Pick<OrderDetail, "id" | "status" | "buyerPoNo">
-}
+  order: Pick<OrderDetail, 'id' | 'status' | 'buyerPoNo'>;
+};
 
 // The PO row of the order info card: the value with a button that turns it into an input in
 // place. Only the PO is written (PATCH /orders/:orderId/buyer-po), so it also works on an approved
 // order where the full edit form is closed.
 export function OrderBuyerPoInlineEdit({ order }: OrderBuyerPoInlineEditProps) {
-  const [isEditing, setIsEditing] = useState(false)
-  const [draft, setDraft] = useState("")
-  const [errorMessage, setErrorMessage] = useState<string | null>(null)
-  const inputRef = useRef<HTMLInputElement>(null)
-  const queryClient = useQueryClient()
-  const updateOrderBuyerPoFn = useServerFn(updateOrderBuyerPo)
+  const [isEditing, setIsEditing] = useState(false);
+  const [draft, setDraft] = useState('');
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const queryClient = useQueryClient();
+  const updateOrderBuyerPoFn = useServerFn(updateOrderBuyerPo);
 
   const mutation = useMutation({
     mutationFn: (buyerPoNo: string) =>
@@ -57,57 +56,57 @@ export function OrderBuyerPoInlineEdit({ order }: OrderBuyerPoInlineEditProps) {
     onSuccess: async () => {
       await Promise.all(
         BUYER_PO_QUERY_ROOTS.map((queryRoot) =>
-          queryClient.invalidateQueries({ queryKey: [queryRoot] })
-        )
-      )
-      setIsEditing(false)
-      toast.success("Đã cập nhật số PO")
+          queryClient.invalidateQueries({ queryKey: [queryRoot] }),
+        ),
+      );
+      setIsEditing(false);
+      toast.success('Đã cập nhật số PO');
     },
     onError: (error) => setErrorMessage(error.message),
-  })
+  });
 
   useEffect(() => {
-    if (!isEditing) return
-    inputRef.current?.focus()
-    inputRef.current?.select()
-  }, [isEditing])
+    if (!isEditing) return;
+    inputRef.current?.focus();
+    inputRef.current?.select();
+  }, [isEditing]);
 
   const startEditing = () => {
-    setDraft(order.buyerPoNo ?? "")
-    setErrorMessage(null)
-    setIsEditing(true)
-  }
+    setDraft(order.buyerPoNo ?? '');
+    setErrorMessage(null);
+    setIsEditing(true);
+  };
 
   const cancelEditing = () => {
-    setIsEditing(false)
-    setErrorMessage(null)
-  }
+    setIsEditing(false);
+    setErrorMessage(null);
+  };
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    if (mutation.isPending) return
+    event.preventDefault();
+    if (mutation.isPending) return;
 
-    const parsed = updateOrderBuyerPoSchema.shape.buyerPoNo.safeParse(draft)
+    const parsed = updateOrderBuyerPoSchema.shape.buyerPoNo.safeParse(draft);
     if (!parsed.success) {
-      setErrorMessage(parsed.error.issues[0].message)
-      return
+      setErrorMessage(parsed.error.issues[0].message);
+      return;
     }
     if (parsed.data === order.buyerPoNo) {
-      cancelEditing()
-      return
+      cancelEditing();
+      return;
     }
-    setErrorMessage(null)
-    mutation.mutate(parsed.data)
-  }
+    setErrorMessage(null);
+    mutation.mutate(parsed.data);
+  };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Escape") cancelEditing()
-  }
+    if (event.key === 'Escape') cancelEditing();
+  };
 
   if (!isEditing) {
     return (
       <span className="flex min-w-0 items-center gap-2">
-        <span className="truncate">{order.buyerPoNo ?? "--"}</span>
+        <span className="truncate">{order.buyerPoNo ?? '--'}</span>
         {canUpdateOrderBuyerPo(order.status) && (
           <PermissionGate permission="orders:update">
             <Button
@@ -122,7 +121,7 @@ export function OrderBuyerPoInlineEdit({ order }: OrderBuyerPoInlineEditProps) {
           </PermissionGate>
         )}
       </span>
-    )
+    );
   }
 
   return (
@@ -172,5 +171,5 @@ export function OrderBuyerPoInlineEdit({ order }: OrderBuyerPoInlineEditProps) {
         </p>
       )}
     </form>
-  )
+  );
 }

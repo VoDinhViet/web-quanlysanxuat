@@ -1,25 +1,24 @@
-import { Eye } from "lucide-react"
-
-import { LinkButton } from "@/components/ui/button"
+import { Eye } from 'lucide-react';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { LinkButton } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
+} from '@/components/ui/tooltip';
 
-const amountFormatter = new Intl.NumberFormat("vi-VN")
+const amountFormatter = new Intl.NumberFormat('vi-VN');
 
 // Formats a VND amount — same idiom as PurchaseOrderAmountCell.
 export function PaymentRequestAmountCell({ value }: { value: number }) {
-  return <span className="tabular-nums">{amountFormatter.format(value)}</span>
+  return <span className="tabular-nums">{amountFormatter.format(value)}</span>;
 }
 
 // Icon action button with tooltip linking to the detail page (mirroring users table pattern).
 export function PaymentRequestActionsCell({
   paymentRequestId,
 }: {
-  paymentRequestId: string
+  paymentRequestId: string;
 }) {
   return (
     <div className="flex items-center justify-center">
@@ -43,5 +42,5 @@ export function PaymentRequestActionsCell({
         </Tooltip>
       </RoutePermissionGate>
     </div>
-  )
+  );
 }

@@ -1,22 +1,22 @@
-import { Link } from "@tanstack/react-router"
-import { AltArrowLeft } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
-import type { ReactNode } from "react"
+import { AltArrowLeft } from '@solar-icons/react';
+import { Link } from '@tanstack/react-router';
+import { format, parseISO } from 'date-fns';
+import type { ReactNode } from 'react';
 
-import { LinkButton } from "@/components/ui/button"
-import { PurchaseRequestStatusBadge } from "@/features/purchase-requests/components/primitives/PurchaseRequestBadges"
-import { PurchaseRequestDetailActions } from "@/features/purchase-requests/components/layouts/PurchaseRequestDetailActions"
-import { PurchaseRequestNeededDateField } from "@/features/purchase-requests/components/composites/PurchaseRequestNeededDateField"
-import { PurchaseRequestNoteField } from "@/features/purchase-requests/components/composites/PurchaseRequestNoteField"
-import { usePurchaseRequestNote } from "@/features/purchase-requests/hooks/use-purchase-request-note"
-import { vnZone } from "@/lib/time"
-import { PurchaseRequestStatus } from "@/lib/types/purchase-request.type"
-import type { PurchaseRequestDetail } from "@/lib/types/purchase-request.type"
+import { LinkButton } from '@/components/ui/button';
+import { PurchaseRequestNeededDateField } from '@/features/purchase-requests/components/composites/PurchaseRequestNeededDateField';
+import { PurchaseRequestNoteField } from '@/features/purchase-requests/components/composites/PurchaseRequestNoteField';
+import { PurchaseRequestDetailActions } from '@/features/purchase-requests/components/layouts/PurchaseRequestDetailActions';
+import { PurchaseRequestStatusBadge } from '@/features/purchase-requests/components/primitives/PurchaseRequestBadges';
+import { usePurchaseRequestNote } from '@/features/purchase-requests/hooks/use-purchase-request-note';
+import { vnZone } from '@/lib/time';
+import type { PurchaseRequestDetail } from '@/lib/types/purchase-request.type';
+import { PurchaseRequestStatus } from '@/lib/types/purchase-request.type';
 
 type PurchaseRequestDetailHeaderProps = {
-  purchaseRequest: PurchaseRequestDetail
-  itemCount: number
-}
+  purchaseRequest: PurchaseRequestDetail;
+  itemCount: number;
+};
 
 // Chỉ có 1 đường ghi vào purchase_requests hiện nay — ProductionJobsService.startJob — nên có
 // productionJob/productionOrder nghĩa là đề xuất tự sinh từ đó; ngược lại là thủ công (tương lai,
@@ -25,16 +25,16 @@ const getSourceLabel = ({
   productionJob,
   productionOrder,
 }: PurchaseRequestDetail): string =>
-  productionJob || productionOrder ? "Từ Job/PO" : "Thủ công"
+  productionJob || productionOrder ? 'Từ Job/PO' : 'Thủ công';
 
 function getApprovalMeta(purchaseRequest: PurchaseRequestDetail): {
-  label: string
-  value: ReactNode
+  label: string;
+  value: ReactNode;
 } {
   switch (purchaseRequest.status) {
     case PurchaseRequestStatus.APPROVED:
       return {
-        label: "Người duyệt",
+        label: 'Người duyệt',
         value: purchaseRequest.approverBy ? (
           <span>
             {purchaseRequest.approverBy.fullName}
@@ -43,19 +43,19 @@ function getApprovalMeta(purchaseRequest: PurchaseRequestDetail): {
                 (
                 {format(
                   parseISO(purchaseRequest.approvedAt, { in: vnZone }),
-                  "dd/MM/yyyy HH:mm"
+                  'dd/MM/yyyy HH:mm',
                 )}
                 )
               </span>
             )}
           </span>
         ) : (
-          "—"
+          '—'
         ),
-      }
+      };
     case PurchaseRequestStatus.PENDING_APPROVAL:
       return {
-        label: "Người gửi duyệt",
+        label: 'Người gửi duyệt',
         value: purchaseRequest.senderBy ? (
           <span>
             {purchaseRequest.senderBy.fullName}
@@ -64,19 +64,19 @@ function getApprovalMeta(purchaseRequest: PurchaseRequestDetail): {
                 (
                 {format(
                   parseISO(purchaseRequest.sentAt, { in: vnZone }),
-                  "dd/MM/yyyy HH:mm"
+                  'dd/MM/yyyy HH:mm',
                 )}
                 )
               </span>
             )}
           </span>
         ) : (
-          "—"
+          '—'
         ),
-      }
+      };
     case PurchaseRequestStatus.REJECTED:
       return {
-        label: "Người từ chối",
+        label: 'Người từ chối',
         value: purchaseRequest.rejecterBy ? (
           <span>
             {purchaseRequest.rejecterBy.fullName}
@@ -85,24 +85,24 @@ function getApprovalMeta(purchaseRequest: PurchaseRequestDetail): {
                 (
                 {format(
                   parseISO(purchaseRequest.rejectedAt, { in: vnZone }),
-                  "dd/MM/yyyy HH:mm"
+                  'dd/MM/yyyy HH:mm',
                 )}
                 )
               </span>
             )}
           </span>
         ) : (
-          "—"
+          '—'
         ),
-      }
+      };
     case PurchaseRequestStatus.DRAFT:
     default:
       return {
-        label: "Phê duyệt",
+        label: 'Phê duyệt',
         value: (
           <span className="text-muted-foreground italic">Chưa gửi duyệt</span>
         ),
-      }
+      };
   }
 }
 
@@ -113,21 +113,21 @@ export function PurchaseRequestDetailHeader({
   purchaseRequest,
   itemCount,
 }: PurchaseRequestDetailHeaderProps) {
-  const source = getSourceLabel(purchaseRequest)
-  const approvalMeta = getApprovalMeta(purchaseRequest)
+  const source = getSourceLabel(purchaseRequest);
+  const approvalMeta = getApprovalMeta(purchaseRequest);
   // Ô "PO / Lý do" hiện số PO của đơn khi chưa ai nhập `note`; số này chỉ được ghi vào `note` khi
   // người dùng sửa và bấm Lưu, nên đơn đổi PO thì ô đổi theo.
   const poOrReason =
-    purchaseRequest.note ?? purchaseRequest.productionOrder?.buyerPoNo ?? null
-  const noteDraft = usePurchaseRequestNote(purchaseRequest.id, poOrReason)
+    purchaseRequest.note ?? purchaseRequest.productionOrder?.buyerPoNo ?? null;
+  const noteDraft = usePurchaseRequestNote(purchaseRequest.id, poOrReason);
 
   const totalQuantity = purchaseRequest.items.reduce(
     (sum, item) => sum + item.quantity,
-    0
-  )
-  const formattedTotalQuantity = new Intl.NumberFormat("vi-VN").format(
-    totalQuantity
-  )
+    0,
+  );
+  const formattedTotalQuantity = new Intl.NumberFormat('vi-VN').format(
+    totalQuantity,
+  );
 
   return (
     <div className="flex flex-col gap-5 px-4 py-4 sm:px-5 print:hidden">
@@ -172,10 +172,10 @@ export function PurchaseRequestDetailHeader({
                 }}
                 className="font-mono text-primary hover:underline"
               >
-                {purchaseRequest.productionOrder.code ?? "—"}
+                {purchaseRequest.productionOrder.code ?? '—'}
               </Link>
             ) : (
-              "—"
+              '—'
             )
           }
         />
@@ -188,13 +188,13 @@ export function PurchaseRequestDetailHeader({
                 params={{
                   productionJobId: purchaseRequest.productionJob.id,
                 }}
-                search={{ tab: "info" }}
+                search={{ tab: 'info' }}
                 className="font-mono text-primary hover:underline"
               >
                 {purchaseRequest.productionJob.code}
               </Link>
             ) : (
-              "—"
+              '—'
             )
           }
         />
@@ -206,13 +206,13 @@ export function PurchaseRequestDetailHeader({
         {/* Hàng 2: Nhân sự & Thời gian & Duyệt */}
         <MetaField
           label="Người tạo"
-          value={purchaseRequest.requesterBy?.fullName ?? "—"}
+          value={purchaseRequest.requesterBy?.fullName ?? '—'}
         />
         <MetaField
           label="Ngày tạo"
           value={format(
             parseISO(purchaseRequest.createdAt, { in: vnZone }),
-            "dd/MM/yyyy HH:mm"
+            'dd/MM/yyyy HH:mm',
           )}
         />
         <PurchaseRequestNeededDateField
@@ -230,13 +230,13 @@ export function PurchaseRequestDetailHeader({
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 type MetaFieldProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 // Same label-above-value tile idiom as ProductionOrderDetailSummaryCard.tsx's MetaField — more
 // scannable than the previous inline "label: value" list, and reuses an existing identity-block
@@ -249,5 +249,5 @@ function MetaField({ label, value }: MetaFieldProps) {
       </p>
       <p className="truncate text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }

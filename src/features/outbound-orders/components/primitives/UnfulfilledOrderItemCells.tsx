@@ -1,15 +1,15 @@
-import { Gallery } from "@solar-icons/react"
+import { Gallery } from '@solar-icons/react';
 
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { cn } from "@/lib/utils"
-import type { FileResource } from "@/lib/types/file.type"
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import type { FileResource } from '@/lib/types/file.type';
+import { cn } from '@/lib/utils';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type UnfulfilledItemImageCellProps = {
-  image: FileResource | null
-  name: string
-}
+  image: FileResource | null;
+  name: string;
+};
 
 export function UnfulfilledItemImageCell({
   image,
@@ -23,7 +23,7 @@ export function UnfulfilledItemImageCell({
         <Gallery className="size-4 text-muted-foreground/50" />
       )}
     </div>
-  )
+  );
 }
 
 // "Có thể giao" = Tồn TP − Đã giữ, không chặn về 0: > 0 xanh, = 0 cam (hết tồn hoặc đã bị DO khác
@@ -32,35 +32,35 @@ export function AvailableQuantityCell({ value }: { value: number }) {
   return (
     <span
       className={cn(
-        "font-medium tabular-nums",
-        value > 0 && "text-success",
-        value === 0 && "text-warning",
-        value < 0 && "text-destructive"
+        'font-medium tabular-nums',
+        value > 0 && 'text-success',
+        value === 0 && 'text-warning',
+        value < 0 && 'text-destructive',
       )}
     >
       {quantityFormatter.format(value)}
     </span>
-  )
+  );
 }
 
 const legendItems = [
-  { dotClassName: "bg-success", label: "Có thể giao > 0" },
+  { dotClassName: 'bg-success', label: 'Có thể giao > 0' },
   {
-    dotClassName: "bg-warning",
-    label: "Có thể giao = 0 (hết tồn hoặc đã giữ hết)",
+    dotClassName: 'bg-warning',
+    label: 'Có thể giao = 0 (hết tồn hoặc đã giữ hết)',
   },
-  { dotClassName: "bg-destructive", label: "Có thể giao < 0 (lỗi)" },
-]
+  { dotClassName: 'bg-destructive', label: 'Có thể giao < 0 (lỗi)' },
+];
 
 export function AvailableQuantityLegend() {
   return (
     <ul className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-muted-foreground">
       {legendItems.map((item) => (
         <li key={item.label} className="flex items-center gap-1.5">
-          <span className={cn("size-2 rounded-full", item.dotClassName)} />
+          <span className={cn('size-2 rounded-full', item.dotClassName)} />
           {item.label}
         </li>
       ))}
     </ul>
-  )
+  );
 }

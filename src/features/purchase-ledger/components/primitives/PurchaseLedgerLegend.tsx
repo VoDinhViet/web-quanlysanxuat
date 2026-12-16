@@ -1,19 +1,19 @@
-import { Info } from "lucide-react"
+import { Info } from 'lucide-react';
 
-import { purchaseLedgerStatusStyles } from "@/components/shared/primitives/PurchaseLedgerStatusBadge"
-import { purchaseLedgerWarningStyles } from "@/features/purchase-ledger/components/primitives/PurchaseLedgerBadges"
+import { purchaseLedgerStatusStyles } from '@/components/shared/primitives/PurchaseLedgerStatusBadge';
+import { purchaseLedgerWarningStyles } from '@/features/purchase-ledger/components/primitives/PurchaseLedgerBadges';
 import {
+  PurchaseLedgerStatus,
+  PurchaseLedgerWarning,
   purchaseLedgerStatusDescriptions,
   purchaseLedgerStatusLabels,
   purchaseLedgerWarningDescriptions,
   purchaseLedgerWarningLabels,
-  PurchaseLedgerStatus,
-  PurchaseLedgerWarning,
-} from "@/lib/types/purchase-ledger.type"
-import { cn } from "@/lib/utils"
+} from '@/lib/types/purchase-ledger.type';
+import { cn } from '@/lib/utils';
 
-const statusTones = Object.values(PurchaseLedgerStatus)
-const warningTones = Object.values(PurchaseLedgerWarning)
+const statusTones = Object.values(PurchaseLedgerStatus);
+const warningTones = Object.values(PurchaseLedgerWarning);
 
 export function PurchaseLedgerLegend() {
   return (
@@ -29,8 +29,8 @@ export function PurchaseLedgerLegend() {
             <dt className="flex items-center gap-1.5 text-xs font-medium text-foreground">
               <span
                 className={cn(
-                  "size-2 shrink-0 rounded-full",
-                  purchaseLedgerStatusStyles[status].dot
+                  'size-2 shrink-0 rounded-full',
+                  purchaseLedgerStatusStyles[status].dot,
                 )}
               />
               {purchaseLedgerStatusLabels[status]}
@@ -46,8 +46,8 @@ export function PurchaseLedgerLegend() {
             <dt className="flex items-center gap-1.5 text-xs font-medium text-foreground">
               <span
                 className={cn(
-                  "size-2 shrink-0 rounded-full",
-                  purchaseLedgerWarningStyles[warning].dot
+                  'size-2 shrink-0 rounded-full',
+                  purchaseLedgerWarningStyles[warning].dot,
                 )}
               />
               {purchaseLedgerWarningLabels[warning]}
@@ -59,5 +59,5 @@ export function PurchaseLedgerLegend() {
         ))}
       </dl>
     </section>
-  )
+  );
 }

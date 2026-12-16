@@ -1,23 +1,23 @@
-import { Link } from "@tanstack/react-router"
-import { format, parseISO } from "date-fns"
-import { ArrowLeft } from "lucide-react"
-import type { ReactNode } from "react"
+import { Link } from '@tanstack/react-router';
+import { format, parseISO } from 'date-fns';
+import { ArrowLeft } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-import { LinkButton } from "@/components/ui/button"
-import { InventoryRequisitionStatusBadge } from "@/features/inventory-requisitions/components/primitives/InventoryRequisitionBadges"
-import { InventoryRequisitionDetailActions } from "@/features/inventory-requisitions/components/layouts/InventoryRequisitionDetailActions"
-import { vnZone } from "@/lib/time"
-import { InventoryRequisitionType } from "@/lib/types/inventory-requisition.type"
-import type { InventoryRequisitionDetail } from "@/lib/types/inventory-requisition.type"
+import { LinkButton } from '@/components/ui/button';
+import { InventoryRequisitionDetailActions } from '@/features/inventory-requisitions/components/layouts/InventoryRequisitionDetailActions';
+import { InventoryRequisitionStatusBadge } from '@/features/inventory-requisitions/components/primitives/InventoryRequisitionBadges';
+import { vnZone } from '@/lib/time';
+import type { InventoryRequisitionDetail } from '@/lib/types/inventory-requisition.type';
+import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
 
 type InventoryRequisitionDetailHeaderProps = {
-  detail: InventoryRequisitionDetail
-}
+  detail: InventoryRequisitionDetail;
+};
 
 export function InventoryRequisitionDetailHeader({
   detail,
 }: InventoryRequisitionDetailHeaderProps) {
-  const isProductionType = detail.type === InventoryRequisitionType.PRODUCTION
+  const isProductionType = detail.type === InventoryRequisitionType.PRODUCTION;
 
   return (
     <div className="flex flex-wrap items-start justify-between gap-4 px-4 py-4 sm:px-5">
@@ -46,7 +46,7 @@ export function InventoryRequisitionDetailHeader({
           <div className="flex flex-col gap-3">
             <MetaField
               label="Loại lãnh"
-              value={isProductionType ? "Lãnh theo LSX" : "Lãnh khác"}
+              value={isProductionType ? 'Lãnh theo LSX' : 'Lãnh khác'}
             />
             {detail.productionOrder ? (
               <>
@@ -58,7 +58,7 @@ export function InventoryRequisitionDetailHeader({
                       params={{ orderId: detail.productionOrder.order.id }}
                       className="font-mono font-medium text-primary hover:underline"
                     >
-                      {detail.productionOrder.order.buyerPoNo ?? "—"}
+                      {detail.productionOrder.order.buyerPoNo ?? '—'}
                     </Link>
                   }
                 />
@@ -93,7 +93,7 @@ export function InventoryRequisitionDetailHeader({
                   <Link
                     to="/manage/production-jobs/$productionJobId"
                     params={{ productionJobId: detail.productionJob.id }}
-                    search={{ tab: "info" }}
+                    search={{ tab: 'info' }}
                     className="font-mono font-medium text-primary hover:underline"
                   >
                     {detail.productionJob.code}
@@ -101,12 +101,12 @@ export function InventoryRequisitionDetailHeader({
                 }
               />
             ) : null}
-            <MetaField label="Bộ phận" value={detail.department?.name ?? "—"} />
+            <MetaField label="Bộ phận" value={detail.department?.name ?? '—'} />
             <MetaField
               label="Ngày lãnh"
               value={format(
                 parseISO(detail.requisitionDate, { in: vnZone }),
-                "dd/MM/yyyy HH:mm"
+                'dd/MM/yyyy HH:mm',
               )}
             />
           </div>
@@ -114,11 +114,11 @@ export function InventoryRequisitionDetailHeader({
           <div className="flex flex-col gap-3">
             <MetaField
               label="Người lãnh"
-              value={detail.creatorBy?.fullName ?? "—"}
+              value={detail.creatorBy?.fullName ?? '—'}
             />
             <MetaField
               label="Ghi chú"
-              value={detail.note ?? "Không có ghi chú"}
+              value={detail.note ?? 'Không có ghi chú'}
             />
           </div>
         </div>
@@ -126,13 +126,13 @@ export function InventoryRequisitionDetailHeader({
 
       <InventoryRequisitionDetailActions detail={detail} />
     </div>
-  )
+  );
 }
 
 type MetaFieldProps = {
-  label: string
-  value: ReactNode
-}
+  label: string;
+  value: ReactNode;
+};
 
 function MetaField({ label, value }: MetaFieldProps) {
   return (
@@ -142,5 +142,5 @@ function MetaField({ label, value }: MetaFieldProps) {
       </p>
       <p className="truncate text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }

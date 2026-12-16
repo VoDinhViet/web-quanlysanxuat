@@ -1,7 +1,7 @@
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { ClipboardList } from "lucide-react"
-
+import { flexRender, useTable } from '@tanstack/react-table';
+import { ClipboardList } from 'lucide-react';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
   Table,
   TableBody,
@@ -9,20 +9,19 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { useRoutePagination } from "@/hooks/use-route-pagination"
-import { inventoryProductLedgerColumns } from "@/features/inventory-products/components/composites/InventoryProductLedgerColumns"
-import { cn } from "@/lib/utils"
-import type { ProductLedgerEntry } from "@/lib/types/product-ledger.type"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
+} from '@/components/ui/table';
+import { inventoryProductLedgerColumns } from '@/features/inventory-products/components/composites/InventoryProductLedgerColumns';
+import { useRoutePagination } from '@/hooks/use-route-pagination';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
+import type { ProductLedgerEntry } from '@/lib/types/product-ledger.type';
+import { cn } from '@/lib/utils';
 
 type InventoryProductLedgerTableProps = {
-  rows: ProductLedgerEntry[]
-  pagination: PaginationMeta
-  isPending: boolean
-}
+  rows: ProductLedgerEntry[];
+  pagination: PaginationMeta;
+  isPending: boolean;
+};
 
 // The stock-card ledger table — same useReactTable/flexRender boilerplate as
 // PurchaseLedgerTable.tsx, this app's other from-scratch ledger table. Reads
@@ -36,15 +35,15 @@ export function InventoryProductLedgerTable({
     data: rows,
     columns: inventoryProductLedgerColumns,
     features: appTableFeatures,
-  })
+  });
 
-  const { onPageChange, onPageSizeChange } = useRoutePagination()
+  const { onPageChange, onPageSizeChange } = useRoutePagination();
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {rows.length === 0 ? (
@@ -66,7 +65,7 @@ export function InventoryProductLedgerTable({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -85,7 +84,7 @@ export function InventoryProductLedgerTable({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -105,5 +104,5 @@ export function InventoryProductLedgerTable({
         className="pt-4"
       />
     </div>
-  )
+  );
 }

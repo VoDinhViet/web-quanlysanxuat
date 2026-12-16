@@ -1,9 +1,14 @@
-import { useMemo, useState } from "react"
-import { useQuery } from "@tanstack/react-query"
-import { createColumnHelper, flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-
-import { Button } from "@/components/ui/button"
+import { useQuery } from '@tanstack/react-query';
+import {
+  createColumnHelper,
+  flexRender,
+  useTable,
+} from '@tanstack/react-table';
+import { useMemo, useState } from 'react';
+import type { PageSize } from '@/components/shared/composites/Pagination';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -11,7 +16,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
+} from '@/components/ui/dialog';
 import {
   Table,
   TableBody,
@@ -19,78 +24,76 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { purchaseOrderQueryOptions } from "@/features/purchase-orders/api"
-import type { PageSize } from "@/components/shared/composites/Pagination"
+} from '@/components/ui/table';
+import { purchaseOrderQueryOptions } from '@/features/purchase-orders/api';
+import { appTableFeatures } from '@/lib/table-features';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type PurchaseOrderRemainingLine = {
-  id: string
-  code: string
-  name: string
-  unitName: string
-  orderedQuantity: number
-  receivedQuantity: number
-  remaining: number
-}
+  id: string;
+  code: string;
+  name: string;
+  unitName: string;
+  orderedQuantity: number;
+  receivedQuantity: number;
+  remaining: number;
+};
 
 const col = createColumnHelper<
   typeof appTableFeatures,
   PurchaseOrderRemainingLine
->()
+>();
 
 const columns = col.columns([
-  col.accessor("code", {
-    header: "Mã vật tư",
+  col.accessor('code', {
+    header: 'Mã vật tư',
     meta: {
-      headerClassName: "min-w-28",
-      cellClassName: "font-mono font-medium text-foreground",
+      headerClassName: 'min-w-28',
+      cellClassName: 'font-mono font-medium text-foreground',
     },
   }),
-  col.accessor("name", {
-    header: "Tên vật tư",
+  col.accessor('name', {
+    header: 'Tên vật tư',
     meta: {
-      headerClassName: "min-w-44",
-      cellClassName: "font-medium text-foreground",
+      headerClassName: 'min-w-44',
+      cellClassName: 'font-medium text-foreground',
     },
   }),
-  col.accessor("unitName", {
-    header: "ĐVT",
-    meta: { headerClassName: "w-20", cellClassName: "text-muted-foreground" },
+  col.accessor('unitName', {
+    header: 'ĐVT',
+    meta: { headerClassName: 'w-20', cellClassName: 'text-muted-foreground' },
   }),
-  col.accessor("orderedQuantity", {
-    header: "SL đặt",
+  col.accessor('orderedQuantity', {
+    header: 'SL đặt',
     meta: {
-      headerClassName: "w-24 text-right",
-      cellClassName: "text-right tabular-nums",
-    },
-    cell: ({ getValue }) => quantityFormatter.format(getValue()),
-  }),
-  col.accessor("receivedQuantity", {
-    header: "SL đã nhận",
-    meta: {
-      headerClassName: "w-28 text-right",
-      cellClassName: "text-right text-muted-foreground tabular-nums",
+      headerClassName: 'w-24 text-right',
+      cellClassName: 'text-right tabular-nums',
     },
     cell: ({ getValue }) => quantityFormatter.format(getValue()),
   }),
-  col.accessor("remaining", {
-    header: "Còn lại",
+  col.accessor('receivedQuantity', {
+    header: 'SL đã nhận',
     meta: {
-      headerClassName: "w-24 text-right",
-      cellClassName: "text-right font-medium text-foreground tabular-nums",
+      headerClassName: 'w-28 text-right',
+      cellClassName: 'text-right text-muted-foreground tabular-nums',
     },
     cell: ({ getValue }) => quantityFormatter.format(getValue()),
   }),
-])
+  col.accessor('remaining', {
+    header: 'Còn lại',
+    meta: {
+      headerClassName: 'w-24 text-right',
+      cellClassName: 'text-right font-medium text-foreground tabular-nums',
+    },
+    cell: ({ getValue }) => quantityFormatter.format(getValue()),
+  }),
+]);
 
 type CreateInventoryReceiptPurchaseItemsDialogProps = {
-  purchaseOrderId: string | null
-  onClose: () => void
-}
+  purchaseOrderId: string | null;
+  onClose: () => void;
+};
 
 // Dialog "xem nhanh" khi click một hàng ở bước ① — bảng đầy đủ các dòng CÒN phải nhập của PO đó,
 // để quyết định chọn PO nào mà không phải sang bước ②. Đọc lại đúng `purchaseOrderQueryOptions`
@@ -108,7 +111,7 @@ export function CreateInventoryReceiptPurchaseItemsDialog({
     <Dialog
       open={purchaseOrderId !== null}
       onOpenChange={(open) => {
-        if (!open) onClose()
+        if (!open) onClose();
       }}
     >
       <DialogContent className="max-h-[90vh] w-[95vw] max-w-5xl overflow-y-auto sm:max-w-5xl">
@@ -121,24 +124,24 @@ export function CreateInventoryReceiptPurchaseItemsDialog({
         )}
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 type PurchaseOrderItemsBodyProps = {
-  purchaseOrderId: string
-  onClose: () => void
-}
+  purchaseOrderId: string;
+  onClose: () => void;
+};
 
 function PurchaseOrderItemsBody({
   purchaseOrderId,
   onClose,
 }: PurchaseOrderItemsBodyProps) {
-  const [page, setPage] = useState(1)
-  const [pageSize, setPageSize] = useState<PageSize>(10)
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState<PageSize>(10);
 
   const { data: purchaseOrder, isPending } = useQuery(
-    purchaseOrderQueryOptions(purchaseOrderId)
-  )
+    purchaseOrderQueryOptions(purchaseOrderId),
+  );
 
   const remainingLines: PurchaseOrderRemainingLine[] = useMemo(
     () =>
@@ -153,8 +156,8 @@ function PurchaseOrderItemsBody({
           remaining: Math.max(line.quantity - line.receivedQuantity, 0),
         }))
         .filter((line) => line.remaining > 0),
-    [purchaseOrder?.items]
-  )
+    [purchaseOrder?.items],
+  );
 
   // PO detail trả về mọi dòng trong 1 request nên phân trang cắt ngay trên client — Pagination
   // thuần presentational, bind thẳng setPage (không qua useRoutePagination vì state cục bộ).
@@ -162,14 +165,14 @@ function PurchaseOrderItemsBody({
   // model — cùng cách filteredItems/filteredLines ở các section anh em.
   const pagedLines = useMemo(
     () => remainingLines.slice((page - 1) * pageSize, page * pageSize),
-    [remainingLines, page, pageSize]
-  )
+    [remainingLines, page, pageSize],
+  );
 
   const table = useTable({
     data: pagedLines,
     columns,
     features: appTableFeatures,
-  })
+  });
 
   return (
     <>
@@ -178,7 +181,7 @@ function PurchaseOrderItemsBody({
         <DialogDescription>
           {purchaseOrder
             ? `${purchaseOrder.code} — ${purchaseOrder.supplier.name}`
-            : "Đang tải đơn đặt hàng NCC..."}
+            : 'Đang tải đơn đặt hàng NCC...'}
         </DialogDescription>
       </DialogHeader>
 
@@ -194,7 +197,7 @@ function PurchaseOrderItemsBody({
                   {!header.isPlaceholder &&
                     flexRender(
                       header.column.columnDef.header,
-                      header.getContext()
+                      header.getContext(),
                     )}
                 </TableHead>
               ))}
@@ -207,7 +210,7 @@ function PurchaseOrderItemsBody({
                   <TableEmpty
                     colSpan={columns.length}
                     title={
-                      isPending ? "Đang tải..." : "Không còn vật tư cần nhập"
+                      isPending ? 'Đang tải...' : 'Không còn vật tư cần nhập'
                     }
                   />
                 </TableCell>
@@ -222,7 +225,7 @@ function PurchaseOrderItemsBody({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -239,8 +242,8 @@ function PurchaseOrderItemsBody({
         total={remainingLines.length}
         onPageChange={setPage}
         onPageSizeChange={(nextPageSize) => {
-          setPageSize(nextPageSize)
-          setPage(1)
+          setPageSize(nextPageSize);
+          setPage(1);
         }}
       />
 
@@ -250,5 +253,5 @@ function PurchaseOrderItemsBody({
         </Button>
       </DialogFooter>
     </>
-  )
+  );
 }

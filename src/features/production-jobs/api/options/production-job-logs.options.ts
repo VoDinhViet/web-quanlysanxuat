@@ -1,6 +1,6 @@
-import { queryOptions } from "@tanstack/react-query"
+import { queryOptions } from '@tanstack/react-query';
 
-import { getProductionJobLogs } from "@/features/production-jobs/api/server-functions/get-production-job-logs.api"
+import { getProductionJobLogs } from '@/features/production-jobs/api/server-functions/get-production-job-logs.api';
 
 // The "Lịch sử thay đổi" sub-section's own pagination — kept as local component state rather than
 // a route search param because `page`/`limit` on this route are already owned by the "supplies"
@@ -11,10 +11,10 @@ import { getProductionJobLogs } from "@/features/production-jobs/api/server-func
 export const productionJobLogsQueryOptions = (
   productionJobId: string,
   page: number,
-  limit: number
+  limit: number,
 ) =>
   queryOptions({
-    queryKey: ["production-jobs", "logs", productionJobId, page, limit],
+    queryKey: ['production-jobs', 'logs', productionJobId, page, limit],
     queryFn: () =>
       getProductionJobLogs({ data: { productionJobId, page, limit } }),
-  })
+  });

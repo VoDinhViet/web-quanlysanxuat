@@ -1,6 +1,6 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { CustomerStatus } from "@/lib/types/customer.type"
+import { CustomerStatus } from '@/lib/types/customer.type';
 
 // Mirrors the backend's GetCustomersReqDto (page, limit, q inherited from
 // PageOptionsDto; status/customerGroupId are client-specific filters). The backend
@@ -13,6 +13,6 @@ export const customersSearchSchema = z.object({
   q: z.string().trim().min(1).optional().catch(undefined),
   status: z.enum(CustomerStatus).optional().catch(undefined),
   customerGroupId: z.string().trim().min(1).optional().catch(undefined),
-})
+});
 
-export type CustomersSearchSchema = z.infer<typeof customersSearchSchema>
+export type CustomersSearchSchema = z.infer<typeof customersSearchSchema>;

@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router"
+import type { IconProps } from '@solar-icons/react';
 import {
   AltArrowLeft,
   Bill,
@@ -7,30 +7,29 @@ import {
   DangerTriangle,
   Layers,
   User,
-} from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType, ReactNode } from "react"
-
-import { LinkButton } from "@/components/ui/button"
-import { OqcDetailActions } from "@/features/oqc/components/layouts/OqcDetailActions"
-import { OqcDetailSectionCard } from "@/features/oqc/components/layouts/OqcDetailSectionCard"
-import { OqcFinishedGoodStrip } from "@/features/oqc/components/composites/OqcFinishedGoodStrip"
+} from '@solar-icons/react';
+import { Link } from '@tanstack/react-router';
+import type { ComponentType, ReactNode } from 'react';
+import { DateTimePicker } from '@/components/shared/composites/DateTimePicker';
+import { LinkButton } from '@/components/ui/button';
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
+import { OqcFinishedGoodStrip } from '@/features/oqc/components/composites/OqcFinishedGoodStrip';
+import { OqcDetailActions } from '@/features/oqc/components/layouts/OqcDetailActions';
+import { OqcDetailSectionCard } from '@/features/oqc/components/layouts/OqcDetailSectionCard';
 import {
   OqcResultBadge,
   OqcStatusBadge,
-} from "@/features/oqc/components/primitives/OqcBadges"
-import { DateTimePicker } from "@/components/shared/composites/DateTimePicker"
-import { Field, FieldError, FieldLabel } from "@/components/ui/field"
-import type { OqcDetailFormApi } from "@/features/oqc/components/sections/OqcDetailForm"
-import type { NcrRef } from "@/lib/types/ncr.type"
-import type { OqcDetail } from "@/lib/types/oqc.type"
+} from '@/features/oqc/components/primitives/OqcBadges';
+import type { OqcDetailFormApi } from '@/features/oqc/components/sections/OqcDetailForm';
+import type { NcrRef } from '@/lib/types/ncr.type';
+import type { OqcDetail } from '@/lib/types/oqc.type';
 
 type OqcLotSummaryCardProps = {
-  form: OqcDetailFormApi
-  oqc: OqcDetail
-  disabled?: boolean
-  isPending: boolean
-}
+  form: OqcDetailFormApi;
+  oqc: OqcDetail;
+  disabled?: boolean;
+  isPending: boolean;
+};
 
 // §1 LÔ KIỂM TRA — header mang luôn danh tính phiếu (mã + 2 badge) và hành động (quay lại, xoá,
 // lưu); thân gồm dải thành phẩm (xem OqcFinishedGoodStrip.tsx) + tham chiếu (PO, Job, Công
@@ -77,7 +76,7 @@ export function OqcLotSummaryCard({
         </div>
 
         <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
-          <InfoTile icon={Bill} label="PO" value={oqc.buyerPoNo ?? "—"} />
+          <InfoTile icon={Bill} label="PO" value={oqc.buyerPoNo ?? '—'} />
           <InfoTile
             icon={ClipboardText}
             label="Job (LSX)"
@@ -85,7 +84,7 @@ export function OqcLotSummaryCard({
               <Link
                 to="/manage/production-jobs/$productionJobId"
                 params={{ productionJobId: oqc.productionJob.id }}
-                search={{ tab: "info" }}
+                search={{ tab: 'info' }}
                 className="font-mono text-primary hover:underline"
               >
                 {oqc.productionJob.code}
@@ -100,7 +99,7 @@ export function OqcLotSummaryCard({
           <InfoTile
             icon={User}
             label="Người tạo"
-            value={oqc.creatorBy?.fullName ?? "—"}
+            value={oqc.creatorBy?.fullName ?? '—'}
           />
           {oqc.ncr && (
             <InfoTile
@@ -128,7 +127,8 @@ export function OqcLotSummaryCard({
           <form.Field name="inspectionDate">
             {(field) => {
               const isInvalid =
-                field.state.meta.isTouched && field.state.meta.errors.length > 0
+                field.state.meta.isTouched &&
+                field.state.meta.errors.length > 0;
 
               return (
                 <Field data-invalid={isInvalid}>
@@ -143,13 +143,13 @@ export function OqcLotSummaryCard({
                   />
                   <FieldError errors={field.state.meta.errors} />
                 </Field>
-              )
+              );
             }}
           </form.Field>
         </div>
       </div>
     </OqcDetailSectionCard>
-  )
+  );
 }
 
 function NcrLink({ ncr }: { ncr: NcrRef }) {
@@ -161,14 +161,14 @@ function NcrLink({ ncr }: { ncr: NcrRef }) {
     >
       {ncr.code}
     </Link>
-  )
+  );
 }
 
 type InfoTileProps = {
-  icon: ComponentType<IconProps>
-  label: string
-  value: ReactNode
-}
+  icon: ComponentType<IconProps>;
+  label: string;
+  value: ReactNode;
+};
 
 function InfoTile({ icon: Icon, label, value }: InfoTileProps) {
   return (
@@ -179,10 +179,10 @@ function InfoTile({ icon: Icon, label, value }: InfoTileProps) {
       </dt>
       <dd
         className="line-clamp-2 text-sm font-medium text-foreground"
-        title={typeof value === "string" ? value : undefined}
+        title={typeof value === 'string' ? value : undefined}
       >
         {value}
       </dd>
     </div>
-  )
+  );
 }

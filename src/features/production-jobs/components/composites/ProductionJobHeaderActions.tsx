@@ -1,26 +1,25 @@
-import { Diskette, Refresh } from "@solar-icons/react"
-import { Calendar, ClipboardCheck } from "lucide-react"
-
-import { useServerFn } from "@tanstack/react-start"
-import { Button } from "@/components/ui/button"
+import { Diskette, Refresh } from '@solar-icons/react';
+import { useServerFn } from '@tanstack/react-start';
+import { Calendar, ClipboardCheck } from 'lucide-react';
+import { PdfExportActions } from '@/components/shared/composites/PdfExportActions';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { PlanProductionJobDialog } from "@/features/production-jobs/components/composites/PlanProductionJobDialog"
-import { PdfExportActions } from "@/components/shared/composites/PdfExportActions"
-import { exportProductionJobPdf } from "@/features/production-jobs/api/server-functions/export-production-job-pdf.api"
-import { ReloadProductionJobSnapshotDialog } from "@/features/production-jobs/components/composites/ReloadProductionJobSnapshotDialog"
-import { RequestProductionJobQcDialog } from "@/features/production-jobs/components/composites/RequestProductionJobQcDialog"
-import { StartProductionJobDialog } from "@/features/production-jobs/components/composites/StartProductionJobDialog"
-import { ProductionJobStatus } from "@/lib/types/production-job.type"
-import type { ProductionJobDetail } from "@/lib/types/production-job.type"
+} from '@/components/ui/tooltip';
+import { exportProductionJobPdf } from '@/features/production-jobs/api/server-functions/export-production-job-pdf.api';
+import { PlanProductionJobDialog } from '@/features/production-jobs/components/composites/PlanProductionJobDialog';
+import { ReloadProductionJobSnapshotDialog } from '@/features/production-jobs/components/composites/ReloadProductionJobSnapshotDialog';
+import { RequestProductionJobQcDialog } from '@/features/production-jobs/components/composites/RequestProductionJobQcDialog';
+import { StartProductionJobDialog } from '@/features/production-jobs/components/composites/StartProductionJobDialog';
+import type { ProductionJobDetail } from '@/lib/types/production-job.type';
+import { ProductionJobStatus } from '@/lib/types/production-job.type';
 
 type ProductionJobHeaderActionsProps = {
-  job: ProductionJobDetail
-}
+  job: ProductionJobDetail;
+};
 
 // Actions follow the one-way lifecycle PENDING → IN_PROGRESS → WAITING_QC → WAITING_DELIVERY →
 // COMPLETED. Order: secondary (outline) first, the one primary action of the current status last.
@@ -30,7 +29,7 @@ type ProductionJobHeaderActionsProps = {
 export function ProductionJobHeaderActions({
   job,
 }: ProductionJobHeaderActionsProps) {
-  const exportProductionJobPdfFn = useServerFn(exportProductionJobPdf)
+  const exportProductionJobPdfFn = useServerFn(exportProductionJobPdf);
   return (
     <div className="flex flex-wrap items-center gap-2">
       <PermissionGate permission="production:update">
@@ -52,12 +51,12 @@ export function ProductionJobHeaderActions({
         <RequestOqcButton job={job} />
       </PermissionGate>
     </div>
-  )
+  );
 }
 
 function PlanJobButton({ job }: { job: ProductionJobDetail }) {
   if (job.status !== ProductionJobStatus.IN_PROGRESS) {
-    return null
+    return null;
   }
 
   return (
@@ -70,12 +69,12 @@ function PlanJobButton({ job }: { job: ProductionJobDetail }) {
         </Button>
       }
     />
-  )
+  );
 }
 
 function ReloadSnapshotButton({ job }: { job: ProductionJobDetail }) {
   if (job.status !== ProductionJobStatus.PENDING) {
-    return null
+    return null;
   }
 
   return (
@@ -92,12 +91,12 @@ function ReloadSnapshotButton({ job }: { job: ProductionJobDetail }) {
         </Button>
       }
     />
-  )
+  );
 }
 
 function StartJobButton({ job }: { job: ProductionJobDetail }) {
   if (job.status !== ProductionJobStatus.PENDING) {
-    return null
+    return null;
   }
 
   return (
@@ -110,7 +109,7 @@ function StartJobButton({ job }: { job: ProductionJobDetail }) {
         </Button>
       }
     />
-  )
+  );
 }
 
 // Disabled (not hidden) khi Job chưa/không còn ở trạng thái sản xuất hoặc chưa có SL hoàn thành mới
@@ -120,12 +119,12 @@ function StartJobButton({ job }: { job: ProductionJobDetail }) {
 function RequestOqcButton({ job }: { job: ProductionJobDetail }) {
   const canRequest =
     job.status === ProductionJobStatus.IN_PROGRESS ||
-    job.status === ProductionJobStatus.WAITING_QC
+    job.status === ProductionJobStatus.WAITING_QC;
   const disabledReason = !canRequest
-    ? "Chỉ yêu cầu OQC được khi Job đang sản xuất hoặc đã yêu cầu QC."
+    ? 'Chỉ yêu cầu OQC được khi Job đang sản xuất hoặc đã yêu cầu QC.'
     : job.oqcRequestableQuantity <= 0
-      ? "Chưa có SL hoàn thành mới ở công đoạn cuối để kiểm."
-      : null
+      ? 'Chưa có SL hoàn thành mới ở công đoạn cuối để kiểm.'
+      : null;
 
   const button = (
     <Button
@@ -136,10 +135,10 @@ function RequestOqcButton({ job }: { job: ProductionJobDetail }) {
       <ClipboardCheck className="size-4" />
       Yêu cầu OQC
     </Button>
-  )
+  );
 
   if (disabledReason === null) {
-    return <RequestProductionJobQcDialog job={job} trigger={button} />
+    return <RequestProductionJobQcDialog job={job} trigger={button} />;
   }
 
   return (
@@ -147,5 +146,5 @@ function RequestOqcButton({ job }: { job: ProductionJobDetail }) {
       <TooltipTrigger render={<span className="inline-block">{button}</span>} />
       <TooltipContent>{disabledReason}</TooltipContent>
     </Tooltip>
-  )
+  );
 }

@@ -1,4 +1,4 @@
-import { ClockCircle } from "@solar-icons/react"
+import { ClockCircle } from '@solar-icons/react';
 
 // Job PENDING: BOM/vật tư/công đoạn là snapshot chụp từ sản phẩm lúc tạo Job hoặc lần tải lại gần nhất.
 export function ProductionJobPlanNotice() {
@@ -9,11 +9,11 @@ export function ProductionJobPlanNotice() {
         <p className="min-w-0 text-muted-foreground">
           <span className="font-medium text-foreground">
             Kế hoạch chưa xác nhận.
-          </span>{" "}
+          </span>{' '}
           Dữ liệu lấy từ sản phẩm lúc tạo Job; thay đổi ở sản phẩm không ảnh
           hưởng Job — bấm “Tải lại từ sản phẩm” để cập nhật.
         </p>
       </div>
     </div>
-  )
+  );
 }

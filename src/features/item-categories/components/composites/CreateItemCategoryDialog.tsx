@@ -1,17 +1,17 @@
-import { useState } from "react"
-import type { ReactElement } from "react"
+import type { ReactElement } from 'react';
+import { useState } from 'react';
 
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"
-import { CreateItemCategoryForm } from "@/features/item-categories/components/composites/CreateItemCategoryForm"
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
+import { CreateItemCategoryForm } from '@/features/item-categories/components/composites/CreateItemCategoryForm';
 
 type CreateItemCategoryDialogProps = {
-  trigger: ReactElement
-}
+  trigger: ReactElement;
+};
 
 export function CreateItemCategoryDialog({
   trigger,
 }: CreateItemCategoryDialogProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -24,5 +24,5 @@ export function CreateItemCategoryDialog({
         />
       </DialogContent>
     </Dialog>
-  )
+  );
 }

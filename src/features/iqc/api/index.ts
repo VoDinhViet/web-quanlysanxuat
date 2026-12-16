@@ -3,5 +3,4 @@
 // import rule) — never reach into `api/server-functions/` or
 // `api/options/` directly. `iqcStatsQueryOptions` is this feature's own
 // page-specific read, not exported here.
-export { iqcQueryOptions } from "@/features/iqc/api/options"
-export { iqcsQueryOptions } from "@/features/iqc/api/options"
+export { iqcQueryOptions, iqcsQueryOptions } from '@/features/iqc/api/options';

@@ -1,17 +1,16 @@
-import prettyBytes from "pretty-bytes"
-import { ExternalLink, FileX } from "lucide-react"
-
-import { buttonVariants } from "@/components/ui/button"
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { getDocumentTypeInfo } from "@/lib/document-type"
-import { resolveFileUrl } from "@/lib/file-url"
-import type { ItemFile } from "@/lib/types/item.type"
-import { cn } from "@/lib/utils"
+import { ExternalLink, FileX } from 'lucide-react';
+import prettyBytes from 'pretty-bytes';
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { buttonVariants } from '@/components/ui/button';
+import { getDocumentTypeInfo } from '@/lib/document-type';
+import { resolveFileUrl } from '@/lib/file-url';
+import type { ItemFile } from '@/lib/types/item.type';
+import { cn } from '@/lib/utils';
 
 type ProductDocumentListProps = {
-  productFiles: ItemFile[]
-  className?: string
-}
+  productFiles: ItemFile[];
+  className?: string;
+};
 
 // Read-only view of a product's drawings/documents, shared by the Job detail and the production
 // execution screen. Images zoom in place; every other type (PDF, CAD, Excel) opens in a new tab,
@@ -26,19 +25,19 @@ export function ProductDocumentList({
         <FileX className="size-4 shrink-0" aria-hidden />
         Sản phẩm chưa có bản vẽ / tài liệu đính kèm.
       </div>
-    )
+    );
   }
 
   return (
-    <ul className={cn("grid grid-cols-1 gap-2 md:grid-cols-2", className)}>
+    <ul className={cn('grid grid-cols-1 gap-2 md:grid-cols-2', className)}>
       {productFiles.map(({ id, file }) => {
         const documentType = getDocumentTypeInfo(
           file.mimetype,
-          file.originalName
-        )
-        const DocumentIcon = documentType.icon
-        const fileUrl = resolveFileUrl(file.url)
-        const isImage = file.mimetype.startsWith("image/")
+          file.originalName,
+        );
+        const DocumentIcon = documentType.icon;
+        const fileUrl = resolveFileUrl(file.url);
+        const isImage = file.mimetype.startsWith('image/');
 
         return (
           <li
@@ -79,17 +78,17 @@ export function ProductDocumentList({
               rel="noopener noreferrer"
               aria-label={`Mở ${file.originalName} trong tab mới`}
               className={cn(
-                buttonVariants({ variant: "outline", size: "sm" }),
+                buttonVariants({ variant: 'outline', size: 'sm' }),
                 // Shop-floor phones: keep the tap target at 40px below `sm`.
-                "h-10 shrink-0 gap-1 text-xs sm:h-8"
+                'h-10 shrink-0 gap-1 text-xs sm:h-8',
               )}
             >
               <ExternalLink className="size-3.5" aria-hidden />
               Mở
             </a>
           </li>
-        )
+        );
       })}
     </ul>
-  )
+  );
 }

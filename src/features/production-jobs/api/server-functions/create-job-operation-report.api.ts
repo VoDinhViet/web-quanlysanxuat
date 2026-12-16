@@ -1,40 +1,40 @@
-import { createServerFn } from "@tanstack/react-start"
-import axios from "axios"
-import { z } from "zod"
+import { createServerFn } from '@tanstack/react-start';
+import axios from 'axios';
+import { z } from 'zod';
 
-import { fileFieldSchema, resolveApiFileIds } from "@/lib/file-field.schema"
-import { http, logHttpError } from "@/lib/http"
-import type { ApiErrorResponse } from "@/lib/http"
+import { fileFieldSchema, resolveApiFileIds } from '@/lib/file-field.schema';
+import type { ApiErrorResponse } from '@/lib/http';
+import { http, logHttpError } from '@/lib/http';
 
-const GENERIC_ERROR_MESSAGE = "Đã có lỗi xảy ra. Vui lòng thử lại."
+const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveCreateJobOperationReportErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE
+    return GENERIC_ERROR_MESSAGE;
   }
 
   switch (error.response?.data.errorCode) {
-    case "production_job.error.not_found":
-      return "Không tìm thấy Job."
-    case "production_job.error.invalid_status_transition":
-      return "Chỉ có thể báo cáo khi Job đang sản xuất."
-    case "production_job_operation.error.not_found":
-      return "Không tìm thấy công đoạn."
-    case "production_job_operation.error.outsource_not_editable":
-      return "Công đoạn gia công ngoài tự cập nhật khi nhận hàng (OS-IN), không nhập tay."
-    case "production_job_operation.error.assembly_not_ready":
-      return "Chưa thể báo cáo công đoạn Lắp ráp vì vẫn còn chi tiết khác trong Job chưa hoàn thành."
-    case "production_job_operation.error.quantity_required":
-      return "Vui lòng nhập SL đạt hoặc SL không đạt lớn hơn 0."
-    case "production_job_operation.error.completed_quantity_exceeds_planned":
-    case "production_job_operation.error.completed_plus_rejected_exceeds_planned":
-      return "SL hoàn thành không được vượt quá SL kế hoạch."
+    case 'production_job.error.not_found':
+      return 'Không tìm thấy Job.';
+    case 'production_job.error.invalid_status_transition':
+      return 'Chỉ có thể báo cáo khi Job đang sản xuất.';
+    case 'production_job_operation.error.not_found':
+      return 'Không tìm thấy công đoạn.';
+    case 'production_job_operation.error.outsource_not_editable':
+      return 'Công đoạn gia công ngoài tự cập nhật khi nhận hàng (OS-IN), không nhập tay.';
+    case 'production_job_operation.error.assembly_not_ready':
+      return 'Chưa thể báo cáo công đoạn Lắp ráp vì vẫn còn chi tiết khác trong Job chưa hoàn thành.';
+    case 'production_job_operation.error.quantity_required':
+      return 'Vui lòng nhập SL đạt hoặc SL không đạt lớn hơn 0.';
+    case 'production_job_operation.error.completed_quantity_exceeds_planned':
+    case 'production_job_operation.error.completed_plus_rejected_exceeds_planned':
+      return 'SL hoàn thành không được vượt quá SL kế hoạch.';
     default:
       return (
-        (error.response?.data.message !== "Error" &&
+        (error.response?.data.message !== 'Error' &&
           error.response?.data.message) ||
         GENERIC_ERROR_MESSAGE
-      )
+      );
   }
 }
 
@@ -53,7 +53,7 @@ const createJobOperationReportParamsSchema = z
   .transform(({ images, ...rest }) => ({
     ...rest,
     imageFileIds: resolveApiFileIds(images),
-  }))
+  }));
 
 // Nhập báo cáo hoàn thành công đoạn — POST /production-execution/operations/:jobOperationId/reports
 // — đường ghi DUY NHẤT vào `production_job_operations` từ FE (đường ghi đè cũ `PATCH
@@ -63,18 +63,18 @@ const createJobOperationReportParamsSchema = z
 // entity `production_job_operations`) dù lịch sử được viết cho production-execution — dialog gọi
 // nó (`src/components/shared/composites/JobOperationReportDialog.tsx`) giờ dùng chung bởi cả 2
 // màn.
-export const createJobOperationReport = createServerFn({ method: "POST" })
+export const createJobOperationReport = createServerFn({ method: 'POST' })
   .validator(createJobOperationReportParamsSchema)
   .handler(async ({ data }): Promise<void> => {
     try {
-      const { jobOperationId, ...body } = data
+      const { jobOperationId, ...body } = data;
       await http.post(
         `/api/production-execution/operations/${jobOperationId}/reports`,
-        body
-      )
+        body,
+      );
     } catch (error) {
-      logHttpError(error, "createJobOperationReport")
+      logHttpError(error, 'createJobOperationReport');
 
-      throw new Error(resolveCreateJobOperationReportErrorMessage(error))
+      throw new Error(resolveCreateJobOperationReportErrorMessage(error));
     }
-  })
+  });

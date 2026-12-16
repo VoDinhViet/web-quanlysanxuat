@@ -1,8 +1,8 @@
-import { flexRender, useTable } from "@tanstack/react-table"
-import { ShieldAlert } from "lucide-react"
+import { flexRender, useTable } from '@tanstack/react-table';
+import { ShieldAlert } from 'lucide-react';
 
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
   Table,
   TableBody,
@@ -10,22 +10,22 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { ncrColumns } from "@/features/ncrs/components/composites/NcrsTableColumns"
-import { useRoutePagination } from "@/hooks/use-route-pagination"
-import { appTableFeatures } from "@/lib/table-features"
-import { cn } from "@/lib/utils"
-import type { Ncr, NcrSummary } from "@/lib/types/ncr.type"
-import type { Pagination as PaginationMeta } from "@/lib/types/pagination.type"
+} from '@/components/ui/table';
+import { ncrColumns } from '@/features/ncrs/components/composites/NcrsTableColumns';
+import { useRoutePagination } from '@/hooks/use-route-pagination';
+import { appTableFeatures } from '@/lib/table-features';
+import type { Ncr, NcrSummary } from '@/lib/types/ncr.type';
+import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
+import { cn } from '@/lib/utils';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type NcrsTableProps = {
-  ncrs: Ncr[]
-  pagination: PaginationMeta
-  summary: NcrSummary | undefined
-  isPending: boolean
-}
+  ncrs: Ncr[];
+  pagination: PaginationMeta;
+  summary: NcrSummary | undefined;
+  isPending: boolean;
+};
 
 export function NcrsTable({
   ncrs,
@@ -37,15 +37,15 @@ export function NcrsTable({
     data: ncrs,
     columns: ncrColumns,
     features: appTableFeatures,
-  })
+  });
 
-  const { onPageChange, onPageSizeChange } = useRoutePagination()
+  const { onPageChange, onPageSizeChange } = useRoutePagination();
 
   return (
     <div
       className={cn(
-        "min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5",
-        isPending && "pointer-events-none opacity-50"
+        'min-w-0 flex-1 px-4 pb-4 transition-opacity lg:px-5',
+        isPending && 'pointer-events-none opacity-50',
       )}
     >
       {ncrs.length === 0 ? (
@@ -67,7 +67,7 @@ export function NcrsTable({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -86,7 +86,7 @@ export function NcrsTable({
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
-                        cell.getContext()
+                        cell.getContext(),
                       )}
                     </TableCell>
                   ))}
@@ -100,11 +100,11 @@ export function NcrsTable({
       {/* Totals cover every NCR matching the filters, not only the current page. */}
       {summary && summary.count > 0 && (
         <p className="pt-3 text-right text-xs text-muted-foreground">
-          Tổng:{" "}
+          Tổng:{' '}
           <span className="font-semibold text-foreground">
             {quantityFormatter.format(summary.count)}
-          </span>{" "}
-          phiếu · SL lỗi:{" "}
+          </span>{' '}
+          phiếu · SL lỗi:{' '}
           <span className="font-semibold text-foreground">
             {quantityFormatter.format(summary.totalNgQty)}
           </span>
@@ -120,5 +120,5 @@ export function NcrsTable({
         className="pt-4"
       />
     </div>
-  )
+  );
 }

@@ -1,48 +1,48 @@
-import { useMemo, useState } from "react"
-import { useNavigate } from "@tanstack/react-router"
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { AltArrowLeft, AltArrowRight, Diskette } from "@solar-icons/react"
-import { Loader2 } from "lucide-react"
-import { toast } from "sonner"
-import type { Key } from "react-aria-components"
+import { AltArrowLeft, AltArrowRight, Diskette } from '@solar-icons/react';
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
+import { Loader2 } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import type { Key } from 'react-aria-components';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent } from "@/components/ui/tabs"
-import { CreateQuotationItemsPickerSection } from "@/features/purchase-quotations/components/sections/CreateQuotationItemsPickerSection"
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { updatePurchaseQuotation } from '@/features/purchase-quotations/api/server-functions/update-purchase-quotation.api';
+import { CreateQuotationItemsPickerSection } from '@/features/purchase-quotations/components/sections/CreateQuotationItemsPickerSection';
+import type { CreateQuotationWizardStep } from '@/features/purchase-quotations/components/sections/CreateQuotationStepsTabs';
 import {
   CreateQuotationStepsTabs,
   createQuotationStepItems,
-} from "@/features/purchase-quotations/components/sections/CreateQuotationStepsTabs"
-import { CreateQuotationSuppliersSection } from "@/features/purchase-quotations/components/sections/CreateQuotationSuppliersSection"
-import { updatePurchaseQuotation } from "@/features/purchase-quotations/api/server-functions/update-purchase-quotation.api"
+} from '@/features/purchase-quotations/components/sections/CreateQuotationStepsTabs';
+import { CreateQuotationSuppliersSection } from '@/features/purchase-quotations/components/sections/CreateQuotationSuppliersSection';
+import type { CreateQuotationFormSchema } from '@/features/purchase-quotations/schemas/create-purchase-quotation.schema';
 import {
   createQuotationFormSchema,
   mapQuotationDetailToFormValues,
-} from "@/features/purchase-quotations/schemas/create-purchase-quotation.schema"
-import { useAppForm } from "@/hooks/use-app-form"
-import { useAutoFocusFirstField } from "@/hooks/use-autofocus-first-field"
-import { getStepNav } from "@/lib/wizard-steps"
-import type { CreateQuotationWizardStep } from "@/features/purchase-quotations/components/sections/CreateQuotationStepsTabs"
-import type { CreateQuotationFormSchema } from "@/features/purchase-quotations/schemas/create-purchase-quotation.schema"
-import type { PurchaseQuotationDetail } from "@/lib/types/purchase-quotation.type"
+} from '@/features/purchase-quotations/schemas/create-purchase-quotation.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import { useAutoFocusFirstField } from '@/hooks/use-autofocus-first-field';
+import type { PurchaseQuotationDetail } from '@/lib/types/purchase-quotation.type';
+import { getStepNav } from '@/lib/wizard-steps';
 
 type UpdateQuotationFormProps = {
-  purchaseQuotation: PurchaseQuotationDetail
-}
+  purchaseQuotation: PurchaseQuotationDetail;
+};
 
 export function UpdateQuotationForm({
   purchaseQuotation,
 }: UpdateQuotationFormProps) {
-  const navigate = useNavigate()
-  const queryClient = useQueryClient()
-  const updateQuotationFn = useServerFn(updatePurchaseQuotation)
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const updateQuotationFn = useServerFn(updatePurchaseQuotation);
 
   const defaultValues = useMemo(
     () => mapQuotationDetailToFormValues(purchaseQuotation),
-    [purchaseQuotation]
-  )
+    [purchaseQuotation],
+  );
 
   const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: CreateQuotationFormSchema) =>
@@ -56,21 +56,21 @@ export function UpdateQuotationForm({
     onSuccess: async () => {
       await Promise.all([
         queryClient.invalidateQueries({
-          queryKey: ["purchase-quotations"],
+          queryKey: ['purchase-quotations'],
         }),
-        queryClient.invalidateQueries({ queryKey: ["purchase-ledger"] }),
+        queryClient.invalidateQueries({ queryKey: ['purchase-ledger'] }),
         queryClient.invalidateQueries({
-          queryKey: ["purchase-quotations", purchaseQuotation.id],
+          queryKey: ['purchase-quotations', purchaseQuotation.id],
         }),
-      ])
-      toast.success("Đã cập nhật RFQ")
+      ]);
+      toast.success('Đã cập nhật RFQ');
       await navigate({
-        to: "/manage/purchase-quotations/$purchaseQuotationId",
+        to: '/manage/purchase-quotations/$purchaseQuotationId',
         params: { purchaseQuotationId: purchaseQuotation.id },
-      })
+      });
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues,
@@ -80,44 +80,44 @@ export function UpdateQuotationForm({
     },
     onSubmit: ({ value }) => update(value).catch(() => undefined),
     onSubmitInvalid: () =>
-      toast.error("Vui lòng kiểm tra lại thông tin đã nhập trước khi lưu RFQ."),
-  })
+      toast.error('Vui lòng kiểm tra lại thông tin đã nhập trước khi lưu RFQ.'),
+  });
 
   // Start directly on suppliers step since items are already picked
-  const [step, setStep] = useState<CreateQuotationWizardStep>("suppliers")
+  const [step, setStep] = useState<CreateQuotationWizardStep>('suppliers');
 
   function handleStepChange(key: Key) {
     const nextStep = createQuotationStepItems.find(
-      (item) => item.value === String(key)
-    )
+      (item) => item.value === String(key),
+    );
 
     if (nextStep) {
-      setStep(nextStep.value)
+      setStep(nextStep.value);
     }
   }
 
   const { prevStep, prevLabel, nextStep, nextLabel } = getStepNav(
     createQuotationStepItems,
-    step
-  )
+    step,
+  );
 
-  const formRef = useAutoFocusFirstField<HTMLFormElement>()
+  const formRef = useAutoFocusFirstField<HTMLFormElement>();
 
   const handleCancel = () => {
     void navigate({
-      to: "/manage/purchase-quotations/$purchaseQuotationId",
+      to: '/manage/purchase-quotations/$purchaseQuotationId',
       params: { purchaseQuotationId: purchaseQuotation.id },
-    })
-  }
+    });
+  };
 
   return (
     <form
       ref={formRef}
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="space-y-6"
@@ -214,5 +214,5 @@ export function UpdateQuotationForm({
         </div>
       </div>
     </form>
-  )
+  );
 }

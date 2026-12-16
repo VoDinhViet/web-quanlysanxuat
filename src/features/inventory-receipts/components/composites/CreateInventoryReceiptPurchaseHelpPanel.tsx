@@ -1,48 +1,48 @@
-import { useState } from "react"
-import { CheckCircle, ChevronDown, Info } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { CheckCircle, ChevronDown, Info } from 'lucide-react';
+import { useState } from 'react';
+import { cn } from '@/lib/utils';
 
 type HelpStep = {
-  title: string
-  tips: string[]
-}
+  title: string;
+  tips: string[];
+};
 
 const helpSteps: HelpStep[] = [
   {
-    title: "1. Chọn PO cần nhập",
+    title: '1. Chọn PO cần nhập',
     tips: [
-      "Chỉ hiện các PO chưa nhập kho.",
-      "Có thể tìm theo mã PO hoặc tên/mã vật tư cần nhập.",
-      "Có thể chọn nhiều PO của cùng một nhà cung cấp cho một phiếu nhập.",
+      'Chỉ hiện các PO chưa nhập kho.',
+      'Có thể tìm theo mã PO hoặc tên/mã vật tư cần nhập.',
+      'Có thể chọn nhiều PO của cùng một nhà cung cấp cho một phiếu nhập.',
     ],
   },
   {
-    title: "2. Xem trước nội dung đơn đặt hàng NCC",
-    tips: ["Xem chi tiết vật tư và số lượng đặt của PO đã chọn."],
+    title: '2. Xem trước nội dung đơn đặt hàng NCC',
+    tips: ['Xem chi tiết vật tư và số lượng đặt của PO đã chọn.'],
   },
   {
-    title: "3. Nhập số lượng & xác nhận",
+    title: '3. Nhập số lượng & xác nhận',
     tips: [
-      "Nhập số lượng nhận cho từng vật tư, có thể bỏ bớt vật tư nếu không nhận.",
-      "Tích chọn “Yêu cầu QC (IQC)” nếu cần kiểm tra chất lượng đầu vào.",
-      "Lưu nháp: dữ liệu được lưu, có thể chỉnh sửa sau.",
-      "Xác nhận: tạo phiếu và chuyển sang Chờ nhập kho hoặc Chờ IQC, tuỳ lựa chọn QC.",
+      'Nhập số lượng nhận cho từng vật tư, có thể bỏ bớt vật tư nếu không nhận.',
+      'Tích chọn “Yêu cầu QC (IQC)” nếu cần kiểm tra chất lượng đầu vào.',
+      'Lưu nháp: dữ liệu được lưu, có thể chỉnh sửa sau.',
+      'Xác nhận: tạo phiếu và chuyển sang Chờ nhập kho hoặc Chờ IQC, tuỳ lựa chọn QC.',
     ],
   },
-]
+];
 
 const processingLogic = [
-  "Các PO trong một phiếu phải cùng nhà cung cấp.",
-  "Số lượng nhận lần này không được lớn hơn số lượng đặt.",
-  "Không chọn yêu cầu QC → trạng thái sau khi xác nhận là Chờ nhập kho.",
-  "Chọn yêu cầu QC → trạng thái sau khi xác nhận là Chờ IQC và tự động tạo phiếu IQC.",
-  "Có thể bỏ bớt vật tư khỏi danh sách nhận lần này.",
-  "Thông tin phiếu (nguồn nhập, PO/lý do, loại tài sản, kho nhận) được điền tự động từ PO.",
-]
+  'Các PO trong một phiếu phải cùng nhà cung cấp.',
+  'Số lượng nhận lần này không được lớn hơn số lượng đặt.',
+  'Không chọn yêu cầu QC → trạng thái sau khi xác nhận là Chờ nhập kho.',
+  'Chọn yêu cầu QC → trạng thái sau khi xác nhận là Chờ IQC và tự động tạo phiếu IQC.',
+  'Có thể bỏ bớt vật tư khỏi danh sách nhận lần này.',
+  'Thông tin phiếu (nguồn nhập, PO/lý do, loại tài sản, kho nhận) được điền tự động từ PO.',
+];
 
 // Panel hướng dẫn & quy tắc nghiệp vụ tinh gọn đặt ở dưới cùng của form tạo phiếu nhập từ PO.
 export function CreateInventoryReceiptPurchaseHelpPanel() {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <div className="rounded-lg border border-border/60 bg-card">
@@ -55,13 +55,13 @@ export function CreateInventoryReceiptPurchaseHelpPanel() {
           <Info className="size-3.5 text-primary" />
           <span>Hướng dẫn & Quy tắc nghiệp vụ nhập kho từ PO</span>
           <span className="font-normal text-muted-foreground">
-            ({isOpen ? "Bấm để thu gọn" : "Bấm để xem"})
+            ({isOpen ? 'Bấm để thu gọn' : 'Bấm để xem'})
           </span>
         </div>
         <ChevronDown
           className={cn(
-            "size-4 shrink-0 text-muted-foreground transition-transform duration-200",
-            isOpen && "rotate-180"
+            'size-4 shrink-0 text-muted-foreground transition-transform duration-200',
+            isOpen && 'rotate-180',
           )}
         />
       </button>
@@ -106,5 +106,5 @@ export function CreateInventoryReceiptPurchaseHelpPanel() {
         </div>
       )}
     </div>
-  )
+  );
 }

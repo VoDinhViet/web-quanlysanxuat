@@ -1,43 +1,43 @@
-import { createColumnHelper } from "@tanstack/react-table"
-import type { appTableFeatures } from "@/lib/table-features"
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { Gallery } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
-import { Copy, Eye, Trash2 } from "lucide-react"
+import { Gallery } from '@solar-icons/react';
+import { createColumnHelper } from '@tanstack/react-table';
+import { format, parseISO } from 'date-fns';
+import { Copy, Eye, Trash2 } from 'lucide-react';
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 
-import { Button, LinkButton } from "@/components/ui/button"
+import { Button, LinkButton } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { CopyProductDialog } from "@/features/products/components/composites/CopyProductDialog"
-import { DeleteProductDialog } from "@/features/products/components/composites/DeleteProductDialog"
-import { ProductStatusBadge } from "@/features/products/components/primitives/ProductBadges"
-import { vnZone } from "@/lib/time"
-import type { Item } from "@/lib/types/item.type"
+} from '@/components/ui/tooltip';
+import { CopyProductDialog } from '@/features/products/components/composites/CopyProductDialog';
+import { DeleteProductDialog } from '@/features/products/components/composites/DeleteProductDialog';
+import { ProductStatusBadge } from '@/features/products/components/primitives/ProductBadges';
+import type { appTableFeatures } from '@/lib/table-features';
+import { vnZone } from '@/lib/time';
+import type { Item } from '@/lib/types/item.type';
 
-const productColumnHelper = createColumnHelper<typeof appTableFeatures, Item>()
+const productColumnHelper = createColumnHelper<typeof appTableFeatures, Item>();
 
 export const productColumns = productColumnHelper.columns([
   productColumnHelper.display({
-    id: "index",
-    header: "#",
+    id: 'index',
+    header: '#',
     cell: ({ row }) => row.index + 1,
     meta: {
-      headerClassName: "w-12 text-center",
-      cellClassName: "text-center text-muted-foreground",
+      headerClassName: 'w-12 text-center',
+      cellClassName: 'text-center text-muted-foreground',
     },
   }),
   // Combined identity cell — thumbnail + name over code reads far faster than
   // three separate image / code / name columns.
   productColumnHelper.display({
-    id: "product",
-    header: "Sản phẩm",
-    meta: { headerClassName: "min-w-64" },
+    id: 'product',
+    header: 'Sản phẩm',
+    meta: { headerClassName: 'min-w-64' },
     cell: ({ row }) => {
-      const product = row.original
+      const product = row.original;
 
       return (
         <div className="flex min-w-0 items-center gap-3 py-1">
@@ -57,63 +57,63 @@ export const productColumns = productColumnHelper.columns([
             </p>
           </div>
         </div>
-      )
+      );
     },
   }),
-  productColumnHelper.accessor("revision", {
-    header: "Rev",
+  productColumnHelper.accessor('revision', {
+    header: 'Rev',
     meta: {
-      headerClassName: "min-w-16 text-center",
-      cellClassName: "text-center font-mono",
+      headerClassName: 'min-w-16 text-center',
+      cellClassName: 'text-center font-mono',
     },
   }),
-  productColumnHelper.accessor((row) => row.customer?.name ?? "—", {
-    id: "customer",
-    header: "Khách hàng",
-    meta: { headerClassName: "min-w-32" },
+  productColumnHelper.accessor((row) => row.customer?.name ?? '—', {
+    id: 'customer',
+    header: 'Khách hàng',
+    meta: { headerClassName: 'min-w-32' },
     cell: ({ getValue }) => (
       <span className="text-muted-foreground">{getValue()}</span>
     ),
   }),
   productColumnHelper.accessor((row) => row.unit.name, {
-    id: "unit",
-    header: "ĐVT",
+    id: 'unit',
+    header: 'ĐVT',
     meta: {
-      headerClassName: "min-w-20 text-center",
-      cellClassName: "text-center",
+      headerClassName: 'min-w-20 text-center',
+      cellClassName: 'text-center',
     },
   }),
-  productColumnHelper.accessor("status", {
-    header: "Trạng thái",
+  productColumnHelper.accessor('status', {
+    header: 'Trạng thái',
     meta: {
-      headerClassName: "min-w-28 text-center",
-      cellClassName: "text-center",
+      headerClassName: 'min-w-28 text-center',
+      cellClassName: 'text-center',
     },
     cell: ({ getValue }) => <ProductStatusBadge status={getValue()} />,
   }),
-  productColumnHelper.accessor((row) => row.creator?.fullName ?? "—", {
-    id: "creator",
-    header: "Người tạo",
-    meta: { headerClassName: "min-w-28" },
+  productColumnHelper.accessor((row) => row.creator?.fullName ?? '—', {
+    id: 'creator',
+    header: 'Người tạo',
+    meta: { headerClassName: 'min-w-28' },
     cell: ({ getValue }) => (
       <span className="text-muted-foreground">{getValue()}</span>
     ),
   }),
-  productColumnHelper.accessor("createdAt", {
-    header: "Ngày tạo",
+  productColumnHelper.accessor('createdAt', {
+    header: 'Ngày tạo',
     cell: ({ getValue }) =>
-      format(parseISO(getValue(), { in: vnZone }), "dd/MM/yyyy"),
-    meta: { headerClassName: "min-w-28" },
+      format(parseISO(getValue(), { in: vnZone }), 'dd/MM/yyyy'),
+    meta: { headerClassName: 'min-w-28' },
   }),
   productColumnHelper.display({
-    id: "actions",
-    header: "Thao tác",
+    id: 'actions',
+    header: 'Thao tác',
     meta: {
-      headerClassName: "min-w-36 text-center",
-      cellClassName: "font-normal",
+      headerClassName: 'min-w-36 text-center',
+      cellClassName: 'font-normal',
     },
     cell: ({ row }) => {
-      const product = row.original
+      const product = row.original;
 
       return (
         <div className="flex items-center justify-center gap-1.5">
@@ -125,7 +125,7 @@ export const productColumns = productColumnHelper.columns([
                 <LinkButton
                   to="/manage/products/$productId"
                   params={{ productId: product.id }}
-                  search={{ tab: "info" }}
+                  search={{ tab: 'info' }}
                   variant="outline"
                   size="icon-sm"
                   aria-label="Xem chi tiết"
@@ -184,7 +184,7 @@ export const productColumns = productColumnHelper.columns([
             </Tooltip>
           </PermissionGate>
         </div>
-      )
+      );
     },
   }),
-])
+]);

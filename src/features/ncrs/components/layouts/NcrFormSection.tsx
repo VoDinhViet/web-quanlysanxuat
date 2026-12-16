@@ -1,17 +1,16 @@
-import type { IconProps } from "@solar-icons/react"
-import type { ComponentType, ReactNode } from "react"
-
-import { NcrIconTile } from "@/features/ncrs/components/primitives/NcrIconTile"
-import type { NcrTone } from "@/features/ncrs/components/primitives/NcrIconTile"
+import type { IconProps } from '@solar-icons/react';
+import type { ComponentType, ReactNode } from 'react';
+import type { NcrTone } from '@/features/ncrs/components/primitives/NcrIconTile';
+import { NcrIconTile } from '@/features/ncrs/components/primitives/NcrIconTile';
 
 type NcrFormSectionProps = {
-  icon: ComponentType<IconProps>
-  tone: NcrTone
-  title: string
-  description: string
-  aside?: ReactNode
-  children: ReactNode
-}
+  icon: ComponentType<IconProps>;
+  tone: NcrTone;
+  title: string;
+  description: string;
+  aside?: ReactNode;
+  children: ReactNode;
+};
 
 // One titled block inside a section card's form — consecutive blocks are split by a hairline.
 export function NcrFormSection({
@@ -34,5 +33,5 @@ export function NcrFormSection({
       </div>
       {children}
     </section>
-  )
+  );
 }

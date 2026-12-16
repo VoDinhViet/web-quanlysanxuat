@@ -1,19 +1,18 @@
-import { Eye, Trash2 } from "lucide-react"
-
-import { Button, LinkButton } from "@/components/ui/button"
+import { Eye, Trash2 } from 'lucide-react';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { DeleteOqcDialog } from "@/features/oqc/components/composites/DeleteOqcDialog"
-import { OqcStatus } from "@/lib/types/oqc.type"
-import type { Oqc } from "@/lib/types/oqc.type"
+} from '@/components/ui/tooltip';
+import { DeleteOqcDialog } from '@/features/oqc/components/composites/DeleteOqcDialog';
+import type { Oqc } from '@/lib/types/oqc.type';
+import { OqcStatus } from '@/lib/types/oqc.type';
 
 type OqcActionsCellProps = {
-  oqc: Pick<Oqc, "id" | "code" | "status">
-}
+  oqc: Pick<Oqc, 'id' | 'code' | 'status'>;
+};
 
 // "Xoá" chỉ hiện khi còn NOT_INSPECTED (E178 chặn mọi trạng thái khác) — xoá thẳng từ danh sách,
 // không bắt phải vào chi tiết mới xoá được. Dùng chung DeleteOqcDialog với OqcDetailActions.tsx.
@@ -64,5 +63,5 @@ export function OqcActionsCell({ oqc }: OqcActionsCellProps) {
         </PermissionGate>
       )}
     </div>
-  )
+  );
 }

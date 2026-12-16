@@ -1,25 +1,25 @@
-import { useField } from "@tanstack/react-form"
-import { format, parseISO } from "date-fns"
+import { useField } from '@tanstack/react-form';
+import { format, parseISO } from 'date-fns';
 
-import { InventoryReceiptStatusBadge } from "@/features/inventory-receipts/components/primitives/InventoryReceiptBadges"
-import { createInventoryReceiptOtherFormDefaultValues } from "@/features/inventory-receipts/schemas/create-inventory-receipt-other.schema"
-import { withForm } from "@/hooks/use-app-form"
-import { vnZone } from "@/lib/time"
+import { InventoryReceiptStatusBadge } from '@/features/inventory-receipts/components/primitives/InventoryReceiptBadges';
+import { createInventoryReceiptOtherFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-other.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { vnZone } from '@/lib/time';
 import {
   InventoryReceiptStatus,
   inventoryReceiptStatusDescriptions,
-} from "@/lib/types/inventory-receipt.type"
+} from '@/lib/types/inventory-receipt.type';
 
 const previewStatuses = [
   InventoryReceiptStatus.DRAFT,
   InventoryReceiptStatus.PENDING_RECEIPT,
   InventoryReceiptStatus.PENDING_IQC,
-] as const
+] as const;
 
 type PreviewFieldProps = {
-  label: string
-  value: string
-}
+  label: string;
+  value: string;
+};
 
 function PreviewField({ label, value }: PreviewFieldProps) {
   return (
@@ -27,7 +27,7 @@ function PreviewField({ label, value }: PreviewFieldProps) {
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }
 
 // Phần dưới của bước ③ — xem lại thông tin phiếu sẽ tạo trước khi Lưu nháp/Xác nhận.
@@ -35,10 +35,10 @@ export const CreateInventoryReceiptOtherConfirmSection = withForm({
   defaultValues: createInventoryReceiptOtherFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form }) {
-    const receiptDate = useField({ form, name: "receiptDate" }).state.value
-    const reason = useField({ form, name: "reason" }).state.value
-    const note = useField({ form, name: "note" }).state.value
-    const requiresIqc = useField({ form, name: "requiresIqc" }).state.value
+    const receiptDate = useField({ form, name: 'receiptDate' }).state.value;
+    const reason = useField({ form, name: 'reason' }).state.value;
+    const note = useField({ form, name: 'note' }).state.value;
+    const requiresIqc = useField({ form, name: 'requiresIqc' }).state.value;
 
     return (
       <div className="border-t border-border px-4 py-5 sm:px-5">
@@ -57,16 +57,16 @@ export const CreateInventoryReceiptOtherConfirmSection = withForm({
             label="Ngày nhập"
             value={
               receiptDate
-                ? format(parseISO(receiptDate, { in: vnZone }), "dd/MM/yyyy")
-                : "—"
+                ? format(parseISO(receiptDate, { in: vnZone }), 'dd/MM/yyyy')
+                : '—'
             }
           />
-          <PreviewField label="PO / Lý do" value={reason || "—"} />
+          <PreviewField label="PO / Lý do" value={reason || '—'} />
           <PreviewField
             label="Yêu cầu QC (IQC)"
-            value={requiresIqc ? "Có" : "Không"}
+            value={requiresIqc ? 'Có' : 'Không'}
           />
-          <PreviewField label="Ghi chú" value={note || "Không có"} />
+          <PreviewField label="Ghi chú" value={note || 'Không có'} />
         </div>
 
         <div className="mt-4 rounded-md bg-muted/30 p-4">
@@ -89,14 +89,14 @@ export const CreateInventoryReceiptOtherConfirmSection = withForm({
         </div>
 
         <p className="mt-3 text-xs text-muted-foreground">
-          Phiếu sẽ ở trạng thái{" "}
+          Phiếu sẽ ở trạng thái{' '}
           <strong className="font-medium text-foreground">
-            {requiresIqc ? "Chờ IQC" : "Chờ nhập kho"}
-          </strong>{" "}
+            {requiresIqc ? 'Chờ IQC' : 'Chờ nhập kho'}
+          </strong>{' '}
           nếu bạn bấm Xác nhận — đổi lựa chọn "Yêu cầu QC" ở bước ① nếu muốn
           khác.
         </p>
       </div>
-    )
+    );
   },
-})
+});

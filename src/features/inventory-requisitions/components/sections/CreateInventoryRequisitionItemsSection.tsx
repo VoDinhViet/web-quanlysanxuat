@@ -1,8 +1,8 @@
-import { useMemo } from "react"
-import { useField } from "@tanstack/react-form"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-
+import { useField } from '@tanstack/react-form';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { useMemo } from 'react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -10,17 +10,16 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Button } from "@/components/ui/button"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { buildCreateInventoryRequisitionItemColumns } from "@/features/inventory-requisitions/components/composites/CreateInventoryRequisitionItemsColumns"
+} from '@/components/ui/table';
+import { buildCreateInventoryRequisitionItemColumns } from '@/features/inventory-requisitions/components/composites/CreateInventoryRequisitionItemsColumns';
 import {
   createInventoryRequisitionFormDefaultValues,
   resolveDefaultRequisitionQuantity,
-} from "@/features/inventory-requisitions/schemas/create-inventory-requisition.schema"
-import { withForm } from "@/hooks/use-app-form"
+} from '@/features/inventory-requisitions/schemas/create-inventory-requisition.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // Bảng nhập SL lãnh + ghi chú cho các dòng đã chọn ở bước ②, cùng khuôn
 // CreateInventoryReceiptPurchaseItemsSection.tsx. useField, không phải form.Field's render-prop —
@@ -29,25 +28,25 @@ export const CreateInventoryRequisitionItemsSection = withForm({
   defaultValues: createInventoryRequisitionFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    const itemsField = useField({ form, name: "items" })
-    const items = itemsField.state.value
+    const itemsField = useField({ form, name: 'items' });
+    const items = itemsField.state.value;
 
     const columns = useMemo(
       () =>
         buildCreateInventoryRequisitionItemColumns({ itemsField, disabled }),
-      [itemsField, disabled]
-    )
+      [itemsField, disabled],
+    );
 
     const table = useTable({
       data: items,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     const totalQuantity = items.reduce(
       (sum, item) => sum + (item.quantity ?? 0),
-      0
-    )
+      0,
+    );
 
     const handleFillAllIssuable = () => {
       itemsField.setValue(
@@ -55,9 +54,9 @@ export const CreateInventoryRequisitionItemsSection = withForm({
           ...item,
           quantity:
             resolveDefaultRequisitionQuantity(item.line) ?? item.quantity,
-        }))
-      )
-    }
+        })),
+      );
+    };
 
     return (
       <div className="border-t border-border px-4 py-5 sm:px-5">
@@ -73,7 +72,7 @@ export const CreateInventoryRequisitionItemsSection = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -103,7 +102,7 @@ export const CreateInventoryRequisitionItemsSection = withForm({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
@@ -131,13 +130,13 @@ export const CreateInventoryRequisitionItemsSection = withForm({
             )}
           </div>
           <span>
-            Tổng SL lãnh:{" "}
+            Tổng SL lãnh:{' '}
             <span className="font-medium text-foreground tabular-nums">
               {quantityFormatter.format(totalQuantity)}
             </span>
           </span>
         </div>
       </div>
-    )
+    );
   },
-})
+});

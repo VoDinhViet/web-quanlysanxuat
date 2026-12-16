@@ -1,11 +1,15 @@
-import { useState } from "react"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { createColumnHelper, flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { Plus } from "lucide-react"
-import type { ReactElement } from "react"
-
-import { Button } from "@/components/ui/button"
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import {
+  createColumnHelper,
+  flexRender,
+  useTable,
+} from '@tanstack/react-table';
+import { Plus } from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -14,12 +18,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+} from '@/components/ui/dialog';
 import {
   Table,
   TableBody,
@@ -27,22 +26,26 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { unfulfilledOrderItemsQueryOptions } from "@/features/outbound-orders/api/options"
-import type { UnfulfilledOrderItem } from "@/lib/types/outbound-order.type"
+} from '@/components/ui/table';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
+import { unfulfilledOrderItemsQueryOptions } from '@/features/outbound-orders/api/options';
+import { appTableFeatures } from '@/lib/table-features';
+import type { UnfulfilledOrderItem } from '@/lib/types/outbound-order.type';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
-const col = createColumnHelper<typeof appTableFeatures, UnfulfilledOrderItem>()
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
+const col = createColumnHelper<typeof appTableFeatures, UnfulfilledOrderItem>();
 
 type OutboundOrderAddItemsDialogProps = {
-  customerId: string
-  outboundOrderId: string
-  trigger: ReactElement
-  alreadyPickedOrderItemIds: Set<string>
-  onAdd: (row: UnfulfilledOrderItem) => void
-}
+  customerId: string;
+  outboundOrderId: string;
+  trigger: ReactElement;
+  alreadyPickedOrderItemIds: Set<string>;
+  onAdd: (row: UnfulfilledOrderItem) => void;
+};
 
 // Popup "Thêm từ PO/Job" (BUG-090) — mở lại từ trang Sửa, khác bước ① wizard Tạo
 // (CreateOutboundOrderPickerSection.tsx) ở 2 điểm: đã biết sẵn `customerId` (lọc thẳng ở BE, không
@@ -57,9 +60,9 @@ export function OutboundOrderAddItemsDialog({
   alreadyPickedOrderItemIds,
   onAdd,
 }: OutboundOrderAddItemsDialogProps) {
-  const [open, setOpen] = useState(false)
-  const [page, setPage] = useState(1)
-  const limit = 10
+  const [open, setOpen] = useState(false);
+  const [page, setPage] = useState(1);
+  const limit = 10;
 
   const query = useQuery({
     ...unfulfilledOrderItemsQueryOptions({
@@ -70,35 +73,35 @@ export function OutboundOrderAddItemsDialog({
     }),
     placeholderData: keepPreviousData,
     enabled: open,
-  })
+  });
 
-  const rows = query.data?.data ?? []
-  const pagination = query.data?.pagination
+  const rows = query.data?.data ?? [];
+  const pagination = query.data?.pagination;
 
   const columns = col.columns([
     col.accessor((row) => row.order.buyerPoNo, {
-      id: "orderCode",
-      header: "PO",
-      meta: { headerClassName: "min-w-24" },
+      id: 'orderCode',
+      header: 'PO',
+      meta: { headerClassName: 'min-w-24' },
       cell: ({ getValue }) => (
         <span className="font-mono text-xs text-primary">
-          {getValue() ?? "—"}
+          {getValue() ?? '—'}
         </span>
       ),
     }),
     col.display({
-      id: "job",
-      header: "Job",
+      id: 'job',
+      header: 'Job',
       meta: {
-        headerClassName: "min-w-24",
-        cellClassName: "font-mono text-xs text-muted-foreground",
+        headerClassName: 'min-w-24',
+        cellClassName: 'font-mono text-xs text-muted-foreground',
       },
-      cell: ({ row }) => row.original.job?.code ?? "—",
+      cell: ({ row }) => row.original.job?.code ?? '—',
     }),
     col.display({
-      id: "item",
-      header: "Chi tiết",
-      meta: { headerClassName: "min-w-40" },
+      id: 'item',
+      header: 'Chi tiết',
+      meta: { headerClassName: 'min-w-40' },
       cell: ({ row }) => (
         <div>
           <p className="text-xs font-medium text-foreground">
@@ -110,51 +113,51 @@ export function OutboundOrderAddItemsDialog({
         </div>
       ),
     }),
-    col.accessor("orderedQuantity", {
-      header: "SL đặt",
+    col.accessor('orderedQuantity', {
+      header: 'SL đặt',
       meta: {
-        headerClassName: "w-20 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'w-20 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
-    col.accessor("issuedQuantity", {
-      header: "Đã giao",
+    col.accessor('issuedQuantity', {
+      header: 'Đã giao',
       meta: {
-        headerClassName: "w-20 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'w-20 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ getValue }) => quantityFormatter.format(getValue()),
     }),
     col.display({
-      id: "remainingQuantity",
-      header: "Còn lại",
+      id: 'remainingQuantity',
+      header: 'Còn lại',
       meta: {
-        headerClassName: "w-20 text-right",
-        cellClassName: "text-right tabular-nums",
+        headerClassName: 'w-20 text-right',
+        cellClassName: 'text-right tabular-nums',
       },
       cell: ({ row }) => {
         const remaining = Math.max(
           0,
-          row.original.orderedQuantity - row.original.issuedQuantity
-        )
+          row.original.orderedQuantity - row.original.issuedQuantity,
+        );
         if (remaining <= 0) {
           return (
             <span className="text-xs font-medium text-muted-foreground">
               Đã đủ
             </span>
-          )
+          );
         }
         return (
           <span className="font-medium text-foreground">
             {quantityFormatter.format(remaining)}
           </span>
-        )
+        );
       },
     }),
-    col.accessor("availableQuantity", {
-      header: "Có thể giao",
-      meta: { headerClassName: "w-24 text-right", cellClassName: "text-right" },
+    col.accessor('availableQuantity', {
+      header: 'Có thể giao',
+      meta: { headerClassName: 'w-24 text-right', cellClassName: 'text-right' },
       cell: ({ getValue }) => (
         <span className="font-medium text-emerald-600 tabular-nums">
           {quantityFormatter.format(getValue())}
@@ -162,24 +165,26 @@ export function OutboundOrderAddItemsDialog({
       ),
     }),
     col.display({
-      id: "action",
-      header: "",
+      id: 'action',
+      header: '',
       meta: {
-        headerClassName: "w-20 text-center",
-        cellClassName: "text-center",
+        headerClassName: 'w-20 text-center',
+        cellClassName: 'text-center',
       },
       cell: ({ row }) => {
         const remaining = Math.max(
           0,
-          row.original.orderedQuantity - row.original.issuedQuantity
-        )
-        const isFullyDelivered = remaining <= 0
-        const isPicked = alreadyPickedOrderItemIds.has(row.original.orderItemId)
+          row.original.orderedQuantity - row.original.issuedQuantity,
+        );
+        const isFullyDelivered = remaining <= 0;
+        const isPicked = alreadyPickedOrderItemIds.has(
+          row.original.orderItemId,
+        );
         const label = isFullyDelivered
-          ? "Đã giao đủ định mức PO"
+          ? 'Đã giao đủ định mức PO'
           : isPicked
-            ? "Đã có trong phiếu"
-            : "Thêm dòng này"
+            ? 'Đã có trong phiếu'
+            : 'Thêm dòng này';
         return (
           <Tooltip>
             <TooltipTrigger
@@ -198,16 +203,16 @@ export function OutboundOrderAddItemsDialog({
             />
             <TooltipContent>{label}</TooltipContent>
           </Tooltip>
-        )
+        );
       },
     }),
-  ])
+  ]);
 
   const table = useTable({
     data: rows,
     columns,
     features: appTableFeatures,
-  })
+  });
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -232,7 +237,7 @@ export function OutboundOrderAddItemsDialog({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -246,8 +251,8 @@ export function OutboundOrderAddItemsDialog({
                       colSpan={columns.length}
                       title={
                         query.isPending
-                          ? "Đang tải..."
-                          : "Không tìm thấy dòng nào"
+                          ? 'Đang tải...'
+                          : 'Không tìm thấy dòng nào'
                       }
                     />
                   </TableCell>
@@ -262,7 +267,7 @@ export function OutboundOrderAddItemsDialog({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
@@ -289,5 +294,5 @@ export function OutboundOrderAddItemsDialog({
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  )
+  );
 }

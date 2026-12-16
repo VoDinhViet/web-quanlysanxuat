@@ -1,41 +1,40 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useQuery } from "@tanstack/react-query"
-import { sumBy } from "lodash-es"
-import { useDebounceCallback } from "usehooks-ts"
-import { RotateCw, Search } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useQuery } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { sumBy } from 'lodash-es';
+import { RotateCw, Search } from 'lucide-react';
+import { useState } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
+import { CustomerCombobox } from '@/components/shared/composites/CustomerCombobox';
+import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Label } from "@/components/ui/label"
-import { CustomerCombobox } from "@/components/shared/composites/CustomerCombobox"
-import { DateRangePicker } from "@/components/shared/composites/DateRangePicker"
-import { productionExecutionOperationsQueryOptions } from "@/features/production-execution/api/options"
-import { ALL_OPERATIONS } from "@/features/production-execution/schemas/production-execution-search.schema"
-import { productionOperationProgressStatusLabels } from "@/lib/types/production-job.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
-import type { ProductionOperationProgressStatus } from "@/lib/types/production-job.type"
+} from '@/components/ui/select';
+import { productionExecutionOperationsQueryOptions } from '@/features/production-execution/api/options';
+import { ALL_OPERATIONS } from '@/features/production-execution/schemas/production-execution-search.schema';
+import type { ProductionOperationProgressStatus } from '@/lib/types/production-job.type';
+import { productionOperationProgressStatusLabels } from '@/lib/types/production-job.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
 const statusFilterOptions = [
-  { value: "all", label: "Tất cả" },
+  { value: 'all', label: 'Tất cả' },
   ...buildOptionsFromLabels(productionOperationProgressStatusLabels),
-]
+];
 
 // Cùng khuôn ProductionJobsTableFilter.tsx — reset chỉ xoá filter, giữ nguyên `operationId` (thẻ
 // công đoạn đang chọn ở OperationPicker không phải một filter tuỳ chọn, đổi nó là đổi màn).
 export function ProductionExecutionJobsTableFilter() {
   const search = useSearch({
-    from: "/(authed)/manage_/production-execution/",
-  })
-  const navigate = useNavigate({ from: "/manage/production-execution/" })
-  const [q, setQ] = useState(search.q ?? "")
+    from: '/(authed)/manage_/production-execution/',
+  });
+  const navigate = useNavigate({ from: '/manage/production-execution/' });
+  const [q, setQ] = useState(search.q ?? '');
 
   // Cùng query key với thẻ công đoạn nên React Query dùng chung cache, không gọi API thêm.
   const { data: operations = [] } = useQuery(
@@ -45,18 +44,18 @@ export function ProductionExecutionJobsTableFilter() {
       dueDateFrom: search.dueDateFrom,
       dueDateTo: search.dueDateTo,
       operationSort: search.operationSort,
-    })
-  )
+    }),
+  );
   const waitingPartCount =
     search.operationId === ALL_OPERATIONS
-      ? sumBy(operations, "waitingPartCount")
+      ? sumBy(operations, 'waitingPartCount')
       : (operations.find(
-          (operation) => operation.operationId === search.operationId
-        )?.waitingPartCount ?? 0)
-  const isReadyFilterOn = search.ready === true
+          (operation) => operation.operationId === search.operationId,
+        )?.waitingPartCount ?? 0);
+  const isReadyFilterOn = search.ready === true;
 
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
+    const trimmed = term.trim();
     void navigate({
       search: (prev) => ({
         ...prev,
@@ -64,18 +63,18 @@ export function ProductionExecutionJobsTableFilter() {
         page: 1,
       }),
       replace: true,
-    })
-  }, 300)
+    });
+  }, 300);
 
   const handleCustomerChange = (value: string | undefined) => {
     void navigate({
       search: (prev) => ({ ...prev, customerId: value, page: 1 }),
-    })
-  }
+    });
+  };
 
   const handleDateRangeChange = (
     dueDateFrom: string | undefined,
-    dueDateTo: string | undefined
+    dueDateTo: string | undefined,
   ) => {
     void navigate({
       search: (prev) => ({
@@ -84,14 +83,18 @@ export function ProductionExecutionJobsTableFilter() {
         dueDateTo,
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const handleStatusChange = (value: string) => {
     const operationStatus =
-      value === "all" ? undefined : (value as ProductionOperationProgressStatus)
-    void navigate({ search: (prev) => ({ ...prev, operationStatus, page: 1 }) })
-  }
+      value === 'all'
+        ? undefined
+        : (value as ProductionOperationProgressStatus);
+    void navigate({
+      search: (prev) => ({ ...prev, operationStatus, page: 1 }),
+    });
+  };
 
   const handleReadyToggle = () => {
     void navigate({
@@ -100,12 +103,12 @@ export function ProductionExecutionJobsTableFilter() {
         ready: isReadyFilterOn ? undefined : true,
         page: 1,
       }),
-    })
-  }
+    });
+  };
 
   const resetFilters = () => {
-    handleSearch.cancel()
-    setQ("")
+    handleSearch.cancel();
+    setQ('');
     void navigate({
       search: (prev) => {
         const {
@@ -116,11 +119,11 @@ export function ProductionExecutionJobsTableFilter() {
           dueDateTo: _dueDateTo,
           ready: _ready,
           ...rest
-        } = prev
-        return { ...rest, page: 1 }
+        } = prev;
+        return { ...rest, page: 1 };
       },
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
@@ -140,8 +143,8 @@ export function ProductionExecutionJobsTableFilter() {
                 placeholder="Tìm theo PO, Job, Sản phẩm..."
                 value={q}
                 onChange={(event) => {
-                  setQ(event.target.value)
-                  handleSearch(event.target.value)
+                  setQ(event.target.value);
+                  handleSearch(event.target.value);
                 }}
               />
               <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -185,7 +188,7 @@ export function ProductionExecutionJobsTableFilter() {
             </Label>
             <Select
               items={statusFilterOptions}
-              value={search.operationStatus ?? "all"}
+              value={search.operationStatus ?? 'all'}
               onValueChange={(value) =>
                 value !== null && handleStatusChange(value)
               }
@@ -211,7 +214,7 @@ export function ProductionExecutionJobsTableFilter() {
           {(waitingPartCount > 0 || isReadyFilterOn) && (
             <Button
               type="button"
-              variant={isReadyFilterOn ? "default" : "outline"}
+              variant={isReadyFilterOn ? 'default' : 'outline'}
               aria-pressed={isReadyFilterOn}
               className="text-xs"
               onClick={handleReadyToggle}
@@ -231,5 +234,5 @@ export function ProductionExecutionJobsTableFilter() {
         </div>
       </div>
     </div>
-  )
+  );
 }

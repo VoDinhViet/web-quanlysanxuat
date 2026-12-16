@@ -1,46 +1,45 @@
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { useQuery } from "@tanstack/react-query"
-import { CircleAlert, Inbox } from "lucide-react"
-import { Layers, Settings, Sort } from "@solar-icons/react"
-import type { ComponentType } from "react"
-
-import { LinkButton } from "@/components/ui/button"
-import { RadioGroup } from "@/components/ui/radio-group"
+import { Layers, Settings, Sort } from '@solar-icons/react';
+import { useQuery } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { CircleAlert, Inbox } from 'lucide-react';
+import type { ComponentType } from 'react';
+import { Surface } from '@/components/shared/layouts/Surface';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { LinkButton } from '@/components/ui/button';
+import { RadioGroup } from '@/components/ui/radio-group';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { Skeleton } from "@/components/ui/skeleton"
-import { Surface } from "@/components/shared/layouts/Surface"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
+} from '@/components/ui/select';
+import { Skeleton } from '@/components/ui/skeleton';
+import { productionExecutionOperationsQueryOptions } from '@/features/production-execution/api/options';
 import {
   AllOperationsCard,
   OperationCard,
-} from "@/features/production-execution/components/composites/ProductionExecutionOperationCard"
-import { ALL_OPERATIONS } from "@/features/production-execution/schemas/production-execution-search.schema"
-import type { OperationSort } from "@/features/production-execution/schemas/production-execution-search.schema"
-import { productionExecutionOperationsQueryOptions } from "@/features/production-execution/api/options"
+} from '@/features/production-execution/components/composites/ProductionExecutionOperationCard';
+import type { OperationSort } from '@/features/production-execution/schemas/production-execution-search.schema';
+import { ALL_OPERATIONS } from '@/features/production-execution/schemas/production-execution-search.schema';
 
 const operationSortOptions: { value: OperationSort; label: string }[] = [
-  { value: "default", label: "Thứ tự mặc định" },
-  { value: "name", label: "Tên A → Z" },
-  { value: "remainingJobCount", label: "Nhiều job nhất" },
-]
+  { value: 'default', label: 'Thứ tự mặc định' },
+  { value: 'name', label: 'Tên A → Z' },
+  { value: 'remainingJobCount', label: 'Nhiều job nhất' },
+];
 
-const skeletonKeys = Array.from({ length: 12 }, (_, index) => index)
+const skeletonKeys = Array.from({ length: 12 }, (_, index) => index);
 
 // "CHỌN CÔNG ĐOẠN" — lưới thẻ radio. Cùng query key với ProductionExecutionPage.tsx (dùng để
 // tự chọn công đoạn đầu tiên) — React Query dùng chung cache, không gọi API 2 lần.
 export function ProductionExecutionOperationPicker() {
   const search = useSearch({
-    from: "/(authed)/manage_/production-execution/",
-  })
-  const navigate = useNavigate({ from: "/manage/production-execution/" })
+    from: '/(authed)/manage_/production-execution/',
+  });
+  const navigate = useNavigate({ from: '/manage/production-execution/' });
 
-  const operationSort: OperationSort = search.operationSort ?? "default"
+  const operationSort: OperationSort = search.operationSort ?? 'default';
 
   const {
     data: operations = [],
@@ -53,23 +52,23 @@ export function ProductionExecutionOperationPicker() {
       dueDateFrom: search.dueDateFrom,
       dueDateTo: search.dueDateTo,
       operationSort: search.operationSort,
-    })
-  )
+    }),
+  );
 
   const handleChange = (operationId: string) => {
     void navigate({
       search: (prev) => ({ ...prev, operationId, page: 1 }),
-    })
-  }
+    });
+  };
 
   const handleOperationSortChange = (value: OperationSort) => {
     void navigate({
       search: (prev) => ({
         ...prev,
-        operationSort: value === "default" ? undefined : value,
+        operationSort: value === 'default' ? undefined : value,
       }),
-    })
-  }
+    });
+  };
 
   return (
     <Surface>
@@ -143,7 +142,7 @@ export function ProductionExecutionOperationPicker() {
         ) : (
           <RadioGroup
             aria-label="Chọn công đoạn sản xuất"
-            value={search.operationId ?? ""}
+            value={search.operationId ?? ''}
             onValueChange={handleChange}
             className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
           >
@@ -163,13 +162,13 @@ export function ProductionExecutionOperationPicker() {
         )}
       </div>
     </Surface>
-  )
+  );
 }
 
 type PickerMessageProps = {
-  icon: ComponentType<{ className?: string }>
-  message: string
-}
+  icon: ComponentType<{ className?: string }>;
+  message: string;
+};
 
 function PickerMessage({ icon: Icon, message }: PickerMessageProps) {
   return (
@@ -177,5 +176,5 @@ function PickerMessage({ icon: Icon, message }: PickerMessageProps) {
       <Icon className="size-4" />
       {message}
     </div>
-  )
+  );
 }

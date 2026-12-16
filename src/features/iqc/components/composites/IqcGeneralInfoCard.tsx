@@ -1,28 +1,27 @@
+import type { IconProps } from '@solar-icons/react';
 import {
   Buildings2,
   Calendar,
   Document,
   InfoCircle,
   User,
-} from "@solar-icons/react"
-import type { IconProps } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
-import type { ComponentType, ReactNode } from "react"
-
-import { IqcDetailSectionCard } from "@/features/iqc/components/layouts/IqcDetailSectionCard"
-import { IqcSupplyStrip } from "@/features/iqc/components/composites/IqcSupplyStrip"
-import { IqcPoOrReasonCell } from "@/features/iqc/components/primitives/IqcTableCells"
-import { DateTimePicker } from "@/components/shared/composites/DateTimePicker"
-import { Field, FieldError, FieldLabel } from "@/components/ui/field"
-import type { IqcDetailFormApi } from "@/features/iqc/hooks/use-iqc-detail-form"
-import { vnZone } from "@/lib/time"
-import type { IqcDetail } from "@/lib/types/iqc.type"
+} from '@solar-icons/react';
+import { format, parseISO } from 'date-fns';
+import type { ComponentType, ReactNode } from 'react';
+import { DateTimePicker } from '@/components/shared/composites/DateTimePicker';
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
+import { IqcSupplyStrip } from '@/features/iqc/components/composites/IqcSupplyStrip';
+import { IqcDetailSectionCard } from '@/features/iqc/components/layouts/IqcDetailSectionCard';
+import { IqcPoOrReasonCell } from '@/features/iqc/components/primitives/IqcTableCells';
+import type { IqcDetailFormApi } from '@/features/iqc/hooks/use-iqc-detail-form';
+import { vnZone } from '@/lib/time';
+import type { IqcDetail } from '@/lib/types/iqc.type';
 
 type IqcGeneralInfoCardProps = {
-  form: IqcDetailFormApi
-  iqc: IqcDetail
-  disabled?: boolean
-}
+  form: IqcDetailFormApi;
+  iqc: IqcDetail;
+  disabled?: boolean;
+};
 
 // THÔNG TIN CHUNG — dải vật tư (xem IqcSupplyStrip.tsx) + tham chiếu (NCC, PO/lý do, người
 // tạo, ngày tạo, gộp từ IqcDetailReferenceCard cũ đã xoá) + field user sửa được ở card này: Ngày
@@ -51,8 +50,8 @@ export function IqcGeneralInfoCard({
           <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
             <InfoTile
               icon={Buildings2}
-              label={iqc.customer ? "Khách hàng" : "Nhà cung cấp"}
-              value={iqc.supplier?.name ?? iqc.customer?.name ?? "—"}
+              label={iqc.customer ? 'Khách hàng' : 'Nhà cung cấp'}
+              value={iqc.supplier?.name ?? iqc.customer?.name ?? '—'}
             />
             <InfoTile
               icon={Document}
@@ -67,14 +66,14 @@ export function IqcGeneralInfoCard({
             <InfoTile
               icon={User}
               label="Người tạo"
-              value={iqc.creatorBy?.fullName ?? "—"}
+              value={iqc.creatorBy?.fullName ?? '—'}
             />
             <InfoTile
               icon={Calendar}
               label="Ngày tạo"
               value={format(
                 parseISO(iqc.createdAt, { in: vnZone }),
-                "dd/MM/yyyy HH:mm"
+                'dd/MM/yyyy HH:mm',
               )}
             />
           </dl>
@@ -84,7 +83,8 @@ export function IqcGeneralInfoCard({
           <form.Field name="inspectionDate">
             {(field) => {
               const isInvalid =
-                field.state.meta.isTouched && field.state.meta.errors.length > 0
+                field.state.meta.isTouched &&
+                field.state.meta.errors.length > 0;
 
               return (
                 <Field data-invalid={isInvalid}>
@@ -99,20 +99,20 @@ export function IqcGeneralInfoCard({
                   />
                   <FieldError errors={field.state.meta.errors} />
                 </Field>
-              )
+              );
             }}
           </form.Field>
         </div>
       </div>
     </IqcDetailSectionCard>
-  )
+  );
 }
 
 type InfoTileProps = {
-  icon: ComponentType<IconProps>
-  label: string
-  value: ReactNode
-}
+  icon: ComponentType<IconProps>;
+  label: string;
+  value: ReactNode;
+};
 
 function InfoTile({ icon: Icon, label, value }: InfoTileProps) {
   return (
@@ -123,5 +123,5 @@ function InfoTile({ icon: Icon, label, value }: InfoTileProps) {
       </dt>
       <dd className="truncate text-sm font-medium text-foreground">{value}</dd>
     </div>
-  )
+  );
 }

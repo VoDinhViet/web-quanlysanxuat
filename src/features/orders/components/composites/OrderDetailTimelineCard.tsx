@@ -1,12 +1,12 @@
-import { Route } from "@solar-icons/react"
+import { Route } from '@solar-icons/react';
 
-import { TimelineCard } from "@/components/shared/composites/TimelineCard"
-import { buildOrderTimeline } from "@/features/orders/constants/order-timeline"
-import type { OrderDetail } from "@/lib/types/order.type"
+import { TimelineCard } from '@/components/shared/composites/TimelineCard';
+import { buildOrderTimeline } from '@/features/orders/constants/order-timeline';
+import type { OrderDetail } from '@/lib/types/order.type';
 
 type OrderDetailTimelineCardProps = {
-  order: OrderDetail
-}
+  order: OrderDetail;
+};
 
 // The one deliberate visual anchor of the page — every other section stays
 // quiet. Every node and timestamp comes straight from the order's real
@@ -24,5 +24,5 @@ export function OrderDetailTimelineCard({
       noteToneClassName="text-primary"
       className="h-fit"
     />
-  )
+  );
 }

@@ -1,12 +1,12 @@
-import type { ReactNode } from "react"
+import type { ReactNode } from 'react';
 
-import { cn } from "@/lib/utils"
+import { cn } from '@/lib/utils';
 
 type SurfaceProps = {
-  className?: string
-  contentClassName?: string
-  children: ReactNode
-}
+  className?: string;
+  contentClassName?: string;
+  children: ReactNode;
+};
 
 // Flat bg-card/shadow-card shell shared by every list page's filter+table region — no
 // ring, matching the idiom already used by forms, OrderDetailSectionCard and
@@ -21,13 +21,13 @@ export function Surface({
   return (
     <section
       className={cn(
-        "overflow-hidden rounded-lg bg-card shadow-card",
-        className
+        'overflow-hidden rounded-lg bg-card shadow-card',
+        className,
       )}
     >
-      <div className={cn("flex min-w-0 flex-col", contentClassName)}>
+      <div className={cn('flex min-w-0 flex-col', contentClassName)}>
         {children}
       </div>
     </section>
-  )
+  );
 }

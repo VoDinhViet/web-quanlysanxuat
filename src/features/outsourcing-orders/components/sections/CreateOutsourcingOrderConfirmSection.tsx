@@ -1,10 +1,10 @@
-import { useField, useSelector } from "@tanstack/react-form"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
-import { format, parseISO } from "date-fns"
-import { FileText } from "lucide-react"
+import { useField, useSelector } from '@tanstack/react-form';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { format, parseISO } from 'date-fns';
+import { FileText } from 'lucide-react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
-import { Badge } from "@/components/ui/badge"
+import { Badge } from '@/components/ui/badge';
 import {
   Table,
   TableBody,
@@ -13,25 +13,25 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { useGetSupplierOptions } from "@/features/suppliers/api"
-import { createOutsourcingOrderConfirmColumns } from "@/features/outsourcing-orders/components/composites/CreateOutsourcingOrderConfirmColumns"
-import { sumOutsourcingOrderItemTotals } from "@/features/outsourcing-orders/constants/outsourcing-order-item-totals"
-import { createOutsourcingOrderFormDefaultValues } from "@/features/outsourcing-orders/schemas/create-outsourcing-order.schema"
-import { withForm } from "@/hooks/use-app-form"
-import { vnZone } from "@/lib/time"
+} from '@/components/ui/table';
+import { createOutsourcingOrderConfirmColumns } from '@/features/outsourcing-orders/components/composites/CreateOutsourcingOrderConfirmColumns';
+import { sumOutsourcingOrderItemTotals } from '@/features/outsourcing-orders/constants/outsourcing-order-item-totals';
+import { createOutsourcingOrderFormDefaultValues } from '@/features/outsourcing-orders/schemas/create-outsourcing-order.schema';
+import { useGetSupplierOptions } from '@/features/suppliers/api';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
+import { vnZone } from '@/lib/time';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
-const decimalFormatter = new Intl.NumberFormat("vi-VN", {
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
+const decimalFormatter = new Intl.NumberFormat('vi-VN', {
   maximumFractionDigits: 2,
-})
+});
 
 type PreviewFieldProps = {
-  label: string
-  value: string
-  className?: string
-}
+  label: string;
+  value: string;
+  className?: string;
+};
 
 function PreviewField({ label, value, className }: PreviewFieldProps) {
   return (
@@ -39,7 +39,7 @@ function PreviewField({ label, value, className }: PreviewFieldProps) {
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="text-sm font-medium text-foreground">{value}</p>
     </div>
-  )
+  );
 }
 
 // Bước ③ — xem lại toàn bộ phiếu trước khi tạo, trình bày như một chứng từ hoàn chỉnh (header
@@ -55,7 +55,7 @@ export const CreateOutsourcingOrderConfirmSection = withForm({
   defaultValues: createOutsourcingOrderFormDefaultValues,
   props: {},
   render: function Render({ form }) {
-    const supplier = useGetSupplierOptions()
+    const supplier = useGetSupplierOptions();
 
     // Cả 5 field chỉ dùng để hiển thị lại trên lưới thông tin phiếu bên dưới — gộp 1 lệnh
     // `useSelector` thay vì 5 lần `useField` riêng, cùng khuyến nghị "several field values at
@@ -64,25 +64,27 @@ export const CreateOutsourcingOrderConfirmSection = withForm({
     // `typeof form.state` ngay tại param thay vì để trống.
     const { supplierId, sendDate, expectedReturnDate, note } = useSelector(
       form.store,
-      (state) => state.values
-    )
+      (state) => state.values,
+    );
     // `items` tách riêng (useField), vì nó còn cấp data cho useReactTable ngay dưới đây — xem lý
     // do ở CreateOutsourcingOrderPickerSection.tsx.
-    const items = useField({ form, name: "items" }).state.value
+    const items = useField({ form, name: 'items' }).state.value;
 
-    const selectedSupplier = supplier.suppliers.find((s) => s.id === supplierId)
+    const selectedSupplier = supplier.suppliers.find(
+      (s) => s.id === supplierId,
+    );
     const operationNames = Array.from(
-      new Set(items.map((item) => item.operation.name))
-    ).join(", ")
+      new Set(items.map((item) => item.operation.name)),
+    ).join(', ');
     const { totalQuantity, totalWeight, totalArea } =
-      sumOutsourcingOrderItemTotals(items)
-    const today = format(new Date(), "dd/MM/yyyy HH:mm", { in: vnZone })
+      sumOutsourcingOrderItemTotals(items);
+    const today = format(new Date(), 'dd/MM/yyyy HH:mm', { in: vnZone });
 
     const table = useTable({
       data: items,
       columns: createOutsourcingOrderConfirmColumns,
       features: appTableFeatures,
-    })
+    });
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -119,15 +121,15 @@ export const CreateOutsourcingOrderConfirmSection = withForm({
               value={
                 selectedSupplier
                   ? `${selectedSupplier.name} (${selectedSupplier.code})`
-                  : "—"
+                  : '—'
               }
             />
             <PreviewField
               label="Ngày gửi đi"
               value={
                 sendDate
-                  ? format(parseISO(sendDate, { in: vnZone }), "dd/MM/yyyy")
-                  : "—"
+                  ? format(parseISO(sendDate, { in: vnZone }), 'dd/MM/yyyy')
+                  : '—'
               }
             />
             <PreviewField
@@ -136,36 +138,36 @@ export const CreateOutsourcingOrderConfirmSection = withForm({
                 expectedReturnDate
                   ? format(
                       parseISO(expectedReturnDate, { in: vnZone }),
-                      "dd/MM/yyyy"
+                      'dd/MM/yyyy',
                     )
-                  : "—"
+                  : '—'
               }
             />
             <PreviewField
               label="Công đoạn gia công"
-              value={operationNames || "—"}
+              value={operationNames || '—'}
               className="sm:col-span-2 lg:col-span-4"
             />
             <PreviewField
               label="Ghi chú phiếu"
-              value={note || "—"}
+              value={note || '—'}
               className="sm:col-span-2 lg:col-span-4"
             />
           </div>
 
           <div className="grid grid-cols-2 divide-x divide-border/50 border-y border-border/50 bg-muted/20 sm:grid-cols-4">
             {[
-              { label: "Số dòng", value: String(items.length) },
+              { label: 'Số dòng', value: String(items.length) },
               {
-                label: "Tổng SL gửi",
+                label: 'Tổng SL gửi',
                 value: quantityFormatter.format(totalQuantity),
               },
               {
-                label: "Tổng trọng lượng",
+                label: 'Tổng trọng lượng',
                 value: `${decimalFormatter.format(totalWeight)} kg`,
               },
               {
-                label: "Tổng diện tích",
+                label: 'Tổng diện tích',
                 value: `${decimalFormatter.format(totalArea)} m²`,
               },
             ].map((stat) => (
@@ -193,7 +195,7 @@ export const CreateOutsourcingOrderConfirmSection = withForm({
                       {!header.isPlaceholder &&
                         flexRender(
                           header.column.columnDef.header,
-                          header.getContext()
+                          header.getContext(),
                         )}
                     </TableHead>
                   ))}
@@ -221,7 +223,7 @@ export const CreateOutsourcingOrderConfirmSection = withForm({
                         >
                           {flexRender(
                             cell.column.columnDef.cell,
-                            cell.getContext()
+                            cell.getContext(),
                           )}
                         </TableCell>
                       ))}
@@ -252,7 +254,7 @@ export const CreateOutsourcingOrderConfirmSection = withForm({
 
         <div className="mt-4 rounded-md bg-muted/30 p-4">
           <p className="text-xs text-muted-foreground">
-            Phiếu sẽ ở trạng thái{" "}
+            Phiếu sẽ ở trạng thái{' '}
             <strong className="font-medium text-foreground">Nháp</strong> sau
             khi lưu, hàng chưa coi là rời xưởng. Bấm "Gửi duyệt" trên phiếu để
             người có quyền duyệt xem xét; sau khi được duyệt, bấm "Xác nhận xuất
@@ -277,6 +279,6 @@ export const CreateOutsourcingOrderConfirmSection = withForm({
           }
         </form.Subscribe>
       </div>
-    )
+    );
   },
-})
+});

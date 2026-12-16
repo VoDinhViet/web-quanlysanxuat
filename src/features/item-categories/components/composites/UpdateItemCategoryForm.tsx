@@ -1,59 +1,59 @@
-import { revalidateLogic } from "@tanstack/react-form"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Diskette } from "@solar-icons/react"
-import { Loader2 } from "lucide-react"
-import { toast } from "sonner"
+import { Diskette } from '@solar-icons/react';
+import { revalidateLogic } from '@tanstack/react-form';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Loader2 } from 'lucide-react';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
+import { Button } from '@/components/ui/button';
 import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { useAppForm } from "@/hooks/use-app-form"
-import { updateItemCategory } from "@/features/item-categories/api/server-functions/update-item-category.api"
-import { updateItemCategorySchema } from "@/features/item-categories/schemas/update-item-category.schema"
-import type { UpdateItemCategorySchema } from "@/features/item-categories/schemas/update-item-category.schema"
-import type { ItemCategory } from "@/lib/types/item-category.type"
+} from '@/components/ui/dialog';
+import { updateItemCategory } from '@/features/item-categories/api/server-functions/update-item-category.api';
+import type { UpdateItemCategorySchema } from '@/features/item-categories/schemas/update-item-category.schema';
+import { updateItemCategorySchema } from '@/features/item-categories/schemas/update-item-category.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import type { ItemCategory } from '@/lib/types/item-category.type';
 
 function getItemCategoryDefaultValues(
-  itemCategory: ItemCategory
+  itemCategory: ItemCategory,
 ): UpdateItemCategorySchema {
   return {
     itemCategoryId: itemCategory.id,
     code: itemCategory.code,
     name: itemCategory.name,
-    description: itemCategory.description ?? "",
-  }
+    description: itemCategory.description ?? '',
+  };
 }
 
 type UpdateItemCategoryFormProps = {
-  itemCategory: ItemCategory
-  onSuccess: () => void
-  onCancel: () => void
-}
+  itemCategory: ItemCategory;
+  onSuccess: () => void;
+  onCancel: () => void;
+};
 
 export function UpdateItemCategoryForm({
   itemCategory,
   onSuccess,
   onCancel,
 }: UpdateItemCategoryFormProps) {
-  const queryClient = useQueryClient()
-  const updateItemCategoryFn = useServerFn(updateItemCategory)
+  const queryClient = useQueryClient();
+  const updateItemCategoryFn = useServerFn(updateItemCategory);
 
   const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateItemCategorySchema) =>
       updateItemCategoryFn({ data: value }),
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ["item-categories"] })
+      await queryClient.invalidateQueries({ queryKey: ['item-categories'] });
       // Supplies lists show the category name, so a rename must refresh them too.
-      await queryClient.invalidateQueries({ queryKey: ["supplies"] })
-      onSuccess()
+      await queryClient.invalidateQueries({ queryKey: ['supplies'] });
+      onSuccess();
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues: getItemCategoryDefaultValues(itemCategory),
@@ -62,15 +62,15 @@ export function UpdateItemCategoryForm({
       onDynamic: updateItemCategorySchema,
     },
     onSubmit: ({ value }) => update(value).catch(() => undefined),
-  })
+  });
 
   return (
     <form
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="flex flex-col gap-5"
@@ -150,5 +150,5 @@ export function UpdateItemCategoryForm({
         </form.Subscribe>
       </DialogFooter>
     </form>
-  )
+  );
 }

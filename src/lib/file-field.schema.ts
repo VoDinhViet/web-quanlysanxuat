@@ -1,6 +1,6 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { FileKind, UploadType } from "@/lib/types/file.type"
+import { FileKind, UploadType } from '@/lib/types/file.type';
 
 /**
  * Form-state shape for one uploaded file — mirrors the backend's FileResDto in
@@ -21,25 +21,25 @@ export const fileFieldSchema = z.object({
   type: z.enum(UploadType),
   kind: z.enum(FileKind),
   createdAt: z.string(),
-})
+});
 
-export type FileFieldValue = z.infer<typeof fileFieldSchema>
+export type FileFieldValue = z.infer<typeof fileFieldSchema>;
 
 /** Nullable single-image field: `null` means "no image" — and on update, "clear it". */
-export const imageFieldSchema = fileFieldSchema.nullable()
+export const imageFieldSchema = fileFieldSchema.nullable();
 
-export type FormMode = "create" | "update"
+export type FormMode = 'create' | 'update';
 
 /** Single-file field → wire id. `undefined` omits the key (create: "no file"), explicit `null`
  *  clears it (update: PATCH treats a missing key as "no change", so clearing needs `null`). */
 export function resolveApiFileId(
   file: FileFieldValue | null,
-  mode: FormMode
+  mode: FormMode,
 ): string | null | undefined {
-  return mode === "create" ? file?.id : (file?.id ?? null)
+  return mode === 'create' ? file?.id : (file?.id ?? null);
 }
 
 /** File array → wire ids — identical shape on create and update. */
 export function resolveApiFileIds(files: FileFieldValue[]): string[] {
-  return files.map((file) => file.id)
+  return files.map((file) => file.id);
 }

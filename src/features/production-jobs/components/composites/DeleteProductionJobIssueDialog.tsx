@@ -1,9 +1,9 @@
-import { useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Trash2 } from "lucide-react"
-import { toast } from "sonner"
-import type { ReactElement } from "react"
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { Trash2 } from 'lucide-react';
+import type { ReactElement } from 'react';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
 import {
   AlertDialog,
@@ -16,15 +16,15 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
-import { deleteProductionJobIssue } from "@/features/production-jobs/api/server-functions/delete-production-job-issue.api"
-import type { ProductionJobIssue } from "@/lib/types/production-job.type"
+} from '@/components/ui/alert-dialog';
+import { deleteProductionJobIssue } from '@/features/production-jobs/api/server-functions/delete-production-job-issue.api';
+import type { ProductionJobIssue } from '@/lib/types/production-job.type';
 
 type DeleteProductionJobIssueDialogProps = {
-  productionJobId: string
-  issue: ProductionJobIssue
-  trigger: ReactElement
-}
+  productionJobId: string;
+  issue: ProductionJobIssue;
+  trigger: ReactElement;
+};
 
 // Removes the item from this Job only; the source product keeps it. "Tải lại từ sản phẩm"
 // brings it back.
@@ -33,20 +33,20 @@ export function DeleteProductionJobIssueDialog({
   issue,
   trigger,
 }: DeleteProductionJobIssueDialogProps) {
-  const [open, setOpen] = useState(false)
-  const queryClient = useQueryClient()
-  const deleteLineFn = useServerFn(deleteProductionJobIssue)
+  const [open, setOpen] = useState(false);
+  const queryClient = useQueryClient();
+  const deleteLineFn = useServerFn(deleteProductionJobIssue);
 
   const { mutate: deleteLine, isPending } = useMutation({
     mutationFn: () =>
       deleteLineFn({ data: { productionJobId, issueId: issue.id } }),
     onSuccess: async () => {
-      setOpen(false)
-      await queryClient.invalidateQueries({ queryKey: ["production-jobs"] })
-      toast.success("Đã xoá vật tư khỏi Job")
+      setOpen(false);
+      await queryClient.invalidateQueries({ queryKey: ['production-jobs'] });
+      toast.success('Đã xoá vật tư khỏi Job');
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
@@ -68,13 +68,13 @@ export function DeleteProductionJobIssueDialog({
           <AlertDialogAction
             disabled={isPending}
             onClick={() => {
-              deleteLine()
+              deleteLine();
             }}
           >
-            {isPending ? "Đang xoá..." : "Xoá"}
+            {isPending ? 'Đang xoá...' : 'Xoá'}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }

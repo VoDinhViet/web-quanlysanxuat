@@ -1,6 +1,6 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { PurchaseOrderProgress } from "@/lib/types/purchase-order.type"
+import { PurchaseOrderProgress } from '@/lib/types/purchase-order.type';
 
 // `z.iso.date()` validates the URL's "yyyy-MM-dd" strictly (a stray datetime or garbage string
 // degrades to `undefined` via `.catch()`) but keeps the field a `string` — TanStack Router's
@@ -26,8 +26,8 @@ export const purchaseOrdersSearchSchema = z.object({
   hasRemainingReceipt: z.boolean().optional().catch(undefined),
   // Matches GetPurchaseOrdersReqDto.supplyKeyword — tìm theo tên hoặc mã vật tư trong dòng đơn mua
   supplyKeyword: z.string().trim().min(1).optional().catch(undefined),
-})
+});
 
 export type PurchaseOrdersSearchSchema = z.infer<
   typeof purchaseOrdersSearchSchema
->
+>;

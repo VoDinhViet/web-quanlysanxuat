@@ -5,10 +5,9 @@ Conventional Commits with scope, English, lowercase subject, no trailing period:
 ## Definition of done
 
 1. `pnpm typecheck` is clean.
-2. `pnpm exec eslint <changed files>` is clean.
-3. `pnpm exec prettier --check <changed files>` is clean (`--write` to fix).
-4. The full `git diff` is re-read for stray `console.log`, temp files and out-of-scope edits.
-5. A green typecheck does not prove the feature works. After a PH ticket or fix, drive the affected flow in the browser (Playwright MCP, local stack, `DEMO-*` data), error path included, and report what was clicked, what passed and what failed.
+2. `pnpm lint` is clean (`pnpm format` to apply the safe fixes).
+3. The full `git diff` is re-read for stray `console.log`, temp files and out-of-scope edits.
+4. A green typecheck does not prove the feature works. After a PH ticket or fix, drive the affected flow in the browser (Playwright MCP, local stack, `DEMO-*` data), error path included, and report what was clicked, what passed and what failed.
 
 Review the diff with `/mattpocock-skills:code-review` before the final checks and any commit; add `/security-review` when the change touches auth, permissions, user input sent to the API, or a server function calling the backend. Fix CRITICAL and HIGH findings and list the rest. Skip for typo, comment, doc and config-only edits.
 

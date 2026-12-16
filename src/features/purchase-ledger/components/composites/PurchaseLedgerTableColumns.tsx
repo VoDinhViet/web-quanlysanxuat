@@ -1,45 +1,45 @@
-import { createColumnHelper } from "@tanstack/react-table"
-import { Gallery } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
-import type { appTableFeatures } from "@/lib/table-features"
+import { Gallery } from '@solar-icons/react';
+import { createColumnHelper } from '@tanstack/react-table';
+import { format, parseISO } from 'date-fns';
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
 
-import { PurchaseLedgerStatusBadge } from "@/components/shared/primitives/PurchaseLedgerStatusBadge"
+import { PurchaseLedgerStatusBadge } from '@/components/shared/primitives/PurchaseLedgerStatusBadge';
 import {
   PurchaseLedgerQuantityCell,
   PurchaseLedgerSourceCell,
   PurchaseLedgerWarningCell,
-} from "@/features/purchase-ledger/components/primitives/PurchaseLedgerTableCells"
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { vnZone } from "@/lib/time"
-import type { PurchaseLedgerRow } from "@/lib/types/purchase-ledger.type"
+} from '@/features/purchase-ledger/components/primitives/PurchaseLedgerTableCells';
+import type { appTableFeatures } from '@/lib/table-features';
+import { vnZone } from '@/lib/time';
+import type { PurchaseLedgerRow } from '@/lib/types/purchase-ledger.type';
 
 const purchaseLedgerColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   PurchaseLedgerRow
->()
+>();
 
 // Shared by the 3 quantity columns — same idiom as OrdersTableColumns' moneyColumnMeta.
 const quantityColumnMeta = {
-  headerClassName: "min-w-28 text-right",
-  cellClassName: "text-right",
-}
+  headerClassName: 'min-w-28 text-right',
+  cellClassName: 'text-right',
+};
 
 export const purchaseLedgerColumns = purchaseLedgerColumnHelper.columns([
   purchaseLedgerColumnHelper.accessor((row) => row.purchaseRequest.code, {
-    id: "purchaseRequestCode",
-    header: "Mã PR",
-    meta: { headerClassName: "min-w-28" },
+    id: 'purchaseRequestCode',
+    header: 'Mã PR',
+    meta: { headerClassName: 'min-w-28' },
     cell: ({ getValue }) => (
       <span className="font-mono font-medium text-primary">{getValue()}</span>
     ),
   }),
 
   purchaseLedgerColumnHelper.display({
-    id: "source",
-    header: "PO / Lý do",
+    id: 'source',
+    header: 'PO / Lý do',
     meta: {
-      headerClassName: "min-w-36",
-      cellClassName: "max-w-56 truncate",
+      headerClassName: 'min-w-36',
+      cellClassName: 'max-w-56 truncate',
     },
     cell: ({ row }) => (
       <PurchaseLedgerSourceCell
@@ -50,14 +50,14 @@ export const purchaseLedgerColumns = purchaseLedgerColumnHelper.columns([
   }),
 
   purchaseLedgerColumnHelper.display({
-    id: "image",
-    header: "Hình ảnh",
+    id: 'image',
+    header: 'Hình ảnh',
     meta: {
-      headerClassName: "w-20 text-center",
-      cellClassName: "py-2 text-center",
+      headerClassName: 'w-20 text-center',
+      cellClassName: 'py-2 text-center',
     },
     cell: ({ row }) => {
-      const { image, item } = row.original
+      const { image, item } = row.original;
       return (
         <div className="mx-auto flex size-10 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40">
           {image ? (
@@ -66,16 +66,16 @@ export const purchaseLedgerColumns = purchaseLedgerColumnHelper.columns([
             <Gallery className="size-4 text-muted-foreground/50" />
           )}
         </div>
-      )
+      );
     },
   }),
 
   purchaseLedgerColumnHelper.display({
-    id: "item",
-    header: "Vật tư",
-    meta: { headerClassName: "min-w-56" },
+    id: 'item',
+    header: 'Vật tư',
+    meta: { headerClassName: 'min-w-56' },
     cell: ({ row }) => {
-      const { item } = row.original
+      const { item } = row.original;
       return (
         <div className="min-w-0">
           <p
@@ -86,40 +86,40 @@ export const purchaseLedgerColumns = purchaseLedgerColumnHelper.columns([
           </p>
           <p className="truncate font-mono text-xs text-primary">{item.code}</p>
         </div>
-      )
+      );
     },
   }),
 
   purchaseLedgerColumnHelper.accessor((row) => row.unit.name, {
-    id: "unit",
-    header: "ĐVT",
-    meta: { headerClassName: "min-w-16" },
+    id: 'unit',
+    header: 'ĐVT',
+    meta: { headerClassName: 'min-w-16' },
   }),
 
-  purchaseLedgerColumnHelper.accessor((row) => row.supplier?.name ?? "—", {
-    id: "supplier",
-    header: "Nhà cung cấp",
-    meta: { headerClassName: "min-w-40" },
+  purchaseLedgerColumnHelper.accessor((row) => row.supplier?.name ?? '—', {
+    id: 'supplier',
+    header: 'Nhà cung cấp',
+    meta: { headerClassName: 'min-w-40' },
   }),
 
-  purchaseLedgerColumnHelper.accessor("quantity", {
-    header: "SL cần mua",
+  purchaseLedgerColumnHelper.accessor('quantity', {
+    header: 'SL cần mua',
     meta: quantityColumnMeta,
     cell: ({ getValue }) => (
       <PurchaseLedgerQuantityCell value={getValue()} tone="neutral" />
     ),
   }),
 
-  purchaseLedgerColumnHelper.accessor("orderedQuantity", {
-    header: "SL đặt mua",
+  purchaseLedgerColumnHelper.accessor('orderedQuantity', {
+    header: 'SL đặt mua',
     meta: quantityColumnMeta,
     cell: ({ getValue }) => (
       <PurchaseLedgerQuantityCell value={getValue()} tone="ordered" />
     ),
   }),
 
-  purchaseLedgerColumnHelper.accessor("receivedQuantity", {
-    header: "SL đã nhập kho",
+  purchaseLedgerColumnHelper.accessor('receivedQuantity', {
+    header: 'SL đã nhập kho',
     meta: quantityColumnMeta,
     cell: ({ row }) => (
       <PurchaseLedgerQuantityCell
@@ -130,41 +130,41 @@ export const purchaseLedgerColumns = purchaseLedgerColumnHelper.columns([
     ),
   }),
 
-  purchaseLedgerColumnHelper.accessor("createdAt", {
-    header: "Ngày tạo PR",
+  purchaseLedgerColumnHelper.accessor('createdAt', {
+    header: 'Ngày tạo PR',
     meta: {
-      headerClassName: "min-w-28 text-center",
-      cellClassName: "text-center",
+      headerClassName: 'min-w-28 text-center',
+      cellClassName: 'text-center',
     },
     cell: ({ getValue }) =>
-      format(parseISO(getValue(), { in: vnZone }), "dd/MM/yyyy"),
+      format(parseISO(getValue(), { in: vnZone }), 'dd/MM/yyyy'),
   }),
 
-  purchaseLedgerColumnHelper.accessor("neededDate", {
-    header: "Ngày cần",
+  purchaseLedgerColumnHelper.accessor('neededDate', {
+    header: 'Ngày cần',
     meta: {
-      headerClassName: "min-w-28 text-center",
-      cellClassName: "text-center",
+      headerClassName: 'min-w-28 text-center',
+      cellClassName: 'text-center',
     },
     cell: ({ getValue }) =>
-      format(parseISO(getValue(), { in: vnZone }), "dd/MM/yyyy"),
+      format(parseISO(getValue(), { in: vnZone }), 'dd/MM/yyyy'),
   }),
 
-  purchaseLedgerColumnHelper.accessor("status", {
-    header: "Trạng thái",
+  purchaseLedgerColumnHelper.accessor('status', {
+    header: 'Trạng thái',
     meta: {
-      headerClassName: "min-w-32 text-center",
-      cellClassName: "text-center",
+      headerClassName: 'min-w-32 text-center',
+      cellClassName: 'text-center',
     },
     cell: ({ getValue }) => <PurchaseLedgerStatusBadge status={getValue()} />,
   }),
 
-  purchaseLedgerColumnHelper.accessor("warnings", {
-    header: "Cảnh báo",
+  purchaseLedgerColumnHelper.accessor('warnings', {
+    header: 'Cảnh báo',
     meta: {
-      headerClassName: "min-w-36 text-center",
-      cellClassName: "text-center",
+      headerClassName: 'min-w-36 text-center',
+      cellClassName: 'text-center',
     },
     cell: ({ getValue }) => <PurchaseLedgerWarningCell warnings={getValue()} />,
   }),
-])
+]);

@@ -1,36 +1,38 @@
-import { ErrorCode, useDropzone } from "react-dropzone"
-import type { FileRejection } from "react-dropzone"
-import { CloudUpload, FileText, TrashBin2 } from "@solar-icons/react"
+import { CloudUpload, FileText, TrashBin2 } from '@solar-icons/react';
+import type { FileRejection } from 'react-dropzone';
+import { ErrorCode, useDropzone } from 'react-dropzone';
 
-import { Button } from "@/components/ui/button"
-import { Spinner } from "@/components/ui/spinner"
+import { Button } from '@/components/ui/button';
+import { Spinner } from '@/components/ui/spinner';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { XLSX_MIME_TYPE } from "@/lib/download-file"
-import { cn } from "@/lib/utils"
+} from '@/components/ui/tooltip';
+import { XLSX_MIME_TYPE } from '@/lib/download-file';
+import { cn } from '@/lib/utils';
 
-const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024
-const kbFormatter = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 })
+const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024;
+const kbFormatter = new Intl.NumberFormat('vi-VN', {
+  maximumFractionDigits: 1,
+});
 
 type ImportSuppliesUploadCardProps = {
-  file: File | null
-  isPending: boolean
-  rowCount: number
-  onFileChange: (file: File | undefined) => void
-  onFileReject: (message: string) => void
-}
+  file: File | null;
+  isPending: boolean;
+  rowCount: number;
+  onFileChange: (file: File | undefined) => void;
+  onFileReject: (message: string) => void;
+};
 
 function resolveRejectionMessage(rejections: FileRejection[]): string {
   switch (rejections.at(0)?.errors.at(0)?.code) {
     case ErrorCode.FileInvalidType:
-      return "Chỉ nhận file Excel .xlsx."
+      return 'Chỉ nhận file Excel .xlsx.';
     case ErrorCode.FileTooLarge:
-      return "File vượt quá 5MB."
+      return 'File vượt quá 5MB.';
     default:
-      return "Không thể tải file lên."
+      return 'Không thể tải file lên.';
   }
 }
 
@@ -42,13 +44,13 @@ export function ImportSuppliesUploadCard({
   onFileReject,
 }: ImportSuppliesUploadCardProps) {
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    accept: { [XLSX_MIME_TYPE]: [".xlsx"] },
+    accept: { [XLSX_MIME_TYPE]: ['.xlsx'] },
     maxSize: MAX_FILE_SIZE_BYTES,
     multiple: false,
     onDropAccepted: (files) => onFileChange(files.at(0)),
     onDropRejected: (rejections) =>
       onFileReject(resolveRejectionMessage(rejections)),
-  })
+  });
 
   return (
     <section className="border-b border-border/60">
@@ -79,8 +81,8 @@ export function ImportSuppliesUploadCard({
             <div
               {...getRootProps({
                 className: cn(
-                  "flex w-full cursor-pointer flex-col items-center gap-3 rounded-xl border-2 border-dashed px-4 py-8 text-center transition-colors hover:border-primary hover:bg-muted",
-                  isDragActive ? "border-primary bg-primary/5" : "bg-muted/30"
+                  'flex w-full cursor-pointer flex-col items-center gap-3 rounded-xl border-2 border-dashed px-4 py-8 text-center transition-colors hover:border-primary hover:bg-muted',
+                  isDragActive ? 'border-primary bg-primary/5' : 'bg-muted/30',
                 ),
               })}
             >
@@ -93,7 +95,7 @@ export function ImportSuppliesUploadCard({
                   Kéo thả file Excel vào đây
                 </span>
                 <span className="text-sm text-muted-foreground">
-                  hoặc{" "}
+                  hoặc{' '}
                   <span className="font-medium text-primary">
                     chọn từ máy tính
                   </span>
@@ -107,15 +109,15 @@ export function ImportSuppliesUploadCard({
         </>
       )}
     </section>
-  )
+  );
 }
 
 type SelectedFileProps = {
-  file: File
-  isPending: boolean
-  rowCount: number
-  onClear: () => void
-}
+  file: File;
+  isPending: boolean;
+  rowCount: number;
+  onClear: () => void;
+};
 
 function SelectedFile({
   file,
@@ -131,7 +133,7 @@ function SelectedFile({
         <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
           {isPending && <Spinner className="size-3" />}
           {isPending
-            ? "Đang đọc file..."
+            ? 'Đang đọc file...'
             : `${kbFormatter.format(file.size / 1024)} KB · Đã đọc ${rowCount} dòng dữ liệu`}
         </p>
       </div>
@@ -154,5 +156,5 @@ function SelectedFile({
         <TooltipContent>Gỡ file</TooltipContent>
       </Tooltip>
     </div>
-  )
+  );
 }

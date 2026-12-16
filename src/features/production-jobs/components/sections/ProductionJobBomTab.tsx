@@ -1,29 +1,28 @@
-import { useState } from "react"
-import { useNavigate, useSearch } from "@tanstack/react-router"
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { useDebounceCallback } from "usehooks-ts"
-import { ClipboardMinus, Plus, Search } from "lucide-react"
-
-import { Input } from "@/components/ui/input"
-import { Button, LinkButton } from "@/components/ui/button"
-import { DisabledAction } from "@/components/shared/primitives/DisabledAction"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { RoutePermissionGate } from "@/components/shared/primitives/RoutePermissionGate"
-import { TableQueryError } from "@/components/shared/primitives/TableQueryError"
-import { TableQueryLoading } from "@/components/shared/primitives/TableQueryLoading"
-import { CreateProductionJobIssuesDialog } from "@/features/production-jobs/components/composites/CreateProductionJobIssuesDialog"
-import { ProductionJobBomTable } from "@/features/production-jobs/components/composites/ProductionJobBomTable"
-import { ProductionJobPlanNotice } from "@/features/production-jobs/components/primitives/ProductionJobPlanNotice"
-import { productionJobBomQueryOptions } from "@/features/production-jobs/api/options"
-import { InventoryRequisitionType } from "@/lib/types/inventory-requisition.type"
-import { NcrProductionAction } from "@/lib/types/ncr.type"
-import { ProductionJobStatus } from "@/lib/types/production-job.type"
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { ClipboardMinus, Plus, Search } from 'lucide-react';
+import { useState } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
+import { DisabledAction } from '@/components/shared/primitives/DisabledAction';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { TableQueryError } from '@/components/shared/primitives/TableQueryError';
+import { TableQueryLoading } from '@/components/shared/primitives/TableQueryLoading';
+import { Button, LinkButton } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { productionJobBomQueryOptions } from '@/features/production-jobs/api/options';
+import { CreateProductionJobIssuesDialog } from '@/features/production-jobs/components/composites/CreateProductionJobIssuesDialog';
+import { ProductionJobBomTable } from '@/features/production-jobs/components/composites/ProductionJobBomTable';
+import { ProductionJobPlanNotice } from '@/features/production-jobs/components/primitives/ProductionJobPlanNotice';
+import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
+import { NcrProductionAction } from '@/lib/types/ncr.type';
+import { ProductionJobStatus } from '@/lib/types/production-job.type';
 
 type ProductionJobBomTabProps = {
-  productionJobId: string
-  status: ProductionJobStatus
-  ncrAction: NcrProductionAction | null
-}
+  productionJobId: string;
+  status: ProductionJobStatus;
+  ncrAction: NcrProductionAction | null;
+};
 
 // Tab "BOM" — vật tư cần cho Job này, đọc trực tiếp GET /production-jobs/:jobId/bom
 // (phân trang, cùng route tên "bom" nhưng trả bảng nhu cầu vật tư đã gộp kèm tiến độ xuất kho:
@@ -37,15 +36,15 @@ export function ProductionJobBomTab({
   ncrAction,
 }: ProductionJobBomTabProps) {
   const search = useSearch({
-    from: "/(authed)/manage_/production-jobs_/$productionJobId",
-  })
+    from: '/(authed)/manage_/production-jobs_/$productionJobId',
+  });
   const navigate = useNavigate({
-    from: "/manage/production-jobs/$productionJobId",
-  })
+    from: '/manage/production-jobs/$productionJobId',
+  });
 
-  const isPending = status === ProductionJobStatus.PENDING
-  const page = search.page ?? 1
-  const limit = search.limit ?? 10
+  const isPending = status === ProductionJobStatus.PENDING;
+  const page = search.page ?? 1;
+  const limit = search.limit ?? 10;
 
   const bomQuery = useQuery({
     ...productionJobBomQueryOptions(productionJobId, {
@@ -54,14 +53,14 @@ export function ProductionJobBomTab({
       q: search.q,
     }),
     placeholderData: keepPreviousData,
-  })
+  });
 
   const handleSearchChange = (q: string | undefined) => {
     void navigate({
       search: (prev) => ({ ...prev, q, page: 1 }),
       replace: true,
-    })
-  }
+    });
+  };
 
   return (
     <div className="flex min-w-0 flex-col">
@@ -91,16 +90,16 @@ export function ProductionJobBomTab({
         />
       )}
     </div>
-  )
+  );
 }
 
 type ProductionJobBomFilterProps = {
-  productionJobId: string
-  status: ProductionJobStatus
-  ncrAction: NcrProductionAction | null
-  q: string | undefined
-  onSearchChange: (q: string | undefined) => void
-}
+  productionJobId: string;
+  status: ProductionJobStatus;
+  ncrAction: NcrProductionAction | null;
+  q: string | undefined;
+  onSearchChange: (q: string | undefined) => void;
+};
 
 // "Thêm vật tư" ở đây, "Sửa"/"Xoá" theo từng dòng trong ProductionJobBomTable — chỉ mở khi Job
 // `PENDING` (sửa riêng Job này, không đổi sản phẩm gốc); từ lúc "Xác nhận kế hoạch" khoá lại.
@@ -112,14 +111,14 @@ function ProductionJobBomFilter({
   q,
   onSearchChange,
 }: ProductionJobBomFilterProps) {
-  const [value, setValue] = useState(q ?? "")
+  const [value, setValue] = useState(q ?? '');
 
   // Filters as the user types, 300ms after the last keystroke — same delay as
   // the other list filters in this app.
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
-    onSearchChange(trimmed.length > 0 ? trimmed : undefined)
-  }, 300)
+    const trimmed = term.trim();
+    onSearchChange(trimmed.length > 0 ? trimmed : undefined);
+  }, 300);
 
   return (
     <div className="flex items-center justify-between gap-3 bg-card px-4 py-4 lg:px-5">
@@ -131,8 +130,8 @@ function ProductionJobBomFilter({
             placeholder="Tìm kiếm theo mã, tên vật tư..."
             value={value}
             onChange={(event) => {
-              setValue(event.target.value)
-              handleSearch(event.target.value)
+              setValue(event.target.value);
+              handleSearch(event.target.value);
             }}
           />
           <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -184,5 +183,5 @@ function ProductionJobBomFilter({
         )}
       </div>
     </div>
-  )
+  );
 }

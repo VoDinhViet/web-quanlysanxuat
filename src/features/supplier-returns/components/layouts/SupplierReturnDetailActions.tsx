@@ -1,9 +1,10 @@
-import { useState } from "react"
-import { revalidateLogic } from "@tanstack/react-form"
-
-import { useServerFn } from "@tanstack/react-start"
-import { PermissionGate } from "@/components/shared/primitives/PermissionGate"
-import { Button } from "@/components/ui/button"
+import { revalidateLogic } from '@tanstack/react-form';
+import { useServerFn } from '@tanstack/react-start';
+import { useState } from 'react';
+import { EvidenceUploadField } from '@/components/shared/composites/EvidenceUploadField';
+import { PdfExportActions } from '@/components/shared/composites/PdfExportActions';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -11,22 +12,20 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { EvidenceUploadField } from "@/components/shared/composites/EvidenceUploadField"
-import { PdfExportActions } from "@/components/shared/composites/PdfExportActions"
-import { exportSupplierReturnPdf } from "@/features/supplier-returns/api/server-functions/export-supplier-return-pdf.api"
-import { usePostSupplierReturn } from "@/features/supplier-returns/hooks/use-post-supplier-return"
-import { postSupplierReturnSchema } from "@/features/supplier-returns/schemas/post-supplier-return.schema"
-import { useAppForm } from "@/hooks/use-app-form"
-import { InventoryDocumentStatus } from "@/lib/types/supplier-return.type"
-import type { FileFieldValue } from "@/lib/file-field.schema"
-import { UploadType } from "@/lib/types/file.type"
-import type { SupplierReturnDetail } from "@/lib/types/supplier-return.type"
-import { hasPendingUploads } from "@/lib/upload-file"
+} from '@/components/ui/dialog';
+import { exportSupplierReturnPdf } from '@/features/supplier-returns/api/server-functions/export-supplier-return-pdf.api';
+import { usePostSupplierReturn } from '@/features/supplier-returns/hooks/use-post-supplier-return';
+import { postSupplierReturnSchema } from '@/features/supplier-returns/schemas/post-supplier-return.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import type { FileFieldValue } from '@/lib/file-field.schema';
+import { UploadType } from '@/lib/types/file.type';
+import type { SupplierReturnDetail } from '@/lib/types/supplier-return.type';
+import { InventoryDocumentStatus } from '@/lib/types/supplier-return.type';
+import { hasPendingUploads } from '@/lib/upload-file';
 
 type SupplierReturnDetailActionsProps = {
-  supplierReturn: SupplierReturnDetail
-}
+  supplierReturn: SupplierReturnDetail;
+};
 
 // Header-level actions, same idiom as PurchaseOrderDetailActions.tsx — lives in
 // SupplierReturnDetailHeader's action slot rather than a separate sticky footer. "Xác nhận
@@ -36,36 +35,36 @@ type SupplierReturnDetailActionsProps = {
 export function SupplierReturnDetailActions({
   supplierReturn,
 }: SupplierReturnDetailActionsProps) {
-  const exportSupplierReturnPdfFn = useServerFn(exportSupplierReturnPdf)
-  const [confirmOpen, setConfirmOpen] = useState(false)
-  const [isUploading, setIsUploading] = useState(false)
+  const exportSupplierReturnPdfFn = useServerFn(exportSupplierReturnPdf);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
 
   const postMutation = usePostSupplierReturn({
     supplierReturnId: supplierReturn.id,
     onSuccess: () => setConfirmOpen(false),
-  })
+  });
 
   const form = useAppForm({
-    defaultValues: { note: "", files: [] as FileFieldValue[] },
+    defaultValues: { note: '', files: [] as FileFieldValue[] },
     validationLogic: revalidateLogic(),
     validators: { onDynamic: postSupplierReturnSchema },
     onSubmit: ({ value }) =>
       postMutation.mutateAsync(value).catch(() => undefined),
-  })
+  });
 
-  const isDraft = supplierReturn.status === InventoryDocumentStatus.DRAFT
+  const isDraft = supplierReturn.status === InventoryDocumentStatus.DRAFT;
 
-  const isBusy = postMutation.isPending || isUploading
+  const isBusy = postMutation.isPending || isUploading;
 
   const closeConfirm = (open: boolean) => {
     // Closing mid-upload would drop the file into a form that was already reset.
-    if (!open && hasPendingUploads()) return
-    setConfirmOpen(open)
+    if (!open && hasPendingUploads()) return;
+    setConfirmOpen(open);
     if (!open) {
-      postMutation.reset()
-      form.reset()
+      postMutation.reset();
+      form.reset();
     }
-  }
+  };
 
   return (
     <div className="flex flex-wrap items-center gap-2 print:hidden">
@@ -92,10 +91,10 @@ export function SupplierReturnDetailActions({
           <DialogHeader>
             <DialogTitle>Xác nhận xuất trả NCC</DialogTitle>
             <DialogDescription>
-              Xác nhận phiếu{" "}
+              Xác nhận phiếu{' '}
               <span className="font-mono font-medium text-foreground">
                 {supplierReturn.code}
-              </span>{" "}
+              </span>{' '}
               sẽ trừ tồn kho (nếu phiếu nhập kho liên quan đã nhập kho) và tự
               động hoàn tất phiếu IQC liên kết. Sau khi xác nhận, phiếu không
               thể sửa được nữa.
@@ -104,10 +103,10 @@ export function SupplierReturnDetailActions({
 
           <form
             onSubmit={(event) => {
-              event.preventDefault()
-              event.stopPropagation()
-              if (form.state.isSubmitting || isUploading) return
-              void form.handleSubmit()
+              event.preventDefault();
+              event.stopPropagation();
+              if (form.state.isSubmitting || isUploading) return;
+              void form.handleSubmit();
             }}
             noValidate
             className="space-y-4"
@@ -151,12 +150,12 @@ export function SupplierReturnDetailActions({
                 Đóng
               </Button>
               <Button type="submit" disabled={isBusy}>
-                {postMutation.isPending ? "Đang xử lý…" : "Xác nhận"}
+                {postMutation.isPending ? 'Đang xử lý…' : 'Xác nhận'}
               </Button>
             </DialogFooter>
           </form>
         </DialogContent>
       </Dialog>
     </div>
-  )
+  );
 }

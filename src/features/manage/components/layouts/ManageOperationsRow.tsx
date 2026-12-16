@@ -1,5 +1,5 @@
-import { ManageOutsourcingDueDateTable } from "@/features/manage/components/composites/ManageOutsourcingDueDateTable"
-import { ManageUpcomingDeliveriesTable } from "@/features/manage/components/composites/ManageUpcomingDeliveriesTable"
+import { ManageOutsourcingDueDateTable } from '@/features/manage/components/composites/ManageOutsourcingDueDateTable';
+import { ManageUpcomingDeliveriesTable } from '@/features/manage/components/composites/ManageUpcomingDeliveriesTable';
 
 /** "Gia công ngoài trễ hạn" + "DO sắp giao". */
 export function ManageOperationsRow() {
@@ -8,5 +8,5 @@ export function ManageOperationsRow() {
       <ManageOutsourcingDueDateTable />
       <ManageUpcomingDeliveriesTable />
     </div>
-  )
+  );
 }

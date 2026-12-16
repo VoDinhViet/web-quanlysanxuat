@@ -1,10 +1,10 @@
-import { Textarea } from "@/components/ui/textarea"
-import type { UsePurchaseRequestNoteResult } from "@/features/purchase-requests/hooks/use-purchase-request-note"
+import { Textarea } from '@/components/ui/textarea';
+import type { UsePurchaseRequestNoteResult } from '@/features/purchase-requests/hooks/use-purchase-request-note';
 
 type PurchaseRequestNoteFieldProps = {
-  note: string | null
-  draft: UsePurchaseRequestNoteResult
-}
+  note: string | null;
+  draft: UsePurchaseRequestNoteResult;
+};
 
 export function PurchaseRequestNoteField({
   note,
@@ -17,10 +17,10 @@ export function PurchaseRequestNoteField({
           PO / Lý do
         </p>
         <p className="text-sm font-medium whitespace-pre-wrap text-foreground">
-          {note ?? "—"}
+          {note ?? '—'}
         </p>
       </div>
-    )
+    );
   }
 
   return (
@@ -41,5 +41,5 @@ export function PurchaseRequestNoteField({
         onChange={(event) => draft.onChange(event.target.value)}
       />
     </div>
-  )
+  );
 }

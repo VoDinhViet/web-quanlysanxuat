@@ -1,36 +1,36 @@
-import { useState } from "react"
-import { useQuery } from "@tanstack/react-query"
-import { useDebounceCallback } from "usehooks-ts"
-import { RotateCw, Search, X } from "lucide-react"
+import { useQuery } from '@tanstack/react-query';
+import { RotateCw, Search, X } from 'lucide-react';
+import { useState } from 'react';
+import { useDebounceCallback } from 'usehooks-ts';
 
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
-import { departmentOptionsQueryOptions } from "@/features/departments/api"
-import { heldRequisitionTypeLabels } from "@/lib/types/held-requisition.type"
+} from '@/components/ui/select';
+import { departmentOptionsQueryOptions } from '@/features/departments/api';
 import type {
-  HeldRequisitionType,
   HeldRequisitionsSearch,
-} from "@/lib/types/held-requisition.type"
-import { buildOptionsFromLabels } from "@/lib/utils"
+  HeldRequisitionType,
+} from '@/lib/types/held-requisition.type';
+import { heldRequisitionTypeLabels } from '@/lib/types/held-requisition.type';
+import { buildOptionsFromLabels } from '@/lib/utils';
 
 const typeOptions = [
-  { value: "all", label: "Tất cả" },
+  { value: 'all', label: 'Tất cả' },
   ...buildOptionsFromLabels(heldRequisitionTypeLabels),
-]
+];
 
 type HeldRequisitionsFilterProps = {
-  search: HeldRequisitionsSearch
-  onSearchChange: (patch: Partial<HeldRequisitionsSearch>) => void
-  onRefresh: () => void
-}
+  search: HeldRequisitionsSearch;
+  onSearchChange: (patch: Partial<HeldRequisitionsSearch>) => void;
+  onRefresh: () => void;
+};
 
 // Tìm theo mã phiếu, mã Job, số PO hoặc lý do; lọc theo bộ phận và loại phiếu. Không có ô Trạng
 // thái: chỉ phiếu `APPROVED` mới giữ vật tư nên ô đó luôn ra đúng một giá trị. "Làm mới" xoá bộ
@@ -40,32 +40,32 @@ export function HeldRequisitionsFilter({
   onSearchChange,
   onRefresh,
 }: HeldRequisitionsFilterProps) {
-  const { data: departments = [] } = useQuery(departmentOptionsQueryOptions())
+  const { data: departments = [] } = useQuery(departmentOptionsQueryOptions());
   const departmentFilterOptions = [
-    { value: "all", label: "Tất cả" },
+    { value: 'all', label: 'Tất cả' },
     ...departments.map((department) => ({
       value: department.id,
       label: department.name,
     })),
-  ]
-  const [q, setQ] = useState(search.q ?? "")
+  ];
+  const [q, setQ] = useState(search.q ?? '');
 
   const handleSearch = useDebounceCallback((term: string) => {
-    const trimmed = term.trim()
-    onSearchChange({ q: trimmed.length > 0 ? trimmed : undefined })
-  }, 300)
+    const trimmed = term.trim();
+    onSearchChange({ q: trimmed.length > 0 ? trimmed : undefined });
+  }, 300);
 
   const clearSearch = () => {
-    setQ("")
-    handleSearch.cancel()
-    onSearchChange({ q: undefined })
-  }
+    setQ('');
+    handleSearch.cancel();
+    onSearchChange({ q: undefined });
+  };
 
   const handleRefresh = () => {
-    handleSearch.cancel()
-    setQ("")
-    onRefresh()
-  }
+    handleSearch.cancel();
+    setQ('');
+    onRefresh();
+  };
 
   return (
     <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
@@ -84,8 +84,8 @@ export function HeldRequisitionsFilter({
               placeholder="Mã phiếu, Job, PO, lý do..."
               value={q}
               onChange={(event) => {
-                setQ(event.target.value)
-                handleSearch(event.target.value)
+                setQ(event.target.value);
+                handleSearch(event.target.value);
               }}
             />
             {q ? (
@@ -114,11 +114,11 @@ export function HeldRequisitionsFilter({
           </Label>
           <Select
             items={departmentFilterOptions}
-            value={search.departmentId ?? "all"}
+            value={search.departmentId ?? 'all'}
             onValueChange={(value) =>
               value !== null &&
               onSearchChange({
-                departmentId: value === "all" ? undefined : value,
+                departmentId: value === 'all' ? undefined : value,
               })
             }
           >
@@ -147,12 +147,12 @@ export function HeldRequisitionsFilter({
           </Label>
           <Select
             items={typeOptions}
-            value={search.type ?? "all"}
+            value={search.type ?? 'all'}
             onValueChange={(value) =>
               value !== null &&
               onSearchChange({
                 type:
-                  value === "all" ? undefined : (value as HeldRequisitionType),
+                  value === 'all' ? undefined : (value as HeldRequisitionType),
               })
             }
           >
@@ -183,5 +183,5 @@ export function HeldRequisitionsFilter({
         Làm mới
       </Button>
     </div>
-  )
+  );
 }

@@ -1,13 +1,13 @@
-import { Info, Lightbulb } from "lucide-react"
+import { Info, Lightbulb } from 'lucide-react';
 
-import { StatusLegend } from "@/components/shared/composites/StatusLegend"
+import { StatusLegend } from '@/components/shared/composites/StatusLegend';
+import { InventoryRequisitionStatusBadge } from '@/features/inventory-requisitions/components/primitives/InventoryRequisitionBadges';
 import {
   InventoryRequisitionStatus,
   inventoryRequisitionStatusDescriptions,
-} from "@/lib/types/inventory-requisition.type"
-import { InventoryRequisitionStatusBadge } from "@/features/inventory-requisitions/components/primitives/InventoryRequisitionBadges"
+} from '@/lib/types/inventory-requisition.type';
 
-const statuses = Object.values(InventoryRequisitionStatus)
+const statuses = Object.values(InventoryRequisitionStatus);
 
 export function InventoryRequisitionsLegend() {
   return (
@@ -35,18 +35,18 @@ export function InventoryRequisitionsLegend() {
         </div>
         <div className="space-y-1.5 text-muted-foreground">
           <p>
-            • Phiếu chờ người có thẩm quyền duyệt sẽ hiện ở trạng thái{" "}
+            • Phiếu chờ người có thẩm quyền duyệt sẽ hiện ở trạng thái{' '}
             <strong className="font-medium text-foreground">Chờ duyệt</strong>.
           </p>
           <p>
-            • Phiếu{" "}
+            • Phiếu{' '}
             <strong className="font-medium text-foreground">Từ chối</strong> có
-            thể gửi duyệt lại, hủy hoặc xoá; phiếu{" "}
+            thể gửi duyệt lại, hủy hoặc xoá; phiếu{' '}
             <strong className="font-medium text-foreground">Nháp</strong> có thể
             gửi duyệt hoặc xoá.
           </p>
         </div>
       </div>
     </div>
-  )
+  );
 }

@@ -1,25 +1,25 @@
-import { useParams } from "@tanstack/react-router"
-import { useSuspenseQuery } from "@tanstack/react-query"
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useParams } from '@tanstack/react-router';
 
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { UpdateSupplierForm } from "@/features/suppliers/components/sections/UpdateSupplierForm"
-import { supplierQueryOptions } from "@/features/suppliers/api/options"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
+import { supplierQueryOptions } from '@/features/suppliers/api/options';
+import { UpdateSupplierForm } from '@/features/suppliers/components/sections/UpdateSupplierForm';
 
 export function SupplierDetailPage() {
   const { supplierId } = useParams({
-    from: "/(authed)/manage_/suppliers_/$supplierId",
-  })
+    from: '/(authed)/manage_/suppliers_/$supplierId',
+  });
 
-  const { data: supplier } = useSuspenseQuery(supplierQueryOptions(supplierId))
+  const { data: supplier } = useSuspenseQuery(supplierQueryOptions(supplierId));
 
   return (
     <main className="min-h-svh bg-background text-foreground">
       <PageTitleBar
         title="Chi Tiết Nhà Cung Cấp"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Mua hàng" },
-          { label: "Nhà cung cấp", href: "/manage/suppliers" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Mua hàng' },
+          { label: 'Nhà cung cấp', href: '/manage/suppliers' },
           { label: supplier.code },
         ]}
       />
@@ -28,5 +28,5 @@ export function SupplierDetailPage() {
         <UpdateSupplierForm supplier={supplier} />
       </div>
     </main>
-  )
+  );
 }

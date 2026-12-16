@@ -1,4 +1,4 @@
-import { z } from "zod"
+import { z } from 'zod';
 
 // Wire contract for PATCH /api/departments/:departmentId when only the active/inactive toggle
 // changes (the list table's inline Switch) — a separate schema from update-department.schema.ts
@@ -7,4 +7,4 @@ import { z } from "zod"
 export const updateDepartmentStatusSchema = z.object({
   departmentId: z.uuid(),
   isActive: z.boolean(),
-})
+});

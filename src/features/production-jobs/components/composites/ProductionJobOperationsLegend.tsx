@@ -5,27 +5,26 @@ import {
   MousePointerClick,
   NotebookPen,
   Send,
-} from "lucide-react"
-import type { ComponentType } from "react"
-
+} from 'lucide-react';
+import type { ComponentType } from 'react';
+import type { OperationProgressStatus } from '@/features/production-jobs/components/composites/ProductionJobOperationsTable';
 import {
   operationProgressStatusDescriptions,
   operationProgressStatusStyles,
-} from "@/features/production-jobs/components/composites/ProductionJobOperationsTable"
-import type { OperationProgressStatus } from "@/features/production-jobs/components/composites/ProductionJobOperationsTable"
-import { cn } from "@/lib/utils"
+} from '@/features/production-jobs/components/composites/ProductionJobOperationsTable';
+import { cn } from '@/lib/utils';
 
 const statuses = Object.keys(
-  operationProgressStatusStyles
-) as OperationProgressStatus[]
+  operationProgressStatusStyles,
+) as OperationProgressStatus[];
 
 type ActionRow = {
   // Loose enough to cover both lucide's LucideIcon and Solar's icon component — the two libraries
   // don't share an exported prop type, and `className` is all this list actually uses.
-  icon: ComponentType<{ className?: string }>
-  label: string
-  description: string
-}
+  icon: ComponentType<{ className?: string }>;
+  label: string;
+  description: string;
+};
 
 // "Nhập báo cáo" dùng NotebookPen (lucide) — icon y hệt nút "Nhập báo cáo" thật ở cột Thao tác.
 // 2 dòng còn lại dùng đúng icon lucide 2 nút toolbar đang khoá (ProductionJobOperationsTab.tsx)
@@ -33,23 +32,23 @@ type ActionRow = {
 const actions: ActionRow[] = [
   {
     icon: NotebookPen,
-    label: "Nhập báo cáo",
+    label: 'Nhập báo cáo',
     description:
       'Bấm "Nhập báo cáo" ở cột Thao tác để ghi SL hoàn thành/không đạt của lần này, kèm ngày, ghi chú và ảnh — số được cộng dồn vào SL hiện có.',
   },
   {
     icon: Logs,
-    label: "Xem lịch sử cập nhật",
+    label: 'Xem lịch sử cập nhật',
     description:
-      "Xem lại các lần sửa SL hoàn thành trước đó. Chưa được xây dựng.",
+      'Xem lại các lần sửa SL hoàn thành trước đó. Chưa được xây dựng.',
   },
   {
     icon: Send,
-    label: "Gửi đi gia công ngoài",
+    label: 'Gửi đi gia công ngoài',
     description:
-      "Ghi nhận số lượng đã gửi cho công đoạn gia công ngoài. Chưa được xây dựng.",
+      'Ghi nhận số lượng đã gửi cho công đoạn gia công ngoài. Chưa được xây dựng.',
   },
-]
+];
 
 // Chú thích cho tab "Công đoạn sản xuất" — nằm full-width dưới bảng (ProductionJobOperationsTab.tsx),
 // 3 cột ngang trên màn lớn, xếp chồng dọc trên mobile — đúng khuôn card tĩnh
@@ -70,20 +69,20 @@ export function ProductionJobOperationsLegend() {
         </div>
         <ul className="space-y-2">
           {statuses.map((status) => {
-            const { label, dot } = operationProgressStatusStyles[status]
+            const { label, dot } = operationProgressStatusStyles[status];
             return (
               <li key={status} className="flex items-start gap-2">
                 <span
-                  className={cn("mt-1 size-1.5 shrink-0 rounded-full", dot)}
+                  className={cn('mt-1 size-1.5 shrink-0 rounded-full', dot)}
                 />
                 <span className="text-muted-foreground">
                   <strong className="font-medium text-foreground">
                     {label}:
-                  </strong>{" "}
+                  </strong>{' '}
                   {operationProgressStatusDescriptions[status]}
                 </span>
               </li>
-            )
+            );
           })}
         </ul>
       </div>
@@ -101,7 +100,7 @@ export function ProductionJobOperationsLegend() {
               <span className="text-muted-foreground">
                 <strong className="font-medium text-foreground">
                   {action.label}:
-                </strong>{" "}
+                </strong>{' '}
                 {action.description}
               </span>
             </li>
@@ -136,5 +135,5 @@ export function ProductionJobOperationsLegend() {
         </div>
       </div>
     </div>
-  )
+  );
 }

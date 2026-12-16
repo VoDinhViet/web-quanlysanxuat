@@ -1,32 +1,31 @@
-import { createColumnHelper } from "@tanstack/react-table"
-import type { appTableFeatures } from "@/lib/table-features"
-import type { AnyFieldApi } from "@tanstack/react-form"
-import { Trash2 } from "lucide-react"
-
-import { Button } from "@/components/ui/button"
+import type { AnyFieldApi } from '@tanstack/react-form';
+import { createColumnHelper } from '@tanstack/react-table';
+import { Trash2 } from 'lucide-react';
+import { ItemImageCell } from '@/components/shared/primitives/ItemImageCell';
+import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
+import { TableTextCellInput } from '@/components/shared/primitives/TableTextCellInput';
+import { Button } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { ItemImageCell } from "@/components/shared/primitives/ItemImageCell"
-import { NumericCellInput } from "@/components/shared/primitives/NumericCellInput"
-import { TableTextCellInput } from "@/components/shared/primitives/TableTextCellInput"
-import { ColumnHeaderWithHint } from "@/features/inventory-requisitions/components/composites/CreateInventoryRequisitionPickerColumns"
-import { resolveDefaultRequisitionQuantity } from "@/features/inventory-requisitions/schemas/create-inventory-requisition.schema"
-import type { InventoryRequisitionItemFormValue } from "@/features/inventory-requisitions/schemas/create-inventory-requisition.schema"
+} from '@/components/ui/tooltip';
+import { ColumnHeaderWithHint } from '@/features/inventory-requisitions/components/composites/CreateInventoryRequisitionPickerColumns';
+import type { InventoryRequisitionItemFormValue } from '@/features/inventory-requisitions/schemas/create-inventory-requisition.schema';
+import { resolveDefaultRequisitionQuantity } from '@/features/inventory-requisitions/schemas/create-inventory-requisition.schema';
+import type { appTableFeatures } from '@/lib/table-features';
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const createInventoryRequisitionItemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   InventoryRequisitionItemFormValue
->()
+>();
 
 type BuildCreateInventoryRequisitionItemColumnsArgs = {
-  itemsField: AnyFieldApi
-  disabled?: boolean
-}
+  itemsField: AnyFieldApi;
+  disabled?: boolean;
+};
 
 // Own useReactTable columns cho bước ③, cùng khuôn CreateInventoryReceiptPurchaseItemsColumns.tsx —
 // mỗi ô ghi trực tiếp vào `itemsField` qua `row.index`/`row.original`. Cảnh báo vượt ngưỡng dùng
@@ -38,19 +37,19 @@ export function buildCreateInventoryRequisitionItemColumns({
 }: BuildCreateInventoryRequisitionItemColumnsArgs) {
   return createInventoryRequisitionItemColumnHelper.columns([
     createInventoryRequisitionItemColumnHelper.display({
-      id: "index",
-      header: "STT",
-      meta: { headerClassName: "w-10" },
+      id: 'index',
+      header: 'STT',
+      meta: { headerClassName: 'w-10' },
       cell: ({ row }) => (
         <span className="text-muted-foreground">{row.index + 1}</span>
       ),
     }),
     createInventoryRequisitionItemColumnHelper.display({
-      id: "image",
-      header: "Hình ảnh",
+      id: 'image',
+      header: 'Hình ảnh',
       meta: {
-        headerClassName: "w-20 text-center",
-        cellClassName: "py-2 text-center",
+        headerClassName: 'w-20 text-center',
+        cellClassName: 'py-2 text-center',
       },
       cell: ({ row }) => (
         <ItemImageCell
@@ -60,9 +59,9 @@ export function buildCreateInventoryRequisitionItemColumns({
       ),
     }),
     createInventoryRequisitionItemColumnHelper.display({
-      id: "supply",
-      header: "Vật tư",
-      meta: { headerClassName: "min-w-56" },
+      id: 'supply',
+      header: 'Vật tư',
+      meta: { headerClassName: 'min-w-56' },
       cell: ({ row }) => (
         <div>
           <p className="text-xs font-medium text-foreground">
@@ -75,18 +74,18 @@ export function buildCreateInventoryRequisitionItemColumns({
       ),
     }),
     createInventoryRequisitionItemColumnHelper.display({
-      id: "unit",
-      header: "ĐVT",
+      id: 'unit',
+      header: 'ĐVT',
       meta: {
-        headerClassName: "w-16",
-        cellClassName: "text-muted-foreground",
+        headerClassName: 'w-16',
+        cellClassName: 'text-muted-foreground',
       },
       cell: ({ row }) => (
         <span className="text-xs">{row.original.line.unitName}</span>
       ),
     }),
     createInventoryRequisitionItemColumnHelper.display({
-      id: "issuableQuantity",
+      id: 'issuableQuantity',
       header: () => (
         <ColumnHeaderWithHint
           label="Có thể lãnh"
@@ -94,12 +93,12 @@ export function buildCreateInventoryRequisitionItemColumns({
         />
       ),
       meta: {
-        headerClassName: "w-24 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'w-24 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ row }) => {
-        const issuable = row.original.line.issuableQuantity
-        const defaultQty = resolveDefaultRequisitionQuantity(row.original.line)
+        const issuable = row.original.line.issuableQuantity;
+        const defaultQty = resolveDefaultRequisitionQuantity(row.original.line);
         return (
           <button
             type="button"
@@ -107,21 +106,21 @@ export function buildCreateInventoryRequisitionItemColumns({
             title="Bấm để tự điền SL có thể lãnh vào ô SL lãnh"
             disabled={disabled || !defaultQty}
             onClick={() => {
-              if (disabled || !defaultQty) return
-              const item = row.original
+              if (disabled || !defaultQty) return;
+              const item = row.original;
               itemsField.replaceValue(row.index, {
                 ...item,
                 quantity: defaultQty,
-              })
+              });
             }}
           >
             {quantityFormatter.format(issuable)}
           </button>
-        )
+        );
       },
     }),
     createInventoryRequisitionItemColumnHelper.display({
-      id: "bomRemaining",
+      id: 'bomRemaining',
       header: () => (
         <ColumnHeaderWithHint
           label="SL BOM còn lại"
@@ -129,31 +128,31 @@ export function buildCreateInventoryRequisitionItemColumns({
         />
       ),
       meta: {
-        headerClassName: "w-28 text-right",
-        cellClassName: "text-right tabular-nums text-muted-foreground",
+        headerClassName: 'w-28 text-right',
+        cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ row }) => {
-        const { bomQuantity, issuedQuantity } = row.original.line
-        if (bomQuantity === null) return "—"
+        const { bomQuantity, issuedQuantity } = row.original.line;
+        if (bomQuantity === null) return '—';
         return quantityFormatter.format(
-          Math.max(0, bomQuantity - (issuedQuantity ?? 0))
-        )
+          Math.max(0, bomQuantity - (issuedQuantity ?? 0)),
+        );
       },
     }),
     createInventoryRequisitionItemColumnHelper.display({
-      id: "quantity",
-      header: "SL lãnh",
-      meta: { headerClassName: "w-36 text-right" },
+      id: 'quantity',
+      header: 'SL lãnh',
+      meta: { headerClassName: 'w-36 text-right' },
       cell: ({ row }) => {
-        const item = row.original
-        const { issuableQuantity, bomQuantity, issuedQuantity } = item.line
-        const quantity = item.quantity ?? 0
-        const exceedsIssuable = quantity > issuableQuantity
+        const item = row.original;
+        const { issuableQuantity, bomQuantity, issuedQuantity } = item.line;
+        const quantity = item.quantity ?? 0;
+        const exceedsIssuable = quantity > issuableQuantity;
         const bomRemaining =
           bomQuantity === null
             ? null
-            : Math.max(0, bomQuantity - (issuedQuantity ?? 0))
-        const exceedsBom = bomRemaining !== null && quantity > bomRemaining
+            : Math.max(0, bomQuantity - (issuedQuantity ?? 0));
+        const exceedsBom = bomRemaining !== null && quantity > bomRemaining;
 
         return (
           <div>
@@ -177,16 +176,16 @@ export function buildCreateInventoryRequisitionItemColumns({
               </p>
             )}
           </div>
-        )
+        );
       },
     }),
     createInventoryRequisitionItemColumnHelper.display({
-      id: "note",
-      header: "Ghi chú",
-      meta: { headerClassName: "w-48" },
+      id: 'note',
+      header: 'Ghi chú',
+      meta: { headerClassName: 'w-48' },
       cell: ({ row }) => {
-        const item = row.original
-        const inputId = `requisition-item-note-${row.index}`
+        const item = row.original;
+        const inputId = `requisition-item-note-${row.index}`;
         return (
           <>
             <label htmlFor={inputId} className="sr-only">
@@ -202,15 +201,15 @@ export function buildCreateInventoryRequisitionItemColumns({
               }
             />
           </>
-        )
+        );
       },
     }),
     createInventoryRequisitionItemColumnHelper.display({
-      id: "actions",
-      header: "Thao tác",
+      id: 'actions',
+      header: 'Thao tác',
       meta: {
-        headerClassName: "w-14 text-center",
-        cellClassName: "text-center",
+        headerClassName: 'w-14 text-center',
+        cellClassName: 'text-center',
       },
       cell: ({ row }) => (
         <Tooltip>
@@ -233,5 +232,5 @@ export function buildCreateInventoryRequisitionItemColumns({
         </Tooltip>
       ),
     }),
-  ])
+  ]);
 }

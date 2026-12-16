@@ -1,6 +1,6 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { isoDateFilter } from "@/lib/zod-transforms"
+import { isoDateFilter } from '@/lib/zod-transforms';
 
 // Mirrors the backend's GetInventorySuppliesReqDto (GET /api/inventory-supplies). Uses
 // `.catch()` on every field so a hand-mangled URL degrades gracefully instead of throwing and
@@ -12,14 +12,14 @@ export const inventorySuppliesSearchSchema = z.object({
   q: z.string().trim().min(1).optional().catch(undefined),
   supplierId: z.string().trim().min(1).optional().catch(undefined),
   itemCategoryId: z.string().trim().min(1).optional().catch(undefined),
-  status: z.enum(["NORMAL", "WARNING", "SHORTAGE"]).optional().catch(undefined),
+  status: z.enum(['NORMAL', 'WARNING', 'SHORTAGE']).optional().catch(undefined),
   // `yyyy-MM-dd`, calendar date picked in the "Xem tồn tại ngày" field. Undefined = current
   // stock. The Asia/Ho_Chi_Minh end-of-day instant is built in
   // get-supply-inventory.api.ts's `.validator()`, not here — this schema only carries the
   // plain calendar date for the picker/URL.
   asOfDate: isoDateFilter,
-})
+});
 
 export type InventorySuppliesSearchSchema = z.infer<
   typeof inventorySuppliesSearchSchema
->
+>;

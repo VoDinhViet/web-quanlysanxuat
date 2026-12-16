@@ -1,39 +1,39 @@
-import { useParams } from "@tanstack/react-router"
-import { useSuspenseQuery } from "@tanstack/react-query"
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useParams } from '@tanstack/react-router';
 
-import { PageTitleBar } from "@/components/shared/layouts/PageTitleBar"
-import { Surface } from "@/components/shared/layouts/Surface"
-import { purchaseRequestQueryOptions } from "@/features/purchase-requests/api/options"
-import { PurchaseRequestDetailHeader } from "@/features/purchase-requests/components/layouts/PurchaseRequestDetailHeader"
-import { PurchaseRequestItemsSection } from "@/features/purchase-requests/components/sections/PurchaseRequestItemsSection"
-import { PurchaseRequestRejectionNotice } from "@/features/purchase-requests/components/composites/PurchaseRequestRejectionNotice"
-import { PurchaseRequestRelatedNotesCard } from "@/features/purchase-requests/components/composites/PurchaseRequestRelatedNotesCard"
-import { useHasPermission } from "@/hooks/use-permissions"
+import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
+import { Surface } from '@/components/shared/layouts/Surface';
+import { purchaseRequestQueryOptions } from '@/features/purchase-requests/api/options';
+import { PurchaseRequestRejectionNotice } from '@/features/purchase-requests/components/composites/PurchaseRequestRejectionNotice';
+import { PurchaseRequestRelatedNotesCard } from '@/features/purchase-requests/components/composites/PurchaseRequestRelatedNotesCard';
+import { PurchaseRequestDetailHeader } from '@/features/purchase-requests/components/layouts/PurchaseRequestDetailHeader';
+import { PurchaseRequestItemsSection } from '@/features/purchase-requests/components/sections/PurchaseRequestItemsSection';
+import { useHasPermission } from '@/hooks/use-permissions';
 
 export function PurchaseRequestDetailPage() {
   const { purchaseRequestId } = useParams({
-    from: "/(authed)/manage_/purchase-requests_/$purchaseRequestId",
-  })
+    from: '/(authed)/manage_/purchase-requests_/$purchaseRequestId',
+  });
 
   const { data: purchaseRequest } = useSuspenseQuery(
-    purchaseRequestQueryOptions(purchaseRequestId)
-  )
+    purchaseRequestQueryOptions(purchaseRequestId),
+  );
 
   // SL đề xuất/Ghi chú/Xóa dòng đều ghi thật xuống backend giờ — mỗi cell tự chứa mutation riêng
   // và tự invalidate ["purchase-requests"] khi thành công, nên trang không cần giữ bản sao `rows`
   // trong state nữa: đọc thẳng `purchaseRequest.items`, refetch sau invalidate tự resync mọi cột (kể cả 4
   // số tính sống bomDemand/onHand/available/fromStock). `editable` cho phép cả REJECTED — đó là
   // cách duy nhất thoát khỏi REJECTED (sửa/xóa 1 dòng tự đưa status về DRAFT), không chỉ DRAFT.
-  const canUpdate = useHasPermission("purchase-requests:update")
+  const canUpdate = useHasPermission('purchase-requests:update');
 
   return (
     <main className="min-h-svh bg-background text-foreground">
       <PageTitleBar
         title="Chi tiết đề xuất mua hàng"
         breadcrumbs={[
-          { label: "Bảng điều khiển", href: "/manage" },
-          { label: "Quản lý mua hàng" },
-          { label: "Đề xuất mua hàng", href: "/manage/purchase-requests" },
+          { label: 'Bảng điều khiển', href: '/manage' },
+          { label: 'Quản lý mua hàng' },
+          { label: 'Đề xuất mua hàng', href: '/manage/purchase-requests' },
           { label: purchaseRequest.code },
         ]}
       />
@@ -64,5 +64,5 @@ export function PurchaseRequestDetailPage() {
         </div>
       </div>
     </main>
-  )
+  );
 }

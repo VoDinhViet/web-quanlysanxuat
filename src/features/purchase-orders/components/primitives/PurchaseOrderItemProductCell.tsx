@@ -1,20 +1,20 @@
-import { Gallery } from "@solar-icons/react"
-import { format, parseISO } from "date-fns"
+import { Gallery } from '@solar-icons/react';
+import { format, parseISO } from 'date-fns';
 
-import { ZoomableImage } from "@/components/shared/composites/ZoomableImage"
-import { vnZone } from "@/lib/time"
-import type { PurchaseOrderItemDetail } from "@/lib/types/purchase-order.type"
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { vnZone } from '@/lib/time';
+import type { PurchaseOrderItemDetail } from '@/lib/types/purchase-order.type';
 
 type PurchaseOrderItemProductCellProps = {
-  item: PurchaseOrderItemDetail
-}
+  item: PurchaseOrderItemDetail;
+};
 
 export function PurchaseOrderItemProductCell({
   item,
 }: PurchaseOrderItemProductCellProps) {
-  const { item: product, purchaseRequest } = item.purchaseRequestItem
-  const note = item.purchaseRequestItem.note
-  const reason = item.quantityAdjustmentReason
+  const { item: product, purchaseRequest } = item.purchaseRequestItem;
+  const note = item.purchaseRequestItem.note;
+  const reason = item.quantityAdjustmentReason;
 
   return (
     <div className="flex min-w-0 items-start gap-3 py-1">
@@ -39,10 +39,10 @@ export function PurchaseOrderItemProductCell({
             <>
               <span>•</span>
               <span>
-                Cần:{" "}
+                Cần:{' '}
                 {format(
                   parseISO(item.neededDate, { in: vnZone }),
-                  "dd/MM/yyyy"
+                  'dd/MM/yyyy',
                 )}
               </span>
             </>
@@ -60,5 +60,5 @@ export function PurchaseOrderItemProductCell({
         )}
       </div>
     </div>
-  )
+  );
 }

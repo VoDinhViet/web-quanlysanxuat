@@ -1,6 +1,6 @@
-import { z } from "zod"
+import { z } from 'zod';
 
-import { InventoryDocumentStatus } from "@/lib/types/supplier-return.type"
+import { InventoryDocumentStatus } from '@/lib/types/supplier-return.type';
 
 // Mirrors the backend's GetSupplierReturnsReqDto (GET /api/supplier-returns). Every optional
 // field carries `.catch(undefined)` so a hand-mangled URL degrades gracefully instead of taking
@@ -19,8 +19,8 @@ export const supplierReturnsSearchSchema = z.object({
   poCode: z.string().trim().min(1).optional().catch(undefined),
   iqcCode: z.string().trim().min(1).optional().catch(undefined),
   status: z.enum(InventoryDocumentStatus).optional().catch(undefined),
-})
+});
 
 export type SupplierReturnsSearchSchema = z.infer<
   typeof supplierReturnsSearchSchema
->
+>;

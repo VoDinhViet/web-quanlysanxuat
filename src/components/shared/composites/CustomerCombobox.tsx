@@ -1,6 +1,6 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query"
-import { useState } from "react"
-import { useDebounceValue } from "usehooks-ts"
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
+import { useDebounceValue } from 'usehooks-ts';
 
 import {
   Combobox,
@@ -9,24 +9,24 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from "@/components/ui/combobox"
+} from '@/components/ui/combobox';
 import {
   customerQueryOptions,
   customersQueryOptions,
-} from "@/features/customers/api"
-import type { Customer } from "@/lib/types/customer.type"
+} from '@/features/customers/api';
+import type { Customer } from '@/lib/types/customer.type';
 
 type CustomerComboboxProps = {
-  selectedCustomerId?: string
-  onSelectCustomer: (customerId?: string) => void
-}
+  selectedCustomerId?: string;
+  onSelectCustomer: (customerId?: string) => void;
+};
 
 export function CustomerCombobox({
   selectedCustomerId,
   onSelectCustomer,
 }: CustomerComboboxProps) {
-  const [q, setQ] = useDebounceValue("", 300)
-  const [selected, setSelected] = useState<Customer | null>(null)
+  const [q, setQ] = useDebounceValue('', 300);
+  const [selected, setSelected] = useState<Customer | null>(null);
 
   const { data: customers = [], isFetching } = useQuery({
     ...customersQueryOptions({
@@ -36,21 +36,21 @@ export function CustomerCombobox({
     }),
     select: ({ data }) => data,
     placeholderData: keepPreviousData,
-  })
+  });
 
   // `selectedCustomerId` có thể đến từ URL (tải lại trang, link chia sẻ) khi chưa chọn gì trong
   // phiên này — lúc đó lấy tên khách hàng theo id để ô vẫn hiện đúng tên.
   const isRestoredFromId =
-    Boolean(selectedCustomerId) && selected?.id !== selectedCustomerId
+    Boolean(selectedCustomerId) && selected?.id !== selectedCustomerId;
   const { data: restored } = useQuery({
-    ...customerQueryOptions(selectedCustomerId ?? ""),
+    ...customerQueryOptions(selectedCustomerId ?? ''),
     enabled: isRestoredFromId,
-  })
+  });
   const selectedCustomer = selectedCustomerId
     ? isRestoredFromId
       ? (restored ?? null)
       : selected
-    : null
+    : null;
 
   return (
     <div>
@@ -58,8 +58,8 @@ export function CustomerCombobox({
         items={customers}
         value={selectedCustomer}
         onValueChange={(customer) => {
-          setSelected(customer)
-          onSelectCustomer(customer?.id)
+          setSelected(customer);
+          onSelectCustomer(customer?.id);
         }}
         onInputValueChange={setQ}
         itemToStringLabel={(customer) => customer.name}
@@ -74,7 +74,7 @@ export function CustomerCombobox({
 
         <ComboboxContent>
           <ComboboxEmpty>
-            {isFetching ? "Đang tìm..." : "Không tìm thấy khách hàng"}
+            {isFetching ? 'Đang tìm...' : 'Không tìm thấy khách hàng'}
           </ComboboxEmpty>
 
           <ComboboxList>
@@ -87,5 +87,5 @@ export function CustomerCombobox({
         </ComboboxContent>
       </Combobox>
     </div>
-  )
+  );
 }

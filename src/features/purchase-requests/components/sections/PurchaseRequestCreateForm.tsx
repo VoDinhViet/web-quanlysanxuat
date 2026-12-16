@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from "react"
-import { revalidateLogic, useField } from "@tanstack/react-form"
-import { useNavigate } from "@tanstack/react-router"
-import { useServerFn } from "@tanstack/react-start"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { revalidateLogic, useField } from '@tanstack/react-form';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,44 +9,45 @@ import {
   Loader2,
   RotateCcw,
   Save,
-} from "lucide-react"
-import { toast } from "sonner"
-import type { Key } from "react-aria-components"
+} from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import type { Key } from 'react-aria-components';
+import { toast } from 'sonner';
 
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent } from "@/components/ui/tabs"
-import { currentUserQueryOptions } from "@/features/auth/api"
-import { useAppForm } from "@/hooks/use-app-form"
-import { useAutoFocusFirstField } from "@/hooks/use-autofocus-first-field"
-import { restoreFormDraft, useFormDraft } from "@/hooks/use-form-draft"
-import { getStepNav } from "@/lib/wizard-steps"
-import { PurchaseRequestCreateHeaderSection } from "@/features/purchase-requests/components/sections/PurchaseRequestCreateHeaderSection"
-import { PurchaseRequestCreateSupplyPickerSection } from "@/features/purchase-requests/components/sections/PurchaseRequestCreateSupplyPickerSection"
-import { PurchaseRequestCreateQuantitySection } from "@/features/purchase-requests/components/sections/PurchaseRequestCreateQuantitySection"
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { currentUserQueryOptions } from '@/features/auth/api';
+import { createPurchaseRequest } from '@/features/purchase-requests/api/server-functions/create-purchase-request.api';
+import { PurchaseRequestCreateHeaderSection } from '@/features/purchase-requests/components/sections/PurchaseRequestCreateHeaderSection';
+import { PurchaseRequestCreateQuantitySection } from '@/features/purchase-requests/components/sections/PurchaseRequestCreateQuantitySection';
+import type { PurchaseRequestCreateWizardStep } from '@/features/purchase-requests/components/sections/PurchaseRequestCreateStepsTabs';
 import {
   PurchaseRequestCreateStepsTabs,
   purchaseRequestCreateStepItems,
-} from "@/features/purchase-requests/components/sections/PurchaseRequestCreateStepsTabs"
-import { createPurchaseRequest } from "@/features/purchase-requests/api/server-functions/create-purchase-request.api"
+} from '@/features/purchase-requests/components/sections/PurchaseRequestCreateStepsTabs';
+import { PurchaseRequestCreateSupplyPickerSection } from '@/features/purchase-requests/components/sections/PurchaseRequestCreateSupplyPickerSection';
+import type { CreatePurchaseRequestSchema } from '@/features/purchase-requests/schemas/create-purchase-request.schema';
 import {
   createPurchaseRequestFormDefaultValues,
   createPurchaseRequestSchema,
-} from "@/features/purchase-requests/schemas/create-purchase-request.schema"
-import type { PurchaseRequestCreateWizardStep } from "@/features/purchase-requests/components/sections/PurchaseRequestCreateStepsTabs"
-import type { CreatePurchaseRequestSchema } from "@/features/purchase-requests/schemas/create-purchase-request.schema"
+} from '@/features/purchase-requests/schemas/create-purchase-request.schema';
+import { useAppForm } from '@/hooks/use-app-form';
+import { useAutoFocusFirstField } from '@/hooks/use-autofocus-first-field';
+import { restoreFormDraft, useFormDraft } from '@/hooks/use-form-draft';
+import { getStepNav } from '@/lib/wizard-steps';
 
 export function PurchaseRequestCreateForm() {
-  const navigate = useNavigate({ from: "/manage/purchase-requests/create" })
-  const queryClient = useQueryClient()
-  const createPurchaseRequestFn = useServerFn(createPurchaseRequest)
+  const navigate = useNavigate({ from: '/manage/purchase-requests/create' });
+  const queryClient = useQueryClient();
+  const createPurchaseRequestFn = useServerFn(createPurchaseRequest);
 
   // Phòng ban mặc định = phòng ban của người đang đăng nhập (hồ sơ đã được nạp sẵn ở layout
   // `(authed)`), vẫn đổi được ở ô Phòng ban.
-  const { data: currentUser } = useQuery(currentUserQueryOptions)
+  const { data: currentUser } = useQuery(currentUserQueryOptions);
   const defaultValues = {
     ...createPurchaseRequestFormDefaultValues,
-    departmentId: currentUser?.departmentId ?? "",
-  }
+    departmentId: currentUser?.departmentId ?? '',
+  };
 
   // -v2: the item shape changed (itemLabel → itemCode/itemName/itemUnit/minStock, for the
   // picker-table redesign) — a v1 key would let restoreFormDraft() write a stale-shaped draft
@@ -56,9 +56,9 @@ export function PurchaseRequestCreateForm() {
   // create-purchase-quotation-v2.
   const { draft, saveDraft, clearDraft } =
     useFormDraft<CreatePurchaseRequestSchema>(
-      "qlsx:draft:create-purchase-request-v3"
-    )
-  const draftRestoredRef = useRef(false)
+      'qlsx:draft:create-purchase-request-v3',
+    );
+  const draftRestoredRef = useRef(false);
 
   // Trả về void (giống createOrder/createInventoryReceipt) — backend không trả id nên điều hướng
   // về danh sách, không vào thẳng trang chi tiết vừa tạo.
@@ -66,19 +66,19 @@ export function PurchaseRequestCreateForm() {
     mutationFn: (value: CreatePurchaseRequestSchema) =>
       createPurchaseRequestFn({ data: value }),
     onSuccess: async () => {
-      clearDraft()
+      clearDraft();
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey: ["purchase-requests"] }),
-        queryClient.invalidateQueries({ queryKey: ["reports"] }),
-      ])
-      toast.success("Đã tạo đề xuất mua hàng")
+        queryClient.invalidateQueries({ queryKey: ['purchase-requests'] }),
+        queryClient.invalidateQueries({ queryKey: ['reports'] }),
+      ]);
+      toast.success('Đã tạo đề xuất mua hàng');
       await navigate({
-        to: "/manage/purchase-requests",
+        to: '/manage/purchase-requests',
         search: { page: 1, limit: 10 },
-      })
+      });
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
   const form = useAppForm({
     defaultValues,
@@ -87,21 +87,21 @@ export function PurchaseRequestCreateForm() {
       onDynamic: createPurchaseRequestSchema,
     },
     onSubmit: ({ value }) => create(value).catch(() => undefined),
-  })
+  });
 
-  const [step, setStep] = useState<PurchaseRequestCreateWizardStep>("supplies")
+  const [step, setStep] = useState<PurchaseRequestCreateWizardStep>('supplies');
   const canGoToQuantities =
-    useField({ form, name: "items" }).state.value.length > 0
+    useField({ form, name: 'items' }).state.value.length > 0;
 
   // RAC's onSelectionChange returns a `Key` (string | number); `find` narrows it back
   // without a cast, and an unrecognised value simply doesn't switch steps.
   function handleStepChange(key: Key) {
     const nextStep = purchaseRequestCreateStepItems.find(
-      (item) => item.value === String(key)
-    )
+      (item) => item.value === String(key),
+    );
 
     if (nextStep) {
-      setStep(nextStep.value)
+      setStep(nextStep.value);
     }
   }
 
@@ -111,30 +111,30 @@ export function PurchaseRequestCreateForm() {
   // gate a fresh form goes through.
   useEffect(() => {
     if (!draftRestoredRef.current && draft) {
-      draftRestoredRef.current = true
+      draftRestoredRef.current = true;
       // Bản nháp cũ có thể chưa chọn phòng ban — giữ phòng ban mặc định của người dùng.
       restoreFormDraft(form, {
         ...draft,
         departmentId: draft.departmentId || defaultValues.departmentId,
-      })
+      });
     }
-  }, [draft, form, defaultValues.departmentId])
+  }, [draft, form, defaultValues.departmentId]);
 
   const { prevStep, prevLabel, nextStep, nextLabel } = getStepNav(
     purchaseRequestCreateStepItems,
-    step
-  )
+    step,
+  );
 
-  const formRef = useAutoFocusFirstField<HTMLFormElement>()
+  const formRef = useAutoFocusFirstField<HTMLFormElement>();
 
   return (
     <form
       ref={formRef}
       onSubmit={(event) => {
-        event.preventDefault()
-        event.stopPropagation()
-        if (form.state.isSubmitting) return
-        form.handleSubmit()
+        event.preventDefault();
+        event.stopPropagation();
+        if (form.state.isSubmitting) return;
+        form.handleSubmit();
       }}
       noValidate
       className="space-y-6"
@@ -184,7 +184,7 @@ export function PurchaseRequestCreateForm() {
               className="text-muted-foreground hover:text-foreground"
               onClick={() =>
                 void navigate({
-                  to: "/manage/purchase-requests",
+                  to: '/manage/purchase-requests',
                   search: { page: 1, limit: 10 },
                 })
               }
@@ -209,10 +209,10 @@ export function PurchaseRequestCreateForm() {
                 variant="ghost"
                 disabled={isPending}
                 onClick={() => {
-                  form.reset()
-                  restoreFormDraft(form, defaultValues)
-                  clearDraft()
-                  setStep("supplies")
+                  form.reset();
+                  restoreFormDraft(form, defaultValues);
+                  clearDraft();
+                  setStep('supplies');
                 }}
               >
                 <RotateCcw className="size-4" />
@@ -223,8 +223,8 @@ export function PurchaseRequestCreateForm() {
                 variant="outline"
                 disabled={isPending}
                 onClick={() => {
-                  saveDraft(form.state.values)
-                  toast.success("Đã lưu nháp")
+                  saveDraft(form.state.values);
+                  toast.success('Đã lưu nháp');
                 }}
               >
                 <FileText className="size-4" />
@@ -257,5 +257,5 @@ export function PurchaseRequestCreateForm() {
         </div>
       </div>
     </form>
-  )
+  );
 }

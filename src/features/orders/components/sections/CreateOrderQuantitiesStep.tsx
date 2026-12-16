@@ -1,7 +1,7 @@
-import { useMemo } from "react"
-import { useField } from "@tanstack/react-form"
-import { flexRender, useTable } from "@tanstack/react-table"
-import { appTableFeatures } from "@/lib/table-features"
+import { useField } from '@tanstack/react-form';
+import { flexRender, useTable } from '@tanstack/react-table';
+import { useMemo } from 'react';
+import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
 import {
   Table,
@@ -10,11 +10,11 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { TableEmpty } from "@/components/shared/primitives/TableEmpty"
-import { buildCreateOrderQuantitiesColumns } from "@/features/orders/components/composites/CreateOrderQuantitiesColumns"
-import { createOrderFormDefaultValues } from "@/features/orders/schemas/create-order.schema"
-import { withForm } from "@/hooks/use-app-form"
+} from '@/components/ui/table';
+import { buildCreateOrderQuantitiesColumns } from '@/features/orders/components/composites/CreateOrderQuantitiesColumns';
+import { createOrderFormDefaultValues } from '@/features/orders/schemas/create-order.schema';
+import { withForm } from '@/hooks/use-app-form';
+import { appTableFeatures } from '@/lib/table-features';
 
 // Nửa đầu bước ③ đã gộp (CreateOrderStepsTabs.tsx): đúng những sản phẩm đã tick ở bước ②
 // (CreateOrderSelectItemsStep.tsx), mọi field nhập tay đều inline ngay trong bảng
@@ -29,21 +29,21 @@ export const CreateOrderQuantitiesStep = withForm({
   render: function Render({ form, disabled }) {
     // `useField`, không phải `form.Field`'s render-prop — useTable/useMemo dưới là hook thật,
     // chỉ gọi được ở top level component. Cùng idiom PurchaseRequestCreateQuantitySection.tsx.
-    const itemsField = useField({ form, name: "items" })
-    const items = itemsField.state.value
-    const currency = useField({ form, name: "currency" }).state.value
+    const itemsField = useField({ form, name: 'items' });
+    const items = itemsField.state.value;
+    const currency = useField({ form, name: 'currency' }).state.value;
 
     const columns = useMemo(
       () =>
         buildCreateOrderQuantitiesColumns({ itemsField, disabled, currency }),
-      [itemsField, disabled, currency]
-    )
+      [itemsField, disabled, currency],
+    );
 
     const table = useTable({
       data: items,
       columns,
       features: appTableFeatures,
-    })
+    });
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -68,7 +68,7 @@ export const CreateOrderQuantitiesStep = withForm({
                     {!header.isPlaceholder &&
                       flexRender(
                         header.column.columnDef.header,
-                        header.getContext()
+                        header.getContext(),
                       )}
                   </TableHead>
                 ))}
@@ -95,7 +95,7 @@ export const CreateOrderQuantitiesStep = withForm({
                       >
                         {flexRender(
                           cell.column.columnDef.cell,
-                          cell.getContext()
+                          cell.getContext(),
                         )}
                       </TableCell>
                     ))}
@@ -106,6 +106,6 @@ export const CreateOrderQuantitiesStep = withForm({
           </Table>
         </div>
       </div>
-    )
+    );
   },
-})
+});

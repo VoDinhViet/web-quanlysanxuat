@@ -1,12 +1,12 @@
-import { useState } from "react"
-import { useServerFn } from "@tanstack/react-start"
-import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query"
-import { NumericFormat } from "react-number-format"
-import { toast } from "sonner"
+import { keepPreviousData, useMutation, useQuery } from '@tanstack/react-query';
+import { useServerFn } from '@tanstack/react-start';
+import { useState } from 'react';
+import { NumericFormat } from 'react-number-format';
+import { toast } from 'sonner';
 
-import { Pagination } from "@/components/shared/composites/Pagination"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Pagination } from '@/components/shared/composites/Pagination';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -14,8 +14,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { Input } from "@/components/ui/input"
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
 import {
   Table,
   TableBody,
@@ -23,68 +23,68 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { finishedGoodsReceiptItemsQueryOptions } from "@/features/inventory-receipts/api/options/finished-goods-receipt-items.options"
-import { postFinishedGoodsReceipt } from "@/features/inventory-receipts/api/server-functions/post-finished-goods-receipt.api"
+} from '@/components/ui/table';
+import { finishedGoodsReceiptItemsQueryOptions } from '@/features/inventory-receipts/api/options/finished-goods-receipt-items.options';
+import { postFinishedGoodsReceipt } from '@/features/inventory-receipts/api/server-functions/post-finished-goods-receipt.api';
 import type {
   InventoryReceiptDetail,
   InventoryReceiptItem,
-} from "@/lib/types/inventory-receipt.type"
+} from '@/lib/types/inventory-receipt.type';
 
 type PostFinishedGoodsReceiptDialogProps = {
-  inventoryReceipt: InventoryReceiptDetail
-  onClose: () => void
-  onPosted: () => Promise<unknown>
-}
+  inventoryReceipt: InventoryReceiptDetail;
+  onClose: () => void;
+  onPosted: () => Promise<unknown>;
+};
 
 type CountedLine = {
-  actualQuantity: number | undefined
-  note: string
-}
+  actualQuantity: number | undefined;
+  note: string;
+};
 
 // Dòng kho đã sửa: nhớ SL trên phiếu để chấm lỗi được cả khi dòng đang nằm ở trang khác.
-type EditedLine = CountedLine & { orderedQuantity: number }
+type EditedLine = CountedLine & { orderedQuantity: number };
 
-const quantityFormatter = new Intl.NumberFormat("vi-VN")
+const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
-const LINES_PER_PAGE = 10
+const LINES_PER_PAGE = 10;
 
 // `numeric(18,3)`: làm tròn 3 số lẻ để phép trừ không dính sai số dấu phẩy động.
 function getShortageQuantity(
   orderedQuantity: number,
-  actualQuantity: number | undefined
+  actualQuantity: number | undefined,
 ): number {
-  if (actualQuantity === undefined) return 0
+  if (actualQuantity === undefined) return 0;
 
-  return Math.round((orderedQuantity - actualQuantity) * 1000) / 1000
+  return Math.round((orderedQuantity - actualQuantity) * 1000) / 1000;
 }
 
 // Dòng nào sai thì trả câu báo lỗi ngắn, dòng hợp lệ trả null.
 function resolveCountedLineError(
   orderedQuantity: number,
-  countedLine: CountedLine
+  countedLine: CountedLine,
 ): string | null {
-  const { actualQuantity, note } = countedLine
+  const { actualQuantity, note } = countedLine;
   if (actualQuantity === undefined || actualQuantity <= 0) {
-    return "Nhập số lượng thực đếm lớn hơn 0 (không nhận được gì thì hủy phiếu)."
+    return 'Nhập số lượng thực đếm lớn hơn 0 (không nhận được gì thì hủy phiếu).';
   }
   if (actualQuantity > orderedQuantity) {
-    return "Không được lớn hơn số lượng trên phiếu."
+    return 'Không được lớn hơn số lượng trên phiếu.';
   }
-  if (actualQuantity < orderedQuantity && note.trim() === "") {
-    return "Thiếu so với phiếu — ghi lý do thiếu."
+  if (actualQuantity < orderedQuantity && note.trim() === '') {
+    return 'Thiếu so với phiếu — ghi lý do thiếu.';
   }
 
-  return null
+  return null;
 }
 
 type ReceivedQuantityRowProps = {
-  receiptItem: InventoryReceiptItem
-  countedLine: CountedLine
-  lineError: string | null
-  disabled: boolean
-  onChange: (patch: Partial<CountedLine>) => void
-}
+  receiptItem: InventoryReceiptItem;
+  countedLine: CountedLine;
+  lineError: string | null;
+  disabled: boolean;
+  onChange: (patch: Partial<CountedLine>) => void;
+};
 
 // Một dòng thành phẩm: SL trên phiếu cạnh ô thực đếm; ô lý do chỉ mở khi đếm thiếu.
 function ReceivedQuantityRow({
@@ -96,9 +96,9 @@ function ReceivedQuantityRow({
 }: ReceivedQuantityRowProps) {
   const shortageQuantity = getShortageQuantity(
     receiptItem.quantity,
-    countedLine.actualQuantity
-  )
-  const isShort = shortageQuantity > 0
+    countedLine.actualQuantity,
+  );
+  const isShort = shortageQuantity > 0;
 
   return (
     <TableRow className="h-14 bg-card hover:bg-muted/25">
@@ -113,7 +113,7 @@ function ReceivedQuantityRow({
       <TableCell className="text-right tabular-nums">
         <span className="font-medium text-foreground">
           {quantityFormatter.format(receiptItem.quantity)}
-        </span>{" "}
+        </span>{' '}
         <span className="text-xs text-muted-foreground">
           {receiptItem.unit.name}
         </span>
@@ -123,7 +123,7 @@ function ReceivedQuantityRow({
           <NumericFormat
             customInput={Input}
             className="h-8 w-28 text-right text-sm tabular-nums"
-            value={countedLine.actualQuantity ?? ""}
+            value={countedLine.actualQuantity ?? ''}
             thousandSeparator="."
             decimalSeparator=","
             decimalScale={3}
@@ -158,9 +158,9 @@ function ReceivedQuantityRow({
           value={countedLine.note}
           maxLength={500}
           disabled={disabled || !isShort}
-          placeholder={isShort ? "Lý do thiếu (bắt buộc)" : ""}
+          placeholder={isShort ? 'Lý do thiếu (bắt buộc)' : ''}
           aria-label={`Lý do thiếu — ${receiptItem.item.name}`}
-          aria-invalid={isShort && countedLine.note.trim() === ""}
+          aria-invalid={isShort && countedLine.note.trim() === ''}
           onChange={(event) => onChange({ note: event.target.value })}
         />
         {lineError && (
@@ -170,7 +170,7 @@ function ReceivedQuantityRow({
         )}
       </TableCell>
     </TableRow>
-  )
+  );
 }
 
 // Hộp thoại "Xác nhận nhập kho" của phiếu thành phẩm từ OQC: kho nhập SL thực đếm từng dòng (mặc
@@ -181,11 +181,11 @@ export function PostFinishedGoodsReceiptDialog({
   onClose,
   onPosted,
 }: PostFinishedGoodsReceiptDialogProps) {
-  const postFinishedGoodsReceiptFn = useServerFn(postFinishedGoodsReceipt)
-  const [page, setPage] = useState(1)
+  const postFinishedGoodsReceiptFn = useServerFn(postFinishedGoodsReceipt);
+  const [page, setPage] = useState(1);
   const [editedLineByItemId, setEditedLineByItemId] = useState(
-    () => new Map<string, EditedLine>()
-  )
+    () => new Map<string, EditedLine>(),
+  );
 
   const receiptItemsQuery = useQuery({
     ...finishedGoodsReceiptItemsQueryOptions({
@@ -194,7 +194,7 @@ export function PostFinishedGoodsReceiptDialog({
       limit: LINES_PER_PAGE,
     }),
     placeholderData: keepPreviousData,
-  })
+  });
 
   const { mutate: confirmReceipt, isPending } = useMutation({
     mutationFn: () =>
@@ -209,40 +209,40 @@ export function PostFinishedGoodsReceiptDialog({
         },
       }),
     onSuccess: async () => {
-      await onPosted()
-      onClose()
+      await onPosted();
+      onClose();
     },
     onError: (error) => toast.error(error.message),
-  })
+  });
 
-  const editedLines = [...editedLineByItemId.values()]
+  const editedLines = [...editedLineByItemId.values()];
   const invalidLineCount = editedLines.filter((editedLine) =>
-    resolveCountedLineError(editedLine.orderedQuantity, editedLine)
-  ).length
+    resolveCountedLineError(editedLine.orderedQuantity, editedLine),
+  ).length;
   const totalShortageQuantity = editedLines.reduce(
     (total, editedLine) =>
       total +
       getShortageQuantity(
         editedLine.orderedQuantity,
-        editedLine.actualQuantity
+        editedLine.actualQuantity,
       ),
-    0
-  )
-  const totalRecords = receiptItemsQuery.data?.pagination.totalRecords ?? 0
+    0,
+  );
+  const totalRecords = receiptItemsQuery.data?.pagination.totalRecords ?? 0;
 
   const updateCountedLine = (
     receiptItem: InventoryReceiptItem,
-    patch: Partial<CountedLine>
+    patch: Partial<CountedLine>,
   ) =>
     setEditedLineByItemId((current) => {
       const editedLine: EditedLine = current.get(receiptItem.id) ?? {
         orderedQuantity: receiptItem.quantity,
         actualQuantity: receiptItem.quantity,
-        note: "",
-      }
+        note: '',
+      };
 
-      return new Map(current).set(receiptItem.id, { ...editedLine, ...patch })
-    })
+      return new Map(current).set(receiptItem.id, { ...editedLine, ...patch });
+    });
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
@@ -250,7 +250,7 @@ export function PostFinishedGoodsReceiptDialog({
         <DialogHeader>
           <DialogTitle>Xác nhận nhập kho thành phẩm</DialogTitle>
           <DialogDescription>
-            Phiếu{" "}
+            Phiếu{' '}
             <span className="font-mono font-medium text-foreground">
               {inventoryReceipt.code}
             </span>
@@ -286,11 +286,11 @@ export function PostFinishedGoodsReceiptDialog({
               </TableHeader>
               <TableBody>
                 {receiptItemsQuery.data.data.map((receiptItem) => {
-                  const editedLine = editedLineByItemId.get(receiptItem.id)
+                  const editedLine = editedLineByItemId.get(receiptItem.id);
                   const countedLine: CountedLine = editedLine ?? {
                     actualQuantity: receiptItem.quantity,
-                    note: "",
-                  }
+                    note: '',
+                  };
 
                   return (
                     <ReceivedQuantityRow
@@ -299,14 +299,14 @@ export function PostFinishedGoodsReceiptDialog({
                       countedLine={countedLine}
                       lineError={resolveCountedLineError(
                         receiptItem.quantity,
-                        countedLine
+                        countedLine,
                       )}
                       disabled={isPending}
                       onChange={(patch) =>
                         updateCountedLine(receiptItem, patch)
                       }
                     />
-                  )
+                  );
                 })}
               </TableBody>
             </Table>
@@ -353,10 +353,10 @@ export function PostFinishedGoodsReceiptDialog({
               isPending || receiptItemsQuery.isError || invalidLineCount > 0
             }
           >
-            {isPending ? "Đang xử lý…" : "Xác nhận nhập kho"}
+            {isPending ? 'Đang xử lý…' : 'Xác nhận nhập kho'}
           </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  )
+  );
 }

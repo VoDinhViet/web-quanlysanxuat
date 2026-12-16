@@ -1,23 +1,23 @@
-import { Link } from "@tanstack/react-router"
-import type { ReactNode } from "react"
+import { Link } from '@tanstack/react-router';
+import type { ReactNode } from 'react';
 
-import { NcrSectionCard } from "@/features/ncrs/components/layouts/NcrSectionCard"
+import { NcrSectionCard } from '@/features/ncrs/components/layouts/NcrSectionCard';
 import {
   NcrOqcRefBadge,
   NcrStatusBadge,
-} from "@/features/ncrs/components/primitives/NcrBadges"
-import { ncrProductionActionLabels } from "@/lib/types/ncr.type"
-import { productionOrderStatusLabels } from "@/lib/types/production-order.type"
-import type { NcrDetail, NcrOqcRef } from "@/lib/types/ncr.type"
+} from '@/features/ncrs/components/primitives/NcrBadges';
+import type { NcrDetail, NcrOqcRef } from '@/lib/types/ncr.type';
+import { ncrProductionActionLabels } from '@/lib/types/ncr.type';
+import { productionOrderStatusLabels } from '@/lib/types/production-order.type';
 
 type NcrTraceCardProps = {
-  ncr: NcrDetail
-}
+  ncr: NcrDetail;
+};
 
 type TraceGroupProps = {
-  title: string
-  children: ReactNode
-}
+  title: string;
+  children: ReactNode;
+};
 
 function TraceGroup({ title, children }: TraceGroupProps) {
   return (
@@ -25,7 +25,7 @@ function TraceGroup({ title, children }: TraceGroupProps) {
       <p className="text-xs font-medium text-muted-foreground">{title}</p>
       <ul className="space-y-2">{children}</ul>
     </div>
-  )
+  );
 }
 
 function TraceRow({ children }: { children: ReactNode }) {
@@ -33,10 +33,10 @@ function TraceRow({ children }: { children: ReactNode }) {
     <li className="flex items-center justify-between gap-2 text-sm">
       {children}
     </li>
-  )
+  );
 }
 
-const monoLinkClassName = "font-mono font-medium text-primary hover:underline"
+const monoLinkClassName = 'font-mono font-medium text-primary hover:underline';
 
 function OqcTraceRow({ oqc }: { oqc: NcrOqcRef }) {
   return (
@@ -50,7 +50,7 @@ function OqcTraceRow({ oqc }: { oqc: NcrOqcRef }) {
       </Link>
       <NcrOqcRefBadge oqc={oqc} />
     </TraceRow>
-  )
+  );
 }
 
 // Truy vết hai chiều của NCR: nó từ đâu ra (OQC nguồn / NCR cha) và sau xử lý đã sinh gì
@@ -62,7 +62,7 @@ export function NcrTraceCard({ ncr }: NcrTraceCardProps) {
     productionOrders,
     reinspections,
     childNcrs,
-  } = ncr
+  } = ncr;
 
   return (
     <NcrSectionCard
@@ -107,7 +107,7 @@ export function NcrTraceCard({ ncr }: NcrTraceCardProps) {
                   {productionOrder.code}
                 </Link>
                 <span className="text-xs text-muted-foreground">
-                  {ncrProductionActionLabels[productionOrder.ncrAction]} ·{" "}
+                  {ncrProductionActionLabels[productionOrder.ncrAction]} ·{' '}
                   {productionOrderStatusLabels[productionOrder.status]}
                 </span>
               </TraceRow>
@@ -141,5 +141,5 @@ export function NcrTraceCard({ ncr }: NcrTraceCardProps) {
         )}
       </div>
     </NcrSectionCard>
-  )
+  );
 }

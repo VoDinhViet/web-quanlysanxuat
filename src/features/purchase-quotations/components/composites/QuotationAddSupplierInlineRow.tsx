@@ -1,16 +1,16 @@
-import { TableCell, TableRow } from "@/components/ui/table"
-import { QuotationTreeGuide } from "@/features/purchase-quotations/components/composites/QuotationTreeGuide"
-import { ComboboxField } from "@/components/shared/composites/ComboboxField"
-import { useGetSupplierOptions } from "@/features/suppliers/api"
-import type { QuotationItemSupplierValue } from "@/features/purchase-quotations/schemas/create-purchase-quotation.schema"
+import { ComboboxField } from '@/components/shared/composites/ComboboxField';
+import { TableCell, TableRow } from '@/components/ui/table';
+import { QuotationTreeGuide } from '@/features/purchase-quotations/components/composites/QuotationTreeGuide';
+import type { QuotationItemSupplierValue } from '@/features/purchase-quotations/schemas/create-purchase-quotation.schema';
+import { useGetSupplierOptions } from '@/features/suppliers/api';
 
 type QuotationAddSupplierInlineRowProps = {
-  itemIndex: number
-  assignedSupplierIds: ReadonlySet<string>
-  disabled?: boolean
-  hasSuppliers: boolean
-  onAdd: (supplier: QuotationItemSupplierValue) => void
-}
+  itemIndex: number;
+  assignedSupplierIds: ReadonlySet<string>;
+  disabled?: boolean;
+  hasSuppliers: boolean;
+  onAdd: (supplier: QuotationItemSupplierValue) => void;
+};
 
 // Last child row of a vật tư: pick an NCC right in the table — it is appended immediately as a
 // new child row (price/leadtime/note then edit inline). `value` stays undefined so the combobox
@@ -23,11 +23,11 @@ export function QuotationAddSupplierInlineRow({
   onAdd,
 }: QuotationAddSupplierInlineRowProps) {
   const { suppliers, options, isFetching, onSearchChange } =
-    useGetSupplierOptions()
+    useGetSupplierOptions();
 
   const availableOptions = options.filter(
-    (option) => !assignedSupplierIds.has(option.value)
-  )
+    (option) => !assignedSupplierIds.has(option.value),
+  );
 
   return (
     <TableRow className="h-12 bg-card hover:bg-card">
@@ -39,14 +39,14 @@ export function QuotationAddSupplierInlineRow({
               id={`quotation-add-supplier-${itemIndex}`}
               placeholder={
                 hasSuppliers
-                  ? "+ Thêm nhà cung cấp khác (gõ mã hoặc tên)..."
-                  : "+ Thêm nhà cung cấp đầu tiên (gõ mã hoặc tên)..."
+                  ? '+ Thêm nhà cung cấp khác (gõ mã hoặc tên)...'
+                  : '+ Thêm nhà cung cấp đầu tiên (gõ mã hoặc tên)...'
               }
               value={undefined}
               disabled={disabled}
               onValueChange={(supplierId) => {
-                const supplier = suppliers.find((s) => s.id === supplierId)
-                if (!supplier) return
+                const supplier = suppliers.find((s) => s.id === supplierId);
+                if (!supplier) return;
                 onAdd({
                   supplierId: supplier.id,
                   supplierLabel: supplier.name,
@@ -54,9 +54,9 @@ export function QuotationAddSupplierInlineRow({
                   quotationUnit: undefined,
                   quotationQuantity: undefined,
                   leadTimeDays: undefined,
-                  note: "",
+                  note: '',
                   files: [],
-                })
+                });
               }}
               options={availableOptions}
               onSearchChange={onSearchChange}
@@ -67,5 +67,5 @@ export function QuotationAddSupplierInlineRow({
         </div>
       </TableCell>
     </TableRow>
-  )
+  );
 }
