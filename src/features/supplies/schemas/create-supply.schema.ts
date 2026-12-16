@@ -9,9 +9,9 @@ import { emptyToUndefined } from '@/lib/zod-transforms';
 // user-entered and required; the backend 409s on a duplicate code + revision). Every optional field transforms "" straight to undefined here, so the parsed value
 // is already wire-ready — no separate mapping step. Deliberately shares no field definitions
 // with update-supply.schema.ts: the two flows evolve independently. No `supplyGroupId`/
-// `type` (INTERNAL/CUSTOMER) — both concepts were dropped when products+supplies merged into
-// `items` (be-quanlysanxuat/docs/decisions/items-merge.md), taking the "CUSTOMER requires a
-// customer" rule with them. No `attachments` — `supply_attachments` was dropped too.
+// `type` (INTERNAL/PARTNER) — both concepts were dropped when products+supplies merged into
+// `items` (be-quanlysanxuat/docs/decisions/items-merge.md), taking the "PARTNER requires a
+// partner" rule with them. No `attachments` — `supply_attachments` was dropped too.
 export const createSupplySchema = z.object({
   code: z
     .string()
@@ -24,7 +24,7 @@ export const createSupplySchema = z.object({
     .min(1, 'Vui lòng nhập tên vật tư')
     .max(255, 'Tên vật tư tối đa 255 ký tự'),
   unitId: z.string().trim().min(1, 'Vui lòng chọn đơn vị tính'),
-  customerId: z.string().trim().transform(emptyToUndefined),
+  partnerId: z.string().trim().transform(emptyToUndefined),
   itemCategoryId: z.string().trim().transform(emptyToUndefined),
   image: imageFieldSchema,
   status: z.enum(ItemStatus),
@@ -87,7 +87,7 @@ export const createSupplyFormDefaultValues: CreateSupplySchema = {
   code: '',
   name: '',
   unitId: '',
-  customerId: '',
+  partnerId: '',
   itemCategoryId: '',
   image: null,
   status: ItemStatus.ACTIVE,

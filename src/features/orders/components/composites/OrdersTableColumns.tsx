@@ -77,8 +77,8 @@ export function buildOrderColumns(options?: BuildOrderColumnsOptions) {
         );
       },
     }),
-    orderColumnHelper.accessor((row) => row.customer?.name ?? '--', {
-      id: 'customer',
+    orderColumnHelper.accessor((row) => row.partner?.name ?? '--', {
+      id: 'partner',
       header: 'Khách hàng',
       meta: { headerClassName: 'min-w-44' },
     }),

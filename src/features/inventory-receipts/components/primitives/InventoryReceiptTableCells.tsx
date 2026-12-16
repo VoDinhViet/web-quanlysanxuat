@@ -21,7 +21,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { deleteInventoryReceipt } from '@/features/inventory-receipts/api/server-functions/delete-inventory-receipt.api';
-import type { CustomerRef } from '@/lib/types/customer.type';
+import type { BusinessPartnerRef } from '@/lib/types/business-partner.type';
 import type {
   InventoryReceipt,
   InventoryReceiptProductionOrderRef,
@@ -70,19 +70,19 @@ export function PurchaseOrderLinks({
 type InventoryReceiptSourceCellProps = {
   purchaseOrders: InventoryReceiptPurchaseOrderRef[];
   supplier: SupplierRef | null;
-  customer: CustomerRef | null;
+  partner: BusinessPartnerRef | null;
   purchaseRequest: InventoryReceiptPurchaseRequestRef | null;
   productionOrder: InventoryReceiptProductionOrderRef | null;
 };
 
-// Ưu tiên hiển thị PO → NCC → Khách hàng → PR → "—". `supplier`/`customer` loại trừ lẫn nhau
+// Ưu tiên hiển thị PO → NCC → Khách hàng → PR → "—". `supplier`/`partner` loại trừ lẫn nhau
 // (E253) nên không bao giờ cùng có giá trị. `productionOrder` không tham gia hiển thị (phiếu từ
 // LSX hiếm khi cũng gắn NCC/PO) nhưng vẫn nhận qua props để chữ ký khớp đủ 5 nguồn gốc có thể có
 // trên một phiếu — tránh gọi nhầm thiếu tham số khi thêm cột khác sau này.
 export function InventoryReceiptSourceCell({
   purchaseOrders,
   supplier,
-  customer,
+  partner,
   purchaseRequest,
 }: InventoryReceiptSourceCellProps) {
   if (purchaseOrders.length > 0) {
@@ -93,8 +93,8 @@ export function InventoryReceiptSourceCell({
     return <SupplierLink supplier={supplier} />;
   }
 
-  if (customer) {
-    return <span className="text-xs text-foreground">{customer.name}</span>;
+  if (partner) {
+    return <span className="text-xs text-foreground">{partner.name}</span>;
   }
 
   if (purchaseRequest) {

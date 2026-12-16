@@ -2,7 +2,7 @@ import { useField } from '@tanstack/react-form';
 import { useEffect } from 'react';
 import type { ComboboxOption } from '@/components/shared/composites/ComboboxField';
 import { ComboboxField } from '@/components/shared/composites/ComboboxField';
-import { useGetCustomerOptions } from '@/features/customers/api';
+import { useGetBusinessPartnerOptions } from '@/features/business-partners/api';
 import { PurchaseOrderLinks } from '@/features/inventory-receipts/components/primitives/InventoryReceiptTableCells';
 import { getReceiptDateRange } from '@/features/inventory-receipts/constants/receipt-date';
 import { updateInventoryReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/update-inventory-receipt.schema';
@@ -25,7 +25,7 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
     disabled: false,
     receiptCode: '',
     initialSupplier: undefined as ComboboxOption | undefined,
-    initialCustomer: undefined as ComboboxOption | undefined,
+    initialPartner: undefined as ComboboxOption | undefined,
     purchaseOrders: [] as InventoryReceiptPurchaseOrderRef[],
     initialProductionJob: undefined as ComboboxOption | undefined,
   },
@@ -34,13 +34,13 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
     disabled,
     receiptCode,
     initialSupplier,
-    initialCustomer,
+    initialPartner,
     purchaseOrders,
     initialProductionJob,
   }) {
     const { min, max } = getReceiptDateRange();
     const supplier = useGetSupplierOptions();
-    const customer = useGetCustomerOptions();
+    const partner = useGetBusinessPartnerOptions();
     // `null` — mọi trạng thái Job: sửa phiếu nháp cũ vẫn cần thấy Job dù đã COMPLETED.
     const productionJob = useGetProductionJobOptions(null);
     const receiptType = useField({ form, name: 'receiptType' }).state.value;
@@ -53,7 +53,7 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
         form.setFieldValue('supplierId', '');
       }
       if (!isReturn) {
-        form.setFieldValue('customerId', '');
+        form.setFieldValue('partnerId', '');
       }
       if (receiptType !== InventoryReceiptType.PRODUCTION) {
         form.setFieldValue('productionJobId', '');
@@ -132,7 +132,7 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
           )}
 
           {isReturn && (
-            <form.Field name="customerId">
+            <form.Field name="partnerId">
               {(field) => (
                 <ComboboxField
                   id={field.name}
@@ -141,10 +141,10 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
                   value={field.state.value || undefined}
                   onValueChange={(next) => field.handleChange(next ?? '')}
                   onBlur={field.handleBlur}
-                  options={customer.options}
-                  onSearchChange={customer.onSearchChange}
-                  isPending={customer.isFetching}
-                  initialOption={initialCustomer}
+                  options={partner.options}
+                  onSearchChange={partner.onSearchChange}
+                  isPending={partner.isFetching}
+                  initialOption={initialPartner}
                   emptyMessage="Không tìm thấy khách hàng"
                   disabled={disabled}
                 />

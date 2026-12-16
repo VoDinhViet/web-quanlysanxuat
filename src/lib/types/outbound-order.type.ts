@@ -1,6 +1,6 @@
 // Domain types for Outbound Orders (Giao hàng - DO)
 
-import type { CustomerRef } from '@/lib/types/customer.type';
+import type { BusinessPartnerRef } from '@/lib/types/business-partner.type';
 import type { FileResource } from '@/lib/types/file.type';
 import type { InventoryIssueStatus } from '@/lib/types/inventory-issue.type';
 import type { ItemRef } from '@/lib/types/item.type';
@@ -82,7 +82,7 @@ export const fulfillmentTypeLabels: Record<FulfillmentType, string> = {
 export type OutboundOrder = {
   id: string;
   code: string; // e.g. DO-250608-001
-  customer: CustomerRef;
+  partner: BusinessPartnerRef;
   fulfillmentDate: string;
   fulfillmentType: FulfillmentType;
   status: OutboundOrderStatus;
@@ -114,7 +114,7 @@ export type OutboundOrderStats = {
 export type OutboundOrderDetail = {
   id: string;
   code: string;
-  customer: CustomerRef;
+  partner: BusinessPartnerRef;
   fulfillmentDate: string;
   fulfillmentType: FulfillmentType;
   status: OutboundOrderStatus;
@@ -181,7 +181,7 @@ export type OutboundOrderItem = {
 // `order.code` là mã SO nội bộ, `order.buyerPoNo` là số PO của khách (cột "PO" hiển thị).
 export type UnfulfilledOrderItem = {
   orderItemId: string;
-  customer: CustomerRef;
+  partner: BusinessPartnerRef;
   order: { id: string; code: string; buyerPoNo: string | null };
   job: { id: string; code: string } | null;
   item: ItemRef;

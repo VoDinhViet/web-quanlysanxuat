@@ -16,10 +16,10 @@ export const OutboundOrderEditHeaderSection = withForm({
   defaultValues: updateOutboundOrderFormDefaultValues,
   props: {
     disabled: false,
-    customerName: '',
+    partnerName: '',
     items: [] as OutboundOrderItem[],
   },
-  render: function Render({ form, disabled, customerName, items }) {
+  render: function Render({ form, disabled, partnerName, items }) {
     const orderCodes = useMemo(
       () => [...new Set(items.map((item) => item.order.code))].join(', '),
       [items],
@@ -33,7 +33,7 @@ export const OutboundOrderEditHeaderSection = withForm({
               Khách hàng
             </p>
             <p className="mt-1.5 text-sm font-medium text-foreground">
-              {customerName}
+              {partnerName}
             </p>
           </div>
 

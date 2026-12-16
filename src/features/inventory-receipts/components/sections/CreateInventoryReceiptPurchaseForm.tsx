@@ -65,7 +65,7 @@ function buildCreateInventoryReceiptPayload(
     assetType: value.assetType,
     receiptDate: value.receiptDate,
     supplierId,
-    customerId: '',
+    partnerId: '',
     purchaseRequestId: '',
     productionOrderId: '',
     productionJobId: '',

@@ -9,13 +9,13 @@ import { toast } from 'sonner';
 import type { ComboboxOption } from '@/components/shared/composites/ComboboxField';
 import type { RadioCardOption } from '@/components/shared/composites/RadioCardField';
 import { RadioCardField } from '@/components/shared/composites/RadioCardField';
-import { useGetCustomerOptions } from '@/features/customers/api';
+import { useGetBusinessPartnerOptions } from '@/features/business-partners/api';
 import { createNcr } from '@/features/ncrs/api/server-functions/create-ncr.api';
 import { NcrCreateSummaryCard } from '@/features/ncrs/components/composites/NcrCreateSummaryCard';
 import { NcrCreateStepCard } from '@/features/ncrs/components/layouts/NcrCreateStepCard';
 import { NcrDefectDetailsStep } from '@/features/ncrs/components/sections/NcrDefectDetailsStep';
 import { NcrItemStep } from '@/features/ncrs/components/sections/NcrItemStep';
-import { NcrOrderCustomerStep } from '@/features/ncrs/components/sections/NcrOrderCustomerStep';
+import { NcrOrderBusinessPartnerStep } from '@/features/ncrs/components/sections/NcrOrderBusinessPartnerStep';
 import type { CreateNcrSchema } from '@/features/ncrs/schemas/create-ncr.schema';
 import {
   createNcrFormDefaultValues,
@@ -42,9 +42,9 @@ const typeCardOptions: RadioCardOption<NcrType>[] = [
     badgeClassName: 'bg-primary text-primary-foreground',
   },
   {
-    value: NcrType.CUSTOMER,
-    label: ncrTypeLabels[NcrType.CUSTOMER],
-    description: ncrTypeDescriptions[NcrType.CUSTOMER],
+    value: NcrType.PARTNER,
+    label: ncrTypeLabels[NcrType.PARTNER],
+    description: ncrTypeDescriptions[NcrType.PARTNER],
     icon: User,
     activeClassName: 'border-primary',
     chipClassName: 'bg-warning-soft text-warning-ink',
@@ -60,8 +60,8 @@ export function NcrCreateForm() {
 
   const [selectedItem, setSelectedItem] = useState<Item>();
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
-  const [selectedCustomer, setSelectedCustomer] = useState<ComboboxOption>();
-  const customer = useGetCustomerOptions();
+  const [selectedPartner, setSelectedPartner] = useState<ComboboxOption>();
+  const partner = useGetBusinessPartnerOptions();
 
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateNcrSchema) => createNcrFn({ data: value }),
@@ -95,17 +95,17 @@ export function NcrCreateForm() {
   function handleOrderSelect(order: Order | null) {
     form.setFieldValue('orderId', order?.id ?? '');
     setSelectedOrder(order);
-    if (!order?.customer) return;
-    form.setFieldValue('customerId', order.customer.id);
-    setSelectedCustomer({
-      value: order.customer.id,
-      label: order.customer.name,
+    if (!order?.partner) return;
+    form.setFieldValue('partnerId', order.partner.id);
+    setSelectedPartner({
+      value: order.partner.id,
+      label: order.partner.name,
     });
   }
 
-  function handleCustomerChange(customerId: string) {
-    setSelectedCustomer(
-      customer.options.find((option) => option.value === customerId),
+  function handlePartnerChange(partnerId: string) {
+    setSelectedPartner(
+      partner.options.find((option) => option.value === partnerId),
     );
   }
 
@@ -147,23 +147,23 @@ export function NcrCreateForm() {
                 onItemChange={handleItemChange}
               />
 
-              <NcrOrderCustomerStep
+              <NcrOrderBusinessPartnerStep
                 form={form}
                 disabled={isPending}
-                isCustomerNcr={values.type === NcrType.CUSTOMER}
+                isPartnerNcr={values.type === NcrType.PARTNER}
                 selectedItem={selectedItem}
-                selectedCustomer={selectedCustomer}
+                selectedPartner={selectedPartner}
                 orderId={values.orderId}
-                isDone={values.orderId !== '' || values.customerId !== ''}
-                customerPicker={customer}
+                isDone={values.orderId !== '' || values.partnerId !== ''}
+                partnerPicker={partner}
                 onOrderSelect={handleOrderSelect}
-                onCustomerChange={handleCustomerChange}
+                onPartnerChange={handlePartnerChange}
               />
 
               <NcrDefectDetailsStep
                 form={form}
                 disabled={isPending}
-                isCustomerNcr={values.type === NcrType.CUSTOMER}
+                isPartnerNcr={values.type === NcrType.PARTNER}
                 unitName={selectedItem?.unit.name}
                 isDone={
                   values.ngQty !== undefined ||
@@ -179,8 +179,8 @@ export function NcrCreateForm() {
                 selectedItem && `${selectedItem.code} — ${selectedItem.name}`
               }
               orderCode={values.orderId ? selectedOrder?.code : undefined}
-              customerName={
-                values.customerId ? selectedCustomer?.label : undefined
+              partnerName={
+                values.partnerId ? selectedPartner?.label : undefined
               }
               ngQtyLabel={
                 values.ngQty === undefined

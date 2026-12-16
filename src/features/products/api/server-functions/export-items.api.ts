@@ -24,7 +24,7 @@ function resolveExportItemsErrorMessage(error: unknown): string {
 const exportItemsParamsSchema = productsSearchSchema.pick({
   q: true,
   status: true,
-  customerId: true,
+  partnerId: true,
 });
 
 export type ExportItemsResult = { base64: string; filename: string };

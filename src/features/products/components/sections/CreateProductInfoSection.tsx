@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { PackageSearch } from 'lucide-react';
 import { ComboboxField } from '@/components/shared/composites/ComboboxField';
-import { useGetCustomerOptions } from '@/features/customers/api';
+import { useGetBusinessPartnerOptions } from '@/features/business-partners/api';
 import { ProductImageField } from '@/features/products/components/composites/ProductImageField';
 import { UploadProductDocuments } from '@/features/products/components/composites/UploadProductDocuments';
 import { createProductFormDefaultValues } from '@/features/products/schemas/create-product.schema';
@@ -25,7 +25,7 @@ export const CreateProductInfoSection = withForm({
         unitOptions.map((unit) => ({ value: unit.id, label: unit.name })),
     });
 
-    const customer = useGetCustomerOptions();
+    const partner = useGetBusinessPartnerOptions();
 
     return (
       <div>
@@ -89,7 +89,7 @@ export const CreateProductInfoSection = withForm({
                 )}
               </form.AppField>
 
-              <form.Field name="customerId">
+              <form.Field name="partnerId">
                 {(field) => (
                   <ComboboxField
                     id={field.name}
@@ -104,9 +104,9 @@ export const CreateProductInfoSection = withForm({
                       field.state.meta.errors.length > 0
                     }
                     errors={field.state.meta.errors}
-                    options={customer.options}
-                    onSearchChange={customer.onSearchChange}
-                    isPending={customer.isFetching}
+                    options={partner.options}
+                    onSearchChange={partner.onSearchChange}
+                    isPending={partner.isFetching}
                     emptyMessage="Không tìm thấy khách hàng"
                     disabled={disabled}
                   />

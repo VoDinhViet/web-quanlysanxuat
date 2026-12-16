@@ -11,7 +11,7 @@ export const ncrsSearchSchema = z.object({
   status: z.enum(NcrStatus).optional().catch(undefined),
   type: z.enum(NcrType).optional().catch(undefined),
   departmentId: z.uuid().optional().catch(undefined),
-  customerId: z.uuid().optional().catch(undefined),
+  partnerId: z.uuid().optional().catch(undefined),
   productionOrderId: z.uuid().optional().catch(undefined),
   productionJobId: z.uuid().optional().catch(undefined),
   createdStartDate: z.iso.date().optional().catch(undefined),

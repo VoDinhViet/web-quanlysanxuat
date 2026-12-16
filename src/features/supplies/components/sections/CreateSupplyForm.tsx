@@ -26,7 +26,7 @@ export function CreateSupplyForm() {
   const createSupplyFn = useServerFn(createSupply);
 
   const { draft, saveDraft, clearDraft } = useFormDraft<CreateSupplySchema>(
-    'qlsx:draft:create-supply-v2',
+    'qlsx:draft:create-supply-v3',
   );
   const draftRestoredRef = useRef(false);
 
@@ -78,7 +78,7 @@ export function CreateSupplyForm() {
         <CreateSupplyInfoSection
           form={form}
           disabled={isPending}
-          selectedCustomer={undefined}
+          selectedPartner={undefined}
         />
 
         <CreateSupplyExtendedSection form={form} disabled={isPending} />

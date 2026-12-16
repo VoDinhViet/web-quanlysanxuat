@@ -43,7 +43,7 @@ export function InventoryIssueDetailInfoCard({
               {inventoryIssue.outboundOrder.code}
             </Link>
             <p className="text-xs text-muted-foreground">
-              {inventoryIssue.outboundOrder.customer.name}
+              {inventoryIssue.outboundOrder.partner.name}
             </p>
           </div>
         )}

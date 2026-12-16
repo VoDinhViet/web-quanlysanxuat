@@ -64,7 +64,7 @@ export function NcrInfoCard({ ncr }: NcrInfoCardProps) {
           </div>
 
           <dl className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-            <InfoItem label="Khách hàng">{ncr.customer?.name ?? '—'}</InfoItem>
+            <InfoItem label="Khách hàng">{ncr.partner?.name ?? '—'}</InfoItem>
             <InfoItem label="Đơn hàng (SO)">
               {ncr.order ? (
                 <Link

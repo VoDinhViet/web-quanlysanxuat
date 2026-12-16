@@ -20,7 +20,7 @@ function formatDate(value: string | null) {
     : format(parseISO(value, { in: vnZone }), 'dd/MM/yyyy');
 }
 
-// Two aligned rows of four columns: the long fields (product, customer) take two columns each.
+// Two aligned rows of four columns: the long fields (product, partner) take two columns each.
 export function ProductionJobHeaderFacts({
   job,
 }: ProductionJobHeaderFactsProps) {
@@ -78,7 +78,7 @@ export function ProductionJobHeaderFacts({
       <InfoField
         className="col-span-2"
         label="Khách hàng"
-        value={job.customer?.name ?? '—'}
+        value={job.partner?.name ?? '—'}
       />
       <InfoField label="Ngày tạo" value={formatDate(job.createdAt)} />
       <InfoField label="Ngày giao hàng" value={formatDate(job.order.dueDate)} />

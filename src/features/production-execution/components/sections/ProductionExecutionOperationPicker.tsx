@@ -48,7 +48,7 @@ export function ProductionExecutionOperationPicker() {
   } = useQuery(
     productionExecutionOperationsQueryOptions({
       q: search.q,
-      customerId: search.customerId,
+      partnerId: search.partnerId,
       dueDateFrom: search.dueDateFrom,
       dueDateTo: search.dueDateTo,
       operationSort: search.operationSort,

@@ -1,4 +1,4 @@
-import type { CustomerRef } from '@/lib/types/customer.type';
+import type { BusinessPartnerRef } from '@/lib/types/business-partner.type';
 import type { FileResource } from '@/lib/types/file.type';
 import type { IqcResult } from '@/lib/types/iqc.type';
 import type { ItemRef } from '@/lib/types/item.type';
@@ -6,23 +6,23 @@ import type { OqcStatus } from '@/lib/types/oqc.type';
 import type { ProductionOrderStatus } from '@/lib/types/production-order.type';
 import type { UserRef } from '@/lib/types/user.type';
 
-// `INTERNAL` = NCR-NB (lỗi nội bộ, sinh tự động từ OQC sàng lọc hoặc tạo tay); `CUSTOMER` =
+// `INTERNAL` = NCR-NB (lỗi nội bộ, sinh tự động từ OQC sàng lọc hoặc tạo tay); `PARTNER` =
 // NCR-KH (khách hàng phản hồi, chỉ tạo tay).
 export const NcrType = {
   INTERNAL: 'INTERNAL',
-  CUSTOMER: 'CUSTOMER',
+  PARTNER: 'PARTNER',
 } as const;
 
 export type NcrType = (typeof NcrType)[keyof typeof NcrType];
 
 export const ncrTypeLabels: Record<NcrType, string> = {
   [NcrType.INTERNAL]: 'NCR-NB (nội bộ)',
-  [NcrType.CUSTOMER]: 'NCR-KH (khách hàng)',
+  [NcrType.PARTNER]: 'NCR-KH (khách hàng)',
 };
 
 export const ncrTypeDescriptions: Record<NcrType, string> = {
   [NcrType.INTERNAL]: 'Lỗi phát hiện trong nội bộ xưởng, trước khi giao hàng.',
-  [NcrType.CUSTOMER]: 'Khách hàng phản hồi lỗi sau khi nhận hàng.',
+  [NcrType.PARTNER]: 'Khách hàng phản hồi lỗi sau khi nhận hàng.',
 };
 
 export const NcrOriginType = {
@@ -112,7 +112,7 @@ export type Ncr = {
   originType: NcrOriginType;
   status: NcrStatus;
   item: ItemRef;
-  customer: CustomerRef | null;
+  partner: BusinessPartnerRef | null;
   order: { id: string; code: string } | null;
   productionJob: { id: string; code: string } | null;
   department: NcrDepartmentRef | null;

@@ -69,7 +69,7 @@ export const purchaseLedgerWarningDescriptions: Record<
 };
 
 /** Mirrors the backend's `PurchaseRequestRefResDto` as nested on a ledger row — declared locally
- *  rather than imported from `purchase-request.type.ts`, same idiom as `OrderCustomerRef`: each
+ *  rather than imported from `purchase-request.type.ts`, same idiom as `OrderBusinessPartnerRef`: each
  *  domain owns its own ref shape even where it happens to coincide with another domain's. */
 export type PurchaseLedgerPurchaseRequestRef = {
   id: string;
@@ -85,7 +85,7 @@ export type PurchaseLedgerProductionOrderRef = {
 
 /** Mirrors the backend's `PurchaseLedgerItemResDto` (`GET /purchase-ledger`) exactly — one row per
  *  `purchase_request_items` line of an `APPROVED` purchase request. `buyerPoNo`/`requestNote` feed
- *  the "PO liên quan / Lý do" column: the customer PO number when there is one, otherwise the
+ *  the "PO liên quan / Lý do" column: the buyer PO number when there is one, otherwise the
  *  reason on the request header — a row shows one or the other, never both. `note` is the line's
  *  own note, a different thing from `requestNote`. */
 export type PurchaseLedgerApiRow = {

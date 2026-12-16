@@ -2,7 +2,7 @@ import { noop } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 
 import { PagePending } from '@/components/shared/layouts/PagePending';
-import { customersQueryOptions } from '@/features/customers/api';
+import { businessPartnersQueryOptions } from '@/features/business-partners/api';
 import {
   productionJobStatsQueryOptions,
   productionJobsQueryOptions,
@@ -34,7 +34,7 @@ export const Route = createFileRoute('/(authed)/manage_/production-jobs/')({
         staleTime: 'static',
       }),
       context.queryClient.query({
-        ...customersQueryOptions({ page: 1, limit: 20 }),
+        ...businessPartnersQueryOptions({ page: 1, limit: 20 }),
         staleTime: 'static',
       }),
     ]);

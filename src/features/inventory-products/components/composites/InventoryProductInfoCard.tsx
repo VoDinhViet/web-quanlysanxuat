@@ -39,7 +39,7 @@ export function InventoryProductInfoCard({
         <InfoField
           icon={User}
           label="Khách hàng"
-          value={item.customer?.name ?? '—'}
+          value={item.partner?.name ?? '—'}
         />
         <InfoField icon={Notes} label="Ghi chú" value={item.note ?? '—'} />
       </dl>

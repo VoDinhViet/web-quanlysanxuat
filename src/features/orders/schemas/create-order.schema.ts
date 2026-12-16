@@ -17,10 +17,10 @@ import {
 // unchanged" rather than "not provided", so the two flows need different empty-string
 // transforms (undefined here vs. null there) and must evolve independently. No contact
 // snapshot fields — the backend dropped `contactName`/`contactPhone`/`contactEmail`; contact
-// info now reads through `customerId` instead (see order.type.ts's `OrderCustomerRef`).
+// details are read through the `partner` relation instead (see order.type.ts's `OrderBusinessPartnerRef`).
 export const createOrderSchema = z.object({
-  customerId: z.string().trim().min(1, 'Vui lòng chọn khách hàng'),
-  customerContactId: z.string().trim().transform(emptyToUndefined),
+  partnerId: z.string().trim().min(1, 'Vui lòng chọn khách hàng'),
+  partnerPersonId: z.string().trim().transform(emptyToUndefined),
   assignedUserId: z.string().trim().transform(emptyToUndefined),
   orderDate: z
     .string()
@@ -83,8 +83,8 @@ export const createOrderSchema = z.object({
 export type CreateOrderSchema = z.input<typeof createOrderSchema>;
 
 export const createOrderFormDefaultValues: CreateOrderSchema = {
-  customerId: '',
-  customerContactId: '',
+  partnerId: '',
+  partnerPersonId: '',
   assignedUserId: '',
   orderDate: '',
   dueDate: '',

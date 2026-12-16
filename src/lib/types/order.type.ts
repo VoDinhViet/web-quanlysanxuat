@@ -1,7 +1,7 @@
 import { differenceInCalendarDays, parseISO } from 'date-fns';
 
 import { vnZone } from '@/lib/time';
-import type { CustomerContact } from '@/lib/types/customer.type';
+import type { PartnerPerson } from '@/lib/types/business-partner.type';
 import type { FileResource } from '@/lib/types/file.type';
 import type { ItemFile, ItemRef } from '@/lib/types/item.type';
 import type { PaymentTerm } from '@/lib/types/payment-term.type';
@@ -134,10 +134,10 @@ export const orderItemStatusLabels: Record<OrderItemStatus, string> = {
   [OrderItemStatus.CANCELLED]: 'Đã hủy',
 };
 
-// Mirrors the backend's CustomerBaseResDto (a subset — orders only ever nest this much of a
-// customer). taxCode/phoneNumber/email/address are what the order detail page now reads for
+// Mirrors the backend's BusinessPartnerBaseResDto (a subset — orders only ever nest this much of a
+// partner). taxCode/phoneNumber/email/address are what the order detail page now reads for
 // "contact" info, since the order itself no longer snapshots a contact (see `Order` below).
-export type OrderCustomerRef = {
+export type OrderBusinessPartnerRef = {
   id: string;
   code: string;
   name: string;
@@ -162,7 +162,7 @@ export type OrderRef = {
   id: string;
   code: string;
   buyerPoNo: string | null;
-  customer: OrderCustomerRef | null;
+  partner: OrderBusinessPartnerRef | null;
   orderDate: string;
   dueDate: string | null;
   note: string | null;
@@ -172,15 +172,15 @@ export type OrderRef = {
 // amount on the wire yet (only the dashboard stats have a "Đã giao" proxy) —
 // don't add those fields back until the backend actually computes them.
 // No `contactName`/`contactPhone` snapshot anymore — the backend dropped it, contact info
-// now reads through `customer` instead (see OrderCustomerRef).
+// now reads through `partner` instead (see OrderBusinessPartnerRef).
 export type Order = {
   id: string;
   code: string;
   // Số PO của khách hàng (Buyer PO No) — user tự nhập, khác `code` (mã nội bộ hệ thống sinh).
   buyerPoNo: string | null;
-  // `customerId` is temporarily optional on create (docs/domains/orders.md), so a real order
-  // can have no customer — every consumer must guard this, not just chain `.customer.*`.
-  customer: OrderCustomerRef | null;
+  // `partnerId` is temporarily optional on create (docs/domains/orders.md), so a real order
+  // can have no partner — every consumer must guard this, not just chain `.partner.*`.
+  partner: OrderBusinessPartnerRef | null;
   orderDate: string;
   dueDate: string | null;
   totalVnd: number;
@@ -253,7 +253,7 @@ export type OrderFile = {
 export type OrderDetail = Order & {
   consigneeAddress: string | null;
   // Người liên hệ của khách hàng được chọn cho đơn (null = chưa chọn / đơn cũ).
-  customerContact: CustomerContact | null;
+  partnerPerson: PartnerPerson | null;
   currency: Currency;
   exchangeRate: number;
   // Tổng tiền hàng — server-computed sum of non-cancelled line totals.

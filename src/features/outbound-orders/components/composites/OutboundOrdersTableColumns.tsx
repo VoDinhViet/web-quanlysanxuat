@@ -53,8 +53,8 @@ export const outboundOrdersColumns = col.columns([
       format(parseISO(getValue(), { in: vnZone }), 'dd/MM/yyyy HH:mm'),
   }),
 
-  col.accessor((row) => row.customer.name, {
-    id: 'customer',
+  col.accessor((row) => row.partner.name, {
+    id: 'partner',
     header: 'Khách hàng',
     meta: { headerClassName: 'min-w-36' },
   }),

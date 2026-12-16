@@ -67,8 +67,8 @@ export const productColumns = productColumnHelper.columns([
       cellClassName: 'text-center font-mono',
     },
   }),
-  productColumnHelper.accessor((row) => row.customer?.name ?? '—', {
-    id: 'customer',
+  productColumnHelper.accessor((row) => row.partner?.name ?? '—', {
+    id: 'partner',
     header: 'Khách hàng',
     meta: { headerClassName: 'min-w-32' },
     cell: ({ getValue }) => (

@@ -16,7 +16,7 @@ import { ProductionJobsTableFilter } from '@/features/production-jobs/components
 import { downloadBase64File, PDF_MIME_TYPE } from '@/lib/download-file';
 import type { ProductionJob } from '@/lib/types/production-job.type';
 
-type SelectedJobCustomer = { id: string; name: string };
+type SelectedJobPartner = { id: string; name: string };
 
 export function ProductionJobsPage() {
   // useSearch keys off the file-based route id. The loader prefetched this
@@ -34,12 +34,12 @@ export function ProductionJobsPage() {
   // Biểu mẫu kế hoạch thuộc về đúng một khách hàng: tích Job đầu tiên sẽ khoá khách hàng, các
   // Job của khách hàng khác bị vô hiệu cho tới khi bỏ chọn hết. Lưu jobId → khách hàng để lựa
   // chọn giữ được qua các trang.
-  const [selection, setSelection] = useState<Map<string, SelectedJobCustomer>>(
+  const [selection, setSelection] = useState<Map<string, SelectedJobPartner>>(
     () => new Map(),
   );
   const selectedJobIds = new Set(selection.keys());
-  const selectedCustomer = selection.values().next().value;
-  const selectedCustomerId = selectedCustomer?.id;
+  const selectedPartner = selection.values().next().value;
+  const selectedPartnerId = selectedPartner?.id;
   const pageJobs = productionJobsQuery.data?.data;
 
   const handleClearSelection = useCallback(() => {
@@ -51,8 +51,8 @@ export function ProductionJobsPage() {
       const next = new Map(prev);
       if (next.has(job.id)) {
         next.delete(job.id);
-      } else if (job.customer !== null) {
-        next.set(job.id, { id: job.customer.id, name: job.customer.name });
+      } else if (job.partner !== null) {
+        next.set(job.id, { id: job.partner.id, name: job.partner.name });
       }
       return next;
     });
@@ -62,14 +62,14 @@ export function ProductionJobsPage() {
     (checked: boolean) => {
       setSelection((prev) => {
         const next = new Map(prev);
-        const targetCustomerId =
+        const targetPartnerId =
           prev.values().next().value?.id ??
-          pageJobs?.find((job) => job.customer !== null)?.customer?.id;
+          pageJobs?.find((job) => job.partner !== null)?.partner?.id;
         for (const job of pageJobs ?? []) {
-          if (job.customer === null || job.customer.id !== targetCustomerId)
+          if (job.partner === null || job.partner.id !== targetPartnerId)
             continue;
           if (checked) {
-            next.set(job.id, { id: job.customer.id, name: job.customer.name });
+            next.set(job.id, { id: job.partner.id, name: job.partner.name });
           } else {
             next.delete(job.id);
           }
@@ -112,10 +112,10 @@ export function ProductionJobsPage() {
           onExportPlan={handleExportPlan}
         />
 
-        {selectedCustomer !== undefined && (
+        {selectedPartner !== undefined && (
           <ProductionJobsSelectionBar
             selectedCount={selectedJobIds.size}
-            customerName={selectedCustomer.name}
+            partnerName={selectedPartner.name}
             onClearSelection={handleClearSelection}
           />
         )}
@@ -133,7 +133,7 @@ export function ProductionJobsPage() {
             pagination={productionJobsQuery.data.pagination}
             isPending={productionJobsQuery.isFetching}
             selectedJobIds={selectedJobIds}
-            selectedCustomerId={selectedCustomerId}
+            selectedPartnerId={selectedPartnerId}
             onToggleJob={handleToggleJob}
             onToggleAll={handleToggleAll}
           />

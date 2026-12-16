@@ -24,7 +24,7 @@ export function CreateProductForm() {
   const createItemFn = useServerFn(createItem);
 
   const { draft, saveDraft, clearDraft } = useFormDraft<CreateProductSchema>(
-    'qlsx:draft:create-product',
+    'qlsx:draft:create-product-v2',
   );
   const draftRestoredRef = useRef(false);
 

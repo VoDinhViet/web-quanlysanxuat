@@ -56,11 +56,11 @@ export const ncrColumns = ncrColumnHelper.columns([
     header: 'Nguồn',
     meta: { headerClassName: 'min-w-36' },
     cell: ({ row }) => {
-      const { customer, order, productionJob } = row.original;
+      const { partner, order, productionJob } = row.original;
 
       return (
         <div className="space-y-0.5 text-xs">
-          {customer && <p className="font-medium">{customer.name}</p>}
+          {partner && <p className="font-medium">{partner.name}</p>}
           {order && (
             <p className="font-mono text-muted-foreground">SO {order.code}</p>
           )}
@@ -69,7 +69,7 @@ export const ncrColumns = ncrColumnHelper.columns([
               Job {productionJob.code}
             </p>
           )}
-          {!customer && !order && !productionJob && '—'}
+          {!partner && !order && !productionJob && '—'}
         </div>
       );
     },

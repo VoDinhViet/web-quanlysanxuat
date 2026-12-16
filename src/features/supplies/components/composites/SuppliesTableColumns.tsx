@@ -81,8 +81,8 @@ export const supplyColumns = supplyColumnHelper.columns([
     },
     cell: ({ getValue }) => decimalFormatter.format(getValue()),
   }),
-  supplyColumnHelper.accessor((row) => row.customer?.name ?? '—', {
-    id: 'customer',
+  supplyColumnHelper.accessor((row) => row.partner?.name ?? '—', {
+    id: 'partner',
     header: 'Khách hàng',
     meta: { headerClassName: 'min-w-32' },
     cell: ({ getValue }) => (

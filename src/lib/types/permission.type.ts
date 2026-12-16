@@ -25,10 +25,10 @@ export const PERMISSION_CODES = [
   'positions:update',
   'positions:delete',
 
-  'customers:read',
-  'customers:create',
-  'customers:update',
-  'customers:delete',
+  'business-partners:read',
+  'business-partners:create',
+  'business-partners:update',
+  'business-partners:delete',
 
   'items:read',
   'items:create',

@@ -14,7 +14,7 @@ import { Route as authRouteRouteImport } from './routes/(auth)/route'
 import { Route as authedRouteRouteImport } from './routes/(authed)/route'
 import { Route as authLoginRouteImport } from './routes/(auth)/login'
 import { Route as authedManageRouteImport } from './routes/(authed)/manage'
-import { Route as authedManageCustomersRouteRouteImport } from './routes/(authed)/manage_/customers/route'
+import { Route as authedManageBusinessPartnersRouteRouteImport } from './routes/(authed)/manage_/business-partners/route'
 import { Route as authedManageDepartmentsRouteRouteImport } from './routes/(authed)/manage_/departments/route'
 import { Route as authedManageFinishedGoodsIssuesRouteRouteImport } from './routes/(authed)/manage_/finished-goods-issues/route'
 import { Route as authedManageFinishedGoodsReceiptsRouteRouteImport } from './routes/(authed)/manage_/finished-goods-receipts/route'
@@ -47,8 +47,8 @@ import { Route as authedManageSuppliersRouteRouteImport } from './routes/(authed
 import { Route as authedManageSuppliesRouteRouteImport } from './routes/(authed)/manage_/supplies/route'
 import { Route as authedManageUnitsRouteRouteImport } from './routes/(authed)/manage_/units/route'
 import { Route as authedManageUsersRouteRouteImport } from './routes/(authed)/manage_/users/route'
-import { Route as authedManageCustomersIndexRouteImport } from './routes/(authed)/manage_/customers/index'
-import { Route as authedManageCustomersCreateRouteRouteImport } from './routes/(authed)/manage_/customers_/create/route'
+import { Route as authedManageBusinessPartnersIndexRouteImport } from './routes/(authed)/manage_/business-partners/index'
+import { Route as authedManageBusinessPartnersCreateRouteRouteImport } from './routes/(authed)/manage_/business-partners_/create/route'
 import { Route as authedManageDepartmentsIndexRouteImport } from './routes/(authed)/manage_/departments/index'
 import { Route as authedManageDepartmentsDepartmentIdRouteImport } from './routes/(authed)/manage_/departments_/$departmentId'
 import { Route as authedManageFinishedGoodsIssuesIndexRouteImport } from './routes/(authed)/manage_/finished-goods-issues/index'
@@ -125,8 +125,8 @@ import { Route as authedManageSuppliesImportRouteRouteImport } from './routes/(a
 import { Route as authedManageUnitsIndexRouteImport } from './routes/(authed)/manage_/units/index'
 import { Route as authedManageUsersIndexRouteImport } from './routes/(authed)/manage_/users/index'
 import { Route as authedManageUsersCreateRouteRouteImport } from './routes/(authed)/manage_/users_/create/route'
-import { Route as authedManageCustomersCustomerIdUpdateRouteImport } from './routes/(authed)/manage_/customers_/$customerId.update'
-import { Route as authedManageCustomersCreateIndexRouteImport } from './routes/(authed)/manage_/customers_/create/index'
+import { Route as authedManageBusinessPartnersPartnerIdUpdateRouteImport } from './routes/(authed)/manage_/business-partners_/$partnerId.update'
+import { Route as authedManageBusinessPartnersCreateIndexRouteImport } from './routes/(authed)/manage_/business-partners_/create/index'
 import { Route as authedManageInventoryReceiptsInventoryReceiptIdUpdateRouteImport } from './routes/(authed)/manage_/inventory-receipts_/$inventoryReceiptId_.update'
 import { Route as authedManageOrdersOrderIdUpdateRouteImport } from './routes/(authed)/manage_/orders_/$orderId_.update'
 import { Route as authedManageOutsourcingOrdersOutsourcingOrderIdUpdateRouteImport } from './routes/(authed)/manage_/outsourcing-orders_/$outsourcingOrderId_.update'
@@ -165,10 +165,10 @@ const authedManageRoute = authedManageRouteImport.update({
   path: '/manage',
   getParentRoute: () => authedRouteRoute,
 } as any)
-const authedManageCustomersRouteRoute =
-  authedManageCustomersRouteRouteImport.update({
-    id: '/manage_/customers',
-    path: '/manage/customers',
+const authedManageBusinessPartnersRouteRoute =
+  authedManageBusinessPartnersRouteRouteImport.update({
+    id: '/manage_/business-partners',
+    path: '/manage/business-partners',
     getParentRoute: () => authedRouteRoute,
   } as any)
 const authedManageDepartmentsRouteRoute =
@@ -356,16 +356,16 @@ const authedManageUsersRouteRoute = authedManageUsersRouteRouteImport.update({
   path: '/manage/users',
   getParentRoute: () => authedRouteRoute,
 } as any)
-const authedManageCustomersIndexRoute =
-  authedManageCustomersIndexRouteImport.update({
+const authedManageBusinessPartnersIndexRoute =
+  authedManageBusinessPartnersIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => authedManageCustomersRouteRoute,
+    getParentRoute: () => authedManageBusinessPartnersRouteRoute,
   } as any)
-const authedManageCustomersCreateRouteRoute =
-  authedManageCustomersCreateRouteRouteImport.update({
-    id: '/manage_/customers_/create',
-    path: '/manage/customers/create',
+const authedManageBusinessPartnersCreateRouteRoute =
+  authedManageBusinessPartnersCreateRouteRouteImport.update({
+    id: '/manage_/business-partners_/create',
+    path: '/manage/business-partners/create',
     getParentRoute: () => authedRouteRoute,
   } as any)
 const authedManageDepartmentsIndexRoute =
@@ -812,17 +812,17 @@ const authedManageUsersCreateRouteRoute =
     path: '/manage/users/create',
     getParentRoute: () => authedRouteRoute,
   } as any)
-const authedManageCustomersCustomerIdUpdateRoute =
-  authedManageCustomersCustomerIdUpdateRouteImport.update({
-    id: '/manage_/customers_/$customerId/update',
-    path: '/manage/customers/$customerId/update',
+const authedManageBusinessPartnersPartnerIdUpdateRoute =
+  authedManageBusinessPartnersPartnerIdUpdateRouteImport.update({
+    id: '/manage_/business-partners_/$partnerId/update',
+    path: '/manage/business-partners/$partnerId/update',
     getParentRoute: () => authedRouteRoute,
   } as any)
-const authedManageCustomersCreateIndexRoute =
-  authedManageCustomersCreateIndexRouteImport.update({
+const authedManageBusinessPartnersCreateIndexRoute =
+  authedManageBusinessPartnersCreateIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => authedManageCustomersCreateRouteRoute,
+    getParentRoute: () => authedManageBusinessPartnersCreateRouteRoute,
   } as any)
 const authedManageInventoryReceiptsInventoryReceiptIdUpdateRoute =
   authedManageInventoryReceiptsInventoryReceiptIdUpdateRouteImport.update({
@@ -913,7 +913,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/login': typeof authLoginRoute
   '/manage': typeof authedManageRoute
-  '/manage/customers': typeof authedManageCustomersRouteRouteWithChildren
+  '/manage/business-partners': typeof authedManageBusinessPartnersRouteRouteWithChildren
   '/manage/departments': typeof authedManageDepartmentsRouteRouteWithChildren
   '/manage/finished-goods-issues': typeof authedManageFinishedGoodsIssuesRouteRouteWithChildren
   '/manage/finished-goods-receipts': typeof authedManageFinishedGoodsReceiptsRouteRouteWithChildren
@@ -946,7 +946,7 @@ export interface FileRoutesByFullPath {
   '/manage/supplies': typeof authedManageSuppliesRouteRouteWithChildren
   '/manage/units': typeof authedManageUnitsRouteRouteWithChildren
   '/manage/users': typeof authedManageUsersRouteRouteWithChildren
-  '/manage/customers/create': typeof authedManageCustomersCreateRouteRouteWithChildren
+  '/manage/business-partners/create': typeof authedManageBusinessPartnersCreateRouteRouteWithChildren
   '/manage/products/create': typeof authedManageProductsCreateRouteRouteWithChildren
   '/manage/suppliers/create': typeof authedManageSuppliersCreateRouteRouteWithChildren
   '/manage/supplies/create': typeof authedManageSuppliesCreateRouteRouteWithChildren
@@ -991,7 +991,7 @@ export interface FileRoutesByFullPath {
   '/manage/settings/units': typeof authedManageSettingsUnitsRoute
   '/manage/supplier-returns/$supplierReturnId': typeof authedManageSupplierReturnsSupplierReturnIdRoute
   '/manage/suppliers/$supplierId': typeof authedManageSuppliersSupplierIdRouteWithChildren
-  '/manage/customers/': typeof authedManageCustomersIndexRoute
+  '/manage/business-partners/': typeof authedManageBusinessPartnersIndexRoute
   '/manage/departments/': typeof authedManageDepartmentsIndexRoute
   '/manage/finished-goods-issues/': typeof authedManageFinishedGoodsIssuesIndexRoute
   '/manage/finished-goods-receipts/': typeof authedManageFinishedGoodsReceiptsIndexRoute
@@ -1024,7 +1024,7 @@ export interface FileRoutesByFullPath {
   '/manage/supplies/': typeof authedManageSuppliesIndexRoute
   '/manage/units/': typeof authedManageUnitsIndexRoute
   '/manage/users/': typeof authedManageUsersIndexRoute
-  '/manage/customers/$customerId/update': typeof authedManageCustomersCustomerIdUpdateRoute
+  '/manage/business-partners/$partnerId/update': typeof authedManageBusinessPartnersPartnerIdUpdateRoute
   '/manage/inventory-receipts/$inventoryReceiptId/update': typeof authedManageInventoryReceiptsInventoryReceiptIdUpdateRoute
   '/manage/orders/$orderId/update': typeof authedManageOrdersOrderIdUpdateRoute
   '/manage/outsourcing-orders/$outsourcingOrderId/update': typeof authedManageOutsourcingOrdersOutsourcingOrderIdUpdateRoute
@@ -1033,7 +1033,7 @@ export interface FileRoutesByFullPath {
   '/manage/suppliers/$supplierId/update': typeof authedManageSuppliersSupplierIdUpdateRoute
   '/manage/supplies/$supplyId/update': typeof authedManageSuppliesSupplyIdUpdateRoute
   '/manage/users/$userId/update': typeof authedManageUsersUserIdUpdateRoute
-  '/manage/customers/create/': typeof authedManageCustomersCreateIndexRoute
+  '/manage/business-partners/create/': typeof authedManageBusinessPartnersCreateIndexRoute
   '/manage/products/create/': typeof authedManageProductsCreateIndexRoute
   '/manage/suppliers/create/': typeof authedManageSuppliersCreateIndexRoute
   '/manage/supplies/create/': typeof authedManageSuppliesCreateIndexRoute
@@ -1084,7 +1084,7 @@ export interface FileRoutesByTo {
   '/manage/settings/units': typeof authedManageSettingsUnitsRoute
   '/manage/supplier-returns/$supplierReturnId': typeof authedManageSupplierReturnsSupplierReturnIdRoute
   '/manage/suppliers/$supplierId': typeof authedManageSuppliersSupplierIdRouteWithChildren
-  '/manage/customers': typeof authedManageCustomersIndexRoute
+  '/manage/business-partners': typeof authedManageBusinessPartnersIndexRoute
   '/manage/departments': typeof authedManageDepartmentsIndexRoute
   '/manage/finished-goods-issues': typeof authedManageFinishedGoodsIssuesIndexRoute
   '/manage/finished-goods-receipts': typeof authedManageFinishedGoodsReceiptsIndexRoute
@@ -1117,7 +1117,7 @@ export interface FileRoutesByTo {
   '/manage/supplies': typeof authedManageSuppliesIndexRoute
   '/manage/units': typeof authedManageUnitsIndexRoute
   '/manage/users': typeof authedManageUsersIndexRoute
-  '/manage/customers/$customerId/update': typeof authedManageCustomersCustomerIdUpdateRoute
+  '/manage/business-partners/$partnerId/update': typeof authedManageBusinessPartnersPartnerIdUpdateRoute
   '/manage/inventory-receipts/$inventoryReceiptId/update': typeof authedManageInventoryReceiptsInventoryReceiptIdUpdateRoute
   '/manage/orders/$orderId/update': typeof authedManageOrdersOrderIdUpdateRoute
   '/manage/outsourcing-orders/$outsourcingOrderId/update': typeof authedManageOutsourcingOrdersOutsourcingOrderIdUpdateRoute
@@ -1126,7 +1126,7 @@ export interface FileRoutesByTo {
   '/manage/suppliers/$supplierId/update': typeof authedManageSuppliersSupplierIdUpdateRoute
   '/manage/supplies/$supplyId/update': typeof authedManageSuppliesSupplyIdUpdateRoute
   '/manage/users/$userId/update': typeof authedManageUsersUserIdUpdateRoute
-  '/manage/customers/create': typeof authedManageCustomersCreateIndexRoute
+  '/manage/business-partners/create': typeof authedManageBusinessPartnersCreateIndexRoute
   '/manage/products/create': typeof authedManageProductsCreateIndexRoute
   '/manage/suppliers/create': typeof authedManageSuppliersCreateIndexRoute
   '/manage/supplies/create': typeof authedManageSuppliesCreateIndexRoute
@@ -1141,7 +1141,7 @@ export interface FileRoutesById {
   '/(authed)': typeof authedRouteRouteWithChildren
   '/(auth)/login': typeof authLoginRoute
   '/(authed)/manage': typeof authedManageRoute
-  '/(authed)/manage_/customers': typeof authedManageCustomersRouteRouteWithChildren
+  '/(authed)/manage_/business-partners': typeof authedManageBusinessPartnersRouteRouteWithChildren
   '/(authed)/manage_/departments': typeof authedManageDepartmentsRouteRouteWithChildren
   '/(authed)/manage_/finished-goods-issues': typeof authedManageFinishedGoodsIssuesRouteRouteWithChildren
   '/(authed)/manage_/finished-goods-receipts': typeof authedManageFinishedGoodsReceiptsRouteRouteWithChildren
@@ -1174,7 +1174,7 @@ export interface FileRoutesById {
   '/(authed)/manage_/supplies': typeof authedManageSuppliesRouteRouteWithChildren
   '/(authed)/manage_/units': typeof authedManageUnitsRouteRouteWithChildren
   '/(authed)/manage_/users': typeof authedManageUsersRouteRouteWithChildren
-  '/(authed)/manage_/customers_/create': typeof authedManageCustomersCreateRouteRouteWithChildren
+  '/(authed)/manage_/business-partners_/create': typeof authedManageBusinessPartnersCreateRouteRouteWithChildren
   '/(authed)/manage_/products_/create': typeof authedManageProductsCreateRouteRouteWithChildren
   '/(authed)/manage_/suppliers_/create': typeof authedManageSuppliersCreateRouteRouteWithChildren
   '/(authed)/manage_/supplies_/create': typeof authedManageSuppliesCreateRouteRouteWithChildren
@@ -1219,7 +1219,7 @@ export interface FileRoutesById {
   '/(authed)/manage_/settings/units': typeof authedManageSettingsUnitsRoute
   '/(authed)/manage_/supplier-returns_/$supplierReturnId': typeof authedManageSupplierReturnsSupplierReturnIdRoute
   '/(authed)/manage_/suppliers_/$supplierId': typeof authedManageSuppliersSupplierIdRouteWithChildren
-  '/(authed)/manage_/customers/': typeof authedManageCustomersIndexRoute
+  '/(authed)/manage_/business-partners/': typeof authedManageBusinessPartnersIndexRoute
   '/(authed)/manage_/departments/': typeof authedManageDepartmentsIndexRoute
   '/(authed)/manage_/finished-goods-issues/': typeof authedManageFinishedGoodsIssuesIndexRoute
   '/(authed)/manage_/finished-goods-receipts/': typeof authedManageFinishedGoodsReceiptsIndexRoute
@@ -1252,7 +1252,7 @@ export interface FileRoutesById {
   '/(authed)/manage_/supplies/': typeof authedManageSuppliesIndexRoute
   '/(authed)/manage_/units/': typeof authedManageUnitsIndexRoute
   '/(authed)/manage_/users/': typeof authedManageUsersIndexRoute
-  '/(authed)/manage_/customers_/$customerId/update': typeof authedManageCustomersCustomerIdUpdateRoute
+  '/(authed)/manage_/business-partners_/$partnerId/update': typeof authedManageBusinessPartnersPartnerIdUpdateRoute
   '/(authed)/manage_/inventory-receipts_/$inventoryReceiptId_/update': typeof authedManageInventoryReceiptsInventoryReceiptIdUpdateRoute
   '/(authed)/manage_/orders_/$orderId_/update': typeof authedManageOrdersOrderIdUpdateRoute
   '/(authed)/manage_/outsourcing-orders_/$outsourcingOrderId_/update': typeof authedManageOutsourcingOrdersOutsourcingOrderIdUpdateRoute
@@ -1261,7 +1261,7 @@ export interface FileRoutesById {
   '/(authed)/manage_/suppliers_/$supplierId/update': typeof authedManageSuppliersSupplierIdUpdateRoute
   '/(authed)/manage_/supplies_/$supplyId/update': typeof authedManageSuppliesSupplyIdUpdateRoute
   '/(authed)/manage_/users_/$userId/update': typeof authedManageUsersUserIdUpdateRoute
-  '/(authed)/manage_/customers_/create/': typeof authedManageCustomersCreateIndexRoute
+  '/(authed)/manage_/business-partners_/create/': typeof authedManageBusinessPartnersCreateIndexRoute
   '/(authed)/manage_/products_/create/': typeof authedManageProductsCreateIndexRoute
   '/(authed)/manage_/suppliers_/create/': typeof authedManageSuppliersCreateIndexRoute
   '/(authed)/manage_/supplies_/create/': typeof authedManageSuppliesCreateIndexRoute
@@ -1275,7 +1275,7 @@ export interface FileRouteTypes {
     | '/'
     | '/login'
     | '/manage'
-    | '/manage/customers'
+    | '/manage/business-partners'
     | '/manage/departments'
     | '/manage/finished-goods-issues'
     | '/manage/finished-goods-receipts'
@@ -1308,7 +1308,7 @@ export interface FileRouteTypes {
     | '/manage/supplies'
     | '/manage/units'
     | '/manage/users'
-    | '/manage/customers/create'
+    | '/manage/business-partners/create'
     | '/manage/products/create'
     | '/manage/suppliers/create'
     | '/manage/supplies/create'
@@ -1353,7 +1353,7 @@ export interface FileRouteTypes {
     | '/manage/settings/units'
     | '/manage/supplier-returns/$supplierReturnId'
     | '/manage/suppliers/$supplierId'
-    | '/manage/customers/'
+    | '/manage/business-partners/'
     | '/manage/departments/'
     | '/manage/finished-goods-issues/'
     | '/manage/finished-goods-receipts/'
@@ -1386,7 +1386,7 @@ export interface FileRouteTypes {
     | '/manage/supplies/'
     | '/manage/units/'
     | '/manage/users/'
-    | '/manage/customers/$customerId/update'
+    | '/manage/business-partners/$partnerId/update'
     | '/manage/inventory-receipts/$inventoryReceiptId/update'
     | '/manage/orders/$orderId/update'
     | '/manage/outsourcing-orders/$outsourcingOrderId/update'
@@ -1395,7 +1395,7 @@ export interface FileRouteTypes {
     | '/manage/suppliers/$supplierId/update'
     | '/manage/supplies/$supplyId/update'
     | '/manage/users/$userId/update'
-    | '/manage/customers/create/'
+    | '/manage/business-partners/create/'
     | '/manage/products/create/'
     | '/manage/suppliers/create/'
     | '/manage/supplies/create/'
@@ -1446,7 +1446,7 @@ export interface FileRouteTypes {
     | '/manage/settings/units'
     | '/manage/supplier-returns/$supplierReturnId'
     | '/manage/suppliers/$supplierId'
-    | '/manage/customers'
+    | '/manage/business-partners'
     | '/manage/departments'
     | '/manage/finished-goods-issues'
     | '/manage/finished-goods-receipts'
@@ -1479,7 +1479,7 @@ export interface FileRouteTypes {
     | '/manage/supplies'
     | '/manage/units'
     | '/manage/users'
-    | '/manage/customers/$customerId/update'
+    | '/manage/business-partners/$partnerId/update'
     | '/manage/inventory-receipts/$inventoryReceiptId/update'
     | '/manage/orders/$orderId/update'
     | '/manage/outsourcing-orders/$outsourcingOrderId/update'
@@ -1488,7 +1488,7 @@ export interface FileRouteTypes {
     | '/manage/suppliers/$supplierId/update'
     | '/manage/supplies/$supplyId/update'
     | '/manage/users/$userId/update'
-    | '/manage/customers/create'
+    | '/manage/business-partners/create'
     | '/manage/products/create'
     | '/manage/suppliers/create'
     | '/manage/supplies/create'
@@ -1502,7 +1502,7 @@ export interface FileRouteTypes {
     | '/(authed)'
     | '/(auth)/login'
     | '/(authed)/manage'
-    | '/(authed)/manage_/customers'
+    | '/(authed)/manage_/business-partners'
     | '/(authed)/manage_/departments'
     | '/(authed)/manage_/finished-goods-issues'
     | '/(authed)/manage_/finished-goods-receipts'
@@ -1535,7 +1535,7 @@ export interface FileRouteTypes {
     | '/(authed)/manage_/supplies'
     | '/(authed)/manage_/units'
     | '/(authed)/manage_/users'
-    | '/(authed)/manage_/customers_/create'
+    | '/(authed)/manage_/business-partners_/create'
     | '/(authed)/manage_/products_/create'
     | '/(authed)/manage_/suppliers_/create'
     | '/(authed)/manage_/supplies_/create'
@@ -1580,7 +1580,7 @@ export interface FileRouteTypes {
     | '/(authed)/manage_/settings/units'
     | '/(authed)/manage_/supplier-returns_/$supplierReturnId'
     | '/(authed)/manage_/suppliers_/$supplierId'
-    | '/(authed)/manage_/customers/'
+    | '/(authed)/manage_/business-partners/'
     | '/(authed)/manage_/departments/'
     | '/(authed)/manage_/finished-goods-issues/'
     | '/(authed)/manage_/finished-goods-receipts/'
@@ -1613,7 +1613,7 @@ export interface FileRouteTypes {
     | '/(authed)/manage_/supplies/'
     | '/(authed)/manage_/units/'
     | '/(authed)/manage_/users/'
-    | '/(authed)/manage_/customers_/$customerId/update'
+    | '/(authed)/manage_/business-partners_/$partnerId/update'
     | '/(authed)/manage_/inventory-receipts_/$inventoryReceiptId_/update'
     | '/(authed)/manage_/orders_/$orderId_/update'
     | '/(authed)/manage_/outsourcing-orders_/$outsourcingOrderId_/update'
@@ -1622,7 +1622,7 @@ export interface FileRouteTypes {
     | '/(authed)/manage_/suppliers_/$supplierId/update'
     | '/(authed)/manage_/supplies_/$supplyId/update'
     | '/(authed)/manage_/users_/$userId/update'
-    | '/(authed)/manage_/customers_/create/'
+    | '/(authed)/manage_/business-partners_/create/'
     | '/(authed)/manage_/products_/create/'
     | '/(authed)/manage_/suppliers_/create/'
     | '/(authed)/manage_/supplies_/create/'
@@ -1674,11 +1674,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authedManageRouteImport
       parentRoute: typeof authedRouteRoute
     }
-    '/(authed)/manage_/customers': {
-      id: '/(authed)/manage_/customers'
-      path: '/manage/customers'
-      fullPath: '/manage/customers'
-      preLoaderRoute: typeof authedManageCustomersRouteRouteImport
+    '/(authed)/manage_/business-partners': {
+      id: '/(authed)/manage_/business-partners'
+      path: '/manage/business-partners'
+      fullPath: '/manage/business-partners'
+      preLoaderRoute: typeof authedManageBusinessPartnersRouteRouteImport
       parentRoute: typeof authedRouteRoute
     }
     '/(authed)/manage_/departments': {
@@ -1905,18 +1905,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authedManageUsersRouteRouteImport
       parentRoute: typeof authedRouteRoute
     }
-    '/(authed)/manage_/customers/': {
-      id: '/(authed)/manage_/customers/'
+    '/(authed)/manage_/business-partners/': {
+      id: '/(authed)/manage_/business-partners/'
       path: '/'
-      fullPath: '/manage/customers/'
-      preLoaderRoute: typeof authedManageCustomersIndexRouteImport
-      parentRoute: typeof authedManageCustomersRouteRoute
+      fullPath: '/manage/business-partners/'
+      preLoaderRoute: typeof authedManageBusinessPartnersIndexRouteImport
+      parentRoute: typeof authedManageBusinessPartnersRouteRoute
     }
-    '/(authed)/manage_/customers_/create': {
-      id: '/(authed)/manage_/customers_/create'
-      path: '/manage/customers/create'
-      fullPath: '/manage/customers/create'
-      preLoaderRoute: typeof authedManageCustomersCreateRouteRouteImport
+    '/(authed)/manage_/business-partners_/create': {
+      id: '/(authed)/manage_/business-partners_/create'
+      path: '/manage/business-partners/create'
+      fullPath: '/manage/business-partners/create'
+      preLoaderRoute: typeof authedManageBusinessPartnersCreateRouteRouteImport
       parentRoute: typeof authedRouteRoute
     }
     '/(authed)/manage_/departments/': {
@@ -2451,19 +2451,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authedManageUsersCreateRouteRouteImport
       parentRoute: typeof authedRouteRoute
     }
-    '/(authed)/manage_/customers_/$customerId/update': {
-      id: '/(authed)/manage_/customers_/$customerId/update'
-      path: '/manage/customers/$customerId/update'
-      fullPath: '/manage/customers/$customerId/update'
-      preLoaderRoute: typeof authedManageCustomersCustomerIdUpdateRouteImport
+    '/(authed)/manage_/business-partners_/$partnerId/update': {
+      id: '/(authed)/manage_/business-partners_/$partnerId/update'
+      path: '/manage/business-partners/$partnerId/update'
+      fullPath: '/manage/business-partners/$partnerId/update'
+      preLoaderRoute: typeof authedManageBusinessPartnersPartnerIdUpdateRouteImport
       parentRoute: typeof authedRouteRoute
     }
-    '/(authed)/manage_/customers_/create/': {
-      id: '/(authed)/manage_/customers_/create/'
+    '/(authed)/manage_/business-partners_/create/': {
+      id: '/(authed)/manage_/business-partners_/create/'
       path: '/'
-      fullPath: '/manage/customers/create/'
-      preLoaderRoute: typeof authedManageCustomersCreateIndexRouteImport
-      parentRoute: typeof authedManageCustomersCreateRouteRoute
+      fullPath: '/manage/business-partners/create/'
+      preLoaderRoute: typeof authedManageBusinessPartnersCreateIndexRouteImport
+      parentRoute: typeof authedManageBusinessPartnersCreateRouteRoute
     }
     '/(authed)/manage_/inventory-receipts_/$inventoryReceiptId_/update': {
       id: '/(authed)/manage_/inventory-receipts_/$inventoryReceiptId_/update'
@@ -2578,18 +2578,19 @@ const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
   authRouteRouteChildren,
 )
 
-interface authedManageCustomersRouteRouteChildren {
-  authedManageCustomersIndexRoute: typeof authedManageCustomersIndexRoute
+interface authedManageBusinessPartnersRouteRouteChildren {
+  authedManageBusinessPartnersIndexRoute: typeof authedManageBusinessPartnersIndexRoute
 }
 
-const authedManageCustomersRouteRouteChildren: authedManageCustomersRouteRouteChildren =
+const authedManageBusinessPartnersRouteRouteChildren: authedManageBusinessPartnersRouteRouteChildren =
   {
-    authedManageCustomersIndexRoute: authedManageCustomersIndexRoute,
+    authedManageBusinessPartnersIndexRoute:
+      authedManageBusinessPartnersIndexRoute,
   }
 
-const authedManageCustomersRouteRouteWithChildren =
-  authedManageCustomersRouteRoute._addFileChildren(
-    authedManageCustomersRouteRouteChildren,
+const authedManageBusinessPartnersRouteRouteWithChildren =
+  authedManageBusinessPartnersRouteRoute._addFileChildren(
+    authedManageBusinessPartnersRouteRouteChildren,
   )
 
 interface authedManageDepartmentsRouteRouteChildren {
@@ -3055,19 +3056,19 @@ const authedManageUsersRouteRouteWithChildren =
     authedManageUsersRouteRouteChildren,
   )
 
-interface authedManageCustomersCreateRouteRouteChildren {
-  authedManageCustomersCreateIndexRoute: typeof authedManageCustomersCreateIndexRoute
+interface authedManageBusinessPartnersCreateRouteRouteChildren {
+  authedManageBusinessPartnersCreateIndexRoute: typeof authedManageBusinessPartnersCreateIndexRoute
 }
 
-const authedManageCustomersCreateRouteRouteChildren: authedManageCustomersCreateRouteRouteChildren =
+const authedManageBusinessPartnersCreateRouteRouteChildren: authedManageBusinessPartnersCreateRouteRouteChildren =
   {
-    authedManageCustomersCreateIndexRoute:
-      authedManageCustomersCreateIndexRoute,
+    authedManageBusinessPartnersCreateIndexRoute:
+      authedManageBusinessPartnersCreateIndexRoute,
   }
 
-const authedManageCustomersCreateRouteRouteWithChildren =
-  authedManageCustomersCreateRouteRoute._addFileChildren(
-    authedManageCustomersCreateRouteRouteChildren,
+const authedManageBusinessPartnersCreateRouteRouteWithChildren =
+  authedManageBusinessPartnersCreateRouteRoute._addFileChildren(
+    authedManageBusinessPartnersCreateRouteRouteChildren,
   )
 
 interface authedManageProductsCreateRouteRouteChildren {
@@ -3158,7 +3159,7 @@ const authedManageSuppliersSupplierIdRouteWithChildren =
 
 interface authedRouteRouteChildren {
   authedManageRoute: typeof authedManageRoute
-  authedManageCustomersRouteRoute: typeof authedManageCustomersRouteRouteWithChildren
+  authedManageBusinessPartnersRouteRoute: typeof authedManageBusinessPartnersRouteRouteWithChildren
   authedManageDepartmentsRouteRoute: typeof authedManageDepartmentsRouteRouteWithChildren
   authedManageFinishedGoodsIssuesRouteRoute: typeof authedManageFinishedGoodsIssuesRouteRouteWithChildren
   authedManageFinishedGoodsReceiptsRouteRoute: typeof authedManageFinishedGoodsReceiptsRouteRouteWithChildren
@@ -3191,7 +3192,7 @@ interface authedRouteRouteChildren {
   authedManageSuppliesRouteRoute: typeof authedManageSuppliesRouteRouteWithChildren
   authedManageUnitsRouteRoute: typeof authedManageUnitsRouteRouteWithChildren
   authedManageUsersRouteRoute: typeof authedManageUsersRouteRouteWithChildren
-  authedManageCustomersCreateRouteRoute: typeof authedManageCustomersCreateRouteRouteWithChildren
+  authedManageBusinessPartnersCreateRouteRoute: typeof authedManageBusinessPartnersCreateRouteRouteWithChildren
   authedManageProductsCreateRouteRoute: typeof authedManageProductsCreateRouteRouteWithChildren
   authedManageSuppliersCreateRouteRoute: typeof authedManageSuppliersCreateRouteRouteWithChildren
   authedManageSuppliesCreateRouteRoute: typeof authedManageSuppliesCreateRouteRouteWithChildren
@@ -3233,7 +3234,7 @@ interface authedRouteRouteChildren {
   authedManageRolesCreateRoute: typeof authedManageRolesCreateRoute
   authedManageSupplierReturnsSupplierReturnIdRoute: typeof authedManageSupplierReturnsSupplierReturnIdRoute
   authedManageSuppliersSupplierIdRoute: typeof authedManageSuppliersSupplierIdRouteWithChildren
-  authedManageCustomersCustomerIdUpdateRoute: typeof authedManageCustomersCustomerIdUpdateRoute
+  authedManageBusinessPartnersPartnerIdUpdateRoute: typeof authedManageBusinessPartnersPartnerIdUpdateRoute
   authedManageInventoryReceiptsInventoryReceiptIdUpdateRoute: typeof authedManageInventoryReceiptsInventoryReceiptIdUpdateRoute
   authedManageOrdersOrderIdUpdateRoute: typeof authedManageOrdersOrderIdUpdateRoute
   authedManageOutsourcingOrdersOutsourcingOrderIdUpdateRoute: typeof authedManageOutsourcingOrdersOutsourcingOrderIdUpdateRoute
@@ -3246,7 +3247,8 @@ interface authedRouteRouteChildren {
 
 const authedRouteRouteChildren: authedRouteRouteChildren = {
   authedManageRoute: authedManageRoute,
-  authedManageCustomersRouteRoute: authedManageCustomersRouteRouteWithChildren,
+  authedManageBusinessPartnersRouteRoute:
+    authedManageBusinessPartnersRouteRouteWithChildren,
   authedManageDepartmentsRouteRoute:
     authedManageDepartmentsRouteRouteWithChildren,
   authedManageFinishedGoodsIssuesRouteRoute:
@@ -3300,8 +3302,8 @@ const authedRouteRouteChildren: authedRouteRouteChildren = {
   authedManageSuppliesRouteRoute: authedManageSuppliesRouteRouteWithChildren,
   authedManageUnitsRouteRoute: authedManageUnitsRouteRouteWithChildren,
   authedManageUsersRouteRoute: authedManageUsersRouteRouteWithChildren,
-  authedManageCustomersCreateRouteRoute:
-    authedManageCustomersCreateRouteRouteWithChildren,
+  authedManageBusinessPartnersCreateRouteRoute:
+    authedManageBusinessPartnersCreateRouteRouteWithChildren,
   authedManageProductsCreateRouteRoute:
     authedManageProductsCreateRouteRouteWithChildren,
   authedManageSuppliersCreateRouteRoute:
@@ -3375,8 +3377,8 @@ const authedRouteRouteChildren: authedRouteRouteChildren = {
     authedManageSupplierReturnsSupplierReturnIdRoute,
   authedManageSuppliersSupplierIdRoute:
     authedManageSuppliersSupplierIdRouteWithChildren,
-  authedManageCustomersCustomerIdUpdateRoute:
-    authedManageCustomersCustomerIdUpdateRoute,
+  authedManageBusinessPartnersPartnerIdUpdateRoute:
+    authedManageBusinessPartnersPartnerIdUpdateRoute,
   authedManageInventoryReceiptsInventoryReceiptIdUpdateRoute:
     authedManageInventoryReceiptsInventoryReceiptIdUpdateRoute,
   authedManageOrdersOrderIdUpdateRoute: authedManageOrdersOrderIdUpdateRoute,

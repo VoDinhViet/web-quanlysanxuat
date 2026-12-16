@@ -41,7 +41,7 @@ function buildPickedReturnItem(
 
 // Bước ② của wizard "Khách hàng" — checkbox picker rập khuôn
 // PurchaseRequestCreateSupplyPickerSection.tsx/CreateInventoryRequisitionPickerSection.tsx. Lọc
-// sẵn theo `customerId` đã chọn ở bước ① (vật tư master data đã gắn `customer` — không cần combobox
+// sẵn theo `partnerId` đã chọn ở bước ① (vật tư master data đã gắn `partner` — không cần combobox
 // khách hàng riêng như bản purchase-requests, vốn chưa biết trước khách hàng nào).
 export const CreateInventoryReceiptReturnPickerSection = withForm({
   defaultValues: createInventoryReceiptReturnFormDefaultValues,
@@ -52,7 +52,7 @@ export const CreateInventoryReceiptReturnPickerSection = withForm({
     const [q, setQ] = useState('');
     const [debouncedQ] = useDebounceValue(q, 300);
 
-    const customerId = useField({ form, name: 'customerId' }).state.value;
+    const partnerId = useField({ form, name: 'partnerId' }).state.value;
     const itemsField = useField({ form, name: 'items' });
     const items = itemsField.state.value;
 
@@ -61,12 +61,12 @@ export const CreateInventoryReceiptReturnPickerSection = withForm({
         page,
         limit: pageSize,
         q: debouncedQ.trim() || undefined,
-        customerId: customerId || undefined,
+        partnerId: partnerId || undefined,
         status: ItemStatus.ACTIVE,
         withOnHand: true,
       }),
       placeholderData: keepPreviousData,
-      enabled: Boolean(customerId),
+      enabled: Boolean(partnerId),
     });
 
     const toggleRow = useCallback(
@@ -192,7 +192,7 @@ export const CreateInventoryReceiptReturnPickerSection = withForm({
                     <TableEmpty
                       colSpan={columns.length}
                       title={
-                        !customerId
+                        !partnerId
                           ? 'Chọn khách hàng ở bước ① trước'
                           : suppliesQuery.isPending
                             ? 'Đang tải...'

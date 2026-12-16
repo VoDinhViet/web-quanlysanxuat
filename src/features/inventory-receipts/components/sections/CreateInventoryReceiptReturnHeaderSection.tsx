@@ -1,7 +1,7 @@
 import { Radio } from '@base-ui/react/radio';
 import { ComboboxField } from '@/components/shared/composites/ComboboxField';
 import { RadioGroup } from '@/components/ui/radio-group';
-import { useGetCustomerOptions } from '@/features/customers/api';
+import { useGetBusinessPartnerOptions } from '@/features/business-partners/api';
 import { getReceiptDateRange } from '@/features/inventory-receipts/constants/receipt-date';
 import { createInventoryReceiptReturnFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-return.schema';
 import { withForm } from '@/hooks/use-app-form';
@@ -9,14 +9,14 @@ import { withForm } from '@/hooks/use-app-form';
 // Bước ① của wizard "Khách hàng" — tính năng nhận vật tư DO khách hàng cung cấp (không phải
 // khách hàng trả lại hàng đã mua). Chỉ 1 loại phiếu cố định RETURN, không có field "Loại phiếu",
 // khác CreateInventoryReceiptHeaderSection.tsx ở combobox "Khách hàng cung cấp" thay cho các
-// combobox NCC/PO/Job. Cùng lý do, `assetType` cũng khoá cứng CUSTOMER (không hiện field chọn) —
+// combobox NCC/PO/Job. Cùng lý do, `assetType` cũng khoá cứng PARTNER (không hiện field chọn) —
 // lane này chỉ có đúng 1 tình huống hợp lệ, để chọn tay dễ nhầm sang COMPANY.
 export const CreateInventoryReceiptReturnHeaderSection = withForm({
   defaultValues: createInventoryReceiptReturnFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
     const { min, max } = getReceiptDateRange();
-    const customer = useGetCustomerOptions();
+    const partner = useGetBusinessPartnerOptions();
 
     return (
       <div className="px-4 py-5 sm:px-5">
@@ -42,7 +42,7 @@ export const CreateInventoryReceiptReturnHeaderSection = withForm({
             )}
           </form.AppField>
 
-          <form.Field name="customerId">
+          <form.Field name="partnerId">
             {(field) => (
               <ComboboxField
                 id={field.name}
@@ -57,9 +57,9 @@ export const CreateInventoryReceiptReturnHeaderSection = withForm({
                   field.state.meta.errors.length > 0
                 }
                 errors={field.state.meta.errors}
-                options={customer.options}
-                onSearchChange={customer.onSearchChange}
-                isPending={customer.isFetching}
+                options={partner.options}
+                onSearchChange={partner.onSearchChange}
+                isPending={partner.isFetching}
                 emptyMessage="Không tìm thấy khách hàng"
                 disabled={disabled}
               />

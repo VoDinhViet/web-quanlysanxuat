@@ -5,7 +5,7 @@ import { Download, RotateCw, Search } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { useDebounceCallback } from 'usehooks-ts';
-import { CustomerCombobox } from '@/components/shared/composites/CustomerCombobox';
+import { BusinessPartnerCombobox } from '@/components/shared/composites/BusinessPartnerCombobox';
 import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -78,9 +78,9 @@ export function SuppliesTableFilter() {
     });
   }, 300);
 
-  const handleCustomerChange = (value: string | undefined) => {
+  const handlePartnerChange = (value: string | undefined) => {
     void navigate({
-      search: (prev) => ({ ...prev, customerId: value, page: 1 }),
+      search: (prev) => ({ ...prev, partnerId: value, page: 1 }),
     });
   };
 
@@ -105,7 +105,7 @@ export function SuppliesTableFilter() {
       search: (prev) => {
         const {
           q: _q,
-          customerId: _customerId,
+          partnerId: _partnerId,
           itemCategoryId: _itemCategoryId,
           status: _status,
           order: _order,
@@ -144,14 +144,14 @@ export function SuppliesTableFilter() {
 
           <div className="space-y-1.5">
             <Label
-              htmlFor="customer-combobox"
+              htmlFor="business-partner-combobox"
               className="text-xs font-medium text-muted-foreground"
             >
               Khách hàng
             </Label>
-            <CustomerCombobox
-              selectedCustomerId={search.customerId}
-              onSelectCustomer={handleCustomerChange}
+            <BusinessPartnerCombobox
+              selectedPartnerId={search.partnerId}
+              onSelectPartner={handlePartnerChange}
             />
           </div>
 

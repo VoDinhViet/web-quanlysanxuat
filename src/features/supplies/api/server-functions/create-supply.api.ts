@@ -33,7 +33,7 @@ function resolveCreateSupplyErrorMessage(error: unknown): string {
       return 'File đính kèm không còn tồn tại. Vui lòng tải lên lại.';
     case 'unit.error.not_found':
       return 'Đơn vị tính không tồn tại.';
-    case 'customer.error.not_found':
+    case 'business_partner.error.not_found':
       return 'Khách hàng không tồn tại.';
     case 'item_category.error.not_found':
       return 'Nhóm vật tư không tồn tại.';

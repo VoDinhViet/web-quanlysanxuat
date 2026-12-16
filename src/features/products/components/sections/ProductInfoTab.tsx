@@ -9,9 +9,9 @@ export const ProductInfoTab = withForm({
   defaultValues: updateProductFormDefaultValues,
   props: {
     isSaving: false,
-    selectedCustomer: undefined as ComboboxOption | undefined,
+    selectedPartner: undefined as ComboboxOption | undefined,
   },
-  render: function Render({ form, isSaving, selectedCustomer }) {
+  render: function Render({ form, isSaving, selectedPartner }) {
     return (
       <form
         onSubmit={(event) => {
@@ -25,7 +25,7 @@ export const ProductInfoTab = withForm({
         <UpdateProductInfoSection
           form={form}
           disabled={isSaving}
-          selectedCustomer={selectedCustomer}
+          selectedPartner={selectedPartner}
         />
       </form>
     );

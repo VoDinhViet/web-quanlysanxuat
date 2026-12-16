@@ -1,4 +1,4 @@
-import type { CustomerRef } from '@/lib/types/customer.type';
+import type { BusinessPartnerRef } from '@/lib/types/business-partner.type';
 import type { FileResource } from '@/lib/types/file.type';
 import type { ItemStatus } from '@/lib/types/item.type';
 import type { ItemCategoryRef } from '@/lib/types/item-category.type';
@@ -13,11 +13,11 @@ import type { UnitRef } from '@/lib/types/unit.type';
 // directly from `@/lib/types/item.type` at call sites.
 
 /** Mirrors the backend's SupplyResDto (GET /api/items?type=SUPPLY, GET /api/items/:id) narrowed to
- *  the SUPPLY-only fields this feature reads — `id`/`code`/`name`/`status`/`unit`/`customer`/`image`/
+ *  the SUPPLY-only fields this feature reads — `id`/`code`/`name`/`status`/`unit`/`partner`/`image`/
  *  `note` are shared with FG (see `Item` in item.type.ts); `supplier`/`minStock`/8 extended
  *  fields below are always null/default on a non-SUPPLY row and only meaningful here.
- *  `itemCategory` is the user-managed nhóm vật tư (optional). No `type` (INTERNAL/CUSTOMER) — dropped
- *  when products+supplies merged into `items` (ownership giờ suy từ `customerId` có set hay không). No
+ *  `itemCategory` is the user-managed nhóm vật tư (optional). No `type` (INTERNAL/PARTNER) — dropped
+ *  when products+supplies merged into `items` (ownership giờ suy từ `partnerId` có set hay không). No
  *  `attachments` — `supply_attachments` was dropped too, only `image` remains. */
 export type Supply = {
   id: string;
@@ -25,7 +25,7 @@ export type Supply = {
   name: string;
   status: ItemStatus;
   unit: UnitRef;
-  customer: CustomerRef | null;
+  partner: BusinessPartnerRef | null;
   image: FileResource | null;
   /** Tồn thực tế (gộp mọi kho) — chỉ có khi gọi danh sách với `withOnHand`. */
   onHand?: number;
@@ -52,7 +52,7 @@ export type SupplyImportKey =
   | 'name'
   | 'unitCode'
   | 'supplierCode'
-  | 'customerCode'
+  | 'partnerCode'
   | 'itemCategoryCode'
   | 'minStock'
   | 'specificWeight'
@@ -78,7 +78,7 @@ export const supplyImportFields: SupplyImportField[] = [
   { key: 'name', label: 'Tên vật tư', required: true },
   { key: 'unitCode', label: 'Mã ĐVT', required: true },
   { key: 'supplierCode', label: 'Mã NCC' },
-  { key: 'customerCode', label: 'Mã khách hàng' },
+  { key: 'partnerCode', label: 'Mã khách hàng' },
   { key: 'itemCategoryCode', label: 'Mã nhóm VT' },
   { key: 'minStock', label: 'Tồn tối thiểu' },
   { key: 'specificWeight', label: 'Trọng lượng riêng' },

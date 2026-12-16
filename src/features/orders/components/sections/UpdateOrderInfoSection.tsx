@@ -18,12 +18,12 @@ import { ComboboxField } from '@/components/shared/composites/ComboboxField';
 import { Button } from '@/components/ui/button';
 import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { Textarea } from '@/components/ui/textarea';
-import { customerQueryOptions } from '@/features/customers/api';
+import { businessPartnerQueryOptions } from '@/features/business-partners/api';
 import { exchangeRateQueryOptions } from '@/features/orders/api/options';
-import { CustomerPicker } from '@/features/orders/components/composites/CustomerPicker';
-import { pickDefaultContactId } from '@/features/orders/constants/pick-default-contact-id';
+import { BusinessPartnerPicker } from '@/features/orders/components/composites/BusinessPartnerPicker';
+import { pickDefaultPartnerPersonId } from '@/features/orders/constants/pick-default-partner-person-id';
 import { resolveExchangeRatePlaceholder } from '@/features/orders/constants/resolve-exchange-rate-placeholder';
-import { useCustomerContactOptions } from '@/features/orders/hooks/use-customer-contact-options';
+import { usePartnerPersonOptions } from '@/features/orders/hooks/use-partner-person-options';
 import { updateOrderFormDefaultValues } from '@/features/orders/schemas/update-order.schema';
 import { useGetUserOptions } from '@/features/users/api';
 import { withForm } from '@/hooks/use-app-form';
@@ -116,12 +116,14 @@ export const UpdateOrderInfoSection = withForm({
     const user = useGetUserOptions();
 
     const currency = useField({ form, name: 'currency' }).state.value;
-    const customerContactField = useField({ form, name: 'customerContactId' });
-    const customerId = useField({ form, name: 'customerId' }).state.value;
-    const contactOptions = useCustomerContactOptions(customerId || undefined);
-    const { data: selectedCustomer } = useQuery({
-      ...customerQueryOptions(customerId || ''),
-      enabled: !!customerId,
+    const partnerPersonField = useField({ form, name: 'partnerPersonId' });
+    const partnerId = useField({ form, name: 'partnerId' }).state.value;
+    const partnerPersonOptions = usePartnerPersonOptions(
+      partnerId || undefined,
+    );
+    const { data: selectedPartner } = useQuery({
+      ...businessPartnerQueryOptions(partnerId || ''),
+      enabled: !!partnerId,
     });
     const { data: rate, isFetching } = useQuery({
       ...exchangeRateQueryOptions(currency),
@@ -205,7 +207,7 @@ export const UpdateOrderInfoSection = withForm({
             description="Đơn vị mua hàng, người liên hệ tiếp nhận và nhân viên phụ trách kinh doanh"
           >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <form.Field name="customerId">
+              <form.Field name="partnerId">
                 {(field) => {
                   const isInvalid =
                     field.state.meta.isTouched &&
@@ -216,12 +218,12 @@ export const UpdateOrderInfoSection = withForm({
                       <FieldLabel className="text-xs font-medium text-foreground">
                         Khách hàng <span className="text-destructive">*</span>
                       </FieldLabel>
-                      <CustomerPicker
+                      <BusinessPartnerPicker
                         value={field.state.value || undefined}
                         onValueChange={(next) => field.handleChange(next ?? '')}
-                        onCustomerSelect={(customer) =>
-                          customerContactField.handleChange(
-                            pickDefaultContactId(customer),
+                        onPartnerSelect={(partner) =>
+                          partnerPersonField.handleChange(
+                            pickDefaultPartnerPersonId(partner),
                           )
                         }
                         onBlur={field.handleBlur}
@@ -234,18 +236,18 @@ export const UpdateOrderInfoSection = withForm({
                 }}
               </form.Field>
 
-              <form.AppField name="customerContactId">
+              <form.AppField name="partnerPersonId">
                 {(field) => (
                   <field.SelectField
                     label="Người liên hệ"
                     placeholder={
-                      customerId
+                      partnerId
                         ? 'Chọn người liên hệ'
                         : 'Vui lòng chọn khách hàng trước'
                     }
-                    options={contactOptions.options}
-                    isPending={contactOptions.isPending}
-                    disabled={disabled || !customerId}
+                    options={partnerPersonOptions.options}
+                    isPending={partnerPersonOptions.isPending}
+                    disabled={disabled || !partnerId}
                   />
                 )}
               </form.AppField>
@@ -274,46 +276,46 @@ export const UpdateOrderInfoSection = withForm({
                 )}
               </form.Field>
 
-              {selectedCustomer && (
+              {selectedPartner && (
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground sm:col-span-3">
                   <span className="flex items-center gap-1.5">
                     <span className="text-muted-foreground">Mã KH:</span>
                     <span className="font-medium text-foreground">
-                      {selectedCustomer.code}
+                      {selectedPartner.code}
                     </span>
                   </span>
-                  {selectedCustomer.taxCode && (
+                  {selectedPartner.taxCode && (
                     <>
                       <span className="text-muted-foreground/40">•</span>
                       <span className="flex items-center gap-1">
                         <span className="text-muted-foreground">MST:</span>
                         <span className="font-mono text-foreground">
-                          {selectedCustomer.taxCode}
+                          {selectedPartner.taxCode}
                         </span>
                       </span>
                     </>
                   )}
-                  {selectedCustomer.phoneNumber && (
+                  {selectedPartner.phoneNumber && (
                     <>
                       <span className="text-muted-foreground/40">•</span>
                       <span className="flex items-center gap-1">
                         <Phone className="size-3 text-muted-foreground/70" />
                         <span className="font-mono text-foreground">
-                          {selectedCustomer.phoneNumber}
+                          {selectedPartner.phoneNumber}
                         </span>
                       </span>
                     </>
                   )}
-                  {selectedCustomer.address && (
+                  {selectedPartner.address && (
                     <>
                       <span className="text-muted-foreground/40">•</span>
                       <span className="flex min-w-0 items-center gap-1">
                         <MapPin className="size-3 shrink-0 text-muted-foreground/70" />
                         <span
                           className="truncate text-foreground/90"
-                          title={selectedCustomer.address}
+                          title={selectedPartner.address}
                         >
-                          {selectedCustomer.address}
+                          {selectedPartner.address}
                         </span>
                       </span>
                     </>
@@ -383,13 +385,13 @@ export const UpdateOrderInfoSection = withForm({
                       >
                         Địa chỉ giao hàng
                       </FieldLabel>
-                      {selectedCustomer?.address && !disabled && (
+                      {selectedPartner?.address && !disabled && (
                         <Button
                           type="button"
                           variant="ghost"
                           size="xs"
                           onClick={() => {
-                            field.handleChange(selectedCustomer.address ?? '');
+                            field.handleChange(selectedPartner.address ?? '');
                             toast.success(
                               'Đã cập nhật Địa chỉ giao hàng theo khách hàng',
                             );

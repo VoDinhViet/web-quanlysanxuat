@@ -18,7 +18,7 @@ type BuildCreateOutboundOrderPickerColumnsArgs = {
   pickedIds: Set<string>;
   disabled: boolean;
   allChecked: boolean;
-  lockedCustomerId: string | undefined;
+  lockedPartnerId: string | undefined;
   onToggleRow: (row: UnfulfilledOrderItem) => void;
   onToggleAll: (checked: boolean) => void;
 };
@@ -26,7 +26,7 @@ type BuildCreateOutboundOrderPickerColumnsArgs = {
 // Own useReactTable columns cho bước ① — cùng idiom
 // CreateOutsourcingReceiptPickerColumns.tsx (bảng checkbox nhiều dòng, một phiếu DO ở màn hình
 // này có thể gộp nhiều dòng PO khác nhau, miễn cùng khách hàng). Khách hàng không chọn tay trước —
-// `lockedCustomerId` là khách hàng của dòng đầu tiên đã chọn (undefined nếu chưa chọn dòng nào);
+// `lockedPartnerId` là khách hàng của dòng đầu tiên đã chọn (undefined nếu chưa chọn dòng nào);
 // dòng khác khách hàng bị khoá không cho tích, tránh vi phạm ràng buộc BE (E192). Bộ lọc nằm ở
 // CreateOutboundOrderPickerFilter.tsx. Cột PO là số PO của khách (`order.buyerPoNo`), không phải
 // mã SO.
@@ -34,7 +34,7 @@ export function buildCreateOutboundOrderPickerColumns({
   pickedIds,
   disabled,
   allChecked,
-  lockedCustomerId,
+  lockedPartnerId,
   onToggleRow,
   onToggleAll,
 }: BuildCreateOutboundOrderPickerColumnsArgs) {
@@ -61,22 +61,22 @@ export function buildCreateOutboundOrderPickerColumns({
           row.original.orderedQuantity - row.original.issuedQuantity,
         );
         const isFullyDelivered = remainingQuantity <= 0;
-        const isOtherCustomer =
-          lockedCustomerId !== undefined &&
-          row.original.customer.id !== lockedCustomerId;
+        const isOtherPartner =
+          lockedPartnerId !== undefined &&
+          row.original.partner.id !== lockedPartnerId;
 
         return (
           <Checkbox
             checked={pickedIds.has(row.original.orderItemId)}
-            disabled={disabled || isOtherCustomer || isFullyDelivered}
+            disabled={disabled || isOtherPartner || isFullyDelivered}
             onCheckedChange={() => onToggleRow(row.original)}
             aria-label={`Chọn ${row.original.item.name}`}
           />
         );
       },
     }),
-    unfulfilledOrderItemColumnHelper.accessor((row) => row.customer.name, {
-      id: 'customerName',
+    unfulfilledOrderItemColumnHelper.accessor((row) => row.partner.name, {
+      id: 'partnerName',
       header: 'Khách hàng',
       meta: { headerClassName: 'min-w-32' },
     }),

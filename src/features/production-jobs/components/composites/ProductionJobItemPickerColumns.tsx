@@ -13,7 +13,7 @@ export type ProductionJobItemPickerRow = {
   name: string;
   unit: UnitRef;
   image: FileResource | null;
-  customer: { name: string } | null;
+  partner: { name: string } | null;
 };
 
 const pickerColumnHelper = createColumnHelper<
@@ -78,8 +78,8 @@ export function buildProductionJobItemPickerColumns({
         <span className="text-xs text-muted-foreground">{getValue()}</span>
       ),
     }),
-    pickerColumnHelper.accessor((row) => row.customer?.name ?? '—', {
-      id: 'customer',
+    pickerColumnHelper.accessor((row) => row.partner?.name ?? '—', {
+      id: 'partner',
       header: 'Khách hàng',
       meta: { headerClassName: 'min-w-24' },
       cell: ({ getValue }) => (

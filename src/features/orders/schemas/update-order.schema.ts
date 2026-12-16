@@ -26,8 +26,8 @@ import {
 // DRAFT). No contact snapshot fields — see create-order.schema.ts's comment.
 export const updateOrderSchema = z.object({
   orderId: z.uuid(),
-  customerId: z.string().trim().min(1, 'Vui lòng chọn khách hàng'),
-  customerContactId: z.string().trim().transform(emptyToNull),
+  partnerId: z.string().trim().min(1, 'Vui lòng chọn khách hàng'),
+  partnerPersonId: z.string().trim().transform(emptyToNull),
   assignedUserId: z.string().trim().transform(emptyToNull),
   orderDate: z
     .string()
@@ -98,8 +98,8 @@ export type UpdateOrderSchema = z.input<typeof updateOrderSchema>;
 // call, same relationship as createOrderFormDefaultValues in create-order.schema.ts.
 export const updateOrderFormDefaultValues: UpdateOrderSchema = {
   orderId: '',
-  customerId: '',
-  customerContactId: '',
+  partnerId: '',
+  partnerPersonId: '',
   assignedUserId: '',
   orderDate: '',
   dueDate: '',

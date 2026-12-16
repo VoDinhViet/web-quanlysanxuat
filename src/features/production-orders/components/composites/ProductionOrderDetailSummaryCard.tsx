@@ -87,7 +87,7 @@ export function ProductionOrderDetailSummaryCard({
               )
             }
           />
-          <MetaField label="Khách hàng" value={order.customer?.name ?? '—'} />
+          <MetaField label="Khách hàng" value={order.partner?.name ?? '—'} />
           <MetaField
             label="Ngày đặt đơn"
             value={format(

@@ -3,7 +3,7 @@ import { ListFilter, RotateCw, Search } from 'lucide-react';
 import { useState } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
 
-import { CustomerCombobox } from '@/components/shared/composites/CustomerCombobox';
+import { BusinessPartnerCombobox } from '@/components/shared/composites/BusinessPartnerCombobox';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -16,7 +16,7 @@ import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
 
 export type CreateOutboundOrderPickerFilters = {
-  customerId?: string;
+  partnerId?: string;
   poNo?: string;
   jobCode?: string;
   itemKeyword?: string;
@@ -85,16 +85,14 @@ export function CreateOutboundOrderPickerFilter({
     <div className="mt-4 grid grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(12rem,1.2fr)_repeat(3,minmax(10rem,1fr))_auto]">
       <div className="space-y-1.5">
         <Label
-          htmlFor="customer-combobox"
+          htmlFor="business-partner-combobox"
           className="text-xs font-medium text-muted-foreground"
         >
           Khách hàng
         </Label>
-        <CustomerCombobox
-          selectedCustomerId={filters.customerId}
-          onSelectCustomer={(customerId) =>
-            onChange({ ...filters, customerId })
-          }
+        <BusinessPartnerCombobox
+          selectedPartnerId={filters.partnerId}
+          onSelectPartner={(partnerId) => onChange({ ...filters, partnerId })}
         />
       </div>
 

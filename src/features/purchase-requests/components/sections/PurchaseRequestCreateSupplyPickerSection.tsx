@@ -18,7 +18,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { useGetCustomerOptions } from '@/features/customers/api';
+import { useGetBusinessPartnerOptions } from '@/features/business-partners/api';
 import { buildPurchaseRequestSupplyPickerColumns } from '@/features/purchase-requests/components/composites/PurchaseRequestCreateSupplyPickerColumns';
 import { createPurchaseRequestFormDefaultValues } from '@/features/purchase-requests/schemas/create-purchase-request.schema';
 import type { PurchaseRequestItemFormValue } from '@/features/purchase-requests/schemas/purchase-request-item-form.schema';
@@ -55,7 +55,7 @@ export const PurchaseRequestCreateSupplyPickerSection = withForm({
     const [pageSize, setPageSize] = useState<PageSize>(10);
     const [q, setQ] = useState('');
     const [debouncedQ] = useDebounceValue(q, 300);
-    const [customerId, setCustomerId] = useState<string | undefined>();
+    const [partnerId, setPartnerId] = useState<string | undefined>();
 
     // `useField`, not `form.Field`'s render-prop — useReactTable/useMemo below are real hooks
     // and can only be called at the component's top level, not inside a nested render-prop
@@ -64,14 +64,14 @@ export const PurchaseRequestCreateSupplyPickerSection = withForm({
     const itemsField = useField({ form, name: 'items' });
     const items = itemsField.state.value;
 
-    const customer = useGetCustomerOptions();
+    const partner = useGetBusinessPartnerOptions();
 
     const suppliesQuery = useQuery({
       ...suppliesQueryOptions({
         page,
         limit: pageSize,
         q: debouncedQ.trim() || undefined,
-        customerId,
+        partnerId,
         status: ItemStatus.ACTIVE,
       }),
       placeholderData: keepPreviousData,
@@ -183,21 +183,21 @@ export const PurchaseRequestCreateSupplyPickerSection = withForm({
 
           <div className="space-y-1.5">
             <Label
-              htmlFor="purchase-request-picker-customer"
+              htmlFor="purchase-request-picker-business-partner"
               className="text-xs font-medium text-muted-foreground"
             >
               Khách hàng
             </Label>
             <ComboboxField
-              id="purchase-request-picker-customer"
-              value={customerId}
+              id="purchase-request-picker-business-partner"
+              value={partnerId}
               onValueChange={(value) => {
-                setCustomerId(value);
+                setPartnerId(value);
                 setPage(1);
               }}
-              options={customer.options}
-              onSearchChange={customer.onSearchChange}
-              isPending={customer.isFetching}
+              options={partner.options}
+              onSearchChange={partner.onSearchChange}
+              isPending={partner.isFetching}
               emptyMessage="Không tìm thấy khách hàng"
               placeholder="Tìm khách hàng..."
               disabled={disabled}

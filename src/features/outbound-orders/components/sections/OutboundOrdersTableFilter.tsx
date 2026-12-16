@@ -1,7 +1,7 @@
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { RotateCw, Search } from 'lucide-react';
 import { useState } from 'react';
-import { CustomerCombobox } from '@/components/shared/composites/CustomerCombobox';
+import { BusinessPartnerCombobox } from '@/components/shared/composites/BusinessPartnerCombobox';
 import { DatePicker } from '@/components/shared/composites/DatePicker';
 import { Button } from '@/components/ui/button';
 import {
@@ -31,7 +31,7 @@ const fulfillmentTypeFilterOptions = buildOptionsFromLabels(
 // Giá trị các ô lọc trên form: ô chữ giữ chuỗi (rỗng = chưa nhập), ô chọn giữ `undefined` = "Tất cả".
 type OutboundOrdersFilters = {
   q: string;
-  customerId?: string;
+  partnerId?: string;
   poNo: string;
   status?: string;
   invoiceStatus?: string;
@@ -46,7 +46,7 @@ const getFiltersFromSearch = (
   search: Partial<OutboundOrdersSearchSchema>,
 ): OutboundOrdersFilters => ({
   q: search.q ?? '',
-  customerId: search.customerId,
+  partnerId: search.partnerId,
   poNo: search.poNo ?? '',
   status: search.status,
   invoiceStatus: search.invoiceStatus,
@@ -77,7 +77,7 @@ export function OutboundOrdersTableFilter() {
       search: (prev) => ({
         ...prev,
         q: parsed.q,
-        customerId: parsed.customerId,
+        partnerId: parsed.partnerId,
         poNo: parsed.poNo,
         // Chỉ DO đã giao mới có hóa đơn: chọn lọc hóa đơn mà bỏ trống trạng thái thì ngầm lọc "Đã giao",
         // để danh sách khớp con số ở thẻ "DO chưa xuất hóa đơn".
@@ -122,10 +122,10 @@ export function OutboundOrdersTableFilter() {
             onValueChange={(q) => patchFilters({ q })}
           />
 
-          <FilterField label="Khách hàng" htmlFor="customer-combobox">
-            <CustomerCombobox
-              selectedCustomerId={filters.customerId}
-              onSelectCustomer={(customerId) => patchFilters({ customerId })}
+          <FilterField label="Khách hàng" htmlFor="business-partner-combobox">
+            <BusinessPartnerCombobox
+              selectedPartnerId={filters.partnerId}
+              onSelectPartner={(partnerId) => patchFilters({ partnerId })}
             />
           </FilterField>
 

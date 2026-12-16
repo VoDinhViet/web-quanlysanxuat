@@ -4,7 +4,7 @@ import { sumBy } from 'lodash-es';
 import { RotateCw, Search } from 'lucide-react';
 import { useState } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
-import { CustomerCombobox } from '@/components/shared/composites/CustomerCombobox';
+import { BusinessPartnerCombobox } from '@/components/shared/composites/BusinessPartnerCombobox';
 import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -40,7 +40,7 @@ export function ProductionExecutionJobsTableFilter() {
   const { data: operations = [] } = useQuery(
     productionExecutionOperationsQueryOptions({
       q: search.q,
-      customerId: search.customerId,
+      partnerId: search.partnerId,
       dueDateFrom: search.dueDateFrom,
       dueDateTo: search.dueDateTo,
       operationSort: search.operationSort,
@@ -66,9 +66,9 @@ export function ProductionExecutionJobsTableFilter() {
     });
   }, 300);
 
-  const handleCustomerChange = (value: string | undefined) => {
+  const handlePartnerChange = (value: string | undefined) => {
     void navigate({
-      search: (prev) => ({ ...prev, customerId: value, page: 1 }),
+      search: (prev) => ({ ...prev, partnerId: value, page: 1 }),
     });
   };
 
@@ -114,7 +114,7 @@ export function ProductionExecutionJobsTableFilter() {
         const {
           q: _q,
           operationStatus: _operationStatus,
-          customerId: _customerId,
+          partnerId: _partnerId,
           dueDateFrom: _dueDateFrom,
           dueDateTo: _dueDateTo,
           ready: _ready,
@@ -153,14 +153,14 @@ export function ProductionExecutionJobsTableFilter() {
 
           <div className="space-y-1.5">
             <Label
-              htmlFor="customer-combobox"
+              htmlFor="business-partner-combobox"
               className="text-xs font-medium text-muted-foreground"
             >
               Khách hàng
             </Label>
-            <CustomerCombobox
-              selectedCustomerId={search.customerId}
-              onSelectCustomer={handleCustomerChange}
+            <BusinessPartnerCombobox
+              selectedPartnerId={search.partnerId}
+              onSelectPartner={handlePartnerChange}
             />
           </div>
 

@@ -26,8 +26,8 @@ const baseProductionJobColumns = [
     meta: { headerClassName: 'w-16' },
     cell: ({ row }) => <ProductImageCell image={row.original.image} />,
   }),
-  productionJobColumnHelper.accessor((row) => row.customer?.name ?? '—', {
-    id: 'customer',
+  productionJobColumnHelper.accessor((row) => row.partner?.name ?? '—', {
+    id: 'partner',
     header: 'KH',
     meta: { headerClassName: 'min-w-36' },
   }),
@@ -145,7 +145,7 @@ export type BuildProductionJobColumnsOptions = {
   isIndeterminate: boolean;
   // Biểu mẫu kế hoạch chỉ xuất được cho một khách hàng — đã tích Job của KH nào thì Job của KH
   // khác (hoặc Job chưa có KH) bị khoá.
-  selectedCustomerId: string | undefined;
+  selectedPartnerId: string | undefined;
   hasSelectableRows: boolean;
 };
 
@@ -154,19 +154,16 @@ export type BuildProductionJobColumnsOptions = {
 const disabledCheckboxClassName =
   'data-disabled:cursor-not-allowed data-disabled:bg-muted data-disabled:opacity-40';
 
-const otherCustomerHint = 'Job thuộc khách hàng khác với các Job đã chọn';
-const noCustomerHint = 'Job chưa có khách hàng nên không xuất được biểu mẫu';
+const otherPartnerHint = 'Job thuộc khách hàng khác với các Job đã chọn';
+const noPartnerHint = 'Job chưa có khách hàng nên không xuất được biểu mẫu';
 
 function getJobSelectionHint(
   job: ProductionJob,
-  selectedCustomerId: string | undefined,
+  selectedPartnerId: string | undefined,
 ) {
-  if (job.customer === null) return noCustomerHint;
-  if (
-    selectedCustomerId !== undefined &&
-    job.customer.id !== selectedCustomerId
-  ) {
-    return otherCustomerHint;
+  if (job.partner === null) return noPartnerHint;
+  if (selectedPartnerId !== undefined && job.partner.id !== selectedPartnerId) {
+    return otherPartnerHint;
   }
   return undefined;
 }
@@ -198,7 +195,7 @@ export function buildProductionJobColumns(
       cell: ({ row }) => {
         const hint = getJobSelectionHint(
           row.original,
-          options.selectedCustomerId,
+          options.selectedPartnerId,
         );
 
         return (

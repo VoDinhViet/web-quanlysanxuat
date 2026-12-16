@@ -54,9 +54,9 @@ export const productionOrderColumns = productionOrderColumnHelper.columns([
     cell: ({ getValue }) => <span className="font-mono">{getValue()}</span>,
   }),
   productionOrderColumnHelper.accessor(
-    (row) => row.order.customer?.name ?? '—',
+    (row) => row.order.partner?.name ?? '—',
     {
-      id: 'customer',
+      id: 'partner',
       header: 'Khách hàng',
       meta: { headerClassName: 'min-w-44' },
     },

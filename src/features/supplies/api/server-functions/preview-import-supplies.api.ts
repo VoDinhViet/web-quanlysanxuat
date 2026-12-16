@@ -24,7 +24,7 @@ function validatePreviewFormData(data: unknown): { file: File } {
   return { file };
 }
 
-// Reads the first sheet into editable rows without touching the backend; unit/supplier/customer
+// Reads the first sheet into editable rows without touching the backend; unit/supplier/partner
 // codes and duplicates are only checked by the backend when the rows are imported.
 async function readPreviewRows(file: File): Promise<SupplyImportPreviewRow[]> {
   const { default: exceljs } = await import('exceljs');

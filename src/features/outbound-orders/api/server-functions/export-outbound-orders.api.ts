@@ -23,7 +23,7 @@ function resolveExportOutboundOrdersErrorMessage(error: unknown): string {
 
 const exportOutboundOrdersParamsSchema = outboundOrdersSearchSchema.pick({
   q: true,
-  customerId: true,
+  partnerId: true,
   poNo: true,
   itemCode: true,
   itemName: true,

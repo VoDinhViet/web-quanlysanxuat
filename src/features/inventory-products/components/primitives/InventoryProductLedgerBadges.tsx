@@ -21,7 +21,7 @@ const productLedgerMovementTypeStyles: Record<
     badge: 'bg-success/10 text-success',
     dot: 'bg-success',
   },
-  [ProductLedgerMovementType.CUSTOMER_RETURN]: {
+  [ProductLedgerMovementType.PARTNER_RETURN]: {
     badge: 'bg-success/10 text-success',
     dot: 'bg-success',
   },

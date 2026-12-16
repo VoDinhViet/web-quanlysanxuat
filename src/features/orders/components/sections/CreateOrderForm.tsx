@@ -46,7 +46,7 @@ export function CreateOrderForm() {
   // v3: field `attachments` đổi tên thành `files` (attachments-to-files-registry rename) — bump
   // để nháp cũ (còn field `attachments`) không âm thầm làm rớt file đã đính kèm khi khôi phục.
   const { draft, saveDraft, clearDraft } = useFormDraft<CreateOrderSchema>(
-    'qlsx:draft:create-order-v3',
+    'qlsx:draft:create-order-v4',
   );
   const draftRestoredRef = useRef(false);
 
@@ -90,12 +90,12 @@ export function CreateOrderForm() {
 
   const [step, setStep] = useState<CreateOrderWizardStep>('info');
 
-  const customerId = useField({ form, name: 'customerId' }).state.value;
+  const partnerId = useField({ form, name: 'partnerId' }).state.value;
   const orderDate = useField({ form, name: 'orderDate' }).state.value;
   const dueDate = useField({ form, name: 'dueDate' }).state.value;
   const exchangeRate = useField({ form, name: 'exchangeRate' }).state.value;
   const canGoToSelectItems =
-    Boolean(customerId) &&
+    Boolean(partnerId) &&
     Boolean(orderDate) &&
     Boolean(dueDate) &&
     exchangeRate !== undefined;

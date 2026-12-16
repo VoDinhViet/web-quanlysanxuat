@@ -77,7 +77,7 @@ export type InventoryRequisitionOrderRef = {
 };
 
 /** Mirrors the backend's `RequisitionProductionOrderResDto` — `code` is the LSX code, null
- *  until the LSX is `APPROVED`; `order.buyerPoNo` is the customer PO shown in the "PO / Lý do" column. */
+ *  until the LSX is `APPROVED`; `order.buyerPoNo` is the buyer PO shown in the "PO / Lý do" column. */
 export type InventoryRequisitionProductionOrderRef = {
   id: string;
   code: string | null;

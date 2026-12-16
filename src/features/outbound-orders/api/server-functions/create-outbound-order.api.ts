@@ -22,7 +22,7 @@ function resolveCreateOutboundOrderErrorMessage(error: unknown): string {
       return 'Không tìm thấy dòng PO nguồn.';
     case 'outbound_order.error.order_not_approved':
       return 'Có dòng thuộc đơn hàng chưa duyệt hoặc đã huỷ — không thể giao.';
-    case 'outbound_order.error.customer_mismatch':
+    case 'outbound_order.error.partner_mismatch':
       return 'Có dòng không cùng khách hàng với phiếu — vui lòng chọn lại.';
     case 'outbound_order.error.quantity_exceeds_ordered':
       return 'Có dòng giao vượt số còn phải giao của đơn (đã trừ phần đã giao và đang giữ ở phiếu khác).';

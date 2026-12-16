@@ -23,7 +23,7 @@ type ProductionJobsTableProps = {
   pagination: PaginationMeta;
   isPending: boolean;
   selectedJobIds: Set<string>;
-  selectedCustomerId: string | undefined;
+  selectedPartnerId: string | undefined;
   onToggleJob: (job: ProductionJob) => void;
   onToggleAll: (checked: boolean) => void;
 };
@@ -35,16 +35,15 @@ export function ProductionJobsTable({
   pagination,
   isPending,
   selectedJobIds,
-  selectedCustomerId,
+  selectedPartnerId,
   onToggleJob,
   onToggleAll,
 }: ProductionJobsTableProps) {
   // Nút "chọn tất cả" áp cho khách hàng đang khoá, hoặc khách hàng của Job đầu tiên trên trang.
-  const targetCustomerId =
-    selectedCustomerId ??
-    rows.find((row) => row.customer !== null)?.customer?.id;
+  const targetPartnerId =
+    selectedPartnerId ?? rows.find((row) => row.partner !== null)?.partner?.id;
   const selectableRows = rows.filter(
-    (row) => row.customer?.id === targetCustomerId,
+    (row) => row.partner?.id === targetPartnerId,
   );
   const allChecked =
     selectableRows.length > 0 &&
@@ -60,7 +59,7 @@ export function ProductionJobsTable({
         onToggleAll,
         allChecked,
         isIndeterminate,
-        selectedCustomerId,
+        selectedPartnerId,
         hasSelectableRows: selectableRows.length > 0,
       }),
     [
@@ -69,7 +68,7 @@ export function ProductionJobsTable({
       onToggleAll,
       allChecked,
       isIndeterminate,
-      selectedCustomerId,
+      selectedPartnerId,
       selectableRows.length,
     ],
   );
@@ -126,8 +125,8 @@ export function ProductionJobsTable({
                       '[&>td:first-child]:shadow-[inset_3px_0_0_0_var(--color-destructive)]',
                     selectedJobIds.has(row.original.id) &&
                       'bg-primary/[0.04] hover:bg-primary/[0.08]',
-                    selectedCustomerId !== undefined &&
-                      row.original.customer?.id !== selectedCustomerId &&
+                    selectedPartnerId !== undefined &&
+                      row.original.partner?.id !== selectedPartnerId &&
                       'opacity-45',
                   )}
                 >

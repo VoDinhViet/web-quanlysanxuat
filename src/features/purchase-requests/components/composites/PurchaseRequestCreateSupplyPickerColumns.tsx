@@ -105,9 +105,9 @@ export function buildPurchaseRequestSupplyPickerColumns({
       ),
     }),
     purchaseRequestSupplyPickerColumnHelper.accessor(
-      (row) => row.customer?.name ?? '—',
+      (row) => row.partner?.name ?? '—',
       {
-        id: 'customer',
+        id: 'partner',
         header: 'Khách hàng',
         meta: { headerClassName: 'min-w-32' },
         cell: ({ getValue }) => (

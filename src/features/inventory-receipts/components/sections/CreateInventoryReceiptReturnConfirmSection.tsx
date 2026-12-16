@@ -1,7 +1,7 @@
 import { useField } from '@tanstack/react-form';
 import { useQuery } from '@tanstack/react-query';
 import { format, parseISO } from 'date-fns';
-import { customerQueryOptions } from '@/features/customers/api';
+import { businessPartnerQueryOptions } from '@/features/business-partners/api';
 import { InventoryReceiptStatusBadge } from '@/features/inventory-receipts/components/primitives/InventoryReceiptBadges';
 import { createInventoryReceiptReturnFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-return.schema';
 import { withForm } from '@/hooks/use-app-form';
@@ -34,7 +34,7 @@ function PreviewField({ label, value }: PreviewFieldProps) {
 }
 
 // Phần dưới của bước ③ — xem lại thông tin phiếu sẽ tạo trước khi Lưu nháp/Xác nhận. Có 1 field suy từ fetch
-// riêng (`customerQueryOptions`, lấy tên khách hàng để hiển thị — form state chỉ giữ `customerId`),
+// riêng (`businessPartnerQueryOptions`, lấy tên khách hàng để hiển thị — form state chỉ giữ `partnerId`),
 // cùng cách CreateInventoryReceiptPurchaseConfirmSection.tsx fetch supplierQueryOptions.
 export const CreateInventoryReceiptReturnConfirmSection = withForm({
   defaultValues: createInventoryReceiptReturnFormDefaultValues,
@@ -42,14 +42,14 @@ export const CreateInventoryReceiptReturnConfirmSection = withForm({
   render: function Render({ form }) {
     const receiptDate = useField({ form, name: 'receiptDate' }).state.value;
     const assetType = useField({ form, name: 'assetType' }).state.value;
-    const customerId = useField({ form, name: 'customerId' }).state.value;
+    const partnerId = useField({ form, name: 'partnerId' }).state.value;
     const reason = useField({ form, name: 'reason' }).state.value;
     const note = useField({ form, name: 'note' }).state.value;
     const requiresIqc = useField({ form, name: 'requiresIqc' }).state.value;
 
-    const { data: customer } = useQuery({
-      ...customerQueryOptions(customerId),
-      enabled: Boolean(customerId),
+    const { data: partner } = useQuery({
+      ...businessPartnerQueryOptions(partnerId),
+      enabled: Boolean(partnerId),
     });
 
     return (
@@ -69,7 +69,7 @@ export const CreateInventoryReceiptReturnConfirmSection = withForm({
             label="Loại tài sản"
             value={
               inventoryReceiptAssetTypeLabels[
-                assetType ?? InventoryReceiptAssetType.CUSTOMER
+                assetType ?? InventoryReceiptAssetType.PARTNER
               ]
             }
           />
@@ -83,7 +83,7 @@ export const CreateInventoryReceiptReturnConfirmSection = withForm({
           />
           <PreviewField
             label="Khách hàng cung cấp"
-            value={customer?.name ?? '—'}
+            value={partner?.name ?? '—'}
           />
           <PreviewField label="PO / Lý do" value={reason || '—'} />
           <PreviewField

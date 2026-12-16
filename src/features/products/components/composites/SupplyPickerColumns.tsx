@@ -14,7 +14,7 @@ export type SupplyPickerRow = {
   name: string;
   unit: UnitRef;
   image: FileResource | null;
-  customer: { name: string } | null;
+  partner: { name: string } | null;
 };
 
 const supplyPickerColumnHelper = createColumnHelper<
@@ -103,8 +103,8 @@ export function buildSupplyPickerColumns({
         <span className="text-xs text-muted-foreground">{getValue()}</span>
       ),
     }),
-    supplyPickerColumnHelper.accessor((row) => row.customer?.name ?? '—', {
-      id: 'customer',
+    supplyPickerColumnHelper.accessor((row) => row.partner?.name ?? '—', {
+      id: 'partner',
       header: 'Khách hàng',
       meta: { headerClassName: 'min-w-24' },
       cell: ({ getValue }) => (

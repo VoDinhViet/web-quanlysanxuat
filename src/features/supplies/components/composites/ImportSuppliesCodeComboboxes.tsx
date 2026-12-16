@@ -3,7 +3,7 @@ import type { ComponentProps } from 'react';
 import { useDebounceValue } from 'usehooks-ts';
 
 import { ComboboxField } from '@/components/shared/composites/ComboboxField';
-import { customerOptionsQueryOptions } from '@/features/customers/api';
+import { businessPartnerOptionsQueryOptions } from '@/features/business-partners/api';
 import { suppliersQueryOptions } from '@/features/suppliers/api';
 
 type CodeComboboxProps = Pick<
@@ -48,14 +48,14 @@ export function SupplierCodeCombobox({
   );
 }
 
-export function CustomerCodeCombobox({
+export function BusinessPartnerCodeCombobox({
   value,
   onValueChange,
   ...props
 }: CodeComboboxProps) {
   const [q, setQ] = useDebounceValue('', 300);
   const { data = [], isFetching } = useQuery({
-    ...customerOptionsQueryOptions(q),
+    ...businessPartnerOptionsQueryOptions(q),
     placeholderData: keepPreviousData,
   });
 

@@ -26,7 +26,7 @@ import { hasPendingUploads } from '@/lib/upload-file';
 import { buildSelectOption, cn } from '@/lib/utils';
 
 // Item → raw form values: nullable relations/text become "", the nested
-// unit/customer refs collapse to their id for the selects.
+// unit/partner refs collapse to their id for the selects.
 function getProductDefaultValues(product: Item): UpdateProductSchema {
   return {
     itemId: product.id,
@@ -34,7 +34,7 @@ function getProductDefaultValues(product: Item): UpdateProductSchema {
     revision: product.revision,
     name: product.name,
     unitId: product.unit.id,
-    customerId: product.customer?.id ?? '',
+    partnerId: product.partner?.id ?? '',
     image: product.image,
     files: product.files.map((itemFile) => itemFile.file),
     status: product.status,
@@ -132,7 +132,7 @@ export function ProductDetailPage() {
                   <ProductInfoTab
                     form={form}
                     isSaving={isPending}
-                    selectedCustomer={buildSelectOption(product.customer)}
+                    selectedPartner={buildSelectOption(product.partner)}
                   />
                 </TabsContent>
 

@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import type { ComboboxOption } from '@/components/shared/composites/ComboboxField';
 import { ComboboxField } from '@/components/shared/composites/ComboboxField';
-import { useGetCustomerOptions } from '@/features/customers/api';
+import { useGetBusinessPartnerOptions } from '@/features/business-partners/api';
 import { itemCategoryOptionsQueryOptions } from '@/features/item-categories/api';
 import { SupplyImageField } from '@/features/supplies/components/composites/SupplyImageField';
 import { createSupplyFormDefaultValues } from '@/features/supplies/schemas/create-supply.schema';
@@ -16,10 +16,10 @@ export const CreateSupplyInfoSection = withForm({
   defaultValues: createSupplyFormDefaultValues,
   props: {
     disabled: false,
-    selectedCustomer: undefined as ComboboxOption | undefined,
+    selectedPartner: undefined as ComboboxOption | undefined,
   },
-  render: function Render({ form, disabled, selectedCustomer }) {
-    const customer = useGetCustomerOptions();
+  render: function Render({ form, disabled, selectedPartner }) {
+    const partner = useGetBusinessPartnerOptions();
     // The route loader already prefetches this — resolves synchronously off cache.
     const { data: unitSelectOptions } = useSuspenseQuery({
       ...unitOptionsQueryOptions(),
@@ -100,7 +100,7 @@ export const CreateSupplyInfoSection = withForm({
                 )}
               </form.AppField>
 
-              <form.Field name="customerId">
+              <form.Field name="partnerId">
                 {(field) => (
                   <ComboboxField
                     id={field.name}
@@ -114,10 +114,10 @@ export const CreateSupplyInfoSection = withForm({
                       field.state.meta.errors.length > 0
                     }
                     errors={field.state.meta.errors}
-                    options={customer.options}
-                    onSearchChange={customer.onSearchChange}
-                    isPending={customer.isFetching}
-                    initialOption={selectedCustomer}
+                    options={partner.options}
+                    onSearchChange={partner.onSearchChange}
+                    isPending={partner.isFetching}
+                    initialOption={selectedPartner}
                     emptyMessage="Không tìm thấy khách hàng"
                     disabled={disabled}
                   />

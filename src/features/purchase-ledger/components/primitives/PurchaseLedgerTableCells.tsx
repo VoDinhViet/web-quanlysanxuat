@@ -19,7 +19,7 @@ type PurchaseLedgerSourceCellProps = {
 };
 
 // "PO liên quan / Lý do" shows exactly one of the two, never both: the PO / reason on the request
-// header (`requestNote`, editable by the user) when there is one, otherwise the customer PO number
+// header (`requestNote`, editable by the user) when there is one, otherwise the buyer PO number
 // (`buyerPoNo`, via the linked LSX's order), otherwise a dash. Same rule as PurchaseRequestSourceCell
 // (purchase-requests feature). The LSX code is deliberately not shown here (PH-40).
 export function PurchaseLedgerSourceCell({

@@ -5,7 +5,7 @@ import { getUnfulfilledOrderItems } from '@/features/outbound-orders/api/server-
 type UnfulfilledOrderItemsParams = {
   page?: number;
   limit?: number;
-  customerId?: string;
+  partnerId?: string;
   poNo?: string;
   jobCode?: string;
   itemKeyword?: string;

@@ -22,7 +22,7 @@ function getSupplyDefaultValues(supply: Supply): UpdateSupplySchema {
     code: supply.code,
     name: supply.name,
     unitId: supply.unit.id,
-    customerId: supply.customer?.id ?? '',
+    partnerId: supply.partner?.id ?? '',
     itemCategoryId: supply.itemCategory?.id ?? '',
     image: supply.image,
     status: supply.status,
@@ -87,9 +87,9 @@ export function UpdateSupplyForm({ supply }: UpdateSupplyFormProps) {
         <UpdateSupplyInfoSection
           form={form}
           disabled={isPending}
-          selectedCustomer={
-            supply.customer
-              ? { value: supply.customer.id, label: supply.customer.name }
+          selectedPartner={
+            supply.partner
+              ? { value: supply.partner.id, label: supply.partner.name }
               : undefined
           }
         />

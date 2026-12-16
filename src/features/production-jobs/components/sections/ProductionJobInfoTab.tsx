@@ -18,7 +18,7 @@ type ProductionJobInfoTabProps = {
 // "Thông tin chung" tab — main column of flat sections split by rules (no card-in-card: the page
 // already sits in one `Surface`, see ProductionJobDetailPage.tsx), notes aside on the right.
 // Header (ProductionJobDetailHeader.tsx) already shows Sản phẩm/Khách hàng/PO/SL/Ngày giao, so
-// this tab only adds what the header doesn't: linked documents, customer contact, change history.
+// this tab only adds what the header doesn't: linked documents, partner contact, change history.
 export function ProductionJobInfoTab({
   productionJob,
 }: ProductionJobInfoTabProps) {
@@ -27,7 +27,7 @@ export function ProductionJobInfoTab({
   const productionOrderQuery = useQuery(
     productionOrderQueryOptions(productionJob.productionOrderId),
   );
-  const { customer, order } = productionJob;
+  const { partner, order } = productionJob;
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_340px]">
@@ -103,28 +103,24 @@ export function ProductionJobInfoTab({
           <ProductDocumentList productFiles={productionJob.productFiles} />
         </section>
 
-        {customer && (
+        {partner && (
           <InfoSection title="Liên hệ khách hàng">
-            <InfoField
-              label="Mã số thuế"
-              mono
-              value={customer.taxCode ?? '—'}
-            />
+            <InfoField label="Mã số thuế" mono value={partner.taxCode ?? '—'} />
             <InfoField
               label="Điện thoại"
               mono
-              value={customer.phoneNumber ?? '—'}
+              value={partner.phoneNumber ?? '—'}
             />
             <InfoField
               className="col-span-2"
               label="Email"
-              value={customer.email ?? '—'}
+              value={partner.email ?? '—'}
             />
             <InfoField
               className="col-span-full"
               label="Địa chỉ"
               wrap
-              value={customer.address ?? '—'}
+              value={partner.address ?? '—'}
             />
           </InfoSection>
         )}

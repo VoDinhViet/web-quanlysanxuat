@@ -7,14 +7,14 @@ import { withForm } from '@/hooks/use-app-form';
 
 type NcrDefectDetailsStepProps = {
   disabled: boolean;
-  isCustomerNcr: boolean;
+  isPartnerNcr: boolean;
   isDone: boolean;
   unitName: string | undefined;
 };
 
 const defaultProps: NcrDefectDetailsStepProps = {
   disabled: false,
-  isCustomerNcr: false,
+  isPartnerNcr: false,
   isDone: false,
   unitName: undefined,
 };
@@ -23,7 +23,7 @@ const defaultProps: NcrDefectDetailsStepProps = {
 export const NcrDefectDetailsStep = withForm({
   defaultValues: createNcrFormDefaultValues,
   props: defaultProps,
-  render: function Render({ form, disabled, isCustomerNcr, isDone, unitName }) {
+  render: function Render({ form, disabled, isPartnerNcr, isDone, unitName }) {
     const { data: departments = [], isPending: isDepartmentsPending } =
       useQuery(departmentOptionsQueryOptions());
 
@@ -40,7 +40,7 @@ export const NcrDefectDetailsStep = withForm({
               {(field) => (
                 <field.SelectField
                   label="Bộ phận phát sinh"
-                  required={isCustomerNcr}
+                  required={isPartnerNcr}
                   placeholder="Chọn bộ phận"
                   options={departments.map((department) => ({
                     value: department.id,

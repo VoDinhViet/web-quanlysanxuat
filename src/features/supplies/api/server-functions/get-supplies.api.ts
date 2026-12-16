@@ -21,7 +21,7 @@ function resolveGetSuppliesErrorMessage(error: unknown): string {
   }
 }
 
-// Broader than any single caller's own search schema — see get-customers.api.ts for why
+// Broader than any single caller's own search schema — see get-business-partners.api.ts for why
 // (route-facing `suppliesSearchSchema` stays local to the supplies route, this one just needs
 // to be wire-valid for the backend). `type` isn't part of this schema — this feature only ever
 // reads SUPPLY, so the handler below fixes it, mirroring get-items.api.ts's own `type` handling.
@@ -29,7 +29,7 @@ const getSuppliesSchema = z.object({
   page: z.number().int().min(1).optional(),
   limit: z.number().int().min(1).optional(),
   q: optional(z.string().trim()),
-  customerId: z.string().trim().min(1).optional(),
+  partnerId: z.string().trim().min(1).optional(),
   itemCategoryId: z.string().trim().min(1).optional(),
   status: z.enum(ItemStatus).optional(),
   withOnHand: z.boolean().optional(),

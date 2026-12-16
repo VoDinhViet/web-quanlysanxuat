@@ -17,11 +17,11 @@ export function OrderDetailAddressCard({ order }: OrderDetailAddressCardProps) {
           icon={Buildings2}
           label="Công ty"
           value={
-            order.customer ? (
+            order.partner ? (
               <>
-                {order.customer.name}{' '}
+                {order.partner.name}{' '}
                 <span className="font-mono text-muted-foreground">
-                  ({order.customer.code})
+                  ({order.partner.code})
                 </span>
               </>
             ) : (
@@ -38,8 +38,8 @@ export function OrderDetailAddressCard({ order }: OrderDetailAddressCardProps) {
           icon={Phone}
           label="Điện thoại"
           value={
-            order.customerContact?.phoneNumber ??
-            order.customer?.phoneNumber ??
+            order.partnerPerson?.phoneNumber ??
+            order.partner?.phoneNumber ??
             '—'
           }
         />

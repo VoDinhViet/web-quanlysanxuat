@@ -12,7 +12,7 @@ import { emptyToNull } from '@/lib/zod-transforms';
 // at the call site. Deliberately shares no field definitions with create-supply.schema.ts: on
 // a PATCH an omitted key means "leave unchanged", not "not provided", so every optional field here
 // transforms ""→null (an explicit clear) instead of ""→undefined — see UpdateItemReqDto's
-// `nullable: true` fields on the backend. No `supplyGroupId`/`type` (INTERNAL/CUSTOMER) — both
+// `nullable: true` fields on the backend. No `supplyGroupId`/`type` (INTERNAL/PARTNER) — both
 // concepts were dropped when products+supplies merged into `items`
 // (be-quanlysanxuat/docs/decisions/items-merge.md). No `attachments` — `supply_attachments`
 // was dropped too.
@@ -29,7 +29,7 @@ export const updateSupplySchema = z.object({
     .min(1, 'Vui lòng nhập tên vật tư')
     .max(255, 'Tên vật tư tối đa 255 ký tự'),
   unitId: z.string().trim().min(1, 'Vui lòng chọn đơn vị tính'),
-  customerId: z.string().trim().transform(emptyToNull),
+  partnerId: z.string().trim().transform(emptyToNull),
   itemCategoryId: z.string().trim().transform(emptyToNull),
   image: imageFieldSchema,
   status: z.enum(ItemStatus),
@@ -99,7 +99,7 @@ export const updateSupplyFormDefaultValues: UpdateSupplySchema = {
   code: '',
   name: '',
   unitId: '',
-  customerId: '',
+  partnerId: '',
   itemCategoryId: '',
   image: null,
   status: ItemStatus.ACTIVE,

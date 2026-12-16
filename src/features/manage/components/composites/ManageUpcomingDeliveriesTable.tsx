@@ -33,8 +33,8 @@ const columns = columnHelper.columns([
     header: 'DO',
     meta: { cellClassName: 'text-xs font-medium' },
   }),
-  columnHelper.accessor((row) => row.customer.name, {
-    id: 'customer',
+  columnHelper.accessor((row) => row.partner.name, {
+    id: 'partner',
     header: 'Khách hàng',
     meta: { cellClassName: 'max-w-20 truncate text-xs' },
   }),

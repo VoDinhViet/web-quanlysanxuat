@@ -286,7 +286,7 @@ const menuGroups: MenuGroup[] = [
       {
         label: 'Khách hàng',
         icon: UserRound,
-        href: '/manage/customers',
+        href: '/manage/business-partners',
       },
       {
         label: 'Nhà cung cấp',

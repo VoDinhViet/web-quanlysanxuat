@@ -62,7 +62,7 @@ export type ProductLedgerEntry = {
 // liệu (quantity, inventoryReceipt.receiptType/inventoryIssue.issueType).
 export const ProductLedgerMovementType = {
   PRODUCTION_RECEIPT: 'PRODUCTION_RECEIPT',
-  CUSTOMER_RETURN: 'CUSTOMER_RETURN',
+  PARTNER_RETURN: 'PARTNER_RETURN',
   PURCHASE_RECEIPT: 'PURCHASE_RECEIPT',
   OTHER_RECEIPT: 'OTHER_RECEIPT',
   DELIVERY: 'DELIVERY',
@@ -79,7 +79,7 @@ export const productLedgerMovementTypeLabels: Record<
   string
 > = {
   [ProductLedgerMovementType.PRODUCTION_RECEIPT]: 'Nhập từ sản xuất',
-  [ProductLedgerMovementType.CUSTOMER_RETURN]: 'Khách trả hàng',
+  [ProductLedgerMovementType.PARTNER_RETURN]: 'Khách trả hàng',
   [ProductLedgerMovementType.PURCHASE_RECEIPT]: 'Nhập mua hàng',
   [ProductLedgerMovementType.OTHER_RECEIPT]: 'Nhập khác',
   [ProductLedgerMovementType.DELIVERY]: 'Giao hàng (DO)',
@@ -106,7 +106,7 @@ export function resolveProductLedgerMovementType(
       case InventoryReceiptType.PRODUCTION:
         return ProductLedgerMovementType.PRODUCTION_RECEIPT;
       case InventoryReceiptType.RETURN:
-        return ProductLedgerMovementType.CUSTOMER_RETURN;
+        return ProductLedgerMovementType.PARTNER_RETURN;
       case InventoryReceiptType.PURCHASE:
         return ProductLedgerMovementType.PURCHASE_RECEIPT;
       case InventoryReceiptType.OTHER:

@@ -24,7 +24,7 @@ function resolveExportSuppliesErrorMessage(error: unknown): string {
 const exportSuppliesParamsSchema = suppliesSearchSchema.pick({
   q: true,
   status: true,
-  customerId: true,
+  partnerId: true,
   itemCategoryId: true,
 });
 

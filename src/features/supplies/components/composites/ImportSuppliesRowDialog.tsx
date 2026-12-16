@@ -16,7 +16,7 @@ import {
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { itemCategoryOptionsQueryOptions } from '@/features/item-categories/api';
 import {
-  CustomerCodeCombobox,
+  BusinessPartnerCodeCombobox,
   SupplierCodeCombobox,
 } from '@/features/supplies/components/composites/ImportSuppliesCodeComboboxes';
 import {
@@ -167,13 +167,13 @@ function ImportSuppliesRowForm({
               </div>
               <div className="grid gap-x-4 gap-y-3 sm:grid-cols-3">
                 {keys.map((key) =>
-                  key === 'supplierCode' || key === 'customerCode' ? (
+                  key === 'supplierCode' || key === 'partnerCode' ? (
                     <form.Field key={key} name={key}>
                       {(field) => {
                         const Combobox =
                           key === 'supplierCode'
                             ? SupplierCodeCombobox
-                            : CustomerCodeCombobox;
+                            : BusinessPartnerCodeCombobox;
 
                         return (
                           <Combobox

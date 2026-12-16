@@ -4,12 +4,12 @@ import { NcrType } from '@/lib/types/ncr.type';
 import { emptyToUndefined } from '@/lib/zod-transforms';
 
 // Wire contract for POST /api/ncrs — also the NcrCreateForm's onDynamic validator. An NCR-KH
-// must carry a customer and a department up front; the SO is optional but needed to create a LSX.
+// must carry a partner and a department up front; the SO is optional but needed to create a LSX.
 export const createNcrSchema = z
   .object({
     type: z.enum(NcrType),
     itemId: z.string().trim().min(1, 'Vui lòng chọn sản phẩm'),
-    customerId: z.string().trim().transform(emptyToUndefined),
+    partnerId: z.string().trim().transform(emptyToUndefined),
     orderId: z.string().trim().transform(emptyToUndefined),
     departmentId: z.string().trim().transform(emptyToUndefined),
     ngQty: z.number().min(0, 'SL không được âm').optional(),
@@ -20,12 +20,12 @@ export const createNcrSchema = z
       .transform(emptyToUndefined),
   })
   .superRefine((value, ctx) => {
-    if (value.type !== NcrType.CUSTOMER) return;
+    if (value.type !== NcrType.PARTNER) return;
 
-    if (!value.customerId) {
+    if (!value.partnerId) {
       ctx.addIssue({
         code: 'custom',
-        path: ['customerId'],
+        path: ['partnerId'],
         message: 'NCR khách hàng cần chọn khách hàng',
       });
     }
@@ -44,7 +44,7 @@ export type CreateNcrSchema = z.input<typeof createNcrSchema>;
 export const createNcrFormDefaultValues: CreateNcrSchema = {
   type: NcrType.INTERNAL,
   itemId: '',
-  customerId: '',
+  partnerId: '',
   orderId: '',
   departmentId: '',
   ngQty: undefined,

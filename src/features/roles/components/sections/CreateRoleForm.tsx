@@ -24,7 +24,7 @@ export function CreateRoleForm() {
   const createRoleFn = useServerFn(createRole);
 
   const { draft, saveDraft, clearDraft } = useFormDraft<CreateRoleSchema>(
-    'qlsx:draft:create-role',
+    'qlsx:draft:create-role-v2',
   );
   const draftRestoredRef = useRef(false);
 

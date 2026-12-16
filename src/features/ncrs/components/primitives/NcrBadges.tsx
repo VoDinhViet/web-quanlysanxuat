@@ -64,7 +64,7 @@ export function NcrStatusBadge({ status, className }: NcrStatusBadgeProps) {
 
 const typeStyles: Record<NcrType, string> = {
   [NcrType.INTERNAL]: 'bg-info-soft text-info-ink',
-  [NcrType.CUSTOMER]: 'bg-warning-soft text-warning-ink',
+  [NcrType.PARTNER]: 'bg-warning-soft text-warning-ink',
 };
 
 type NcrTypeBadgeProps = {

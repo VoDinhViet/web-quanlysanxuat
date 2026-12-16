@@ -9,7 +9,7 @@ import { useNavigate, useSearch } from '@tanstack/react-router';
 import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
-import { CustomerCombobox } from '@/components/shared/composites/CustomerCombobox';
+import { BusinessPartnerCombobox } from '@/components/shared/composites/BusinessPartnerCombobox';
 import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
 import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 import { Button } from '@/components/ui/button';
@@ -69,9 +69,9 @@ export function ProductionJobsTableFilter({
     });
   }, 300);
 
-  const handleCustomerChange = (value: string | undefined) => {
+  const handlePartnerChange = (value: string | undefined) => {
     void navigate({
-      search: (prev) => ({ ...prev, customerId: value, page: 1 }),
+      search: (prev) => ({ ...prev, partnerId: value, page: 1 }),
     });
   };
 
@@ -109,7 +109,7 @@ export function ProductionJobsTableFilter({
         const {
           q: _q,
           status: _status,
-          customerId: _customerId,
+          partnerId: _partnerId,
           dueDateFrom: _dueDateFrom,
           dueDateTo: _dueDateTo,
           ...rest
@@ -147,14 +147,14 @@ export function ProductionJobsTableFilter({
 
           <div className="space-y-1.5">
             <Label
-              htmlFor="customer-combobox"
+              htmlFor="business-partner-combobox"
               className="text-xs font-medium text-muted-foreground"
             >
               Khách hàng
             </Label>
-            <CustomerCombobox
-              selectedCustomerId={search.customerId}
-              onSelectCustomer={handleCustomerChange}
+            <BusinessPartnerCombobox
+              selectedPartnerId={search.partnerId}
+              onSelectPartner={handlePartnerChange}
             />
           </div>
 

@@ -36,8 +36,8 @@ const stepFields: Record<UpdateOrderWizardStep, DeepKeys<UpdateOrderSchema>[]> =
   {
     info: [
       'orderId',
-      'customerId',
-      'customerContactId',
+      'partnerId',
+      'partnerPersonId',
       'assignedUserId',
       'status',
       'orderDate',
@@ -73,8 +73,8 @@ function getOrderDefaultValues(
 ): UpdateOrderSchema {
   return {
     orderId: order.id,
-    customerId: order.customer?.id ?? '',
-    customerContactId: order.customerContact?.id ?? '',
+    partnerId: order.partner?.id ?? '',
+    partnerPersonId: order.partnerPerson?.id ?? '',
     assignedUserId: order.assignedUser?.id ?? '',
     orderDate: format(parseISO(order.orderDate, { in: vnZone }), 'yyyy-MM-dd'),
     dueDate: order.dueDate
@@ -171,8 +171,8 @@ export function UpdateOrderForm({ order, items }: UpdateOrderFormProps) {
   // ComboboxField so `initialOption` theo tham chiếu để quyết định seed lại cache nhãn — memo
   // hoá để tránh 1 object mới mỗi lần UpdateOrderForm render lại. `assignedUserId` không dùng
   // được buildSelectOption: OrderUserRef chỉ có `.fullName`, không có `.name` như
-  // buildSelectOption yêu cầu. `customerId` không cần initialOption nữa — CustomerPicker tự fetch
-  // nhãn theo `value` (customerQueryOptions), xem CustomerPicker.tsx.
+  // buildSelectOption yêu cầu. `partnerId` không cần initialOption nữa — BusinessPartnerPicker tự fetch
+  // nhãn theo `value` (businessPartnerQueryOptions), xem BusinessPartnerPicker.tsx.
   const initialAssigneeOption = useMemo(
     () =>
       order.assignedUser

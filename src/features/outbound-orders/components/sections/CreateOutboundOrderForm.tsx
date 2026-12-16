@@ -10,7 +10,7 @@ import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
-import { customerQueryOptions } from '@/features/customers/api';
+import { businessPartnerQueryOptions } from '@/features/business-partners/api';
 import { createOutboundOrder } from '@/features/outbound-orders/api/server-functions/create-outbound-order.api';
 import { CreateOutboundOrderConfirmSection } from '@/features/outbound-orders/components/sections/CreateOutboundOrderConfirmSection';
 import { CreateOutboundOrderItemsSection } from '@/features/outbound-orders/components/sections/CreateOutboundOrderItemsSection';
@@ -63,13 +63,13 @@ export function CreateOutboundOrderForm() {
   // Khách hàng của phiếu do bước ① suy ra từ dòng đầu tiên đã chọn. Đổi sang khách khác thì ghi đè
   // địa chỉ giao/người nhận/điện thoại theo khách đó (tránh giữ thông tin của khách cũ); người dùng
   // vẫn sửa tay được vì effect chỉ chạy khi thông tin mặc định của khách đổi.
-  const customerId = useField({ form, name: 'customerId' }).state.value;
-  const { data: customer } = useQuery({
-    ...customerQueryOptions(customerId),
-    enabled: Boolean(customerId),
+  const partnerId = useField({ form, name: 'partnerId' }).state.value;
+  const { data: partner } = useQuery({
+    ...businessPartnerQueryOptions(partnerId),
+    enabled: Boolean(partnerId),
   });
-  const defaultDeliveryInfo = customer
-    ? selectDefaultDeliveryInfo(customer)
+  const defaultDeliveryInfo = partner
+    ? selectDefaultDeliveryInfo(partner)
     : undefined;
   const defaultDeliveryAddress = defaultDeliveryInfo?.deliveryAddress;
   const defaultReceiverName = defaultDeliveryInfo?.receiverName;

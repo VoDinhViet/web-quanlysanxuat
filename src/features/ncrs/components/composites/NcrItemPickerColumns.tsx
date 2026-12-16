@@ -41,8 +41,8 @@ export function buildNcrItemPickerColumns() {
         cellClassName: 'text-center text-muted-foreground',
       },
     }),
-    itemPickerColumnHelper.accessor((item) => item.customer?.name ?? '—', {
-      id: 'customer',
+    itemPickerColumnHelper.accessor((item) => item.partner?.name ?? '—', {
+      id: 'partner',
       header: 'Khách hàng',
       meta: {
         headerClassName: 'min-w-36',

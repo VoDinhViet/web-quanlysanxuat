@@ -1,4 +1,4 @@
-import type { CustomerRef } from '@/lib/types/customer.type';
+import type { BusinessPartnerRef } from '@/lib/types/business-partner.type';
 import type { FileResource } from '@/lib/types/file.type';
 import type { UnitRef } from '@/lib/types/unit.type';
 
@@ -69,7 +69,7 @@ export type Item = {
   status: ItemStatus;
   note: string | null;
   unit: UnitRef;
-  customer: CustomerRef | null;
+  partner: BusinessPartnerRef | null;
   // The item this one was cloned from (POST /:id/copy); null for an
   // originally-created item.
   clonedFrom: ItemRef | null;
