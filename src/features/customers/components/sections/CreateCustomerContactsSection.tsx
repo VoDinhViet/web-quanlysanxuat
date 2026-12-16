@@ -107,6 +107,7 @@ export const CreateCustomerContactsSection = withForm({
                     ) : (
                       contacts.map((contact, index) => (
                         <TableRow
+                          // biome-ignore lint/suspicious/noArrayIndexKey: form rows have no id, the position is their identity
                           key={index}
                           className="h-14 bg-card hover:bg-muted/25"
                         >

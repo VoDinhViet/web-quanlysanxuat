@@ -48,7 +48,11 @@ export function StandaloneOutsourcingOrderConfirmItemsTable({
         </TableHeader>
         <TableBody>
           {items.map((item, index) => (
-            <TableRow key={index} className="h-12">
+            <TableRow
+              // biome-ignore lint/suspicious/noArrayIndexKey: form rows have no id, the position is their identity
+              key={index}
+              className="h-12"
+            >
               <TableCell className="text-center text-muted-foreground tabular-nums">
                 {index + 1}
               </TableCell>

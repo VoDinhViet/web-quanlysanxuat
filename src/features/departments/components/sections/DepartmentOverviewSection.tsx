@@ -69,8 +69,8 @@ export function DepartmentOverviewSection({
 
         {positionsQuery.isPending ? (
           <div className="space-y-2.5">
-            {Array.from({ length: 3 }).map((_, index) => (
-              <Skeleton key={index} className="h-5 w-full" />
+            {Array.from(Array(3).keys(), (slot) => (
+              <Skeleton key={slot} className="h-5 w-full" />
             ))}
           </div>
         ) : rankedPositions.length === 0 ? (

@@ -57,13 +57,7 @@ export function ZoomableImage({
           )}
         />
       </button>
-      <span
-        role="presentation"
-        onClick={(event) => event.stopPropagation()}
-        onKeyDown={(event) => event.stopPropagation()}
-      >
-        <ImageLightbox src={src} alt={alt} open={open} onOpenChange={setOpen} />
-      </span>
+      <ImageLightbox src={src} alt={alt} open={open} onOpenChange={setOpen} />
     </>
   );
 }

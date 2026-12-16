@@ -91,9 +91,9 @@ export function UploadProductDocuments({
       {/* Header tối giản */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <label className="text-xs font-medium text-foreground">
+          <span className="text-xs font-medium text-foreground">
             Tài liệu đính kèm
-          </label>
+          </span>
           {value.length > 0 && (
             <span className="font-mono text-xs text-muted-foreground">
               ({value.length})

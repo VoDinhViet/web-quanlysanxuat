@@ -18,9 +18,9 @@ export function IqcStatCards() {
   if (statsQuery.isPending) {
     return (
       <div className={gridClassName}>
-        {Array.from({ length: 7 }, (_, index) => (
+        {Array.from(Array(7).keys(), (slot) => (
           <div
-            key={index}
+            key={slot}
             className="flex items-center gap-3 rounded-lg bg-card p-4 shadow-card"
           >
             <Skeleton className="size-11 shrink-0 rounded-xl" />

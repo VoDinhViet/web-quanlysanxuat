@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { useId } from 'react';
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -31,6 +32,8 @@ export function NcrReworkOperationsPicker({
         ? [...selectedIds, operationId]
         : selectedIds.filter((selectedId) => selectedId !== operationId),
     );
+
+  const checkboxId = useId();
 
   if (isPending) {
     return (
@@ -89,6 +92,7 @@ export function NcrReworkOperationsPicker({
           return (
             <label
               key={operation.operationId}
+              htmlFor={`${checkboxId}-${operation.operationId}`}
               className={cn(
                 'flex items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors',
                 isSelected
@@ -98,6 +102,7 @@ export function NcrReworkOperationsPicker({
               )}
             >
               <Checkbox
+                id={`${checkboxId}-${operation.operationId}`}
                 checked={isSelected}
                 disabled={disabled}
                 onCheckedChange={(checked) =>

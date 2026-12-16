@@ -200,7 +200,7 @@ export function DeleteSupplyAction({
               size="icon-sm"
               aria-label={label}
               className="border-destructive/30 text-destructive hover:border-destructive/50 hover:bg-destructive/10 hover:text-destructive"
-              onClick={() => actions.onDelete(row.bomItem!)}
+              onClick={() => row.bomItem && actions.onDelete(row.bomItem)}
             >
               <TrashBinTrash className="size-3.5" />
             </Button>

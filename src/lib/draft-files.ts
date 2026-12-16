@@ -73,9 +73,13 @@ function visitFiles(
   if (parsedFile.success) {
     onFile(parsedFile.data);
   } else if (Array.isArray(node)) {
-    node.forEach((child) => visitFiles(child, onFile));
+    for (const child of node) {
+      visitFiles(child, onFile);
+    }
   } else if (isPlainObject(node)) {
-    Object.values(node).forEach((child) => visitFiles(child, onFile));
+    for (const child of Object.values(node)) {
+      visitFiles(child, onFile);
+    }
   }
 }
 

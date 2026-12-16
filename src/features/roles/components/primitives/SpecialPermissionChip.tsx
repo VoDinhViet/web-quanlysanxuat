@@ -28,8 +28,7 @@ export function SpecialPermissionChip({
   const chip = (
     <button
       type="button"
-      role="checkbox"
-      aria-checked={checked}
+      aria-pressed={checked}
       aria-label={description ? `${label}. ${description}` : label}
       disabled={disabled}
       onClick={() => onCheckedChange(!checked)}

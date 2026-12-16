@@ -27,7 +27,10 @@ export function DisabledAction({
     <Tooltip>
       <TooltipTrigger
         render={
-          <span tabIndex={0}>
+          <span
+            // biome-ignore lint/a11y/noNoninteractiveTabindex: the disabled button takes no focus, so the wrapper carries the tooltip for keyboard users
+            tabIndex={0}
+          >
             <Button
               type="button"
               variant="outline"

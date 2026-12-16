@@ -301,6 +301,7 @@ export function PurchaseRequestItemPurchasableSelect({
           <TooltipTrigger
             render={
               <span
+                // biome-ignore lint/a11y/noNoninteractiveTabindex: the disabled button takes no focus, so the wrapper carries the tooltip for keyboard users
                 tabIndex={0}
                 className={cn(
                   'inline-flex h-8 w-28 cursor-not-allowed items-center justify-between gap-1.5 rounded-md border px-2.5 text-xs font-medium opacity-80 shadow-none select-none',
@@ -380,7 +381,16 @@ export function PurchaseRequestItemActionsCell({
       // actually attaches to (see DisabledAction.tsx for the same trick).
       return (
         <Tooltip>
-          <TooltipTrigger render={<span tabIndex={0}>{removeButton}</span>} />
+          <TooltipTrigger
+            render={
+              <span
+                // biome-ignore lint/a11y/noNoninteractiveTabindex: the disabled button takes no focus, so the wrapper carries the tooltip for keyboard users
+                tabIndex={0}
+              >
+                {removeButton}
+              </span>
+            }
+          />
           <TooltipContent>
             Đề xuất phải còn ít nhất 1 dòng vật tư
           </TooltipContent>

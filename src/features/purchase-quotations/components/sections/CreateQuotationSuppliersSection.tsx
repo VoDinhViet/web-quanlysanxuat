@@ -1,7 +1,7 @@
 import { useField } from '@tanstack/react-form';
 import { useQuery } from '@tanstack/react-query';
 import { flexRender, useTable } from '@tanstack/react-table';
-import { Fragment, useMemo, useState } from 'react';
+import { Fragment, useCallback, useMemo, useState } from 'react';
 import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
 import {
@@ -63,13 +63,13 @@ export const CreateQuotationSuppliersSection = withForm({
       ReadonlySet<string>
     >(() => new Set());
 
-    const handleToggleItem = (itemId: string) => {
+    const handleToggleItem = useCallback((itemId: string) => {
       setCollapsedItemIds((previous) => {
         const next = new Set(previous);
         if (!next.delete(itemId)) next.add(itemId);
         return next;
       });
-    };
+    }, []);
 
     // Các nghiệp vụ quản lý báo giá NCC (Business Operations)
     const updateSupplierQuote = (
@@ -131,7 +131,7 @@ export const CreateQuotationSuppliersSection = withForm({
           collapsedIds: collapsedItemIds,
           onToggleItem: handleToggleItem,
         }),
-      [itemsField, disabled, collapsedItemIds],
+      [itemsField, disabled, collapsedItemIds, handleToggleItem],
     );
 
     const table = useTable({

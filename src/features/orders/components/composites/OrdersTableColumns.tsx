@@ -43,12 +43,7 @@ export function buildOrderColumns(options?: BuildOrderColumnsOptions) {
               'w-14 min-w-14 px-2 text-center [&:has([role=checkbox])]:px-2',
           },
           cell: ({ row }) => (
-            <div
-              role="presentation"
-              className="flex items-center justify-center"
-              onClick={(e) => e.stopPropagation()}
-              onKeyDown={(e) => e.stopPropagation()}
-            >
+            <div className="flex items-center justify-center">
               <Checkbox
                 checked={options.selectedOrderIds.has(row.original.id)}
                 onCheckedChange={() => options.onToggleOrder(row.original.id)}

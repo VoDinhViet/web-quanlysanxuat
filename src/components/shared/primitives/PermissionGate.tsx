@@ -20,5 +20,5 @@ export function PermissionGate({
   children,
   fallback = null,
 }: PermissionGateProps) {
-  return useHasPermission(permission) ? <>{children}</> : <>{fallback}</>;
+  return useHasPermission(permission) ? children : fallback;
 }

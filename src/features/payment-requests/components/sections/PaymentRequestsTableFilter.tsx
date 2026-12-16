@@ -68,21 +68,23 @@ export function PaymentRequestsTableFilter() {
 
   // Debounced search — 300ms after last keystroke, same idiom as OrdersTableFilter. Factored so
   // the q/poCode boxes (identical debounce/navigate shape, only the search key differs) share it.
-  const useDebouncedSearchNav = (key: 'q' | 'poCode') =>
-    useDebounceCallback((term: string) => {
-      const trimmed = term.trim();
-      void navigate({
-        search: (prev) => ({
-          ...prev,
-          [key]: trimmed.length > 0 ? trimmed : undefined,
-          page: 1,
-        }),
-        replace: true,
-      });
-    }, 300);
+  const navigateSearchTerm = (key: 'q' | 'poCode') => (term: string) => {
+    const trimmed = term.trim();
+    void navigate({
+      search: (prev) => ({
+        ...prev,
+        [key]: trimmed.length > 0 ? trimmed : undefined,
+        page: 1,
+      }),
+      replace: true,
+    });
+  };
 
-  const handleSearch = useDebouncedSearchNav('q');
-  const handlePoCodeSearch = useDebouncedSearchNav('poCode');
+  const handleSearch = useDebounceCallback(navigateSearchTerm('q'), 300);
+  const handlePoCodeSearch = useDebounceCallback(
+    navigateSearchTerm('poCode'),
+    300,
+  );
 
   const handleStatusChange = (value: string) => {
     const status =

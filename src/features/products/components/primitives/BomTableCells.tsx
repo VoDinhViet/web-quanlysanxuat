@@ -73,7 +73,11 @@ export function BomCodeCell({ row }: { row: BomTree }) {
       {row.treeGuides && row.treeGuides.length > 0 && (
         <div className="-my-2 mr-0.5 flex shrink-0 items-center self-stretch">
           {row.treeGuides.map((type, idx) => (
-            <TreeGuideLine key={idx} type={type} />
+            <TreeGuideLine
+              // biome-ignore lint/suspicious/noArrayIndexKey: a tree guide is identified by its depth, which is its position
+              key={idx}
+              type={type}
+            />
           ))}
         </div>
       )}

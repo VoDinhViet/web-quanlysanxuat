@@ -8,7 +8,7 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import type { PointerEvent, ReactNode, WheelEvent } from 'react';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import { Button } from '@/components/ui/button';
@@ -71,16 +71,19 @@ function LightboxViewer({ src, alt, onClose }: LightboxViewerProps) {
   const [offset, setOffset] = useState<Offset>(origin);
   const [dragStart, setDragStart] = useState<Offset | null>(null);
 
-  const zoomBy = (delta: number) =>
-    setScale((value) =>
-      Math.min(MAX_SCALE, Math.max(MIN_SCALE, value + delta)),
-    );
+  const zoomBy = useCallback(
+    (delta: number) =>
+      setScale((value) =>
+        Math.min(MAX_SCALE, Math.max(MIN_SCALE, value + delta)),
+      ),
+    [],
+  );
 
-  const reset = () => {
+  const reset = useCallback(() => {
     setScale(1);
     setRotation(0);
     setOffset(origin);
-  };
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -94,7 +97,7 @@ function LightboxViewer({ src, alt, onClose }: LightboxViewerProps) {
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [zoomBy, reset]);
 
   const handleWheel = (event: WheelEvent<HTMLDivElement>) => {
     zoomBy(event.deltaY < 0 ? SCALE_STEP : -SCALE_STEP);
@@ -117,21 +120,23 @@ function LightboxViewer({ src, alt, onClose }: LightboxViewerProps) {
   return (
     <>
       <div
-        role="presentation"
-        className="flex h-full w-full items-center justify-center overflow-hidden"
+        className="relative flex h-full w-full items-center justify-center overflow-hidden"
         onWheel={handleWheel}
-        onClick={(event) => {
-          if (event.target === event.currentTarget) {
-            onClose();
-          }
-        }}
       >
+        {/* Click outside the image to close; keyboard users have Escape and the close button. */}
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-hidden
+          className="absolute inset-0 cursor-default"
+          onClick={onClose}
+        />
         <img
           src={src}
           alt={alt}
           draggable={false}
           className={cn(
-            'max-h-[88vh] max-w-[92vw] rounded-md object-contain shadow-2xl select-none',
+            'relative max-h-[88vh] max-w-[92vw] rounded-md object-contain shadow-2xl select-none',
             dragStart
               ? 'cursor-grabbing'
               : 'cursor-grab transition-transform duration-150 ease-out',
@@ -250,6 +255,9 @@ export function ImageLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={alt}
+      // Portal events bubble up the React tree, so they would reach a clickable row behind.
+      onClick={(event) => event.stopPropagation()}
+      onKeyDown={(event) => event.stopPropagation()}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm"
     >
       <LightboxViewer src={src} alt={alt} onClose={() => onOpenChange(false)} />

@@ -117,9 +117,9 @@ export function CustomerPickerDialog({
 
         <div className="min-h-0 flex-1 overflow-y-auto">
           {customersQuery.isPending ? (
-            Array.from({ length: CUSTOMER_PICKER_PAGE_SIZE }, (_, index) => (
+            Array.from(Array(CUSTOMER_PICKER_PAGE_SIZE).keys(), (slot) => (
               <div
-                key={index}
+                key={slot}
                 className="flex items-center justify-between border-b border-border/60 px-3 py-3 last:border-b-0"
               >
                 <div className="flex-1 space-y-1.5">

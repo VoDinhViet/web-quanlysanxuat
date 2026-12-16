@@ -72,9 +72,9 @@ export function PurchaseRequestNeededDateField({
 
   return (
     <div className="min-w-0 space-y-1">
-      <label className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+      <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
         Ngày cần <span className="text-destructive">*</span>
-      </label>
+      </span>
       <DatePicker
         value={value}
         onChange={(nextValue) => {

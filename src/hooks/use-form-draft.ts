@@ -174,12 +174,11 @@ export function useFormDraft<T>(storageKey: string) {
 
     // The ref outlives StrictMode's second effect run, so the draft is checked (and its files held)
     // once, not twice.
-    const validation = (validationRef.current ??= Promise.resolve(
-      store.persist.rehydrate(),
-    )
+    validationRef.current ??= Promise.resolve(store.persist.rehydrate())
       .then(() => validateStoredDraft(store))
       // An unreadable draft must not keep the form waiting: it just opens without one.
-      .catch(() => undefined));
+      .catch(() => undefined);
+    const validation = validationRef.current;
 
     void validation.then(() => {
       if (!isCancelled) {

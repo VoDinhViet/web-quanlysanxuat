@@ -174,7 +174,10 @@ export function PaymentRequestDetailActions({
               <Tooltip>
                 <TooltipTrigger
                   render={
-                    <span tabIndex={0}>
+                    <span
+                      // biome-ignore lint/a11y/noNoninteractiveTabindex: the disabled button takes no focus, so the wrapper carries the tooltip for keyboard users
+                      tabIndex={0}
+                    >
                       <Button type="button" disabled>
                         <Send className="size-4" />
                         {sendButtonLabel(paymentRequest)}

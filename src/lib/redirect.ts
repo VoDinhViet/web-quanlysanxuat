@@ -6,7 +6,7 @@ export const defaultAuthedRedirect = '/manage';
  * `//evil.com` and `/\evil.com` are both read as protocol-relative URLs by browsers.
  */
 export function resolveInternalRedirect(target: string | undefined) {
-  if (!target || !target.startsWith('/')) {
+  if (!target?.startsWith('/')) {
     return defaultAuthedRedirect;
   }
 

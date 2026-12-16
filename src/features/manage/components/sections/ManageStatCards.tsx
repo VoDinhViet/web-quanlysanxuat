@@ -19,9 +19,9 @@ export function ManageStatCards() {
   if (statsQuery.isPending) {
     return (
       <div className={gridClassName}>
-        {Array.from({ length: 6 }, (_, index) => (
+        {Array.from(Array(6).keys(), (slot) => (
           <div
-            key={index}
+            key={slot}
             className="flex items-start gap-3 rounded-lg bg-card p-4 shadow-card"
           >
             <Skeleton className="size-11 shrink-0 rounded-xl" />

@@ -74,22 +74,21 @@ function buildCreateInventoryReceiptPayload(
     items: value.items.map((item) => {
       const poLine = purchaseOrderLineById.get(item.purchaseOrderItemId);
 
-      const hasQuotationUnit =
-        Boolean(poLine?.quotationUnit?.trim()) &&
-        poLine?.quotationQuantity !== null &&
-        poLine?.quotationQuantity !== undefined;
+      const orderedQuantity = poLine?.quotationUnit?.trim()
+        ? poLine.quotationQuantity
+        : null;
 
       let finalQuotationQty = item.quotationQuantity;
       if (
         finalQuotationQty === undefined &&
-        hasQuotationUnit &&
+        orderedQuantity != null &&
+        poLine &&
         poLine.quantity > 0 &&
         item.quantity !== undefined
       ) {
         finalQuotationQty =
           Math.round(
-            ((poLine.quotationQuantity! * item.quantity) / poLine.quantity) *
-              1000,
+            ((orderedQuantity * item.quantity) / poLine.quantity) * 1000,
           ) / 1000;
       }
 
@@ -269,9 +268,9 @@ export function CreateInventoryReceiptPurchaseForm() {
       );
       if (!purchaseOrderLine || purchaseOrderLine.remaining <= 0) return [];
       const { line: poLine, remaining } = purchaseOrderLine;
-      const hasQuotationUnit =
-        Boolean(poLine.quotationUnit?.trim()) &&
-        poLine.quotationQuantity !== null;
+      const orderedQuantity = poLine.quotationUnit?.trim()
+        ? poLine.quotationQuantity
+        : null;
       const currentQty =
         item.quantity === undefined
           ? remaining
@@ -279,10 +278,9 @@ export function CreateInventoryReceiptPurchaseForm() {
 
       const quotationQty =
         item.quotationQuantity ??
-        (hasQuotationUnit && poLine.quantity > 0
+        (orderedQuantity != null && poLine.quantity > 0
           ? Math.round(
-              ((poLine.quotationQuantity! * currentQty) / poLine.quantity) *
-                1000,
+              ((orderedQuantity * currentQty) / poLine.quantity) * 1000,
             ) / 1000
           : undefined);
 
@@ -311,13 +309,13 @@ export function CreateInventoryReceiptPurchaseForm() {
           !seededPurchaseOrderIds.has(purchaseOrderId),
       )
       .map(({ line, purchaseOrderCode, remaining }) => {
-        const hasQuotationUnit =
-          Boolean(line.quotationUnit?.trim()) &&
-          line.quotationQuantity !== null;
+        const orderedQuantity = line.quotationUnit?.trim()
+          ? line.quotationQuantity
+          : null;
         const initialQuotationQty =
-          hasQuotationUnit && line.quantity > 0
+          orderedQuantity != null && line.quantity > 0
             ? Math.round(
-                ((line.quotationQuantity! * remaining) / line.quantity) * 1000,
+                ((orderedQuantity * remaining) / line.quantity) * 1000,
               ) / 1000
             : undefined;
 

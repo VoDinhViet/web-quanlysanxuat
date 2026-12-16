@@ -61,7 +61,8 @@ export function QuotationSupplierQuoteDialog({
   );
   const quantity = supplier.quotationQuantity ?? baseQuantity;
   const hasPrice = supplier.unitPrice != null;
-  const total = hasPrice ? supplier.unitPrice! * quantity : null;
+  const total =
+    supplier.unitPrice != null ? supplier.unitPrice * quantity : null;
   const isIncompleteSpec =
     Boolean(supplier.quotationUnit?.trim()) !==
     (supplier.quotationQuantity != null);
@@ -153,8 +154,8 @@ export function QuotationSupplierQuoteDialog({
             </Label>
             <div className="flex h-9 items-center justify-between rounded-md bg-muted/40 px-3 text-xs">
               <span className="truncate text-muted-foreground">
-                {total != null
-                  ? `= ${priceFormatter.format(supplier.unitPrice!)} × ${quantity.toLocaleString('vi-VN')} ${supplier.quotationUnit || item.unit}`
+                {supplier.unitPrice != null
+                  ? `= ${priceFormatter.format(supplier.unitPrice)} × ${quantity.toLocaleString('vi-VN')} ${supplier.quotationUnit || item.unit}`
                   : 'Chưa có giá'}
               </span>
               <span className="shrink-0 text-sm font-semibold text-primary tabular-nums">

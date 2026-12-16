@@ -390,7 +390,7 @@ export const UpdateOrderInfoSection = withForm({
                           variant="ghost"
                           size="xs"
                           onClick={() => {
-                            field.handleChange(selectedCustomer.address!);
+                            field.handleChange(selectedCustomer.address ?? '');
                             toast.success(
                               'Đã cập nhật Địa chỉ giao hàng theo khách hàng',
                             );
@@ -454,7 +454,7 @@ export const UpdateOrderInfoSection = withForm({
                     label={`Tỷ giá quy đổi (${
                       currency === Currency.VND
                         ? 'so với VND'
-                        : '1 ' + currency + ' = ? VND'
+                        : `1 ${currency} = ? VND`
                     })`}
                     required
                     placeholder={exchangeRatePlaceholder}

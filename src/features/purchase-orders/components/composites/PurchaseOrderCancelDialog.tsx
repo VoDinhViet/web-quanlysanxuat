@@ -13,7 +13,7 @@ import { Link } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
 import { cn } from 'cn';
 import type { ComponentType, ReactElement } from 'react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -290,8 +290,11 @@ function QuotationChoice({
   description,
   flow,
 }: QuotationChoiceProps) {
+  const radioId = useId();
+
   return (
     <label
+      htmlFor={radioId}
       className={cn(
         'flex items-start gap-3 rounded-lg border p-3 text-left transition-colors',
         checked ? 'border-primary bg-primary/5' : 'hover:bg-muted/40',
@@ -330,7 +333,12 @@ function QuotationChoice({
           ))}
         </span>
       </span>
-      <RadioGroupItem value={value} disabled={disabled} className="mt-0.5" />
+      <RadioGroupItem
+        id={radioId}
+        value={value}
+        disabled={disabled}
+        className="mt-0.5"
+      />
     </label>
   );
 }

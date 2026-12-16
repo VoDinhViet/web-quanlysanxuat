@@ -291,8 +291,12 @@ export const CreateInventoryRequisitionPickerSection = withForm({
                           : 'cursor-pointer hover:bg-muted/25',
                         isPicked && 'bg-primary/5',
                       )}
-                      onClick={() => {
-                        if (!disabled && !isUnpickable) {
+                      onClick={(event) => {
+                        // The checkbox toggles the row by itself.
+                        const fromCheckbox = (
+                          event.target as HTMLElement
+                        ).closest('[role="checkbox"], input');
+                        if (!fromCheckbox && !disabled && !isUnpickable) {
                           toggleRow(row.original);
                         }
                       }}

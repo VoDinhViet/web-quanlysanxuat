@@ -70,18 +70,12 @@ export function buildCreateInventoryRequisitionPickerColumns({
     inventoryRequisitionPickerColumnHelper.display({
       id: 'select',
       header: () => (
-        <div
-          role="presentation"
-          onClick={(e) => e.stopPropagation()}
-          onKeyDown={(e) => e.stopPropagation()}
-        >
-          <Checkbox
-            checked={allChecked}
-            disabled={disabled || !hasPickableRows}
-            onCheckedChange={onToggleAll}
-            aria-label="Chọn tất cả trang này"
-          />
-        </div>
+        <Checkbox
+          checked={allChecked}
+          disabled={disabled || !hasPickableRows}
+          onCheckedChange={onToggleAll}
+          aria-label="Chọn tất cả trang này"
+        />
       ),
       meta: {
         headerClassName:
@@ -93,18 +87,12 @@ export function buildCreateInventoryRequisitionPickerColumns({
         const isUnpickable =
           row.original.isFullyIssued || row.original.issuableQuantity <= 0;
         return (
-          <div
-            role="presentation"
-            onClick={(e) => e.stopPropagation()}
-            onKeyDown={(e) => e.stopPropagation()}
-          >
-            <Checkbox
-              checked={pickedIds.has(row.original.item.id)}
-              disabled={disabled || isUnpickable}
-              onCheckedChange={() => onToggleRow(row.original)}
-              aria-label={`Chọn ${row.original.item.name}`}
-            />
-          </div>
+          <Checkbox
+            checked={pickedIds.has(row.original.item.id)}
+            disabled={disabled || isUnpickable}
+            onCheckedChange={() => onToggleRow(row.original)}
+            aria-label={`Chọn ${row.original.item.name}`}
+          />
         );
       },
     }),

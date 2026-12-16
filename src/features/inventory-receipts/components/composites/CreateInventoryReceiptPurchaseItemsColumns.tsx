@@ -137,16 +137,15 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
                   item.purchaseOrderItemId,
                 );
                 if (index >= 0) {
-                  const hasQuote =
-                    Boolean(item.quotationUnit?.trim()) &&
-                    item.orderedQuotationQuantity !== null &&
-                    item.orderedQuotationQuantity !== undefined &&
-                    item.requestedQuantity > 0;
+                  const orderedQuantity = item.quotationUnit?.trim()
+                    ? item.orderedQuotationQuantity
+                    : null;
                   const autoQuotationQty =
-                    hasQuote && value !== undefined
+                    orderedQuantity != null &&
+                    item.requestedQuantity > 0 &&
+                    value !== undefined
                       ? Math.round(
-                          ((item.orderedQuotationQuantity! * value) /
-                            item.requestedQuantity) *
+                          ((orderedQuantity * value) / item.requestedQuantity) *
                             1000,
                         ) / 1000
                       : item.quotationQuantity;
@@ -178,27 +177,26 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
           return <div className="text-right text-muted-foreground">—</div>;
         }
 
-        const hasQuote =
-          item.orderedQuotationQuantity !== null &&
-          item.orderedQuotationQuantity !== undefined &&
-          item.requestedQuantity > 0;
+        const orderedQuantity = item.orderedQuotationQuantity;
+        const actualQty = item.quotationQuantity;
         const expectedQty =
-          hasQuote && item.quantity !== undefined
+          orderedQuantity != null &&
+          item.requestedQuantity > 0 &&
+          item.quantity !== undefined
             ? Math.round(
-                ((item.orderedQuotationQuantity! * item.quantity) /
-                  item.requestedQuantity) *
+                ((orderedQuantity * item.quantity) / item.requestedQuantity) *
                   1000,
               ) / 1000
             : undefined;
 
         const isShortage =
           expectedQty !== undefined &&
-          item.quotationQuantity !== undefined &&
-          item.quotationQuantity < expectedQty;
+          actualQty !== undefined &&
+          actualQty < expectedQty;
         const isExcess =
           expectedQty !== undefined &&
-          item.quotationQuantity !== undefined &&
-          item.quotationQuantity > expectedQty;
+          actualQty !== undefined &&
+          actualQty > expectedQty;
 
         return (
           <div>
@@ -228,19 +226,13 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
             />
             {isShortage && (
               <p className="mt-1 text-right text-[11px] font-medium text-amber-600 dark:text-amber-400">
-                Hụt{' '}
-                {quantityFormatter.format(
-                  expectedQty - item.quotationQuantity!,
-                )}{' '}
+                Hụt {quantityFormatter.format(expectedQty - actualQty)}{' '}
                 {item.quotationUnit}
               </p>
             )}
             {isExcess && (
               <p className="mt-1 text-right text-[11px] font-medium text-blue-600 dark:text-blue-400">
-                Vượt +
-                {quantityFormatter.format(
-                  item.quotationQuantity! - expectedQty,
-                )}{' '}
+                Vượt +{quantityFormatter.format(actualQty - expectedQty)}{' '}
                 {item.quotationUnit}
               </p>
             )}

@@ -29,7 +29,7 @@ export function CustomerPicker({
   const [open, setOpen] = useState(false);
 
   const customerDetailQuery = useQuery({
-    ...customerQueryOptions(value!),
+    ...customerQueryOptions(value ?? ''),
     enabled: !!value,
   });
 

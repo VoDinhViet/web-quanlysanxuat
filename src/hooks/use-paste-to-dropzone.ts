@@ -29,7 +29,9 @@ const storeListeners = new Set<() => void>();
 let lastActive: PasteSlot | null = null;
 
 function emit() {
-  storeListeners.forEach((listener) => listener());
+  for (const listener of storeListeners) {
+    listener();
+  }
 }
 
 function subscribe(listener: () => void) {
@@ -82,7 +84,9 @@ function handlePaste(event: ClipboardEvent) {
 
   event.preventDefault();
   const transfer = new DataTransfer();
-  files.forEach((file) => transfer.items.add(file));
+  for (const file of files) {
+    transfer.items.add(file);
+  }
   input.files = transfer.files;
   // react-dropzone listens to the input's change event, so accept/maxSize/multiple validation and
   // the caller's onDropAccepted/onDropRejected all run exactly as for a picked file.

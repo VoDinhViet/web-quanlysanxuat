@@ -75,20 +75,18 @@ export function CreateOrderForm() {
   // Auto-restore a saved draft into the form once, after localStorage hydrates.
   // `restoreFormDraft` (setFieldValue per key) refreshes already-mounted field inputs, unlike
   // `form.reset(values)` in this TanStack Form version.
+  // Nhân viên kinh doanh mặc định là người đang đăng nhập; nháp đã khôi phục (có người khác) thì giữ.
+  const { data: profile } = useQuery(currentUserQueryOptions);
   useEffect(() => {
     if (!draftRestoredRef.current && draft) {
       draftRestoredRef.current = true;
       restoreFormDraft(form, draft);
     }
-  }, [draft, form]);
 
-  // Nhân viên kinh doanh mặc định là người đang đăng nhập; nháp đã khôi phục (có người khác) thì giữ.
-  const { data: profile } = useQuery(currentUserQueryOptions);
-  useEffect(() => {
     if (profile?.userId && !form.getFieldValue('assignedUserId')) {
       form.setFieldValue('assignedUserId', profile.userId);
     }
-  }, [profile?.userId, draft, form]);
+  }, [draft, profile?.userId, form]);
 
   const [step, setStep] = useState<CreateOrderWizardStep>('info');
 

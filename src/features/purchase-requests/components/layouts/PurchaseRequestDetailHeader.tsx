@@ -95,7 +95,6 @@ function getApprovalMeta(purchaseRequest: PurchaseRequestDetail): {
           '—'
         ),
       };
-    case PurchaseRequestStatus.DRAFT:
     default:
       return {
         label: 'Phê duyệt',

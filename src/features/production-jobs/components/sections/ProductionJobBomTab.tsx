@@ -1,7 +1,7 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { ClipboardMinus, Plus, Search } from 'lucide-react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useDebounceCallback } from 'usehooks-ts';
 import { DisabledAction } from '@/components/shared/primitives/DisabledAction';
 import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
@@ -115,6 +115,7 @@ function ProductionJobBomFilter({
 
   // Filters as the user types, 300ms after the last keystroke — same delay as
   // the other list filters in this app.
+  const searchId = useId();
   const handleSearch = useDebounceCallback((term: string) => {
     const trimmed = term.trim();
     onSearchChange(trimmed.length > 0 ? trimmed : undefined);
@@ -122,10 +123,11 @@ function ProductionJobBomFilter({
 
   return (
     <div className="flex items-center justify-between gap-3 bg-card px-4 py-4 lg:px-5">
-      <label className="block max-w-sm flex-1 space-y-1.5">
+      <label htmlFor={searchId} className="block max-w-sm flex-1 space-y-1.5">
         <span className="sr-only">Tìm kiếm vật tư</span>
         <div className="relative">
           <Input
+            id={searchId}
             className="pr-9 text-xs placeholder:text-muted-foreground/75"
             placeholder="Tìm kiếm theo mã, tên vật tư..."
             value={value}

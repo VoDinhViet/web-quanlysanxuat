@@ -42,7 +42,7 @@ export function InventoryRequisitionDetailPage() {
                 ? 'Phiếu lãnh vật tư bị từ chối'
                 : 'Phiếu lãnh vật tư đã bị từ chối và hủy'
             }
-            reason={detail.rejectionReason!}
+            reason={detail.rejectionReason ?? ''}
             actorName={detail.rejecterBy?.fullName}
             timestamp={detail.rejectedAt}
             extra={

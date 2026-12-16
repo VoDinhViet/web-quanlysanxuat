@@ -26,9 +26,5 @@ export function RoutePermissionGate({
 }: RoutePermissionGateProps) {
   const { data: permissions } = useQuery(currentPermissionsQueryOptions);
 
-  return canAccessRoute(route, permissions ?? []) ? (
-    <>{children}</>
-  ) : (
-    <>{fallback}</>
-  );
+  return canAccessRoute(route, permissions ?? []) ? children : fallback;
 }

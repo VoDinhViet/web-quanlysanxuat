@@ -111,11 +111,11 @@ export function NcrCostLinesCard({ ncr }: NcrCostLinesCardProps) {
     0,
   );
   const subtotalByKind = drafts.reduce<Partial<Record<NcrCostKind, number>>>(
-    (subtotals, draft) => ({
-      ...subtotals,
-      [draft.kind]:
-        (subtotals[draft.kind] ?? 0) + draft.quantity * draft.unitPrice,
-    }),
+    (subtotals, draft) => {
+      subtotals[draft.kind] =
+        (subtotals[draft.kind] ?? 0) + draft.quantity * draft.unitPrice;
+      return subtotals;
+    },
     {},
   );
   const usedKinds = Object.values(NcrCostKind).filter(
