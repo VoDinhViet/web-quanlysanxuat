@@ -22,6 +22,7 @@ import {
   createNcrSchema,
 } from '@/features/ncrs/schemas/create-ncr.schema';
 import { useAppForm } from '@/hooks/use-app-form';
+import { decimalFormatter } from '@/lib/currency';
 import type { Item } from '@/lib/types/item.type';
 import {
   NcrType,
@@ -184,7 +185,7 @@ export function NcrCreateForm() {
               ngQtyLabel={
                 values.ngQty === undefined
                   ? undefined
-                  : `${values.ngQty} ${selectedItem?.unit.name ?? ''}`.trim()
+                  : `${decimalFormatter.format(values.ngQty)} ${selectedItem?.unit.name ?? ''}`.trim()
               }
               isPending={isPending}
             />

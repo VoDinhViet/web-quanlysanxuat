@@ -8,13 +8,12 @@ import {
   ProductionExecutionJobActionsCell,
   ProductionExecutionJobStatusBadge,
 } from '@/features/production-execution/components/primitives/ProductionExecutionJobTableCells';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import { vnZone } from '@/lib/time';
 import { formatNcrJobMarker } from '@/lib/types/ncr.type';
 import type { ProductionJobByOperation } from '@/lib/types/production-job.type';
 import { PRODUCTION_OPERATION_DUE_SOON_DAYS } from '@/lib/types/production-job.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // Trả ngày hết hạn (dd/MM) khi công đoạn sắp hết hạn, ngược lại null. Công đoạn `DONE` hoặc
 // `OVERDUE` có trạng thái riêng nên không báo "sắp hết hạn".
@@ -121,7 +120,7 @@ export const productionExecutionJobColumns = columnHelper.columns([
       headerClassName: 'min-w-20 text-center',
       cellClassName: 'text-center tabular-nums',
     },
-    cell: ({ getValue }) => `${quantityFormatter.format(getValue())} pcs`,
+    cell: ({ getValue }) => `${decimalFormatter.format(getValue())} pcs`,
   }),
   columnHelper.accessor('orderDate', {
     header: 'Ngày đặt hàng',

@@ -19,6 +19,7 @@ import {
 import { requestNcrOqc } from '@/features/ncrs/api/server-functions/request-ncr-oqc.api';
 import { requestNcrOqcSchema } from '@/features/ncrs/schemas/request-ncr-oqc.schema';
 import { useAppForm } from '@/hooks/use-app-form';
+import { decimalFormatter } from '@/lib/currency';
 import type { NcrDetail } from '@/lib/types/ncr.type';
 
 type RequestNcrOqcDialogProps = {
@@ -111,7 +112,7 @@ function RequestNcrOqcForm({ ncr, onClose }: RequestNcrOqcFormProps) {
           <field.NumberField
             label="SL kiểm lại"
             required
-            description={`Tối đa ${processingQty}`}
+            description={`Tối đa ${decimalFormatter.format(processingQty)}`}
           />
         )}
       </form.AppField>

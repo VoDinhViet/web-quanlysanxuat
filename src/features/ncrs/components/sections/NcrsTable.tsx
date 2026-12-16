@@ -13,12 +13,11 @@ import {
 } from '@/components/ui/table';
 import { ncrColumns } from '@/features/ncrs/components/composites/NcrsTableColumns';
 import { useRoutePagination } from '@/hooks/use-route-pagination';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import type { Ncr, NcrSummary } from '@/lib/types/ncr.type';
 import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
 import { cn } from '@/lib/utils';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type NcrsTableProps = {
   ncrs: Ncr[];
@@ -102,11 +101,11 @@ export function NcrsTable({
         <p className="pt-3 text-right text-xs text-muted-foreground">
           Tổng:{' '}
           <span className="font-semibold text-foreground">
-            {quantityFormatter.format(summary.count)}
+            {decimalFormatter.format(summary.count)}
           </span>{' '}
           phiếu · SL lỗi:{' '}
           <span className="font-semibold text-foreground">
-            {quantityFormatter.format(summary.totalNgQty)}
+            {decimalFormatter.format(summary.totalNgQty)}
           </span>
         </p>
       )}

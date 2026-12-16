@@ -8,11 +8,10 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import { vnZone } from '@/lib/time';
 import type { HeldRequisition } from '@/lib/types/held-requisition.type';
-
-export const heldQuantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const heldRequisitionColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -106,7 +105,7 @@ export function buildHeldRequisitionsColumns(firstRowNumber: number) {
       },
       cell: ({ getValue }) => (
         <span className="font-medium tabular-nums">
-          {heldQuantityFormatter.format(getValue())}
+          {decimalFormatter.format(getValue())}
         </span>
       ),
     }),

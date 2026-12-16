@@ -84,6 +84,7 @@ export function CreateSupplyDetailsTable({
               <TableCell>
                 <NumericCellInput
                   value={item.quantity}
+                  decimalScale={6}
                   disabled={disabled}
                   onValueChange={(value) =>
                     onQuantityChange(item.row.id, value)

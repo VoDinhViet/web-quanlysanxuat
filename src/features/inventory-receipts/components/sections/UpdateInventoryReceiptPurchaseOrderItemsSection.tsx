@@ -16,7 +16,7 @@ import type { InventoryReceiptItemFormValue } from '@/features/inventory-receipt
 import { updateInventoryReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/update-inventory-receipt.schema';
 import { purchaseOrderQueryOptions } from '@/features/purchase-orders/api';
 import { withForm } from '@/hooks/use-app-form';
-import { vndFormatter } from '@/lib/currency';
+import { decimalFormatter } from '@/lib/currency';
 import type { InventoryReceiptPurchaseOrderRef } from '@/lib/types/inventory-receipt.type';
 import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 
@@ -167,7 +167,8 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
                               {item.code} — {item.name}
                             </TableCell>
                             <TableCell className="text-right tabular-nums">
-                              {line.quantity} {item.unit.name}
+                              {decimalFormatter.format(line.quantity)}{' '}
+                              {item.unit.name}
                             </TableCell>
                             <TableCell className="text-right">
                               <NumericFormat
@@ -177,6 +178,7 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
                                 disabled={!isSelected || disabled}
                                 thousandSeparator="."
                                 decimalSeparator=","
+                                decimalScale={4}
                                 allowNegative={false}
                                 onValueChange={(values) =>
                                   updateQuantity(line.id, values.floatValue)
@@ -185,7 +187,7 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
                             </TableCell>
                             <TableCell className="text-right tabular-nums">
                               {line.unitPrice !== null
-                                ? vndFormatter.format(line.unitPrice)
+                                ? decimalFormatter.format(line.unitPrice)
                                 : '—'}
                             </TableCell>
                           </TableRow>

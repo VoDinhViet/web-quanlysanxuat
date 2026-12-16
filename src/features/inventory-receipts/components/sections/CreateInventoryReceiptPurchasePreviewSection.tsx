@@ -10,10 +10,10 @@ import {
 } from '@/components/ui/table';
 import { createInventoryReceiptPurchaseFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema';
 import { withForm } from '@/hooks/use-app-form';
+import { decimalFormatter } from '@/lib/currency';
 import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 import { cn } from '@/lib/utils';
 
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 // Bước ② — xem trước đọc-only các dòng của các PO đã chọn ở bước ① (việc seed `items` cho bước ③
 // được thực hiện ở cấp form cha trong CreateInventoryReceiptPurchaseForm.tsx, nơi cũng fetch các PO).
 export const CreateInventoryReceiptPurchasePreviewSection = withForm({
@@ -136,13 +136,13 @@ export const CreateInventoryReceiptPurchasePreviewSection = withForm({
                         {line.purchaseRequestItem.item.unit.name}
                       </TableCell>
                       <TableCell className="text-right text-muted-foreground tabular-nums">
-                        {quantityFormatter.format(line.onHand)}
+                        {decimalFormatter.format(line.onHand)}
                       </TableCell>
                       <TableCell className="text-right tabular-nums">
-                        {quantityFormatter.format(line.quantity)}
+                        {decimalFormatter.format(line.quantity)}
                       </TableCell>
                       <TableCell className="text-right text-muted-foreground tabular-nums">
-                        {quantityFormatter.format(received)}
+                        {decimalFormatter.format(received)}
                       </TableCell>
                       <TableCell
                         className={cn(
@@ -154,7 +154,7 @@ export const CreateInventoryReceiptPurchasePreviewSection = withForm({
                       >
                         {remaining === 0
                           ? 'Đã nhận đủ'
-                          : quantityFormatter.format(remaining)}
+                          : decimalFormatter.format(remaining)}
                       </TableCell>
                     </TableRow>
                   );

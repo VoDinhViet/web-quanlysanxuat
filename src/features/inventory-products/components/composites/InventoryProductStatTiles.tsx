@@ -10,11 +10,10 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import type { ProductInventoryItem } from '@/lib/types/inventory-product.type';
 import { cn } from '@/lib/utils';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type StatTile = {
   icon: ComponentType<IconProps>;
@@ -41,26 +40,26 @@ export function InventoryProductStatTiles({
     {
       icon: Box,
       label: 'Tồn thực tế',
-      value: `${quantityFormatter.format(inventory.onHand)} ${inventory.unit.name}`,
+      value: `${decimalFormatter.format(inventory.onHand)} ${inventory.unit.name}`,
       toneClassName: 'text-info',
     },
     {
       icon: Lock,
       label: 'Đã giữ',
-      value: `${quantityFormatter.format(inventory.reserved)} ${inventory.unit.name}`,
+      value: `${decimalFormatter.format(inventory.reserved)} ${inventory.unit.name}`,
       toneClassName: 'text-warning',
     },
     {
       icon: CheckCircle,
       label: 'Có thể xuất',
-      value: `${quantityFormatter.format(inventory.available)} ${inventory.unit.name}`,
+      value: `${decimalFormatter.format(inventory.available)} ${inventory.unit.name}`,
       toneClassName:
         inventory.available < 0 ? 'text-destructive' : 'text-success',
     },
     {
       icon: Target,
       label: 'Nhu cầu chưa giữ',
-      value: `${quantityFormatter.format(inventory.bomDemand)} ${inventory.unit.name}`,
+      value: `${decimalFormatter.format(inventory.bomDemand)} ${inventory.unit.name}`,
       toneClassName: 'text-foreground',
     },
   ];

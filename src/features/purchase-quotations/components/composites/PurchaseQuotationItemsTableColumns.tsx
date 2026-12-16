@@ -7,6 +7,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { PurchaseQuotationItemDetail } from '@/lib/types/purchase-quotation.type';
 
@@ -102,12 +103,12 @@ export const purchaseQuotationItemsColumns =
               render={
                 <span className="inline-flex items-center justify-end gap-1 font-medium text-warning">
                   <DangerTriangle className="size-3.5 shrink-0" />
-                  {row.original.quantity}
+                  {decimalFormatter.format(row.original.quantity)}
                 </span>
               }
             />
             <TooltipContent>
-              {`SL báo giá lớn hơn SL yêu cầu (${row.original.quantity}/${requestedQuantity}, vượt +${diff})`}
+              {`SL báo giá lớn hơn SL yêu cầu (${decimalFormatter.format(row.original.quantity)}/${decimalFormatter.format(requestedQuantity)}, vượt +${decimalFormatter.format(diff)})`}
             </TooltipContent>
           </Tooltip>
         );

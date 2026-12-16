@@ -4,7 +4,7 @@ import {
   formatPaymentRequestDueDateNote,
   resolvePaymentRequestDueDateTone,
 } from '@/features/payment-requests/constants/payment-request-due-date';
-import { formatSignedAmount, vndFormatter } from '@/lib/currency';
+import { decimalFormatter, formatSignedAmount } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import type { PaymentRequestDetail } from '@/lib/types/payment-request.type';
 import { cn } from '@/lib/utils';
@@ -30,12 +30,12 @@ function formatAmountStripSubtitle(
   }
 
   const parts: string[] = [
-    `Tổng PO ${vndFormatter.format(paymentRequest.purchaseOrderTotalAmount)} ₫`,
+    `Tổng PO ${decimalFormatter.format(paymentRequest.purchaseOrderTotalAmount)} ₫`,
   ];
 
   if (hasAdvance) {
     parts.push(
-      `đã tạm ứng ${vndFormatter.format(paymentRequest.advancePaymentAmount)} ₫`,
+      `đã tạm ứng ${decimalFormatter.format(paymentRequest.advancePaymentAmount)} ₫`,
     );
   }
 
@@ -74,7 +74,7 @@ export function PaymentRequestAmountStrip({
           Số tiền đề nghị chi
         </p>
         <p className="font-heading text-3xl font-medium tracking-tight text-foreground tabular-nums">
-          {vndFormatter.format(paymentRequest.requestedAmount)} ₫
+          {decimalFormatter.format(paymentRequest.requestedAmount)} ₫
         </p>
         {subtitle && (
           <p className="text-xs text-muted-foreground tabular-nums">

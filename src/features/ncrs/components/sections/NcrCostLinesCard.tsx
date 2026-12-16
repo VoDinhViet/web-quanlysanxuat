@@ -15,19 +15,19 @@ import {
   NcrCostLineRow,
 } from '@/features/ncrs/components/composites/NcrCostLineRow';
 import { NcrSectionCard } from '@/features/ncrs/components/layouts/NcrSectionCard';
+import { decimalFormatter } from '@/lib/currency';
 import type { NcrDetail } from '@/lib/types/ncr.type';
 import {
   NcrCostKind,
   NcrStatus,
   ncrCostKindLabels,
 } from '@/lib/types/ncr.type';
-import { cn } from '@/lib/utils';
+import { cn, roundDecimal } from '@/lib/utils';
 
 type NcrCostLinesCardProps = {
   ncr: NcrDetail;
 };
 
-const currencyFormatter = new Intl.NumberFormat('vi-VN');
 const kindBadgeVariants: Record<
   NcrCostKind,
   'info' | 'success' | 'violet' | 'neutral'
@@ -107,13 +107,14 @@ export function NcrCostLinesCard({ ncr }: NcrCostLinesCardProps) {
     ]);
 
   const totalCost = drafts.reduce(
-    (sum, draft) => sum + draft.quantity * draft.unitPrice,
+    (sum, draft) => sum + roundDecimal(draft.quantity * draft.unitPrice, 2),
     0,
   );
   const subtotalByKind = drafts.reduce<Partial<Record<NcrCostKind, number>>>(
     (subtotals, draft) => {
       subtotals[draft.kind] =
-        (subtotals[draft.kind] ?? 0) + draft.quantity * draft.unitPrice;
+        (subtotals[draft.kind] ?? 0) +
+        roundDecimal(draft.quantity * draft.unitPrice, 2);
       return subtotals;
     },
     {},
@@ -181,7 +182,7 @@ export function NcrCostLinesCard({ ncr }: NcrCostLinesCardProps) {
             {usedKinds.map((kind) => (
               <Badge key={kind} variant={kindBadgeVariants[kind]}>
                 {ncrCostKindLabels[kind]}{' '}
-                {currencyFormatter.format(subtotalByKind[kind] ?? 0)}
+                {decimalFormatter.format(subtotalByKind[kind] ?? 0)}
               </Badge>
             ))}
           </div>
@@ -189,7 +190,7 @@ export function NcrCostLinesCard({ ncr }: NcrCostLinesCardProps) {
             <p className="text-sm text-foreground/70">
               Tổng dự toán:{' '}
               <span className="text-base font-semibold text-foreground tabular-nums">
-                {currencyFormatter.format(totalCost)} đ
+                {decimalFormatter.format(totalCost)} đ
               </span>
             </p>
             {!isLocked && (

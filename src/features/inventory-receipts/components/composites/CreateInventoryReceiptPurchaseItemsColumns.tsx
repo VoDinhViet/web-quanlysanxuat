@@ -11,10 +11,9 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import type { InventoryReceiptPurchaseItemValue } from '@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
-import { cn } from '@/lib/utils';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
+import { cn, roundDecimal } from '@/lib/utils';
 
 const inventoryReceiptPurchaseItemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -91,7 +90,7 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
         headerClassName: 'w-28 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     inventoryReceiptPurchaseItemColumnHelper.accessor('requestedQuantity', {
       header: 'SL đặt',
@@ -99,7 +98,7 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
         headerClassName: 'w-24 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     inventoryReceiptPurchaseItemColumnHelper.accessor(
       (row) => row.remainingQuantity ?? row.requestedQuantity,
@@ -110,7 +109,7 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
           headerClassName: 'w-24 text-right',
           cellClassName: 'text-right tabular-nums font-medium text-foreground',
         },
-        cell: ({ getValue }) => quantityFormatter.format(getValue()),
+        cell: ({ getValue }) => decimalFormatter.format(getValue()),
       },
     ),
     inventoryReceiptPurchaseItemColumnHelper.display({
@@ -129,7 +128,7 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
           <div>
             <NumericCellInput
               value={item.quantity}
-              min={0.001}
+              min={0.0001}
               disabled={disabled}
               onValueChange={(value) => {
                 const index = findItemIndex(
@@ -144,10 +143,9 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
                     orderedQuantity != null &&
                     item.requestedQuantity > 0 &&
                     value !== undefined
-                      ? Math.round(
-                          ((orderedQuantity * value) / item.requestedQuantity) *
-                            1000,
-                        ) / 1000
+                      ? roundDecimal(
+                          (orderedQuantity * value) / item.requestedQuantity,
+                        )
                       : item.quotationQuantity;
 
                   itemsField.replaceValue(index, {
@@ -160,7 +158,7 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
             />
             {exceedsRemaining && (
               <p className="mt-1 text-right text-xs text-destructive">
-                Vượt SL còn lại ({quantityFormatter.format(maxAllowed)})
+                Vượt SL còn lại ({decimalFormatter.format(maxAllowed)})
               </p>
             )}
           </div>
@@ -183,10 +181,9 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
           orderedQuantity != null &&
           item.requestedQuantity > 0 &&
           item.quantity !== undefined
-            ? Math.round(
-                ((orderedQuantity * item.quantity) / item.requestedQuantity) *
-                  1000,
-              ) / 1000
+            ? roundDecimal(
+                (orderedQuantity * item.quantity) / item.requestedQuantity,
+              )
             : undefined;
 
         const isShortage =
@@ -202,7 +199,7 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
           <div>
             <NumericCellInput
               value={item.quotationQuantity}
-              min={0.001}
+              min={0.0001}
               disabled={disabled}
               placeholder="0"
               className={cn(
@@ -226,13 +223,13 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
             />
             {isShortage && (
               <p className="mt-1 text-right text-[11px] font-medium text-amber-600 dark:text-amber-400">
-                Hụt {quantityFormatter.format(expectedQty - actualQty)}{' '}
+                Hụt {decimalFormatter.format(expectedQty - actualQty)}{' '}
                 {item.quotationUnit}
               </p>
             )}
             {isExcess && (
               <p className="mt-1 text-right text-[11px] font-medium text-blue-600 dark:text-blue-400">
-                Vượt +{quantityFormatter.format(actualQty - expectedQty)}{' '}
+                Vượt +{decimalFormatter.format(actualQty - expectedQty)}{' '}
                 {item.quotationUnit}
               </p>
             )}

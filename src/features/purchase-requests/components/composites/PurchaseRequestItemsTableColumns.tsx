@@ -5,14 +5,13 @@ import {
   PurchaseRequestItemNoteCell,
   PurchaseRequestItemQuantityCell,
 } from '@/features/purchase-requests/components/primitives/PurchaseRequestItemCells';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type {
   PurchaseRequestItem,
   PurchaseRequestStatus,
 } from '@/lib/types/purchase-request.type';
 import { PurchaseRequestStatus as PRStatus } from '@/lib/types/purchase-request.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const purchaseRequestItemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -84,7 +83,7 @@ export function buildPurchaseRequestItemColumns({
         headerClassName: 'w-28 text-center',
         cellClassName: 'text-center tabular-nums',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     purchaseRequestItemColumnHelper.accessor('onHand', {
       header: 'Tồn thực tế',
@@ -92,7 +91,7 @@ export function buildPurchaseRequestItemColumns({
         headerClassName: 'w-28 text-center',
         cellClassName: 'text-center tabular-nums',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     purchaseRequestItemColumnHelper.accessor('available', {
       header: 'Tồn khả dụng',
@@ -111,7 +110,7 @@ export function buildPurchaseRequestItemColumns({
                 : 'font-medium text-success tabular-nums'
             }
           >
-            {quantityFormatter.format(value)}
+            {decimalFormatter.format(value)}
           </span>
         );
       },
@@ -122,7 +121,7 @@ export function buildPurchaseRequestItemColumns({
         headerClassName: 'min-w-32 text-center',
         cellClassName: 'text-center text-muted-foreground tabular-nums',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     purchaseRequestItemColumnHelper.display({
       id: 'quantity',

@@ -1,13 +1,9 @@
 import { Link } from '@tanstack/react-router';
 import { createColumnHelper } from '@tanstack/react-table';
 import { ItemImageCell } from '@/components/shared/primitives/ItemImageCell';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { OutsourcingReceiptItem } from '@/lib/types/outsourcing-receipt.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
-const decimalFormatter = new Intl.NumberFormat('vi-VN', {
-  maximumFractionDigits: 2,
-});
 
 const itemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -83,7 +79,7 @@ export const outsourcingReceiptItemsColumns = itemColumnHelper.columns([
       headerClassName: 'w-20 text-right',
       cellClassName: 'text-right tabular-nums',
     },
-    cell: ({ getValue }) => quantityFormatter.format(getValue()),
+    cell: ({ getValue }) => decimalFormatter.format(getValue()),
   }),
   itemColumnHelper.accessor('returnedQuantity', {
     header: 'Đã trả NCC',
@@ -91,7 +87,7 @@ export const outsourcingReceiptItemsColumns = itemColumnHelper.columns([
       headerClassName: 'w-24 text-right',
       cellClassName: 'text-right tabular-nums',
     },
-    cell: ({ getValue }) => quantityFormatter.format(getValue()),
+    cell: ({ getValue }) => decimalFormatter.format(getValue()),
   }),
   itemColumnHelper.accessor('weight', {
     header: 'Trọng lượng (kg)',

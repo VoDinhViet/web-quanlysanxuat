@@ -89,7 +89,7 @@ export function PaymentRequestExtraCostField({
             decimalSeparator=","
             suffix=" ₫"
             allowNegative
-            decimalScale={0}
+            decimalScale={2}
             placeholder="0 ₫"
             className="h-8 bg-card font-mono text-xs text-foreground tabular-nums placeholder:font-sans placeholder:text-muted-foreground/75"
             aria-invalid={Boolean(errorMessage)}

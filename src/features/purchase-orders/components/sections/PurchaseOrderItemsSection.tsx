@@ -14,7 +14,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { buildPurchaseOrderItemColumns } from '@/features/purchase-orders/components/composites/PurchaseOrderItemsTableColumns';
-import { currencyFormatter } from '@/lib/currency';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 
@@ -24,8 +24,6 @@ type PurchaseOrderItemsSectionProps = {
   // Khối thanh toán (PurchaseOrderCostsSection) nằm dưới bảng, trong cùng thẻ.
   children?: ReactNode;
 };
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // Thẻ "Chi tiết vật tư" cùng khuôn OrderDetailItemsCard: icon + tiêu đề font-heading, bảng trong
 // khung viền có dòng "Tổng cộng" ở chân, khối thanh toán bên dưới. No pagination — a PO's line
@@ -137,17 +135,17 @@ export function PurchaseOrderItemsSection({
                     <TableCell className="py-2 text-right tabular-nums">
                       <div className="space-y-0.5">
                         <p className="text-xs font-semibold text-foreground">
-                          Đặt: {quantityFormatter.format(totalQuantity)}
+                          Đặt: {decimalFormatter.format(totalQuantity)}
                         </p>
                         <p className="text-[11px] text-muted-foreground">
-                          Nhận: {quantityFormatter.format(totalReceived)} • Còn:{' '}
-                          {quantityFormatter.format(totalRemaining)}
+                          Nhận: {decimalFormatter.format(totalReceived)} • Còn:{' '}
+                          {decimalFormatter.format(totalRemaining)}
                         </p>
                       </div>
                     </TableCell>
                     <TableCell />
                     <TableCell className="text-right text-sm font-bold text-primary tabular-nums">
-                      {currencyFormatter.format(purchaseOrder.subtotal)}
+                      {decimalFormatter.format(purchaseOrder.subtotal)}
                     </TableCell>
                   </TableRow>
                 </TableFooter>

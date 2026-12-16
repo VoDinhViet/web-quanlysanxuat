@@ -2,10 +2,9 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { PurchaseRequestItemImageCell } from '@/components/shared/primitives/PurchaseRequestItemImageCell';
 
 import { Checkbox } from '@/components/ui/checkbox';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { Supply } from '@/lib/types/supply.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const purchaseRequestSupplyPickerColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -101,7 +100,7 @@ export function buildPurchaseRequestSupplyPickerColumns({
       },
       cell: ({ getValue }) => (
         <span className="text-xs tabular-nums">
-          {quantityFormatter.format(getValue())}
+          {decimalFormatter.format(getValue())}
         </span>
       ),
     }),

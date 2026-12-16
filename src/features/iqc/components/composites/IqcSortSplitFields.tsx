@@ -1,13 +1,6 @@
 import type { IqcDetailFormApi } from '@/features/iqc/hooks/use-iqc-detail-form';
-import { cn } from '@/lib/utils';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
-
-// numeric(18,3) on the backend — comparing/deriving raw floats risks 0.1+0.2 !== 0.3 style
-// mismatches. Mirrors confirm-iqc.schema.ts's own `scale`.
-function roundToScale(value: number): number {
-  return Math.round(value * 1000) / 1000;
-}
+import { decimalFormatter } from '@/lib/currency';
+import { cn, roundDecimal } from '@/lib/utils';
 
 type IqcSortSplitFieldsProps = {
   form: IqcDetailFormApi;
@@ -41,7 +34,7 @@ export function IqcSortSplitFields({
               const okQty =
                 value === undefined
                   ? undefined
-                  : roundToScale(quantity - value);
+                  : roundDecimal(quantity - value);
               form.setFieldValue('sortOkQty', okQty);
             },
           }}
@@ -62,7 +55,7 @@ export function IqcSortSplitFields({
             const okQty =
               sortNgQty === undefined
                 ? undefined
-                : roundToScale(quantity - sortNgQty);
+                : roundDecimal(quantity - sortNgQty);
             const isInvalid = okQty !== undefined && okQty < 0;
 
             return (
@@ -78,7 +71,7 @@ export function IqcSortSplitFields({
                       : 'border-border bg-muted/40 text-muted-foreground',
                   )}
                 >
-                  {okQty === undefined ? '—' : quantityFormatter.format(okQty)}
+                  {okQty === undefined ? '—' : decimalFormatter.format(okQty)}
                   <span className="ml-1.5 text-xs font-normal">(tự tính)</span>
                 </div>
               </div>
@@ -95,7 +88,7 @@ export function IqcSortSplitFields({
             return (
               <p className="rounded-md bg-destructive/10 px-2.5 py-2 text-xs font-medium text-destructive">
                 ✗ SL NG không được vượt quá Tổng SL (
-                {quantityFormatter.format(quantity)}
+                {decimalFormatter.format(quantity)}
                 {unitName ? ` ${unitName}` : ''})
               </p>
             );
@@ -103,7 +96,7 @@ export function IqcSortSplitFields({
 
           return (
             <p className="rounded-md bg-background/60 px-2.5 py-2 text-xs font-medium text-muted-foreground">
-              Tổng SL = {quantityFormatter.format(quantity)}
+              Tổng SL = {decimalFormatter.format(quantity)}
               {unitName ? ` ${unitName}` : ''}
             </p>
           );

@@ -9,6 +9,7 @@ import {
   HoverCardTrigger,
 } from '@/components/ui/hover-card';
 import { PurchaseLedgerWarningBadge } from '@/features/purchase-ledger/components/primitives/PurchaseLedgerBadges';
+import { decimalFormatter } from '@/lib/currency';
 import { PurchaseLedgerWarning } from '@/lib/types/purchase-ledger.type';
 import { cn } from '@/lib/utils';
 
@@ -46,8 +47,6 @@ export function PurchaseLedgerSourceCell({
 }
 
 type QuantityCellTone = 'neutral' | 'primary' | 'ordered' | 'received';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // "ordered" tone reads the value itself, not a fixed class — SL đặt mua = 0 is the same signal
 // PurchaseLedgerWarning.NO_PO is derived from, so it gets flagged red at a glance even before
@@ -96,7 +95,7 @@ export function PurchaseLedgerQuantityCell({
         resolveQuantityToneClassName(tone, value, comparisonTarget),
       )}
     >
-      {quantityFormatter.format(value)}
+      {decimalFormatter.format(value)}
     </span>
   );
 }
@@ -136,7 +135,7 @@ export function PurchaseLedgerProgressCell({
             {/* Dòng 1: Số lượng cần mua */}
             <div className="flex items-baseline gap-1 text-xs">
               <span className="font-medium text-foreground tabular-nums transition-colors group-hover:text-primary">
-                {quantityFormatter.format(quantity)}
+                {decimalFormatter.format(quantity)}
               </span>
               <span className="text-xs font-normal text-muted-foreground">
                 {unitName}
@@ -157,7 +156,7 @@ export function PurchaseLedgerProgressCell({
                         : 'text-muted-foreground/60',
                   )}
                 >
-                  {quantityFormatter.format(orderedQuantity)}
+                  {decimalFormatter.format(orderedQuantity)}
                 </span>
               </span>
               <span className="text-muted-foreground/30">•</span>
@@ -173,7 +172,7 @@ export function PurchaseLedgerProgressCell({
                         : 'text-muted-foreground/60',
                   )}
                 >
-                  {quantityFormatter.format(receivedQuantity)}
+                  {decimalFormatter.format(receivedQuantity)}
                 </span>
               </span>
             </div>
@@ -205,7 +204,7 @@ export function PurchaseLedgerProgressCell({
               <span>SL cần mua</span>
             </dt>
             <dd className="font-medium text-foreground tabular-nums">
-              {quantityFormatter.format(quantity)} {unitName}
+              {decimalFormatter.format(quantity)} {unitName}
             </dd>
           </div>
 
@@ -223,7 +222,7 @@ export function PurchaseLedgerProgressCell({
                     : 'text-muted-foreground/60',
                 )}
               >
-                {quantityFormatter.format(orderedQuantity)}
+                {decimalFormatter.format(orderedQuantity)}
               </span>
               <span className="text-xs text-muted-foreground">
                 ({orderedPct}%)
@@ -252,7 +251,7 @@ export function PurchaseLedgerProgressCell({
                       : 'text-muted-foreground/60',
                 )}
               >
-                {quantityFormatter.format(receivedQuantity)}
+                {decimalFormatter.format(receivedQuantity)}
               </span>
               <span className="text-xs text-muted-foreground">
                 ({receivedPct}%)

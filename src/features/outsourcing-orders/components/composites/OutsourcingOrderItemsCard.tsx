@@ -13,13 +13,9 @@ import {
 } from '@/components/ui/table';
 import { outsourcingOrderItemsColumns } from '@/features/outsourcing-orders/components/composites/OutsourcingOrderItemsColumns';
 import { OutsourcingOrderDetailSectionCard } from '@/features/outsourcing-orders/components/layouts/OutsourcingOrderDetailSectionCard';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import type { OutsourcingOrderItem } from '@/lib/types/outsourcing-order.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
-const decimalFormatter = new Intl.NumberFormat('vi-VN', {
-  maximumFractionDigits: 2,
-});
 
 type OutsourcingOrderItemsCardProps = {
   items: OutsourcingOrderItem[];
@@ -106,13 +102,13 @@ export function OutsourcingOrderItemsCard({
                   Tổng
                 </TableCell>
                 <TableCell className="text-right font-medium tabular-nums">
-                  {quantityFormatter.format(totalQuantity)}
+                  {decimalFormatter.format(totalQuantity)}
                 </TableCell>
                 <TableCell className="text-right font-medium tabular-nums">
-                  {quantityFormatter.format(totalReceivedQuantity)}
+                  {decimalFormatter.format(totalReceivedQuantity)}
                 </TableCell>
                 <TableCell className="text-right font-medium tabular-nums">
-                  {quantityFormatter.format(
+                  {decimalFormatter.format(
                     totalQuantity - totalReceivedQuantity,
                   )}
                 </TableCell>

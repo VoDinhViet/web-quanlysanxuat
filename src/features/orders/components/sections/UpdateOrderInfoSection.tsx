@@ -29,14 +29,13 @@ import { useGetUserOptions } from '@/features/users/api';
 import { withForm } from '@/hooks/use-app-form';
 import {
   Currency,
-  currencyLabels,
   OrderStatus,
   orderStatusLabels,
 } from '@/lib/types/order.type';
 import { paymentTermShortLabels } from '@/lib/types/payment-term.type';
 import { buildOptionsFromLabels, cn } from '@/lib/utils';
 
-const currencyOptions = buildOptionsFromLabels(currencyLabels);
+const currencyOptions = buildOptionsFromLabels(Currency);
 const paymentTermOptions = buildOptionsFromLabels(paymentTermShortLabels);
 // Only the current status and "Đã hủy" are selectable: every other transition goes through the
 // "Gửi duyệt"/"Duyệt"/"Từ chối" actions, the production order or delivery (the backend rejects a
@@ -458,6 +457,7 @@ export const UpdateOrderInfoSection = withForm({
                     })`}
                     required
                     placeholder={exchangeRatePlaceholder}
+                    decimalScale={6}
                     disabled={disabled}
                   />
                 )}

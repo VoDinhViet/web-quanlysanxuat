@@ -29,6 +29,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import type { QuotationItemAllocationValue } from '@/features/purchase-quotations/schemas/create-purchase-quotation.schema';
+import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import { cn } from '@/lib/utils';
 
@@ -179,7 +180,7 @@ function QuotationAllocationsDialogForm({
                       </p>
                     </TableCell>
                     <TableCell className="text-right text-xs tabular-nums">
-                      {allocation.requestedQuantity}
+                      {decimalFormatter.format(allocation.requestedQuantity)}
                     </TableCell>
                     <TableCell>
                       <div className="relative flex items-center">
@@ -193,6 +194,7 @@ function QuotationAllocationsDialogForm({
                           value={allocation.quantity ?? ''}
                           thousandSeparator="."
                           decimalSeparator=","
+                          decimalScale={4}
                           allowNegative={false}
                           isAllowed={(values) => {
                             const { floatValue } = values;
@@ -217,7 +219,7 @@ function QuotationAllocationsDialogForm({
                               }
                             />
                             <TooltipContent>
-                              {`SL báo giá lớn hơn SL đề xuất (${allocation.quantity}/${allocation.requestedQuantity}, vượt +${diff})`}
+                              {`SL báo giá lớn hơn SL đề xuất (${decimalFormatter.format(allocation.quantity ?? 0)}/${decimalFormatter.format(allocation.requestedQuantity)}, vượt +${decimalFormatter.format(diff)})`}
                             </TooltipContent>
                           </Tooltip>
                         )}
@@ -256,7 +258,10 @@ function QuotationAllocationsDialogForm({
         {totalOver ? (
           <div className="flex items-center gap-1.5 font-medium text-warning">
             <DangerTriangle className="size-4 shrink-0" />
-            <span>Tổng SL báo giá vượt SL đề xuất (+{totalDiff})</span>
+            <span>
+              Tổng SL báo giá vượt SL đề xuất (+
+              {decimalFormatter.format(totalDiff)})
+            </span>
           </div>
         ) : (
           <div />
@@ -269,7 +274,7 @@ function QuotationAllocationsDialogForm({
               totalOver ? 'text-warning' : 'text-primary',
             )}
           >
-            {total}
+            {decimalFormatter.format(total)}
           </span>
         </p>
       </div>

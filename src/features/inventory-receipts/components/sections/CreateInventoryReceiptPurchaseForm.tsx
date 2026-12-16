@@ -42,6 +42,7 @@ import { useAppForm } from '@/hooks/use-app-form';
 import { restoreFormDraft, useFormDraft } from '@/hooks/use-form-draft';
 import { InventoryReceiptType } from '@/lib/types/inventory-receipt.type';
 import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
+import { roundDecimal } from '@/lib/utils';
 import { getStepNav } from '@/lib/wizard-steps';
 
 // Ghép giá trị wizard-local (UI-only field) + các PO đã fetch thành đúng payload
@@ -86,10 +87,9 @@ function buildCreateInventoryReceiptPayload(
         poLine.quantity > 0 &&
         item.quantity !== undefined
       ) {
-        finalQuotationQty =
-          Math.round(
-            ((orderedQuantity * item.quantity) / poLine.quantity) * 1000,
-          ) / 1000;
+        finalQuotationQty = roundDecimal(
+          (orderedQuantity * item.quantity) / poLine.quantity,
+        );
       }
 
       return {
@@ -279,9 +279,7 @@ export function CreateInventoryReceiptPurchaseForm() {
       const quotationQty =
         item.quotationQuantity ??
         (orderedQuantity != null && poLine.quantity > 0
-          ? Math.round(
-              ((orderedQuantity * currentQty) / poLine.quantity) * 1000,
-            ) / 1000
+          ? roundDecimal((orderedQuantity * currentQty) / poLine.quantity)
           : undefined);
 
       return [
@@ -314,9 +312,7 @@ export function CreateInventoryReceiptPurchaseForm() {
           : null;
         const initialQuotationQty =
           orderedQuantity != null && line.quantity > 0
-            ? Math.round(
-                ((orderedQuantity * remaining) / line.quantity) * 1000,
-              ) / 1000
+            ? roundDecimal((orderedQuantity * remaining) / line.quantity)
             : undefined;
 
         return {

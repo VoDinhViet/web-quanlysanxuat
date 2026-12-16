@@ -19,11 +19,10 @@ import { buildCreateOutboundOrderConfirmColumns } from '@/features/outbound-orde
 import { useUnfulfilledOrderItemLookup } from '@/features/outbound-orders/hooks/use-unfulfilled-order-item-lookup';
 import { createOutboundOrderFormDefaultValues } from '@/features/outbound-orders/schemas/create-outbound-order.schema';
 import { withForm } from '@/hooks/use-app-form';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import { vnZone } from '@/lib/time';
 import { fulfillmentTypeLabels } from '@/lib/types/outbound-order.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type PreviewFieldProps = {
   label: string;
@@ -134,7 +133,7 @@ export const CreateOutboundOrderConfirmSection = withForm({
               { label: 'Số dòng', value: String(items.length) },
               {
                 label: 'Tổng SL giao',
-                value: quantityFormatter.format(totalQuantity),
+                value: decimalFormatter.format(totalQuantity),
               },
             ].map((stat) => (
               <div key={stat.label} className="px-4 py-3 text-center">
@@ -198,7 +197,7 @@ export const CreateOutboundOrderConfirmSection = withForm({
                     Tổng
                   </TableCell>
                   <TableCell className="text-right font-medium tabular-nums">
-                    {quantityFormatter.format(totalQuantity)}
+                    {decimalFormatter.format(totalQuantity)}
                   </TableCell>
                   <TableCell />
                 </TableRow>

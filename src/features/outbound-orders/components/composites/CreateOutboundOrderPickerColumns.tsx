@@ -5,10 +5,9 @@ import {
   AvailableQuantityCell,
   UnfulfilledItemImageCell,
 } from '@/features/outbound-orders/components/primitives/UnfulfilledOrderItemCells';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { UnfulfilledOrderItem } from '@/lib/types/outbound-order.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const unfulfilledOrderItemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -169,7 +168,7 @@ export function buildCreateOutboundOrderPickerColumns({
         headerClassName: 'w-20 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     unfulfilledOrderItemColumnHelper.accessor('issuedQuantity', {
       id: 'issuedQuantity',
@@ -178,7 +177,7 @@ export function buildCreateOutboundOrderPickerColumns({
         headerClassName: 'w-20 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     unfulfilledOrderItemColumnHelper.accessor('onHandQuantity', {
       id: 'onHandQuantity',
@@ -187,7 +186,7 @@ export function buildCreateOutboundOrderPickerColumns({
         headerClassName: 'w-20 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     unfulfilledOrderItemColumnHelper.accessor('heldQuantity', {
       id: 'heldQuantity',
@@ -196,7 +195,7 @@ export function buildCreateOutboundOrderPickerColumns({
         headerClassName: 'w-20 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     unfulfilledOrderItemColumnHelper.accessor('availableQuantity', {
       id: 'availableQuantity',

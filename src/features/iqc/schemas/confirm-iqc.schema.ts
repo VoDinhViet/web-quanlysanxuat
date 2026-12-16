@@ -5,13 +5,8 @@ import { fileFieldSchema } from '@/lib/file-field.schema';
 import { vnZone } from '@/lib/time';
 import type { IqcDetail } from '@/lib/types/iqc.type';
 import { IqcDisposition, IqcResult } from '@/lib/types/iqc.type';
+import { roundDecimal } from '@/lib/utils';
 import { emptyToUndefined, optionalEnum } from '@/lib/zod-transforms';
-
-// numeric(18,3) on the backend — comparing raw floats risks 0.1+0.2 !== 0.3 style mismatches.
-// Mirrors IqcService.validateDecision's own `scale`.
-function scale(value: number): number {
-  return Math.round(value * 1000);
-}
 
 // Wire contract for POST /api/iqc/:iqcId/confirm — the single "Lưu" button of the whole
 // detail page (shared by every section card's form.AppField, all under one <form> in
@@ -91,7 +86,8 @@ export const confirmIqcSchema = z
     // đổi — kiểm tra lại tổng ở đây chỉ để bắt trường hợp giá trị chưa kịp đồng bộ.
     if (
       value.sortOkQty === undefined ||
-      scale(value.sortOkQty + value.sortNgQty) !== scale(value.totalQuantity)
+      roundDecimal(value.sortOkQty + value.sortNgQty) !==
+        roundDecimal(value.totalQuantity)
     ) {
       ctx.addIssue({
         code: 'custom',

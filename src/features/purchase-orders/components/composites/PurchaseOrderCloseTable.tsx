@@ -6,10 +6,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { vndFormatter } from '@/lib/currency';
+import { decimalFormatter } from '@/lib/currency';
 import { cn } from '@/lib/utils';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 export type PurchaseOrderClosePreviewRow = {
   id: string;
@@ -69,10 +67,10 @@ export function PurchaseOrderCloseTable({
                 {row.unitName}
               </TableCell>
               <TableCell className="text-right tabular-nums">
-                {quantityFormatter.format(row.ordered)}
+                {decimalFormatter.format(row.ordered)}
               </TableCell>
               <TableCell className="text-right tabular-nums">
-                {quantityFormatter.format(row.received)}
+                {decimalFormatter.format(row.received)}
               </TableCell>
               <TableCell
                 className={cn(
@@ -83,7 +81,7 @@ export function PurchaseOrderCloseTable({
               >
                 {row.isRemoved
                   ? 'Bỏ dòng'
-                  : quantityFormatter.format(row.received)}
+                  : decimalFormatter.format(row.received)}
               </TableCell>
               <TableCell
                 className={cn(
@@ -91,7 +89,7 @@ export function PurchaseOrderCloseTable({
                   row.isRemoved && 'text-muted-foreground',
                 )}
               >
-                {vndFormatter.format(row.amount)}
+                {decimalFormatter.format(row.amount)}
               </TableCell>
             </TableRow>
           ))}

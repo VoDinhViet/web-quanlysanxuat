@@ -8,7 +8,7 @@ import { PaymentRequestAmountStrip } from '@/features/payment-requests/component
 import { PaymentRequestUrgencyToggle } from '@/features/payment-requests/components/composites/PaymentRequestUrgencyToggle';
 import { PaymentRequestDetailActions } from '@/features/payment-requests/components/layouts/PaymentRequestDetailActions';
 import { PaymentRequestStatusBadge } from '@/features/payment-requests/components/primitives/PaymentRequestBadges';
-import { vndFormatter } from '@/lib/currency';
+import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import type { PaymentRequestDetail } from '@/lib/types/payment-request.type';
 import { PaymentRequestStatus } from '@/lib/types/payment-request.type';
@@ -98,7 +98,7 @@ export function PaymentRequestDetailHeader({
         />
         <MetaField
           label="Giá trị PO"
-          value={`${vndFormatter.format(paymentRequest.purchaseOrderTotalAmount)} ₫`}
+          value={`${decimalFormatter.format(paymentRequest.purchaseOrderTotalAmount)} ₫`}
         />
         <MetaField
           label="Ngày tạo YCTT"

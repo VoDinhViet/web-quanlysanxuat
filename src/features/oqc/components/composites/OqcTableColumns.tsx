@@ -8,12 +8,11 @@ import {
   OqcStatusBadge,
 } from '@/features/oqc/components/primitives/OqcBadges';
 import { OqcActionsCell } from '@/features/oqc/components/primitives/OqcTableCells';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import { vnZone } from '@/lib/time';
 import { formatNcrJobMarker } from '@/lib/types/ncr.type';
 import type { Oqc } from '@/lib/types/oqc.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const oqcColumnHelper = createColumnHelper<typeof appTableFeatures, Oqc>();
 
@@ -143,7 +142,7 @@ export const oqcColumns = oqcColumnHelper.columns([
     },
     cell: ({ row }) => (
       <span className="text-foreground tabular-nums">
-        {quantityFormatter.format(row.original.quantity)}{' '}
+        {decimalFormatter.format(row.original.quantity)}{' '}
         <span className="font-normal text-muted-foreground">
           ({row.original.unit.name})
         </span>

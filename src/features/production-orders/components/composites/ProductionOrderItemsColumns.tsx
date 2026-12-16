@@ -11,12 +11,11 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
+import { decimalFormatter } from '@/lib/currency';
 import { resolveFileUrl } from '@/lib/file-url';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { OrderItemRef } from '@/lib/types/order.type';
 import type { ProductionOrderDetailItem } from '@/lib/types/production-order.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const productionOrderItemsColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -108,7 +107,7 @@ export function buildProductionOrderItemsColumns({
         headerClassName: 'text-right',
         cellClassName: 'text-right tabular-nums',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     productionOrderItemsColumnHelper.accessor('onHandQty', {
       header: 'Tồn kho TP (Hiện có)',
@@ -116,7 +115,7 @@ export function buildProductionOrderItemsColumns({
         headerClassName: 'text-right',
         cellClassName: 'text-right font-medium text-info tabular-nums',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     productionOrderItemsColumnHelper.accessor('availableQty', {
       header: 'Tồn kho TP (Khả dụng)',
@@ -124,7 +123,7 @@ export function buildProductionOrderItemsColumns({
         headerClassName: 'text-right',
         cellClassName: 'text-right font-medium text-info tabular-nums',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     productionOrderItemsColumnHelper.display({
       id: 'quantity',
@@ -138,7 +137,7 @@ export function buildProductionOrderItemsColumns({
         headerClassName: 'text-right',
         cellClassName: 'text-right text-muted-foreground tabular-nums',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
   ]);
 }

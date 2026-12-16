@@ -11,13 +11,12 @@ import { Button, LinkButton } from '@/components/ui/button';
 import { BomItemDetailTabs } from '@/features/products/components/layouts/BomItemDetailTabs';
 import { useBrokenImage } from '@/features/products/hooks/use-broken-image';
 import type { BomItemDetailTab } from '@/features/products/schemas/bom-item-detail-search.schema';
+import { factorFormatter } from '@/lib/currency';
 import { resolveThumbnailUrl } from '@/lib/file-url';
 import type { BomItem, BomItemType } from '@/lib/types/bom-item.type';
 import { bomItemTypeLabels } from '@/lib/types/bom-item.type';
 import type { FileResource } from '@/lib/types/file.type';
 import type { Item } from '@/lib/types/item.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // Tint recipe mirrors ProductOperationsPanel's OperationTypeBadge: shadcn Badge
 // (variant="outline") + a bg-<token>/15 text-<token> tint per node type.
@@ -84,7 +83,7 @@ export function BomItemDetailHeader({
               <Dot />
               <span>ĐVT: {bomItem.unit?.name ?? '—'}</span>
               <Dot />
-              <span>SL: {quantityFormatter.format(bomItem.quantity)}</span>
+              <span>SL: {factorFormatter.format(bomItem.quantity)}</span>
               <Dot />
               <span>
                 Sản phẩm:{' '}

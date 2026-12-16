@@ -17,11 +17,10 @@ import { buildCreateOutboundOrderItemColumns } from '@/features/outbound-orders/
 import { useUnfulfilledOrderItemLookup } from '@/features/outbound-orders/hooks/use-unfulfilled-order-item-lookup';
 import { createOutboundOrderFormDefaultValues } from '@/features/outbound-orders/schemas/create-outbound-order.schema';
 import { withForm } from '@/hooks/use-app-form';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import { fulfillmentTypeLabels } from '@/lib/types/outbound-order.type';
 import { buildOptionsFromLabels } from '@/lib/utils';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const fulfillmentTypeOptions = buildOptionsFromLabels(fulfillmentTypeLabels);
 
@@ -148,7 +147,7 @@ export const CreateOutboundOrderItemsSection = withForm({
           <span>
             Tổng SL giao:{' '}
             <span className="font-medium text-foreground tabular-nums">
-              {quantityFormatter.format(totalQuantity)}
+              {decimalFormatter.format(totalQuantity)}
             </span>
           </span>
         </div>

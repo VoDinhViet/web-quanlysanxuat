@@ -16,13 +16,12 @@ import { Link } from '@tanstack/react-router';
 import type { ComponentType, ReactNode } from 'react';
 
 import { useBrokenImage } from '@/features/products/hooks/use-broken-image';
+import { factorFormatter } from '@/lib/currency';
 import { resolveFileUrl, resolveThumbnailUrl } from '@/lib/file-url';
 import type { BomItem } from '@/lib/types/bom-item.type';
 import { bomItemTypeLabels } from '@/lib/types/bom-item.type';
 import type { FileResource } from '@/lib/types/file.type';
 import type { Item } from '@/lib/types/item.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type BomItemDetailSidebarProps = {
   product: Item;
@@ -57,7 +56,7 @@ export function BomItemDetailSidebar({
           <SummaryRow
             icon={Box}
             label="Số lượng"
-            value={quantityFormatter.format(bomItem.quantity)}
+            value={factorFormatter.format(bomItem.quantity)}
           />
           <SummaryRow
             icon={SortVertical}

@@ -2,11 +2,10 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { format, parseISO } from 'date-fns';
 import { SupplierReturnStatusBadge } from '@/features/supplier-returns/components/primitives/SupplierReturnBadges';
 import { SupplierReturnActionsCell } from '@/features/supplier-returns/components/primitives/SupplierReturnTableCells';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import { vnZone } from '@/lib/time';
 import type { SupplierReturn } from '@/lib/types/supplier-return.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const supplierReturnColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -56,7 +55,7 @@ export const supplierReturnsColumns = supplierReturnColumnHelper.columns([
     },
     cell: ({ row }) => (
       <span className="font-medium text-foreground tabular-nums">
-        {quantityFormatter.format(row.original.quantity)}{' '}
+        {decimalFormatter.format(row.original.quantity)}{' '}
         {row.original.item ? (
           <span className="font-normal text-muted-foreground">
             {row.original.item.unit.name}

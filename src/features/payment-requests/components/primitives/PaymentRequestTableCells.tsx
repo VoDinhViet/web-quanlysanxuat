@@ -6,12 +6,11 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-
-const amountFormatter = new Intl.NumberFormat('vi-VN');
+import { decimalFormatter } from '@/lib/currency';
 
 // Formats a VND amount — same idiom as PurchaseOrderAmountCell.
 export function PaymentRequestAmountCell({ value }: { value: number }) {
-  return <span className="tabular-nums">{amountFormatter.format(value)}</span>;
+  return <span className="tabular-nums">{decimalFormatter.format(value)}</span>;
 }
 
 // Icon action button with tooltip linking to the detail page (mirroring users table pattern).

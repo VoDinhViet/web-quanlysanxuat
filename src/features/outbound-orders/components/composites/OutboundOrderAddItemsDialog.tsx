@@ -33,10 +33,10 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { unfulfilledOrderItemsQueryOptions } from '@/features/outbound-orders/api/options';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import type { UnfulfilledOrderItem } from '@/lib/types/outbound-order.type';
 
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 const col = createColumnHelper<typeof appTableFeatures, UnfulfilledOrderItem>();
 
 type OutboundOrderAddItemsDialogProps = {
@@ -119,7 +119,7 @@ export function OutboundOrderAddItemsDialog({
         headerClassName: 'w-20 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     col.accessor('issuedQuantity', {
       header: 'Đã giao',
@@ -127,7 +127,7 @@ export function OutboundOrderAddItemsDialog({
         headerClassName: 'w-20 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     col.display({
       id: 'remainingQuantity',
@@ -150,7 +150,7 @@ export function OutboundOrderAddItemsDialog({
         }
         return (
           <span className="font-medium text-foreground">
-            {quantityFormatter.format(remaining)}
+            {decimalFormatter.format(remaining)}
           </span>
         );
       },
@@ -160,7 +160,7 @@ export function OutboundOrderAddItemsDialog({
       meta: { headerClassName: 'w-24 text-right', cellClassName: 'text-right' },
       cell: ({ getValue }) => (
         <span className="font-medium text-emerald-600 tabular-nums">
-          {quantityFormatter.format(getValue())}
+          {decimalFormatter.format(getValue())}
         </span>
       ),
     }),

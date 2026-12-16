@@ -20,6 +20,7 @@ import { buildProductionOrderItemsColumns } from '@/features/production-orders/c
 import { getChangedProductionItems } from '@/features/production-orders/constants/production-order-decision';
 import { updateProductionOrderFormDefaultValues } from '@/features/production-orders/schemas/update-production-order.schema';
 import { withForm } from '@/hooks/use-app-form';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import type { ProductionOrderDetail } from '@/lib/types/production-order.type';
 import {
@@ -27,8 +28,6 @@ import {
   ProductionOrderStatus,
 } from '@/lib/types/production-order.type';
 import { cn } from '@/lib/utils';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type ProductionOrderQuantityStaticProps = {
   quantity: number;
@@ -44,7 +43,7 @@ function ProductionOrderQuantityStatic({
         quantity > 0 ? 'text-destructive' : 'text-success',
       )}
     >
-      {quantityFormatter.format(quantity)}
+      {decimalFormatter.format(quantity)}
     </span>
   );
 }
@@ -196,20 +195,20 @@ export const ProductionOrderItemsCard = withForm({
                     <TableRow className="h-14">
                       <TableCell colSpan={4}>Tổng cộng</TableCell>
                       <TableCell className="text-right tabular-nums">
-                        {quantityFormatter.format(totalOrderQty)}
+                        {decimalFormatter.format(totalOrderQty)}
                       </TableCell>
                       <TableCell className="text-right tabular-nums">
-                        {quantityFormatter.format(totalOnHandQty)}
+                        {decimalFormatter.format(totalOnHandQty)}
                       </TableCell>
                       <TableCell className="text-right tabular-nums">
-                        {quantityFormatter.format(totalAvailableQty)}
+                        {decimalFormatter.format(totalAvailableQty)}
                       </TableCell>
                       <TableCell className="text-right font-medium tabular-nums">
                         <form.Subscribe
                           selector={(state) => state.values.items}
                         >
                           {(formItems) =>
-                            quantityFormatter.format(
+                            decimalFormatter.format(
                               formItems.reduce(
                                 (sum, formItem) =>
                                   sum + (formItem.quantity ?? 0),
@@ -220,7 +219,7 @@ export const ProductionOrderItemsCard = withForm({
                         </form.Subscribe>
                       </TableCell>
                       <TableCell className="text-right font-medium tabular-nums">
-                        {quantityFormatter.format(totalFromStockQty)}
+                        {decimalFormatter.format(totalFromStockQty)}
                       </TableCell>
                     </TableRow>
                   </TableFooter>

@@ -19,13 +19,9 @@ import { sumOutsourcingOrderItemTotals } from '@/features/outsourcing-orders/con
 import { createOutsourcingOrderFormDefaultValues } from '@/features/outsourcing-orders/schemas/create-outsourcing-order.schema';
 import { useGetSupplierOptions } from '@/features/suppliers/api';
 import { withForm } from '@/hooks/use-app-form';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import { vnZone } from '@/lib/time';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
-const decimalFormatter = new Intl.NumberFormat('vi-VN', {
-  maximumFractionDigits: 2,
-});
 
 type PreviewFieldProps = {
   label: string;
@@ -160,7 +156,7 @@ export const CreateOutsourcingOrderConfirmSection = withForm({
               { label: 'Số dòng', value: String(items.length) },
               {
                 label: 'Tổng SL gửi',
-                value: quantityFormatter.format(totalQuantity),
+                value: decimalFormatter.format(totalQuantity),
               },
               {
                 label: 'Tổng trọng lượng',
@@ -237,7 +233,7 @@ export const CreateOutsourcingOrderConfirmSection = withForm({
                     Tổng
                   </TableCell>
                   <TableCell className="text-right font-medium tabular-nums">
-                    {quantityFormatter.format(totalQuantity)}
+                    {decimalFormatter.format(totalQuantity)}
                   </TableCell>
                   <TableCell className="text-right font-medium tabular-nums">
                     {decimalFormatter.format(totalWeight)}

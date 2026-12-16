@@ -1,12 +1,17 @@
 import type { OrderItemFormValue } from '@/features/orders/schemas/order-item-form.schema';
-import { currencyFormatter } from '@/lib/currency';
-import { OrderDiscountType, OrderItemStatus } from '@/lib/types/order.type';
-import { roundLineAmount, roundMoney } from '@/lib/utils';
+import { decimalFormatter, moneyDecimals } from '@/lib/currency';
+import {
+  Currency,
+  OrderDiscountType,
+  OrderItemStatus,
+} from '@/lib/types/order.type';
+import { roundDecimal } from '@/lib/utils';
 
 export type OrderTotals = {
   subtotal: number;
   discountAmount: number;
   vatAmount: number;
+  shippingFee: number;
   total: number;
   totalVnd: number;
 };
@@ -21,42 +26,68 @@ export function computeOrderTotals(
   vatPercent: number,
   shippingFee: number,
   exchangeRate: number,
+  currency: Currency,
 ): OrderTotals {
-  const subtotal = roundMoney(
+  const decimals = moneyDecimals(currency);
+  const round = (value: number) => roundDecimal(value, decimals);
+
+  const subtotal = round(
     items
       .filter((item) => item.status !== OrderItemStatus.CANCELLED)
-      .reduce((sum, item) => sum + estimateLineTotal(item), 0),
+      .reduce((sum, item) => sum + estimateLineTotal(item, currency), 0),
   );
 
-  const discountAmount =
+  const discountAmount = round(
     discountType === OrderDiscountType.PERCENT
-      ? roundMoney((subtotal * discountValue) / 100)
-      : discountValue;
-
-  const vatAmount = roundMoney(
-    ((subtotal - discountAmount) * vatPercent) / 100,
+      ? (subtotal * discountValue) / 100
+      : discountValue,
   );
-  const total = subtotal - discountAmount + vatAmount + shippingFee;
-  const totalVnd = roundMoney(total * exchangeRate);
 
-  return { subtotal, discountAmount, vatAmount, total, totalVnd };
+  const vatAmount = round(((subtotal - discountAmount) * vatPercent) / 100);
+  const roundedShippingFee = round(shippingFee);
+  const total = round(
+    subtotal - discountAmount + vatAmount + roundedShippingFee,
+  );
+  // The converted amount is VND, whatever the order's currency is.
+  const totalVnd = roundDecimal(
+    total * exchangeRate,
+    moneyDecimals(Currency.VND),
+  );
+
+  return {
+    subtotal,
+    discountAmount,
+    vatAmount,
+    shippingFee: roundedShippingFee,
+    total,
+    totalVnd,
+  };
 }
 
 // Renders "" for a zero amount instead of a bare "+0"/"−0" — a sign in front
 // of nothing reads as a rendering glitch, not as information.
 export function formatSignedAmount(amount: number, sign: '+' | '−'): string {
   return amount > 0
-    ? `${sign}${currencyFormatter.format(amount)}`
-    : currencyFormatter.format(0);
+    ? `${sign}${decimalFormatter.format(amount)}`
+    : decimalFormatter.format(0);
 }
 
 // Client-side estimate only, mirroring the backend's `recalculateTotals`
-// formula (round(quantity * unitPrice * (1 - discountPercent/100), 4)) — the
-// authoritative lineTotal comes back from the server after save.
-export function estimateLineTotal(item: OrderItemFormValue): number {
+// formula (quantity * unitPrice * (1 - discountPercent/100), with the price and
+// the result rounded to the currency's decimals) — the authoritative lineTotal comes back from the server.
+export function estimateLineTotal(
+  item: Pick<OrderItemFormValue, 'quantity' | 'unitPrice' | 'discountPercent'>,
+  currency: Currency,
+): number {
+  const decimals = moneyDecimals(currency);
   const quantity = item.quantity ?? 0;
-  const unitPrice = item.unitPrice ?? 0;
+  // Rounded before multiplying: a price typed in USD keeps 4 decimals in the form after the order
+  // is switched to VND, and the backend rounds it first.
+  const unitPrice = roundDecimal(item.unitPrice ?? 0, decimals);
   const discountPercent = item.discountPercent ?? 0;
 
-  return roundLineAmount(quantity * unitPrice * (1 - discountPercent / 100));
+  return roundDecimal(
+    quantity * unitPrice * (1 - discountPercent / 100),
+    decimals,
+  );
 }

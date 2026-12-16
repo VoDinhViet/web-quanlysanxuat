@@ -1,7 +1,6 @@
+import { decimalFormatter } from '@/lib/currency';
 import type { SupplyInventoryItem } from '@/lib/types/inventory-supply.type';
 import { cn } from '@/lib/utils';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type InventorySupplyStockBoxProps = {
   item: SupplyInventoryItem;
@@ -42,7 +41,7 @@ export function InventorySupplyStockBox({
               stockRow.value < 0 && 'text-destructive',
             )}
           >
-            {quantityFormatter.format(stockRow.value)} {item.unit.name}
+            {decimalFormatter.format(stockRow.value)} {item.unit.name}
           </dd>
         </div>
       ))}

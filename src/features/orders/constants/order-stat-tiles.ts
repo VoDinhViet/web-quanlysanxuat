@@ -8,14 +8,8 @@ import {
   WalletMoney,
 } from '@solar-icons/react';
 import type { ComponentType } from 'react';
-
-import { vndFormatter } from '@/lib/currency';
+import { decimalFormatter } from '@/lib/currency';
 import type { OrderStats } from '@/lib/types/order.type';
-
-// Plain order counts (not money) — totalOrders/inProgress/expired/completed below all read
-// through this, so it stays separate from the shared `vndFormatter` used for the two actual
-// money tiles (totalValue/completedValue).
-const countFormatter = new Intl.NumberFormat('vi-VN');
 
 // Backend values are already ×100 (e.g. 36.5 means "36.5%") — plain number format + "%",
 // not Intl's `style: "percent"` (which expects a 0–1 fraction and would show 3650%).
@@ -109,7 +103,7 @@ const orderStatTileDefs: OrderStatTileDef[] = [
     valueSizeClassName: 'text-xl',
     unit: 'đơn',
     positiveDirection: 'up',
-    selectValue: (stats) => countFormatter.format(stats.totalOrders),
+    selectValue: (stats) => decimalFormatter.format(stats.totalOrders),
     selectTrend: (stats) =>
       formatSignedTrend(
         stats.totalOrdersTrendPercent,
@@ -124,7 +118,7 @@ const orderStatTileDefs: OrderStatTileDef[] = [
     valueSizeClassName: 'text-lg',
     unit: 'VND',
     positiveDirection: 'up',
-    selectValue: (stats) => vndFormatter.format(stats.totalValue),
+    selectValue: (stats) => decimalFormatter.format(stats.totalValue),
     selectTrend: (stats) =>
       formatSignedTrend(
         stats.totalValueTrendPercent,
@@ -139,7 +133,7 @@ const orderStatTileDefs: OrderStatTileDef[] = [
     valueSizeClassName: 'text-lg',
     unit: 'VND',
     positiveDirection: null,
-    selectValue: (stats) => vndFormatter.format(stats.completedValue),
+    selectValue: (stats) => decimalFormatter.format(stats.completedValue),
     selectTrend: (stats) =>
       formatShareOfTotal(
         stats.completedValuePercentOfTotal,
@@ -153,7 +147,7 @@ const orderStatTileDefs: OrderStatTileDef[] = [
     valueSizeClassName: 'text-xl',
     unit: 'đơn',
     positiveDirection: null,
-    selectValue: (stats) => countFormatter.format(stats.inProgress),
+    selectValue: (stats) => decimalFormatter.format(stats.inProgress),
     selectTrend: (stats) =>
       formatShareOfTotal(stats.inProgressPercentOfTotal, 'so với tổng số đơn'),
   },
@@ -166,7 +160,7 @@ const orderStatTileDefs: OrderStatTileDef[] = [
     // A drop in overdue orders is good news — tone follows meaning, not the
     // raw arrow direction.
     positiveDirection: 'down',
-    selectValue: (stats) => countFormatter.format(stats.expired),
+    selectValue: (stats) => decimalFormatter.format(stats.expired),
     selectTrend: (stats) =>
       formatSignedTrend(stats.expiredTrendCount, 'tuần trước', String),
   },
@@ -177,7 +171,7 @@ const orderStatTileDefs: OrderStatTileDef[] = [
     valueSizeClassName: 'text-xl',
     unit: 'đơn',
     positiveDirection: null,
-    selectValue: (stats) => countFormatter.format(stats.completed),
+    selectValue: (stats) => decimalFormatter.format(stats.completed),
     selectTrend: (stats) =>
       formatShareOfTotal(stats.completedPercentOfTotal, 'so với tổng số đơn'),
   },

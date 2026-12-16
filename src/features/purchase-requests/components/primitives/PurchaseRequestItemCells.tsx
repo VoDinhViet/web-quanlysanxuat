@@ -24,10 +24,9 @@ import { updatePurchaseRequestItem } from '@/features/purchase-requests/api/serv
 import { updatePurchaseRequestItemPurchasable } from '@/features/purchase-requests/api/server-functions/update-purchase-request-item-purchasable.api';
 import { DeletePurchaseRequestItemDialog } from '@/features/purchase-requests/components/composites/DeletePurchaseRequestItemDialog';
 import { PurchaseRequestItemNoteDialog } from '@/features/purchase-requests/components/composites/PurchaseRequestItemNoteDialog';
+import { decimalFormatter } from '@/lib/currency';
 import { PurchaseRequestStatus } from '@/lib/types/purchase-request.type';
 import { cn } from '@/lib/utils';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type PurchaseRequestItemQuantityCellProps = {
   purchaseRequestItemId: string;
@@ -75,7 +74,7 @@ export function PurchaseRequestItemQuantityCell({
   if (!editable) {
     return (
       <span className="block text-right tabular-nums">
-        {quantityFormatter.format(quantity)}
+        {decimalFormatter.format(quantity)}
       </span>
     );
   }
@@ -87,6 +86,7 @@ export function PurchaseRequestItemQuantityCell({
       value={value}
       thousandSeparator="."
       decimalSeparator=","
+      decimalScale={4}
       allowNegative={false}
       disabled={isPending}
       onValueChange={(values) => setValue(values.floatValue ?? 0)}

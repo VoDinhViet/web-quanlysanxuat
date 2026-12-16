@@ -11,9 +11,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { decimalFormatter } from '@/lib/currency';
 import type { NcrCostKind } from '@/lib/types/ncr.type';
 import { ncrCostKindLabels } from '@/lib/types/ncr.type';
-import { buildOptionsFromLabels } from '@/lib/utils';
+import { buildOptionsFromLabels, roundDecimal } from '@/lib/utils';
 
 // Editable cost line (the `id`/`amount` of a saved line are server-owned; `key` is only a React
 // key for rows the user adds before saving).
@@ -43,7 +44,6 @@ type CostCellProps = {
 export const costLineGridClass =
   'sm:grid-cols-[9.5rem_minmax(0,1fr)_5.5rem_8.5rem_8.5rem_2.25rem]';
 
-const currencyFormatter = new Intl.NumberFormat('vi-VN');
 const kindOptions = buildOptionsFromLabels(ncrCostKindLabels);
 
 // Below `sm` the column header is hidden, so each cell carries its own visible label.
@@ -106,6 +106,7 @@ export function NcrCostLineRow({
           value={draft.quantity === 0 ? '' : draft.quantity}
           thousandSeparator="."
           decimalSeparator=","
+          decimalScale={4}
           allowNegative={false}
           disabled={isLocked}
           onValueChange={(values) =>
@@ -122,6 +123,7 @@ export function NcrCostLineRow({
           value={draft.unitPrice === 0 ? '' : draft.unitPrice}
           thousandSeparator="."
           decimalSeparator=","
+          decimalScale={2}
           allowNegative={false}
           disabled={isLocked}
           onValueChange={(values) =>
@@ -131,7 +133,9 @@ export function NcrCostLineRow({
       </CostCell>
       <CostCell label="Thành tiền (đ)" className="col-span-2 sm:col-span-1">
         <p className="text-right text-sm font-medium text-foreground tabular-nums sm:px-1">
-          {currencyFormatter.format(draft.quantity * draft.unitPrice)}
+          {decimalFormatter.format(
+            roundDecimal(draft.quantity * draft.unitPrice, 2),
+          )}
         </p>
       </CostCell>
       <Button

@@ -12,12 +12,11 @@ import {
 } from '@/components/ui/tooltip';
 import { UnfulfilledItemImageCell } from '@/features/outbound-orders/components/primitives/UnfulfilledOrderItemCells';
 import type { UpdateOutboundOrderItemValue } from '@/features/outbound-orders/schemas/update-outbound-order.schema';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { FileResource } from '@/lib/types/file.type';
 import type { ItemRef } from '@/lib/types/item.type';
 import type { UnitRef } from '@/lib/types/unit.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // Dữ liệu hiển thị (order/job/item/unit + 4 cột tồn kho) cho một dòng đang sửa — không có trong
 // form state (schema chỉ giữ 5 field wire, xem update-outbound-order.schema.ts). Nguồn: dòng có
@@ -153,9 +152,7 @@ export function buildOutboundOrderEditItemColumns({
       },
       cell: ({ row }) => {
         const display = displayByOrderItemId.get(row.original.orderItemId);
-        return display
-          ? quantityFormatter.format(display.orderedQuantity)
-          : '—';
+        return display ? decimalFormatter.format(display.orderedQuantity) : '—';
       },
     }),
     editItemColumnHelper.display({
@@ -167,7 +164,7 @@ export function buildOutboundOrderEditItemColumns({
       },
       cell: ({ row }) => {
         const display = displayByOrderItemId.get(row.original.orderItemId);
-        return display ? quantityFormatter.format(display.issuedQuantity) : '—';
+        return display ? decimalFormatter.format(display.issuedQuantity) : '—';
       },
     }),
     editItemColumnHelper.display({
@@ -184,7 +181,7 @@ export function buildOutboundOrderEditItemColumns({
           0,
           display.orderedQuantity - display.issuedQuantity,
         );
-        return quantityFormatter.format(remaining);
+        return decimalFormatter.format(remaining);
       },
     }),
     editItemColumnHelper.display({
@@ -199,10 +196,10 @@ export function buildOutboundOrderEditItemColumns({
         if (!display) return '—';
         return (
           <div className="flex flex-col items-end gap-0.5">
-            <span>{quantityFormatter.format(display.onHandQuantity)}</span>
+            <span>{decimalFormatter.format(display.onHandQuantity)}</span>
             {display.heldQuantity > 0 ? (
               <span className="text-xs text-muted-foreground">
-                (Giữ: {quantityFormatter.format(display.heldQuantity)})
+                (Giữ: {decimalFormatter.format(display.heldQuantity)})
               </span>
             ) : null}
           </div>
@@ -217,9 +214,7 @@ export function buildOutboundOrderEditItemColumns({
         const display = displayByOrderItemId.get(row.original.orderItemId);
         return (
           <span className="font-medium text-emerald-600 tabular-nums dark:text-emerald-400">
-            {display
-              ? quantityFormatter.format(display.availableQuantity)
-              : '—'}
+            {display ? decimalFormatter.format(display.availableQuantity) : '—'}
           </span>
         );
       },
@@ -253,7 +248,7 @@ export function buildOutboundOrderEditItemColumns({
             />
             {exceedsRemaining && (
               <p className="mt-1 text-right text-xs text-destructive">
-                Vượt SL còn lại ({quantityFormatter.format(remaining)})
+                Vượt SL còn lại ({decimalFormatter.format(remaining)})
               </p>
             )}
           </div>

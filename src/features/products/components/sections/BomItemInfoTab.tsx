@@ -96,6 +96,7 @@ export const BomItemInfoTab = withForm({
                 {(field) => (
                   <field.NumberField
                     label="Số lượng"
+                    decimalScale={6}
                     required
                     disabled={disabled}
                   />

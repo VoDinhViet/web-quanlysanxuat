@@ -1,6 +1,5 @@
 import { flexRender, useTable } from '@tanstack/react-table';
 import { ClipboardList } from 'lucide-react';
-
 import { Pagination } from '@/components/shared/composites/Pagination';
 import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
@@ -12,10 +11,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import {
-  buildHeldRequisitionsColumns,
-  heldQuantityFormatter,
-} from '@/features/inventory-supplies/components/composites/HeldRequisitionsTableColumns';
+import { buildHeldRequisitionsColumns } from '@/features/inventory-supplies/components/composites/HeldRequisitionsTableColumns';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import type { HeldRequisitionsResult } from '@/lib/types/held-requisition.type';
 import type { UnitRef } from '@/lib/types/unit.type';
@@ -123,7 +120,7 @@ export function HeldRequisitionsTable({
                   Tổng cộng
                 </TableCell>
                 <TableCell className="text-right font-semibold text-primary tabular-nums">
-                  {heldQuantityFormatter.format(totalQuantity)} {unit.name}
+                  {decimalFormatter.format(totalQuantity)} {unit.name}
                 </TableCell>
                 <TableCell colSpan={2} />
               </TableRow>

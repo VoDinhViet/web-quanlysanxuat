@@ -75,7 +75,7 @@ export function CreatePurchaseRequestItemsDetailsTable({
               <TableCell>
                 <NumericCellInput
                   value={quantity}
-                  min={0.001}
+                  min={0.0001}
                   disabled={disabled}
                   onValueChange={(value) => onQuantityChange(supply.id, value)}
                 />

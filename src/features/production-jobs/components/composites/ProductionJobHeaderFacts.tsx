@@ -4,6 +4,7 @@ import { format, parseISO } from 'date-fns';
 import type { ReactNode } from 'react';
 
 import { itemQueryOptions } from '@/features/products/api';
+import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import { formatNcrJobMarker } from '@/lib/types/ncr.type';
 import type { ProductionJobDetail } from '@/lib/types/production-job.type';
@@ -44,7 +45,11 @@ export function ProductionJobHeaderFacts({
       />
       <InfoField
         label="SL sản xuất"
-        value={unit ? `${job.quantity} ${unit}` : job.quantity}
+        value={
+          unit
+            ? `${decimalFormatter.format(job.quantity)} ${unit}`
+            : decimalFormatter.format(job.quantity)
+        }
       />
       <InfoField
         label="PO khách hàng"

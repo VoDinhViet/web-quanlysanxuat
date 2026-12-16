@@ -31,6 +31,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import { OperationType } from '@/lib/types/operation.type';
 import type { OutsourceableOperation } from '@/lib/types/outsourcing-order.type';
@@ -42,8 +43,6 @@ import type {
 import { cn } from '@/lib/utils';
 
 const columnCount = 9;
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
-
 export type OperationProgressStatus =
   | 'NOT_STARTED'
   | 'IN_PROGRESS'
@@ -158,11 +157,11 @@ function OperationCompletedQuantityCell({
   return (
     <div className="flex items-center justify-center gap-3 text-center tabular-nums">
       <span className="text-foreground">
-        Đạt: {quantityFormatter.format(operation.completedQuantity)}
+        Đạt: {decimalFormatter.format(operation.completedQuantity)}
       </span>
       {operation.rejectedQuantity > 0 && (
         <span className="text-destructive">
-          NG: {quantityFormatter.format(operation.rejectedQuantity)}
+          NG: {decimalFormatter.format(operation.rejectedQuantity)}
         </span>
       )}
     </div>
@@ -187,8 +186,8 @@ function OperationSentQuantityCell({
 
   return (
     <span className="tabular-nums">
-      {quantityFormatter.format(outsourceable.sentQuantity)}/
-      {quantityFormatter.format(operation.plannedQuantity)}
+      {decimalFormatter.format(outsourceable.sentQuantity)}/
+      {decimalFormatter.format(operation.plannedQuantity)}
     </span>
   );
 }
@@ -369,7 +368,7 @@ function OperationRow({
         <OperationTypeBadge type={operation.type} />
       </TableCell>
       <TableCell className="text-center text-foreground tabular-nums">
-        {quantityFormatter.format(operation.plannedQuantity)}
+        {decimalFormatter.format(operation.plannedQuantity)}
       </TableCell>
       <TableCell>
         <OperationCompletedQuantityCell operation={operation} />

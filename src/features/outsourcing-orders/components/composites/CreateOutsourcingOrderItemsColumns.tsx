@@ -11,9 +11,8 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import type { CreateOutsourcingOrderItemValue } from '@/features/outsourcing-orders/schemas/create-outsourcing-order.schema';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const createOutsourcingOrderItemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -101,7 +100,7 @@ export function buildCreateOutsourcingOrderItemColumns({
         headerClassName: 'w-24 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     createOutsourcingOrderItemColumnHelper.accessor('sentQuantity', {
       header: 'Đã gửi',
@@ -109,7 +108,7 @@ export function buildCreateOutsourcingOrderItemColumns({
         headerClassName: 'w-20 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     createOutsourcingOrderItemColumnHelper.accessor('remainingQuantity', {
       header: 'Còn được phép',
@@ -117,7 +116,7 @@ export function buildCreateOutsourcingOrderItemColumns({
         headerClassName: 'w-24 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     createOutsourcingOrderItemColumnHelper.display({
       id: 'quantity',
@@ -144,7 +143,7 @@ export function buildCreateOutsourcingOrderItemColumns({
             {exceedsRemaining && (
               <p className="mt-1 text-right text-xs text-destructive">
                 Vượt còn được phép (
-                {quantityFormatter.format(item.remainingQuantity)})
+                {decimalFormatter.format(item.remainingQuantity)})
               </p>
             )}
           </div>

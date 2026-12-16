@@ -2,7 +2,7 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { format, parseISO } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
-import { vndFormatter } from '@/lib/currency';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import { vnZone } from '@/lib/time';
 import type { PurchaseOrder } from '@/lib/types/purchase-order.type';
@@ -162,7 +162,7 @@ export function buildCreateInventoryReceiptPurchasePickerColumns({
         headerClassName: 'min-w-28 text-right',
         cellClassName: 'text-right font-medium text-foreground tabular-nums',
       },
-      cell: ({ getValue }) => vndFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     purchaseOrderPickerColumnHelper.accessor('progress', {
       header: 'Trạng thái',

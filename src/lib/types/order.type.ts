@@ -100,22 +100,9 @@ export const overdueDescription = 'Đơn hàng đã quá ngày giao';
 export const Currency = {
   VND: 'VND',
   USD: 'USD',
-  EUR: 'EUR',
-  JPY: 'JPY',
-  CNY: 'CNY',
-  KRW: 'KRW',
 } as const;
 
 export type Currency = (typeof Currency)[keyof typeof Currency];
-
-export const currencyLabels: Record<Currency, string> = {
-  [Currency.VND]: 'VND',
-  [Currency.USD]: 'USD',
-  [Currency.EUR]: 'EUR',
-  [Currency.JPY]: 'JPY',
-  [Currency.CNY]: 'CNY',
-  [Currency.KRW]: 'KRW',
-};
 
 // "Chiết khấu đơn" applies to either the whole order (PERCENT of subtotal, or a flat
 // AMOUNT) — see OrdersService.recalculateTotals.

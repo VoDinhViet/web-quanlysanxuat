@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/tooltip';
 import { QuotationAllocationsDialog } from '@/features/purchase-quotations/components/composites/QuotationAllocationsDialog';
 import type { PickedQuotationItemValue } from '@/features/purchase-quotations/schemas/create-purchase-quotation.schema';
+import { decimalFormatter } from '@/lib/currency';
 import { cn } from '@/lib/utils';
 
 type QuotationItemQuantityControlProps = {
@@ -71,7 +72,7 @@ export function QuotationItemQuantityControl({
                     )}
                   >
                     {isOver && <DangerTriangle className="size-3 shrink-0" />}
-                    {total}
+                    {decimalFormatter.format(total)}
                   </span>
                 </Button>
               }
@@ -80,7 +81,7 @@ export function QuotationItemQuantityControl({
         />
         <TooltipContent>
           {isOver
-            ? `Gộp từ ${item.allocations.length} dòng ĐXMH — SL vượt đề xuất (+${total - requestedTotal}). Bấm để chỉnh SL`
+            ? `Gộp từ ${item.allocations.length} dòng ĐXMH — SL vượt đề xuất (+${decimalFormatter.format(total - requestedTotal)}). Bấm để chỉnh SL`
             : `Gộp từ ${item.allocations.length} dòng ĐXMH — Bấm để chỉnh SL`}
         </TooltipContent>
       </Tooltip>
@@ -118,7 +119,7 @@ export function QuotationItemQuantityControl({
             }
           />
           <TooltipContent>
-            {`SL báo giá lớn hơn SL đề xuất (${allocation.quantity}/${allocation.requestedQuantity}, vượt +${(allocation.quantity ?? 0) - allocation.requestedQuantity})`}
+            {`SL báo giá lớn hơn SL đề xuất (${decimalFormatter.format(allocation.quantity ?? 0)}/${decimalFormatter.format(allocation.requestedQuantity)}, vượt +${decimalFormatter.format((allocation.quantity ?? 0) - allocation.requestedQuantity)})`}
           </TooltipContent>
         </Tooltip>
       )}

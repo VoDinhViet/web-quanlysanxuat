@@ -52,7 +52,7 @@ export const doThing = createServerFn({ method: "POST" })
   - display `format(parseISO(value, { in: vnZone }), "dd/MM/yyyy")`; date-picker value `"yyyy-MM-dd"`; now `format(new Date(), pattern, { in: vnZone })`; day math with `differenceInCalendarDays`/`startOfDay` on a `TZDate`.
   - `format` throws on an invalid date, so guard a possibly empty value with `isValid(parseISO(value))`.
   - A date-only `yyyy-MM-dd` sent to the API as an instant is `new Date(value).toISOString()` (00:00 UTC, matching the backend `date` columns), not parsed in `vnZone`.
-  - Numbers and percentages use `Intl.NumberFormat("vi-VN", ...)` at the call site (see `src/features/suppliers/components/sections/SupplierStatCards.tsx`).
+- Numbers use the shared formatters in `src/lib/currency.ts`: `decimalFormatter` (up to 4 decimals) or `factorFormatter` (up to 6: BOM norms, unit factors, exchange rates). Client-side calculations round with `roundDecimal` (`src/lib/utils.ts`), money with `moneyDecimals(currency)`, as the backend does. Only a format with its own options (percent, KB) declares a local `Intl.NumberFormat("vi-VN", ...)` (see `src/features/suppliers/components/sections/SupplierStatCards.tsx`).
 
 ## Loaders let errors bubble
 

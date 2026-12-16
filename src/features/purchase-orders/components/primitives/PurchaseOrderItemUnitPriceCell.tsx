@@ -7,8 +7,7 @@ import { toast } from 'sonner';
 
 import { Input } from '@/components/ui/input';
 import { updatePurchaseOrderItem } from '@/features/purchase-orders/api/server-functions/update-purchase-order-item.api';
-
-const priceFormatter = new Intl.NumberFormat('vi-VN');
+import { decimalFormatter } from '@/lib/currency';
 
 type PurchaseOrderItemUnitPriceCellProps = {
   purchaseOrderItemId: string;
@@ -53,7 +52,7 @@ export function PurchaseOrderItemUnitPriceCell({
   if (!editable) {
     return (
       <span className="block text-right tabular-nums">
-        {unitPrice === null ? '—' : priceFormatter.format(unitPrice)}
+        {unitPrice === null ? '—' : decimalFormatter.format(unitPrice)}
       </span>
     );
   }
@@ -65,6 +64,7 @@ export function PurchaseOrderItemUnitPriceCell({
       value={value ?? ''}
       thousandSeparator="."
       decimalSeparator=","
+      decimalScale={2}
       allowNegative={false}
       placeholder="Nhập đơn giá"
       disabled={isPending}

@@ -16,17 +16,13 @@ export function getErrorMessage(
   return error instanceof Error ? error.message : fallback;
 }
 
-// Rounds to 2 decimal places — matches the backend's own round(..., 2) for an order's
-// subtotal/discount/VAT/total and currency conversion (see OrdersService.recalculateTotals), so
-// client-side previews never drift from what the server stores.
-export function roundMoney(value: number): number {
-  return Math.round(value * 100) / 100;
-}
-
-// 4-decimal counterpart of `roundMoney` for an order line's total — OrdersService.recalculateTotals
-// rounds `line_total` to 4 decimals.
-export function roundLineAmount(value: number): number {
-  return Math.round(value * 10000) / 10000;
+// Same rounding as the backend (4 decimals by default, `moneyDecimals` for money), so client-side
+// previews and comparisons never drift from what the server stores.
+export function roundDecimal(value: number, decimals = 4): number {
+  const factor = 10 ** decimals;
+  // 15 significant digits drop the float noise first, so 1.005 rounds up like Postgres `numeric`.
+  const scaled = Number((Math.abs(value) * factor).toPrecision(15));
+  return (Math.sign(value) * Math.round(scaled)) / factor;
 }
 
 export interface SelectOptionItem {

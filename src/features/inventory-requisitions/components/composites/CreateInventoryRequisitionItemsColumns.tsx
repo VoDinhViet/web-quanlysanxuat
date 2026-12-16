@@ -13,9 +13,8 @@ import {
 import { ColumnHeaderWithHint } from '@/features/inventory-requisitions/components/composites/CreateInventoryRequisitionPickerColumns';
 import type { InventoryRequisitionItemFormValue } from '@/features/inventory-requisitions/schemas/create-inventory-requisition.schema';
 import { resolveDefaultRequisitionQuantity } from '@/features/inventory-requisitions/schemas/create-inventory-requisition.schema';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const createInventoryRequisitionItemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -114,7 +113,7 @@ export function buildCreateInventoryRequisitionItemColumns({
               });
             }}
           >
-            {quantityFormatter.format(issuable)}
+            {decimalFormatter.format(issuable)}
           </button>
         );
       },
@@ -134,7 +133,7 @@ export function buildCreateInventoryRequisitionItemColumns({
       cell: ({ row }) => {
         const { bomQuantity, issuedQuantity } = row.original.line;
         if (bomQuantity === null) return '—';
-        return quantityFormatter.format(
+        return decimalFormatter.format(
           Math.max(0, bomQuantity - (issuedQuantity ?? 0)),
         );
       },
@@ -166,13 +165,13 @@ export function buildCreateInventoryRequisitionItemColumns({
             />
             {exceedsIssuable && (
               <p className="mt-1 text-right text-xs text-destructive">
-                Vượt SL có thể lãnh (
-                {quantityFormatter.format(issuableQuantity)})
+                Vượt SL có thể lãnh ({decimalFormatter.format(issuableQuantity)}
+                )
               </p>
             )}
             {!exceedsIssuable && exceedsBom && (
               <p className="mt-1 text-right text-xs text-destructive">
-                Vượt SL BOM còn lại ({quantityFormatter.format(bomRemaining)})
+                Vượt SL BOM còn lại ({decimalFormatter.format(bomRemaining)})
               </p>
             )}
           </div>

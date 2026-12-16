@@ -14,9 +14,8 @@ import {
 import { buildCreateInventoryReceiptReturnItemColumns } from '@/features/inventory-receipts/components/composites/CreateInventoryReceiptReturnItemsColumns';
 import { createFinishedGoodsReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema';
 import { withForm } from '@/hooks/use-app-form';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // Phần ③ — nhập số lượng nhập + ghi chú cho các thành phẩm đã chọn ở phần ②
 // (CreateFinishedGoodsReceiptPickerSection.tsx), cùng khuôn CreateInventoryReceiptReturnItemsSection.tsx.
@@ -121,7 +120,7 @@ export const CreateFinishedGoodsReceiptItemsSection = withForm({
           <span>
             Tổng số lượng:{' '}
             <span className="font-medium text-foreground tabular-nums">
-              {quantityFormatter.format(totalQuantity)}
+              {decimalFormatter.format(totalQuantity)}
             </span>
           </span>
         </div>

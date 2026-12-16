@@ -7,8 +7,7 @@ import { toast } from 'sonner';
 
 import { Input } from '@/components/ui/input';
 import { updatePurchaseOrderItem } from '@/features/purchase-orders/api/server-functions/update-purchase-order-item.api';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
+import { decimalFormatter } from '@/lib/currency';
 
 type PurchaseOrderItemQuantityCellProps = {
   purchaseOrderItemId: string;
@@ -49,7 +48,7 @@ export function PurchaseOrderItemQuantityCell({
   if (!editable) {
     return (
       <span className="block text-right tabular-nums">
-        {quantityFormatter.format(quantity)}
+        {decimalFormatter.format(quantity)}
       </span>
     );
   }
@@ -61,6 +60,7 @@ export function PurchaseOrderItemQuantityCell({
       value={value}
       thousandSeparator="."
       decimalSeparator=","
+      decimalScale={4}
       allowNegative={false}
       disabled={isPending}
       onValueChange={(values) => setValue(values.floatValue ?? 0)}

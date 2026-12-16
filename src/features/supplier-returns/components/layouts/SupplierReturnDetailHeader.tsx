@@ -5,14 +5,13 @@ import type { ReactNode } from 'react';
 import { LinkButton } from '@/components/ui/button';
 import { SupplierReturnDetailActions } from '@/features/supplier-returns/components/layouts/SupplierReturnDetailActions';
 import { SupplierReturnStatusBadge } from '@/features/supplier-returns/components/primitives/SupplierReturnBadges';
+import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import type { SupplierReturnDetail } from '@/lib/types/supplier-return.type';
 
 type SupplierReturnDetailHeaderProps = {
   supplierReturn: SupplierReturnDetail;
 };
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // Identity row + at-a-glance meta grid + header-level actions (SupplierReturnDetailActions) —
 // same shell as PurchaseOrderDetailHeader.tsx, which embeds PurchaseOrderDetailActions the same
@@ -60,7 +59,7 @@ export function SupplierReturnDetailHeader({
           />
           <MetaField
             label="SL trả"
-            value={`${quantityFormatter.format(supplierReturn.quantity)}${unitSuffix}`}
+            value={`${decimalFormatter.format(supplierReturn.quantity)}${unitSuffix}`}
           />
           <MetaField
             label="Ngày tạo phiếu"

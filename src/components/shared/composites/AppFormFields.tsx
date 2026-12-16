@@ -83,6 +83,9 @@ type NumberFieldProps = {
   // khấu %), nơi nhóm không có tác dụng và chỉ thêm nhiễu mắt. Mặc định bật cho các field
   // tiền (đơn giá, thành tiền, phí vận chuyển...).
   thousandSeparator?: boolean;
+  // Most decimals the user can type: 4 for quantities and percentages, fewer for money,
+  // 6 for BOM norms and exchange rates.
+  decimalScale?: number;
   // Dòng gợi ý dưới ô nhập (vd "≈ 1.234.000 VND" cho đơn giá ngoại tệ) — có slot này nên chỗ
   // cần một gợi ý sống theo giá trị đang gõ không phải dựng lại NumericFormat bằng tay.
   description?: ReactNode;
@@ -98,6 +101,7 @@ export function NumberField({
   disabled,
   className,
   thousandSeparator = true,
+  decimalScale = 4,
   description,
 }: NumberFieldProps) {
   const field = useFieldContext<number | undefined>();
@@ -123,6 +127,7 @@ export function NumberField({
         value={field.state.value ?? ''}
         thousandSeparator={thousandSeparator ? '.' : undefined}
         decimalSeparator=","
+        decimalScale={decimalScale}
         allowNegative={false}
         onBlur={field.handleBlur}
         onValueChange={(values) => field.handleChange(values.floatValue)}

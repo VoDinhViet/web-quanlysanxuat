@@ -13,11 +13,10 @@ import {
 import { CopySupplyDialog } from '@/features/supplies/components/composites/CopySupplyDialog';
 import { ToggleSupplyStatusDialog } from '@/features/supplies/components/composites/ToggleSupplyStatusDialog';
 import { SupplyStatusBadge } from '@/features/supplies/components/primitives/SupplyBadges';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import { ItemStatus } from '@/lib/types/item.type';
 import type { Supply } from '@/lib/types/supply.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const supplyColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -80,7 +79,7 @@ export const supplyColumns = supplyColumnHelper.columns([
       headerClassName: 'min-w-28 text-right',
       cellClassName: 'text-right tabular-nums',
     },
-    cell: ({ getValue }) => quantityFormatter.format(getValue()),
+    cell: ({ getValue }) => decimalFormatter.format(getValue()),
   }),
   supplyColumnHelper.accessor((row) => row.customer?.name ?? '—', {
     id: 'customer',

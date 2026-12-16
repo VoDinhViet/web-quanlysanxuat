@@ -4,6 +4,7 @@ import { ItemImageCell } from '@/components/shared/primitives/ItemImageCell';
 
 import { Badge } from '@/components/ui/badge';
 import { RadioGroupItem } from '@/components/ui/radio-group';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import { vnZone } from '@/lib/time';
 import type { ProductionJob } from '@/lib/types/production-job.type';
@@ -12,8 +13,6 @@ import {
   productionJobStatusLabels,
 } from '@/lib/types/production-job.type';
 import { cn } from '@/lib/utils';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 function formatDueDate(dueDate: string | null): string {
   return dueDate === null
@@ -120,7 +119,7 @@ export function buildCreateInventoryRequisitionJobPickerColumns({
         headerClassName: 'w-24 text-center',
         cellClassName: 'text-center tabular-nums text-xs text-foreground/80',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     jobPickerColumnHelper.accessor('status', {
       header: 'Trạng thái',

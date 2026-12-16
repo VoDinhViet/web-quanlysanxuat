@@ -9,6 +9,7 @@ import { PurchaseRequestNoteField } from '@/features/purchase-requests/component
 import { PurchaseRequestDetailActions } from '@/features/purchase-requests/components/layouts/PurchaseRequestDetailActions';
 import { PurchaseRequestStatusBadge } from '@/features/purchase-requests/components/primitives/PurchaseRequestBadges';
 import { usePurchaseRequestNote } from '@/features/purchase-requests/hooks/use-purchase-request-note';
+import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import type { PurchaseRequestDetail } from '@/lib/types/purchase-request.type';
 import { PurchaseRequestStatus } from '@/lib/types/purchase-request.type';
@@ -124,9 +125,7 @@ export function PurchaseRequestDetailHeader({
     (sum, item) => sum + item.quantity,
     0,
   );
-  const formattedTotalQuantity = new Intl.NumberFormat('vi-VN').format(
-    totalQuantity,
-  );
+  const formattedTotalQuantity = decimalFormatter.format(totalQuantity);
 
   return (
     <div className="flex flex-col gap-5 px-4 py-4 sm:px-5 print:hidden">

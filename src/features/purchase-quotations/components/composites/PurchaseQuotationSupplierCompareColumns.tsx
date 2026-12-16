@@ -5,16 +5,16 @@ import { format, parseISO } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
 import { RadioGroupItem } from '@/components/ui/radio-group';
 import { QuotationSupplierAttachmentCell } from '@/features/purchase-quotations/components/primitives/QuotationSupplierAttachmentCell';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import { vnZone } from '@/lib/time';
 import type { PurchaseQuotationItemSupplierDetail } from '@/lib/types/purchase-quotation.type';
+import { roundDecimal } from '@/lib/utils';
 
 const purchaseQuotationSupplierColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   PurchaseQuotationItemSupplierDetail
 >();
-
-const priceFormatter = new Intl.NumberFormat('vi-VN');
 
 type BuildPurchaseQuotationSupplierCompareColumnsArgs = {
   selectable: boolean;
@@ -113,7 +113,7 @@ export function buildPurchaseQuotationSupplierCompareColumns({
                 <>
                   <span>Lịch sử mua: </span>
                   <span className="font-medium text-foreground">
-                    {priceFormatter.format(lastPurchase.unitPrice)} ₫
+                    {decimalFormatter.format(lastPurchase.unitPrice)} ₫
                   </span>
                   <span>
                     {' '}
@@ -159,7 +159,7 @@ export function buildPurchaseQuotationSupplierCompareColumns({
             <p className="text-xs font-semibold text-foreground tabular-nums">
               {unitPrice !== null ? (
                 <>
-                  <span>{priceFormatter.format(unitPrice)} ₫</span>
+                  <span>{decimalFormatter.format(unitPrice)} ₫</span>
                   <span className="ml-1 text-[11px] font-normal text-muted-foreground">
                     / {quoteUnit}
                   </span>
@@ -175,13 +175,16 @@ export function buildPurchaseQuotationSupplierCompareColumns({
                 <span className="inline-flex items-center gap-1 font-medium text-amber-600 dark:text-amber-400">
                   <span>Theo ĐVT NCC:</span>
                   <strong>
-                    {supplier.quotationQuantity?.toLocaleString('vi-VN')}{' '}
+                    {supplier.quotationQuantity != null &&
+                      decimalFormatter.format(supplier.quotationQuantity)}{' '}
                     {supplier.quotationUnit}
                   </strong>
                 </span>
               ) : (
                 <span className="text-muted-foreground">
-                  Theo ĐVT gốc: {itemQuantity?.toLocaleString('vi-VN')}{' '}
+                  Theo ĐVT gốc:{' '}
+                  {itemQuantity != null &&
+                    decimalFormatter.format(itemQuantity)}{' '}
                   {itemUnit}
                 </span>
               )}
@@ -211,33 +214,35 @@ export function buildPurchaseQuotationSupplierCompareColumns({
             itemUnit?.trim().toLowerCase();
 
         const effectiveQty = supplier.quotationQuantity ?? itemQuantity ?? 0;
-        const total = supplier.unitPrice * effectiveQty;
+        const total = roundDecimal(supplier.unitPrice * effectiveQty, 2);
         const quoteUnit = supplier.quotationUnit || itemUnit || '';
 
         return (
           <div className="space-y-0.5">
             {/* Tầng 1: Tổng tiền nổi bật */}
             <p className="text-xs font-bold text-primary tabular-nums">
-              {priceFormatter.format(total)} ₫
+              {decimalFormatter.format(total)} ₫
             </p>
 
             {/* Tầng 2: Diễn giải quy đổi chi tiết */}
             {isSupplierUnit ? (
               <div className="space-y-0.2 text-[10.5px] tabular-nums">
                 <p className="text-muted-foreground">
-                  = {priceFormatter.format(supplier.unitPrice)} ×{' '}
-                  {effectiveQty.toLocaleString('vi-VN')} {quoteUnit}
+                  = {decimalFormatter.format(supplier.unitPrice)} ×{' '}
+                  {decimalFormatter.format(effectiveQty)} {quoteUnit}
                 </p>
                 <p className="font-medium text-amber-600 dark:text-amber-400">
-                  (Quy đổi cho {itemQuantity?.toLocaleString('vi-VN')}{' '}
+                  (Quy đổi cho{' '}
+                  {itemQuantity != null &&
+                    decimalFormatter.format(itemQuantity)}{' '}
                   {itemUnit} gốc)
                 </p>
               </div>
             ) : (
               <div className="text-[10.5px] tabular-nums">
                 <p className="text-muted-foreground">
-                  = {priceFormatter.format(supplier.unitPrice)} ×{' '}
-                  {effectiveQty.toLocaleString('vi-VN')} {itemUnit}
+                  = {decimalFormatter.format(supplier.unitPrice)} ×{' '}
+                  {decimalFormatter.format(effectiveQty)} {itemUnit}
                 </p>
                 <p className="text-muted-foreground/75">(Dựa trên ĐVT gốc)</p>
               </div>

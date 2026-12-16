@@ -3,6 +3,7 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { ItemImageCell } from '@/components/shared/primitives/ItemImageCell';
 
 import type { CreateOutsourcingReceiptItemValue } from '@/features/outsourcing-receipts/schemas/create-outsourcing-receipt.schema';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 
 const confirmColumnHelper = createColumnHelper<
@@ -83,7 +84,11 @@ export const createOutsourcingReceiptConfirmColumns =
         headerClassName: 'w-28 text-right',
         cellClassName: 'text-right tabular-nums',
       },
-      cell: ({ getValue }) => getValue() ?? '—',
+      cell: ({ getValue }) => {
+        const value = getValue();
+
+        return value === undefined ? '—' : decimalFormatter.format(value);
+      },
     }),
     confirmColumnHelper.accessor('area', {
       header: 'Diện tích (m²)',
@@ -91,7 +96,11 @@ export const createOutsourcingReceiptConfirmColumns =
         headerClassName: 'w-28 text-right',
         cellClassName: 'text-right tabular-nums',
       },
-      cell: ({ getValue }) => getValue() ?? '—',
+      cell: ({ getValue }) => {
+        const value = getValue();
+
+        return value === undefined ? '—' : decimalFormatter.format(value);
+      },
     }),
     confirmColumnHelper.accessor('note', {
       header: 'Ghi chú',

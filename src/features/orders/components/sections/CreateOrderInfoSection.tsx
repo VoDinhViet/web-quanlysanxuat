@@ -26,11 +26,11 @@ import { resolveExchangeRatePlaceholder } from '@/features/orders/constants/reso
 import { useCustomerContactOptions } from '@/features/orders/hooks/use-customer-contact-options';
 import { createOrderFormDefaultValues } from '@/features/orders/schemas/create-order.schema';
 import { withForm } from '@/hooks/use-app-form';
-import { Currency, currencyLabels } from '@/lib/types/order.type';
+import { Currency } from '@/lib/types/order.type';
 import { paymentTermShortLabels } from '@/lib/types/payment-term.type';
 import { buildOptionsFromLabels, cn } from '@/lib/utils';
 
-const currencyOptions = buildOptionsFromLabels(currencyLabels);
+const currencyOptions = buildOptionsFromLabels(Currency);
 const paymentTermOptions = buildOptionsFromLabels(paymentTermShortLabels);
 
 type OrderFormSectionProps = {
@@ -420,6 +420,7 @@ export const CreateOrderInfoSection = withForm({
                     })`}
                     required
                     placeholder={exchangeRatePlaceholder}
+                    decimalScale={6}
                     disabled={disabled}
                   />
                 )}

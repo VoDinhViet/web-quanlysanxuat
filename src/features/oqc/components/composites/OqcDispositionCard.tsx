@@ -13,19 +13,13 @@ import {
   confirmOqcSchema,
 } from '@/features/oqc/schemas/confirm-oqc.schema';
 import { withForm } from '@/hooks/use-app-form';
+import { decimalFormatter } from '@/lib/currency';
 import {
   OqcDisposition,
   oqcDispositionDescriptions,
   oqcDispositionLabels,
 } from '@/lib/types/oqc.type';
-import { cn } from '@/lib/utils';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
-
-// numeric(18,3) on the backend — same rounding as confirm-oqc.schema.ts's `scale`.
-function roundToScale(value: number): number {
-  return Math.round(value * 1000) / 1000;
-}
+import { cn, roundDecimal } from '@/lib/utils';
 
 const sortOption: RadioCardOption<OqcDisposition> = {
   value: OqcDisposition.SORT,
@@ -80,7 +74,7 @@ function resolveSortSplit({ quantity, sortNgQty }: SortSplitProps) {
   if (sortNgQty === undefined || sortNgQty < 0 || sortNgQty > quantity) {
     return null;
   }
-  const okQty = roundToScale(quantity - sortNgQty);
+  const okQty = roundDecimal(quantity - sortNgQty);
   return { okQty, ngQty: sortNgQty };
 }
 
@@ -93,7 +87,7 @@ function SortSplitPreview(props: SortSplitProps) {
   if (!split) {
     return (
       <span className={cn(props.sortNgQty !== undefined && 'text-destructive')}>
-        SL NG phải từ 0 đến {quantityFormatter.format(quantity)} {unitName} (SL
+        SL NG phải từ 0 đến {decimalFormatter.format(quantity)} {unitName} (SL
         lô).
       </span>
     );
@@ -104,7 +98,7 @@ function SortSplitPreview(props: SortSplitProps) {
       <span className="inline-flex items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-1 text-success-ink">
         <span className="size-1.5 rounded-full bg-success" />
         <span className="font-semibold">
-          {quantityFormatter.format(split.okQty)}
+          {decimalFormatter.format(split.okQty)}
         </span>{' '}
         {unitName} OK nhập kho
       </span>
@@ -123,7 +117,7 @@ function SortSplitPreview(props: SortSplitProps) {
           )}
         />
         <span className="font-semibold">
-          {quantityFormatter.format(split.ngQty)}
+          {decimalFormatter.format(split.ngQty)}
         </span>{' '}
         {unitName} NG {split.ngQty > 0 ? 'sinh NCR nội bộ' : 'không sinh NCR'}
       </span>
@@ -194,7 +188,7 @@ export const OqcDispositionCard = withForm({
                           'sortOkQty',
                           value === undefined
                             ? undefined
-                            : roundToScale(quantity - value),
+                            : roundDecimal(quantity - value),
                         ),
                     }}
                   >

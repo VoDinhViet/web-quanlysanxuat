@@ -6,8 +6,12 @@ import {
 } from '@/features/orders/constants/order-totals';
 import { updateOrderFormDefaultValues } from '@/features/orders/schemas/update-order.schema';
 import { withForm } from '@/hooks/use-app-form';
-import { currencyFormatter, vndFormatter } from '@/lib/currency';
-import { Currency, orderDiscountTypeLabels } from '@/lib/types/order.type';
+import { decimalFormatter, moneyDecimals } from '@/lib/currency';
+import {
+  Currency,
+  OrderDiscountType,
+  orderDiscountTypeLabels,
+} from '@/lib/types/order.type';
 import { buildOptionsFromLabels } from '@/lib/utils';
 
 const discountTypeOptions = buildOptionsFromLabels(orderDiscountTypeLabels);
@@ -20,6 +24,7 @@ export const UpdateOrderTotalsSummary = withForm({
   props: { disabled: false },
   render: function Render({ form, disabled }) {
     const currency = useField({ form, name: 'currency' }).state.value;
+    const discountType = useField({ form, name: 'discountType' }).state.value;
 
     return (
       <div className="space-y-3">
@@ -47,6 +52,11 @@ export const UpdateOrderTotalsSummary = withForm({
             {(field) => (
               <field.NumberField
                 label="Giá trị chiết khấu"
+                decimalScale={
+                  discountType === OrderDiscountType.AMOUNT
+                    ? moneyDecimals(currency)
+                    : 4
+                }
                 placeholder="0"
                 disabled={disabled}
               />
@@ -68,6 +78,7 @@ export const UpdateOrderTotalsSummary = withForm({
             {(field) => (
               <field.NumberField
                 label={`Phí vận chuyển (${currency})`}
+                decimalScale={moneyDecimals(currency)}
                 placeholder="0"
                 disabled={disabled}
               />
@@ -116,6 +127,7 @@ const OrderTotalsPreview = withForm({
             vatPercent ?? 0,
             shippingFee ?? 0,
             exchangeRate ?? 0,
+            currency,
           );
 
           return (
@@ -124,7 +136,7 @@ const OrderTotalsPreview = withForm({
                 <div className="flex items-center justify-between">
                   <dt className="text-muted-foreground">Tổng tiền hàng</dt>
                   <dd className="text-foreground tabular-nums">
-                    {currencyFormatter.format(totals.subtotal)}
+                    {decimalFormatter.format(totals.subtotal)}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between">
@@ -142,7 +154,7 @@ const OrderTotalsPreview = withForm({
                 <div className="flex items-center justify-between">
                   <dt className="text-muted-foreground">Phí vận chuyển</dt>
                   <dd className="text-foreground tabular-nums">
-                    {formatSignedAmount(shippingFee ?? 0, '+')}
+                    {formatSignedAmount(totals.shippingFee, '+')}
                   </dd>
                 </div>
               </dl>
@@ -153,7 +165,7 @@ const OrderTotalsPreview = withForm({
                 </span>
                 <span className="flex items-baseline gap-1.5">
                   <span className="text-2xl font-medium text-primary tabular-nums">
-                    {currencyFormatter.format(totals.total)}
+                    {decimalFormatter.format(totals.total)}
                   </span>
                   <span className="text-xs font-medium text-muted-foreground">
                     {currency}
@@ -163,7 +175,7 @@ const OrderTotalsPreview = withForm({
 
               {currency !== Currency.VND && (
                 <p className="mt-1 text-right text-xs text-muted-foreground tabular-nums">
-                  ≈ {vndFormatter.format(totals.totalVnd)} VND
+                  ≈ {decimalFormatter.format(totals.totalVnd)} VND
                 </p>
               )}
 

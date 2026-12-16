@@ -3,9 +3,8 @@ import { NumericFormat } from 'react-number-format';
 import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 import { Input } from '@/components/ui/input';
 import { useUpdateProductionJobIssue } from '@/features/production-jobs/api/use-update-production-job-issue';
+import { factorFormatter } from '@/lib/currency';
 import type { ProductionJobIssue } from '@/lib/types/production-job.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type ProductionJobIssueQuantityCellProps = {
   productionJobId: string;
@@ -24,7 +23,7 @@ export function ProductionJobIssueQuantityCell({
 }: ProductionJobIssueQuantityCellProps) {
   const readOnly = (
     <span className="font-medium text-foreground tabular-nums">
-      {quantityFormatter.format(issue.requiredQty)}
+      {factorFormatter.format(issue.requiredQty)}
     </span>
   );
 
@@ -75,6 +74,7 @@ function QuantityInput({ productionJobId, issue }: QuantityInputProps) {
       value={draft === null ? issue.requiredQty : (draft ?? '')}
       thousandSeparator="."
       decimalSeparator=","
+      decimalScale={6}
       allowNegative={false}
       disabled={isPending}
       onValueChange={(values, source) => {

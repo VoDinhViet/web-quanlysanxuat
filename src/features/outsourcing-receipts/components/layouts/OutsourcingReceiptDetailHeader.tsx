@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { LinkButton } from '@/components/ui/button';
 import { OutsourcingReceiptDetailActions } from '@/features/outsourcing-receipts/components/layouts/OutsourcingReceiptDetailActions';
 import { OutsourcingReceiptDocStatusBadge } from '@/features/outsourcing-receipts/components/primitives/OutsourcingReceiptBadges';
+import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import type {
   OutsourcingReceiptDetail,
@@ -15,8 +16,6 @@ type OutsourcingReceiptDetailHeaderProps = {
   receipt: OutsourcingReceiptDetail;
   items: OutsourcingReceiptItem[];
 };
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // Identity row + at-a-glance meta grid + header-level actions — same shell as
 // SupplierReturnDetailHeader.tsx. "Số dòng"/"Tổng SL nhận" thay cho "Vật tư nhận"/"SL nhận" cũ (1
@@ -55,7 +54,7 @@ export function OutsourcingReceiptDetailHeader({
           <MetaField label="Số dòng" value={String(items.length)} />
           <MetaField
             label="Tổng SL nhận"
-            value={quantityFormatter.format(totalQuantity)}
+            value={decimalFormatter.format(totalQuantity)}
           />
           <MetaField
             label="Ngày nhận"

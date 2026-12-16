@@ -5,6 +5,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { PurchaseQuotationItemAllocationDetail } from '@/lib/types/purchase-quotation.type';
 
@@ -63,7 +64,7 @@ export const purchaseQuotationAllocationsColumns =
               render={
                 <span className="inline-flex items-center justify-end gap-1 font-medium text-warning">
                   <DangerTriangle className="size-3 shrink-0" />
-                  {row.original.quantity}
+                  {decimalFormatter.format(row.original.quantity)}
                 </span>
               }
             />

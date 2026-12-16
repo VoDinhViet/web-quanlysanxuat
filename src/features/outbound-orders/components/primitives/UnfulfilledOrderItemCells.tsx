@@ -1,10 +1,9 @@
 import { Gallery } from '@solar-icons/react';
 
 import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { decimalFormatter } from '@/lib/currency';
 import type { FileResource } from '@/lib/types/file.type';
 import { cn } from '@/lib/utils';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type UnfulfilledItemImageCellProps = {
   image: FileResource | null;
@@ -38,7 +37,7 @@ export function AvailableQuantityCell({ value }: { value: number }) {
         value < 0 && 'text-destructive',
       )}
     >
-      {quantityFormatter.format(value)}
+      {decimalFormatter.format(value)}
     </span>
   );
 }

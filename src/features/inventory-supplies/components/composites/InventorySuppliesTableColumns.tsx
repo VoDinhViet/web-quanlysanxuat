@@ -11,11 +11,10 @@ import {
   SupplyImageCell,
   SupplyQuantityCell,
 } from '@/features/inventory-supplies/components/primitives/InventorySupplyTableCells';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { SupplyInventoryItem } from '@/lib/types/inventory-supply.type';
 import { resolveInventoryStatus } from '@/lib/types/inventory-supply.type';
-
-const stockFormatter = new Intl.NumberFormat('vi-VN');
 
 const inventoryColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -30,7 +29,7 @@ function HeldQuantityButton({
   item: SupplyInventoryItem;
   onViewHeld: (item: SupplyInventoryItem) => void;
 }) {
-  const label = `Đã giữ ${stockFormatter.format(item.reserved)}`;
+  const label = `Đã giữ ${decimalFormatter.format(item.reserved)}`;
 
   if (item.reserved <= 0) {
     return <span>{label}</span>;
@@ -163,7 +162,7 @@ export function buildInventorySupplyColumns(
             <SupplyQuantityCell value={item.available} variant="available" />
             <span className="text-xs whitespace-nowrap text-muted-foreground">
               <HeldQuantityButton item={item} onViewHeld={onViewHeld} /> · BOM{' '}
-              {stockFormatter.format(item.bomDemand)}
+              {decimalFormatter.format(item.bomDemand)}
             </span>
           </div>
         );
@@ -178,7 +177,7 @@ export function buildInventorySupplyColumns(
       },
       cell: ({ getValue }) => (
         <span className="text-xs text-muted-foreground tabular-nums">
-          {stockFormatter.format(getValue())}
+          {decimalFormatter.format(getValue())}
         </span>
       ),
     }),

@@ -31,6 +31,7 @@ import { productionJobPlanGroupOperationsQueryOptions } from '@/features/product
 import { OperationScheduleTable } from '@/features/production-jobs/components/composites/OperationScheduleTable';
 import type { OperationScheduleRow } from '@/features/production-jobs/hooks/use-operation-schedule';
 import { useOperationSchedule } from '@/features/production-jobs/hooks/use-operation-schedule';
+import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import type { ProductionJobDetail } from '@/lib/types/production-job.type';
 import { cn } from '@/lib/utils';
@@ -106,7 +107,8 @@ export function PlanProductionJobDialog({
             Lập kế hoạch sản xuất
           </DialogTitle>
           <p className="text-xs text-muted-foreground">
-            {job.code} · {job.item.name} (SL: {job.quantity})
+            {job.code} · {job.item.name} (SL:{' '}
+            {decimalFormatter.format(job.quantity)})
           </p>
         </DialogHeader>
 

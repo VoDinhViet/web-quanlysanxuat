@@ -13,17 +13,13 @@ import {
 } from '@/components/ui/table';
 import { outsourcingReceiptItemsColumns } from '@/features/outsourcing-receipts/components/composites/OutsourcingReceiptItemsColumns';
 import { OutsourcingReceiptDetailSectionCard } from '@/features/outsourcing-receipts/components/layouts/OutsourcingReceiptDetailSectionCard';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import type { OutsourcingReceiptItem } from '@/lib/types/outsourcing-receipt.type';
 
 type OutsourcingReceiptItemsCardProps = {
   items: OutsourcingReceiptItem[];
 };
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
-const decimalFormatter = new Intl.NumberFormat('vi-VN', {
-  maximumFractionDigits: 2,
-});
 
 // Bảng chi tiết từng dòng — cùng khuôn OutsourcingOrderItemsCard.tsx bên OS-OUT (một phiếu giờ
 // có thể nhiều dòng, mỗi dòng ứng với một dòng OS-OUT nguồn). `totalQuantity` tự tính từ `items`
@@ -49,7 +45,7 @@ export function OutsourcingReceiptItemsCard({
     <OutsourcingReceiptDetailSectionCard
       icon={ListChecks}
       title="Danh sách dòng đã nhận"
-      description={`${items.length} dòng · Tổng SL nhận ${quantityFormatter.format(totalQuantity)}`}
+      description={`${items.length} dòng · Tổng SL nhận ${decimalFormatter.format(totalQuantity)}`}
       contentClassName="p-0"
     >
       <div className="overflow-x-auto">
@@ -103,10 +99,10 @@ export function OutsourcingReceiptItemsCard({
                   Tổng
                 </TableCell>
                 <TableCell className="text-right font-medium tabular-nums">
-                  {quantityFormatter.format(totalQuantity)}
+                  {decimalFormatter.format(totalQuantity)}
                 </TableCell>
                 <TableCell className="text-right font-medium tabular-nums">
-                  {quantityFormatter.format(totalReturnedQuantity)}
+                  {decimalFormatter.format(totalReturnedQuantity)}
                 </TableCell>
                 <TableCell className="text-right font-medium tabular-nums">
                   {decimalFormatter.format(totalWeight)}

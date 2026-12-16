@@ -10,9 +10,8 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import type { PurchaseRequestItemFormValue } from '@/features/purchase-requests/schemas/purchase-request-item-form.schema';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const purchaseRequestQuantityColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -74,7 +73,7 @@ export function buildPurchaseRequestQuantityColumns({
         headerClassName: 'w-28 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     purchaseRequestQuantityColumnHelper.display({
       id: 'quantity',
@@ -105,8 +104,7 @@ export function buildPurchaseRequestQuantityColumns({
             />
             {isBelowMinStock && (
               <p className="mt-1 text-right text-xs text-warning">
-                Thấp hơn định mức tồn ({quantityFormatter.format(item.minStock)}
-                )
+                Thấp hơn định mức tồn ({decimalFormatter.format(item.minStock)})
               </p>
             )}
           </div>

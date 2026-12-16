@@ -7,11 +7,10 @@ import {
   NcrTypeBadge,
 } from '@/features/ncrs/components/primitives/NcrBadges';
 import { NcrActionsCell } from '@/features/ncrs/components/primitives/NcrTableCells';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import { vnZone } from '@/lib/time';
 import type { Ncr } from '@/lib/types/ncr.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const ncrColumnHelper = createColumnHelper<typeof appTableFeatures, Ncr>();
 
@@ -93,7 +92,7 @@ export const ncrColumns = ncrColumnHelper.columns([
     },
     cell: ({ getValue }) => (
       <span className="text-sm font-medium tabular-nums">
-        {quantityFormatter.format(getValue())}
+        {decimalFormatter.format(getValue())}
       </span>
     ),
   }),

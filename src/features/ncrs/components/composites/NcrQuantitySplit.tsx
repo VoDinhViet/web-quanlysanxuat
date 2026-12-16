@@ -1,6 +1,7 @@
 import { Badge } from '@/components/ui/badge';
 import { updateNcrFormDefaultValues } from '@/features/ncrs/schemas/update-ncr.schema';
 import { withForm } from '@/hooks/use-app-form';
+import { decimalFormatter } from '@/lib/currency';
 
 type NcrQuantitySplitProps = {
   disabled: boolean;
@@ -13,8 +14,6 @@ const defaultProps: NcrQuantitySplitProps = {
   isNgQtyLocked: false,
   unitName: undefined,
 };
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // NG quantity split into repair / remake, with the rest shown as "chỉ ghi nhận".
 export const NcrQuantitySplit = withForm({
@@ -74,20 +73,20 @@ export const NcrQuantitySplit = withForm({
 
             return (
               <div className="flex flex-wrap items-center gap-2 text-xs text-foreground/70">
-                <span>Phân bổ {quantityFormatter.format(ngQty)} hàng lỗi:</span>
+                <span>Phân bổ {decimalFormatter.format(ngQty)} hàng lỗi:</span>
                 <Badge variant="warning">
-                  Sửa chữa {quantityFormatter.format(reworkQty)}
+                  Sửa chữa {decimalFormatter.format(reworkQty)}
                 </Badge>
                 <Badge variant="info">
-                  Làm mới {quantityFormatter.format(remakeQty)}
+                  Làm mới {decimalFormatter.format(remakeQty)}
                 </Badge>
                 {recordOnlyQty < 0 ? (
                   <Badge variant="destructive">
-                    Vượt {quantityFormatter.format(-recordOnlyQty)}
+                    Vượt {decimalFormatter.format(-recordOnlyQty)}
                   </Badge>
                 ) : (
                   <Badge variant="neutral">
-                    Chỉ ghi nhận {quantityFormatter.format(recordOnlyQty)}
+                    Chỉ ghi nhận {decimalFormatter.format(recordOnlyQty)}
                   </Badge>
                 )}
               </div>

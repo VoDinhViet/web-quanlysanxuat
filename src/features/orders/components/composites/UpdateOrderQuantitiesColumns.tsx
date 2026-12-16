@@ -19,9 +19,13 @@ import {
 import { OrderItemProductCell } from '@/features/orders/components/primitives/OrderItemProductCell';
 import { estimateLineTotal } from '@/features/orders/constants/order-totals';
 import type { OrderItemFormValue } from '@/features/orders/schemas/order-item-form.schema';
-import { lineAmountFormatter } from '@/lib/currency';
+import { decimalFormatter, moneyDecimals } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
-import { OrderItemStatus, orderItemStatusLabels } from '@/lib/types/order.type';
+import {
+  type Currency,
+  OrderItemStatus,
+  orderItemStatusLabels,
+} from '@/lib/types/order.type';
 import { buildOptionsFromLabels, cn } from '@/lib/utils';
 
 const orderItemStatusOptions = buildOptionsFromLabels(orderItemStatusLabels);
@@ -34,7 +38,7 @@ const updateOrderQuantitiesColumnHelper = createColumnHelper<
 type BuildUpdateOrderQuantitiesColumnsArgs = {
   itemsField: AnyFieldApi;
   disabled: boolean;
-  currency: string;
+  currency: Currency;
 };
 
 // Own useReactTable columns cho bước ③ (UpdateOrderQuantitiesStep.tsx) — cùng khuôn
@@ -104,7 +108,7 @@ export function buildUpdateOrderQuantitiesColumns({
           <NumericCellInput
             value={item.unitPrice}
             min={0}
-            decimalScale={4}
+            decimalScale={moneyDecimals(currency)}
             placeholder="0"
             disabled={disabled}
             onValueChange={(value) =>
@@ -216,7 +220,7 @@ export function buildUpdateOrderQuantitiesColumns({
               isCancelled && 'text-muted-foreground line-through',
             )}
           >
-            {lineAmountFormatter.format(estimateLineTotal(row.original))}
+            {decimalFormatter.format(estimateLineTotal(row.original, currency))}
           </span>
         );
       },

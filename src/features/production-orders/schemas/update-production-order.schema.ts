@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 // Wire contract for PATCH /api/production-orders/:productionOrderId — also the client-side
 // onSubmit validator for the decision table. No integer refinement or upper bound: the backend
-// column is numeric(18,3) and its DTO only enforces >= 0 — a line can be produced over the
+// column is numeric(18,4) and its DTO only enforces >= 0 — a line can be produced over the
 // order quantity on purpose.
 export const updateProductionOrderItemSchema = z.object({
   orderItemId: z.uuid(),

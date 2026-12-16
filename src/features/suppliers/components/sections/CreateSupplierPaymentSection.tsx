@@ -91,6 +91,7 @@ export const CreateSupplierPaymentSection = withForm({
             {(field) => (
               <field.NumberField
                 label="Hạn mức công nợ (VND)"
+                decimalScale={2}
                 placeholder="0"
                 disabled={disabled}
               />

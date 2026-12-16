@@ -19,15 +19,11 @@ import type {
   PickedQuotationItemValue,
   QuotationItemSupplierValue,
 } from '@/features/purchase-quotations/schemas/create-purchase-quotation.schema';
+import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import type { PurchaseQuotationLastPurchase } from '@/lib/types/purchase-quotation.type';
 import { hasPendingUploads } from '@/lib/upload-file';
-import { cn } from '@/lib/utils';
-
-const priceFormatter = new Intl.NumberFormat('vi-VN', {
-  style: 'currency',
-  currency: 'VND',
-});
+import { cn, roundDecimal } from '@/lib/utils';
 
 type QuotationSupplierQuoteDialogProps = {
   open: boolean;
@@ -62,7 +58,9 @@ export function QuotationSupplierQuoteDialog({
   const quantity = supplier.quotationQuantity ?? baseQuantity;
   const hasPrice = supplier.unitPrice != null;
   const total =
-    supplier.unitPrice != null ? supplier.unitPrice * quantity : null;
+    supplier.unitPrice != null
+      ? roundDecimal(supplier.unitPrice * quantity, 2)
+      : null;
   const isIncompleteSpec =
     Boolean(supplier.quotationUnit?.trim()) !==
     (supplier.quotationQuantity != null);
@@ -106,13 +104,13 @@ export function QuotationSupplierQuoteDialog({
             <span className="font-medium text-foreground">{item.itemName}</span>
             <span>· Cần mua:</span>
             <strong className="text-foreground">
-              {baseQuantity.toLocaleString('vi-VN')} {item.unit}
+              {decimalFormatter.format(baseQuantity)} {item.unit}
             </strong>
             {lastPurchase && (
               <>
                 <span>· Giá gần nhất:</span>
                 <strong className="text-foreground">
-                  {priceFormatter.format(lastPurchase.unitPrice)}
+                  {decimalFormatter.format(lastPurchase.unitPrice)} ₫
                 </strong>
                 {lastPurchaseDate &&
                   isValid(lastPurchaseDate) &&
@@ -136,6 +134,7 @@ export function QuotationSupplierQuoteDialog({
             </Label>
             <NumericCellInput
               value={supplier.unitPrice}
+              decimalScale={2}
               placeholder="Nhập đơn giá..."
               min={0}
               disabled={disabled}
@@ -155,11 +154,11 @@ export function QuotationSupplierQuoteDialog({
             <div className="flex h-9 items-center justify-between rounded-md bg-muted/40 px-3 text-xs">
               <span className="truncate text-muted-foreground">
                 {supplier.unitPrice != null
-                  ? `= ${priceFormatter.format(supplier.unitPrice)} × ${quantity.toLocaleString('vi-VN')} ${supplier.quotationUnit || item.unit}`
+                  ? `= ${decimalFormatter.format(supplier.unitPrice)} ₫ × ${decimalFormatter.format(quantity)} ${supplier.quotationUnit || item.unit}`
                   : 'Chưa có giá'}
               </span>
               <span className="shrink-0 text-sm font-semibold text-primary tabular-nums">
-                {total != null ? priceFormatter.format(total) : '0 ₫'}
+                {total != null ? decimalFormatter.format(total) : '0'} ₫
               </span>
             </div>
           </div>
@@ -197,7 +196,7 @@ export function QuotationSupplierQuoteDialog({
             <div className="grid grid-cols-2 gap-2">
               <NumericCellInput
                 value={supplier.quotationQuantity}
-                placeholder={`SL (${baseQuantity})`}
+                placeholder={`SL (${decimalFormatter.format(baseQuantity)})`}
                 min={0}
                 disabled={disabled}
                 className={cn(

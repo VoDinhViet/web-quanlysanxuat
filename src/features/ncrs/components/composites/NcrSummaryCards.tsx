@@ -1,3 +1,4 @@
+import { decimalFormatter } from '@/lib/currency';
 import type { NcrDetail } from '@/lib/types/ncr.type';
 import { cn } from '@/lib/utils';
 
@@ -12,38 +13,36 @@ type SummaryStat = {
   valueClassName?: string;
 };
 
-const numberFormatter = new Intl.NumberFormat('vi-VN');
-
 function buildSummaryStats(ncr: NcrDetail): SummaryStat[] {
   const recordOnlyQty = Math.max(0, ncr.ngQty - ncr.reworkQty - ncr.remakeQty);
 
   return [
     {
       label: 'SL hàng lỗi',
-      value: numberFormatter.format(ncr.ngQty),
+      value: decimalFormatter.format(ncr.ngQty),
       caption: 'Tổng số lượng NG',
       valueClassName: 'text-destructive',
     },
     {
       label: 'Sửa chữa',
-      value: numberFormatter.format(ncr.reworkQty),
+      value: decimalFormatter.format(ncr.reworkQty),
       caption: 'Giữ hàng, sửa lại công đoạn đã chọn',
       valueClassName: 'text-warning-ink',
     },
     {
       label: 'Làm mới',
-      value: numberFormatter.format(ncr.remakeQty),
+      value: decimalFormatter.format(ncr.remakeQty),
       caption: 'Huỷ hàng lỗi, sản xuất lại đủ routing',
       valueClassName: 'text-info-ink',
     },
     {
       label: 'Chỉ ghi nhận',
-      value: numberFormatter.format(recordOnlyQty),
+      value: decimalFormatter.format(recordOnlyQty),
       caption: 'Không xử lý, lưu để theo dõi',
     },
     {
       label: 'Dự toán chi phí',
-      value: `${numberFormatter.format(ncr.totalCost)} đ`,
+      value: `${decimalFormatter.format(ncr.totalCost)} đ`,
       caption: `${ncr.costLines.length} dòng chi phí`,
       valueClassName: 'text-success-ink',
     },

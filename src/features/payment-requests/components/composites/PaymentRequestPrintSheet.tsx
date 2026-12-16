@@ -1,5 +1,5 @@
 import { format, parseISO } from 'date-fns';
-import { formatSignedAmount, vndFormatter } from '@/lib/currency';
+import { decimalFormatter, formatSignedAmount } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import type { PaymentRequestDetail } from '@/lib/types/payment-request.type';
 import { cn } from '@/lib/utils';
@@ -9,8 +9,6 @@ type PaymentRequestPrintSheetProps = {
   paymentRequest: PaymentRequestDetail;
   className?: string;
 };
-
-const numberFmt = new Intl.NumberFormat('vi-VN');
 
 const signatureBoxes = [
   'Người lập phiếu',
@@ -157,14 +155,14 @@ export function PaymentRequestPrintSheet({
                       {item.unit}
                     </td>
                     <td className="border border-black px-2 py-1 text-right">
-                      {numberFmt.format(item.orderedQty)}
+                      {decimalFormatter.format(item.orderedQty)}
                     </td>
                     {hasQuotation && (
                       <>
                         <td className="border border-black px-2 py-1 text-right font-medium">
                           {item.receivedQuotationQty !== null &&
                           item.receivedQuotationQty !== undefined
-                            ? numberFmt.format(item.receivedQuotationQty)
+                            ? decimalFormatter.format(item.receivedQuotationQty)
                             : '—'}
                         </td>
                         <td className="border border-black px-2 py-1 text-center">
@@ -173,10 +171,10 @@ export function PaymentRequestPrintSheet({
                       </>
                     )}
                     <td className="border border-black px-2 py-1 text-right">
-                      {numberFmt.format(item.unitPrice)} đ / {quoteUnit}
+                      {decimalFormatter.format(item.unitPrice)} đ / {quoteUnit}
                     </td>
                     <td className="border border-black px-2 py-1 text-right font-medium">
-                      {numberFmt.format(item.lineTotal)} đ
+                      {decimalFormatter.format(item.lineTotal)} đ
                     </td>
                   </tr>
                 );
@@ -194,7 +192,7 @@ export function PaymentRequestPrintSheet({
                       Tổng giá trị PO
                     </td>
                     <td className="border border-black px-2 py-1 text-right font-medium">
-                      {vndFormatter.format(
+                      {decimalFormatter.format(
                         paymentRequest.purchaseOrderTotalAmount,
                       )}{' '}
                       đ
@@ -213,7 +211,7 @@ export function PaymentRequestPrintSheet({
                       </td>
                       <td className="border border-black px-2 py-1 text-right">
                         −{' '}
-                        {vndFormatter.format(
+                        {decimalFormatter.format(
                           paymentRequest.advancePaymentAmount,
                         )}{' '}
                         đ
@@ -244,7 +242,8 @@ export function PaymentRequestPrintSheet({
                       Còn lại phải thanh toán
                     </td>
                     <td className="border border-black px-2 py-1 text-right font-medium">
-                      {vndFormatter.format(paymentRequest.requestedAmount)} đ
+                      {decimalFormatter.format(paymentRequest.requestedAmount)}{' '}
+                      đ
                     </td>
                   </tr>
                 </>
@@ -257,7 +256,7 @@ export function PaymentRequestPrintSheet({
                     Tổng cộng
                   </td>
                   <td className="border border-black px-2 py-1 text-right font-medium">
-                    {vndFormatter.format(paymentRequest.requestedAmount)} đ
+                    {decimalFormatter.format(paymentRequest.requestedAmount)} đ
                   </td>
                 </tr>
               )}

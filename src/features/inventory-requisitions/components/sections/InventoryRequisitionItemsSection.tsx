@@ -22,6 +22,7 @@ import {
 } from '@/components/ui/table';
 import { updateInventoryRequisition } from '@/features/inventory-requisitions/api/server-functions/update-inventory-requisition.api';
 import { useHasPermission } from '@/hooks/use-permissions';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import type {
   InventoryRequisitionDetail,
@@ -33,8 +34,6 @@ const col = createColumnHelper<
   typeof appTableFeatures,
   InventoryRequisitionItem
 >();
-const numberFmt = new Intl.NumberFormat('vi-VN');
-
 function buildItemColumns(
   detail: InventoryRequisitionDetail,
   editable: boolean,
@@ -94,7 +93,7 @@ function buildItemColumns(
       },
       cell: ({ getValue }) => {
         const value = getValue();
-        return value !== null ? numberFmt.format(value) : '—';
+        return value !== null ? decimalFormatter.format(value) : '—';
       },
     }),
 
@@ -106,7 +105,7 @@ function buildItemColumns(
       },
       cell: ({ getValue }) => {
         const value = getValue();
-        return value !== null ? numberFmt.format(value) : '—';
+        return value !== null ? decimalFormatter.format(value) : '—';
       },
     }),
 
@@ -116,7 +115,7 @@ function buildItemColumns(
         headerClassName: 'min-w-24 text-right',
         cellClassName: 'text-right tabular-nums',
       },
-      cell: ({ getValue }) => numberFmt.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
 
     col.accessor('reservedQuantity', {
@@ -125,7 +124,7 @@ function buildItemColumns(
         headerClassName: 'min-w-20 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => numberFmt.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
 
     col.accessor('issuableQuantity', {
@@ -153,7 +152,7 @@ function buildItemColumns(
         const value = getValue();
         return (
           <span className={value < 0 ? 'font-medium text-destructive' : ''}>
-            {numberFmt.format(value)}
+            {decimalFormatter.format(value)}
           </span>
         );
       },
@@ -286,7 +285,7 @@ export function InventoryRequisitionItemsSection({
               Tổng SL lãnh:
             </span>
             <span className="font-medium text-foreground tabular-nums">
-              {numberFmt.format(totalQuantity)}
+              {decimalFormatter.format(totalQuantity)}
             </span>
           </div>
         </div>
@@ -327,14 +326,14 @@ function IssuableQuantityCell({
         queryKey: ['inventory-requisitions'],
       });
       toast.success(
-        `Đã cập nhật SL lãnh của ${item.item.code}: ${numberFmt.format(issuable)}`,
+        `Đã cập nhật SL lãnh của ${item.item.code}: ${decimalFormatter.format(issuable)}`,
       );
     },
     onError: (error) => toast.error(error.message),
   });
 
   if (!editable || issuable <= 0 || issuable === item.quantity) {
-    return <span>{numberFmt.format(issuable)}</span>;
+    return <span>{decimalFormatter.format(issuable)}</span>;
   }
 
   return (
@@ -345,7 +344,7 @@ function IssuableQuantityCell({
       className="inline-flex items-center gap-1 font-medium text-foreground underline decoration-dotted underline-offset-2 hover:text-primary disabled:opacity-50"
       title="Bấm để điền nhanh toàn bộ số lượng có thể lãnh"
     >
-      {numberFmt.format(issuable)}
+      {decimalFormatter.format(issuable)}
     </button>
   );
 }
@@ -395,7 +394,7 @@ function InventoryRequisitionQuantityCell({
   if (!editable) {
     return (
       <span className="font-medium text-primary tabular-nums">
-        {numberFmt.format(item.quantity)}
+        {decimalFormatter.format(item.quantity)}
       </span>
     );
   }
@@ -414,7 +413,7 @@ function InventoryRequisitionQuantityCell({
 
     if (value > item.issuableQuantity) {
       toast.error(
-        `Số lượng lãnh không được vượt quá số lượng có thể lãnh (${numberFmt.format(item.issuableQuantity)}).`,
+        `Số lượng lãnh không được vượt quá số lượng có thể lãnh (${decimalFormatter.format(item.issuableQuantity)}).`,
       );
       setDraftQuantity(null);
       return;
@@ -431,6 +430,7 @@ function InventoryRequisitionQuantityCell({
         value={value}
         thousandSeparator="."
         decimalSeparator=","
+        decimalScale={4}
         allowNegative={false}
         disabled={isPending}
         onValueChange={(values, sourceInfo) => {

@@ -8,10 +8,9 @@ import {
   IqcStatusBadge,
 } from '@/features/iqc/components/primitives/IqcBadges';
 import type { IqcDetailFormApi } from '@/features/iqc/hooks/use-iqc-detail-form';
+import { decimalFormatter } from '@/lib/currency';
 import type { IqcDetail } from '@/lib/types/iqc.type';
 import { IqcStatus } from '@/lib/types/iqc.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type IqcDetailHeaderProps = {
   form: IqcDetailFormApi;
@@ -62,7 +61,7 @@ export function IqcDetailHeader({
           <MetaField label="Đvt" value={iqc.item?.unit.name ?? '—'} />
           <MetaField
             label="Lot size"
-            value={quantityFormatter.format(iqc.quantity)}
+            value={decimalFormatter.format(iqc.quantity)}
           />
         </div>
       </div>

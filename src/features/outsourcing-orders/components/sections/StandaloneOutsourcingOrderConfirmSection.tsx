@@ -11,12 +11,8 @@ import { standaloneOutsourcingOrderFormDefaultValues } from '@/features/outsourc
 import { useGetSupplierOptions } from '@/features/suppliers/api';
 import { unitOptionsQueryOptions } from '@/features/units/api';
 import { withForm } from '@/hooks/use-app-form';
+import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
-const decimalFormatter = new Intl.NumberFormat('vi-VN', {
-  maximumFractionDigits: 2,
-});
 
 // Giá trị date picker là yyyy-MM-dd: parse theo UTC để không lệch 1 ngày ở múi giờ +07:00.
 function formatPickerDate(value: string) {
@@ -71,7 +67,7 @@ export const StandaloneOutsourcingOrderConfirmSection = withForm({
       { label: 'Số dòng', value: String(items.length) },
       {
         label: 'Tổng SL gửi',
-        value: quantityFormatter.format(totals.totalQuantity),
+        value: decimalFormatter.format(totals.totalQuantity),
       },
       {
         label: 'Tổng trọng lượng',

@@ -13,16 +13,10 @@ import type {
   PickedQuotationItemValue,
   QuotationItemSupplierValue,
 } from '@/features/purchase-quotations/schemas/create-purchase-quotation.schema';
+import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import type { PurchaseQuotationLastPurchase } from '@/lib/types/purchase-quotation.type';
-import { cn } from '@/lib/utils';
-
-const priceFormatter = new Intl.NumberFormat('vi-VN', {
-  style: 'currency',
-  currency: 'VND',
-});
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
+import { cn, roundDecimal } from '@/lib/utils';
 
 type QuotationItemSupplierRowProps = {
   item: PickedQuotationItemValue;
@@ -50,8 +44,9 @@ export function QuotationItemSupplierRow({
   const effectiveQuantity = supplier.quotationQuantity ?? itemQuantity;
   const quotedUnit = supplier.quotationUnit || item.unit;
   const { unitPrice } = supplier;
+  // No price yet stays `undefined` (shown as "—"); a price of 0 stays 0.
   const effectiveTotal =
-    unitPrice === undefined ? undefined : unitPrice * effectiveQuantity;
+    unitPrice && roundDecimal(unitPrice * effectiveQuantity, 2);
 
   const hasCustomSpec =
     Boolean(supplier.quotationUnit?.trim()) ||
@@ -82,7 +77,7 @@ export function QuotationItemSupplierRow({
                   ? 'Chưa mua của NCC này · gần nhất '
                   : 'Mua gần nhất '}
                 <span className="font-medium text-foreground">
-                  {priceFormatter.format(lastPurchase.unitPrice)}
+                  {decimalFormatter.format(lastPurchase.unitPrice)} ₫
                 </span>
                 {lastPurchaseDate &&
                   isValid(lastPurchaseDate) &&
@@ -106,10 +101,10 @@ export function QuotationItemSupplierRow({
         {hasCustomSpec ? (
           <>
             <p className="text-sm font-semibold text-foreground">
-              {quantityFormatter.format(effectiveQuantity)} {quotedUnit}
+              {decimalFormatter.format(effectiveQuantity)} {quotedUnit}
             </p>
             <p className="text-xs font-normal text-muted-foreground">
-              Gốc: {quantityFormatter.format(itemQuantity)} {item.unit}
+              Gốc: {decimalFormatter.format(itemQuantity)} {item.unit}
             </p>
           </>
         ) : (
@@ -121,6 +116,7 @@ export function QuotationItemSupplierRow({
       <TableCell className="py-2">
         <NumericCellInput
           value={unitPrice}
+          decimalScale={2}
           placeholder="Nhập giá"
           min={0}
           disabled={disabled}
@@ -143,12 +139,15 @@ export function QuotationItemSupplierRow({
         <p className="font-semibold">
           {effectiveTotal === undefined
             ? '—'
-            : priceFormatter.format(effectiveTotal)}
+            : `${decimalFormatter.format(effectiveTotal)} ₫`}
         </p>
         {hasCustomSpec && effectiveTotal !== undefined && itemQuantity > 0 && (
           <p className="text-xs text-muted-foreground">
-            ≈ {priceFormatter.format(effectiveTotal / itemQuantity)} /{' '}
-            {item.unit} gốc
+            ≈{' '}
+            {decimalFormatter.format(
+              roundDecimal(effectiveTotal / itemQuantity, 2),
+            )}{' '}
+            ₫ / {item.unit} gốc
           </p>
         )}
       </TableCell>

@@ -15,12 +15,8 @@ import { buildCreateOutsourcingOrderItemColumns } from '@/features/outsourcing-o
 import { sumOutsourcingOrderItemTotals } from '@/features/outsourcing-orders/constants/outsourcing-order-item-totals';
 import { createOutsourcingOrderFormDefaultValues } from '@/features/outsourcing-orders/schemas/create-outsourcing-order.schema';
 import { withForm } from '@/hooks/use-app-form';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
-const decimalFormatter = new Intl.NumberFormat('vi-VN', {
-  maximumFractionDigits: 2,
-});
 
 // Nửa sau bước ② — bảng nhập SL gửi/trọng lượng/diện tích cho từng dòng đã chọn ở bước ①.
 export const CreateOutsourcingOrderItemsSection = withForm({
@@ -119,7 +115,7 @@ export const CreateOutsourcingOrderItemsSection = withForm({
             <span>
               Tổng SL gửi:{' '}
               <span className="font-medium text-foreground tabular-nums">
-                {quantityFormatter.format(totalQuantity)}
+                {decimalFormatter.format(totalQuantity)}
               </span>
             </span>
             <span>

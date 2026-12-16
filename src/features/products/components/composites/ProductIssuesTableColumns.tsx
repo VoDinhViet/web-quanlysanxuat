@@ -1,11 +1,9 @@
 import { Gallery } from '@solar-icons/react';
 import { createColumnHelper } from '@tanstack/react-table';
 import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { factorFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
-
 import type { ItemIssue } from '@/lib/types/item.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const col = createColumnHelper<typeof appTableFeatures, ItemIssue>();
 
@@ -60,6 +58,6 @@ export const itemIssueColumns = col.columns([
       headerClassName: 'min-w-32 text-right',
       cellClassName: 'text-right font-medium text-foreground',
     },
-    cell: ({ getValue }) => quantityFormatter.format(getValue()),
+    cell: ({ getValue }) => factorFormatter.format(getValue()),
   }),
 ]);

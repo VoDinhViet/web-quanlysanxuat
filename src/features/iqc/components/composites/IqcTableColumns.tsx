@@ -9,11 +9,10 @@ import {
   IqcActionsCell,
   IqcPoOrReasonCell,
 } from '@/features/iqc/components/primitives/IqcTableCells';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import { vnZone } from '@/lib/time';
 import type { Iqc } from '@/lib/types/iqc.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const iqcColumnHelper = createColumnHelper<typeof appTableFeatures, Iqc>();
 
@@ -71,7 +70,7 @@ export const iqcColumns = iqcColumnHelper.columns([
     },
     cell: ({ row }) => (
       <span className="font-medium text-foreground tabular-nums">
-        {quantityFormatter.format(row.original.quantity)}{' '}
+        {decimalFormatter.format(row.original.quantity)}{' '}
         {row.original.item ? (
           <span className="font-normal text-muted-foreground">
             ({row.original.item.unit.name})

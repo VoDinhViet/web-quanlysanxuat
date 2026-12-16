@@ -31,9 +31,9 @@ import {
 import { bomItemSuppliesQueryOptions } from '@/features/products/api/options';
 import { CreateSupplyDialog } from '@/features/products/components/composites/CreateSupplyDialog';
 import type { UseProductBomResult } from '@/features/products/hooks/use-product-bom';
+import { factorFormatter } from '@/lib/currency';
 import type { BomItem } from '@/lib/types/bom-item.type';
 
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 // Bảng nhỏ trong trang, không có selector đổi cỡ trang (Pagination ẩn selector khi bỏ qua
 // `onPageSizeChange`) — cỡ trang cố định.
 const PAGE_SIZE = 10;
@@ -207,12 +207,13 @@ export function BomItemSuppliesTable({
                       {isEditing ? (
                         <NumericCellInput
                           value={draftQuantity}
+                          decimalScale={6}
                           onValueChange={setDraftQuantity}
                           disabled={bom.isSaving}
                         />
                       ) : (
                         <span className="font-medium text-foreground tabular-nums">
-                          {quantityFormatter.format(supply.quantity)}
+                          {factorFormatter.format(supply.quantity)}
                         </span>
                       )}
                     </TableCell>

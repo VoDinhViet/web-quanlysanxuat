@@ -12,9 +12,8 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import type { CreateOutsourcingReceiptItemValue } from '@/features/outsourcing-receipts/schemas/create-outsourcing-receipt.schema';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const createOutsourcingReceiptItemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -98,7 +97,7 @@ export function buildCreateOutsourcingReceiptItemColumns({
         headerClassName: 'w-24 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     createOutsourcingReceiptItemColumnHelper.accessor('receivedQuantity', {
       header: 'SL đã nhận',
@@ -106,7 +105,7 @@ export function buildCreateOutsourcingReceiptItemColumns({
         headerClassName: 'w-24 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     createOutsourcingReceiptItemColumnHelper.accessor('remainingQuantity', {
       header: 'Còn lại',
@@ -114,7 +113,7 @@ export function buildCreateOutsourcingReceiptItemColumns({
         headerClassName: 'w-24 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     createOutsourcingReceiptItemColumnHelper.display({
       id: 'quantity',
@@ -141,7 +140,7 @@ export function buildCreateOutsourcingReceiptItemColumns({
             {exceedsRemaining && (
               <p className="mt-1 text-right text-xs text-destructive">
                 Vượt SL còn lại (
-                {quantityFormatter.format(item.remainingQuantity)})
+                {decimalFormatter.format(item.remainingQuantity)})
               </p>
             )}
           </div>

@@ -10,6 +10,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { DeleteOrderDialog } from '@/features/orders/components/composites/DeleteOrderDialog';
+import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import type { DeliveryTone, Order } from '@/lib/types/order.type';
 import {
@@ -20,18 +21,16 @@ import {
 } from '@/lib/types/order.type';
 import { cn } from '@/lib/utils';
 
-// Plain grouping, not style: "currency" — the column header already says (VND),
-// so "125.000.000.000 ₫" would repeat it.
-const currencyFormatter = new Intl.NumberFormat('vi-VN');
-
 const deliveryToneClassName: Record<DeliveryTone, string> = {
   overdue: 'text-destructive',
   'near-due': 'text-warning',
   normal: 'text-foreground',
 };
 
+// Plain grouping, not style: "currency" — the column header already says (VND),
+// so "125.000.000.000 ₫" would repeat it.
 export function MoneyCell({ value }: { value: number }) {
-  return <>{currencyFormatter.format(value)}</>;
+  return <>{decimalFormatter.format(value)}</>;
 }
 
 export function DateCell({ value }: { value: string }) {

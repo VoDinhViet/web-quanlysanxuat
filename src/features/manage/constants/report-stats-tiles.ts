@@ -6,10 +6,9 @@ import {
   Magnifer,
 } from '@solar-icons/react';
 import { ArrowDown, ArrowUp } from 'lucide-react';
+import { decimalFormatter } from '@/lib/currency';
 import type { StatCard, TrendDirection } from '@/lib/types/manage.type';
 import type { ReportStats } from '@/lib/types/report.type';
-
-const countFormatter = new Intl.NumberFormat('vi-VN');
 
 // diff = null → không đủ dữ liệu để so sánh (filter đang bật, hoặc chưa có kỳ trước) → ẩn hẳn
 // dòng trend. diff = 0 → "Không đổi". Khác 0 → dấu (lên/xuống) + độ lớn đã format. `formatMagnitude`
@@ -34,12 +33,8 @@ function formatTrend(
   };
 }
 
-function formatCount(value: number): string {
-  return countFormatter.format(value);
-}
-
 function formatPercent(value: number): string {
-  return `${countFormatter.format(value)}%`;
+  return `${decimalFormatter.format(value)}%`;
 }
 
 export function getTrendIcon(direction: TrendDirection | undefined) {
@@ -72,7 +67,11 @@ export function buildReportStatsTiles(stats: ReportStats): StatCard[] {
       unit: 'đơn',
       icon: ClockCircle,
       iconClassName: 'bg-destructive/15 text-destructive',
-      trend: formatTrend(stats.orderDueDateTrendCount, 'hôm qua', formatCount),
+      trend: formatTrend(
+        stats.orderDueDateTrendCount,
+        'hôm qua',
+        decimalFormatter.format,
+      ),
     },
     {
       label: 'SO sắp giao',
@@ -94,7 +93,11 @@ export function buildReportStatsTiles(stats: ReportStats): StatCard[] {
       unit: 'job',
       icon: Buildings2,
       iconClassName: 'bg-success/15 text-success',
-      trend: formatTrend(stats.runningJobsTrendCount, 'hôm qua', formatCount),
+      trend: formatTrend(
+        stats.runningJobsTrendCount,
+        'hôm qua',
+        decimalFormatter.format,
+      ),
     },
     {
       label: 'Yêu cầu QC',
@@ -102,7 +105,11 @@ export function buildReportStatsTiles(stats: ReportStats): StatCard[] {
       unit: 'job',
       icon: Magnifer,
       iconClassName: 'bg-violet-soft text-violet-ink',
-      trend: formatTrend(stats.jobsWaitingQcTrendCount, 'hôm qua', formatCount),
+      trend: formatTrend(
+        stats.jobsWaitingQcTrendCount,
+        'hôm qua',
+        decimalFormatter.format,
+      ),
     },
   ];
 }

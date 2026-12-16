@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { OrderBuyerPoInlineEdit } from '@/features/orders/components/composites/OrderBuyerPoInlineEdit';
 import { OrderDetailSectionCard } from '@/features/orders/components/layouts/OrderDetailSectionCard';
 import { OrderStatusBadge } from '@/features/orders/components/primitives/OrderBadges';
-import { currencyFormatter } from '@/lib/currency';
+import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import type { OrderDetail } from '@/lib/types/order.type';
 import { OrderDiscountType } from '@/lib/types/order.type';
@@ -77,13 +77,13 @@ export function OrderDetailInfoCard({ order }: OrderDetailInfoCardProps) {
             label="Chiết khấu"
             value={
               order.discountType === OrderDiscountType.PERCENT
-                ? `${currencyFormatter.format(order.discountValue)}% (${currencyFormatter.format(order.discountAmount)} ${order.currency})`
-                : `${currencyFormatter.format(order.discountAmount)} ${order.currency}`
+                ? `${decimalFormatter.format(order.discountValue)}% (${decimalFormatter.format(order.discountAmount)} ${order.currency})`
+                : `${decimalFormatter.format(order.discountAmount)} ${order.currency}`
             }
           />
           <InfoRow
             label="Phí vận chuyển"
-            value={`${currencyFormatter.format(order.shippingFee)} ${order.currency}`}
+            value={`${decimalFormatter.format(order.shippingFee)} ${order.currency}`}
           />
           <InfoRow
             label="Nhân viên kinh doanh"

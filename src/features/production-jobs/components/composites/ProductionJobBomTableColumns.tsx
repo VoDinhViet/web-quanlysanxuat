@@ -9,11 +9,10 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { DeleteProductionJobIssueDialog } from '@/features/production-jobs/components/composites/DeleteProductionJobIssueDialog';
 import { ProductionJobIssueQuantityCell } from '@/features/production-jobs/components/composites/ProductionJobIssueQuantityCell';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { ProductionJobIssue } from '@/lib/types/production-job.type';
 import { cn } from '@/lib/utils';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const col = createColumnHelper<typeof appTableFeatures, ProductionJobIssue>();
 
@@ -104,7 +103,7 @@ export function buildProductionJobBomColumns({
       },
       cell: ({ getValue }) => (
         <span className="font-medium tabular-nums">
-          {quantityFormatter.format(getValue())}
+          {decimalFormatter.format(getValue())}
         </span>
       ),
     }),
@@ -124,7 +123,7 @@ export function buildProductionJobBomColumns({
               available <= 0 ? 'font-medium text-destructive' : 'text-success',
             )}
           >
-            {quantityFormatter.format(available)}
+            {decimalFormatter.format(available)}
           </span>
         );
       },
@@ -151,7 +150,7 @@ export function buildProductionJobBomColumns({
                   : 'text-muted-foreground',
             )}
           >
-            {quantityFormatter.format(issued)}
+            {decimalFormatter.format(issued)}
           </span>
         );
       },
@@ -174,7 +173,7 @@ export function buildProductionJobBomColumns({
                 : 'text-muted-foreground',
             )}
           >
-            {remaining > 0 ? quantityFormatter.format(remaining) : '—'}
+            {remaining > 0 ? decimalFormatter.format(remaining) : '—'}
           </span>
         );
       },

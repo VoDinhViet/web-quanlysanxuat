@@ -1,6 +1,7 @@
 import { Eye } from 'lucide-react';
 
 import { LinkButton } from '@/components/ui/button';
+import { decimalFormatter } from '@/lib/currency';
 
 // Renders the first source code + a "+N" suffix for the rest — a PO can gather lines from
 // several PRs at once (see PurchaseOrderSourceRef in purchase-order.type.ts), so a single-code
@@ -28,8 +29,6 @@ export function PurchaseOrderSourceCell({
   );
 }
 
-const amountFormatter = new Intl.NumberFormat('vi-VN');
-
 type PurchaseOrderAmountCellProps = {
   value: number;
 };
@@ -39,7 +38,7 @@ export function PurchaseOrderAmountCell({
 }: PurchaseOrderAmountCellProps) {
   return (
     <span className="font-medium text-foreground tabular-nums">
-      {amountFormatter.format(value)}
+      {decimalFormatter.format(value)}
     </span>
   );
 }

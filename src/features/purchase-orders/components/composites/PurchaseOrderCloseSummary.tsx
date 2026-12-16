@@ -1,8 +1,7 @@
 import type { IconProps } from '@solar-icons/react';
 import { Bill, DangerTriangle, WalletMoney } from '@solar-icons/react';
 import type { ComponentType } from 'react';
-
-import { vndFormatter } from '@/lib/currency';
+import { decimalFormatter } from '@/lib/currency';
 import { cn } from '@/lib/utils';
 
 type SummaryTone = 'info' | 'success' | 'warning';
@@ -30,13 +29,13 @@ export function PurchaseOrderCloseSummary({
         icon={Bill}
         tone="info"
         label="Đặt ban đầu"
-        value={`${vndFormatter.format(originalAmount)} VND`}
+        value={`${decimalFormatter.format(originalAmount)} VND`}
       />
       <SummaryTile
         icon={WalletMoney}
         tone="success"
         label="Chốt theo đã nhập"
-        value={`${vndFormatter.format(closedAmount)} VND`}
+        value={`${decimalFormatter.format(closedAmount)} VND`}
       />
       <SummaryTile
         icon={DangerTriangle}

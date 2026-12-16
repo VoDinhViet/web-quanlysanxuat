@@ -17,12 +17,8 @@ import { buildCreateOutsourcingReceiptItemColumns } from '@/features/outsourcing
 import { sumOutsourcingReceiptItemTotals } from '@/features/outsourcing-receipts/constants/outsourcing-receipt-item-totals';
 import { createOutsourcingReceiptFormDefaultValues } from '@/features/outsourcing-receipts/schemas/create-outsourcing-receipt.schema';
 import { withForm } from '@/hooks/use-app-form';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
-const decimalFormatter = new Intl.NumberFormat('vi-VN', {
-  maximumFractionDigits: 2,
-});
 
 // Bước ② — bảng nhập SL nhận/trọng lượng/diện tích/ghi chú cho từng dòng đã chọn ở bước ①, cộng
 // ngày nhận + yêu cầu QC cho cả phiếu ở cuối bước (khớp layout ảnh mẫu — bước nhập SL gộp chung 2
@@ -135,7 +131,7 @@ export const CreateOutsourcingReceiptItemsSection = withForm({
             <span>
               Tổng SL nhận:{' '}
               <span className="font-medium text-foreground tabular-nums">
-                {quantityFormatter.format(totalQuantity)}
+                {decimalFormatter.format(totalQuantity)}
               </span>
             </span>
             <span>

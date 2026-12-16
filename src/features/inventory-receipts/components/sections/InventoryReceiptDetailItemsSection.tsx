@@ -17,21 +17,19 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { PurchaseOrderLinks } from '@/features/inventory-receipts/components/primitives/InventoryReceiptTableCells';
-import { vndFormatter } from '@/lib/currency';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import type {
   InventoryReceiptDetail,
   InventoryReceiptItemDetail,
 } from '@/lib/types/inventory-receipt.type';
 import { ReceiptStockKind } from '@/lib/types/inventory-receipt.type';
-import { cn } from '@/lib/utils';
+import { cn, roundDecimal } from '@/lib/utils';
 
 const col = createColumnHelper<
   typeof appTableFeatures,
   InventoryReceiptItemDetail
 >();
-const numberFmt = new Intl.NumberFormat('vi-VN');
-
 // itemNoun: "vật tư" (stockKind MATERIAL) hay "thành phẩm" (FINISHED_GOODS).
 function buildInventoryReceiptDetailItemColumns({
   itemNoun,
@@ -113,7 +111,7 @@ function buildInventoryReceiptDetailItemColumns({
           <div className="space-y-0.5">
             <div>
               <span className="font-medium text-foreground">
-                {numberFmt.format(item.purchaseOrderItem.quantity)}
+                {decimalFormatter.format(item.purchaseOrderItem.quantity)}
               </span>{' '}
               <span className="text-xs text-muted-foreground">
                 {item.unit.name}
@@ -123,7 +121,7 @@ function buildInventoryReceiptDetailItemColumns({
               item.orderedQuotationQuantity !== null &&
               item.orderedQuotationQuantity !== undefined && (
                 <div className="text-[11px] text-muted-foreground">
-                  ({numberFmt.format(item.orderedQuotationQuantity)}{' '}
+                  ({decimalFormatter.format(item.orderedQuotationQuantity)}{' '}
                   {item.quotationUnit})
                 </div>
               )}
@@ -157,7 +155,7 @@ function buildInventoryReceiptDetailItemColumns({
                     : 'text-foreground',
                 )}
               >
-                {numberFmt.format(actual)}
+                {decimalFormatter.format(actual)}
               </span>{' '}
               <span className="text-xs text-muted-foreground">
                 {item.unit.name}
@@ -168,12 +166,13 @@ function buildInventoryReceiptDetailItemColumns({
               <div className="flex flex-col items-end gap-0.5 text-[11px]">
                 {returned > 0 && (
                   <span className="font-medium text-destructive">
-                    Trả NCC: {numberFmt.format(returned)} {item.unit.name}
+                    Trả NCC: {decimalFormatter.format(returned)}{' '}
+                    {item.unit.name}
                   </span>
                 )}
                 {actual !== item.quantity && (
                   <span className="text-muted-foreground">
-                    Giao: {numberFmt.format(item.quantity)}
+                    Giao: {decimalFormatter.format(item.quantity)}
                   </span>
                 )}
               </div>
@@ -222,16 +221,16 @@ function buildInventoryReceiptDetailItemColumns({
                       !isShortage && !isExcess && 'text-foreground',
                     )}
                   >
-                    {numberFmt.format(actual)}
+                    {decimalFormatter.format(actual)}
                   </div>
                   {isShortage && (
                     <div className="text-[11px] font-medium text-amber-600 dark:text-amber-400">
-                      Hụt {numberFmt.format(expected - actual)}
+                      Hụt {decimalFormatter.format(expected - actual)}
                     </div>
                   )}
                   {isExcess && (
                     <div className="text-[11px] font-medium text-blue-600 dark:text-blue-400">
-                      Vượt +{numberFmt.format(actual - expected)}
+                      Vượt +{decimalFormatter.format(actual - expected)}
                     </div>
                   )}
                 </div>
@@ -257,7 +256,7 @@ function buildInventoryReceiptDetailItemColumns({
       },
       cell: ({ getValue }) => {
         const unitPrice = getValue();
-        return unitPrice !== null ? vndFormatter.format(unitPrice) : '—';
+        return unitPrice !== null ? decimalFormatter.format(unitPrice) : '—';
       },
     }),
 
@@ -280,7 +279,9 @@ function buildInventoryReceiptDetailItemColumns({
             ? item.quotationQuantity
             : actual;
         return item.unitPrice !== null
-          ? vndFormatter.format(qtyForAmount * item.unitPrice)
+          ? decimalFormatter.format(
+              roundDecimal(qtyForAmount * item.unitPrice, 2),
+            )
           : '—';
       },
     }),
@@ -349,7 +350,12 @@ export function InventoryReceiptDetailItemsSection({
       item.quotationQuantity !== undefined
         ? item.quotationQuantity
         : actual;
-    return sum + (item.unitPrice !== null ? qtyForAmount * item.unitPrice : 0);
+    return (
+      sum +
+      (item.unitPrice !== null
+        ? roundDecimal(qtyForAmount * item.unitPrice, 2)
+        : 0)
+    );
   }, 0);
 
   return (
@@ -364,8 +370,9 @@ export function InventoryReceiptDetailItemsSection({
           <AlertTriangle className="size-4 shrink-0" />
           <span>
             Phiếu nhập kho này có{' '}
-            <strong>{numberFmt.format(totalReturned)}</strong> {itemNoun} bị từ
-            chối qua kiểm tra chất lượng (IQC) và đã xuất trả lại nhà cung cấp.
+            <strong>{decimalFormatter.format(totalReturned)}</strong> {itemNoun}{' '}
+            bị từ chối qua kiểm tra chất lượng (IQC) và đã xuất trả lại nhà cung
+            cấp.
           </span>
         </div>
       )}
@@ -418,7 +425,7 @@ export function InventoryReceiptDetailItemsSection({
               Tổng SL giao:
             </span>
             <span className="font-medium text-foreground tabular-nums">
-              {numberFmt.format(totalQuantity)}
+              {decimalFormatter.format(totalQuantity)}
             </span>
           </div>
           {totalReturned > 0 && (
@@ -427,7 +434,7 @@ export function InventoryReceiptDetailItemsSection({
                 Tổng SL trả NCC:
               </span>
               <span className="font-medium text-destructive tabular-nums">
-                {numberFmt.format(totalReturned)}
+                {decimalFormatter.format(totalReturned)}
               </span>
             </div>
           )}
@@ -436,7 +443,7 @@ export function InventoryReceiptDetailItemsSection({
               Tổng SL thực nhập:
             </span>
             <span className="font-medium text-foreground tabular-nums">
-              {numberFmt.format(totalActual)}
+              {decimalFormatter.format(totalActual)}
             </span>
           </div>
           <div className="flex items-center gap-2 text-xs">
@@ -444,7 +451,7 @@ export function InventoryReceiptDetailItemsSection({
               Tổng thành tiền:
             </span>
             <span className="font-medium text-foreground tabular-nums">
-              {vndFormatter.format(totalAmount)}
+              {decimalFormatter.format(totalAmount)}
             </span>
           </div>
         </div>

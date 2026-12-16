@@ -8,11 +8,10 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { InventoryRequisitionLine } from '@/lib/types/inventory-requisition.type';
 import { cn } from '@/lib/utils';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // "6 số"/SL gợi ý là công thức riêng của domain (docs/domains/inventory.md, mục "Phiếu lãnh vật
 // tư") — không tự giải thích được từ mỗi tên cột viết tắt, nên mỗi cột số ở đây (và ở
@@ -167,7 +166,7 @@ export function buildCreateInventoryRequisitionPickerColumns({
       },
       cell: ({ getValue }) => {
         const val = getValue();
-        return val === null ? '—' : quantityFormatter.format(val);
+        return val === null ? '—' : decimalFormatter.format(val);
       },
     }),
     inventoryRequisitionPickerColumnHelper.accessor('issuedQuantity', {
@@ -190,10 +189,10 @@ export function buildCreateInventoryRequisitionPickerColumns({
 
         return (
           <div>
-            <span className="text-xs">{quantityFormatter.format(val)}</span>
+            <span className="text-xs">{decimalFormatter.format(val)}</span>
             {remainingBom > 0 ? (
               <p className="text-xs font-medium text-amber-600 dark:text-amber-400">
-                Thiếu {quantityFormatter.format(remainingBom)}
+                Thiếu {decimalFormatter.format(remainingBom)}
               </p>
             ) : (
               <p className="text-xs text-muted-foreground">Đủ định mức</p>
@@ -213,7 +212,7 @@ export function buildCreateInventoryRequisitionPickerColumns({
         headerClassName: 'min-w-20 text-right',
         cellClassName: 'text-right tabular-nums',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     inventoryRequisitionPickerColumnHelper.accessor('reservedQuantity', {
       header: () => (
@@ -226,7 +225,7 @@ export function buildCreateInventoryRequisitionPickerColumns({
         headerClassName: 'min-w-20 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     inventoryRequisitionPickerColumnHelper.accessor('issuableQuantity', {
       header: () => (
@@ -256,7 +255,7 @@ export function buildCreateInventoryRequisitionPickerColumns({
                     : 'text-foreground',
               )}
             >
-              {quantityFormatter.format(value)}
+              {decimalFormatter.format(value)}
             </span>
             {isOutOfStock && isNeeded && (
               <p className="text-xs text-destructive">Hết tồn kho</p>
@@ -283,7 +282,7 @@ export function buildCreateInventoryRequisitionPickerColumns({
                 : 'text-right text-xs tabular-nums'
             }
           >
-            {quantityFormatter.format(value)}
+            {decimalFormatter.format(value)}
           </span>
         );
       },
@@ -301,7 +300,7 @@ export function buildCreateInventoryRequisitionPickerColumns({
       },
       cell: ({ getValue }) => {
         const val = getValue();
-        return val === null ? '—' : quantityFormatter.format(val);
+        return val === null ? '—' : decimalFormatter.format(val);
       },
     }),
   ]);

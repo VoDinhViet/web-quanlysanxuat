@@ -1,14 +1,13 @@
 import { Link } from '@tanstack/react-router';
 
 import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
+import { decimalFormatter } from '@/lib/currency';
 import type { ProductLedgerEntry } from '@/lib/types/product-ledger.type';
 import {
   productLedgerMovementTypeLabels,
   resolveProductLedgerMovementType,
 } from '@/lib/types/product-ledger.type';
 import { cn } from '@/lib/utils';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // Thẻ kho này là của thành phẩm nên phiếu nhập luôn là phiếu nhập thành phẩm. Một dòng thẻ kho
 // luôn trỏ đúng 1 trong 2: phiếu nhập (có detail route) hoặc phiếu xuất
@@ -94,7 +93,7 @@ export function InventoryProductLedgerQuantityCell({
         tone === 'in' ? 'text-success' : 'text-destructive',
       )}
     >
-      {quantityFormatter.format(Math.abs(value))}
+      {decimalFormatter.format(Math.abs(value))}
     </span>
   );
 }
@@ -106,7 +105,7 @@ export function InventoryProductLedgerBalanceCell({
 }) {
   return (
     <span className="font-medium text-foreground tabular-nums">
-      {quantityFormatter.format(value)}
+      {decimalFormatter.format(value)}
     </span>
   );
 }

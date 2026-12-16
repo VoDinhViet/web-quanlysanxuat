@@ -18,7 +18,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { updatePurchaseOrder } from '@/features/purchase-orders/api/server-functions/update-purchase-order.api';
 import { updatePurchaseOrderAdvancePayment } from '@/features/purchase-orders/api/server-functions/update-purchase-order-advance-payment.api';
-import { currencyFormatter } from '@/lib/currency';
+import { decimalFormatter } from '@/lib/currency';
 import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 import { cn } from '@/lib/utils';
 import { toVietnameseCurrencyWords } from '@/lib/vietnamese-number-words';
@@ -261,12 +261,12 @@ export function PurchaseOrderCostsSection({
           <CostRow
             icon={BillList}
             label="Thành tiền (chưa thuế)"
-            amount={currencyFormatter.format(purchaseOrder.subtotal)}
+            amount={decimalFormatter.format(purchaseOrder.subtotal)}
           />
           <CostRow
             icon={Sale}
             label="Thuế VAT"
-            amount={currencyFormatter.format(purchaseOrder.vatAmount)}
+            amount={decimalFormatter.format(purchaseOrder.vatAmount)}
             control={
               editable ? (
                 <SuffixedInput suffix="%">
@@ -277,7 +277,7 @@ export function PurchaseOrderCostsSection({
                     value={vatPercent ?? ''}
                     decimalSeparator=","
                     thousandSeparator="."
-                    decimalScale={2}
+                    decimalScale={4}
                     allowNegative={false}
                     isAllowed={({ floatValue }) =>
                       floatValue === undefined || floatValue <= 100
@@ -292,7 +292,7 @@ export function PurchaseOrderCostsSection({
                 </SuffixedInput>
               ) : (
                 <span className="text-sm text-muted-foreground tabular-nums">
-                  {currencyFormatter.format(purchaseOrder.vatPercent)}%
+                  {decimalFormatter.format(purchaseOrder.vatPercent)}%
                 </span>
               )
             }
@@ -304,7 +304,7 @@ export function PurchaseOrderCostsSection({
             amount={
               editable
                 ? undefined
-                : currencyFormatter.format(purchaseOrder.otherCost)
+                : decimalFormatter.format(purchaseOrder.otherCost)
             }
             control={
               editable ? (
@@ -338,7 +338,7 @@ export function PurchaseOrderCostsSection({
           </div>
           <div className="text-right">
             <span className="font-mono text-2xl font-semibold tracking-tight text-primary tabular-nums">
-              {currencyFormatter.format(purchaseOrder.totalAmount)}
+              {decimalFormatter.format(purchaseOrder.totalAmount)}
             </span>
             <span className="ml-1 text-xs font-medium text-primary">VNĐ</span>
           </div>
@@ -354,7 +354,7 @@ export function PurchaseOrderCostsSection({
                 amount={
                   advancePaymentEditable
                     ? undefined
-                    : `− ${currencyFormatter.format(purchaseOrder.advancePaymentAmount)}`
+                    : `− ${decimalFormatter.format(purchaseOrder.advancePaymentAmount)}`
                 }
                 control={
                   advancePaymentEditable ? (
@@ -390,7 +390,7 @@ export function PurchaseOrderCostsSection({
               </div>
               <div className="text-right">
                 <span className="font-mono text-2xl font-semibold tracking-tight text-primary tabular-nums">
-                  {currencyFormatter.format(payableAmount)}
+                  {decimalFormatter.format(payableAmount)}
                 </span>
                 <span className="ml-1 text-xs font-medium text-primary">
                   VNĐ

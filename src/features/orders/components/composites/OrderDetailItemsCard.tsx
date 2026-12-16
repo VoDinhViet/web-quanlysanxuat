@@ -1,6 +1,7 @@
 import { Box } from '@solar-icons/react';
 import { flexRender, useTable } from '@tanstack/react-table';
 import { PackageSearch } from 'lucide-react';
+import { useMemo } from 'react';
 import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
 import {
@@ -12,15 +13,13 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { orderDetailItemColumns } from '@/features/orders/components/composites/OrderDetailItemsTableColumns';
+import { buildOrderDetailItemColumns } from '@/features/orders/components/composites/OrderDetailItemsTableColumns';
 import { OrderDetailPaymentSummary } from '@/features/orders/components/composites/OrderDetailPaymentSummary';
 import { OrderDetailSectionCard } from '@/features/orders/components/layouts/OrderDetailSectionCard';
-import { currencyFormatter } from '@/lib/currency';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import type { OrderDetail, OrderItem } from '@/lib/types/order.type';
 import { cn } from '@/lib/utils';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type OrderDetailItemsCardProps = {
   order: OrderDetail;
@@ -38,9 +37,14 @@ export function OrderDetailItemsCard({
     0,
   );
 
+  const columns = useMemo(
+    () => buildOrderDetailItemColumns(order.currency),
+    [order.currency],
+  );
+
   const table = useTable({
     data: items,
-    columns: orderDetailItemColumns,
+    columns,
     features: appTableFeatures,
   });
 
@@ -101,15 +105,15 @@ export function OrderDetailItemsCard({
                     Tổng cộng
                   </TableCell>
                   <TableCell className="text-right font-medium text-foreground tabular-nums">
-                    {quantityFormatter.format(totalQuantity)}
+                    {decimalFormatter.format(totalQuantity)}
                   </TableCell>
                   <TableCell />
                   <TableCell />
                   <TableCell className="text-right text-sm font-medium text-foreground tabular-nums">
-                    {currencyFormatter.format(order.subtotal)}
+                    {decimalFormatter.format(order.subtotal)}
                   </TableCell>
                   <TableCell className="text-right tabular-nums">
-                    {quantityFormatter.format(totalIssuedQty)}
+                    {decimalFormatter.format(totalIssuedQty)}
                   </TableCell>
                   <TableCell
                     className={cn(
@@ -117,7 +121,7 @@ export function OrderDetailItemsCard({
                       totalRemainingQty < 0 && 'font-medium text-destructive',
                     )}
                   >
-                    {quantityFormatter.format(totalRemainingQty)}
+                    {decimalFormatter.format(totalRemainingQty)}
                   </TableCell>
                   <TableCell />
                 </TableRow>

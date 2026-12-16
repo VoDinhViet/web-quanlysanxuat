@@ -13,6 +13,7 @@ import {
 import { useCreateJobOperationReport } from '@/features/production-jobs/api';
 import { useAppForm } from '@/hooks/use-app-form';
 import { createJobOperationReportSchema } from '@/lib/create-job-operation-report.schema';
+import { decimalFormatter } from '@/lib/currency';
 import type { FileFieldValue } from '@/lib/file-field.schema';
 import type { JobOperationReportRow } from '@/lib/types/production-job.type';
 
@@ -59,8 +60,8 @@ export function JobOperationReportForm({
         .refine((value) => value.completedQuantityDelta <= remainingPlanned, {
           error:
             remainingPlanned === 0
-              ? `Công đoạn đã đạt đủ kế hoạch (${operation.plannedQuantity.toLocaleString('vi-VN')} pcs), không thể nhập thêm SL hoàn thành.`
-              : `SL hoàn thành lần này không được vượt quá ${remainingPlanned.toLocaleString('vi-VN')} pcs còn lại (kế hoạch: ${operation.plannedQuantity.toLocaleString('vi-VN')} pcs).`,
+              ? `Công đoạn đã đạt đủ kế hoạch (${decimalFormatter.format(operation.plannedQuantity)} pcs), không thể nhập thêm SL hoàn thành.`
+              : `SL hoàn thành lần này không được vượt quá ${decimalFormatter.format(remainingPlanned)} pcs còn lại (kế hoạch: ${decimalFormatter.format(operation.plannedQuantity)} pcs).`,
           path: ['completedQuantityDelta'],
         })
         .refine(
@@ -127,8 +128,8 @@ export function JobOperationReportForm({
                     label="✓ SL đạt"
                     description={
                       remainingPlanned > 0
-                        ? `Còn lại: ${remainingPlanned.toLocaleString('vi-VN')} / ${operation.plannedQuantity.toLocaleString('vi-VN')} pcs`
-                        : `Đã đủ kế hoạch: ${operation.plannedQuantity.toLocaleString('vi-VN')} pcs`
+                        ? `Còn lại: ${decimalFormatter.format(remainingPlanned)} / ${decimalFormatter.format(operation.plannedQuantity)} pcs`
+                        : `Đã đủ kế hoạch: ${decimalFormatter.format(operation.plannedQuantity)} pcs`
                     }
                     placeholder="0"
                     disabled={isPending}

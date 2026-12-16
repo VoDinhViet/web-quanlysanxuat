@@ -18,7 +18,7 @@ import { PaymentRequestExtraCostField } from '@/features/payment-requests/compon
 import { PaymentRequestFormSection } from '@/features/payment-requests/components/composites/PaymentRequestFormSection';
 import { PaymentRequestInvoiceField } from '@/features/payment-requests/components/composites/PaymentRequestInvoiceField';
 import { PaymentRequestNoteField } from '@/features/payment-requests/components/composites/PaymentRequestNoteField';
-import { currencyFormatter, formatSignedAmount } from '@/lib/currency';
+import { decimalFormatter, formatSignedAmount } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import type {
   PaymentRequestDetail,
@@ -29,8 +29,6 @@ import { cn } from '@/lib/utils';
 import { toVietnameseCurrencyWords } from '@/lib/vietnamese-number-words';
 
 const col = createColumnHelper<typeof appTableFeatures, PaymentRequestItem>();
-const numberFmt = new Intl.NumberFormat('vi-VN');
-
 function buildItemColumns(hasQuotation: boolean) {
   return col.columns([
     col.display({
@@ -73,7 +71,7 @@ function buildItemColumns(hasQuotation: boolean) {
           <div className="space-y-0.5">
             <div>
               <span className="font-medium text-foreground">
-                {numberFmt.format(item.orderedQty)}
+                {decimalFormatter.format(item.orderedQty)}
               </span>{' '}
               <span className="text-xs text-muted-foreground">{item.unit}</span>
             </div>
@@ -81,7 +79,7 @@ function buildItemColumns(hasQuotation: boolean) {
               item.orderedQuotationQty !== null &&
               item.orderedQuotationQty !== undefined && (
                 <div className="text-[11px] text-muted-foreground">
-                  ({numberFmt.format(item.orderedQuotationQty)}{' '}
+                  ({decimalFormatter.format(item.orderedQuotationQty)}{' '}
                   {item.quotationUnit})
                 </div>
               )}
@@ -109,7 +107,7 @@ function buildItemColumns(hasQuotation: boolean) {
                   isShortage ? 'text-destructive' : 'text-foreground',
                 )}
               >
-                {numberFmt.format(item.receivedQty)}
+                {decimalFormatter.format(item.receivedQty)}
               </span>{' '}
               <span className="text-xs text-muted-foreground">{item.unit}</span>
             </div>
@@ -157,16 +155,16 @@ function buildItemColumns(hasQuotation: boolean) {
                       !isShortage && !isExcess && 'text-foreground',
                     )}
                   >
-                    {numberFmt.format(actual)}
+                    {decimalFormatter.format(actual)}
                   </div>
                   {isShortage && (
                     <div className="text-[11px] font-medium text-amber-600 dark:text-amber-400">
-                      Hụt {numberFmt.format(expected - actual)}
+                      Hụt {decimalFormatter.format(expected - actual)}
                     </div>
                   )}
                   {isExcess && (
                     <div className="text-[11px] font-medium text-blue-600 dark:text-blue-400">
-                      Vượt +{numberFmt.format(actual - expected)}
+                      Vượt +{decimalFormatter.format(actual - expected)}
                     </div>
                   )}
                 </div>
@@ -197,7 +195,7 @@ function buildItemColumns(hasQuotation: boolean) {
         return (
           <div className="space-y-0.5">
             <p className="font-medium text-foreground">
-              {currencyFormatter.format(item.unitPrice)} ₫
+              {decimalFormatter.format(item.unitPrice)} ₫
             </p>
             <p className="text-[11px] text-muted-foreground">/ {quoteUnit}</p>
           </div>
@@ -217,15 +215,15 @@ function buildItemColumns(hasQuotation: boolean) {
         return (
           <div className="space-y-0.5">
             <p className="font-bold text-primary">
-              {currencyFormatter.format(item.lineTotal)} ₫
+              {decimalFormatter.format(item.lineTotal)} ₫
             </p>
             {item.quotationUnit &&
               item.receivedQuotationQty !== null &&
               item.receivedQuotationQty !== undefined && (
                 <p className="text-[10.5px] text-muted-foreground">
-                  = {numberFmt.format(item.receivedQuotationQty)}{' '}
+                  = {decimalFormatter.format(item.receivedQuotationQty)}{' '}
                   {item.quotationUnit} ×{' '}
-                  {currencyFormatter.format(item.unitPrice)}
+                  {decimalFormatter.format(item.unitPrice)}
                 </p>
               )}
           </div>
@@ -245,7 +243,7 @@ function FooterRow({ label, value }: FooterRowProps) {
     <div className="flex items-center justify-between gap-4">
       <dt>{label}</dt>
       <dd className="font-medium whitespace-nowrap text-foreground tabular-nums">
-        {currencyFormatter.format(value)} VND
+        {decimalFormatter.format(value)} VND
       </dd>
     </div>
   );
@@ -459,7 +457,7 @@ export function PaymentRequestItemsSection({
                 value={paymentRequest.subtotal}
               />
               <FooterRow
-                label={`Thuế VAT (${currencyFormatter.format(paymentRequest.vatPercent)}%)`}
+                label={`Thuế VAT (${decimalFormatter.format(paymentRequest.vatPercent)}%)`}
                 value={paymentRequest.vatAmount}
               />
               <FooterRow
@@ -490,7 +488,7 @@ export function PaymentRequestItemsSection({
               </span>
               <div className="text-right">
                 <span className="font-mono text-2xl font-semibold tracking-tight text-primary tabular-nums">
-                  {currencyFormatter.format(paymentRequest.requestedAmount)}
+                  {decimalFormatter.format(paymentRequest.requestedAmount)}
                 </span>
                 <span className="ml-1 text-xs font-medium text-primary">
                   VND

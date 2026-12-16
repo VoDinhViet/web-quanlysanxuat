@@ -16,11 +16,11 @@ import {
 import { buildCreateInventoryReceiptPurchaseItemColumns } from '@/features/inventory-receipts/components/composites/CreateInventoryReceiptPurchaseItemsColumns';
 import { createInventoryReceiptPurchaseFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema';
 import { withForm } from '@/hooks/use-app-form';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import { inventoryReceiptAssetTypeLabels } from '@/lib/types/inventory-receipt.type';
 import { buildOptionsFromLabels } from '@/lib/utils';
 
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 const assetTypeOptions = buildOptionsFromLabels(
   inventoryReceiptAssetTypeLabels,
 );
@@ -202,7 +202,7 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
           <span>
             Tổng số lượng nhận lần này:{' '}
             <span className="font-medium text-foreground tabular-nums">
-              {quantityFormatter.format(totalQuantity)}
+              {decimalFormatter.format(totalQuantity)}
             </span>
           </span>
         </div>

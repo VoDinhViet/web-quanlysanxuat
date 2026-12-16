@@ -17,12 +17,11 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { UnfulfilledItemImageCell } from '@/features/outbound-orders/components/primitives/UnfulfilledOrderItemCells';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import type { OutboundOrderItem } from '@/lib/types/outbound-order.type';
 
 const col = createColumnHelper<typeof appTableFeatures, OutboundOrderItem>();
-const numberFmt = new Intl.NumberFormat('vi-VN');
-
 const itemColumns = col.columns([
   col.display({
     id: 'stt',
@@ -111,7 +110,7 @@ const itemColumns = col.columns([
       headerClassName: 'w-20 text-right',
       cellClassName: 'text-right tabular-nums',
     },
-    cell: ({ getValue }) => numberFmt.format(getValue()),
+    cell: ({ getValue }) => decimalFormatter.format(getValue()),
   }),
 
   col.accessor('issuedQuantity', {
@@ -120,7 +119,7 @@ const itemColumns = col.columns([
       headerClassName: 'w-20 text-right',
       cellClassName: 'text-right tabular-nums text-muted-foreground',
     },
-    cell: ({ getValue }) => numberFmt.format(getValue()),
+    cell: ({ getValue }) => decimalFormatter.format(getValue()),
   }),
 
   col.display({
@@ -135,7 +134,7 @@ const itemColumns = col.columns([
         0,
         row.original.orderedQuantity - row.original.issuedQuantity,
       );
-      return numberFmt.format(remaining);
+      return decimalFormatter.format(remaining);
     },
   }),
 
@@ -151,10 +150,10 @@ const itemColumns = col.columns([
       const held = row.original.heldQuantity;
       return (
         <div className="flex flex-col items-end gap-0.5">
-          <span>{numberFmt.format(onHand)}</span>
+          <span>{decimalFormatter.format(onHand)}</span>
           {held > 0 ? (
             <span className="text-xs text-muted-foreground">
-              (Giữ: {numberFmt.format(held)})
+              (Giữ: {decimalFormatter.format(held)})
             </span>
           ) : null}
         </div>
@@ -169,7 +168,7 @@ const itemColumns = col.columns([
       cellClassName:
         'text-right tabular-nums font-medium text-emerald-600 dark:text-emerald-400',
     },
-    cell: ({ getValue }) => numberFmt.format(getValue()),
+    cell: ({ getValue }) => decimalFormatter.format(getValue()),
   }),
 
   col.accessor('quantity', {
@@ -180,7 +179,7 @@ const itemColumns = col.columns([
     },
     cell: ({ getValue }) => (
       <span className="inline-block rounded-md bg-primary/10 px-2 py-0.5 font-semibold text-primary dark:bg-primary/20">
-        {numberFmt.format(getValue())}
+        {decimalFormatter.format(getValue())}
       </span>
     ),
   }),
@@ -260,7 +259,7 @@ export function OutboundOrderItemsSection({
                 Tổng SL giao
               </TableCell>
               <TableCell className="text-right font-semibold text-primary tabular-nums">
-                {numberFmt.format(totalQuantity)}
+                {decimalFormatter.format(totalQuantity)}
               </TableCell>
               <TableCell />
             </TableRow>

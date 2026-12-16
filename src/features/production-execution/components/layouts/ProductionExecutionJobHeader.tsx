@@ -15,12 +15,11 @@ import {
   ProductionExecutionImageCell,
   ProductionExecutionJobLifecycleBadge,
 } from '@/features/production-execution/components/primitives/ProductionExecutionJobTableCells';
+import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import type { FileResource } from '@/lib/types/file.type';
 import type { ProductionJobDetail } from '@/lib/types/production-job.type';
 import { cn } from '@/lib/utils';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type ProductionExecutionJobHeaderProps = {
   job: ProductionJobDetail;
@@ -97,7 +96,7 @@ export function ProductionExecutionJobHeader({
             />
             <HeaderField
               label="Số lượng (PO)"
-              value={`${quantityFormatter.format(job.quantity)} pcs`}
+              value={`${decimalFormatter.format(job.quantity)} pcs`}
               className="lg:border-l lg:pl-6"
             />
           </dl>

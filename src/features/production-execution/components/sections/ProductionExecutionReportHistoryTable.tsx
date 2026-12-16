@@ -23,6 +23,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { decimalFormatter } from '@/lib/currency';
 import { resolveFileUrl, resolveThumbnailUrl } from '@/lib/file-url';
 import { vnZone } from '@/lib/time';
 import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
@@ -47,8 +48,6 @@ type ProductionExecutionReportHistoryTableProps = {
   selectedBomItemId: string | null;
   onSelectBomItemId: (bomItemId: string | null) => void;
 };
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 export function ProductionExecutionReportHistoryTable({
   reports,
@@ -207,9 +206,7 @@ export function ProductionExecutionReportHistoryTable({
                     <TableCell className="py-2.5 text-center">
                       <span className="inline-flex items-center justify-center rounded-md bg-emerald-50 px-2 py-1 font-mono text-xs font-medium text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
                         +
-                        {quantityFormatter.format(
-                          report.completedQuantityDelta,
-                        )}{' '}
+                        {decimalFormatter.format(report.completedQuantityDelta)}{' '}
                         pcs
                       </span>
                     </TableCell>
@@ -218,7 +215,7 @@ export function ProductionExecutionReportHistoryTable({
                       {report.rejectedQuantityDelta > 0 ? (
                         <span className="inline-flex items-center justify-center rounded-md bg-rose-50 px-2 py-1 font-mono text-xs font-medium text-rose-700 dark:bg-rose-500/10 dark:text-rose-400">
                           +
-                          {quantityFormatter.format(
+                          {decimalFormatter.format(
                             report.rejectedQuantityDelta,
                           )}{' '}
                           pcs

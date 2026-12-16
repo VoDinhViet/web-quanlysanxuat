@@ -1,12 +1,8 @@
 import { createColumnHelper } from '@tanstack/react-table';
 import { ItemImageCell } from '@/components/shared/primitives/ItemImageCell';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { OutsourcingOrderItem } from '@/lib/types/outsourcing-order.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
-const decimalFormatter = new Intl.NumberFormat('vi-VN', {
-  maximumFractionDigits: 2,
-});
 
 const itemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -74,7 +70,7 @@ export const outsourcingOrderItemsColumns = itemColumnHelper.columns([
       headerClassName: 'w-20 text-right',
       cellClassName: 'text-right tabular-nums',
     },
-    cell: ({ getValue }) => quantityFormatter.format(getValue()),
+    cell: ({ getValue }) => decimalFormatter.format(getValue()),
   }),
   itemColumnHelper.accessor('receivedQuantity', {
     header: 'SL đã nhận',
@@ -82,7 +78,7 @@ export const outsourcingOrderItemsColumns = itemColumnHelper.columns([
       headerClassName: 'w-20 text-right',
       cellClassName: 'text-right tabular-nums text-muted-foreground',
     },
-    cell: ({ getValue }) => quantityFormatter.format(getValue()),
+    cell: ({ getValue }) => decimalFormatter.format(getValue()),
   }),
   itemColumnHelper.display({
     id: 'remaining',
@@ -92,7 +88,7 @@ export const outsourcingOrderItemsColumns = itemColumnHelper.columns([
       cellClassName: 'text-right font-medium tabular-nums',
     },
     cell: ({ row }) =>
-      quantityFormatter.format(
+      decimalFormatter.format(
         row.original.quantity - row.original.receivedQuantity,
       ),
   }),

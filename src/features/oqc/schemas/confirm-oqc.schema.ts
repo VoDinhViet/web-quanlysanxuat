@@ -6,12 +6,8 @@ import { vnZone } from '@/lib/time';
 import { IqcResult } from '@/lib/types/iqc.type';
 import type { OqcDetail } from '@/lib/types/oqc.type';
 import { OqcDisposition } from '@/lib/types/oqc.type';
+import { roundDecimal } from '@/lib/utils';
 import { emptyToUndefined, optionalEnum } from '@/lib/zod-transforms';
-
-// numeric(18,3) on the backend — comparing raw floats risks 0.1+0.2 !== 0.3 style mismatches.
-function scale(value: number): number {
-  return Math.round(value * 1000);
-}
 
 // Wire contract for POST /api/oqc/:oqcId/confirm — the single "Lưu" button of the whole detail
 // page. `totalQuantity` is FE-only (seeded from the lot's `quantity`, dropped by
@@ -84,7 +80,8 @@ export const confirmOqcSchema = z
     // sortOkQty is derived (= totalQuantity − sortNgQty) by OqcDispositionCard on every NG change.
     if (
       value.sortOkQty === undefined ||
-      scale(value.sortOkQty + value.sortNgQty) !== scale(value.totalQuantity)
+      roundDecimal(value.sortOkQty + value.sortNgQty) !==
+        roundDecimal(value.totalQuantity)
     ) {
       ctx.addIssue({
         code: 'custom',

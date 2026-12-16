@@ -20,8 +20,9 @@ import { InventoryReceiptItemDialog } from '@/features/inventory-receipts/compon
 import type { InventoryReceiptItemFormValue } from '@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema';
 import { updateInventoryReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/update-inventory-receipt.schema';
 import { withForm } from '@/hooks/use-app-form';
-import { vndFormatter } from '@/lib/currency';
+import { decimalFormatter } from '@/lib/currency';
 import { resolveInventoryReceiptItemType } from '@/lib/types/inventory-receipt.type';
+import { roundDecimal } from '@/lib/utils';
 
 // Dòng vật tư/thành phẩm chọn tay (không theo PO) của form sửa phiếu. `withForm` bind theo shape
 // riêng của form update (cùng cách orders tách CreateOrderQuantitiesStep.tsx/
@@ -134,17 +135,20 @@ export const UpdateInventoryReceiptManualItemsSection = withForm({
                           </TableCell>
                           <TableCell>{item.itemLabel || '—'}</TableCell>
                           <TableCell className="text-right tabular-nums">
-                            {item.quantity}
+                            {decimalFormatter.format(item.quantity ?? 0)}
                           </TableCell>
                           <TableCell className="text-right tabular-nums">
                             {item.unitPrice !== undefined
-                              ? vndFormatter.format(item.unitPrice)
+                              ? decimalFormatter.format(item.unitPrice)
                               : '—'}
                           </TableCell>
                           <TableCell className="text-right font-medium tabular-nums">
                             {item.unitPrice !== undefined
-                              ? vndFormatter.format(
-                                  (item.quantity ?? 0) * item.unitPrice,
+                              ? decimalFormatter.format(
+                                  roundDecimal(
+                                    (item.quantity ?? 0) * item.unitPrice,
+                                    2,
+                                  ),
                                 )
                               : '—'}
                           </TableCell>

@@ -9,10 +9,9 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { ProductInventoryItem } from '@/lib/types/inventory-product.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // Header có icon (i) giải thích khi hover thay vì rải chú thích thành văn bản choán chỗ trong
 // bảng — cùng khuôn ColumnHeaderWithHint của CreateInventoryRequisitionPickerColumns.tsx, viết
@@ -154,7 +153,7 @@ export function buildOrderItemsSelectColumns({
         headerClassName: 'min-w-20 text-right',
         cellClassName: 'text-right tabular-nums',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     orderItemsSelectColumnHelper.accessor('reserved', {
       header: () => (
@@ -167,7 +166,7 @@ export function buildOrderItemsSelectColumns({
         headerClassName: 'min-w-20 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     orderItemsSelectColumnHelper.accessor('available', {
       header: () => (
@@ -187,7 +186,7 @@ export function buildOrderItemsSelectColumns({
                 : 'text-right text-xs font-medium text-foreground tabular-nums'
             }
           >
-            {quantityFormatter.format(value)}
+            {decimalFormatter.format(value)}
           </span>
         );
       },

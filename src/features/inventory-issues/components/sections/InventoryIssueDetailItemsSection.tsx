@@ -15,6 +15,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import type {
   InventoryIssueDetail,
@@ -22,8 +23,6 @@ import type {
 } from '@/lib/types/inventory-issue.type';
 
 const col = createColumnHelper<typeof appTableFeatures, InventoryIssueItem>();
-const numberFmt = new Intl.NumberFormat('vi-VN');
-
 // Không tách "vật tư"/"thành phẩm" theo issueType như InventoryReceiptDetailItemsSection —
 // backend không ràng buộc loại kho ↔ loại hàng trên dòng phiếu xuất (cố ý, xem
 // be-quanlysanxuat's InventoryIssuesService.ensureItemsValid), nên nhãn chung "hàng" là đúng cho
@@ -58,7 +57,7 @@ const columns = col.columns([
       headerClassName: 'min-w-24 text-right',
       cellClassName: 'text-right tabular-nums font-medium',
     },
-    cell: ({ getValue }) => numberFmt.format(getValue()),
+    cell: ({ getValue }) => decimalFormatter.format(getValue()),
   }),
 
   col.accessor('unit.name', {
@@ -146,7 +145,7 @@ export function InventoryIssueDetailItemsSection({
               Tổng số lượng:
             </span>
             <span className="font-medium text-foreground tabular-nums">
-              {numberFmt.format(totalQuantity)}
+              {decimalFormatter.format(totalQuantity)}
             </span>
           </div>
         </div>

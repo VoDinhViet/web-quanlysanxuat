@@ -22,6 +22,7 @@ import { PurchaseOrderCloseTable } from '@/features/purchase-orders/components/c
 import { closePurchaseOrderSchema } from '@/features/purchase-orders/schemas/close-purchase-order.schema';
 import { useAppForm } from '@/hooks/use-app-form';
 import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
+import { roundDecimal } from '@/lib/utils';
 
 type PurchaseOrderCloseDialogProps = {
   purchaseOrder: PurchaseOrderDetail;
@@ -79,7 +80,7 @@ function PurchaseOrderCloseForm({
       unitName: line.purchaseRequestItem.item.unit.name,
       ordered: line.quantity,
       received,
-      amount: billedQuantity * (line.unitPrice ?? 0),
+      amount: roundDecimal(billedQuantity * (line.unitPrice ?? 0), 2),
       isRemoved: received === 0,
       isReduced: received > 0 && received < line.quantity,
     };
@@ -87,9 +88,11 @@ function PurchaseOrderCloseForm({
   // Yêu cầu thanh toán tạo khi đóng sớm tính trên SL đã nhận: tiền hàng + VAT + chi phí khác.
   const originalAmount = purchaseOrder.totalAmount;
   const closedSubtotal = previewRows.reduce((sum, row) => sum + row.amount, 0);
-  const closedAmount =
+  const closedAmount = roundDecimal(
     closedSubtotal * (1 + purchaseOrder.vatPercent / 100) +
-    purchaseOrder.otherCost;
+      purchaseOrder.otherCost,
+    2,
+  );
   const shortCount = previewRows.filter(
     (row) => row.isRemoved || row.isReduced,
   ).length;

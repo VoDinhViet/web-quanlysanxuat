@@ -1,7 +1,7 @@
 import { FileText } from 'lucide-react';
 
 import { formatSignedAmount } from '@/features/orders/constants/order-totals';
-import { currencyFormatter, vndFormatter } from '@/lib/currency';
+import { decimalFormatter, factorFormatter } from '@/lib/currency';
 import type { OrderDetail } from '@/lib/types/order.type';
 import { Currency, OrderDiscountType } from '@/lib/types/order.type';
 import { paymentTermLabels } from '@/lib/types/payment-term.type';
@@ -50,8 +50,8 @@ export function OrderDetailPaymentSummary({
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Tỷ giá quy đổi:</span>
                 <span className="font-mono font-medium text-foreground tabular-nums">
-                  1 {order.currency} = {vndFormatter.format(order.exchangeRate)}{' '}
-                  VND
+                  1 {order.currency} ={' '}
+                  {factorFormatter.format(order.exchangeRate)} VND
                 </span>
               </div>
             )}
@@ -73,7 +73,7 @@ export function OrderDetailPaymentSummary({
             <div className="flex items-center justify-between">
               <dt>Tổng tiền hàng</dt>
               <dd className="font-medium text-foreground tabular-nums">
-                {currencyFormatter.format(order.subtotal)} {order.currency}
+                {decimalFormatter.format(order.subtotal)} {order.currency}
               </dd>
             </div>
             <div className="flex items-center justify-between">
@@ -81,7 +81,7 @@ export function OrderDetailPaymentSummary({
                 Chiết khấu
                 {order.discountType === OrderDiscountType.PERCENT &&
                 order.discountValue > 0
-                  ? ` (${currencyFormatter.format(order.discountValue)}%)`
+                  ? ` (${decimalFormatter.format(order.discountValue)}%)`
                   : ''}
               </dt>
               <dd className="font-medium text-foreground tabular-nums">
@@ -89,7 +89,7 @@ export function OrderDetailPaymentSummary({
               </dd>
             </div>
             <div className="flex items-center justify-between">
-              <dt>Thuế VAT ({currencyFormatter.format(order.vatPercent)}%)</dt>
+              <dt>Thuế VAT ({decimalFormatter.format(order.vatPercent)}%)</dt>
               <dd className="font-medium text-foreground tabular-nums">
                 {formatSignedAmount(order.vatAmount, '+')} {order.currency}
               </dd>
@@ -109,14 +109,14 @@ export function OrderDetailPaymentSummary({
               </span>
               <div className="text-right">
                 <span className="font-mono text-2xl font-semibold tracking-tight text-primary tabular-nums">
-                  {currencyFormatter.format(order.total)}
+                  {decimalFormatter.format(order.total)}
                 </span>
                 <span className="ml-1 text-xs font-medium text-primary">
                   {order.currency}
                 </span>
                 {order.currency !== Currency.VND && (
                   <p className="mt-0.5 text-xs text-muted-foreground tabular-nums">
-                    ≈ {vndFormatter.format(order.totalVnd)} VND
+                    ≈ {decimalFormatter.format(order.totalVnd)} VND
                   </p>
                 )}
               </div>

@@ -12,8 +12,9 @@ import {
 import { OrderItemProductCell } from '@/features/orders/components/primitives/OrderItemProductCell';
 import { estimateLineTotal } from '@/features/orders/constants/order-totals';
 import type { OrderItemFormValue } from '@/features/orders/schemas/order-item-form.schema';
-import { lineAmountFormatter } from '@/lib/currency';
+import { decimalFormatter, moneyDecimals } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
+import type { Currency } from '@/lib/types/order.type';
 import { cn } from '@/lib/utils';
 
 const createOrderQuantitiesColumnHelper = createColumnHelper<
@@ -24,7 +25,7 @@ const createOrderQuantitiesColumnHelper = createColumnHelper<
 type BuildCreateOrderQuantitiesColumnsArgs = {
   itemsField: AnyFieldApi;
   disabled: boolean;
-  currency: string;
+  currency: Currency;
 };
 
 // Own useReactTable columns cho nửa đầu bước ③ đã gộp (CreateOrderQuantitiesStep.tsx) — mỗi cell
@@ -94,7 +95,7 @@ export function buildCreateOrderQuantitiesColumns({
           <NumericCellInput
             value={item.unitPrice}
             min={0}
-            decimalScale={4}
+            decimalScale={moneyDecimals(currency)}
             placeholder="0"
             disabled={disabled}
             onValueChange={(value) =>
@@ -153,7 +154,7 @@ export function buildCreateOrderQuantitiesColumns({
       meta: { headerClassName: 'text-right', cellClassName: 'text-right' },
       cell: ({ row }) => (
         <span className="font-medium tabular-nums">
-          {lineAmountFormatter.format(estimateLineTotal(row.original))}
+          {decimalFormatter.format(estimateLineTotal(row.original, currency))}
         </span>
       ),
     }),

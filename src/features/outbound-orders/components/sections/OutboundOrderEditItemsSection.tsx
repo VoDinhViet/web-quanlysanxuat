@@ -18,13 +18,12 @@ import type { OutboundOrderItemDisplay } from '@/features/outbound-orders/compon
 import { buildOutboundOrderEditItemColumns } from '@/features/outbound-orders/components/composites/OutboundOrderEditItemsColumns';
 import { updateOutboundOrderFormDefaultValues } from '@/features/outbound-orders/schemas/update-outbound-order.schema';
 import { withForm } from '@/hooks/use-app-form';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import type {
   OutboundOrderItem,
   UnfulfilledOrderItem,
 } from '@/lib/types/outbound-order.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 function toDisplayFromItem(item: OutboundOrderItem): OutboundOrderItemDisplay {
   return {
@@ -213,7 +212,7 @@ export const OutboundOrderEditItemsSection = withForm({
           <span>
             Tổng SL giao:{' '}
             <span className="font-medium text-foreground tabular-nums">
-              {quantityFormatter.format(totalQuantity)}
+              {decimalFormatter.format(totalQuantity)}
             </span>
           </span>
         </div>

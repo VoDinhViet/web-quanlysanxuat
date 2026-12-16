@@ -4,11 +4,10 @@ import type { ReactNode } from 'react';
 
 import { LinkButton } from '@/components/ui/button';
 import { itemQueryOptions } from '@/features/products/api';
+import { decimalFormatter } from '@/lib/currency';
 import { resolveFileUrl, resolveThumbnailUrl } from '@/lib/file-url';
 import type { FileResource } from '@/lib/types/file.type';
 import type { OqcDetail } from '@/lib/types/oqc.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type OqcFinishedGoodStripProps = {
   oqc: OqcDetail;
@@ -44,7 +43,7 @@ export function OqcFinishedGoodStrip({ oqc }: OqcFinishedGoodStripProps) {
           label="Lot size"
           value={
             <span className="font-mono text-primary tabular-nums">
-              {quantityFormatter.format(oqc.quantity)}
+              {decimalFormatter.format(oqc.quantity)}
             </span>
           }
         />

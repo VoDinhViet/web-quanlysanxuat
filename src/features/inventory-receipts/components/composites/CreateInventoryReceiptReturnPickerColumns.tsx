@@ -2,11 +2,10 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { ItemImageCell } from '@/components/shared/primitives/ItemImageCell';
 
 import { Checkbox } from '@/components/ui/checkbox';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { FileResource } from '@/lib/types/file.type';
 import type { Supply } from '@/lib/types/supply.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // Dòng của bảng chọn: vật tư (`Supply`) hoặc thành phẩm (`ProductInventoryItem`) đều đủ các field này.
 export type InventoryReceiptPickerItem = Pick<
@@ -100,7 +99,7 @@ export function buildCreateInventoryReceiptReturnPickerColumns({
         headerClassName: 'min-w-24 text-right',
         cellClassName: 'text-right text-xs font-medium tabular-nums',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue() ?? 0),
+      cell: ({ getValue }) => decimalFormatter.format(getValue() ?? 0),
     }),
   ]);
 }

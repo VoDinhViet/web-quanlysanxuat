@@ -7,12 +7,11 @@ import { SupplierReturnReasonField } from '@/features/supplier-returns/component
 import { SupplierReturnDetailSectionCard } from '@/features/supplier-returns/components/layouts/SupplierReturnDetailSectionCard';
 import { SupplierReturnCodeCell } from '@/features/supplier-returns/components/primitives/SupplierReturnTableCells';
 import { useHasPermission } from '@/hooks/use-permissions';
+import { decimalFormatter } from '@/lib/currency';
 import { resolveFileUrl, resolveThumbnailUrl } from '@/lib/file-url';
 import type { FileResource } from '@/lib/types/file.type';
 import type { SupplierReturnDetail } from '@/lib/types/supplier-return.type';
 import { InventoryDocumentStatus } from '@/lib/types/supplier-return.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type SupplierReturnItemInfoSectionProps = {
   supplierReturn: SupplierReturnDetail;
@@ -68,7 +67,7 @@ export function SupplierReturnItemInfoSection({
               label="SL trả"
               value={
                 <span className="font-mono text-primary">
-                  {quantityFormatter.format(supplierReturn.quantity)}
+                  {decimalFormatter.format(supplierReturn.quantity)}
                 </span>
               }
             />

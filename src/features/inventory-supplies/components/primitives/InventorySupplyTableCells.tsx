@@ -1,9 +1,8 @@
 import { Gallery } from '@solar-icons/react';
 import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { decimalFormatter } from '@/lib/currency';
 import type { SupplyInventoryItem } from '@/lib/types/inventory-supply.type';
 import { cn } from '@/lib/utils';
-
-const numberFormatter = new Intl.NumberFormat('vi-VN');
 
 // Local twin of inventory-products' ProductImageCell (features don't import each other's
 // components) — but with the real signed-URL path (`resolveFileUrl` + `@unpic/react`'s `Image`),
@@ -46,7 +45,7 @@ export function SupplyQuantityCell({
 
   return (
     <span className={cn('text-xs tabular-nums', colorClassName)}>
-      {numberFormatter.format(value)}
+      {decimalFormatter.format(value)}
     </span>
   );
 }

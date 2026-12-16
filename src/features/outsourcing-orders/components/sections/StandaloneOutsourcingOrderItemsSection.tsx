@@ -22,12 +22,8 @@ import {
 } from '@/features/outsourcing-orders/schemas/standalone-outsourcing-order.schema';
 import { unitOptionsQueryOptions } from '@/features/units/api';
 import { withForm } from '@/hooks/use-app-form';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
-const decimalFormatter = new Intl.NumberFormat('vi-VN', {
-  maximumFractionDigits: 2,
-});
 
 // Bước ②: bảng nhập hàng gửi gia công, mỗi dòng một mã hàng người dùng tự gõ.
 export const StandaloneOutsourcingOrderItemsSection = withForm({
@@ -140,7 +136,7 @@ export const StandaloneOutsourcingOrderItemsSection = withForm({
             <span>
               Tổng SL gửi:{' '}
               <span className="font-medium text-foreground tabular-nums">
-                {quantityFormatter.format(totalQuantity)}
+                {decimalFormatter.format(totalQuantity)}
               </span>
             </span>
             <span>

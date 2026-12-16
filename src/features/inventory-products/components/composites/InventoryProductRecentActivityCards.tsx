@@ -10,11 +10,10 @@ import { oqcsQueryOptions } from '@/features/oqc/api';
 import { ordersQueryOptions } from '@/features/orders/api';
 import { outboundOrdersQueryOptions } from '@/features/outbound-orders/api';
 import { productionJobsQueryOptions } from '@/features/production-jobs/api';
+import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import { IqcResult } from '@/lib/types/iqc.type';
 import { cn } from '@/lib/utils';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type ActivityCardShellProps = {
   icon: ComponentType<IconProps>;
@@ -131,7 +130,7 @@ function QcPassActivityCard({ itemId }: CardProps) {
               },
               {
                 label: 'SL PASS',
-                value: `${quantityFormatter.format(oqc.quantity)} ${oqc.unit.name}`,
+                value: `${decimalFormatter.format(oqc.quantity)} ${oqc.unit.name}`,
               },
             ]
           : []
@@ -233,7 +232,7 @@ function ProductionJobActivityCard({ itemId }: CardProps) {
               },
               {
                 label: 'SL LSX',
-                value: quantityFormatter.format(job.quantity),
+                value: decimalFormatter.format(job.quantity),
               },
             ]
           : []

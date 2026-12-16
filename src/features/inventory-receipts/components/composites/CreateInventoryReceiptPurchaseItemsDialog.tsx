@@ -26,9 +26,8 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { purchaseOrderQueryOptions } from '@/features/purchase-orders/api';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type PurchaseOrderRemainingLine = {
   id: string;
@@ -70,7 +69,7 @@ const columns = col.columns([
       headerClassName: 'w-24 text-right',
       cellClassName: 'text-right tabular-nums',
     },
-    cell: ({ getValue }) => quantityFormatter.format(getValue()),
+    cell: ({ getValue }) => decimalFormatter.format(getValue()),
   }),
   col.accessor('receivedQuantity', {
     header: 'SL đã nhận',
@@ -78,7 +77,7 @@ const columns = col.columns([
       headerClassName: 'w-28 text-right',
       cellClassName: 'text-right text-muted-foreground tabular-nums',
     },
-    cell: ({ getValue }) => quantityFormatter.format(getValue()),
+    cell: ({ getValue }) => decimalFormatter.format(getValue()),
   }),
   col.accessor('remaining', {
     header: 'Còn lại',
@@ -86,7 +85,7 @@ const columns = col.columns([
       headerClassName: 'w-24 text-right',
       cellClassName: 'text-right font-medium text-foreground tabular-nums',
     },
-    cell: ({ getValue }) => quantityFormatter.format(getValue()),
+    cell: ({ getValue }) => decimalFormatter.format(getValue()),
   }),
 ]);
 

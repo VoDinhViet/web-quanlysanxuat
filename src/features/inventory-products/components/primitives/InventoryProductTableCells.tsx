@@ -8,10 +8,9 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { decimalFormatter } from '@/lib/currency';
 import type { ProductInventoryItem } from '@/lib/types/inventory-product.type';
 import { cn } from '@/lib/utils';
-
-const numberFmt = new Intl.NumberFormat('vi-VN');
 
 export function ProductImageCell({
   product,
@@ -53,7 +52,7 @@ export function QuantityCell({
 
   return (
     <span className={cn('text-xs tabular-nums', colorClass)}>
-      {numberFmt.format(value)}
+      {decimalFormatter.format(value)}
     </span>
   );
 }

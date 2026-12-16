@@ -1,13 +1,10 @@
 import { Calculator } from 'lucide-react';
-
-import { currencyFormatter } from '@/lib/currency';
+import { decimalFormatter } from '@/lib/currency';
 import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 
 type PurchaseOrderSummaryCardProps = {
   purchaseOrder: PurchaseOrderDetail;
 };
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
@@ -49,7 +46,7 @@ export function PurchaseOrderSummaryCard({
             Tổng SL đặt
           </p>
           <p className="text-sm font-medium text-foreground tabular-nums">
-            {quantityFormatter.format(totalQuantity)}
+            {decimalFormatter.format(totalQuantity)}
           </p>
         </div>
 
@@ -59,7 +56,7 @@ export function PurchaseOrderSummaryCard({
               Đã nhận
             </p>
             <p className="text-sm font-medium text-success tabular-nums">
-              {quantityFormatter.format(totalReceived)}
+              {decimalFormatter.format(totalReceived)}
             </p>
           </div>
           <div className="space-y-0.5">
@@ -67,7 +64,7 @@ export function PurchaseOrderSummaryCard({
               Còn lại
             </p>
             <p className="text-sm font-medium text-foreground tabular-nums">
-              {quantityFormatter.format(totalRemaining)}
+              {decimalFormatter.format(totalRemaining)}
             </p>
           </div>
         </div>
@@ -75,15 +72,15 @@ export function PurchaseOrderSummaryCard({
         <div className="space-y-1.5 border-t border-border/50 pt-2">
           <SummaryRow
             label="Thành tiền (chưa thuế)"
-            value={currencyFormatter.format(purchaseOrder.subtotal)}
+            value={decimalFormatter.format(purchaseOrder.subtotal)}
           />
           <SummaryRow
-            label={`Thuế VAT (${currencyFormatter.format(purchaseOrder.vatPercent)}%)`}
-            value={currencyFormatter.format(purchaseOrder.vatAmount)}
+            label={`Thuế VAT (${decimalFormatter.format(purchaseOrder.vatPercent)}%)`}
+            value={decimalFormatter.format(purchaseOrder.vatAmount)}
           />
           <SummaryRow
             label="Chi phí khác"
-            value={currencyFormatter.format(purchaseOrder.otherCost)}
+            value={decimalFormatter.format(purchaseOrder.otherCost)}
           />
           {missingUnitPriceCount > 0 && (
             <p className="text-xs text-warning">
@@ -97,7 +94,7 @@ export function PurchaseOrderSummaryCard({
             Tổng tiền (VNĐ)
           </p>
           <p className="text-base font-medium text-foreground tabular-nums">
-            {currencyFormatter.format(purchaseOrder.totalAmount)}
+            {decimalFormatter.format(purchaseOrder.totalAmount)}
           </p>
         </div>
       </div>

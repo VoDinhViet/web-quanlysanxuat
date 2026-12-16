@@ -25,14 +25,13 @@ import {
 } from '@/components/ui/tooltip';
 import { ProductionExecutionImageCell } from '@/features/production-execution/components/primitives/ProductionExecutionJobTableCells';
 import type { PartRow } from '@/features/production-execution/constants/production-execution-parts';
+import { decimalFormatter } from '@/lib/currency';
 import { OperationType } from '@/lib/types/operation.type';
 import type { OutsourceableOperation } from '@/lib/types/outsourcing-order.type';
 import type { ProductionJobStatus } from '@/lib/types/production-job.type';
 import { cn } from '@/lib/utils';
 
 const columnCount = 11;
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
-
 type ProductionExecutionPartsTableProps = {
   productionJobId: string;
   rows: PartRow[];
@@ -175,16 +174,16 @@ function PartTableRow({
         )}
       </TableCell>
       <TableCell className="text-center tabular-nums">
-        {quantityFormatter.format(operation.plannedQuantity)}
+        {decimalFormatter.format(operation.plannedQuantity)}
       </TableCell>
       <TableCell className="text-center tabular-nums">
         <span className="font-medium text-foreground">
-          {quantityFormatter.format(operation.completedQuantity)}
+          {decimalFormatter.format(operation.completedQuantity)}
         </span>
         {outsourceable && (
           <p className="text-xs text-muted-foreground">
-            Đã gửi {quantityFormatter.format(outsourceable.sentQuantity)}/
-            {quantityFormatter.format(operation.plannedQuantity)}
+            Đã gửi {decimalFormatter.format(outsourceable.sentQuantity)}/
+            {decimalFormatter.format(operation.plannedQuantity)}
           </p>
         )}
       </TableCell>
@@ -196,7 +195,7 @@ function PartTableRow({
             : 'text-muted-foreground',
         )}
       >
-        {quantityFormatter.format(operation.rejectedQuantity)}
+        {decimalFormatter.format(operation.rejectedQuantity)}
       </TableCell>
       <TableCell className="text-center text-muted-foreground">
         {formatJobOperationDueDate(operation.completedDate)}

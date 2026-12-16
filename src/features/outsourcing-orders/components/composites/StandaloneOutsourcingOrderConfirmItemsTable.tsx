@@ -9,11 +9,7 @@ import {
 } from '@/components/ui/table';
 import type { OutsourcingOrderItemTotals } from '@/features/outsourcing-orders/constants/outsourcing-order-item-totals';
 import type { StandaloneOutsourcingOrderItemValue } from '@/features/outsourcing-orders/schemas/standalone-outsourcing-order.schema';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
-const decimalFormatter = new Intl.NumberFormat('vi-VN', {
-  maximumFractionDigits: 2,
-});
+import { decimalFormatter } from '@/lib/currency';
 
 function formatOptionalDecimal(value: number | undefined) {
   return value === undefined ? '—' : decimalFormatter.format(value);
@@ -62,7 +58,7 @@ export function StandaloneOutsourcingOrderConfirmItemsTable({
               </TableCell>
               <TableCell>{unitNameById.get(item.unitId) ?? '—'}</TableCell>
               <TableCell className="text-right tabular-nums">
-                {quantityFormatter.format(item.quantity ?? 0)}
+                {decimalFormatter.format(item.quantity ?? 0)}
               </TableCell>
               <TableCell className="text-right tabular-nums">
                 {formatOptionalDecimal(item.weight)}
@@ -82,7 +78,7 @@ export function StandaloneOutsourcingOrderConfirmItemsTable({
               Tổng
             </TableCell>
             <TableCell className="text-right font-medium tabular-nums">
-              {quantityFormatter.format(totals.totalQuantity)}
+              {decimalFormatter.format(totals.totalQuantity)}
             </TableCell>
             <TableCell className="text-right font-medium tabular-nums">
               {decimalFormatter.format(totals.totalWeight)}

@@ -4,11 +4,10 @@ import { format, parseISO } from 'date-fns';
 import { ItemImageCell } from '@/components/shared/primitives/ItemImageCell';
 
 import { Checkbox } from '@/components/ui/checkbox';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import { vnZone } from '@/lib/time';
 import type { PendingOrderItem } from '@/lib/types/outsourcing-receipt.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const pendingOrderItemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -156,7 +155,7 @@ export function buildCreateOutsourcingReceiptPickerColumns({
         headerClassName: 'w-24 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     pendingOrderItemColumnHelper.accessor('receivedQuantity', {
       header: 'SL đã nhận',
@@ -164,7 +163,7 @@ export function buildCreateOutsourcingReceiptPickerColumns({
         headerClassName: 'w-24 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     pendingOrderItemColumnHelper.display({
       id: 'remaining',
@@ -174,7 +173,7 @@ export function buildCreateOutsourcingReceiptPickerColumns({
         const remaining = row.original.quantity - row.original.receivedQuantity;
         return remaining > 0 ? (
           <span className="font-medium text-foreground tabular-nums">
-            {quantityFormatter.format(remaining)}
+            {decimalFormatter.format(remaining)}
           </span>
         ) : (
           <span className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">

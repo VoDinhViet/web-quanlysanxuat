@@ -17,9 +17,8 @@ import {
   resolveDefaultRequisitionQuantity,
 } from '@/features/inventory-requisitions/schemas/create-inventory-requisition.schema';
 import { withForm } from '@/hooks/use-app-form';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 // Bảng nhập SL lãnh + ghi chú cho các dòng đã chọn ở bước ②, cùng khuôn
 // CreateInventoryReceiptPurchaseItemsSection.tsx. useField, không phải form.Field's render-prop —
@@ -132,7 +131,7 @@ export const CreateInventoryRequisitionItemsSection = withForm({
           <span>
             Tổng SL lãnh:{' '}
             <span className="font-medium text-foreground tabular-nums">
-              {quantityFormatter.format(totalQuantity)}
+              {decimalFormatter.format(totalQuantity)}
             </span>
           </span>
         </div>

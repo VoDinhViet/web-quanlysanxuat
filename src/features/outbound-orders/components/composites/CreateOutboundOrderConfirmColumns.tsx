@@ -1,10 +1,9 @@
 import { Link } from '@tanstack/react-router';
 import { createColumnHelper } from '@tanstack/react-table';
 import type { CreateOutboundOrderItemValue } from '@/features/outbound-orders/schemas/create-outbound-order.schema';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { UnfulfilledOrderItem } from '@/lib/types/outbound-order.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const confirmColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -111,7 +110,7 @@ export function buildCreateOutboundOrderConfirmColumns(
         )?.orderedQuantity;
         return orderedQuantity === undefined
           ? '—'
-          : quantityFormatter.format(orderedQuantity);
+          : decimalFormatter.format(orderedQuantity);
       },
     }),
     confirmColumnHelper.display({
@@ -127,7 +126,7 @@ export function buildCreateOutboundOrderConfirmColumns(
         )?.issuedQuantity;
         return issuedQuantity === undefined
           ? '—'
-          : quantityFormatter.format(issuedQuantity);
+          : decimalFormatter.format(issuedQuantity);
       },
     }),
     confirmColumnHelper.display({
@@ -144,7 +143,7 @@ export function buildCreateOutboundOrderConfirmColumns(
           0,
           source.orderedQuantity - source.issuedQuantity,
         );
-        return quantityFormatter.format(remaining);
+        return decimalFormatter.format(remaining);
       },
     }),
     confirmColumnHelper.accessor('quantity', {
@@ -153,7 +152,7 @@ export function buildCreateOutboundOrderConfirmColumns(
         headerClassName: 'w-20 text-right',
         cellClassName: 'text-right tabular-nums font-medium text-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue() ?? 0),
+      cell: ({ getValue }) => decimalFormatter.format(getValue() ?? 0),
     }),
     confirmColumnHelper.accessor('note', {
       header: 'Ghi chú',

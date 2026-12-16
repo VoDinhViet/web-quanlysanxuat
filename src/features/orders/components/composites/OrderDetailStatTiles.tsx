@@ -1,12 +1,6 @@
-import { vndFormatter } from '@/lib/currency';
+import { decimalFormatter } from '@/lib/currency';
 import type { OrderDetail, OrderItem } from '@/lib/types/order.type';
-import { cn } from '@/lib/utils';
-
-const countFormatter = new Intl.NumberFormat('vi-VN');
-// `issuedPercent` is already computed on a 0–100 scale (see below) — plain number format +
-// "%", not Intl's `style: "percent"` (which expects a 0–1 fraction), same idiom as
-// logic/order-stat-tiles.ts's percentFormatter.
-const percentFormatter = new Intl.NumberFormat('vi-VN');
+import { cn, roundDecimal } from '@/lib/utils';
 
 type StatTile = {
   label: string;
@@ -40,26 +34,26 @@ export function OrderDetailStatTiles({
     order.subtotal > 0
       ? Math.round((issuedSubtotal / order.subtotal) * 100)
       : 0;
-  const issuedVnd = (order.totalVnd * issuedPercent) / 100;
+  const issuedVnd = roundDecimal((order.totalVnd * issuedPercent) / 100, 2);
   const remainingVnd = order.totalVnd - issuedVnd;
 
   const tiles: StatTile[] = [
     {
       label: 'Tổng giá trị',
-      value: `${vndFormatter.format(order.totalVnd)} VND`,
+      value: `${decimalFormatter.format(order.totalVnd)} VND`,
       subtitle: null,
       toneClassName: 'bg-muted/50 text-foreground',
     },
     {
       label: 'Đã giao',
-      value: `${vndFormatter.format(issuedVnd)} VND`,
-      subtitle: `${percentFormatter.format(issuedPercent)}%`,
+      value: `${decimalFormatter.format(issuedVnd)} VND`,
+      subtitle: `${decimalFormatter.format(issuedPercent)}%`,
       toneClassName: 'bg-success/10 text-success',
     },
     {
       label: 'Còn lại',
-      value: `${vndFormatter.format(remainingVnd)} VND`,
-      subtitle: `${percentFormatter.format(100 - issuedPercent)}%`,
+      value: `${decimalFormatter.format(remainingVnd)} VND`,
+      subtitle: `${decimalFormatter.format(100 - issuedPercent)}%`,
       toneClassName:
         remainingVnd < 0
           ? 'bg-destructive/10 text-destructive'
@@ -67,7 +61,7 @@ export function OrderDetailStatTiles({
     },
     {
       label: 'Số lượng',
-      value: `${countFormatter.format(totalQuantity)} SP`,
+      value: `${decimalFormatter.format(totalQuantity)} SP`,
       subtitle: null,
       toneClassName: 'bg-muted/50 text-foreground',
     },

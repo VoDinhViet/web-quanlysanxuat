@@ -20,6 +20,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { requestProductionJobQc } from '@/features/production-jobs/api/server-functions/request-production-job-qc.api';
+import { decimalFormatter } from '@/lib/currency';
 import type { ProductionJobDetail } from '@/lib/types/production-job.type';
 
 type RequestProductionJobQcDialogProps = {
@@ -58,7 +59,7 @@ export function RequestProductionJobQcDialog({
         }),
       ]);
       toast.success(
-        `Đã yêu cầu OQC cho Job ${job.code}: lô ${quantity} đã gửi QC kiểm tra`,
+        `Đã yêu cầu OQC cho Job ${job.code}: lô ${decimalFormatter.format(quantity)} đã gửi QC kiểm tra`,
       );
     },
   });
@@ -92,7 +93,7 @@ export function RequestProductionJobQcDialog({
 
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="oqc-lot-quantity">
-            Số lượng lô OQC (tối đa {maxQuantity})
+            Số lượng lô OQC (tối đa {decimalFormatter.format(maxQuantity)})
           </Label>
           <Input
             id="oqc-lot-quantity"
@@ -106,7 +107,8 @@ export function RequestProductionJobQcDialog({
           />
           {!isQuantityValid ? (
             <p className="text-xs text-destructive">
-              Nhập số lượng lớn hơn 0 và không quá {maxQuantity}.
+              Nhập số lượng lớn hơn 0 và không quá{' '}
+              {decimalFormatter.format(maxQuantity)}.
             </p>
           ) : null}
         </div>

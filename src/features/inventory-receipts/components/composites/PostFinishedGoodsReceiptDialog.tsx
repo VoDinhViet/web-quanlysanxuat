@@ -26,10 +26,12 @@ import {
 } from '@/components/ui/table';
 import { finishedGoodsReceiptItemsQueryOptions } from '@/features/inventory-receipts/api/options/finished-goods-receipt-items.options';
 import { postFinishedGoodsReceipt } from '@/features/inventory-receipts/api/server-functions/post-finished-goods-receipt.api';
+import { decimalFormatter } from '@/lib/currency';
 import type {
   InventoryReceiptDetail,
   InventoryReceiptItem,
 } from '@/lib/types/inventory-receipt.type';
+import { roundDecimal } from '@/lib/utils';
 
 type PostFinishedGoodsReceiptDialogProps = {
   inventoryReceipt: InventoryReceiptDetail;
@@ -45,18 +47,16 @@ type CountedLine = {
 // Dòng kho đã sửa: nhớ SL trên phiếu để chấm lỗi được cả khi dòng đang nằm ở trang khác.
 type EditedLine = CountedLine & { orderedQuantity: number };
 
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
-
 const LINES_PER_PAGE = 10;
 
-// `numeric(18,3)`: làm tròn 3 số lẻ để phép trừ không dính sai số dấu phẩy động.
+// Rounded to the quantity column's scale so the subtraction carries no float noise.
 function getShortageQuantity(
   orderedQuantity: number,
   actualQuantity: number | undefined,
 ): number {
   if (actualQuantity === undefined) return 0;
 
-  return Math.round((orderedQuantity - actualQuantity) * 1000) / 1000;
+  return roundDecimal(orderedQuantity - actualQuantity);
 }
 
 // Dòng nào sai thì trả câu báo lỗi ngắn, dòng hợp lệ trả null.
@@ -112,7 +112,7 @@ function ReceivedQuantityRow({
       </TableCell>
       <TableCell className="text-right tabular-nums">
         <span className="font-medium text-foreground">
-          {quantityFormatter.format(receiptItem.quantity)}
+          {decimalFormatter.format(receiptItem.quantity)}
         </span>{' '}
         <span className="text-xs text-muted-foreground">
           {receiptItem.unit.name}
@@ -126,7 +126,7 @@ function ReceivedQuantityRow({
             value={countedLine.actualQuantity ?? ''}
             thousandSeparator="."
             decimalSeparator=","
-            decimalScale={3}
+            decimalScale={4}
             allowNegative={false}
             isAllowed={({ floatValue }) =>
               floatValue === undefined || floatValue <= receiptItem.quantity
@@ -146,7 +146,7 @@ function ReceivedQuantityRow({
       <TableCell className="text-right">
         {isShort ? (
           <Badge variant="warning">
-            {quantityFormatter.format(shortageQuantity)}
+            {decimalFormatter.format(shortageQuantity)}
           </Badge>
         ) : (
           <span className="text-muted-foreground">—</span>
@@ -332,7 +332,7 @@ export function PostFinishedGoodsReceiptDialog({
 
         {totalShortageQuantity > 0 && (
           <p className="rounded-lg bg-warning-soft px-3 py-2 text-xs text-warning-ink">
-            Tổng thiếu {quantityFormatter.format(totalShortageQuantity)} — hệ
+            Tổng thiếu {decimalFormatter.format(totalShortageQuantity)} — hệ
             thống tự lập NCR cho số thiếu để Giám đốc duyệt và làm lại.
           </p>
         )}

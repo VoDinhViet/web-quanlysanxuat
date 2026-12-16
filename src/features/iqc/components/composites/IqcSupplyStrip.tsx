@@ -5,11 +5,10 @@ import type { ReactNode } from 'react';
 
 import { LinkButton } from '@/components/ui/button';
 import { itemQueryOptions } from '@/features/products/api';
+import { decimalFormatter } from '@/lib/currency';
 import { resolveFileUrl, resolveThumbnailUrl } from '@/lib/file-url';
 import type { FileResource } from '@/lib/types/file.type';
 import type { IqcDetail } from '@/lib/types/iqc.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 type IqcSupplyStripProps = {
   iqc: IqcDetail;
@@ -56,7 +55,7 @@ function IqcItemSupplyStrip({ iqc, itemRef }: IqcItemSupplyStripProps) {
           label="Số lượng"
           value={
             <span className="font-mono text-primary">
-              {quantityFormatter.format(iqc.quantity)}
+              {decimalFormatter.format(iqc.quantity)}
             </span>
           }
         />
@@ -98,7 +97,7 @@ function IqcSnapshotSupplyStrip({ iqc }: IqcSupplyStripProps) {
           label="Số lượng"
           value={
             <span className="font-mono text-primary">
-              {quantityFormatter.format(iqc.quantity)}
+              {decimalFormatter.format(iqc.quantity)}
             </span>
           }
         />

@@ -14,7 +14,7 @@ type NumericCellInputProps = {
   min?: number;
   // Ceiling enforced while typing and on blur
   max?: number;
-  // Most decimals the user can type (e.g. 4 for an order unit price) — omit for no limit.
+  // Most decimals the user can type: 4 for quantities (the default), fewer for money, 6 for BOM norms.
   decimalScale?: number;
   // Override the default h-8/text-xs sizing for a caller whose row has more room (e.g. a
   // 2-input picker step) — omit to keep every other caller's compact grid-cell sizing unchanged.
@@ -40,7 +40,7 @@ export function NumericCellInput({
   placeholder,
   min,
   max,
-  decimalScale,
+  decimalScale = 4,
   className,
   'aria-label': ariaLabel,
 }: NumericCellInputProps) {

@@ -237,6 +237,7 @@ function CreatePartItemForm({
             {(field) => (
               <field.NumberField
                 label="Số lượng định mức"
+                decimalScale={6}
                 required
                 placeholder="Ví dụ: 1"
               />

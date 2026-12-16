@@ -11,10 +11,9 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import type { CreateOutboundOrderItemValue } from '@/features/outbound-orders/schemas/create-outbound-order.schema';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { UnfulfilledOrderItem } from '@/lib/types/outbound-order.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const createOutboundOrderItemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -129,7 +128,7 @@ export function buildCreateOutboundOrderItemColumns({
         )?.orderedQuantity;
         return orderedQuantity === undefined
           ? '—'
-          : quantityFormatter.format(orderedQuantity);
+          : decimalFormatter.format(orderedQuantity);
       },
     }),
     createOutboundOrderItemColumnHelper.display({
@@ -145,7 +144,7 @@ export function buildCreateOutboundOrderItemColumns({
         )?.issuedQuantity;
         return issuedQuantity === undefined
           ? '—'
-          : quantityFormatter.format(issuedQuantity);
+          : decimalFormatter.format(issuedQuantity);
       },
     }),
     createOutboundOrderItemColumnHelper.display({
@@ -164,7 +163,7 @@ export function buildCreateOutboundOrderItemColumns({
         );
         return (
           <span className="font-medium text-foreground">
-            {quantityFormatter.format(remaining)}
+            {decimalFormatter.format(remaining)}
           </span>
         );
       },
@@ -183,7 +182,7 @@ export function buildCreateOutboundOrderItemColumns({
         )?.availableQuantity;
         return availableQuantity === undefined
           ? '—'
-          : quantityFormatter.format(availableQuantity);
+          : decimalFormatter.format(availableQuantity);
       },
     }),
     createOutboundOrderItemColumnHelper.display({
@@ -218,12 +217,12 @@ export function buildCreateOutboundOrderItemColumns({
             />
             {exceedsRemaining ? (
               <p className="mt-1 text-right text-xs text-destructive">
-                Vượt SL còn lại ({quantityFormatter.format(remaining)})
+                Vượt SL còn lại ({decimalFormatter.format(remaining)})
               </p>
             ) : exceedsAvailable ? (
               <p className="mt-1 text-right text-xs text-amber-600 dark:text-amber-400">
                 Vượt tồn khả dụng (
-                {quantityFormatter.format(source.availableQuantity)})
+                {decimalFormatter.format(source.availableQuantity)})
               </p>
             ) : null}
           </div>

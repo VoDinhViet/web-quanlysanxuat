@@ -2,10 +2,9 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { ItemImageCell } from '@/components/shared/primitives/ItemImageCell';
 
 import { Checkbox } from '@/components/ui/checkbox';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { OutsourceableOperation } from '@/lib/types/outsourcing-order.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const outsourcingOrderPickerColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -126,7 +125,7 @@ export function buildCreateOutsourcingOrderPickerColumns({
         headerClassName: 'w-28 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     outsourcingOrderPickerColumnHelper.accessor('sentQuantity', {
       header: 'Đã gửi',
@@ -134,7 +133,7 @@ export function buildCreateOutsourcingOrderPickerColumns({
         headerClassName: 'w-24 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     outsourcingOrderPickerColumnHelper.display({
       id: 'remaining',
@@ -143,7 +142,7 @@ export function buildCreateOutsourcingOrderPickerColumns({
       cell: ({ row }) =>
         row.original.remainingQuantity > 0 ? (
           <span className="font-medium text-foreground tabular-nums">
-            {quantityFormatter.format(row.original.remainingQuantity)}
+            {decimalFormatter.format(row.original.remainingQuantity)}
           </span>
         ) : (
           <span className="inline-flex items-center rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">

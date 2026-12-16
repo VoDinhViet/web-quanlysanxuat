@@ -21,9 +21,8 @@ import {
   ViewDetailAction,
 } from '@/features/products/components/primitives/BomTreeActions';
 import type { BomTree } from '@/features/products/utils/bom-tree';
+import { factorFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const bomColumnHelper = createColumnHelper<typeof appTableFeatures, BomTree>();
 
@@ -96,7 +95,7 @@ export function createBomColumns(
         headerClassName: 'w-24 text-center',
         cellClassName: 'text-center font-medium text-foreground tabular-nums',
       },
-      cell: ({ getValue }) => quantityFormatter.format(getValue()),
+      cell: ({ getValue }) => factorFormatter.format(getValue()),
     }),
     bomColumnHelper.accessor('unit', {
       header: 'ĐVT',

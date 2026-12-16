@@ -6,6 +6,7 @@ import {
   OutboundOrderStatusBadge,
 } from '@/features/outbound-orders/components/primitives/OutboundOrderBadges';
 import { OutboundOrderActionsCell } from '@/features/outbound-orders/components/primitives/OutboundOrderTableCells';
+import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import { vnZone } from '@/lib/time';
 import type { OutboundOrder } from '@/lib/types/outbound-order.type';
@@ -13,8 +14,6 @@ import {
   fulfillmentTypeLabels,
   OutboundOrderStatus,
 } from '@/lib/types/outbound-order.type';
-
-const quantityFormatter = new Intl.NumberFormat('vi-VN');
 
 const col = createColumnHelper<typeof appTableFeatures, OutboundOrder>();
 
@@ -91,7 +90,7 @@ export const outboundOrdersColumns = col.columns([
       headerClassName: 'min-w-24 text-right',
       cellClassName: 'text-right text-xs',
     },
-    cell: ({ getValue }) => quantityFormatter.format(getValue()),
+    cell: ({ getValue }) => decimalFormatter.format(getValue()),
   }),
 
   col.accessor('status', {
