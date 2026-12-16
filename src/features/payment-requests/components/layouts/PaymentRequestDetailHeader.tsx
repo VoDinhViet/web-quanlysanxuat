@@ -1,14 +1,17 @@
 import { AltArrowLeft } from '@solar-icons/react';
 import { Link } from '@tanstack/react-router';
+import { useServerFn } from '@tanstack/react-start';
 import { format, parseISO } from 'date-fns';
 import type { ReactNode } from 'react';
 
+import { PdfExportActions } from '@/components/shared/composites/PdfExportActions';
 import { LinkButton } from '@/components/ui/button';
+import { exportPaymentRequestPdf } from '@/features/payment-requests/api/server-functions/export-payment-request-pdf.api';
 import { PaymentRequestAmountStrip } from '@/features/payment-requests/components/composites/PaymentRequestAmountStrip';
 import { PaymentRequestUrgencyToggle } from '@/features/payment-requests/components/composites/PaymentRequestUrgencyToggle';
 import { PaymentRequestDetailActions } from '@/features/payment-requests/components/layouts/PaymentRequestDetailActions';
 import { PaymentRequestStatusBadge } from '@/features/payment-requests/components/primitives/PaymentRequestBadges';
-import { decimalFormatter } from '@/lib/currency';
+import { currencySymbols, decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import type { PaymentRequestDetail } from '@/lib/types/payment-request.type';
 import { PaymentRequestStatus } from '@/lib/types/payment-request.type';
@@ -31,6 +34,8 @@ export function PaymentRequestDetailHeader({
   onSave,
   onRevert,
 }: PaymentRequestDetailHeaderProps) {
+  const exportPaymentRequestPdfFn = useServerFn(exportPaymentRequestPdf);
+
   return (
     <div className="flex flex-col gap-4 px-4 py-4 sm:px-5">
       {/* Back + code + badge, cùng hàng với action buttons — cả 2 là 1 hàng flex full width, để
@@ -64,13 +69,25 @@ export function PaymentRequestDetailHeader({
           />
         </div>
 
-        <PaymentRequestDetailActions
-          paymentRequest={paymentRequest}
-          hasUnsavedChanges={hasUnsavedChanges}
-          isSaving={isSaving}
-          onSave={onSave}
-          onRevert={onRevert}
-        />
+        {/* Printing works in every status, so it sits outside the status actions. */}
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+          <PdfExportActions
+            fetchPdf={() =>
+              exportPaymentRequestPdfFn({
+                data: { paymentRequestId: paymentRequest.id },
+              })
+            }
+            permission="purchasing:read"
+            documentName="đề nghị thanh toán"
+          />
+          <PaymentRequestDetailActions
+            paymentRequest={paymentRequest}
+            hasUnsavedChanges={hasUnsavedChanges}
+            isSaving={isSaving}
+            onSave={onSave}
+            onRevert={onRevert}
+          />
+        </div>
       </div>
 
       <PaymentRequestAmountStrip paymentRequest={paymentRequest} />
@@ -98,7 +115,7 @@ export function PaymentRequestDetailHeader({
         />
         <MetaField
           label="Giá trị PO"
-          value={`${decimalFormatter.format(paymentRequest.purchaseOrderTotalAmount)} ₫`}
+          value={`${decimalFormatter.format(paymentRequest.purchaseOrderTotalAmount)} ${currencySymbols[paymentRequest.currency]}`}
         />
         <MetaField
           label="Ngày tạo YCTT"

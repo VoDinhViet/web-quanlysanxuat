@@ -18,6 +18,7 @@ import { purchaseQuotationItemsColumns } from '@/features/purchase-quotations/co
 import { PurchaseQuotationSupplierCompareTable } from '@/features/purchase-quotations/components/composites/PurchaseQuotationSupplierCompareTable';
 import { PurchaseQuotationApprovalBar } from '@/features/purchase-quotations/components/layouts/PurchaseQuotationApprovalBar';
 import { useHasPermission } from '@/hooks/use-permissions';
+import { factorFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import type {
   PurchaseQuotationDetail,
@@ -57,6 +58,8 @@ export function PurchaseQuotationDetailQuotesSection({
           Bảng so sánh báo giá
         </h2>
         <span className="text-xs font-medium text-muted-foreground">
+          {purchaseQuotation.exchangeRate !== null &&
+            `Tỷ giá: 1 USD = ${factorFormatter.format(purchaseQuotation.exchangeRate)} ₫ · `}
           {selectable
             ? 'Chọn 1 NCC thắng thầu cho mỗi vật tư bên dưới'
             : 'Giá gần nhất, ngày mua chỉ để tham khảo'}
@@ -127,6 +130,7 @@ export function PurchaseQuotationDetailQuotesSection({
                       </p>
                       <PurchaseQuotationSupplierCompareTable
                         item={row.original}
+                        exchangeRate={purchaseQuotation.exchangeRate}
                         selectable={selectable}
                         selectedSupplierId={selectedSuppliers[row.original.id]}
                         onSelectSupplier={(quotationItemSupplierId) =>

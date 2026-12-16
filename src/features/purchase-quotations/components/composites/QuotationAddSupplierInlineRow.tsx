@@ -3,6 +3,7 @@ import { TableCell, TableRow } from '@/components/ui/table';
 import { QuotationTreeGuide } from '@/features/purchase-quotations/components/composites/QuotationTreeGuide';
 import type { QuotationItemSupplierValue } from '@/features/purchase-quotations/schemas/create-purchase-quotation.schema';
 import { useGetSupplierOptions } from '@/features/suppliers/api';
+import { Currency } from '@/lib/types/order.type';
 
 type QuotationAddSupplierInlineRowProps = {
   itemIndex: number;
@@ -51,6 +52,7 @@ export function QuotationAddSupplierInlineRow({
                   supplierId: supplier.id,
                   supplierLabel: supplier.name,
                   unitPrice: undefined,
+                  currency: Currency.VND,
                   quotationUnit: undefined,
                   quotationQuantity: undefined,
                   leadTimeDays: undefined,

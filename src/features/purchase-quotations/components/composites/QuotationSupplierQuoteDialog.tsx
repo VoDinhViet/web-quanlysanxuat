@@ -13,14 +13,27 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { QuotationSupplierAttachment } from '@/features/purchase-quotations/components/composites/QuotationSupplierAttachment';
 import type {
   PickedQuotationItemValue,
   QuotationItemSupplierValue,
 } from '@/features/purchase-quotations/schemas/create-purchase-quotation.schema';
-import { decimalFormatter } from '@/lib/currency';
+import {
+  currencySymbols,
+  currencyUnitLabels,
+  decimalFormatter,
+  moneyDecimals,
+} from '@/lib/currency';
 import { vnZone } from '@/lib/time';
+import { Currency } from '@/lib/types/order.type';
 import type { PurchaseQuotationLastPurchase } from '@/lib/types/purchase-quotation.type';
 import { hasPendingUploads } from '@/lib/upload-file';
 import { cn, roundDecimal } from '@/lib/utils';
@@ -56,10 +69,12 @@ export function QuotationSupplierQuoteDialog({
     0,
   );
   const quantity = supplier.quotationQuantity ?? baseQuantity;
+  const currency = supplier.currency ?? Currency.VND;
+  const symbol = currencySymbols[currency];
   const hasPrice = supplier.unitPrice != null;
   const total =
     supplier.unitPrice != null
-      ? roundDecimal(supplier.unitPrice * quantity, 2)
+      ? roundDecimal(supplier.unitPrice * quantity, moneyDecimals(currency))
       : null;
   const isIncompleteSpec =
     Boolean(supplier.quotationUnit?.trim()) !==
@@ -110,7 +125,8 @@ export function QuotationSupplierQuoteDialog({
               <>
                 <span>· Giá gần nhất:</span>
                 <strong className="text-foreground">
-                  {decimalFormatter.format(lastPurchase.unitPrice)} ₫
+                  {decimalFormatter.format(lastPurchase.unitPrice)}{' '}
+                  {currencySymbols[lastPurchase.currency]}
                 </strong>
                 {lastPurchaseDate &&
                   isValid(lastPurchaseDate) &&
@@ -130,20 +146,44 @@ export function QuotationSupplierQuoteDialog({
               htmlFor="supplier-unit-price"
               className="text-xs font-medium"
             >
-              Đơn giá báo (VNĐ) <span className="text-destructive">*</span>
+              Đơn giá báo <span className="text-destructive">*</span>
             </Label>
-            <NumericCellInput
-              value={supplier.unitPrice}
-              decimalScale={2}
-              placeholder="Nhập đơn giá..."
-              min={0}
-              disabled={disabled}
-              className={cn(
-                'h-9 w-full text-right font-medium tabular-nums',
-                !hasPrice && 'border-warning/60 placeholder:text-warning/70',
-              )}
-              onValueChange={(unitPrice) => onChange({ unitPrice })}
-            />
+            <div className="flex items-center gap-2">
+              <NumericCellInput
+                value={supplier.unitPrice}
+                decimalScale={moneyDecimals(currency)}
+                placeholder="Nhập đơn giá..."
+                min={0}
+                disabled={disabled}
+                className={cn(
+                  'h-9 min-w-0 flex-1 text-right font-medium tabular-nums',
+                  !hasPrice && 'border-warning/60 placeholder:text-warning/70',
+                )}
+                onValueChange={(unitPrice) => onChange({ unitPrice })}
+              />
+              <Select
+                items={currencyUnitLabels}
+                value={currency}
+                disabled={disabled}
+                onValueChange={(value) => {
+                  if (value !== null) onChange({ currency: value });
+                }}
+              >
+                <SelectTrigger
+                  aria-label="Tiền tệ báo giá"
+                  className="w-24 shrink-0 text-xs"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.values(Currency).map((option) => (
+                    <SelectItem key={option} value={option}>
+                      {currencyUnitLabels[option]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
           </div>
 
           {/* 2. Thành tiền (tính tự động) */}
@@ -154,11 +194,11 @@ export function QuotationSupplierQuoteDialog({
             <div className="flex h-9 items-center justify-between rounded-md bg-muted/40 px-3 text-xs">
               <span className="truncate text-muted-foreground">
                 {supplier.unitPrice != null
-                  ? `= ${decimalFormatter.format(supplier.unitPrice)} ₫ × ${decimalFormatter.format(quantity)} ${supplier.quotationUnit || item.unit}`
+                  ? `= ${decimalFormatter.format(supplier.unitPrice)} ${symbol} × ${decimalFormatter.format(quantity)} ${supplier.quotationUnit || item.unit}`
                   : 'Chưa có giá'}
               </span>
               <span className="shrink-0 text-sm font-semibold text-primary tabular-nums">
-                {total != null ? decimalFormatter.format(total) : '0'} ₫
+                {total != null ? decimalFormatter.format(total) : '0'} {symbol}
               </span>
             </div>
           </div>

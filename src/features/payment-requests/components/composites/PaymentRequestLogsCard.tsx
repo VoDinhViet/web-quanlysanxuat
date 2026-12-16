@@ -103,7 +103,9 @@ export function PaymentRequestLogsCard({
                   <TableCell>
                     {paymentRequestLogActionLabels[log.action]}
                   </TableCell>
-                  <TableCell>{log.content}</TableCell>
+                  <TableCell className="whitespace-normal">
+                    {log.content}
+                  </TableCell>
                 </TableRow>
               ))
             )}

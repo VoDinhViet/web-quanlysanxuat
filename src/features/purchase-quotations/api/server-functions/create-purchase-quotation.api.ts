@@ -15,8 +15,9 @@ import { emptyToUndefined } from '@/lib/zod-transforms';
 // allows explicit `null` for the header-level `note` (never sent here — an empty header note is
 // simply omitted), so every other optional field must OMIT its key instead, or the request 422s.
 const createQuotationPayloadSchema = createQuotationFormSchema.transform(
-  ({ items, note }) => ({
+  ({ items, note, exchangeRate }) => ({
     note: emptyToUndefined(note),
+    exchangeRate,
     items: items.map((item) => ({
       itemId: item.itemId,
       allocations: item.allocations.map((allocation) => ({
@@ -29,6 +30,7 @@ const createQuotationPayloadSchema = createQuotationFormSchema.transform(
       suppliers: item.suppliers.map((supplier) => ({
         supplierId: supplier.supplierId,
         unitPrice: supplier.unitPrice,
+        currency: supplier.currency,
         quotationUnit: emptyToUndefined(supplier.quotationUnit ?? ''),
         quotationQuantity: supplier.quotationQuantity,
         leadTimeDays: supplier.leadTimeDays,
@@ -65,6 +67,8 @@ function resolveCreatePurchaseQuotationErrorMessage(error: unknown): string {
       return 'Đơn vị báo giá và số lượng báo giá không hợp lệ. Vui lòng nhập cả hai hoặc để trống.';
     case 'file.error.not_found':
       return 'Tệp đính kèm báo giá không còn tồn tại. Vui lòng gỡ và tải lên lại.';
+    case 'purchase_quotation.error.exchange_rate_required':
+      return 'Vui lòng nhập tỷ giá cho giá báo bằng USD.';
     case 'auth.error.forbidden':
       return 'Bạn không có quyền tạo báo giá.';
     default:

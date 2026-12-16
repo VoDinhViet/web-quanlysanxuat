@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { fileFieldSchema } from '@/lib/file-field.schema';
+import { Currency } from '@/lib/types/order.type';
 import type { PurchaseQuotationDetail } from '@/lib/types/purchase-quotation.type';
 
 // Real backend constraint: one purchase_quotations row can carry any number of vật tư, and each
@@ -21,6 +22,8 @@ const quotationItemSupplierFields = {
     .min(0, 'Giá báo không được âm')
     .optional()
     .pipe(z.number('Vui lòng nhập giá báo')),
+  // `.default` keeps localStorage drafts saved before this key valid.
+  currency: z.enum(Currency).default(Currency.VND),
   quotationUnit: z
     .string()
     .trim()
@@ -121,11 +124,21 @@ export const createQuotationFormSchema = z
     // Ghi chú chung của phiếu báo giá (khác `note` từng NCC ở từng dòng); `.default` để bản nháp
     // localStorage cũ (chưa có khoá này) vẫn hợp lệ.
     note: z.string().trim().max(1000, 'Ghi chú tối đa 1000 ký tự').default(''),
+    // VND per 1 USD, one rate for the whole quotation.
+    exchangeRate: z.number().positive('Tỷ giá phải lớn hơn 0').optional(),
   })
   .refine((value) => value.items.some((item) => item.suppliers.length > 0), {
     message: 'Thêm ít nhất 1 NCC cho một vật tư bất kỳ',
     path: ['items'],
-  });
+  })
+  .refine(
+    (value) =>
+      value.exchangeRate !== undefined ||
+      !value.items.some((item) =>
+        item.suppliers.some((supplier) => supplier.currency === Currency.USD),
+      ),
+    { message: 'Vui lòng nhập tỷ giá USD', path: ['exchangeRate'] },
+  );
 
 export type CreateQuotationFormSchema = z.input<
   typeof createQuotationFormSchema
@@ -134,6 +147,7 @@ export type CreateQuotationFormSchema = z.input<
 export const createQuotationFormDefaultValues: CreateQuotationFormSchema = {
   items: [],
   note: '',
+  exchangeRate: undefined,
 };
 
 export function mapQuotationDetailToFormValues(
@@ -141,6 +155,7 @@ export function mapQuotationDetailToFormValues(
 ): CreateQuotationFormSchema {
   return {
     note: quotation.note ?? '',
+    exchangeRate: quotation.exchangeRate ?? undefined,
     items: (quotation.items ?? []).map((item) => ({
       itemId: item.item.id,
       itemCode: item.item.code,
@@ -159,6 +174,7 @@ export function mapQuotationDetailToFormValues(
         supplierId: supplier.supplier.id,
         supplierLabel: `${supplier.supplier.name} (${supplier.supplier.code})`,
         unitPrice: supplier.unitPrice ?? undefined,
+        currency: supplier.currency,
         quotationUnit: supplier.quotationUnit ?? undefined,
         quotationQuantity: supplier.quotationQuantity ?? undefined,
         leadTimeDays: supplier.leadTimeDays ?? undefined,

@@ -6,11 +6,24 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import { decimalFormatter } from '@/lib/currency';
+import { currencySymbols, decimalFormatter } from '@/lib/currency';
+import type { Currency } from '@/lib/types/order.type';
 
-// Formats a VND amount — same idiom as PurchaseOrderAmountCell.
-export function PaymentRequestAmountCell({ value }: { value: number }) {
-  return <span className="tabular-nums">{decimalFormatter.format(value)}</span>;
+type PaymentRequestAmountCellProps = {
+  value: number;
+  currency: Currency;
+};
+
+// Same idiom as PurchaseOrderAmountCell.
+export function PaymentRequestAmountCell({
+  value,
+  currency,
+}: PaymentRequestAmountCellProps) {
+  return (
+    <span className="tabular-nums">
+      {decimalFormatter.format(value)} {currencySymbols[currency]}
+    </span>
+  );
 }
 
 // Icon action button with tooltip linking to the detail page (mirroring users table pattern).

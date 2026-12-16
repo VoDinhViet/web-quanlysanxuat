@@ -21,6 +21,7 @@ const headerByKey: Record<SupplyImportKey, string> = {
   leadTime: 'Thời gian giao hàng',
   description: 'Mô tả',
   note: 'Ghi chú',
+  vatPercent: 'Thuế suất VAT mặc định (%)',
 };
 
 export const importTemplateHeaders: string[] = supplyImportFields.map(

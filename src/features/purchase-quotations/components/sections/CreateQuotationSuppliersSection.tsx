@@ -23,6 +23,7 @@ import type { QuotationItemSupplierValue } from '@/features/purchase-quotations/
 import { createQuotationFormDefaultValues } from '@/features/purchase-quotations/schemas/create-purchase-quotation.schema';
 import { withForm } from '@/hooks/use-app-form';
 import { appTableFeatures } from '@/lib/table-features';
+import { Currency } from '@/lib/types/order.type';
 import type { PurchaseQuotationLastPurchase } from '@/lib/types/purchase-quotation.type';
 import { cn } from '@/lib/utils';
 
@@ -144,6 +145,9 @@ export const CreateQuotationSuppliersSection = withForm({
       (item) => item.suppliers.length > 0,
     ).length;
     const isComplete = items.length > 0 && suppliedCount === items.length;
+    const hasUsdQuote = items.some((item) =>
+      item.suppliers.some((supplier) => supplier.currency === Currency.USD),
+    );
 
     // Báo giá NCC đang chỉnh sửa trong Dialog
     const editingItem = editingQuoteTarget
@@ -311,6 +315,21 @@ export const CreateQuotationSuppliersSection = withForm({
             </TableBody>
           </Table>
         </div>
+
+        {hasUsdQuote && (
+          <form.AppField name="exchangeRate">
+            {(field) => (
+              <field.NumberField
+                label="Tỷ giá quy đổi (VNĐ cho 1 USD)"
+                required
+                placeholder="Nhập tỷ giá"
+                decimalScale={6}
+                disabled={disabled}
+                className="mt-4 max-w-xs"
+              />
+            )}
+          </form.AppField>
+        )}
 
         <form.AppField name="note">
           {(field) => (

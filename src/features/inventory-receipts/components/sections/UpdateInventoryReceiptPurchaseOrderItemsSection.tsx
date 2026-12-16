@@ -16,14 +16,16 @@ import type { InventoryReceiptItemFormValue } from '@/features/inventory-receipt
 import { updateInventoryReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/update-inventory-receipt.schema';
 import { purchaseOrderQueryOptions } from '@/features/purchase-orders/api';
 import { withForm } from '@/hooks/use-app-form';
-import { decimalFormatter } from '@/lib/currency';
+import { currencySymbols, decimalFormatter } from '@/lib/currency';
 import type { InventoryReceiptPurchaseOrderRef } from '@/lib/types/inventory-receipt.type';
+import type { Currency } from '@/lib/types/order.type';
 import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 
 type PurchaseOrderLine = PurchaseOrderDetail['items'][number];
 type PurchaseOrderLineRow = {
   line: PurchaseOrderLine;
   purchaseOrderCode: string;
+  currency: Currency;
 };
 
 function combinePurchaseOrderLines(
@@ -37,6 +39,7 @@ function combinePurchaseOrderLines(
         return purchaseOrder.items.map((line) => ({
           line,
           purchaseOrderCode: purchaseOrder.code,
+          currency: purchaseOrder.currency,
         }));
       },
     ),
@@ -140,59 +143,61 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
                         </TableCell>
                       </TableRow>
                     ) : (
-                      purchaseOrderLines.map(({ line, purchaseOrderCode }) => {
-                        const index = findIndex(line.id);
-                        const isSelected = index >= 0;
-                        const row = isSelected ? items[index] : null;
-                        const { item } = line.purchaseRequestItem;
+                      purchaseOrderLines.map(
+                        ({ line, purchaseOrderCode, currency }) => {
+                          const index = findIndex(line.id);
+                          const isSelected = index >= 0;
+                          const row = isSelected ? items[index] : null;
+                          const { item } = line.purchaseRequestItem;
 
-                        return (
-                          <TableRow
-                            key={line.id}
-                            id={line.id}
-                            className="h-14 bg-card hover:bg-muted/25"
-                          >
-                            <TableCell>
-                              <Checkbox
-                                checked={isSelected}
-                                disabled={disabled}
-                                onCheckedChange={() => toggle(line)}
-                                aria-label={`Chọn dòng ${item.code} của ${purchaseOrderCode}`}
-                              />
-                            </TableCell>
-                            <TableCell className="font-mono text-xs font-medium text-primary">
-                              {purchaseOrderCode}
-                            </TableCell>
-                            <TableCell>
-                              {item.code} — {item.name}
-                            </TableCell>
-                            <TableCell className="text-right tabular-nums">
-                              {decimalFormatter.format(line.quantity)}{' '}
-                              {item.unit.name}
-                            </TableCell>
-                            <TableCell className="text-right">
-                              <NumericFormat
-                                customInput={Input}
-                                className="ml-auto h-8 w-28 text-right text-xs"
-                                value={row?.quantity ?? ''}
-                                disabled={!isSelected || disabled}
-                                thousandSeparator="."
-                                decimalSeparator=","
-                                decimalScale={4}
-                                allowNegative={false}
-                                onValueChange={(values) =>
-                                  updateQuantity(line.id, values.floatValue)
-                                }
-                              />
-                            </TableCell>
-                            <TableCell className="text-right tabular-nums">
-                              {line.unitPrice !== null
-                                ? decimalFormatter.format(line.unitPrice)
-                                : '—'}
-                            </TableCell>
-                          </TableRow>
-                        );
-                      })
+                          return (
+                            <TableRow
+                              key={line.id}
+                              id={line.id}
+                              className="h-14 bg-card hover:bg-muted/25"
+                            >
+                              <TableCell>
+                                <Checkbox
+                                  checked={isSelected}
+                                  disabled={disabled}
+                                  onCheckedChange={() => toggle(line)}
+                                  aria-label={`Chọn dòng ${item.code} của ${purchaseOrderCode}`}
+                                />
+                              </TableCell>
+                              <TableCell className="font-mono text-xs font-medium text-primary">
+                                {purchaseOrderCode}
+                              </TableCell>
+                              <TableCell>
+                                {item.code} — {item.name}
+                              </TableCell>
+                              <TableCell className="text-right tabular-nums">
+                                {decimalFormatter.format(line.quantity)}{' '}
+                                {item.unit.name}
+                              </TableCell>
+                              <TableCell className="text-right">
+                                <NumericFormat
+                                  customInput={Input}
+                                  className="ml-auto h-8 w-28 text-right text-xs"
+                                  value={row?.quantity ?? ''}
+                                  disabled={!isSelected || disabled}
+                                  thousandSeparator="."
+                                  decimalSeparator=","
+                                  decimalScale={4}
+                                  allowNegative={false}
+                                  onValueChange={(values) =>
+                                    updateQuantity(line.id, values.floatValue)
+                                  }
+                                />
+                              </TableCell>
+                              <TableCell className="text-right tabular-nums">
+                                {line.unitPrice !== null
+                                  ? `${decimalFormatter.format(line.unitPrice)} ${currencySymbols[currency]}`
+                                  : '—'}
+                              </TableCell>
+                            </TableRow>
+                          );
+                        },
+                      )
                     )}
                   </TableBody>
                 </Table>

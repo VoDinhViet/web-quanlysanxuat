@@ -15,7 +15,6 @@ import { updatePaymentRequestExtraCost } from '@/features/payment-requests/api/s
 import { PaymentRequestFilesCard } from '@/features/payment-requests/components/composites/PaymentRequestFilesCard';
 import { PaymentRequestInfoCard } from '@/features/payment-requests/components/composites/PaymentRequestInfoCard';
 import { PaymentRequestLogsCard } from '@/features/payment-requests/components/composites/PaymentRequestLogsCard';
-import { PaymentRequestPrintSheet } from '@/features/payment-requests/components/composites/PaymentRequestPrintSheet';
 import { PaymentRequestStatusHistoryCard } from '@/features/payment-requests/components/composites/PaymentRequestStatusHistoryCard';
 import { PaymentRequestStatusNotice } from '@/features/payment-requests/components/composites/PaymentRequestStatusNotice';
 import { PaymentRequestSupplierCard } from '@/features/payment-requests/components/composites/PaymentRequestSupplierCard';
@@ -178,11 +177,6 @@ export function PaymentRequestDetailPage() {
           </div>
         </div>
       </div>
-
-      <PaymentRequestPrintSheet
-        paymentRequest={effectivePaymentRequest}
-        className="print-sheet"
-      />
     </main>
   );
 }

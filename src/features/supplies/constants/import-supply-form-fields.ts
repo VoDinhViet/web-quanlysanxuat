@@ -43,6 +43,7 @@ export const fieldGroups: FieldGroup[] = [
       'technicalStandard',
       'dimensions',
       'colorSurface',
+      'vatPercent',
     ],
   },
   {
@@ -72,6 +73,7 @@ export const placeholders: Record<SupplyImportKey, string> = {
   leadTime: 'VD: 7 ngày',
   description: 'Mô tả chi tiết về vật tư (tối đa 2000 ký tự)',
   note: 'Ghi chú thêm (tối đa 1000 ký tự)',
+  vatPercent: 'Để trống thì lấy 10',
 };
 
 export const textareaKeys: SupplyImportKey[] = ['description', 'note'];

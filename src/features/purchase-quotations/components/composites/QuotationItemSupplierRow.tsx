@@ -7,14 +7,27 @@ import {
 import { format, isValid, parseISO } from 'date-fns';
 import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
 import { Button } from '@/components/ui/button';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { TableCell, TableRow } from '@/components/ui/table';
 import { QuotationTreeGuide } from '@/features/purchase-quotations/components/composites/QuotationTreeGuide';
 import type {
   PickedQuotationItemValue,
   QuotationItemSupplierValue,
 } from '@/features/purchase-quotations/schemas/create-purchase-quotation.schema';
-import { decimalFormatter } from '@/lib/currency';
+import {
+  currencySymbols,
+  currencyUnitLabels,
+  decimalFormatter,
+  moneyDecimals,
+} from '@/lib/currency';
 import { vnZone } from '@/lib/time';
+import { Currency } from '@/lib/types/order.type';
 import type { PurchaseQuotationLastPurchase } from '@/lib/types/purchase-quotation.type';
 import { cn, roundDecimal } from '@/lib/utils';
 
@@ -43,10 +56,12 @@ export function QuotationItemSupplierRow({
   );
   const effectiveQuantity = supplier.quotationQuantity ?? itemQuantity;
   const quotedUnit = supplier.quotationUnit || item.unit;
-  const { unitPrice } = supplier;
+  const { unitPrice, currency = Currency.VND } = supplier;
+  const symbol = currencySymbols[currency];
   // No price yet stays `undefined` (shown as "—"); a price of 0 stays 0.
   const effectiveTotal =
-    unitPrice && roundDecimal(unitPrice * effectiveQuantity, 2);
+    unitPrice &&
+    roundDecimal(unitPrice * effectiveQuantity, moneyDecimals(currency));
 
   const hasCustomSpec =
     Boolean(supplier.quotationUnit?.trim()) ||
@@ -77,7 +92,8 @@ export function QuotationItemSupplierRow({
                   ? 'Chưa mua của NCC này · gần nhất '
                   : 'Mua gần nhất '}
                 <span className="font-medium text-foreground">
-                  {decimalFormatter.format(lastPurchase.unitPrice)} ₫
+                  {decimalFormatter.format(lastPurchase.unitPrice)}{' '}
+                  {currencySymbols[lastPurchase.currency]}
                 </span>
                 {lastPurchaseDate &&
                   isValid(lastPurchaseDate) &&
@@ -112,42 +128,70 @@ export function QuotationItemSupplierRow({
         )}
       </TableCell>
 
-      {/* Cột 6: Đơn giá (VNĐ) - Cho phép nhập nhanh hoặc mở Dialog */}
+      {/* Column 6: unit price and currency, typed here or in the dialog */}
       <TableCell className="py-2">
-        <NumericCellInput
-          value={unitPrice}
-          decimalScale={2}
-          placeholder="Nhập giá"
-          min={0}
-          disabled={disabled}
-          className={cn(
-            'text-right tabular-nums',
-            unitPrice === undefined &&
-              'border-warning/60 placeholder:text-warning/70',
-          )}
-          onValueChange={(value) => onChange({ unitPrice: value })}
-        />
+        <div className="flex items-center justify-end gap-1">
+          <NumericCellInput
+            value={unitPrice}
+            decimalScale={moneyDecimals(currency)}
+            placeholder="Nhập giá"
+            min={0}
+            disabled={disabled}
+            className={cn(
+              'w-32 shrink-0 text-right tabular-nums',
+              unitPrice === undefined &&
+                'border-warning/60 placeholder:text-warning/70',
+            )}
+            onValueChange={(value) => onChange({ unitPrice: value })}
+          />
+          <Select
+            items={currencyUnitLabels}
+            value={currency}
+            disabled={disabled}
+            onValueChange={(value) => {
+              if (value !== null) onChange({ currency: value });
+            }}
+          >
+            <SelectTrigger
+              size="sm"
+              aria-label={`Tiền tệ báo giá ${supplier.supplierLabel}`}
+              className="w-18 shrink-0 gap-1 px-2 text-xs"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {Object.values(Currency).map((option) => (
+                <SelectItem key={option} value={option}>
+                  {currencyUnitLabels[option]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
         {hasCustomSpec && (
           <p className="mt-0.5 text-right text-xs text-muted-foreground">
-            ₫ / {quotedUnit}
+            {symbol} / {quotedUnit}
           </p>
         )}
       </TableCell>
 
-      {/* Cột 7: Thành tiền (VNĐ) — khi báo khác đơn vị gốc, thêm giá quy đổi về đơn vị gốc */}
+      {/* Column 7: line total; a quote in another unit also shows the price per base unit */}
       <TableCell className="py-2 text-right text-foreground tabular-nums">
         <p className="font-semibold">
           {effectiveTotal === undefined
             ? '—'
-            : `${decimalFormatter.format(effectiveTotal)} ₫`}
+            : `${decimalFormatter.format(effectiveTotal)} ${symbol}`}
         </p>
         {hasCustomSpec && effectiveTotal !== undefined && itemQuantity > 0 && (
           <p className="text-xs text-muted-foreground">
             ≈{' '}
             {decimalFormatter.format(
-              roundDecimal(effectiveTotal / itemQuantity, 2),
+              roundDecimal(
+                effectiveTotal / itemQuantity,
+                moneyDecimals(currency),
+              ),
             )}{' '}
-            ₫ / {item.unit} gốc
+            {symbol} / {item.unit} gốc
           </p>
         )}
       </TableCell>

@@ -29,6 +29,7 @@ function getSupplyDefaultValues(supply: Supply): UpdateSupplySchema {
     note: supply.note ?? '',
     supplierId: supply.supplier?.id ?? '',
     minStock: supply.minStock,
+    vatPercent: supply.vatPercent,
     supplyGrade: supply.supplyGrade ?? '',
     technicalStandard: supply.technicalStandard ?? '',
     dimensions: supply.dimensions ?? '',

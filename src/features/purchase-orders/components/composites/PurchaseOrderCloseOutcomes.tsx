@@ -1,11 +1,13 @@
 import type { IconProps } from '@solar-icons/react';
 import { Cart, CheckCircle, Wallet } from '@solar-icons/react';
 import type { ComponentType, ReactNode } from 'react';
-import { decimalFormatter } from '@/lib/currency';
+import { currencyUnitLabels, decimalFormatter } from '@/lib/currency';
+import type { Currency } from '@/lib/types/order.type';
 import { cn } from '@/lib/utils';
 
 type PurchaseOrderCloseOutcomesProps = {
   closedAmount: number;
+  currency: Currency;
   shortCount: number;
 };
 
@@ -13,6 +15,7 @@ type PurchaseOrderCloseOutcomesProps = {
 // re-purchase (the only step that stays manual).
 export function PurchaseOrderCloseOutcomes({
   closedAmount,
+  currency,
   shortCount,
 }: PurchaseOrderCloseOutcomesProps) {
   return (
@@ -24,8 +27,11 @@ export function PurchaseOrderCloseOutcomes({
         </Outcome>
         <Outcome icon={Wallet} toneClassName="bg-info/10 text-info">
           Tạo yêu cầu thanh toán{' '}
-          <strong>{decimalFormatter.format(closedAmount)} VND</strong> theo số
-          đã nhập.
+          <strong>
+            {decimalFormatter.format(closedAmount)}{' '}
+            {currencyUnitLabels[currency]}
+          </strong>{' '}
+          theo số đã nhập.
         </Outcome>
         <Outcome icon={Cart} toneClassName="bg-warning/15 text-warning">
           Phần thiếu ({shortCount} dòng) cần mua riêng bằng báo giá mới nếu vẫn

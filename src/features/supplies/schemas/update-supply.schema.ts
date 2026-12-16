@@ -48,6 +48,13 @@ export const updateSupplySchema = z.object({
     .number('Định mức tồn tối thiểu phải là số không âm')
     .min(0, 'Định mức tồn tối thiểu phải là số không âm')
     .default(0),
+  // NOT NULL on the backend, so it cannot be cleared.
+  vatPercent: z
+    .number('Vui lòng nhập thuế suất VAT')
+    .min(0, 'Thuế suất VAT phải từ 0 đến 100')
+    .max(100, 'Thuế suất VAT phải từ 0 đến 100')
+    .optional()
+    .pipe(z.number('Vui lòng nhập thuế suất VAT')),
   supplyGrade: z
     .string()
     .trim()
@@ -106,6 +113,7 @@ export const updateSupplyFormDefaultValues: UpdateSupplySchema = {
   note: '',
   supplierId: '',
   minStock: 0,
+  vatPercent: 10,
   supplyGrade: '',
   technicalStandard: '',
   dimensions: '',

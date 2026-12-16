@@ -14,8 +14,8 @@ export const factorFormatter = new Intl.NumberFormat('vi-VN', {
   maximumFractionDigits: 6,
 });
 
-// Decimals the backend keeps for money in a sales order's currency. Everything outside a sales
-// order is VND.
+// Decimals the backend keeps for money in the currency of a sales or purchase order. Money with no
+// order behind it is VND.
 export function moneyDecimals(currency: Currency): number {
   return currency === Currency.VND ? 2 : 4;
 }
@@ -27,3 +27,14 @@ export function formatSignedAmount(amount: number): string {
     ? `− ${decimalFormatter.format(-amount)} (Giảm trừ)`
     : `+ ${decimalFormatter.format(amount)}`;
 }
+
+// The symbol follows an amount; the label sits inside money inputs and next to totals.
+export const currencySymbols: Record<Currency, string> = {
+  [Currency.VND]: '₫',
+  [Currency.USD]: 'USD',
+};
+
+export const currencyUnitLabels: Record<Currency, string> = {
+  [Currency.VND]: 'VNĐ',
+  [Currency.USD]: 'USD',
+};

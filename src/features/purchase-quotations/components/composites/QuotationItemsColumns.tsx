@@ -99,8 +99,8 @@ export function buildQuotationItemsColumns({
     }),
     quotationItemColumnHelper.display({
       id: 'unitPrice',
-      header: 'Đơn giá (VNĐ)',
-      meta: { headerClassName: 'w-36 text-right' },
+      header: 'Đơn giá',
+      meta: { headerClassName: 'w-52 text-right' },
       cell: ({ row }) => {
         const item = row.original;
         const { pricedSupplierCount } = getQuotationItemStatus(item);
@@ -130,7 +130,7 @@ export function buildQuotationItemsColumns({
     }),
     quotationItemColumnHelper.display({
       id: 'totalAmount',
-      header: 'Thành tiền (VNĐ)',
+      header: 'Thành tiền',
       meta: { headerClassName: 'w-36 text-right' },
     }),
     quotationItemColumnHelper.display({

@@ -24,9 +24,9 @@ function resolveUpdatePurchaseOrderItemErrorMessage(error: unknown): string {
 }
 
 // Shared by the SL đặt cell (sends only `quantity`), the Đơn giá PO cell (sends only
-// `unitPrice`), and the Lý do điều chỉnh SL dialog (sends only `quantityAdjustmentReason`) —
-// mirror update-purchase-request-item.api.ts. `.refine()` rejects an all-undefined body before
-// it reaches the backend.
+// `unitPrice`), the VAT cell (sends only `vatPercent`), and the Lý do điều chỉnh SL dialog
+// (sends only `quantityAdjustmentReason`) — mirror update-purchase-request-item.api.ts.
+// `.refine()` rejects an all-undefined body before it reaches the backend.
 export const updatePurchaseOrderItem = createServerFn({ method: 'POST' })
   .validator(
     z
@@ -35,6 +35,7 @@ export const updatePurchaseOrderItem = createServerFn({ method: 'POST' })
         purchaseOrderItemId: z.uuid(),
         quantity: z.number().positive().optional(),
         unitPrice: z.number().positive().optional(),
+        vatPercent: z.number().min(0).max(100).optional(),
         quantityAdjustmentReason: z
           .string()
           .trim()
@@ -43,9 +44,10 @@ export const updatePurchaseOrderItem = createServerFn({ method: 'POST' })
           .optional(),
       })
       .refine(
-        ({ quantity, unitPrice, quantityAdjustmentReason }) =>
+        ({ quantity, unitPrice, vatPercent, quantityAdjustmentReason }) =>
           quantity !== undefined ||
           unitPrice !== undefined ||
+          vatPercent !== undefined ||
           quantityAdjustmentReason !== undefined,
         'Không có thay đổi nào để lưu.',
       ),
@@ -57,6 +59,7 @@ export const updatePurchaseOrderItem = createServerFn({ method: 'POST' })
         {
           quantity: data.quantity,
           unitPrice: data.unitPrice,
+          vatPercent: data.vatPercent,
           quantityAdjustmentReason: data.quantityAdjustmentReason,
         },
       );

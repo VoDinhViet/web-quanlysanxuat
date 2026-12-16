@@ -6,7 +6,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { PaymentRequestFormSection } from '@/features/payment-requests/components/composites/PaymentRequestFormSection';
-import { formatSignedAmount } from '@/lib/currency';
+import {
+  currencySymbols,
+  currencyUnitLabels,
+  formatSignedAmount,
+  moneyDecimals,
+} from '@/lib/currency';
+import type { Currency } from '@/lib/types/order.type';
 
 type ExtraCost = {
   extraCost: number;
@@ -18,6 +24,7 @@ type PaymentRequestExtraCostFieldProps = {
   extraCostNote?: string | null;
   currentExtraCost: number;
   currentExtraCostNote: string;
+  currency: Currency;
   editable: boolean;
   hasUnsavedChanges?: boolean;
   isSaving?: boolean;
@@ -32,6 +39,7 @@ export function PaymentRequestExtraCostField({
   extraCostNote = '',
   currentExtraCost,
   currentExtraCostNote,
+  currency,
   editable,
   hasUnsavedChanges = false,
   isSaving = false,
@@ -40,6 +48,8 @@ export function PaymentRequestExtraCostField({
   onSave,
   onRevert,
 }: PaymentRequestExtraCostFieldProps) {
+  const symbol = currencySymbols[currency];
+
   if (!editable) {
     if (!extraCost && !extraCostNote) return null;
 
@@ -49,7 +59,7 @@ export function PaymentRequestExtraCostField({
           <HandMoney className="size-4 text-muted-foreground" />
           Chi phí phát sinh:
           <span className="font-semibold text-primary tabular-nums">
-            {formatSignedAmount(extraCost)} VND
+            {formatSignedAmount(extraCost)} {currencyUnitLabels[currency]}
           </span>
         </span>
         {extraCostNote && (
@@ -78,7 +88,7 @@ export function PaymentRequestExtraCostField({
             </label>
             {!!currentExtraCost && (
               <span className="text-[11px] font-medium text-primary">
-                {formatSignedAmount(currentExtraCost)} ₫
+                {formatSignedAmount(currentExtraCost)} {symbol}
               </span>
             )}
           </div>
@@ -87,10 +97,10 @@ export function PaymentRequestExtraCostField({
             customInput={Input}
             thousandSeparator="."
             decimalSeparator=","
-            suffix=" ₫"
+            suffix={` ${symbol}`}
             allowNegative
-            decimalScale={2}
-            placeholder="0 ₫"
+            decimalScale={moneyDecimals(currency)}
+            placeholder={`0 ${symbol}`}
             className="h-8 bg-card font-mono text-xs text-foreground tabular-nums placeholder:font-sans placeholder:text-muted-foreground/75"
             aria-invalid={Boolean(errorMessage)}
             value={currentExtraCost || ''}

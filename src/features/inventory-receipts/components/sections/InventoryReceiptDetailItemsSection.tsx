@@ -17,19 +17,46 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { PurchaseOrderLinks } from '@/features/inventory-receipts/components/primitives/InventoryReceiptTableCells';
-import { decimalFormatter } from '@/lib/currency';
+import {
+  currencySymbols,
+  decimalFormatter,
+  moneyDecimals,
+} from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import type {
   InventoryReceiptDetail,
   InventoryReceiptItemDetail,
 } from '@/lib/types/inventory-receipt.type';
 import { ReceiptStockKind } from '@/lib/types/inventory-receipt.type';
+import { Currency } from '@/lib/types/order.type';
 import { cn, roundDecimal } from '@/lib/utils';
 
 const col = createColumnHelper<
   typeof appTableFeatures,
   InventoryReceiptItemDetail
 >();
+
+// Billed by the quoted-unit quantity when the line has one, otherwise by what was kept after IQC.
+// Null when the line has no price. Lines that do not come from a PO are in VND.
+function calculateLineAmount(item: InventoryReceiptItemDetail) {
+  if (item.unitPrice === null) return null;
+
+  const actual =
+    item.actualQuantity ??
+    Math.max(item.quantity - (item.returnedQuantity ?? 0), 0);
+  const billedQuantity =
+    item.quotationUnit &&
+    item.quotationQuantity !== null &&
+    item.quotationQuantity !== undefined
+      ? item.quotationQuantity
+      : actual;
+
+  return roundDecimal(
+    billedQuantity * item.unitPrice,
+    moneyDecimals(item.currency ?? Currency.VND),
+  );
+}
+
 // itemNoun: "vật tư" (stockKind MATERIAL) hay "thành phẩm" (FINISHED_GOODS).
 function buildInventoryReceiptDetailItemColumns({
   itemNoun,
@@ -53,8 +80,8 @@ function buildInventoryReceiptDetailItemColumns({
       id: 'image',
       header: 'Hình ảnh',
       meta: {
-        headerClassName: 'w-20 text-center',
-        cellClassName: 'py-2 text-center',
+        headerClassName: 'w-16 px-2 text-center',
+        cellClassName: 'px-2 py-2 text-center',
       },
       cell: ({ row }) => {
         const { image, name } = row.original.item;
@@ -101,8 +128,8 @@ function buildInventoryReceiptDetailItemColumns({
       id: 'purchaseOrderQuantity',
       header: 'SL đặt (PO)',
       meta: {
-        headerClassName: 'min-w-28 text-right',
-        cellClassName: 'text-right tabular-nums text-muted-foreground',
+        headerClassName: 'min-w-24 px-2 text-right',
+        cellClassName: 'px-2 text-right tabular-nums text-muted-foreground',
       },
       cell: ({ row }) => {
         const item = row.original;
@@ -134,8 +161,8 @@ function buildInventoryReceiptDetailItemColumns({
       id: 'actualQuantity',
       header: 'SL thực nhập',
       meta: {
-        headerClassName: 'min-w-28 text-right',
-        cellClassName: 'text-right tabular-nums',
+        headerClassName: 'min-w-24 px-2 text-right',
+        cellClassName: 'px-2 text-right tabular-nums',
       },
       cell: ({ row }) => {
         const item = row.original;
@@ -188,8 +215,8 @@ function buildInventoryReceiptDetailItemColumns({
             id: 'quotationQuantity',
             header: 'Qty BG',
             meta: {
-              headerClassName: 'min-w-24 text-right',
-              cellClassName: 'text-right tabular-nums',
+              headerClassName: 'min-w-20 px-2 text-right',
+              cellClassName: 'px-2 text-right tabular-nums',
             },
             cell: ({ row }) => {
               const item = row.original;
@@ -251,12 +278,15 @@ function buildInventoryReceiptDetailItemColumns({
     col.accessor('unitPrice', {
       header: 'Đơn giá',
       meta: {
-        headerClassName: 'min-w-28 text-right',
-        cellClassName: 'text-right tabular-nums',
+        headerClassName: 'min-w-24 px-2 text-right',
+        cellClassName: 'px-2 text-right tabular-nums',
       },
-      cell: ({ getValue }) => {
+      cell: ({ row, getValue }) => {
         const unitPrice = getValue();
-        return unitPrice !== null ? decimalFormatter.format(unitPrice) : '—';
+        const symbol = currencySymbols[row.original.currency ?? Currency.VND];
+        return unitPrice !== null
+          ? `${decimalFormatter.format(unitPrice)} ${symbol}`
+          : '—';
       },
     }),
 
@@ -264,31 +294,34 @@ function buildInventoryReceiptDetailItemColumns({
       id: 'lineTotal',
       header: 'Thành tiền',
       meta: {
-        headerClassName: 'min-w-28 text-right',
-        cellClassName: 'text-right tabular-nums font-medium',
+        headerClassName: 'min-w-24 px-2 text-right',
+        cellClassName: 'px-2 text-right tabular-nums font-medium',
       },
       cell: ({ row }) => {
-        const item = row.original;
-        const returned = item.returnedQuantity ?? 0;
-        const actual =
-          item.actualQuantity ?? Math.max(item.quantity - returned, 0);
-        const qtyForAmount =
-          item.quotationUnit &&
-          item.quotationQuantity !== null &&
-          item.quotationQuantity !== undefined
-            ? item.quotationQuantity
-            : actual;
-        return item.unitPrice !== null
-          ? decimalFormatter.format(
-              roundDecimal(qtyForAmount * item.unitPrice, 2),
-            )
-          : '—';
+        const amount = calculateLineAmount(row.original);
+        const symbol = currencySymbols[row.original.currency ?? Currency.VND];
+        const { purchaseOrderItem } = row.original;
+        return (
+          <div className="space-y-0.5">
+            <p>
+              {amount !== null
+                ? `${decimalFormatter.format(amount)} ${symbol}`
+                : '—'}
+            </p>
+            {/* VAT comes from the PO line and is read-only on the receipt. */}
+            {purchaseOrderItem && (
+              <p className="text-xs font-normal text-muted-foreground">
+                VAT {decimalFormatter.format(purchaseOrderItem.vatPercent)}%
+              </p>
+            )}
+          </div>
+        );
       },
     }),
 
     col.accessor('note', {
       header: 'Ghi chú',
-      meta: { headerClassName: 'min-w-36' },
+      meta: { headerClassName: 'min-w-24' },
       cell: ({ getValue }) => getValue() ?? '—',
     }),
   ]);
@@ -315,7 +348,11 @@ export function InventoryReceiptDetailItemsSection({
   );
 
   const columns = useMemo(
-    () => buildInventoryReceiptDetailItemColumns({ itemNoun, hasQuotation }),
+    () =>
+      buildInventoryReceiptDetailItemColumns({
+        itemNoun,
+        hasQuotation,
+      }),
     [itemNoun, hasQuotation],
   );
 
@@ -340,23 +377,22 @@ export function InventoryReceiptDetailItemsSection({
         Math.max(item.quantity - (item.returnedQuantity ?? 0), 0)),
     0,
   );
-  const totalAmount = inventoryReceipt.items.reduce((sum, item) => {
-    const actual =
-      item.actualQuantity ??
-      Math.max(item.quantity - (item.returnedQuantity ?? 0), 0);
-    const qtyForAmount =
-      item.quotationUnit &&
-      item.quotationQuantity !== null &&
-      item.quotationQuantity !== undefined
-        ? item.quotationQuantity
-        : actual;
-    return (
-      sum +
-      (item.unitPrice !== null
-        ? roundDecimal(qtyForAmount * item.unitPrice, 2)
-        : 0)
+  // One receipt can collect a VND PO and a USD PO of the same supplier, so never add the two.
+  const amountByCurrency = new Map<Currency, number>();
+  for (const item of inventoryReceipt.items) {
+    const currency = item.currency ?? Currency.VND;
+    const amount = calculateLineAmount(item) ?? 0;
+    amountByCurrency.set(
+      currency,
+      (amountByCurrency.get(currency) ?? 0) + amount,
     );
-  }, 0);
+  }
+  const totalAmountText = [...amountByCurrency]
+    .map(
+      ([currency, amount]) =>
+        `${decimalFormatter.format(amount)} ${currencySymbols[currency]}`,
+    )
+    .join(' · ');
 
   return (
     <div className="border-b border-border not-first:border-t">
@@ -451,7 +487,7 @@ export function InventoryReceiptDetailItemsSection({
               Tổng thành tiền:
             </span>
             <span className="font-medium text-foreground tabular-nums">
-              {decimalFormatter.format(totalAmount)}
+              {totalAmountText}
             </span>
           </div>
         </div>

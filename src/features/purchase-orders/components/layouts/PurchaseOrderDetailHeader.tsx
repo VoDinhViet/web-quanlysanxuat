@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 
 import { LinkButton } from '@/components/ui/button';
 import { PurchaseOrderAssignee } from '@/features/purchase-orders/components/composites/PurchaseOrderAssignee';
+import { PurchaseOrderCurrencyField } from '@/features/purchase-orders/components/composites/PurchaseOrderCurrencyField';
 import { PurchaseOrderExpectedDateField } from '@/features/purchase-orders/components/composites/PurchaseOrderExpectedDateField';
 import { PurchaseOrderNoteField } from '@/features/purchase-orders/components/composites/PurchaseOrderNoteField';
 import { PurchaseOrderPaymentTermField } from '@/features/purchase-orders/components/composites/PurchaseOrderPaymentTermField';
@@ -22,8 +23,9 @@ type PurchaseOrderDetailHeaderProps = {
 // Identity + info row, same shell as PurchaseQuotationDetailHeader.tsx / (purchase-requests' own
 // copy) — 5th duplicate of this MetaField tile idiom, per the repo's own "no abstraction until
 // 3rd use" convention already applied consistently at the other 4 sites. Top row: back/code/status
-// left, actions right. Below, a 12-column grid (từ lg): hàng 1 chỉ đọc (NCC 4/RFQ 3/PR 3/ngày đặt 2),
-// hàng 2 ba trường chỉnh được (mỗi ô 4 cột), ghi chú chiếm trọn hàng cuối.
+// left, actions right. Below, a 12-column grid (from lg): row 1 is read-only (supplier 4, RFQ 3,
+// PR 3, order date 2), row 2 holds the four editable fields (assignee 4, payment term 3, currency 2,
+// expected date 3), and the note takes the whole last row.
 export function PurchaseOrderDetailHeader({
   purchaseOrder,
   editable,
@@ -122,14 +124,20 @@ export function PurchaseOrderDetailHeader({
             editable={editable}
           />
         </div>
-        <div className="min-w-0 lg:col-span-4">
+        <div className="min-w-0 lg:col-span-3">
           <PurchaseOrderPaymentTermField
             purchaseOrderId={purchaseOrder.id}
             paymentTerm={purchaseOrder.paymentTerm}
             editable={editable}
           />
         </div>
-        <div className="min-w-0 sm:col-span-2 lg:col-span-4">
+        <div className="min-w-0 lg:col-span-2">
+          <PurchaseOrderCurrencyField
+            purchaseOrder={purchaseOrder}
+            editable={editable}
+          />
+        </div>
+        <div className="min-w-0 lg:col-span-3">
           <PurchaseOrderExpectedDateField
             purchaseOrderId={purchaseOrder.id}
             expectedDate={purchaseOrder.expectedDate}

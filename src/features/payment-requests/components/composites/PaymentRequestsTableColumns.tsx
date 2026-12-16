@@ -9,7 +9,7 @@ import {
   PaymentRequestActionsCell,
   PaymentRequestAmountCell,
 } from '@/features/payment-requests/components/primitives/PaymentRequestTableCells';
-import { formatSignedAmount } from '@/lib/currency';
+import { currencySymbols, formatSignedAmount } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import { vnZone } from '@/lib/time';
 import type { PaymentRequest } from '@/lib/types/payment-request.type';
@@ -67,16 +67,21 @@ export const paymentRequestsColumns = col.columns([
   }),
 
   col.accessor('purchaseOrderTotalAmount', {
-    header: 'Giá trị PO (VND)',
+    header: 'Giá trị PO',
     meta: {
       headerClassName: 'min-w-36 text-right',
       cellClassName: 'text-right',
     },
-    cell: ({ getValue }) => <PaymentRequestAmountCell value={getValue()} />,
+    cell: ({ row, getValue }) => (
+      <PaymentRequestAmountCell
+        value={getValue()}
+        currency={row.original.currency}
+      />
+    ),
   }),
 
   col.accessor('requestedAmount', {
-    header: 'Giá trị YCTT (VND)',
+    header: 'Giá trị YCTT',
     meta: {
       headerClassName: 'min-w-36 text-right',
       cellClassName: 'text-right',
@@ -85,10 +90,14 @@ export const paymentRequestsColumns = col.columns([
       const extraCost = row.original.extraCost;
       return (
         <div className="space-y-0.5">
-          <PaymentRequestAmountCell value={getValue()} />
+          <PaymentRequestAmountCell
+            value={getValue()}
+            currency={row.original.currency}
+          />
           {extraCost !== 0 && (
             <p className="text-[11px] font-medium text-primary">
-              {formatSignedAmount(extraCost)} ₫
+              {formatSignedAmount(extraCost)}{' '}
+              {currencySymbols[row.original.currency]}
             </p>
           )}
         </div>

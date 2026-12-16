@@ -11,11 +11,13 @@ import {
 } from '@/components/ui/table';
 import { buildPurchaseQuotationSupplierCompareColumns } from '@/features/purchase-quotations/components/composites/PurchaseQuotationSupplierCompareColumns';
 import { appTableFeatures } from '@/lib/table-features';
+import { Currency } from '@/lib/types/order.type';
 import type { PurchaseQuotationItemDetail } from '@/lib/types/purchase-quotation.type';
 import { cn } from '@/lib/utils';
 
 type PurchaseQuotationSupplierCompareTableProps = {
   item: PurchaseQuotationItemDetail;
+  exchangeRate: number | null;
   selectable: boolean;
   selectedSupplierId: string | undefined;
   onSelectSupplier: (quotationItemSupplierId: string) => void;
@@ -24,16 +26,21 @@ type PurchaseQuotationSupplierCompareTableProps = {
 
 export function PurchaseQuotationSupplierCompareTable({
   item,
+  exchangeRate,
   selectable,
   selectedSupplierId,
   onSelectSupplier,
   isApproved,
 }: PurchaseQuotationSupplierCompareTableProps) {
+  // Null only when no supplier quotes in USD, so the fallback is never applied to a price.
+  const vndPerUsd = exchangeRate ?? 1;
+
   // Tìm đơn giá thấp nhất và thời gian giao ngắn nhất để gắn nhãn gợi ý
   const { minPrice, minLeadTime } = useMemo(() => {
-    const validPrices = item.suppliers
-      .map((s) => s.unitPrice)
-      .filter((p): p is number => p !== null);
+    const validPrices = item.suppliers.flatMap(({ unitPrice, currency }) => {
+      if (unitPrice === null) return [];
+      return [unitPrice * (currency === Currency.USD ? vndPerUsd : 1)];
+    });
 
     const validLeadTimes = item.suppliers
       .map((s) => s.leadTimeDays)
@@ -44,7 +51,7 @@ export function PurchaseQuotationSupplierCompareTable({
       minLeadTime:
         validLeadTimes.length > 1 ? Math.min(...validLeadTimes) : undefined,
     };
-  }, [item.suppliers]);
+  }, [item.suppliers, vndPerUsd]);
 
   const columns = useMemo(
     () =>
@@ -53,6 +60,7 @@ export function PurchaseQuotationSupplierCompareTable({
         isApproved,
         itemQuantity: item.quantity,
         itemUnit: item.item.unit.name,
+        exchangeRate: vndPerUsd,
         minPrice,
         minLeadTime,
       }),
@@ -61,6 +69,7 @@ export function PurchaseQuotationSupplierCompareTable({
       isApproved,
       item.quantity,
       item.item.unit.name,
+      vndPerUsd,
       minPrice,
       minLeadTime,
     ],

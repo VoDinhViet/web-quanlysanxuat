@@ -34,9 +34,12 @@ async function readPreviewRows(file: File): Promise<SupplyImportPreviewRow[]> {
 
   const worksheet = workbook.worksheets[0];
   const headerRow = worksheet.getRow(1);
-  const hasMatchingHeader = importTemplateHeaders.every(
-    (header, index) => headerRow.getCell(index + 1).text.trim() === header,
-  );
+  const hasMatchingHeader = importTemplateHeaders.every((header, index) => {
+    const cell = headerRow.getCell(index + 1).text.trim();
+    const isOmitted = supplyImportFields[index].optionalHeader && cell === '';
+
+    return cell === header || isOmitted;
+  });
   if (!hasMatchingHeader) {
     throw new Error(INVALID_FILE_MESSAGE);
   }

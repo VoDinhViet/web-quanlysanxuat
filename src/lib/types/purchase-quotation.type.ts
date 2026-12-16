@@ -1,4 +1,5 @@
 import type { FileResource } from '@/lib/types/file.type';
+import type { Currency } from '@/lib/types/order.type';
 import type { SupplierRef } from '@/lib/types/supplier.type';
 import type { UnitRef } from '@/lib/types/unit.type';
 
@@ -55,6 +56,7 @@ export type PurchaseQuotationUserRef = {
  *  gần nhất của đúng vật tư này với đúng NCC này (không phải giá gần nhất nói chung). */
 export type PurchaseQuotationItemSupplierLastPurchase = {
   unitPrice: number;
+  currency: Currency;
   orderDate: string;
 };
 
@@ -74,6 +76,7 @@ export type PurchaseQuotationItemSupplierDetail = {
   id: string;
   supplier: SupplierRef;
   unitPrice: number | null;
+  currency: Currency;
   quotationUnit: string | null;
   quotationQuantity: number | null;
   leadTimeDays: number | null;
@@ -129,6 +132,8 @@ export type PurchaseQuotationDetail = {
   code: string;
   status: PurchaseQuotationStatus;
   note: string | null;
+  // VND per 1 USD; null when no supplier quotes in USD.
+  exchangeRate: number | null;
   items?: PurchaseQuotationItemDetail[];
   senderBy: PurchaseQuotationUserRef | null;
   sentAt: string | null;

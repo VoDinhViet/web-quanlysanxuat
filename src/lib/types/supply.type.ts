@@ -34,6 +34,8 @@ export type Supply = {
   itemCategory: ItemCategoryRef | null;
   /** Định mức tồn tối thiểu — quyết định badge Bình thường/Cảnh báo ở màn Tồn kho vật tư. */
   minStock: number;
+  /** Default VAT rate, copied onto the order line when a quotation is approved. */
+  vatPercent: number;
   supplyGrade: string | null;
   technicalStandard: string | null;
   dimensions: string | null;
@@ -63,12 +65,15 @@ export type SupplyImportKey =
   | 'origin'
   | 'leadTime'
   | 'description'
-  | 'note';
+  | 'note'
+  | 'vatPercent';
 
 export type SupplyImportField = {
   key: SupplyImportKey;
   label: string;
   required?: boolean;
+  // Added after the first template, so a file without this column is still accepted.
+  optionalHeader?: boolean;
 };
 
 /** Column order mirrors the backend's ITEM_IMPORT_FIELDS (the Excel template). */
@@ -90,6 +95,7 @@ export const supplyImportFields: SupplyImportField[] = [
   { key: 'leadTime', label: 'Thời gian giao' },
   { key: 'description', label: 'Mô tả' },
   { key: 'note', label: 'Ghi chú' },
+  { key: 'vatPercent', label: 'Thuế suất VAT (%)', optionalHeader: true },
 ];
 
 export type SupplyImportCellErrors = Partial<Record<SupplyImportKey, string>>;

@@ -65,7 +65,7 @@ export function PurchaseOrderDetailPage() {
 
         <PurchaseOrderItemsSection
           purchaseOrder={purchaseOrder}
-          editable={false}
+          editable={orderInfoEditable}
         >
           <PurchaseOrderCostsSection
             key={purchaseOrder.updatedAt}

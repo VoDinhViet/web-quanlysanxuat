@@ -22,7 +22,6 @@ import { PurchaseOrderCloseTable } from '@/features/purchase-orders/components/c
 import { closePurchaseOrderSchema } from '@/features/purchase-orders/schemas/close-purchase-order.schema';
 import { useAppForm } from '@/hooks/use-app-form';
 import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
-import { roundDecimal } from '@/lib/utils';
 
 type PurchaseOrderCloseDialogProps = {
   purchaseOrder: PurchaseOrderDetail;
@@ -31,8 +30,8 @@ type PurchaseOrderCloseDialogProps = {
 
 // Partially received ORDERED PO → closed early: each line's quantity drops to what was actually
 // received, lines with nothing received are removed, a payment request is generated for the
-// received amount. The preview below mirrors what the backend will do (closePurchaseOrder),
-// computed from the detail's `receivedQuantity` and `unitPrice`.
+// received amount. The preview amounts come from the backend (`earlyCloseAmount` per line and
+// `earlyCloseTotalAmount`), so they match the payment request it will generate.
 export function PurchaseOrderCloseDialog({
   purchaseOrder,
   trigger,
@@ -68,11 +67,6 @@ function PurchaseOrderCloseForm({
 
   const previewRows = purchaseOrder.items.map((line) => {
     const received = Math.min(line.receivedQuantity, line.quantity);
-    // Dòng có ĐVBG tính tiền theo SL báo giá, quy theo tỉ lệ SL đã nhận / SL đặt.
-    const billedQuantity =
-      line.quotationQuantity === null
-        ? received
-        : (line.quotationQuantity * received) / line.quantity;
     return {
       id: line.id,
       itemCode: line.purchaseRequestItem.item.code,
@@ -80,19 +74,13 @@ function PurchaseOrderCloseForm({
       unitName: line.purchaseRequestItem.item.unit.name,
       ordered: line.quantity,
       received,
-      amount: roundDecimal(billedQuantity * (line.unitPrice ?? 0), 2),
+      amount: line.earlyCloseAmount ?? 0,
       isRemoved: received === 0,
       isReduced: received > 0 && received < line.quantity,
     };
   });
-  // Yêu cầu thanh toán tạo khi đóng sớm tính trên SL đã nhận: tiền hàng + VAT + chi phí khác.
   const originalAmount = purchaseOrder.totalAmount;
-  const closedSubtotal = previewRows.reduce((sum, row) => sum + row.amount, 0);
-  const closedAmount = roundDecimal(
-    closedSubtotal * (1 + purchaseOrder.vatPercent / 100) +
-      purchaseOrder.otherCost,
-    2,
-  );
+  const closedAmount = purchaseOrder.earlyCloseTotalAmount ?? 0;
   const shortCount = previewRows.filter(
     (row) => row.isRemoved || row.isReduced,
   ).length;
@@ -153,6 +141,7 @@ function PurchaseOrderCloseForm({
       <PurchaseOrderCloseSummary
         originalAmount={originalAmount}
         closedAmount={closedAmount}
+        currency={purchaseOrder.currency}
         shortCount={shortCount}
       />
 
@@ -170,6 +159,7 @@ function PurchaseOrderCloseForm({
 
       <PurchaseOrderCloseOutcomes
         closedAmount={closedAmount}
+        currency={purchaseOrder.currency}
         shortCount={shortCount}
       />
 

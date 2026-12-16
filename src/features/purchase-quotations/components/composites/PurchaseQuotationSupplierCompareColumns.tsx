@@ -5,9 +5,14 @@ import { format, parseISO } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
 import { RadioGroupItem } from '@/components/ui/radio-group';
 import { QuotationSupplierAttachmentCell } from '@/features/purchase-quotations/components/primitives/QuotationSupplierAttachmentCell';
-import { decimalFormatter } from '@/lib/currency';
+import {
+  currencySymbols,
+  decimalFormatter,
+  moneyDecimals,
+} from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import { vnZone } from '@/lib/time';
+import { Currency } from '@/lib/types/order.type';
 import type { PurchaseQuotationItemSupplierDetail } from '@/lib/types/purchase-quotation.type';
 import { roundDecimal } from '@/lib/utils';
 
@@ -21,6 +26,9 @@ type BuildPurchaseQuotationSupplierCompareColumnsArgs = {
   isApproved: boolean;
   itemQuantity?: number;
   itemUnit?: string;
+  // VND per 1 USD, so VND and USD quotes can be compared.
+  exchangeRate: number;
+  // In VND.
   minPrice?: number;
   minLeadTime?: number;
 };
@@ -30,6 +38,7 @@ export function buildPurchaseQuotationSupplierCompareColumns({
   isApproved,
   itemQuantity,
   itemUnit,
+  exchangeRate,
   minPrice,
   minLeadTime,
 }: BuildPurchaseQuotationSupplierCompareColumnsArgs) {
@@ -84,10 +93,11 @@ export function buildPurchaseQuotationSupplierCompareColumns({
       cell: ({ row }) => {
         const supplier = row.original;
         const lastPurchase = supplier.lastPurchase;
+        const vndRate = supplier.currency === Currency.USD ? exchangeRate : 1;
         const isLowestPrice =
           minPrice !== undefined &&
           supplier.unitPrice !== null &&
-          supplier.unitPrice === minPrice;
+          supplier.unitPrice * vndRate === minPrice;
 
         return (
           <div className="space-y-0.5">
@@ -113,7 +123,8 @@ export function buildPurchaseQuotationSupplierCompareColumns({
                 <>
                   <span>Lịch sử mua: </span>
                   <span className="font-medium text-foreground">
-                    {decimalFormatter.format(lastPurchase.unitPrice)} ₫
+                    {decimalFormatter.format(lastPurchase.unitPrice)}{' '}
+                    {currencySymbols[lastPurchase.currency]}
                   </span>
                   <span>
                     {' '}
@@ -159,7 +170,10 @@ export function buildPurchaseQuotationSupplierCompareColumns({
             <p className="text-xs font-semibold text-foreground tabular-nums">
               {unitPrice !== null ? (
                 <>
-                  <span>{decimalFormatter.format(unitPrice)} ₫</span>
+                  <span>
+                    {decimalFormatter.format(unitPrice)}{' '}
+                    {currencySymbols[supplier.currency]}
+                  </span>
                   <span className="ml-1 text-[11px] font-normal text-muted-foreground">
                     / {quoteUnit}
                   </span>
@@ -168,6 +182,18 @@ export function buildPurchaseQuotationSupplierCompareColumns({
                 '—'
               )}
             </p>
+            {supplier.currency === Currency.USD && unitPrice !== null && (
+              <p className="text-[11px] text-muted-foreground tabular-nums">
+                ≈{' '}
+                {decimalFormatter.format(
+                  roundDecimal(
+                    unitPrice * exchangeRate,
+                    moneyDecimals(Currency.VND),
+                  ),
+                )}{' '}
+                {currencySymbols[Currency.VND]}
+              </p>
+            )}
 
             {/* Tầng 2: Nhãn phân biệt rõ ĐVT của NCC hay ĐVT gốc */}
             <p className="text-[11px] tabular-nums">
@@ -214,15 +240,31 @@ export function buildPurchaseQuotationSupplierCompareColumns({
             itemUnit?.trim().toLowerCase();
 
         const effectiveQty = supplier.quotationQuantity ?? itemQuantity ?? 0;
-        const total = roundDecimal(supplier.unitPrice * effectiveQty, 2);
+        const total = roundDecimal(
+          supplier.unitPrice * effectiveQty,
+          moneyDecimals(supplier.currency),
+        );
         const quoteUnit = supplier.quotationUnit || itemUnit || '';
 
         return (
           <div className="space-y-0.5">
             {/* Tầng 1: Tổng tiền nổi bật */}
             <p className="text-xs font-bold text-primary tabular-nums">
-              {decimalFormatter.format(total)} ₫
+              {decimalFormatter.format(total)}{' '}
+              {currencySymbols[supplier.currency]}
             </p>
+            {supplier.currency === Currency.USD && (
+              <p className="text-[11px] text-muted-foreground tabular-nums">
+                ≈{' '}
+                {decimalFormatter.format(
+                  roundDecimal(
+                    total * exchangeRate,
+                    moneyDecimals(Currency.VND),
+                  ),
+                )}{' '}
+                {currencySymbols[Currency.VND]}
+              </p>
+            )}
 
             {/* Tầng 2: Diễn giải quy đổi chi tiết */}
             {isSupplierUnit ? (

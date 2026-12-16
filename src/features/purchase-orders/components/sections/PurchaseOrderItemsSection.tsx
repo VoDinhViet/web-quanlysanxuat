@@ -14,9 +14,14 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { buildPurchaseOrderItemColumns } from '@/features/purchase-orders/components/composites/PurchaseOrderItemsTableColumns';
-import { decimalFormatter } from '@/lib/currency';
+import {
+  currencySymbols,
+  decimalFormatter,
+  moneyDecimals,
+} from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
+import { roundDecimal } from '@/lib/utils';
 
 type PurchaseOrderItemsSectionProps = {
   purchaseOrder: PurchaseOrderDetail;
@@ -34,8 +39,12 @@ export function PurchaseOrderItemsSection({
   children,
 }: PurchaseOrderItemsSectionProps) {
   const columns = useMemo(
-    () => buildPurchaseOrderItemColumns(editable),
-    [editable],
+    () =>
+      buildPurchaseOrderItemColumns({
+        currency: purchaseOrder.currency,
+        editable,
+      }),
+    [purchaseOrder.currency, editable],
   );
 
   // BE không orderBy items — sắp theo mã vật tư (rồi mã PR) để các dòng cùng vật tư (tách từ
@@ -61,6 +70,7 @@ export function PurchaseOrderItemsSection({
     0,
   );
   const totalRemaining = Math.max(totalQuantity - totalReceived, 0);
+  const symbol = currencySymbols[purchaseOrder.currency];
 
   const table = useTable({
     data: items,
@@ -132,7 +142,7 @@ export function PurchaseOrderItemsSection({
                     >
                       Tổng cộng
                     </TableCell>
-                    <TableCell className="py-2 text-right tabular-nums">
+                    <TableCell className="px-2 py-2 text-right tabular-nums">
                       <div className="space-y-0.5">
                         <p className="text-xs font-semibold text-foreground">
                           Đặt: {decimalFormatter.format(totalQuantity)}
@@ -144,8 +154,21 @@ export function PurchaseOrderItemsSection({
                       </div>
                     </TableCell>
                     <TableCell />
-                    <TableCell className="text-right text-sm font-bold text-primary tabular-nums">
-                      {decimalFormatter.format(purchaseOrder.subtotal)}
+                    <TableCell className="px-2 text-right text-sm font-bold text-primary tabular-nums">
+                      {decimalFormatter.format(purchaseOrder.subtotal)} {symbol}
+                    </TableCell>
+                    <TableCell className="px-2 text-right text-xs tabular-nums">
+                      {decimalFormatter.format(purchaseOrder.vatAmount)}{' '}
+                      {symbol}
+                    </TableCell>
+                    <TableCell className="px-2 text-right text-sm font-bold tabular-nums">
+                      {decimalFormatter.format(
+                        roundDecimal(
+                          purchaseOrder.subtotal + purchaseOrder.vatAmount,
+                          moneyDecimals(purchaseOrder.currency),
+                        ),
+                      )}{' '}
+                      {symbol}
                     </TableCell>
                   </TableRow>
                 </TableFooter>

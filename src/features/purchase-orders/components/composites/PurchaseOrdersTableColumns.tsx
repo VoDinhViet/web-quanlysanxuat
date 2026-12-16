@@ -88,12 +88,17 @@ export const purchaseOrdersColumns = purchaseOrderColumnHelper.columns([
   }),
 
   purchaseOrderColumnHelper.accessor('totalAmount', {
-    header: 'Giá trị (VND)',
+    header: 'Giá trị',
     meta: {
       headerClassName: 'min-w-28 text-right',
       cellClassName: 'text-right',
     },
-    cell: ({ getValue }) => <PurchaseOrderAmountCell value={getValue()} />,
+    cell: ({ row, getValue }) => (
+      <PurchaseOrderAmountCell
+        value={getValue()}
+        currency={row.original.currency}
+      />
+    ),
   }),
 
   purchaseOrderColumnHelper.accessor('progress', {

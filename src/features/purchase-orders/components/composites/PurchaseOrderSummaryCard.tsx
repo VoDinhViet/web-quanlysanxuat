@@ -1,5 +1,5 @@
 import { Calculator } from 'lucide-react';
-import { decimalFormatter } from '@/lib/currency';
+import { currencyUnitLabels, decimalFormatter } from '@/lib/currency';
 import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 
 type PurchaseOrderSummaryCardProps = {
@@ -32,6 +32,7 @@ export function PurchaseOrderSummaryCard({
   const missingUnitPriceCount = purchaseOrder.items.filter(
     (item) => item.unitPrice === null,
   ).length;
+  const unitLabel = currencyUnitLabels[purchaseOrder.currency];
 
   return (
     <section className="overflow-hidden rounded-lg bg-card shadow-card">
@@ -72,15 +73,18 @@ export function PurchaseOrderSummaryCard({
         <div className="space-y-1.5 border-t border-border/50 pt-2">
           <SummaryRow
             label="Thành tiền (chưa thuế)"
-            value={decimalFormatter.format(purchaseOrder.subtotal)}
+            value={`${decimalFormatter.format(purchaseOrder.subtotal)} ${unitLabel}`}
           />
-          <SummaryRow
-            label={`Thuế VAT (${decimalFormatter.format(purchaseOrder.vatPercent)}%)`}
-            value={decimalFormatter.format(purchaseOrder.vatAmount)}
-          />
+          {purchaseOrder.vatByRate.map(({ vatPercent, vatAmount }) => (
+            <SummaryRow
+              key={vatPercent}
+              label={`Thuế VAT ${decimalFormatter.format(vatPercent)}%`}
+              value={`${decimalFormatter.format(vatAmount)} ${unitLabel}`}
+            />
+          ))}
           <SummaryRow
             label="Chi phí khác"
-            value={decimalFormatter.format(purchaseOrder.otherCost)}
+            value={`${decimalFormatter.format(purchaseOrder.otherCost)} ${unitLabel}`}
           />
           {missingUnitPriceCount > 0 && (
             <p className="text-xs text-warning">
@@ -91,10 +95,10 @@ export function PurchaseOrderSummaryCard({
 
         <div className="space-y-1 border-t border-border/50 pt-2">
           <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            Tổng tiền (VNĐ)
+            Tổng tiền
           </p>
           <p className="text-base font-medium text-foreground tabular-nums">
-            {decimalFormatter.format(purchaseOrder.totalAmount)}
+            {decimalFormatter.format(purchaseOrder.totalAmount)} {unitLabel}
           </p>
         </div>
       </div>

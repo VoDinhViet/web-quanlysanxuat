@@ -1,6 +1,7 @@
 import type { BusinessPartnerRef } from '@/lib/types/business-partner.type';
 import type { FileResource } from '@/lib/types/file.type';
 import type { ItemRef } from '@/lib/types/item.type';
+import type { Currency } from '@/lib/types/order.type';
 import type { SupplierRef } from '@/lib/types/supplier.type';
 import type { UnitRef } from '@/lib/types/unit.type';
 
@@ -172,6 +173,7 @@ export type InventoryReceiptPurchaseOrderRef = {
 export type InventoryReceiptPurchaseOrderItemRef = {
   id: string;
   quantity: number;
+  vatPercent: number;
 };
 
 /** Mirrors the backend's `PageInventoryReceiptItemResDto` — the line shape on the **list** row
@@ -195,6 +197,8 @@ export type InventoryReceiptItem = {
 export type InventoryReceiptItemDetail = InventoryReceiptItem & {
   purchaseOrderItem: InventoryReceiptPurchaseOrderItemRef | null;
   purchaseOrder: InventoryReceiptPurchaseOrderRef | null;
+  // Currency of the source PO; null when the line does not come from a PO.
+  currency: Currency | null;
   onHand: number;
   bomDemand: number;
   available: number;

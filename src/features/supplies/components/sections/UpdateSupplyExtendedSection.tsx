@@ -83,6 +83,16 @@ export const UpdateSupplyExtendedSection = withForm({
             )}
           </form.AppField>
 
+          <form.AppField name="vatPercent">
+            {(field) => (
+              <field.NumberField
+                label="Thuế suất VAT mặc định (%)"
+                placeholder="10"
+                disabled={disabled}
+              />
+            )}
+          </form.AppField>
+
           <form.AppField name="colorSurface">
             {(field) => (
               <field.TextField

@@ -40,6 +40,12 @@ export const createSupplySchema = z.object({
     .number('Định mức tồn tối thiểu phải là số không âm')
     .min(0, 'Định mức tồn tối thiểu phải là số không âm')
     .optional(),
+  // Left empty, the backend applies its default (10%).
+  vatPercent: z
+    .number('Thuế suất VAT phải từ 0 đến 100')
+    .min(0, 'Thuế suất VAT phải từ 0 đến 100')
+    .max(100, 'Thuế suất VAT phải từ 0 đến 100')
+    .optional(),
   supplyGrade: z
     .string()
     .trim()
@@ -94,6 +100,7 @@ export const createSupplyFormDefaultValues: CreateSupplySchema = {
   note: '',
   supplierId: '',
   minStock: undefined,
+  vatPercent: undefined,
   supplyGrade: '',
   technicalStandard: '',
   dimensions: '',

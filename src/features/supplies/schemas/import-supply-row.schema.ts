@@ -54,6 +54,10 @@ export const importSupplyRowSchema = z.object({
   leadTime: optionalText(100),
   description: optionalText(2000),
   note: optionalText(1000),
+  vatPercent: optionalNumber.refine(
+    (value) => value === undefined || value <= 100,
+    'Không được lớn hơn 100',
+  ),
 });
 
 export const importSuppliesSchema = z.object({

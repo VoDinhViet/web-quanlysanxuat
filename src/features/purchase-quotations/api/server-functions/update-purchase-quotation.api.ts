@@ -13,11 +13,13 @@ const updateQuotationParamsSchema = z
     purchaseQuotationId: z.string().trim().min(1),
     items: createQuotationFormSchema.shape.items,
     note: z.string().trim().max(1000).optional().nullable(),
+    exchangeRate: createQuotationFormSchema.shape.exchangeRate,
   })
-  .transform(({ purchaseQuotationId, items, note }) => ({
+  .transform(({ purchaseQuotationId, items, note, exchangeRate }) => ({
     purchaseQuotationId,
     payload: {
       note: note === undefined ? undefined : note ? note.trim() : null,
+      exchangeRate,
       items: items.map((item) => ({
         itemId: item.itemId,
         allocations: item.allocations.map((allocation) => ({
@@ -30,6 +32,7 @@ const updateQuotationParamsSchema = z
         suppliers: item.suppliers.map((supplier) => ({
           supplierId: supplier.supplierId,
           unitPrice: supplier.unitPrice,
+          currency: supplier.currency,
           quotationUnit: emptyToUndefined(supplier.quotationUnit ?? ''),
           quotationQuantity: supplier.quotationQuantity,
           leadTimeDays: supplier.leadTimeDays,
@@ -70,6 +73,8 @@ function resolveUpdatePurchaseQuotationErrorMessage(error: unknown): string {
       return 'Đơn vị báo giá và số lượng báo giá không hợp lệ. Vui lòng nhập cả hai hoặc để trống.';
     case 'file.error.not_found':
       return 'Tệp đính kèm báo giá không còn tồn tại. Vui lòng gỡ và tải lên lại.';
+    case 'purchase_quotation.error.exchange_rate_required':
+      return 'Vui lòng nhập tỷ giá cho giá báo bằng USD.';
     case 'auth.error.forbidden':
       return 'Bạn không có quyền cập nhật báo giá.';
     default:

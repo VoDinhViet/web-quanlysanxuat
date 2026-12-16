@@ -1,4 +1,5 @@
 import type { FileResource } from '@/lib/types/file.type';
+import type { Currency } from '@/lib/types/order.type';
 import type { PaymentTerm } from '@/lib/types/payment-term.type';
 import type { PurchaseQuotationStatus } from '@/lib/types/purchase-quotation.type';
 import type { SupplierRef } from '@/lib/types/supplier.type';
@@ -75,6 +76,12 @@ export const purchaseOrderProgressDescriptions: Record<
   [PurchaseOrderProgress.CANCELLED]: 'Đơn đã bị hủy',
 };
 
+/** VAT of the lines sharing one rate, to reconcile with the supplier's VAT invoice. */
+export type VatByRate = {
+  vatPercent: number;
+  vatAmount: number;
+};
+
 /** A quotation/purchase-request a PO's lines trace back to — declared locally rather than
  *  imported from `purchase-request.type.ts`, same idiom as `PurchaseLedgerPurchaseRequestRef`.
  *  A PO has no header-to-header FK to either: it only links at the line level
@@ -113,6 +120,9 @@ export type PurchaseOrder = {
   assignedUser: PurchaseOrderUserRef | null;
   paymentTerm: PaymentTerm | null;
   itemCount: number;
+  currency: Currency;
+  /** VND per 1 unit of `currency`; always 1 for a VND order. */
+  exchangeRate: number;
   totalAmount: number;
   progress: PurchaseOrderProgress;
   purchaseRequests: PurchaseOrderSourceRef[];
@@ -145,6 +155,13 @@ export type PurchaseOrderItemDetail = {
   unitPrice: number | null;
   quotationUnit: string | null;
   quotationQuantity: number | null;
+  vatPercent: number;
+  /** Line amounts in the order's currency, computed by the backend. */
+  lineTotal: number;
+  vatAmount: number;
+  amountWithVat: number;
+  /** Line amount if the order were closed early now; `null` when it cannot be closed. */
+  earlyCloseAmount: number | null;
   note: string | null;
   purchaseRequestItem: {
     id: string;
@@ -181,11 +198,14 @@ export type PurchaseOrderDetail = {
   assignedUser: PurchaseOrderUserRef | null;
   paymentTerm: PaymentTerm | null;
   note: string | null;
+  currency: Currency;
+  /** VND per 1 unit of `currency`; always 1 for a VND order. */
+  exchangeRate: number;
   /** Tiền hàng chưa thuế (Σ SL đặt × đơn giá), tính ở BE. */
   subtotal: number;
-  /** Thuế VAT (%) trên tiền hàng, nhập ở PO. */
-  vatPercent: number;
+  /** Sum of the line VAT amounts. */
   vatAmount: number;
+  vatByRate: VatByRate[];
   /** Chi phí khác của cả đơn (vận chuyển, bốc xếp...) + diễn giải. */
   otherCost: number;
   otherCostNote: string | null;
@@ -214,6 +234,8 @@ export type PurchaseOrderDetail = {
   closureReason: string | null;
   /** Partially received, not yet closed, and no unposted receipt in the way. */
   canClose: boolean;
+  /** Total the order would have if closed early now; `null` when `canClose` is false. */
+  earlyCloseTotalAmount: number | null;
   /** Unposted receipts (DRAFT/PENDING_*) blocking an otherwise possible early close. */
   closeBlockedBy: { id: string; code: string }[];
   creatorBy: PurchaseOrderUserRef | null;

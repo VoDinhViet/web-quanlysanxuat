@@ -3,6 +3,7 @@ import axios from 'axios';
 import { z } from 'zod';
 import type { ApiErrorResponse } from '@/lib/http';
 import { http, logHttpError } from '@/lib/http';
+import { Currency } from '@/lib/types/order.type';
 import { PaymentTerm } from '@/lib/types/payment-term.type';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
@@ -19,6 +20,10 @@ function resolveUpdatePurchaseOrderErrorMessage(error: unknown): string {
       return 'Đơn đặt hàng NCC đã đổi trạng thái. Vui lòng tải lại trang.';
     case 'purchase_order.error.assigned_user_not_found':
       return 'Không tìm thấy người phụ trách.';
+    case 'purchase_order.error.exchange_rate_required':
+      return 'Vui lòng nhập tỷ giá cho đơn bằng USD.';
+    case 'purchase_order.error.currency_locked_by_advance':
+      return 'Đơn đã ghi tạm ứng nên không đổi được tiền tệ và tỷ giá. Hãy đưa tạm ứng về 0 trước.';
     case 'common.error.date_in_past':
       return 'Hạn giao dự kiến không được ở quá khứ.';
     default:
@@ -41,7 +46,8 @@ export const updatePurchaseOrder = createServerFn({ method: 'POST' })
       assignedUserId: z.uuid().nullable().optional(),
       paymentTerm: z.enum(PaymentTerm).nullable().optional(),
       note: z.string().trim().max(1000).nullable().optional(),
-      vatPercent: z.number().min(0).max(100).optional(),
+      currency: z.enum(Currency).optional(),
+      exchangeRate: z.number().positive().optional(),
       otherCost: z.number().min(0).optional(),
       otherCostNote: z.string().trim().max(255).nullable().optional(),
     }),
@@ -53,7 +59,8 @@ export const updatePurchaseOrder = createServerFn({ method: 'POST' })
         assignedUserId: data.assignedUserId,
         paymentTerm: data.paymentTerm,
         note: data.note,
-        vatPercent: data.vatPercent,
+        currency: data.currency,
+        exchangeRate: data.exchangeRate,
         otherCost: data.otherCost,
         otherCostNote: data.otherCostNote,
       });

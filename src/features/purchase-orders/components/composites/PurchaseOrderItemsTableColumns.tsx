@@ -1,17 +1,30 @@
 import { createColumnHelper } from '@tanstack/react-table';
 
 import { PurchaseOrderItemProductCell } from '@/features/purchase-orders/components/primitives/PurchaseOrderItemProductCell';
-import { decimalFormatter } from '@/lib/currency';
+import { PurchaseOrderItemVatPercentCell } from '@/features/purchase-orders/components/primitives/PurchaseOrderItemVatPercentCell';
+import { currencySymbols, decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
+import type { Currency } from '@/lib/types/order.type';
 import type { PurchaseOrderItemDetail } from '@/lib/types/purchase-order.type';
-import { cn, roundDecimal } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 
 const purchaseOrderItemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
   PurchaseOrderItemDetail
 >();
 
-export function buildPurchaseOrderItemColumns(_editable?: boolean) {
+type BuildPurchaseOrderItemColumnsArgs = {
+  currency: Currency;
+  // Only the VAT rate is editable; quantity and unit price follow the quotation.
+  editable: boolean;
+};
+
+export function buildPurchaseOrderItemColumns({
+  currency,
+  editable,
+}: BuildPurchaseOrderItemColumnsArgs) {
+  const symbol = currencySymbols[currency];
+
   return purchaseOrderItemColumnHelper.columns([
     // Cột 1: STT
     purchaseOrderItemColumnHelper.display({
@@ -29,7 +42,7 @@ export function buildPurchaseOrderItemColumns(_editable?: boolean) {
       id: 'product',
       header: 'Vật tư & Nguồn yêu cầu',
       meta: {
-        headerClassName: 'min-w-[260px] text-xs',
+        headerClassName: 'min-w-[200px] text-xs',
         cellClassName: 'py-2.5',
       },
       cell: ({ row }) => <PurchaseOrderItemProductCell item={row.original} />,
@@ -40,8 +53,8 @@ export function buildPurchaseOrderItemColumns(_editable?: boolean) {
       id: 'quantityAndProgress',
       header: 'Số lượng & Giao nhận',
       meta: {
-        headerClassName: 'w-56 text-right text-xs',
-        cellClassName: 'text-right py-2.5',
+        headerClassName: 'px-2 w-44 text-right text-xs',
+        cellClassName: 'px-2 text-right py-2.5',
       },
       cell: ({ row }) => {
         const item = row.original;
@@ -116,8 +129,8 @@ export function buildPurchaseOrderItemColumns(_editable?: boolean) {
       id: 'unitPriceAndSpec',
       header: 'Đơn giá & Quy cách',
       meta: {
-        headerClassName: 'w-48 text-xs text-right',
-        cellClassName: 'text-right py-2.5',
+        headerClassName: 'px-2 w-36 text-xs text-right',
+        cellClassName: 'px-2 text-right py-2.5',
       },
       cell: ({ row }) => {
         const item = row.original;
@@ -135,7 +148,9 @@ export function buildPurchaseOrderItemColumns(_editable?: boolean) {
             <p className="text-xs font-semibold text-foreground tabular-nums">
               {unitPrice !== null ? (
                 <>
-                  <span>{decimalFormatter.format(unitPrice)} ₫</span>
+                  <span>
+                    {decimalFormatter.format(unitPrice)} {symbol}
+                  </span>
                   <span className="ml-1 text-[11px] font-normal text-muted-foreground">
                     / {quoteUnit}
                   </span>
@@ -172,8 +187,8 @@ export function buildPurchaseOrderItemColumns(_editable?: boolean) {
       id: 'lineTotal',
       header: 'Thành tiền quy đổi',
       meta: {
-        headerClassName: 'w-52 text-xs text-right',
-        cellClassName: 'text-right py-2.5',
+        headerClassName: 'px-2 w-36 text-xs text-right',
+        cellClassName: 'px-2 text-right py-2.5',
       },
       cell: ({ row }) => {
         const item = row.original;
@@ -188,14 +203,13 @@ export function buildPurchaseOrderItemColumns(_editable?: boolean) {
             itemUnit.trim().toLowerCase();
 
         const effectiveQty = item.quotationQuantity ?? item.quantity;
-        const total = roundDecimal(item.unitPrice * effectiveQty, 2);
         const quoteUnit = item.quotationUnit || itemUnit;
 
         return (
           <div className="space-y-0.5">
             {/* Tầng 1: Tổng tiền nổi bật */}
             <p className="text-xs font-bold text-primary tabular-nums">
-              {decimalFormatter.format(total)} ₫
+              {decimalFormatter.format(item.lineTotal)} {symbol}
             </p>
 
             {/* Tầng 2: Diễn giải quy đổi chi tiết */}
@@ -222,6 +236,40 @@ export function buildPurchaseOrderItemColumns(_editable?: boolean) {
           </div>
         );
       },
+    }),
+
+    // Columns 6-7: line VAT (rate and amount) and the line amount with VAT
+    purchaseOrderItemColumnHelper.display({
+      id: 'vat',
+      header: 'Thuế VAT',
+      meta: {
+        headerClassName: 'px-2 w-28 text-right text-xs',
+        cellClassName: 'px-2 text-right py-2.5',
+      },
+      cell: ({ row }) => (
+        <div className="flex flex-col items-end gap-1">
+          <PurchaseOrderItemVatPercentCell
+            key={row.original.vatPercent}
+            purchaseOrderItemId={row.original.id}
+            itemName={row.original.purchaseRequestItem.item.name}
+            vatPercent={row.original.vatPercent}
+            editable={editable}
+          />
+          <p className="text-xs text-muted-foreground tabular-nums">
+            {decimalFormatter.format(row.original.vatAmount)} {symbol}
+          </p>
+        </div>
+      ),
+    }),
+    purchaseOrderItemColumnHelper.display({
+      id: 'amountWithVat',
+      header: 'Sau thuế',
+      meta: {
+        headerClassName: 'px-2 w-28 text-right text-xs',
+        cellClassName: 'px-2 text-right text-xs font-semibold tabular-nums',
+      },
+      cell: ({ row }) =>
+        `${decimalFormatter.format(row.original.amountWithVat)} ${symbol}`,
     }),
   ]);
 }

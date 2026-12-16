@@ -1,5 +1,7 @@
 import type { FileResource } from '@/lib/types/file.type';
+import type { Currency } from '@/lib/types/order.type';
 import type { PaymentTerm } from '@/lib/types/payment-term.type';
+import type { VatByRate } from '@/lib/types/purchase-order.type';
 
 export const PaymentRequestStatus = {
   DRAFT: 'DRAFT',
@@ -59,6 +61,9 @@ export type PaymentRequest = {
   code: string;
   purchaseOrder: PaymentRequestPoRef;
   supplier: PaymentRequestSupplierRef;
+  /** Every amount of the request is in the purchase order's currency. */
+  currency: Currency;
+  exchangeRate: number;
   purchaseOrderTotalAmount: number;
   /** Tiền đã tạm ứng cho NCC, đã trừ khỏi `requestedAmount`. */
   advancePaymentAmount: number;
@@ -88,6 +93,9 @@ export type PaymentRequestItem = {
   receivedQuotationQty?: number | null;
   unitPrice: number;
   lineTotal: number;
+  vatPercent: number;
+  vatAmount: number;
+  amountWithVat: number;
 };
 
 /** Wire-accurate mirror of `PaymentRequestResDto` (`GET /payment-requests/:id`) — no
@@ -99,6 +107,9 @@ export type PaymentRequestDetail = {
   code: string;
   purchaseOrder: PaymentRequestPoRef;
   supplier: PaymentRequestSupplierRef;
+  /** Every amount of the request is in the purchase order's currency. */
+  currency: Currency;
+  exchangeRate: number;
   purchaseOrderTotalAmount: number;
   requestedAmount: number;
   /** Chi phí phát sinh thêm sau khi đặt hàng + diễn giải (nếu có). */
@@ -112,8 +123,8 @@ export type PaymentRequestDetail = {
   isUrgent: boolean;
   /** Cách ra tổng tiền PO: tiền hàng + VAT + chi phí khác. */
   subtotal: number;
-  vatPercent: number;
   vatAmount: number;
+  vatByRate: VatByRate[];
   otherCost: number;
   otherCostNote: string | null;
   dueDate: string;

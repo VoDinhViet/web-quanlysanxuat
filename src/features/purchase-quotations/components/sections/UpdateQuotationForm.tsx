@@ -51,6 +51,7 @@ export function UpdateQuotationForm({
           purchaseQuotationId: purchaseQuotation.id,
           items: value.items,
           note: value.note,
+          exchangeRate: value.exchangeRate,
         },
       }),
     onSuccess: async () => {

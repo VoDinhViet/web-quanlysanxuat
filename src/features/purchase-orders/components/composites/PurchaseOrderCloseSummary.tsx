@@ -1,7 +1,8 @@
 import type { IconProps } from '@solar-icons/react';
 import { Bill, DangerTriangle, WalletMoney } from '@solar-icons/react';
 import type { ComponentType } from 'react';
-import { decimalFormatter } from '@/lib/currency';
+import { currencyUnitLabels, decimalFormatter } from '@/lib/currency';
+import type { Currency } from '@/lib/types/order.type';
 import { cn } from '@/lib/utils';
 
 type SummaryTone = 'info' | 'success' | 'warning';
@@ -15,12 +16,14 @@ const toneStyles: Record<SummaryTone, string> = {
 type PurchaseOrderCloseSummaryProps = {
   originalAmount: number;
   closedAmount: number;
+  currency: Currency;
   shortCount: number;
 };
 
 export function PurchaseOrderCloseSummary({
   originalAmount,
   closedAmount,
+  currency,
   shortCount,
 }: PurchaseOrderCloseSummaryProps) {
   return (
@@ -29,13 +32,13 @@ export function PurchaseOrderCloseSummary({
         icon={Bill}
         tone="info"
         label="Đặt ban đầu"
-        value={`${decimalFormatter.format(originalAmount)} VND`}
+        value={`${decimalFormatter.format(originalAmount)} ${currencyUnitLabels[currency]}`}
       />
       <SummaryTile
         icon={WalletMoney}
         tone="success"
         label="Chốt theo đã nhập"
-        value={`${decimalFormatter.format(closedAmount)} VND`}
+        value={`${decimalFormatter.format(closedAmount)} ${currencyUnitLabels[currency]}`}
       />
       <SummaryTile
         icon={DangerTriangle}
