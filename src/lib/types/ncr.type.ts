@@ -195,6 +195,7 @@ export type NcrDetail = Ncr & {
   totalCost: number;
   productionOrders: NcrProductionOrder[];
   logs: NcrLog[];
+  files: FileResource[];
   /** Phiếu OQC sàng lọc sinh ra NCR này; null = NCR tạo tay. */
   qualityInspection: NcrOqcRef | null;
   /** NCR cha — NCR này sinh từ phiếu OQC lại của NCR cha; null = NCR gốc. */

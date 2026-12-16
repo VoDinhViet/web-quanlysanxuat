@@ -19,7 +19,7 @@ type DocumentFilesCardProps = {
   // Must map to FileKind.EVIDENCE on the backend (images + documents).
   uploadType: UploadType;
   permission: PermissionCode;
-  // A cancelled document stays readable but no longer changes.
+  // A locked document (cancelled, closed) stays readable but no longer changes.
   isLocked: boolean;
   // Sends the whole list; resolves once the detail query has been refetched.
   onSave: (fileIds: string[]) => Promise<void>;

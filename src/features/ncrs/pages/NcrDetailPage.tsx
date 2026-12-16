@@ -3,6 +3,7 @@ import { useParams } from '@tanstack/react-router';
 import { StatusNotice } from '@/components/shared/composites/StatusNotice';
 import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
 import { ncrQueryOptions } from '@/features/ncrs/api/options';
+import { NcrFilesCard } from '@/features/ncrs/components/composites/NcrFilesCard';
 import { NcrInfoCard } from '@/features/ncrs/components/composites/NcrInfoCard';
 import { NcrLogsCard } from '@/features/ncrs/components/composites/NcrLogsCard';
 import { NcrProgressCard } from '@/features/ncrs/components/composites/NcrProgressCard';
@@ -46,6 +47,7 @@ export function NcrDetailPage() {
         <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
           <div className="flex flex-col gap-4">
             <NcrInfoCard ncr={ncr} />
+            <NcrFilesCard ncr={ncr} />
             <NcrAnalysisForm key={ncr.id + ncr.status} ncr={ncr} />
             <NcrCostLinesCard key={ncr.id + ncr.costLines.length} ncr={ncr} />
           </div>

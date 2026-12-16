@@ -40,6 +40,8 @@ export enum UploadType {
   // Attachments of the document itself, editable until it is cancelled (DocumentFilesCard).
   PAYMENT_REQUEST_DOCUMENT = 'PAYMENT_REQUEST_DOCUMENT',
   INVENTORY_RECEIPT_DOCUMENT = 'INVENTORY_RECEIPT_DOCUMENT',
+  // Attachments of an NCR, editable until it is closed.
+  NCR_EVIDENCE = 'NCR_EVIDENCE',
 }
 
 export enum FileKind {
