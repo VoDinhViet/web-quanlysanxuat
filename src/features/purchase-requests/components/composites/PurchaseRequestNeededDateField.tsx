@@ -14,6 +14,7 @@ type PurchaseRequestNeededDateFieldProps = {
   purchaseRequestId: string;
   neededDate: string;
   status: PurchaseRequestStatus;
+  isArchived: boolean;
 };
 
 // Đề xuất tự sinh từ Job có ngày cần mặc định = ngày tạo — người dùng phải tự chọn lại ngày cần thật
@@ -23,10 +24,12 @@ export function PurchaseRequestNeededDateField({
   purchaseRequestId,
   neededDate,
   status,
+  isArchived,
 }: PurchaseRequestNeededDateFieldProps) {
   const canUpdate = useHasPermission('purchase-requests:update');
   const editable =
     canUpdate &&
+    !isArchived &&
     (status === PurchaseRequestStatus.DRAFT ||
       status === PurchaseRequestStatus.REJECTED);
   const queryClient = useQueryClient();

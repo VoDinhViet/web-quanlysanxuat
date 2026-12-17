@@ -1,5 +1,6 @@
+import { useSearch } from '@tanstack/react-router';
 import { flexRender, useTable } from '@tanstack/react-table';
-import { ClipboardList, Plus } from 'lucide-react';
+import { Archive, ClipboardList, Plus } from 'lucide-react';
 import { Pagination } from '@/components/shared/composites/Pagination';
 import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
 import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
@@ -16,7 +17,10 @@ import { purchaseRequestColumns } from '@/features/purchase-requests/components/
 import { useRoutePagination } from '@/hooks/use-route-pagination';
 import { appTableFeatures } from '@/lib/table-features';
 import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
-import type { PurchaseRequest } from '@/lib/types/purchase-request.type';
+import {
+  type PurchaseRequest,
+  PurchaseRequestArchiveState,
+} from '@/lib/types/purchase-request.type';
 import { cn } from '@/lib/utils';
 
 type PurchaseRequestsTableProps = {
@@ -39,6 +43,9 @@ export function PurchaseRequestsTable({
   });
 
   const { onPageChange, onPageSizeChange } = useRoutePagination();
+  const search = useSearch({ from: '/(authed)/manage_/purchase-requests/' });
+  const isArchivedTab =
+    search.archiveState === PurchaseRequestArchiveState.ARCHIVED;
 
   return (
     <div
@@ -49,20 +56,30 @@ export function PurchaseRequestsTable({
     >
       {rows.length === 0 ? (
         <TableEmpty
-          icon={ClipboardList}
-          title="Chưa có đề xuất mua hàng nào"
-          description="Đề xuất mua hàng sẽ hiển thị tại đây khi được tạo."
+          icon={isArchivedTab ? Archive : ClipboardList}
+          title={
+            isArchivedTab
+              ? 'Chưa có đề xuất nào được lưu trữ'
+              : 'Chưa có đề xuất mua hàng nào'
+          }
+          description={
+            isArchivedTab
+              ? 'Đề xuất đã lưu trữ sẽ hiển thị tại đây.'
+              : 'Đề xuất mua hàng sẽ hiển thị tại đây khi được tạo.'
+          }
           action={
-            <RoutePermissionGate route="/manage/purchase-requests/create">
-              <LinkButton
-                to="/manage/purchase-requests/create"
-                size="sm"
-                className="text-xs"
-              >
-                <Plus className="size-4" />
-                Tạo đề xuất mua hàng (Manual)
-              </LinkButton>
-            </RoutePermissionGate>
+            isArchivedTab ? undefined : (
+              <RoutePermissionGate route="/manage/purchase-requests/create">
+                <LinkButton
+                  to="/manage/purchase-requests/create"
+                  size="sm"
+                  className="text-xs"
+                >
+                  <Plus className="size-4" />
+                  Tạo đề xuất mua hàng (Manual)
+                </LinkButton>
+              </RoutePermissionGate>
+            )
           }
         />
       ) : (

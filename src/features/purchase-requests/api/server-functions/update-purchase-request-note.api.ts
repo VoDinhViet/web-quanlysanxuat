@@ -14,6 +14,8 @@ function resolveUpdatePurchaseRequestNoteErrorMessage(error: unknown): string {
   switch (error.response?.data.errorCode) {
     case 'purchase_request.error.not_found':
       return 'Không tìm thấy đề xuất mua hàng.';
+    case 'purchase_request.error.archived':
+      return 'Đề xuất này đã được lưu trữ. Bỏ lưu trữ để tiếp tục thao tác.';
     case 'auth.error.forbidden':
       return 'Bạn không có quyền sửa đề xuất mua hàng này.';
     default:

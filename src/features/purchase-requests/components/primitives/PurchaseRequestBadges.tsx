@@ -1,3 +1,5 @@
+import { Archive } from 'lucide-react';
+
 import { Badge } from '@/components/ui/badge';
 import {
   PurchaseRequestStatus,
@@ -44,6 +46,23 @@ export function PurchaseRequestStatusBadge({
     <Badge variant="outline" className={cn(badge, className)}>
       <span className={cn('size-1.5 rounded-full', dot)} />
       {purchaseRequestStatusLabels[status]}
+    </Badge>
+  );
+}
+
+// Archiving keeps `status`, so this badge sits next to the status badge instead of replacing it.
+export function PurchaseRequestArchivedBadge({
+  className,
+}: {
+  className?: string;
+}) {
+  return (
+    <Badge
+      variant="outline"
+      className={cn('bg-muted text-muted-foreground', className)}
+    >
+      <Archive className="size-3" />
+      Đã lưu trữ
     </Badge>
   );
 }

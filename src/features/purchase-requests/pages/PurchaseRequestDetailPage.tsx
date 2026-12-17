@@ -4,6 +4,8 @@ import { useParams } from '@tanstack/react-router';
 import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
 import { Surface } from '@/components/shared/layouts/Surface';
 import { purchaseRequestQueryOptions } from '@/features/purchase-requests/api/options';
+import { PurchaseRequestArchiveBlockedHint } from '@/features/purchase-requests/components/composites/PurchaseRequestArchiveBlockedHint';
+import { PurchaseRequestArchiveNotice } from '@/features/purchase-requests/components/composites/PurchaseRequestArchiveNotice';
 import { PurchaseRequestRejectionNotice } from '@/features/purchase-requests/components/composites/PurchaseRequestRejectionNotice';
 import { PurchaseRequestRelatedNotesCard } from '@/features/purchase-requests/components/composites/PurchaseRequestRelatedNotesCard';
 import { PurchaseRequestDetailHeader } from '@/features/purchase-requests/components/layouts/PurchaseRequestDetailHeader';
@@ -40,6 +42,8 @@ export function PurchaseRequestDetailPage() {
 
       <div className="flex w-full flex-col gap-4 p-4 sm:p-5 lg:p-6">
         <PurchaseRequestRejectionNotice purchaseRequest={purchaseRequest} />
+        <PurchaseRequestArchiveNotice purchaseRequest={purchaseRequest} />
+        <PurchaseRequestArchiveBlockedHint purchaseRequest={purchaseRequest} />
 
         {/* Flex, not a fixed 320px grid track: the sidebar only holds the related-notes card, which
             renders nothing when the chain has no other notes — `empty:hidden` then lets the main
@@ -52,7 +56,7 @@ export function PurchaseRequestDetailPage() {
             />
             <PurchaseRequestItemsSection
               purchaseRequest={purchaseRequest}
-              canUpdate={canUpdate}
+              canUpdate={canUpdate && purchaseRequest.archivedAt === null}
             />
           </Surface>
 

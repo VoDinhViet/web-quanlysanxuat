@@ -5,6 +5,7 @@ import { Surface } from '@/components/shared/layouts/Surface';
 import { TableQueryError } from '@/components/shared/primitives/TableQueryError';
 import { TableQueryLoading } from '@/components/shared/primitives/TableQueryLoading';
 import { purchaseRequestsQueryOptions } from '@/features/purchase-requests/api/options';
+import { PurchaseRequestArchiveTabs } from '@/features/purchase-requests/components/composites/PurchaseRequestArchiveTabs';
 import { PurchaseRequestsTable } from '@/features/purchase-requests/components/sections/PurchaseRequestsTable';
 import { PurchaseRequestsTableFilter } from '@/features/purchase-requests/components/sections/PurchaseRequestsTableFilter';
 
@@ -24,6 +25,7 @@ export function PurchaseRequestsPage() {
   return (
     <div className="flex w-full flex-col gap-4 p-4 sm:p-5 lg:p-6">
       <Surface contentClassName="min-h-[calc(100svh-13rem)]">
+        <PurchaseRequestArchiveTabs />
         <PurchaseRequestsTableFilter />
 
         {purchaseRequestsQuery.isPending ? (

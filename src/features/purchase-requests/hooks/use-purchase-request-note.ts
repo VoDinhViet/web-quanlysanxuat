@@ -15,15 +15,19 @@ type UsePurchaseRequestNoteResult = {
   save: () => void;
 };
 
-// Giữ giá trị nhập trong state cục bộ + render-phase resync khi `note` từ server đổi, nhưng chỉ lưu
-// khi bấm nút "Lưu" (không tự lưu khi rời ô nhập — người dùng thấy rõ khi nào ghi chú được ghi).
-// Sửa được ở MỌI trạng thái (BE `PATCH .../note` không chặn theo status), nên chỉ cần quyền.
-// Ô nhập và nút Lưu nằm ở 2 chỗ khác nhau của header nên state sống ở hook này, header gọi 1 lần.
+// Keeps the typed value in local state, resynced during render when the server `note` changes, and
+// saves only on the "Lưu" button (no autosave on blur, so the user sees when the note is written).
+// Editable in every status (BE `PATCH .../note` does not check status) except an archived request
+// (`E360`), so it needs the permission and a request that is not archived.
+// The input and the button sit in different parts of the header, so the state lives in this hook
+// and the header calls it once.
 export function usePurchaseRequestNote(
   purchaseRequestId: string,
   note: string | null,
+  isArchived: boolean,
 ): UsePurchaseRequestNoteResult {
-  const editable = useHasPermission('purchase-requests:update');
+  const canUpdate = useHasPermission('purchase-requests:update');
+  const editable = canUpdate && !isArchived;
   const queryClient = useQueryClient();
   const updatePurchaseRequestNoteFn = useServerFn(updatePurchaseRequestNote);
   const [value, setValue] = useState(note ?? '');

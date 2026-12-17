@@ -3,10 +3,9 @@ import type { FileResource } from '@/lib/types/file.type';
 import type { UnitRef } from '@/lib/types/unit.type';
 
 /** Mirrors the backend's `purchase_requests.status` column. `DRAFT → PENDING_APPROVAL` (send) →
- *  `APPROVED`/`REJECTED` (approve/reject). `REJECTED` is a dead end with no way back to
- *  `DRAFT` — editing or deleting a line (`PATCH`/`DELETE .../items/:id`) is the only way out,
- *  which flips it to `DRAFT` as a side effect (see `docs/domains/purchase-requests.md` ở repo
- *  backend). */
+ *  `APPROVED`/`REJECTED` (approve/reject). `REJECTED` can be resent directly, and editing or
+ *  deleting a line (`PATCH`/`DELETE .../items/:id`) also flips it back to `DRAFT` as a side effect.
+ *  Archiving never changes `status`: see `archivedAt` on the request. */
 export const PurchaseRequestStatus = {
   DRAFT: 'DRAFT',
   PENDING_APPROVAL: 'PENDING_APPROVAL',
@@ -25,6 +24,33 @@ export const purchaseRequestStatusLabels: Record<
   [PurchaseRequestStatus.PENDING_APPROVAL]: 'Chờ duyệt',
   [PurchaseRequestStatus.APPROVED]: 'Đã duyệt',
   [PurchaseRequestStatus.REJECTED]: 'Từ chối',
+};
+
+/** Filter of the list screen: `ACTIVE` is the backend default and hides archived requests. */
+export const PurchaseRequestArchiveState = {
+  ACTIVE: 'ACTIVE',
+  ARCHIVABLE: 'ARCHIVABLE',
+  ARCHIVED: 'ARCHIVED',
+} as const;
+
+export type PurchaseRequestArchiveState =
+  (typeof PurchaseRequestArchiveState)[keyof typeof PurchaseRequestArchiveState];
+
+export const purchaseRequestArchiveStateLabels: Record<
+  PurchaseRequestArchiveState,
+  string
+> = {
+  [PurchaseRequestArchiveState.ACTIVE]: 'Đang dùng',
+  [PurchaseRequestArchiveState.ARCHIVABLE]: 'Đủ điều kiện lưu trữ',
+  [PurchaseRequestArchiveState.ARCHIVED]: 'Đã lưu trữ',
+};
+
+/** Mirrors the backend's PurchaseRequestBlockingDocumentResDto: a quotation or purchase order
+ *  that still holds a line of an approved request, so it cannot be archived yet. */
+export type PurchaseRequestBlockingDocument = {
+  type: 'QUOTATION' | 'PURCHASE_ORDER';
+  id: string;
+  code: string;
 };
 
 /** Mirrors the backend's UserRefResDto — nested 4x in PurchaseRequestResDto/PagePurchaseRequestResDto
@@ -66,6 +92,7 @@ export type PurchaseRequest = {
   rejecterBy: PurchaseRequestUserRef | null;
   rejectedAt: string | null;
   rejectionReason: string | null;
+  archivedAt: string | null;
   productionOrder: PurchaseRequestProductionOrderRef | null;
 };
 
@@ -120,8 +147,9 @@ export type PurchaseRequestItem = {
  *  populated by the `send`/`approve`/`reject` routes; `rejectionReason` stays populated as history
  *  even after a rejected request is edited back to `DRAFT` and resent (the backend never clears
  *  it), so don't treat its presence alone as "currently rejected" — check `status` too. `note` is
- *  writable via `PATCH /purchase-requests/:purchaseRequestId/note` at any status, requires
- *  `purchase-requests:update`. */
+ *  writable via `PATCH /purchase-requests/:purchaseRequestId/note` at any status except archived,
+ *  requires `purchase-requests:update`. `canArchive`/`archiveBlockedBy` say whether
+ *  `POST .../archive` would succeed and, if not, which quotations or purchase orders hold the lines. */
 export type PurchaseRequestDetail = {
   id: string;
   code: string;
@@ -138,6 +166,11 @@ export type PurchaseRequestDetail = {
   rejecterBy: PurchaseRequestUserRef | null;
   rejectedAt: string | null;
   rejectionReason: string | null;
+  archivedAt: string | null;
+  archiverBy: PurchaseRequestUserRef | null;
+  archiveReason: string | null;
+  canArchive: boolean;
+  archiveBlockedBy: PurchaseRequestBlockingDocument[];
   productionOrder: PurchaseRequestProductionOrderRef | null;
   productionJob: PurchaseRequestProductionJobRef | null;
   items: PurchaseRequestItem[];

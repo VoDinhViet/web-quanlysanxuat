@@ -15,6 +15,8 @@ function resolveCreatePurchaseRequestItemsErrorMessage(error: unknown): string {
   switch (error.response?.data.errorCode) {
     case 'purchase_request.error.not_found':
       return 'Không tìm thấy đề xuất mua hàng.';
+    case 'purchase_request.error.archived':
+      return 'Đề xuất này đã được lưu trữ. Bỏ lưu trữ để tiếp tục thao tác.';
     case 'purchase_request.error.not_editable':
       return 'Chỉ có thể thêm vật tư khi đề xuất đang ở trạng thái Nháp hoặc Bị từ chối.';
     case 'purchase_request.error.no_items':

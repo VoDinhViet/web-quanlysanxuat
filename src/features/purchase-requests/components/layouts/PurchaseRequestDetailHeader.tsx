@@ -7,7 +7,10 @@ import { LinkButton } from '@/components/ui/button';
 import { PurchaseRequestNeededDateField } from '@/features/purchase-requests/components/composites/PurchaseRequestNeededDateField';
 import { PurchaseRequestNoteField } from '@/features/purchase-requests/components/composites/PurchaseRequestNoteField';
 import { PurchaseRequestDetailActions } from '@/features/purchase-requests/components/layouts/PurchaseRequestDetailActions';
-import { PurchaseRequestStatusBadge } from '@/features/purchase-requests/components/primitives/PurchaseRequestBadges';
+import {
+  PurchaseRequestArchivedBadge,
+  PurchaseRequestStatusBadge,
+} from '@/features/purchase-requests/components/primitives/PurchaseRequestBadges';
 import { usePurchaseRequestNote } from '@/features/purchase-requests/hooks/use-purchase-request-note';
 import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
@@ -119,7 +122,11 @@ export function PurchaseRequestDetailHeader({
   // người dùng sửa và bấm Lưu, nên đơn đổi PO thì ô đổi theo.
   const poOrReason =
     purchaseRequest.note ?? purchaseRequest.productionOrder?.buyerPoNo ?? null;
-  const noteDraft = usePurchaseRequestNote(purchaseRequest.id, poOrReason);
+  const noteDraft = usePurchaseRequestNote(
+    purchaseRequest.id,
+    poOrReason,
+    purchaseRequest.archivedAt !== null,
+  );
 
   const totalQuantity = purchaseRequest.items.reduce(
     (sum, item) => sum + item.quantity,
@@ -147,6 +154,7 @@ export function PurchaseRequestDetailHeader({
             {purchaseRequest.code}
           </span>
           <PurchaseRequestStatusBadge status={purchaseRequest.status} />
+          {purchaseRequest.archivedAt && <PurchaseRequestArchivedBadge />}
         </div>
 
         <PurchaseRequestDetailActions
@@ -217,6 +225,7 @@ export function PurchaseRequestDetailHeader({
           purchaseRequestId={purchaseRequest.id}
           neededDate={purchaseRequest.neededDate}
           status={purchaseRequest.status}
+          isArchived={purchaseRequest.archivedAt !== null}
         />
         <MetaField label={approvalMeta.label} value={approvalMeta.value} />
 

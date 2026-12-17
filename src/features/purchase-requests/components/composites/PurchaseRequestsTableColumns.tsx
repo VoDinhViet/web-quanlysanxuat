@@ -1,6 +1,9 @@
 import { createColumnHelper } from '@tanstack/react-table';
 import { format, parseISO } from 'date-fns';
-import { PurchaseRequestStatusBadge } from '@/features/purchase-requests/components/primitives/PurchaseRequestBadges';
+import {
+  PurchaseRequestArchivedBadge,
+  PurchaseRequestStatusBadge,
+} from '@/features/purchase-requests/components/primitives/PurchaseRequestBadges';
 import {
   PurchaseRequestActionsCell,
   PurchaseRequestSourceCell,
@@ -70,7 +73,12 @@ export const purchaseRequestColumns = purchaseRequestColumnHelper.columns([
       headerClassName: 'min-w-28 text-center',
       cellClassName: 'text-center',
     },
-    cell: ({ getValue }) => <PurchaseRequestStatusBadge status={getValue()} />,
+    cell: ({ row }) => (
+      <div className="flex flex-col items-center gap-1">
+        <PurchaseRequestStatusBadge status={row.original.status} />
+        {row.original.archivedAt && <PurchaseRequestArchivedBadge />}
+      </div>
+    ),
   }),
   purchaseRequestColumnHelper.display({
     id: 'actions',

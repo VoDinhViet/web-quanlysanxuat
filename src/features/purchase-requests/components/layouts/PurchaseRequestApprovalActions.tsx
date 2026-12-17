@@ -19,6 +19,11 @@ type PurchaseRequestApprovalActionsProps = {
 export function PurchaseRequestApprovalActions({
   purchaseRequest,
 }: PurchaseRequestApprovalActionsProps) {
+  // Archived requests are read-only: no sending, approving or rejecting until unarchived.
+  if (purchaseRequest.archivedAt) {
+    return null;
+  }
+
   if (
     purchaseRequest.status === PurchaseRequestStatus.DRAFT ||
     purchaseRequest.status === PurchaseRequestStatus.REJECTED
