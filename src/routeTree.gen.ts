@@ -140,7 +140,6 @@ import { Route as authedManageSuppliesCreateIndexRouteImport } from './routes/(a
 import { Route as authedManageSuppliesImportIndexRouteImport } from './routes/(authed)/manage_/supplies_/import/index'
 import { Route as authedManageUsersUserIdUpdateRouteImport } from './routes/(authed)/manage_/users_/$userId.update'
 import { Route as authedManageUsersCreateIndexRouteImport } from './routes/(authed)/manage_/users_/create/index'
-import { Route as authedManageProductsProductIdBomBomItemIdRouteImport } from './routes/(authed)/manage_/products_/$productId_/bom/$bomItemId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -902,12 +901,6 @@ const authedManageUsersCreateIndexRoute =
     path: '/',
     getParentRoute: () => authedManageUsersCreateRouteRoute,
   } as any)
-const authedManageProductsProductIdBomBomItemIdRoute =
-  authedManageProductsProductIdBomBomItemIdRouteImport.update({
-    id: '/manage_/products_/$productId_/bom/$bomItemId',
-    path: '/manage/products/$productId/bom/$bomItemId',
-    getParentRoute: () => authedRouteRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -1039,7 +1032,6 @@ export interface FileRoutesByFullPath {
   '/manage/supplies/create/': typeof authedManageSuppliesCreateIndexRoute
   '/manage/supplies/import/': typeof authedManageSuppliesImportIndexRoute
   '/manage/users/create/': typeof authedManageUsersCreateIndexRoute
-  '/manage/products/$productId/bom/$bomItemId': typeof authedManageProductsProductIdBomBomItemIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -1132,7 +1124,6 @@ export interface FileRoutesByTo {
   '/manage/supplies/create': typeof authedManageSuppliesCreateIndexRoute
   '/manage/supplies/import': typeof authedManageSuppliesImportIndexRoute
   '/manage/users/create': typeof authedManageUsersCreateIndexRoute
-  '/manage/products/$productId/bom/$bomItemId': typeof authedManageProductsProductIdBomBomItemIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -1267,7 +1258,6 @@ export interface FileRoutesById {
   '/(authed)/manage_/supplies_/create/': typeof authedManageSuppliesCreateIndexRoute
   '/(authed)/manage_/supplies_/import/': typeof authedManageSuppliesImportIndexRoute
   '/(authed)/manage_/users_/create/': typeof authedManageUsersCreateIndexRoute
-  '/(authed)/manage_/products_/$productId_/bom/$bomItemId': typeof authedManageProductsProductIdBomBomItemIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -1401,7 +1391,6 @@ export interface FileRouteTypes {
     | '/manage/supplies/create/'
     | '/manage/supplies/import/'
     | '/manage/users/create/'
-    | '/manage/products/$productId/bom/$bomItemId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1494,7 +1483,6 @@ export interface FileRouteTypes {
     | '/manage/supplies/create'
     | '/manage/supplies/import'
     | '/manage/users/create'
-    | '/manage/products/$productId/bom/$bomItemId'
   id:
     | '__root__'
     | '/'
@@ -1628,7 +1616,6 @@ export interface FileRouteTypes {
     | '/(authed)/manage_/supplies_/create/'
     | '/(authed)/manage_/supplies_/import/'
     | '/(authed)/manage_/users_/create/'
-    | '/(authed)/manage_/products_/$productId_/bom/$bomItemId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -2556,13 +2543,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authedManageUsersCreateIndexRouteImport
       parentRoute: typeof authedManageUsersCreateRouteRoute
     }
-    '/(authed)/manage_/products_/$productId_/bom/$bomItemId': {
-      id: '/(authed)/manage_/products_/$productId_/bom/$bomItemId'
-      path: '/manage/products/$productId/bom/$bomItemId'
-      fullPath: '/manage/products/$productId/bom/$bomItemId'
-      preLoaderRoute: typeof authedManageProductsProductIdBomBomItemIdRouteImport
-      parentRoute: typeof authedRouteRoute
-    }
   }
 }
 
@@ -3242,7 +3222,6 @@ interface authedRouteRouteChildren {
   authedManageRolesRoleIdUpdateRoute: typeof authedManageRolesRoleIdUpdateRoute
   authedManageSuppliesSupplyIdUpdateRoute: typeof authedManageSuppliesSupplyIdUpdateRoute
   authedManageUsersUserIdUpdateRoute: typeof authedManageUsersUserIdUpdateRoute
-  authedManageProductsProductIdBomBomItemIdRoute: typeof authedManageProductsProductIdBomBomItemIdRoute
 }
 
 const authedRouteRouteChildren: authedRouteRouteChildren = {
@@ -3390,8 +3369,6 @@ const authedRouteRouteChildren: authedRouteRouteChildren = {
   authedManageSuppliesSupplyIdUpdateRoute:
     authedManageSuppliesSupplyIdUpdateRoute,
   authedManageUsersUserIdUpdateRoute: authedManageUsersUserIdUpdateRoute,
-  authedManageProductsProductIdBomBomItemIdRoute:
-    authedManageProductsProductIdBomBomItemIdRoute,
 }
 
 const authedRouteRouteWithChildren = authedRouteRoute._addFileChildren(

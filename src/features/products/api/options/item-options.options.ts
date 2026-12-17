@@ -7,11 +7,10 @@ type ItemOptionsFilter = {
   type?: 'FG' | 'SUPPLY';
 };
 
-// Purpose-built dropdown endpoint (GET /api/items/options) — dùng bởi các picker "FG hay SUPPLY"
-// khác (đơn hàng, phiếu nhập kho...), không phải BOM (node COMPONENT giờ nhập tay code/name, node SUPPLY
-// dùng picker vật tư riêng, xem SuppliesPickerTable). Backend luôn lọc ACTIVE, không có `status`
-// param. Trả `{id, code, name}` (ItemRef), không phải full `Item` — xem
-// order-item-options.options.ts cho picker cần nhiều hơn.
+// Purpose-built dropdown endpoint (GET /api/items/options) — the FG/SUPPLY pickers of orders,
+// inventory receipts and the BOM's "Thêm sản phẩm". The backend always filters ACTIVE and has no
+// `status` param. Returns `{id, code, revision, name}` (ItemRef), not the full `Item` — see
+// order-item-options.options.ts for a picker that needs more.
 export const itemOptionsQueryOptions = (filter: ItemOptionsFilter) =>
   queryOptions({
     queryKey: ['items', 'options', filter],

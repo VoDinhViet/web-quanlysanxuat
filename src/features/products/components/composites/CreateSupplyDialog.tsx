@@ -9,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import type { SupplyDraftItem } from '@/features/products/components/composites/CreateSupplyDetailsTable';
 import { CreateSupplyDetailsTable } from '@/features/products/components/composites/CreateSupplyDetailsTable';
@@ -19,24 +20,28 @@ import {
 } from '@/features/products/components/composites/CreateSupplyStepsTabs';
 import { SuppliesPickerTable } from '@/features/products/components/composites/SuppliesPickerTable';
 import type { SupplyPickerRow } from '@/features/products/components/composites/SupplyPickerColumns';
-import type { CreateSupplyItemSchema } from '@/features/products/schemas/create-bom-item.schema';
+import { ProductOperationSelect } from '@/features/products/components/primitives/ProductOperationSelect';
+import type { CreateBomLineSchema } from '@/features/products/schemas/create-bom-line.schema';
+import type { ProductOperation } from '@/lib/types/operation.type';
 import { getStepNav } from '@/lib/wizard-steps';
 
 type CreateSupplyDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onSubmit: (values: CreateSupplyItemSchema[]) => void;
+  productOperations: ProductOperation[];
+  // Preselected step: the group the user added from, or the product's first step.
+  defaultProductOperationId: string;
+  onSubmit: (values: CreateBomLineSchema[]) => void;
   isSaving: boolean;
 };
 
-// Cùng khuôn với CreateComponentItemDialog (dialog thuần, mutation gọi ở nơi render nó) — thêm vật
-// tư (SUPPLY) giờ tách 2 bước: ① chọn từ danh sách (SuppliesPickerTable), ② nhập số
-// lượng/ghi chú cho từng dòng đã chọn (CreateSupplyDetailsTable), thay vì nhập ngay tại dòng
-// trong cùng một bảng như trước. Sửa vật tư vẫn ở lại dạng dòng mở tại chỗ (EditSupplyRow) —
-// chỉ hành động Thêm chuyển sang đây.
+// Two steps: pick supplies (SuppliesPickerTable), then quantity and note per line plus the one
+// step they are all used at (CreateSupplyDetailsTable). The mutation runs where it is rendered.
 export function CreateSupplyDialog({
   open,
   onOpenChange,
+  productOperations,
+  defaultProductOperationId,
   onSubmit,
   isSaving,
 }: CreateSupplyDialogProps) {
@@ -47,6 +52,8 @@ export function CreateSupplyDialog({
             số lượng/ghi chú còn dở của lượt mở trước. */}
         <CreateSupplyWizard
           key={open ? 'open' : 'closed'}
+          productOperations={productOperations}
+          defaultProductOperationId={defaultProductOperationId}
           onSubmit={onSubmit}
           onCancel={() => onOpenChange(false)}
           isSaving={isSaving}
@@ -57,12 +64,16 @@ export function CreateSupplyDialog({
 }
 
 type CreateSupplyWizardProps = {
-  onSubmit: (values: CreateSupplyItemSchema[]) => void;
+  productOperations: ProductOperation[];
+  defaultProductOperationId: string;
+  onSubmit: (values: CreateBomLineSchema[]) => void;
   onCancel: () => void;
   isSaving: boolean;
 };
 
 function CreateSupplyWizard({
+  productOperations,
+  defaultProductOperationId,
   onSubmit,
   onCancel,
   isSaving,
@@ -71,6 +82,9 @@ function CreateSupplyWizard({
   // Nguồn duy nhất cho cả lựa chọn lẫn số lượng/ghi chú — bước 1 (tích/bỏ tích) và bước 2 (sửa số
   // lượng/ghi chú, hoặc bỏ chọn ngay tại dòng) đều đọc/ghi chung Map này, khoá theo itemId.
   const [picked, setPicked] = useState<Map<string, SupplyDraftItem>>(new Map());
+  const [productOperationId, setProductOperationId] = useState(
+    defaultProductOperationId,
+  );
 
   const canGoToDetails = picked.size > 0;
   const canSubmit =
@@ -141,9 +155,9 @@ function CreateSupplyWizard({
             item.quantity !== undefined && item.quantity > 0,
         )
         .map((item) => ({
-          type: 'SUPPLY',
           itemId: item.row.id,
           quantity: item.quantity,
+          productOperationId,
           note: item.note,
         })),
     );
@@ -157,8 +171,8 @@ function CreateSupplyWizard({
           Thêm vật tư
         </DialogTitle>
         <DialogDescription className="text-xs leading-normal">
-          Chọn một hoặc nhiều vật tư ở bước 1, rồi nhập số lượng định mức và ghi
-          chú cho từng vật tư ở bước 2.
+          Chọn một hoặc nhiều vật tư ở bước 1, rồi chọn công đoạn dùng chúng và
+          nhập định mức cho từng vật tư ở bước 2.
         </DialogDescription>
       </DialogHeader>
 
@@ -193,7 +207,26 @@ function CreateSupplyWizard({
           />
         </TabsContent>
 
-        <TabsContent value="details" className="m-0 pt-4 outline-none">
+        <TabsContent
+          value="details"
+          className="m-0 flex flex-col gap-3 pt-4 outline-none"
+        >
+          <div className="flex items-center gap-3">
+            <Label
+              htmlFor="supply-product-operation"
+              className="shrink-0 text-xs font-medium text-foreground"
+            >
+              Dùng ở công đoạn
+            </Label>
+            <ProductOperationSelect
+              id="supply-product-operation"
+              productOperations={productOperations}
+              value={productOperationId}
+              onValueChange={setProductOperationId}
+              disabled={isSaving}
+              className="max-w-xs"
+            />
+          </div>
           <CreateSupplyDetailsTable
             items={Array.from(picked.values())}
             disabled={isSaving}

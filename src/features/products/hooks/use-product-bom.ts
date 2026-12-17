@@ -2,180 +2,73 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { toast } from 'sonner';
 
-import { createBomItem } from '@/features/products/api/server-functions/create-bom-item.api';
-import { deleteBomItem } from '@/features/products/api/server-functions/delete-bom-item.api';
-import { updateBomItem } from '@/features/products/api/server-functions/update-bom-item.api';
-import type { CreateBomItemSchema } from '@/features/products/schemas/create-bom-item.schema';
-import type { UpdateBomItemSchema } from '@/features/products/schemas/update-bom-item.schema';
-
-export type CreateBomItemInput = CreateBomItemSchema & {
-  parentId: string | null;
-};
-
-export type UpdateBomItemInput = UpdateBomItemSchema & {
-  bomItemId: string;
-};
-
-// Create/update giờ đều mở tại chỗ (form nội tuyến trong ProductBomTable/
-// BomItemDetailPage/BomItemSuppliesTable, không còn dialog riêng), nên
-// callback đóng UI đi kèm mỗi lượt gọi qua tham số `onSuccess` của
-// `createItem`/`updateItem` — không cần callback chung ở đây nữa. Xoá vẫn
-// dùng chung một `DeleteBomItemDialog` xác nhận từ nhiều nơi (bảng cây lẫn
-// BomItemDetailPage) nên giữ callback chung để đóng nó + gỡ lựa chọn hiện
-// tại nếu có.
-export type ProductBomCallbacks = {
-  onSuccessDelete?: () => void;
-};
-
-function useCreateItem(productId: string, onSuccess?: () => void) {
-  const queryClient = useQueryClient();
-  const createFn = useServerFn(createBomItem);
-
-  return useMutation({
-    mutationFn: (input: CreateBomItemInput) =>
-      createFn({ data: { ...input, rootItemId: productId } }),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['items'] });
-      onSuccess?.();
-      toast.success('Đã thêm hạng mục thành công');
-    },
-    onError: (error) => toast.error(error.message),
-  });
-}
-
-// Không có endpoint tạo hàng loạt ở backend — mỗi vật tư vẫn là một lượt POST riêng, chỉ gộp lại
-// một `useMutation` để chỉ có đúng 1 lượt invalidate + 1 toast cho cả lượt thêm, thay vì N lượt
-// (dùng `createItem` N lần sẽ bắn N toast). `Promise.all` không huỷ các request đã bay khi 1
-// request lỗi — `onSettled` (không phải `onSuccess`) invalidate cache để phần đã tạo thành công
-// trước khi lỗi vẫn hiện đúng trên cây, dù toast báo lỗi cho cả lượt.
-function useCreateItems(productId: string, onSuccess?: () => void) {
-  const queryClient = useQueryClient();
-  const createFn = useServerFn(createBomItem);
-
-  return useMutation({
-    mutationFn: (inputs: CreateBomItemInput[]) =>
-      Promise.all(
-        inputs.map((input) =>
-          createFn({ data: { ...input, rootItemId: productId } }),
-        ),
-      ),
-    onSuccess: (_, inputs) => {
-      onSuccess?.();
-      toast.success(`Đã thêm ${inputs.length} vật tư thành công`);
-    },
-    onError: (error) => toast.error(error.message),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: ['items'] }),
-  });
-}
-
-function useUpdateItem(productId: string, onSuccess?: () => void) {
-  const queryClient = useQueryClient();
-  const updateFn = useServerFn(updateBomItem);
-
-  return useMutation({
-    mutationFn: (input: UpdateBomItemInput) =>
-      updateFn({ data: { ...input, itemId: productId } }),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['items'] });
-      onSuccess?.();
-      toast.success('Đã cập nhật hạng mục thành công');
-    },
-    onError: (error) => toast.error(error.message),
-  });
-}
-
-function useDeleteItem(productId: string, onSuccess?: () => void) {
-  const queryClient = useQueryClient();
-  const deleteFn = useServerFn(deleteBomItem);
-
-  return useMutation({
-    mutationFn: (bomItemId: string) =>
-      deleteFn({ data: { itemId: productId, bomItemId } }),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['items'] });
-      onSuccess?.();
-      toast.success('Đã xoá hạng mục thành công');
-    },
-    onError: (error) => toast.error(error.message),
-  });
-}
+import { createBomLine } from '@/features/products/api/server-functions/create-bom-line.api';
+import { deleteBomLine } from '@/features/products/api/server-functions/delete-bom-line.api';
+import { updateBomLine } from '@/features/products/api/server-functions/update-bom-line.api';
+import type { CreateBomLineSchema } from '@/features/products/schemas/create-bom-line.schema';
+import type { UpdateBomLineSchema } from '@/features/products/schemas/update-bom-line.schema';
 
 export interface UseProductBomResult {
-  // `onSuccess` là callback riêng cho lượt gọi này (đóng form/dòng mở tại chỗ đang gọi nó) —
-  // cộng thêm vào, không thay thế, phần chung của mutation (invalidate cache + toast) vẫn luôn
-  // chạy trước.
-  createItem: (
-    value: CreateBomItemSchema,
-    parentId: string | null,
-    onSuccess?: () => void,
-  ) => Promise<unknown>;
-  // Thêm nhiều vật tư (SUPPLY) cùng lúc — CreateSupplyDialog. `values` đã kèm `parentId` riêng cho
-  // từng phần tử (luôn giống nhau trong thực tế — cùng một bomItem — nhưng để mảng tự khai báo
-  // thay vì một `parentId` chung, khỏi phải zip lại ở đây).
-  createItems: (values: CreateBomItemInput[], onSuccess?: () => void) => void;
-  updateItem: (
-    value: UpdateBomItemSchema,
-    bomItemId: string,
-    onSuccess?: () => void,
-  ) => Promise<unknown>;
-  deleteItem: (bomItemId: string, onSuccess?: () => void) => void;
+  // `onSuccess` closes the caller's own UI; invalidation and the toast always run first.
+  createLines: (values: CreateBomLineSchema[], onSuccess?: () => void) => void;
+  updateLine: (value: UpdateBomLineSchema, onSuccess?: () => void) => void;
+  deleteLine: (bomLineId: string, onSuccess?: () => void) => void;
   isSaving: boolean;
-  isDeleting: boolean;
 }
 
-/**
- * Manages write operations (create, update, delete) for a product's BOM tree structure.
- * Automatically invalidates `["items"]` query cache after successful writes.
- */
-export function useProductBom(
-  productId: string,
-  callbacks?: ProductBomCallbacks,
-): UseProductBomResult {
-  const createItemOperation = useCreateItem(productId);
-  const createItemsOperation = useCreateItems(productId);
-  const updateItemOperation = useUpdateItem(productId);
-  const deleteItemOperation = useDeleteItem(
-    productId,
-    callbacks?.onSuccessDelete,
-  );
+/** Writes a product's BOM lines; every write invalidates `["items"]`. */
+export function useProductBom(productId: string): UseProductBomResult {
+  const queryClient = useQueryClient();
+  const createFn = useServerFn(createBomLine);
+  const updateFn = useServerFn(updateBomLine);
+  const deleteFn = useServerFn(deleteBomLine);
+  const invalidateItems = () =>
+    queryClient.invalidateQueries({ queryKey: ['items'] });
 
-  function createItem(
-    value: CreateBomItemSchema,
-    parentId: string | null,
-    onSuccess?: () => void,
-  ) {
-    return createItemOperation
-      .mutateAsync({ ...value, parentId }, { onSuccess })
-      .catch(() => undefined);
-  }
+  // The backend adds one line per call: one mutation keeps a single toast for the batch, and
+  // `onSettled` refreshes the lines already added when a later one fails.
+  const createMutation = useMutation({
+    mutationFn: (values: CreateBomLineSchema[]) =>
+      Promise.all(
+        values.map((value) => createFn({ data: { ...value, productId } })),
+      ),
+    onSuccess: (_, values) =>
+      toast.success(
+        values.length > 1
+          ? `Đã thêm ${values.length} dòng vào BOM`
+          : 'Đã thêm vào BOM',
+      ),
+    onError: (error) => toast.error(error.message),
+    onSettled: invalidateItems,
+  });
 
-  function createItems(values: CreateBomItemInput[], onSuccess?: () => void) {
-    createItemsOperation.mutate(values, { onSuccess });
-  }
+  const updateMutation = useMutation({
+    mutationFn: (value: UpdateBomLineSchema) =>
+      updateFn({ data: { ...value, productId } }),
+    onSuccess: async () => {
+      await invalidateItems();
+      toast.success('Đã cập nhật dòng BOM');
+    },
+    onError: (error) => toast.error(error.message),
+  });
 
-  function updateItem(
-    value: UpdateBomItemSchema,
-    bomItemId: string,
-    onSuccess?: () => void,
-  ) {
-    return updateItemOperation
-      .mutateAsync({ ...value, bomItemId }, { onSuccess })
-      .catch(() => undefined);
-  }
-
-  function deleteItem(bomItemId: string, onSuccess?: () => void) {
-    deleteItemOperation.mutate(bomItemId, { onSuccess });
-  }
+  const deleteMutation = useMutation({
+    mutationFn: (bomLineId: string) =>
+      deleteFn({ data: { productId, bomLineId } }),
+    onSuccess: async () => {
+      await invalidateItems();
+      toast.success('Đã xoá dòng khỏi BOM');
+    },
+    onError: (error) => toast.error(error.message),
+  });
 
   return {
-    createItem,
-    createItems,
-    updateItem,
-    deleteItem,
-    isSaving:
-      createItemOperation.isPending ||
-      createItemsOperation.isPending ||
-      updateItemOperation.isPending,
-    isDeleting: deleteItemOperation.isPending,
+    createLines: (values, onSuccess) =>
+      createMutation.mutate(values, { onSuccess }),
+    updateLine: (value, onSuccess) =>
+      updateMutation.mutate(value, { onSuccess }),
+    deleteLine: (bomLineId, onSuccess) =>
+      deleteMutation.mutate(bomLineId, { onSuccess }),
+    isSaving: createMutation.isPending || updateMutation.isPending,
   };
 }

@@ -1,14 +1,13 @@
-import { notFound } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
 import axios from 'axios';
 import { z } from 'zod';
 import type { ApiErrorResponse } from '@/lib/http';
 import { http, logHttpError } from '@/lib/http';
-import type { BomItem } from '@/lib/types/bom-item.type';
+import type { BomLine } from '@/lib/types/bom-line.type';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
-function resolveGetItemBomErrorMessage(error: unknown): string {
+function resolveGetBomLinesErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
     return GENERIC_ERROR_MESSAGE;
   }
@@ -21,22 +20,17 @@ function resolveGetItemBomErrorMessage(error: unknown): string {
   }
 }
 
-export const getItemBom = createServerFn({ method: 'GET' })
-  .validator(z.object({ itemId: z.uuid() }))
-  .handler(async ({ data }): Promise<BomItem[]> => {
+export const getBomLines = createServerFn({ method: 'GET' })
+  .validator(z.object({ productId: z.uuid() }))
+  .handler(async ({ data }): Promise<BomLine[]> => {
     try {
-      const response = await http.get<BomItem[]>(
-        `/api/items/${data.itemId}/bom`,
+      const response = await http.get<BomLine[]>(
+        `/api/items/${data.productId}/bom`,
       );
 
       return response.data;
     } catch (error) {
-      logHttpError(error, 'getItemBom');
-
-      if (axios.isAxiosError(error) && error.response?.status === 404) {
-        throw notFound();
-      }
-
-      throw new Error(resolveGetItemBomErrorMessage(error));
+      logHttpError(error, 'getBomLines');
+      throw new Error(resolveGetBomLinesErrorMessage(error));
     }
   });

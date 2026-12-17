@@ -6,8 +6,7 @@ import type { appTableFeatures } from '@/lib/table-features';
 import type { FileResource } from '@/lib/types/file.type';
 import type { UnitRef } from '@/lib/types/unit.type';
 
-// Shape an SUPPLY `Supply` row satisfies — the only picker for a BOM node's linked item now that
-// COMPONENT nodes take a typed code/name instead (docs/decisions/wip-removal.md).
+// Shape a `Supply` row satisfies, for the "Thêm vật tư" picker of a product's BOM.
 export type SupplyPickerRow = {
   id: string;
   code: string;

@@ -18,7 +18,6 @@ export const Route = createFileRoute('/(authed)/manage_/products_/$productId')({
         ...itemQueryOptions(params.productId),
         staleTime: 'static',
       }),
-      // Cũng dùng cho picker "ĐVT" của node COMPONENT (Thêm cấu trúc con).
       context.queryClient.query({
         ...unitOptionsQueryOptions(),
         staleTime: 'static',

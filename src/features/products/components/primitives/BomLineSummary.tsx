@@ -1,0 +1,106 @@
+import { AltArrowDown, AltArrowRight, Gallery } from '@solar-icons/react';
+import type { ReactNode } from 'react';
+
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import type { BomLineType } from '@/lib/types/bom-line.type';
+import { bomLineTypeLabels } from '@/lib/types/bom-line.type';
+import type { FileResource } from '@/lib/types/file.type';
+import { cn } from '@/lib/utils';
+
+type BomLineSummaryProps = {
+  code: string;
+  revision: string;
+  name: string;
+  image: FileResource | null;
+  // Kind badge ("Sản phẩm" / "Vật tư"); the root product has none.
+  type?: BomLineType;
+  // Tree guides and the expand toggle sit ahead of the image.
+  leading?: ReactNode;
+};
+
+/** Image, code · revision and kind of a node in the BOM tree. */
+export function BomLineSummary({
+  code,
+  revision,
+  name,
+  image,
+  type,
+  leading,
+}: BomLineSummaryProps) {
+  return (
+    <div className="flex min-w-0 items-center gap-1.5">
+      {leading}
+      <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/60 bg-muted/40">
+        {image ? (
+          <ZoomableImage image={image} alt={name} />
+        ) : (
+          <Gallery className="size-3.5 text-muted-foreground/50" />
+        )}
+      </div>
+      <span className="truncate font-mono font-semibold text-foreground">
+        {code} · {revision}
+      </span>
+      {type ? (
+        <Badge
+          variant={type === 'FG' ? 'info' : 'neutral'}
+          className="shrink-0"
+        >
+          {bomLineTypeLabels[type]}
+        </Badge>
+      ) : null}
+    </div>
+  );
+}
+
+type ExpandToggleProps = {
+  isExpanded: boolean;
+  // false keeps the slot so codes stay aligned with lines that do expand.
+  canExpand: boolean;
+  onToggle: () => void;
+};
+
+export function ExpandToggle({
+  isExpanded,
+  canExpand,
+  onToggle,
+}: ExpandToggleProps) {
+  if (!canExpand) {
+    return <div className="w-6 shrink-0" aria-hidden="true" />;
+  }
+
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon-xs"
+      aria-label={isExpanded ? 'Thu gọn BOM sản phẩm' : 'Xem BOM sản phẩm'}
+      aria-expanded={isExpanded}
+      onClick={onToggle}
+    >
+      {isExpanded ? (
+        <AltArrowDown className="size-3.5" />
+      ) : (
+        <AltArrowRight className="size-3.5" />
+      )}
+    </Button>
+  );
+}
+
+// Level 0 is the product itself, 1 its own lines, 2+ lines of nested products.
+const levelTones = ['bg-success', 'bg-info', 'bg-warning'];
+
+export function BomLevelBadge({ level }: { level: number }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 font-medium text-foreground tabular-nums">
+      <span
+        className={cn(
+          'size-2 rounded-full',
+          levelTones[Math.min(level, levelTones.length - 1)],
+        )}
+      />
+      {level}
+    </span>
+  );
+}

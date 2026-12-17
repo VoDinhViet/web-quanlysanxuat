@@ -28,8 +28,7 @@ export enum UploadType {
   // Tài liệu đính kèm cấp item — mọi type (FG/SUPPLY), danh sách nhiều file. Thay
   // PRODUCT_DOCUMENT đã nghỉ hưu.
   ITEM_DOCUMENT = 'ITEM_DOCUMENT',
-  // Ảnh riêng của một node BOM COMPONENT (bom_items.image_file_id, tối đa 1) — khác PRODUCT_IMAGE
-  // là ảnh của chính item.
+  // Ảnh riêng của Part cũ; không còn nơi tải lên từ VĐ05, giữ tới khi backend bỏ giá trị này.
   BOM_ITEM_IMAGE = 'BOM_ITEM_IMAGE',
   // File LSX đã ký (bản scan/PDF) đính kèm trên trang chi tiết LSX
   PRODUCTION_ORDER_SIGNED_DOCUMENT = 'PRODUCTION_ORDER_SIGNED_DOCUMENT',

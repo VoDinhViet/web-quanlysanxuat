@@ -8,7 +8,7 @@ import { http, logHttpError } from '@/lib/http';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
-function resolveCreateRoutingOperationErrorMessage(error: unknown): string {
+function resolveCreateProductOperationErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
     return GENERIC_ERROR_MESSAGE;
   }
@@ -17,7 +17,7 @@ function resolveCreateRoutingOperationErrorMessage(error: unknown): string {
     case 'item.error.not_found':
       return 'Không tìm thấy sản phẩm.';
     case 'item.error.supply_not_allowed':
-      return 'Vật tư không có công đoạn Cấp 0.';
+      return 'Vật tư không có công đoạn.';
     case 'operation.error.not_found':
       return 'Không tìm thấy công đoạn trong danh mục.';
     default:
@@ -25,20 +25,20 @@ function resolveCreateRoutingOperationErrorMessage(error: unknown): string {
   }
 }
 
-const createRoutingOperationInputSchema = createProductOperationSchema.extend({
-  itemId: z.uuid(),
+const createProductOperationInputSchema = createProductOperationSchema.extend({
+  productId: z.uuid(),
   sortOrder: z.number().int().min(0),
 });
 
-export const createRoutingOperation = createServerFn({ method: 'POST' })
-  .validator(createRoutingOperationInputSchema)
+export const createProductOperation = createServerFn({ method: 'POST' })
+  .validator(createProductOperationInputSchema)
   .handler(async ({ data }): Promise<void> => {
     try {
-      const { itemId, ...rest } = data;
-      await http.post(`/api/items/${itemId}/operations`, rest);
+      const { productId, ...payload } = data;
+      await http.post(`/api/items/${productId}/operations`, payload);
     } catch (error) {
-      logHttpError(error, 'createRoutingOperation');
+      logHttpError(error, 'createProductOperation');
 
-      throw new Error(resolveCreateRoutingOperationErrorMessage(error));
+      throw new Error(resolveCreateProductOperationErrorMessage(error));
     }
   });

@@ -6,7 +6,7 @@ import { http, logHttpError } from '@/lib/http';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
-function resolveDeleteBomOperationErrorMessage(error: unknown): string {
+function resolveDeleteProductOperationErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
     return GENERIC_ERROR_MESSAGE;
   }
@@ -14,31 +14,25 @@ function resolveDeleteBomOperationErrorMessage(error: unknown): string {
   switch (error.response?.data.errorCode) {
     case 'item.error.not_found':
       return 'Không tìm thấy sản phẩm.';
-    case 'bom_item.error.parent_not_found':
-      return 'Không tìm thấy hạng mục trong cấu trúc sản phẩm.';
     case 'bom_operation.error.not_found':
-      return 'Không tìm thấy bước công đoạn.';
+      return 'Không tìm thấy công đoạn của sản phẩm.';
+    case 'product_operation.error.in_use':
+      return 'Công đoạn còn vật tư hoặc sản phẩm gắn vào. Hãy chuyển các dòng đó sang công đoạn khác trước khi xoá.';
     default:
       return GENERIC_ERROR_MESSAGE;
   }
 }
 
-export const deleteBomOperation = createServerFn({ method: 'POST' })
-  .validator(
-    z.object({
-      itemId: z.uuid(),
-      bomItemId: z.uuid(),
-      stepId: z.uuid(),
-    }),
-  )
+export const deleteProductOperation = createServerFn({ method: 'POST' })
+  .validator(z.object({ productId: z.uuid(), productOperationId: z.uuid() }))
   .handler(async ({ data }): Promise<void> => {
     try {
       await http.delete(
-        `/api/items/${data.itemId}/bom/items/${data.bomItemId}/operations/${data.stepId}`,
+        `/api/items/${data.productId}/operations/${data.productOperationId}`,
       );
     } catch (error) {
-      logHttpError(error, 'deleteBomOperation');
+      logHttpError(error, 'deleteProductOperation');
 
-      throw new Error(resolveDeleteBomOperationErrorMessage(error));
+      throw new Error(resolveDeleteProductOperationErrorMessage(error));
     }
   });

@@ -5,8 +5,8 @@ import { http, logHttpError } from '@/lib/http';
 import type { ItemRef } from '@/lib/types/item.type';
 import { optional } from '@/lib/zod-transforms';
 
-// `type` also accepts "SUPPLY" here (unlike ItemType, which is FG-only) — dùng bởi các picker
-// FG/SUPPLY khác nhau (đơn hàng, phiếu nhập kho), không phải BOM.
+// `type` also accepts "SUPPLY" here (unlike ItemType, which is FG-only), for the FG/SUPPLY
+// pickers of orders, inventory receipts and the BOM's product lines.
 const getItemOptionsSchema = z.object({
   q: optional(z.string().trim()),
   type: z.enum(['FG', 'SUPPLY']).optional(),
@@ -15,7 +15,7 @@ const getItemOptionsSchema = z.object({
 // Purpose-built dropdown endpoint (GET /api/items/options), distinct from
 // getItems (GET /api/items): the backend always filters ACTIVE, caps at
 // 100, and returns a bare array — no `status`/`limit`/`page` param to send, no
-// PaginatedResponse envelope to unwrap. Returns only `{id, code, name}`, not
+// PaginatedResponse envelope to unwrap. Returns only `{id, code, revision, name}`, not
 // the full Item shape — see get-business-partner-options.api.ts, same pattern.
 //
 // Like the other option lists behind a filter control, a failed fetch

@@ -6,34 +6,29 @@ import { http, logHttpError } from '@/lib/http';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
-function resolveDeleteBomItemErrorMessage(error: unknown): string {
+function resolveDeleteBomLineErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
     return GENERIC_ERROR_MESSAGE;
   }
 
   switch (error.response?.data.errorCode) {
     case 'bom_item.error.not_found':
-      return 'Không tìm thấy hạng mục.';
+      return 'Không tìm thấy dòng BOM.';
     default:
       return GENERIC_ERROR_MESSAGE;
   }
 }
 
-export const deleteBomItem = createServerFn({ method: 'POST' })
-  .validator(
-    z.object({
-      itemId: z.uuid(),
-      bomItemId: z.uuid(),
-    }),
-  )
+export const deleteBomLine = createServerFn({ method: 'POST' })
+  .validator(z.object({ productId: z.uuid(), bomLineId: z.uuid() }))
   .handler(async ({ data }): Promise<void> => {
     try {
       await http.delete(
-        `/api/items/${data.itemId}/bom/items/${data.bomItemId}`,
+        `/api/items/${data.productId}/bom/lines/${data.bomLineId}`,
       );
     } catch (error) {
-      logHttpError(error, 'deleteBomItem');
+      logHttpError(error, 'deleteBomLine');
 
-      throw new Error(resolveDeleteBomItemErrorMessage(error));
+      throw new Error(resolveDeleteBomLineErrorMessage(error));
     }
   });

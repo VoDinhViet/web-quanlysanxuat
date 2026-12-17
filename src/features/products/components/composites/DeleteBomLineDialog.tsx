@@ -11,40 +11,42 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import type { BomItem } from '@/lib/types/bom-item.type';
-import { bomItemTypeLabels } from '@/lib/types/bom-item.type';
+import type { BomLine } from '@/lib/types/bom-line.type';
+import { bomLineTypeLabels } from '@/lib/types/bom-line.type';
 
-const partLabel = bomItemTypeLabels.COMPONENT;
-
-type DeleteBomItemDialogProps = {
-  bomItem: BomItem | null;
+type DeleteBomLineDialogProps = {
+  bomLine: BomLine | null;
   onOpenChange: (open: boolean) => void;
   onConfirm: () => void;
 };
 
-export function DeleteBomItemDialog({
-  bomItem,
+export function DeleteBomLineDialog({
+  bomLine,
   onOpenChange,
   onConfirm,
-}: DeleteBomItemDialogProps) {
+}: DeleteBomLineDialogProps) {
+  const typeLabel = bomLine ? bomLineTypeLabels[bomLine.type] : '';
+
   return (
-    <AlertDialog open={bomItem !== null} onOpenChange={onOpenChange}>
+    <AlertDialog open={bomLine !== null} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogMedia>
             <Trash2 />
           </AlertDialogMedia>
-          <AlertDialogTitle>Xoá {partLabel} này?</AlertDialogTitle>
+          <AlertDialogTitle>
+            Xoá {typeLabel.toLowerCase()} khỏi BOM?
+          </AlertDialogTitle>
           <AlertDialogDescription>
-            {bomItem
-              ? `"${bomItem.name}" (${bomItem.code}) và toàn bộ ${partLabel} con bên trong sẽ bị xoá khỏi cấu trúc sản phẩm.`
+            {bomLine
+              ? `"${bomLine.name}" (${bomLine.code} · ${bomLine.revision}) sẽ không còn trong BOM của sản phẩm này. Bản thân mã đó vẫn giữ nguyên trong danh mục.`
               : ''}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Hủy</AlertDialogCancel>
           <AlertDialogAction variant="destructive" onClick={onConfirm}>
-            Xác nhận
+            Xoá
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

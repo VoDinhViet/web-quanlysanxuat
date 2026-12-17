@@ -13,11 +13,10 @@ export const itemStatusLabels: Record<ItemStatus, string> = {
 };
 
 /** Mirrors the backend's ItemType, narrowed to the one value this feature ever
- *  sends/filters on — FG (thành phẩm) is a sellable end product and the root of
- *  its own BOM. The backend's other value, SUPPLY (vật tư), is a different domain
- *  concept (supplies feature) and never appears on an `Item`. Node cấu trúc
- *  con không còn là item (xem `BomItemType` in bom-item.type.ts). Giữ dạng
- *  enum 1 giá trị để không vỡ mọi import. */
+ *  sends/filters on — FG (thành phẩm) is a product with its own BOM, and can be a
+ *  line inside another product's BOM. The backend's other value, SUPPLY
+ *  (vật tư), is a different domain concept (supplies feature) and never appears on
+ *  an `Item`. */
 export enum ItemType {
   FG = 'FG',
 }
@@ -81,14 +80,12 @@ export type Item = {
 
 // Mirrors the backend's ItemIssueRes (GET /api/items/:itemId/issues,
 // paginated, `q` filters code/name) — "Thành phần vật tư" tab: every SUPPLY
-// this item's BOM tree consumes, one row per supply (grouped by
-// `itemId`, not per `bom_items` node — the same supply can appear under
-// several parent nodes in the tree, so this list has no
-// `id`/`sortOrder`/`note`, those are per-node, not per-supply; see
-// BomItem in bom-item.type.ts for the raw per-node tree instead).
+// this product consumes through its BOM and its nested products, one entry
+// per supply (grouped by `itemId`, so there is no per-line
+// `id`/`sortOrder`/`note`; see BomLine in bom-line.type.ts for the lines).
 //
 // `requiredQty` is the exploded amount for 1 unit of the root item —
-// multiplied cumulatively through every ancestor COMPONENT node's own quantity,
+// multiplied cumulatively through every enclosing product's quantity,
 // then summed across all occurrences of that supply. Same field name as
 // the production-job supply demand (`ProductionJobIssue.requiredQty`,
 // see production-job.type.ts) — same concept, different seed (1 unit of

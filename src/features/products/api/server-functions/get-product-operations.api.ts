@@ -1,4 +1,3 @@
-import { notFound } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
 import axios from 'axios';
 import { z } from 'zod';
@@ -9,39 +8,32 @@ import type { PaginatedResponse } from '@/lib/types/pagination.type';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
-function resolveGetBomOperationsErrorMessage(error: unknown): string {
+function resolveGetProductOperationsErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
     return GENERIC_ERROR_MESSAGE;
   }
 
   switch (error.response?.data.errorCode) {
+    case 'item.error.not_found':
+      return 'Không tìm thấy sản phẩm.';
     default:
       return GENERIC_ERROR_MESSAGE;
   }
 }
 
-const getBomOperationsSchema = z.object({
-  itemId: z.uuid(),
-  bomItemId: z.uuid(),
-});
-
-export const getBomOperations = createServerFn({ method: 'GET' })
-  .validator(getBomOperationsSchema)
+export const getProductOperations = createServerFn({ method: 'GET' })
+  .validator(z.object({ productId: z.uuid() }))
   .handler(async ({ data }): Promise<PaginatedResponse<ProductOperation>> => {
     try {
       const response = await http.get<PaginatedResponse<ProductOperation>>(
-        `/api/items/${data.itemId}/bom/items/${data.bomItemId}/operations`,
+        `/api/items/${data.productId}/operations`,
         { params: { limit: 100 } },
       );
 
       return response.data;
     } catch (error) {
-      logHttpError(error, 'getBomOperations');
+      logHttpError(error, 'getProductOperations');
 
-      if (axios.isAxiosError(error) && error.response?.status === 404) {
-        throw notFound();
-      }
-
-      throw new Error(resolveGetBomOperationsErrorMessage(error));
+      throw new Error(resolveGetProductOperationsErrorMessage(error));
     }
   });

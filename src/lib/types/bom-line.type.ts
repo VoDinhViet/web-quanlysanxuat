@@ -1,0 +1,43 @@
+import type { BusinessPartnerRef } from '@/lib/types/business-partner.type';
+import type { FileResource } from '@/lib/types/file.type';
+import type { UnitRef } from '@/lib/types/unit.type';
+
+/** The line's kind comes from the linked item's type: `FG` is a product nested in this one (labelled
+ *  just "Sản phẩm"), `SUPPLY` a supply. */
+export type BomLineType = 'FG' | 'SUPPLY';
+
+export const bomLineTypeLabels: Record<BomLineType, string> = {
+  FG: 'Sản phẩm',
+  SUPPLY: 'Vật tư',
+};
+
+/** Mirrors the backend's BomLineRes (`GET /items/:itemId/bom`): one flat line of a product's BOM.
+ *  `productOperationId` is the product's own step where the line is used; null means unassigned.
+ *  `hasBom` tells whether a product line has lines of its own to expand. */
+export type BomLine = {
+  id: string;
+  type: BomLineType;
+  itemId: string;
+  code: string;
+  revision: string;
+  name: string;
+  unit: UnitRef;
+  image: FileResource | null;
+  quantity: number;
+  productOperationId: string | null;
+  sortOrder: number;
+  note: string | null;
+  hasBom: boolean;
+};
+
+/** Mirrors the backend's ProductUsingItemRes (`GET /items/:itemId/used-in`): a product whose own
+ *  BOM lists the item directly. */
+export type ProductUsingItem = {
+  bomLineId: string;
+  productId: string;
+  code: string;
+  revision: string;
+  name: string;
+  partner: BusinessPartnerRef | null;
+  quantity: number;
+};

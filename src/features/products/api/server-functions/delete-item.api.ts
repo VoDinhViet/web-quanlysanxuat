@@ -11,6 +11,7 @@ const blockingDocumentLabels: Partial<Record<string, string>> = {
   orders: 'đơn hàng',
   productionOrders: 'LSX',
   productionJobs: 'Job',
+  products: 'BOM của sản phẩm',
 };
 
 function resolveDeleteItemErrorMessage(error: unknown): string {

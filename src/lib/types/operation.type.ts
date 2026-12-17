@@ -24,7 +24,7 @@ export const operationStatusLabels: Record<OperationStatus, string> = {
 
 /**
  * Mirrors backend's OperationRefRes: the picker row (GET /operations/options) and the
- * `operation` nested in a routing/BOM step. The catalog `type` here is not the step's own `type`
+ * `operation` nested in a product step. The catalog `type` here is not the step's own `type`
  * (see `ProductOperation`).
  */
 export type OperationRef = {
@@ -45,9 +45,9 @@ export type Operation = OperationRef & {
 };
 
 /**
- * Mirrors backend's RoutingOperationRes / BomOperationRes — one step of a product or BOM item
- * routing. `type` is chosen per attachment (the same catalog operation can be Inhouse on one
- * routing and Outsource on another) — it's a top-level sibling of `operation`, not nested under it.
+ * Mirrors backend's ProductOperationRes — one step of a product's own routing. `type` is chosen per
+ * product (the same catalog operation can be Inhouse on one product and Outsource on another) —
+ * it's a top-level sibling of `operation`, not nested under it.
  */
 export type ProductOperation = {
   id: string;
@@ -58,16 +58,3 @@ export type ProductOperation = {
   createdAt: string;
   updatedAt: string;
 };
-
-/**
- * Format a routing's steps into a single line, e.g.
- * "1. Tiện CNC → 2. Phay CNC".
- */
-export function formatOperationSequence(
-  operations: ProductOperation[],
-): string {
-  if (operations.length === 0) return '—';
-  return operations
-    .map((step, idx) => `${idx + 1}. ${step.operation.name}`)
-    .join(' → ');
-}

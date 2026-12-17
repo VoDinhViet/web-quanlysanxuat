@@ -128,7 +128,6 @@ const routePermissions: Record<ManageRoutePath, PermissionCode | null> = {
   // Guarded on `items:read`, not `items:update`: a read-only viewer should reach this
   // screen. The write actions gate themselves with PermissionGate.
   '/manage/products/$productId': 'items:read',
-  '/manage/products/$productId/bom/$bomItemId': 'items:read',
 
   '/manage/purchase-ledger': 'purchasing:read',
 

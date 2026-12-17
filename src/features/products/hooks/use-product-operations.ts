@@ -2,177 +2,98 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { toast } from 'sonner';
 
-import { createBomOperation } from '@/features/products/api/server-functions/create-bom-operation.api';
-import { createRoutingOperation } from '@/features/products/api/server-functions/create-routing-operation.api';
-import { deleteBomOperation } from '@/features/products/api/server-functions/delete-bom-operation.api';
-import { deleteRoutingOperation } from '@/features/products/api/server-functions/delete-routing-operation.api';
-import { updateBomOperation } from '@/features/products/api/server-functions/update-bom-operation.api';
-import { updateRoutingOperation } from '@/features/products/api/server-functions/update-routing-operation.api';
+import { createProductOperation } from '@/features/products/api/server-functions/create-product-operation.api';
+import { deleteProductOperation } from '@/features/products/api/server-functions/delete-product-operation.api';
+import { updateProductOperation } from '@/features/products/api/server-functions/update-product-operation.api';
 import type { ProductOperation } from '@/lib/types/operation.type';
-
-// `bomItemId` omit = công đoạn Cấp 0 (route riêng `items/:itemId/operations`, bảng
-// `routing_operations` — Cấp 0 không phải một node `bom_items`, nên không có id nào để truyền cho
-// route bom-operations); có giá trị = công đoạn của chính node COMPONENT đó (route
-// `.../bom/items/:bomItemId/operations`).
-export type OperationsTarget = {
-  productId: string;
-  bomItemId?: string;
-};
 
 type MoveDirection = 'up' | 'down';
 
-type CreateOperationInput = {
-  operationId: string;
-  sortOrder: number;
-  note?: string;
-};
-
-type SortOrderSwapPair = {
-  stepId: string;
+type SortOrderChange = {
+  productOperationId: string;
   sortOrder: number;
 };
-
-function useCreateOperation(target: OperationsTarget) {
-  const queryClient = useQueryClient();
-  const createBomFn = useServerFn(createBomOperation);
-  const createRoutingFn = useServerFn(createRoutingOperation);
-
-  return useMutation({
-    mutationFn: (input: CreateOperationInput) =>
-      target.bomItemId
-        ? createBomFn({
-            data: {
-              itemId: target.productId,
-              bomItemId: target.bomItemId,
-              operationId: input.operationId,
-              sortOrder: input.sortOrder,
-              note: input.note,
-            },
-          })
-        : createRoutingFn({
-            data: {
-              itemId: target.productId,
-              operationId: input.operationId,
-              sortOrder: input.sortOrder,
-              note: input.note,
-            },
-          }),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['items'] });
-      toast.success('Đã thêm công đoạn thành công');
-    },
-    onError: (error) => toast.error(error.message),
-  });
-}
-
-function useMoveOperation(target: OperationsTarget) {
-  const queryClient = useQueryClient();
-  const updateBomFn = useServerFn(updateBomOperation);
-  const updateRoutingFn = useServerFn(updateRoutingOperation);
-
-  return useMutation({
-    mutationFn: (pairs: SortOrderSwapPair[]) =>
-      Promise.all(
-        pairs.map((pair) =>
-          target.bomItemId
-            ? updateBomFn({
-                data: {
-                  itemId: target.productId,
-                  bomItemId: target.bomItemId,
-                  stepId: pair.stepId,
-                  sortOrder: pair.sortOrder,
-                },
-              })
-            : updateRoutingFn({
-                data: {
-                  itemId: target.productId,
-                  stepId: pair.stepId,
-                  sortOrder: pair.sortOrder,
-                },
-              }),
-        ),
-      ),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['items'] });
-    },
-    onError: (error) => toast.error(error.message),
-  });
-}
-
-function useDeleteOperation(target: OperationsTarget) {
-  const queryClient = useQueryClient();
-  const deleteBomFn = useServerFn(deleteBomOperation);
-  const deleteRoutingFn = useServerFn(deleteRoutingOperation);
-
-  return useMutation({
-    mutationFn: (stepId: string) =>
-      target.bomItemId
-        ? deleteBomFn({
-            data: {
-              itemId: target.productId,
-              bomItemId: target.bomItemId,
-              stepId,
-            },
-          })
-        : deleteRoutingFn({
-            data: { itemId: target.productId, stepId },
-          }),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['items'] });
-      toast.success('Đã xoá công đoạn thành công');
-    },
-    onError: (error) => toast.error(error.message),
-  });
-}
 
 export interface UseProductOperationsResult {
   create: (operationId: string, note?: string) => void;
   move: (index: number, direction: MoveDirection) => void;
-  remove: (stepId: string) => void;
+  remove: (productOperationId: string) => void;
 }
 
-/**
- * Owns writing routing steps (create, reorder, delete) for a product or BOM item routing.
- * `target` picks whether to write through product-level or BOM item-level API endpoints.
- */
+/** Writes a product's operations (add, reorder, delete); every write invalidates `["items"]`. */
 export function useProductOperations(
-  target: OperationsTarget,
+  productId: string,
   productOperations: ProductOperation[],
 ): UseProductOperationsResult {
-  const createOperation = useCreateOperation(target);
-  const moveOperation = useMoveOperation(target);
-  const deleteOperation = useDeleteOperation(target);
+  const queryClient = useQueryClient();
+  const createFn = useServerFn(createProductOperation);
+  const updateFn = useServerFn(updateProductOperation);
+  const deleteFn = useServerFn(deleteProductOperation);
+  const invalidateItems = () =>
+    queryClient.invalidateQueries({ queryKey: ['items'] });
+
+  const createMutation = useMutation({
+    mutationFn: (input: {
+      operationId: string;
+      sortOrder: number;
+      note?: string;
+    }) => createFn({ data: { ...input, productId } }),
+    onSuccess: async () => {
+      await invalidateItems();
+      toast.success('Đã thêm công đoạn');
+    },
+    onError: (error) => toast.error(error.message),
+  });
+
+  const moveMutation = useMutation({
+    mutationFn: (changes: SortOrderChange[]) =>
+      Promise.all(
+        changes.map((change) => updateFn({ data: { ...change, productId } })),
+      ),
+    onError: (error) => toast.error(error.message),
+    onSettled: invalidateItems,
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: (productOperationId: string) =>
+      deleteFn({ data: { productId, productOperationId } }),
+    onSuccess: async () => {
+      await invalidateItems();
+      toast.success('Đã xoá công đoạn');
+    },
+    onError: (error) => toast.error(error.message),
+  });
 
   function create(operationId: string, note?: string) {
-    const nextSortOrder =
-      productOperations.reduce(
-        (max, step) => Math.max(max, step.sortOrder),
-        -1,
-      ) + 1;
+    const lastSortOrder = productOperations.reduce(
+      (max, productOperation) => Math.max(max, productOperation.sortOrder),
+      -1,
+    );
 
-    createOperation.mutate({
-      operationId,
-      sortOrder: nextSortOrder,
-      note,
-    });
+    createMutation.mutate({ operationId, sortOrder: lastSortOrder + 1, note });
   }
 
+  // Renumbers the whole list after the swap, since converted data can share one sort order and a
+  // plain swap of equal values would change nothing. Only steps whose order changed are sent.
   function move(index: number, direction: MoveDirection) {
-    const targetIndex = direction === 'up' ? index - 1 : index + 1;
-    if (targetIndex < 0 || targetIndex >= productOperations.length) return;
+    const neighbourIndex = direction === 'up' ? index - 1 : index + 1;
+    if (neighbourIndex < 0 || neighbourIndex >= productOperations.length) {
+      return;
+    }
 
-    const currentStep = productOperations[index];
-    const targetStep = productOperations[targetIndex];
+    const reordered = [...productOperations];
+    [reordered[index], reordered[neighbourIndex]] = [
+      reordered[neighbourIndex],
+      reordered[index],
+    ];
+    const changes = reordered.flatMap((productOperation, sortOrder) =>
+      productOperation.sortOrder === sortOrder
+        ? []
+        : [{ productOperationId: productOperation.id, sortOrder }],
+    );
 
-    moveOperation.mutate([
-      { stepId: currentStep.id, sortOrder: targetStep.sortOrder },
-      { stepId: targetStep.id, sortOrder: currentStep.sortOrder },
-    ]);
+    moveMutation.mutate(changes);
   }
 
-  return {
-    create,
-    move,
-    remove: deleteOperation.mutate,
-  };
+  return { create, move, remove: deleteMutation.mutate };
 }

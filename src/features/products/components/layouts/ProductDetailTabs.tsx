@@ -1,5 +1,5 @@
 import type { IconProps } from '@solar-icons/react';
-import { Box, ClipboardList, Layers } from '@solar-icons/react';
+import { Box, ClipboardList, Layers, Widget } from '@solar-icons/react';
 import { Lock } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { Fragment } from 'react';
@@ -27,6 +27,7 @@ const productDetailTabItems: ProductDetailTabItem[] = [
     label: 'Thành phần vật tư',
     icon: ClipboardList,
   },
+  { value: 'used-in', label: 'Đang dùng trong', icon: Widget },
 ];
 
 type ProductDetailTabsProps = {

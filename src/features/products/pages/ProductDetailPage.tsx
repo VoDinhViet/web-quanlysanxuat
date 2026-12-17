@@ -17,6 +17,7 @@ import { ProductDetailSidebar } from '@/features/products/components/layouts/Pro
 import { ProductBomTab } from '@/features/products/components/sections/ProductBomTab';
 import { ProductInfoTab } from '@/features/products/components/sections/ProductInfoTab';
 import { ProductIssuesTab } from '@/features/products/components/sections/ProductIssuesTab';
+import { ProductUsedInTab } from '@/features/products/components/sections/ProductUsedInTab';
 import { productDetailTabSchema } from '@/features/products/schemas/product-detail-search.schema';
 import type { UpdateProductSchema } from '@/features/products/schemas/update-product.schema';
 import { updateProductSchema } from '@/features/products/schemas/update-product.schema';
@@ -109,9 +110,8 @@ export function ProductDetailPage() {
 
             {/* `minmax(0,1fr)` (not `1fr`) so a wide table scrolls inside its own
                 column instead of blowing the grid out horizontally. The "boms"
-                tab's BOM table already runs wide (STT/mã/tên/cấp/số lượng/đvt/
-                công đoạn/thao tác), so it drops the sidebar column entirely and
-                takes the full width rather than fighting it for space. */}
+                tab's grouped BOM table runs wide, so it drops the sidebar column
+                and takes the full width. */}
             <div
               className={cn(
                 'grid grid-cols-1',
@@ -142,6 +142,10 @@ export function ProductDetailPage() {
 
                 <TabsContent value="supplies" className="m-0 outline-none">
                   <ProductIssuesTab product={product} />
+                </TabsContent>
+
+                <TabsContent value="used-in" className="m-0 outline-none">
+                  <ProductUsedInTab product={product} />
                 </TabsContent>
               </div>
 

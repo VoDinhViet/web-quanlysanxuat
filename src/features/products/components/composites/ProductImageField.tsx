@@ -35,16 +35,12 @@ type ProductImageFieldProps = {
   value: FileFieldValue | null;
   onChange: (value: FileFieldValue | null) => void;
   disabled?: boolean;
-  // Mặc định là ảnh sản phẩm; ảnh riêng của node BOM COMPONENT dùng lại đúng ô này với
-  // `UploadType.BOM_ITEM_IMAGE` (cùng policy IMAGE phía backend, chỉ khác nhãn audit trong registry).
-  uploadType?: UploadType;
 };
 
 export function ProductImageField({
   value,
   onChange,
   disabled,
-  uploadType = UploadType.PRODUCT_IMAGE,
 }: ProductImageFieldProps) {
   const [clientError, setClientError] = useState<string | null>(null);
   // File đã upload nhưng bị dọn (orphan sweep sau 24h nếu không gắn vào sản phẩm nào, hoặc bị
@@ -59,7 +55,7 @@ export function ProductImageField({
     setIsPreviewBroken(false);
   }
   const { uploads, upload, retry, cancel } = useFileUploads(
-    uploadType,
+    UploadType.PRODUCT_IMAGE,
     ([file]) => onChange(file),
   );
 

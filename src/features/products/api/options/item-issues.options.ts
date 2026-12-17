@@ -8,7 +8,7 @@ type ItemIssuesSearch = {
   q?: string;
 };
 
-// Scoped to the item, so it nests under the detail key like itemBomQueryOptions —
+// Scoped to the item, so it nests under the detail key like bomLinesQueryOptions —
 // `invalidateQueries({ queryKey: ["items"] })` still covers it.
 export const itemIssuesQueryOptions = (
   itemId: string,

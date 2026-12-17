@@ -13,7 +13,7 @@ export function CreateProductPage() {
           instead of the save jumping to a screen that looks unrelated. */}
       <Tabs value="info" className="gap-0">
         <ProductDetailTabs
-          lockedTabs={['boms', 'supplies']}
+          lockedTabs={['boms', 'supplies', 'used-in']}
           lockedHint={lockedTabsHint}
         />
 
