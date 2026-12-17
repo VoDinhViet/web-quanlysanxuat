@@ -54,20 +54,20 @@ export const InventoryRequisitionType = {
 export type InventoryRequisitionType =
   (typeof InventoryRequisitionType)[keyof typeof InventoryRequisitionType];
 
-/** Mirrors the backend's `DepartmentResDto` as nested on a requisition row. */
+/** Mirrors the backend's `DepartmentRes` as nested on a requisition row. */
 export type InventoryRequisitionDepartmentRef = {
   id: string;
   code: string;
   name: string;
 };
 
-/** Mirrors the backend's `ProductionJobRefResDto` as nested on a requisition row. */
+/** Mirrors the backend's `ProductionJobRefRes` as nested on a requisition row. */
 export type InventoryRequisitionJobRef = {
   id: string;
   code: string;
 };
 
-/** Mirrors the backend's `OrderRefResDto` as nested on `productionOrder`. */
+/** Mirrors the backend's `OrderRefRes` as nested on `productionOrder`. */
 export type InventoryRequisitionOrderRef = {
   id: string;
   // Mã đơn hàng nội bộ (SO).
@@ -76,7 +76,7 @@ export type InventoryRequisitionOrderRef = {
   buyerPoNo: string | null;
 };
 
-/** Mirrors the backend's `RequisitionProductionOrderResDto` — `code` is the LSX code, null
+/** Mirrors the backend's `RequisitionProductionOrderRes` — `code` is the LSX code, null
  *  until the LSX is `APPROVED`; `order.buyerPoNo` is the buyer PO shown in the "PO / Lý do" column. */
 export type InventoryRequisitionProductionOrderRef = {
   id: string;
@@ -84,14 +84,14 @@ export type InventoryRequisitionProductionOrderRef = {
   order: InventoryRequisitionOrderRef;
 };
 
-/** Mirrors the backend's `UserRefResDto` as nested on a requisition row. */
+/** Mirrors the backend's `UserRefRes` as nested on a requisition row. */
 export type InventoryRequisitionUserRef = {
   id: string;
   code: string;
   fullName: string;
 };
 
-/** Mirrors the backend's `PageInventoryRequisitionResDto` (`GET /inventory-requisitions`) —
+/** Mirrors the backend's `PageInventoryRequisitionRes` (`GET /inventory-requisitions`) —
  *  the list row shape. */
 export type InventoryRequisition = {
   id: string;
@@ -109,21 +109,21 @@ export type InventoryRequisition = {
   createdAt: string;
 };
 
-/** Mirrors the backend's `ItemRefResDto` as nested on `InventoryRequisitionItemRef.unit`. */
+/** Mirrors the backend's `ItemRefRes` as nested on `InventoryRequisitionItemRef.unit`. */
 export type InventoryRequisitionItemUnitRef = {
   id: string;
   code: string;
   name: string;
 };
 
-/** Mirrors the backend's `ItemRefResDto` of a requisition line (`unit`/`image` are sibling fields). */
+/** Mirrors the backend's `ItemRefRes` of a requisition line (`unit`/`image` are sibling fields). */
 export type InventoryRequisitionItemRef = {
   id: string;
   code: string;
   name: string;
 };
 
-/** Mirrors the backend's `InventoryRequisitionItemResDto` — one line of a requisition's detail.
+/** Mirrors the backend's `InventoryRequisitionItemRes` — one line of a requisition's detail.
  *  `bomQuantity`/`issuedQuantity` are null when the requisition isn't tied to a Job (`type =
  *  OTHER`). The "6 numbers" (`onHand`/`reservedQuantity`/`issuableQuantity`/`availableQuantity`
  *  plus `bomQuantity`/`issuedQuantity`) are read-time snapshots, not stored — see
@@ -143,7 +143,7 @@ export type InventoryRequisitionItem = {
   note: string | null;
 };
 
-/** Mirrors the backend's `RequisitionLineResDto` — một dòng trong 2 popup chọn vật tư
+/** Mirrors the backend's `RequisitionLineRes` — một dòng trong 2 popup chọn vật tư
  *  (`job-bom-lines` / `issuable-items`). Không có `id` dòng: chưa được lưu, key theo `item.id`.
  *  `bomQuantity`/`issuedQuantity`/`suggestedQuantity` luôn null ở `issuable-items` (không có Job
  *  để tính). Khác `InventoryRequisitionItem` (dòng đã lưu của một phiếu) ở chỗ có
@@ -163,7 +163,7 @@ export type InventoryRequisitionLine = {
   isFullyIssued: boolean;
 };
 
-/** Mirrors the backend's `InventoryIssueRefResDto` — the phiếu xuất kho auto-generated the
+/** Mirrors the backend's `InventoryIssueRefRes` — the phiếu xuất kho auto-generated the
  *  moment a requisition is approved (`DRAFT`, kho `post` sau đó mới trừ tồn). Shown as plain
  *  text on `InventoryRequisitionInfoCard`; `InventoryRequisitionDetailActions` also links out to
  *  `/manage/inventory-issues` filtered by this `code` — no detail route for `inventory-issues`
@@ -173,7 +173,7 @@ export type InventoryRequisitionIssueRef = {
   code: string;
 };
 
-/** Mirrors the backend's `InventoryRequisitionResDto` (`GET /inventory-requisitions/:id`) —
+/** Mirrors the backend's `InventoryRequisitionRes` (`GET /inventory-requisitions/:id`) —
  *  adds the full approval audit trail + line items over `InventoryRequisition`. Each
  *  `<verb>erBy`/`<verb>edAt` pair is set once, the first time that step happens — a REJECTED →
  *  resent phiếu keeps its stale `senderBy`/`sentAt` from the first send until sent again, same

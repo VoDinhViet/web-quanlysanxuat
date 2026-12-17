@@ -4,7 +4,7 @@ import { isoDateFilter } from '@/lib/zod-transforms';
 
 // Mirrors the subset of GetInventoryProductsReqDto (GET /api/inventory-products) this screen
 // sends — the route is already FG-only, no more `itemType` pin needed.
-// Bỏ `partnerName`/`poCode`/`poCodes` — mock cũ tự nghĩ ra: `InventoryProductResDto` không trả
+// Bỏ `partnerName`/`poCode`/`poCodes` — mock cũ tự nghĩ ra: `InventoryProductRes` không trả
 // `partner` và backend không nhận `partnerId` (cột `items.partner_id` có thật trong DB nhưng endpoint
 // tồn kho không chiếu ra); "PO" thì không tồn tại ở đâu cả — `orders` chỉ có `code` nội bộ, và
 // dòng tồn kho không liên kết ngược về đơn nào.

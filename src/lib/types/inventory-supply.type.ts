@@ -30,7 +30,7 @@ export function resolveInventoryStatus(
   return 'NORMAL';
 }
 
-/** Mirrors the backend's InventorySupplyResDto (GET /api/inventory-supplies) — field names
+/** Mirrors the backend's InventorySupplyRes (GET /api/inventory-supplies) — field names
  *  match the backend 1:1 (not translated to friendlier FE names). No `type` (route is already
  *  SUPPLY-only, backend stopped sending it). `reserved` = Σ phiếu lãnh vật tư `APPROVED` (mọi `type`);
  *  `bomDemand` = nhu cầu BOM Job đang mở chưa có phiếu lãnh **sản xuất** (`type = PRODUCTION`) nào
@@ -55,7 +55,7 @@ export type SupplyInventoryItem = {
   minStock: number;
 };
 
-/** Mirrors BE `InventorySupplyImportResDto` (POST /api/inventory-supplies/import). */
+/** Mirrors BE `InventorySupplyImportRes` (POST /api/inventory-supplies/import). */
 export type InventoryImportResult = {
   documents: {
     id: string;

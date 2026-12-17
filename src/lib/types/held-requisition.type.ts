@@ -8,7 +8,7 @@ export const heldRequisitionTypeLabels: Record<HeldRequisitionType, string> = {
   OTHER: 'Khác',
 };
 
-/** Mirrors the backend's HeldRequisitionResDto. `poOrReason`: số PO của đơn hàng (phiếu PRODUCTION)
+/** Mirrors the backend's HeldRequisitionRes. `poOrReason`: số PO của đơn hàng (phiếu PRODUCTION)
  *  hoặc lý do lãnh (phiếu OTHER). */
 export type HeldRequisition = {
   requisitionId: string;

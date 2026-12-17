@@ -32,7 +32,7 @@ export const outsourcingReceiptStatusDescriptions: Record<
   [InventoryDocumentStatus.CANCELLED]: 'Phiếu đã bị hủy.',
 };
 
-// Mirrors OutsourcingReceiptItemResDto (1 dòng của phiếu — mỗi dòng ứng với 1 dòng OS-OUT nguồn).
+// Mirrors OutsourcingReceiptItemRes (1 dòng của phiếu — mỗi dòng ứng với 1 dòng OS-OUT nguồn).
 // `itemCode`/`itemName` là snapshot copy từ dòng OS-OUT, nguồn hiển thị chính; `item`/`unit` chỉ
 // có khi node là SUPPLY (cùng quy ước OutsourcingOrderItem, xem outsourcing-order.type.ts).
 export type OutsourcingReceiptItem = {
@@ -57,13 +57,13 @@ export type OutsourcingReceiptItem = {
   note: string | null;
 };
 
-// Mirrors PageOutsourcingReceiptResDto (GET /outsourcing-receipts, danh sách) 1:1 — riêng biệt với
+// Mirrors PageOutsourcingReceiptRes (GET /outsourcing-receipts, danh sách) 1:1 — riêng biệt với
 // OutsourcingReceiptDetail bên dưới (không compose type này lên cái kia, cùng nguyên tắc
 // OutsourcingOrder/OutsourcingOrderDetail trong outsourcing-order.type.ts): header không có
 // `items[]`/`progress`/`warehouse` — dòng chi tiết phải gọi riêng GET /:id/items
 // (OutsourcingReceiptItem, xem outsourcing-receipt-items.options.ts). `totalQuantity` là ngoại lệ
 // — tổng hợp được về 1 số (khác `items[]`/mã OS-OUT nguồn, vốn nhiều-dòng-trên-1-phiếu không tóm
-// gọn được), nên BE join sẵn cho danh sách, cùng cách PageOutsourcingOrderResDto có sẵn.
+// gọn được), nên BE join sẵn cho danh sách, cùng cách PageOutsourcingOrderRes có sẵn.
 export type OutsourcingReceipt = {
   id: string;
   code: string;
@@ -79,7 +79,7 @@ export type OutsourcingReceipt = {
   updatedAt: string;
 };
 
-// Mirrors OutsourcingReceiptResDto (GET /outsourcing-receipts/:id) — riêng biệt với
+// Mirrors OutsourcingReceiptRes (GET /outsourcing-receipts/:id) — riêng biệt với
 // OutsourcingReceipt ở trên (xem comment tại đó). `posterBy`/`postedAt` null tới khi `status` đạt
 // POSTED.
 export type OutsourcingReceiptDetail = {
@@ -98,7 +98,7 @@ export type OutsourcingReceiptDetail = {
 };
 
 // One row per dòng OS-OUT, eligible cho bước ① wizard "Nhập hàng gia công về" — mirrors GET
-// /outsourcing-receipts/pending-order-items (PendingOrderItemResDto) 1:1, không flatten/map thừa:
+// /outsourcing-receipts/pending-order-items (PendingOrderItemRes) 1:1, không flatten/map thừa:
 // server function (get-pending-order-items.api.ts) trả thẳng response, không transform. `id` là
 // id gửi lại khi tạo dòng OS-IN (OutsourcingReceiptItemReqDto.outsourcingOrderItemId). BE trả
 // `receivedQuantity` (Σ OS-IN POSTED trỏ tới dòng này) — SL còn được nhận = `quantity -

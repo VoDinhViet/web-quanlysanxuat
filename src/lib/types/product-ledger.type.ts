@@ -3,7 +3,7 @@ import type { InventoryReceiptStatus } from '@/lib/types/inventory-receipt.type'
 import { InventoryReceiptType } from '@/lib/types/inventory-receipt.type';
 import type { UserRef } from '@/lib/types/user.type';
 
-// Local twins — id+code (plus the couple of extra fields the backend's XRefResDto actually
+// Local twins — id+code (plus the couple of extra fields the backend's XRefRes actually
 // returns), not the full XRef types other features use. Kept local rather than importing across
 // features, same convention as InventorySupplyTableCells.tsx's "Local twin" comment.
 export type ProductLedgerReceiptRef = {
@@ -36,7 +36,7 @@ export type ProductLedgerOutboundOrderRef = {
 };
 
 /**
- * Mirrors the backend's ProductLedgerEntryResDto (GET /api/inventory-products/:itemId/ledger) —
+ * Mirrors the backend's ProductLedgerEntryRes (GET /api/inventory-products/:itemId/ledger) —
  * one row of a finished good's stock ledger ("thẻ kho"), tồn luỹ kế (`balanceAfter`) sau giao
  * dịch này. Exactly one of `inventoryReceipt`/`inventoryIssue` is non-null per row. The backend
  * deliberately doesn't classify a "loại giao dịch" — this screen derives that itself, see

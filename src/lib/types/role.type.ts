@@ -1,6 +1,6 @@
 import type { PermissionCode } from '@/lib/types/permission.type';
 
-/** Mirrors the backend's RoleResDto (GET /roles, GET /roles/:id, POST /roles, PATCH /roles/:id). */
+/** Mirrors the backend's RoleRes (GET /roles, GET /roles/:id, POST /roles, PATCH /roles/:id). */
 export type Role = {
   id: string;
   code: string;
@@ -12,6 +12,6 @@ export type Role = {
   updatedAt: string;
 };
 
-/** Lightweight role reference nested in other entities (mirrors the backend's RoleRefResDto) —
+/** Lightweight role reference nested in other entities (mirrors the backend's RoleRefRes) —
  *  e.g. the role assigned to a user's ERP credential. */
 export type RoleRef = Pick<Role, 'id' | 'code' | 'name'>;

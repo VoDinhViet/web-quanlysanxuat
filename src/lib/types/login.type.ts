@@ -4,7 +4,7 @@ export type CurrentSession = {
   userId: string;
 };
 
-/** Success body of POST /auth/login and POST /auth/refresh (LoginResDto). */
+/** Success body of POST /auth/login and POST /auth/refresh (LoginRes). */
 export type AuthLoginResponse = {
   userId: string;
   accessToken: string;
@@ -16,8 +16,8 @@ export type AuthLoginResponse = {
  * The subset of GET /users/me used by the app: the identity fields shown in the
  * profile menu (name, username, email, avatar) plus the RBAC fields (role +
  * effective permissions) that drive permission-based UI. `avatar` mirrors the
- * backend's `FileResDto | null` (via `FileField('avatarFile', ...)` on
- * `CurrentUserResDto`) — resolve `avatar.url` with `resolveFileUrl` before use, never
+ * backend's `FileRes | null` (via `FileField('avatarFile', ...)` on
+ * `CurrentUserRes`) — resolve `avatar.url` with `resolveFileUrl` before use, never
  * the object itself.
  */
 export type AuthUserProfile = {

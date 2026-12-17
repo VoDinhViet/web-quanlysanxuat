@@ -25,7 +25,7 @@ type InventoryProductLedgerTableProps = {
 
 // The stock-card ledger table — same useReactTable/flexRender boilerplate as
 // PurchaseLedgerTable.tsx, this app's other from-scratch ledger table. Reads
-// GET /api/inventory-products/:itemId/ledger (be-quanlysanxuat's ProductLedgerEntryResDto).
+// GET /api/inventory-products/:itemId/ledger (be-quanlysanxuat's ProductLedgerEntryRes).
 export function InventoryProductLedgerTable({
   rows,
   pagination,

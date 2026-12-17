@@ -44,7 +44,7 @@ export const purchaseQuotationStatusDescriptions: Record<
   [PurchaseQuotationStatus.CANCELLED]: 'Báo giá đã duyệt nhưng bị hủy',
 };
 
-/** Mirrors the backend's `UserRefResDto` nested on `creatorBy`/`approverBy`, same shape as
+/** Mirrors the backend's `UserRefRes` nested on `creatorBy`/`approverBy`, same shape as
  *  `PurchaseRequestUserRef`. */
 export type PurchaseQuotationUserRef = {
   id: string;
@@ -52,7 +52,7 @@ export type PurchaseQuotationUserRef = {
   fullName: string;
 };
 
-/** Mirrors the backend's `QuotationItemSupplierLastPurchaseResDto` — giá + ngày lần đặt mua
+/** Mirrors the backend's `QuotationItemSupplierLastPurchaseRes` — giá + ngày lần đặt mua
  *  gần nhất của đúng vật tư này với đúng NCC này (không phải giá gần nhất nói chung). */
 export type PurchaseQuotationItemSupplierLastPurchase = {
   unitPrice: number;
@@ -60,7 +60,7 @@ export type PurchaseQuotationItemSupplierLastPurchase = {
   orderDate: string;
 };
 
-/** Mirrors the backend's `QuotationLastPurchaseResDto` (`GET /purchase-quotations/last-purchases`) —
+/** Mirrors the backend's `QuotationLastPurchaseRes` (`GET /purchase-quotations/last-purchases`) —
  *  lần đặt mua gần nhất của một vật tư với một NCC đã từng bán nó. */
 export type PurchaseQuotationLastPurchase =
   PurchaseQuotationItemSupplierLastPurchase & {
@@ -68,8 +68,8 @@ export type PurchaseQuotationLastPurchase =
     supplier: SupplierRef;
   };
 
-/** Mirrors the backend's `QuotationItemSupplierResDto` (`be-quanlysanxuat/src/api/
- *  purchase-quotations/dto/quotation-item-supplier.res.dto.ts`). `selectedAt !== null` nghĩa
+/** Mirrors the backend's `QuotationItemSupplierRes` (`be-quanlysanxuat/src/api/
+ *  purchase-quotations/schemas/quotation-item-supplier.res.schema.ts`). `selectedAt !== null` nghĩa
  *  là NCC này thắng thầu cho vật tư này — không có cột boolean riêng, suy trực tiếp từ field
  *  này (unique index phía backend đảm bảo tối đa 1 dòng thắng thầu/vật tư). */
 export type PurchaseQuotationItemSupplierDetail = {
@@ -87,7 +87,7 @@ export type PurchaseQuotationItemSupplierDetail = {
   files?: FileResource[];
 };
 
-/** Mirrors the backend's `QuotationItemAllocationResDto` — một dòng ĐXMH nguồn đã gộp vào dòng
+/** Mirrors the backend's `QuotationItemAllocationRes` — một dòng ĐXMH nguồn đã gộp vào dòng
  *  vật tư này, kèm SL phân bổ riêng của nó. SL báo giá của cả vật tư là tổng các phân bổ. */
 export type PurchaseQuotationItemAllocationDetail = {
   id: string;
@@ -101,7 +101,7 @@ export type PurchaseQuotationItemAllocationDetail = {
   };
 };
 
-/** Mirrors the backend's `QuotationItemResDto`. `quantity` là giá trị tính (tổng
+/** Mirrors the backend's `QuotationItemRes`. `quantity` là giá trị tính (tổng
  *  `allocations[].quantity`), backend gắn vào lúc đọc — không phải cột DB. */
 export type PurchaseQuotationItemDetail = {
   id: string;
@@ -123,7 +123,7 @@ export type PurchaseQuotationItemDetail = {
  *  `selectedAt`/`selectorBy` trên từng dòng NCC (`PurchaseQuotationItemSupplierDetail` ở trên). */
 export type PurchaseQuotationSupplierSelection = Record<string, string>;
 
-/** Mirrors the backend's `QuotationResDto` (`GET /purchase-quotations/:id`) exactly,
+/** Mirrors the backend's `QuotationRes` (`GET /purchase-quotations/:id`) exactly,
  *  field-for-field. `approvedAt`/`approverBy` KHÔNG bị xóa khi một RFQ `APPROVED` được mở lại
  *  về `DRAFT` (huỷ đơn mua kèm `reopenQuotation`) — backend cố tình giữ lại làm dấu vết lịch sử — nên đừng suy
  *  "đang duyệt" từ `approvedAt != null`, luôn kiểm tra `status`. */
@@ -147,8 +147,8 @@ export type PurchaseQuotationDetail = {
   updatedAt: string;
 };
 
-/** Mirrors `PageQuotationResDto` (`be-quanlysanxuat/src/api/purchase-quotations/dto/
- *  page-quotation.res.dto.ts`) exactly, field-for-field — the list response. There is
+/** Mirrors `PageQuotationRes` (`be-quanlysanxuat/src/api/purchase-quotations/dto/
+ *  page-quotation.res.schema.ts`) exactly, field-for-field — the list response. There is
  *  deliberately no `supplier` here: a quotation's suppliers now live per vật tư
  *  (`purchase_quotation_item_suppliers`), not one per header, so the list has nothing
  *  RFQ-wide to show in a single "NCC" column. */

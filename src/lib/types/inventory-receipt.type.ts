@@ -132,7 +132,7 @@ export const inventoryReceiptAssetTypeLabels: Record<
   [InventoryReceiptAssetType.PARTNER]: 'Vật tư khách hàng',
 };
 
-/** Mirrors the backend's `UserRefResDto` as nested on a receipt row — declared locally rather
+/** Mirrors the backend's `UserRefRes` as nested on a receipt row — declared locally rather
  *  than imported from `user.type.ts`, same idiom as `PurchaseRequestUserRef`/`PurchaseOrderUserRef`:
  *  each domain owns its own ref shape even where it coincides with another domain's. */
 export type InventoryReceiptUserRef = {
@@ -141,20 +141,20 @@ export type InventoryReceiptUserRef = {
   fullName: string;
 };
 
-/** Mirrors the backend's `PurchaseRequestRefResDto` as nested on a receipt row. */
+/** Mirrors the backend's `PurchaseRequestRefRes` as nested on a receipt row. */
 export type InventoryReceiptPurchaseRequestRef = {
   id: string;
   code: string;
 };
 
-/** Mirrors the backend's `ProductionOrderRefResDto` as nested on a receipt row. `code` is
+/** Mirrors the backend's `ProductionOrderRefRes` as nested on a receipt row. `code` is
  *  nullable even when the object itself is present — null until the LSX is `APPROVED`. */
 export type InventoryReceiptProductionOrderRef = {
   id: string;
   code: string | null;
 };
 
-/** Mirrors the backend's `ProductionJobRefResDto` as nested on a receipt row — unlike
+/** Mirrors the backend's `ProductionJobRefRes` as nested on a receipt row — unlike
  *  `InventoryReceiptProductionOrderRef`, `code` is never null: a Job only exists once its LSX is
  *  `APPROVED` (`docs/domains/production.md`), by which point it already has a code. */
 export type InventoryReceiptProductionJobRef = {
@@ -162,13 +162,13 @@ export type InventoryReceiptProductionJobRef = {
   code: string;
 };
 
-/** Mirrors the backend's `PurchaseOrderRefResDto` as nested on a receipt row. */
+/** Mirrors the backend's `PurchaseOrderRefRes` as nested on a receipt row. */
 export type InventoryReceiptPurchaseOrderRef = {
   id: string;
   code: string;
 };
 
-/** Mirrors the backend's `PurchaseOrderItemRefResDto` as nested on a receipt line — only present
+/** Mirrors the backend's `PurchaseOrderItemRefRes` as nested on a receipt line — only present
  *  when the line was picked from a PO (`purchaseOrderItemId` set). */
 export type InventoryReceiptPurchaseOrderItemRef = {
   id: string;
@@ -176,7 +176,7 @@ export type InventoryReceiptPurchaseOrderItemRef = {
   vatPercent: number;
 };
 
-/** Mirrors the backend's `PageInventoryReceiptItemResDto` — the line shape on the **list** row
+/** Mirrors the backend's `PageInventoryReceiptItemRes` — the line shape on the **list** row
  *  (`GET /inventory-receipts`). No PO ref, no stock numbers — those only exist on the detail
  *  line shape below (`.claude/rules/api.md` two-layer Page/Detail convention). */
 export type InventoryReceiptItem = {
@@ -191,7 +191,7 @@ export type InventoryReceiptItem = {
   note: string | null;
 };
 
-/** Mirrors the backend's `InventoryReceiptItemResDto` — the line shape on the **detail** route
+/** Mirrors the backend's `InventoryReceiptItemRes` — the line shape on the **detail** route
  *  (`GET /inventory-receipts/:id`). `onHand`/`bomDemand`/`available`/`fromStock` are computed at
  *  read time (`item-stock.query.ts` on the backend), not stored columns. */
 export type InventoryReceiptItemDetail = InventoryReceiptItem & {
@@ -207,7 +207,7 @@ export type InventoryReceiptItemDetail = InventoryReceiptItem & {
   actualQuantity?: number;
 };
 
-/** Mirrors the backend's `PageInventoryReceiptResDto` (`GET /inventory-receipts`) — the list row
+/** Mirrors the backend's `PageInventoryReceiptRes` (`GET /inventory-receipts`) — the list row
  *  shape. Independent from `InventoryReceiptDetail` below, not a subset/superset via `extends`
  *  (same two-layer convention as `purchase-ledger`/`purchase-request` types). */
 export type InventoryReceipt = {
@@ -238,7 +238,7 @@ export type InventoryReceipt = {
   updatedAt: string;
 };
 
-/** Mirrors the backend's `InventoryReceiptResDto` (`GET /inventory-receipts/:id`) — the detail
+/** Mirrors the backend's `InventoryReceiptRes` (`GET /inventory-receipts/:id`) — the detail
  *  shape, same header fields as `InventoryReceipt` but full line items (`InventoryReceiptItemDetail`). */
 export type InventoryReceiptDetail = Omit<InventoryReceipt, 'items'> & {
   items: InventoryReceiptItemDetail[];

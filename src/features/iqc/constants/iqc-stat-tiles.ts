@@ -12,7 +12,7 @@ import type { ComponentType } from 'react';
 
 import type { IqcStats } from '@/lib/types/iqc.type';
 
-// IqcStatsResDto only sends raw counts (unlike OrderStats, which has backend-computed trend/
+// IqcStatsRes only sends raw counts (unlike OrderStats, which has backend-computed trend/
 // percent fields) — each tile's share of `total` is derived here, same formatPercent idiom as
 // SupplierStatCards.tsx.
 const percentFormatter = new Intl.NumberFormat('vi-VN', {

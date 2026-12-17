@@ -75,7 +75,7 @@ export const fulfillmentTypeLabels: Record<FulfillmentType, string> = {
   [FulfillmentType.PICKUP]: 'Khách tự đến lấy',
 };
 
-// Mirrors PageOutboundOrderResDto (GET /outbound-orders, danh sách) 1:1 — riêng biệt với
+// Mirrors PageOutboundOrderRes (GET /outbound-orders, danh sách) 1:1 — riêng biệt với
 // OutboundOrderDetail bên dưới (không compose type này lên cái kia): list không trả audit trail
 // send/approve/reject, chỉ detail mới có. Không có warehouse — BE bỏ warehouseId khỏi
 // outbound_orders.
@@ -101,14 +101,14 @@ export type OutboundOrder = {
   updatedAt: string;
 };
 
-// Mirrors OutboundOrderStatsResDto (GET /outbound-orders/stats).
+// Mirrors OutboundOrderStatsRes (GET /outbound-orders/stats).
 export type OutboundOrderStats = {
   total: number;
   // Số DO đã giao (DELIVERED) mà chưa xuất hóa đơn.
   notInvoiced: number;
 };
 
-// Mirrors OutboundOrderResDto (GET /outbound-orders/:id) — khai riêng theo đúng nguyên tắc
+// Mirrors OutboundOrderRes (GET /outbound-orders/:id) — khai riêng theo đúng nguyên tắc
 // list/detail độc lập (xem outsourcing-order.type.ts). senderBy/approverBy/rejecterBy (+ *At) là
 // audit trail của send/approve/reject; rejectionReason chỉ có ý nghĩa khi status = REJECTED.
 export type OutboundOrderDetail = {
@@ -148,7 +148,7 @@ export type OutboundOrderDetail = {
   updatedAt: string;
 };
 
-// Mirrors OutboundOrderItemResDto (1 dòng của phiếu — mỗi dòng ứng với 1 dòng PO nguồn).
+// Mirrors OutboundOrderItemRes (1 dòng của phiếu — mỗi dòng ứng với 1 dòng PO nguồn).
 // `order`/`productionJob` khai inline {id, code} thay vì tái dùng OrderRef/một job-ref type toàn
 // cục — cả hai type đó có nhiều field hơn hẳn những gì endpoint này thực sự trả về. 5 field tồn
 // kho cuối (BUG-090) cùng khuôn UnfulfilledOrderItem bên dưới — `heldQuantity` đã loại chính
@@ -174,7 +174,7 @@ export type OutboundOrderItem = {
 
 // One row per dòng PO chưa hoàn thành, eligible cho bước ① wizard "Tạo phiếu giao hàng" (và popup
 // "Thêm từ PO/Job" khi Sửa) — mirrors GET /outbound-orders/unfulfilled-order-items
-// (UnfulfilledOrderItemResDto) 1:1. 5 field tồn kho cuối (BUG-090) — `availableQuantity =
+// (UnfulfilledOrderItemRes) 1:1. 5 field tồn kho cuối (BUG-090) — `availableQuantity =
 // onHandQuantity − heldQuantity`, chỉ để hiển thị, không thay `E194` (vẫn tính lại ở BE khi lưu).
 // Lọc phía BE theo khách hàng / PO / Job / thành phẩm / còn có thể giao — giới hạn thật (không vượt
 // SL đặt) được BE kiểm khi tạo phiếu (E193, dự phòng, chưa route nào ném).

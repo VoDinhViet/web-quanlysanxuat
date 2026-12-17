@@ -68,7 +68,7 @@ export const purchaseLedgerWarningDescriptions: Record<
     'Còn dưới 1 ngày đến ngày cần mà vẫn chưa hoàn tất',
 };
 
-/** Mirrors the backend's `PurchaseRequestRefResDto` as nested on a ledger row — declared locally
+/** Mirrors the backend's `PurchaseRequestRefRes` as nested on a ledger row — declared locally
  *  rather than imported from `purchase-request.type.ts`, same idiom as `OrderBusinessPartnerRef`: each
  *  domain owns its own ref shape even where it happens to coincide with another domain's. */
 export type PurchaseLedgerPurchaseRequestRef = {
@@ -76,14 +76,14 @@ export type PurchaseLedgerPurchaseRequestRef = {
   code: string;
 };
 
-/** Mirrors the backend's `ProductionOrderRefResDto` as nested on a ledger row. `code` is nullable
+/** Mirrors the backend's `ProductionOrderRefRes` as nested on a ledger row. `code` is nullable
  *  even when the object itself is present — null until the LSX is APPROVED. */
 export type PurchaseLedgerProductionOrderRef = {
   id: string;
   code: string | null;
 };
 
-/** Mirrors the backend's `PurchaseLedgerItemResDto` (`GET /purchase-ledger`) exactly — one row per
+/** Mirrors the backend's `PurchaseLedgerItemRes` (`GET /purchase-ledger`) exactly — one row per
  *  `purchase_request_items` line of an `APPROVED` purchase request. `buyerPoNo`/`requestNote` feed
  *  the "PO liên quan / Lý do" column: the buyer PO number when there is one, otherwise the
  *  reason on the request header — a row shows one or the other, never both. `note` is the line's

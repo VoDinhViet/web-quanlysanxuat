@@ -78,7 +78,7 @@ export const iqcStatusDescriptions: Record<IqcStatus, string> = {
   [IqcStatus.CANCELLED]: 'Phiếu nhập kho nguồn đã bị hủy',
 };
 
-/** Mirrors the backend's PageIqcResDto (GET /api/iqc) — only the fields this list screen reads.
+/** Mirrors the backend's PageIqcRes (GET /api/iqc) — only the fields this list screen reads.
  *  `result` is null for a `NOT_INSPECTED` row (chưa kiểm); `disposition` is only ever
  *  set when `result` is FAIL (DB check constraint `chk_iqc_inspections_disposition_requires_fail`);
  *  `purchaseOrder`/`reason` are the "PO / Lý do" column's two mutually-exclusive sources (see
@@ -106,7 +106,7 @@ export type Iqc = {
   createdAt: string;
 };
 
-/** Mirrors the backend's QcFileResDto — one file entry inside `qcEvidence` /
+/** Mirrors the backend's QcFileRes — one file entry inside `qcEvidence` /
  *  `dispositionEvidence` below (IQC) or the flat `files` array (OQC), discriminated by `kind`. */
 export type QcFile = {
   id: string;
@@ -114,7 +114,7 @@ export type QcFile = {
   file: FileResource;
 };
 
-/** Mirrors the backend's IqcResDto (GET /api/iqc/:iqcId) — adds the confirm-time fields over
+/** Mirrors the backend's IqcRes (GET /api/iqc/:iqcId) — adds the confirm-time fields over
  *  `Iqc`, all null until `POST /iqc/:iqcId/confirm` runs. `result` is chosen by QC, not
  *  server-computed; `sortOkQty`/`sortNgQty` are only ever both set together, and only when
  *  `disposition === "SORT"` (DB CHECK constraints). `supplierReturn` is set once `status`
@@ -139,7 +139,7 @@ export type IqcDetail = Iqc & {
   updatedAt: string;
 };
 
-/** Mirrors the backend's IqcStatsResDto (GET /api/iqc/stats) — raw counts, no backend-computed
+/** Mirrors the backend's IqcStatsRes (GET /api/iqc/stats) — raw counts, no backend-computed
  *  percentages (unlike OrderStats), so IqcStatCards derives each tile's percentage client-side. */
 export type IqcStats = {
   total: number;

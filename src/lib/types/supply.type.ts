@@ -12,7 +12,7 @@ import type { UnitRef } from '@/lib/types/unit.type';
 // shares 1:1 with `products` doesn't need its own name. Import `ItemStatus`/`itemStatusLabels`
 // directly from `@/lib/types/item.type` at call sites.
 
-/** Mirrors the backend's SupplyResDto (GET /api/items?type=SUPPLY, GET /api/items/:id) narrowed to
+/** Mirrors the backend's SupplyRes (GET /api/items?type=SUPPLY, GET /api/items/:id) narrowed to
  *  the SUPPLY-only fields this feature reads — `id`/`code`/`name`/`status`/`unit`/`partner`/`image`/
  *  `note` are shared with FG (see `Item` in item.type.ts); `supplier`/`minStock`/8 extended
  *  fields below are always null/default on a non-SUPPLY row and only meaningful here.

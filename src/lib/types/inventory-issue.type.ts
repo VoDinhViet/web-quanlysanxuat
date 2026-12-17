@@ -49,7 +49,7 @@ export const inventoryIssueTypeLabels: Record<InventoryIssueType, string> = {
   [InventoryIssueType.RETURN]: 'Trả hàng',
 };
 
-/** Mirrors the backend's `UserRefResDto` as nested on an issue row — declared locally
+/** Mirrors the backend's `UserRefRes` as nested on an issue row — declared locally
  *  rather than imported from `inventory-receipt.type.ts`, same idiom as
  *  `InventoryReceiptUserRef`: each domain owns its own ref shape even where it
  *  coincides with another domain's. */
@@ -59,7 +59,7 @@ export type InventoryIssueUserRef = {
   fullName: string;
 };
 
-/** Mirrors the backend's `ProductionOrderRefResDto` as nested on an issue row. `code` is
+/** Mirrors the backend's `ProductionOrderRefRes` as nested on an issue row. `code` is
  *  nullable even when the object itself is present — null until the LSX is `APPROVED`,
  *  same as `InventoryReceiptProductionOrderRef`. */
 export type InventoryIssueProductionOrderRef = {
@@ -67,20 +67,20 @@ export type InventoryIssueProductionOrderRef = {
   code: string | null;
 };
 
-/** Mirrors the backend's `ProductionJobRefResDto` as nested on an issue row. */
+/** Mirrors the backend's `ProductionJobRefRes` as nested on an issue row. */
 export type InventoryIssueProductionJobRef = {
   id: string;
   code: string | null;
 };
 
-/** Mirrors the backend's `DepartmentResDto` as nested on an issue row. */
+/** Mirrors the backend's `DepartmentRes` as nested on an issue row. */
 export type InventoryIssueDepartmentRef = {
   id: string;
   code: string;
   name: string;
 };
 
-/** Mirrors the backend's `InventoryIssueItemResDto` — the line shape on both the list
+/** Mirrors the backend's `InventoryIssueItemRes` — the line shape on both the list
  *  (`GET /inventory-issues`) and detail (`GET /inventory-issues/:id`) rows; unlike
  *  receipts, issues don't split list/detail line shapes since there's no PO-derived
  *  extra data on an issue line. */
@@ -93,15 +93,15 @@ export type InventoryIssueItem = {
   note: string | null;
 };
 
-/** Mirrors the backend's `PageInventoryIssueResDto` (`GET /inventory-issues`) — the list
+/** Mirrors the backend's `PageInventoryIssueRes` (`GET /inventory-issues`) — the list
  *  row shape. */
-/** Mirrors the backend's `InventoryRequisitionRefResDto` — phiếu lãnh sinh ra phiếu xuất này. */
+/** Mirrors the backend's `InventoryRequisitionRefRes` — phiếu lãnh sinh ra phiếu xuất này. */
 export type InventoryIssueRequisitionRef = {
   id: string;
   code: string;
 };
 
-/** Mirrors the backend's `OutboundOrderBusinessPartnerRefResDto` — DO sinh ra phiếu xuất SALES này, kèm
+/** Mirrors the backend's `OutboundOrderBusinessPartnerRefRes` — DO sinh ra phiếu xuất SALES này, kèm
  *  khách hàng để cột "DO / Khách hàng" hiển thị không phải gọi thêm. */
 export type InventoryIssueOutboundOrderRef = {
   id: string;
@@ -133,7 +133,7 @@ export type InventoryIssue = {
   updatedAt: string;
 };
 
-/** Mirrors the backend's `InventoryIssueResDto` (`GET /inventory-issues/:id`) — the list row plus
+/** Mirrors the backend's `InventoryIssueRes` (`GET /inventory-issues/:id`) — the list row plus
  *  the evidence recorded when the issue was posted (`postNote`, `files`; empty until POSTED). */
 export type InventoryIssueDetail = InventoryIssue & {
   postNote: string | null;

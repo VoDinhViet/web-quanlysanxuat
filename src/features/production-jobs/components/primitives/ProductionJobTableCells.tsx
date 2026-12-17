@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/tooltip';
 import type { FileResource } from '@/lib/types/file.type';
 
-// `image` is the product's image, already resolved server-side (ProductionJobResDto.image) — the
+// `image` is the product's image, already resolved server-side (ProductionJobRes.image) — the
 // list row no longer carries a `product` object to read it off (see production-job.type.ts), so
 // there's no product name for `alt` either; a generic label is the accepted cost. Cùng khuôn
 // image-cell mọi bảng khác dùng (ProductsTableColumns.tsx/SuppliesTableColumns.tsx/...) —

@@ -31,7 +31,7 @@ export const ProductionOrderSourceType = {
 export type ProductionOrderSourceType =
   (typeof ProductionOrderSourceType)[keyof typeof ProductionOrderSourceType];
 
-/** Mirrors the backend's ProductionOrderResDto — one row of `GET /production-orders`, the LSX
+/** Mirrors the backend's ProductionOrderRes — one row of `GET /production-orders`, the LSX
  *  queue screen. `id` is the production order's own id (used for `GET /production-orders/:id`);
  *  `order` is the order it belongs to. No `createdAt`/`creator` — the backend DTO doesn't expose
  *  them, so the queue can't show "Ngày tạo"/"Người tạo" columns. */
@@ -46,7 +46,7 @@ export type ProductionOrder = {
   productionOrderNote: string | null;
 };
 
-/** Mirrors the backend's ProductionOrderItemResDto — one row of the decision table. `quantity`
+/** Mirrors the backend's ProductionOrderItemRes — one row of the decision table. `quantity`
  *  is seeded from a formula when the order is approved, but stays editable (via `PATCH
  *  /production-orders/:id`) for as long as the header is `PENDING`; `onHandQty`/`availableQty`
  *  are a snapshot taken at that seed time, not recomputed live. */
@@ -66,7 +66,7 @@ export type ProductionOrderDetailItem = {
   fromStockQty: number;
 };
 
-/** Mirrors the backend's ProductionOrderDetailResDto, keyed by the production order's own id
+/** Mirrors the backend's ProductionOrderDetailRes, keyed by the production order's own id
  *  (not the order's id). */
 export type ProductionOrderDetail = {
   id: string;
@@ -110,7 +110,7 @@ export const productionOrderLogActionLabels: Record<
   [ProductionOrderLogAction.NG_ALLOWANCE_UPDATED]: 'Đặt mức NG cho phép',
 };
 
-/** Mirrors the backend's UserRefResDto, for the log's `performerBy` relation. Not shared with
+/** Mirrors the backend's UserRefRes, for the log's `performerBy` relation. Not shared with
  *  order.type.ts's OrderUserRef — each domain owns its own local ref type even when the shape
  *  is identical, per this repo's convention. */
 export type ProductionOrderLogPerformerRef = {
@@ -119,7 +119,7 @@ export type ProductionOrderLogPerformerRef = {
   fullName: string;
 };
 
-/** Mirrors the backend's ProductionOrderLogResDto — one row of
+/** Mirrors the backend's ProductionOrderLogRes — one row of
  *  `GET /production-orders/:productionOrderId/logs`. `content` is already a ready-to-display
  *  Vietnamese sentence generated server-side at write time — not raw data to build a sentence
  *  from client-side. */

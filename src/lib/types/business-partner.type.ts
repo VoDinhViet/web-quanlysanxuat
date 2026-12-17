@@ -19,7 +19,7 @@ export type PartnerGroupRef = {
  *  domains' nested `partner` relation (e.g. Supply.partner, Product.partner). */
 export type BusinessPartnerRef = Pick<BusinessPartner, 'id' | 'code' | 'name'>;
 
-/** Mirrors the backend's PartnerPersonResDto — a partner can have several
+/** Mirrors the backend's PartnerPersonRes — a partner can have several
  *  people; at most one has `isPrimary: true`. */
 export type PartnerPerson = {
   id: string;
@@ -37,7 +37,7 @@ export type BusinessPartnerCreatorRef = {
   username: string;
 };
 
-/** Mirrors the backend's BusinessPartnerResDto (GET /api/business-partners, GET /api/business-partners/:id). */
+/** Mirrors the backend's BusinessPartnerRes (GET /api/business-partners, GET /api/business-partners/:id). */
 export type BusinessPartner = {
   id: string;
   code: string;

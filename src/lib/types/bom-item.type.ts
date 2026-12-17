@@ -17,7 +17,7 @@ export const bomItemTypeLabels: Record<BomItemType, string> = {
   SUPPLY: 'Vật tư',
 };
 
-// One node — mirrors the backend's BomItemResDto 1:1, returned by
+// One node — mirrors the backend's BomItemRes 1:1, returned by
 // GET /api/items/:itemId/bom (the add/update/delete endpoints answer 204 with no body). The backend
 // returns the tree flat (`parentId` links each node to its parent, no nested `children`), already
 // sorted depth-first with `path` pre-computed (`BomsService.getBomItems` + `bom-tree.ts`) — build the
@@ -57,7 +57,7 @@ export type BomItem = {
   isOffStructure: boolean;
 };
 
-// Mirrors the backend's BomSupplyResDto (GET .../bom/items/:bomItemId/supplies) — vật tư
+// Mirrors the backend's BomSupplyRes (GET .../bom/items/:bomItemId/supplies) — vật tư
 // (SUPPLY) gắn trực tiếp vào một node cha, đọc riêng qua query phân trang/tìm kiếm được thay
 // vì lọc client-side từ cây đầy đủ. `itemId` ở đây luôn có giá trị (khác `BomItem.itemId` có thể
 // null) — mọi dòng trả về từ endpoint này chắc chắn là SUPPLY trỏ item thật.

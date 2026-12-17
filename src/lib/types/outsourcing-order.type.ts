@@ -79,7 +79,7 @@ export const outsourcingOrderStatusDescriptions: Record<
   [OutsourcingOrderStatus.CANCELLED]: 'Phiếu đã bị hủy',
 };
 
-// Mirrors PageOutsourcingOrderResDto (GET /outsourcing-orders, danh sách) 1:1 — riêng biệt với
+// Mirrors PageOutsourcingOrderRes (GET /outsourcing-orders, danh sách) 1:1 — riêng biệt với
 // OutsourcingOrderDetail bên dưới (không compose type này lên cái kia): hai endpoint khác nhau
 // thật sự.
 export type OutsourcingOrder = {
@@ -99,7 +99,7 @@ export type OutsourcingOrder = {
   updatedAt: string;
 };
 
-// Mirrors OutsourcingOrderItemResDto (1 dòng của phiếu — mỗi dòng 1 công đoạn/part).
+// Mirrors OutsourcingOrderItemRes (1 dòng của phiếu — mỗi dòng 1 công đoạn/part).
 // `itemCode`/`itemName` là snapshot bắt buộc và là nguồn hiển thị chính; `item`/`unit` chỉ có khi
 // node gửi đi là SUPPLY (node COMPONENT không phải một item → null). `plannedQuantity` và
 // `sentByOtherOrdersQuantity` tính lại lúc đọc, dùng để dựng form sửa phiếu nháp (còn được gửi =
@@ -126,7 +126,7 @@ export type OutsourcingOrderItem = {
   note: string | null;
 };
 
-// Mirrors OutsourcingOrderResDto (GET /outsourcing-orders/:id) — riêng biệt với OutsourcingOrder
+// Mirrors OutsourcingOrderRes (GET /outsourcing-orders/:id) — riêng biệt với OutsourcingOrder
 // ở trên (xem comment tại đó). BE hiện chưa join warehouse/items cho endpoint chi tiết (trang chi
 // tiết đọc items qua route riêng, `GET /outsourcing-orders/:id/items`). `posterBy`/`postedAt` chỉ có
 // từ khi xác nhận xuất (SENT); `rejectionReason` chỉ có khi đang REJECTED.
@@ -158,7 +158,7 @@ export type OutsourcingOrderDetail = {
 
 // One row per công đoạn OUTSOURCE as-used of a Job — the create-wizard picker's source, also
 // reused by ProductionJobOperationsTab.tsx to know how much a Job's own operation has already
-// been sent. Mirrors `GET /outsourcing-orders/outsourceable-operations` (OutsourceableOperationResDto)
+// been sent. Mirrors `GET /outsourcing-orders/outsourceable-operations` (OutsourceableOperationRes)
 // 1:1, wire-nested — no client-side flattening needed (get-outsourceable-operations.api.ts just
 // returns response.data). `job`/`bomItem`/`operation` are inlined (each used exactly once, no
 // other domain reuses these exact ref shapes — same idiom as `job: {id, code} | null` in

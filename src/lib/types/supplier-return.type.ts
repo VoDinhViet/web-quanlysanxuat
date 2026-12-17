@@ -23,7 +23,7 @@ export const inventoryDocumentStatusLabels: Record<
   [InventoryDocumentStatus.CANCELLED]: 'Đã huỷ',
 };
 
-/** Mirrors the backend's PageSupplierReturnResDto (GET /api/supplier-returns) — only the fields
+/** Mirrors the backend's PageSupplierReturnRes (GET /api/supplier-returns) — only the fields
  *  this list screen reads. Drops `creatorBy`/`updatedAt`, which the response carries but the
  *  mockup doesn't show. `purchaseOrder`/`inventoryReceipt` are null whenever the return
  *  isn't linked to a PO/phiếu nhập — the table renders that as a flagged placeholder, not a plain
@@ -50,7 +50,7 @@ export type SupplierReturn = {
   createdAt: string;
 };
 
-/** Mirrors the backend's `SupplierReturnResDto` (`GET /api/supplier-returns/:id`) field-for-field
+/** Mirrors the backend's `SupplierReturnRes` (`GET /api/supplier-returns/:id`) field-for-field
  *  — the detail page's read. Superset of `SupplierReturn` above (adds `note`/`posterBy`/
  *  `postedAt`/`returnReason`/`postNote`/`files`), same "list row is a subset of detail" split as
  *  `PurchaseOrder`/`PurchaseOrderDetail`. `posterBy`/`postedAt`/`postNote`/`files` are only set

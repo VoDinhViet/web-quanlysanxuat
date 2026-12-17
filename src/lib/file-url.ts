@@ -7,7 +7,7 @@ export type ImageFile = {
 };
 
 /**
- * The backend mints `FileResDto.url` host-relative (e.g. `/2026/07/20/<uuid>.png`, served
+ * The backend mints `FileRes.url` host-relative (e.g. `/2026/07/20/<uuid>.png`, served
  * statically by `ServeStaticModule`), but the app and the API are different origins in
  * development (:3000 vs VITE_API_URL). A bare `src` would resolve against the app origin and
  * 404, so every `<img src>` / `<a href>` pointing at an uploaded file goes through here.

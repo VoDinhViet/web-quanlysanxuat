@@ -45,7 +45,7 @@ export const purchaseRequestArchiveStateLabels: Record<
   [PurchaseRequestArchiveState.ARCHIVED]: 'Đã lưu trữ',
 };
 
-/** Mirrors the backend's PurchaseRequestBlockingDocumentResDto: a quotation or purchase order
+/** Mirrors the backend's PurchaseRequestBlockingDocumentRes: a quotation or purchase order
  *  that still holds a line of an approved request, so it cannot be archived yet. */
 export type PurchaseRequestBlockingDocument = {
   type: 'QUOTATION' | 'PURCHASE_ORDER';
@@ -53,7 +53,7 @@ export type PurchaseRequestBlockingDocument = {
   code: string;
 };
 
-/** Mirrors the backend's UserRefResDto — nested 4x in PurchaseRequestResDto/PagePurchaseRequestResDto
+/** Mirrors the backend's UserRefRes — nested 4x in PurchaseRequestRes/PagePurchaseRequestRes
  *  (`requesterBy`/`senderBy`/`approverBy`/`rejecterBy`), one per audit-trail step. */
 export type PurchaseRequestUserRef = {
   id: string;
@@ -61,7 +61,7 @@ export type PurchaseRequestUserRef = {
   fullName: string;
 };
 
-/** Mirrors the backend's ProductionOrderRefResDto — `code` is only set once the LSX is APPROVED,
+/** Mirrors the backend's ProductionOrderRefRes — `code` is only set once the LSX is APPROVED,
  *  hence nullable. `buyerPoNo` is flattened from `order.buyerPoNo` on the backend. */
 export type PurchaseRequestProductionOrderRef = {
   id: string;
@@ -69,7 +69,7 @@ export type PurchaseRequestProductionOrderRef = {
   buyerPoNo: string | null;
 };
 
-/** Mirrors the backend's PagePurchaseRequestResDto — one row of `GET /purchase-requests`, the "Đề
+/** Mirrors the backend's PagePurchaseRequestRes — one row of `GET /purchase-requests`, the "Đề
  *  xuất mua hàng" list screen. Carries the full approval audit trail
  *  (`senderBy`/`sentAt`/`approverBy`/`approvedAt`/`rejecterBy`/`rejectedAt`/`rejectionReason`) even
  *  though the list table doesn't render it yet — kept for type accuracy with the wire shape. */
@@ -96,7 +96,7 @@ export type PurchaseRequest = {
   productionOrder: PurchaseRequestProductionOrderRef | null;
 };
 
-/** Mirrors the backend's ProductionJobRefResDto — the specific Job (within a LSX) a shortage
+/** Mirrors the backend's ProductionJobRefRes — the specific Job (within a LSX) a shortage
  *  request was auto-generated for, if any (see `ProductionJobsService.startJob` in
  *  `docs/domains/purchase-requests.md`). */
 export type PurchaseRequestProductionJobRef = {
@@ -104,7 +104,7 @@ export type PurchaseRequestProductionJobRef = {
   code: string;
 };
 
-/** Mirrors the backend's OrderItemRefResDto nested in a purchase request line —
+/** Mirrors the backend's OrderItemRefRes nested in a purchase request line —
  *  `purchase_request_items` always points at an SUPPLY in practice, but the column itself references
  *  the shared `items` table. The DTO also carries `image` — omitted here since this feature never
  *  renders an item's image (same narrowing idiom as `item.type.ts`'s SUPPLY-only field omission). */
@@ -116,7 +116,7 @@ export type PurchaseRequestItemRef = {
   image: FileResource | null;
 };
 
-/** Mirrors the backend's PurchaseRequestItemResDto — one line of a request (`purchase_request_items`).
+/** Mirrors the backend's PurchaseRequestItemRes — one line of a request (`purchase_request_items`).
  *  `quantity` is the shortage amount frozen at start-job time; `onHand`/`bomDemand`/`available`/
  *  `fromStock` are all read live at request time (NOT at PR-creation time) — don't derive "still
  *  short" as `onHand − quantity` (different clocks). `bomDemand` is the whole linked Job's demand
@@ -140,7 +140,7 @@ export type PurchaseRequestItem = {
   requiresPurchase?: boolean;
 };
 
-/** Mirrors the backend's PurchaseRequestResDto (`GET /purchase-requests/:purchaseRequestId`). The
+/** Mirrors the backend's PurchaseRequestRes (`GET /purchase-requests/:purchaseRequestId`). The
  *  DTO also carries `receipts` (inventory receipts already linked to this request) — omitted here,
  *  no screen reads it yet (same narrowing idiom as `PurchaseRequestItemRef.image` above).
  *  `senderBy`/`approverBy`/`rejecterBy` (+ their `*At` timestamps) are the approval audit trail —

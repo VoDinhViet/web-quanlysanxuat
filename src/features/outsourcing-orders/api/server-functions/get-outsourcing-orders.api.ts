@@ -22,7 +22,7 @@ function resolveGetOutsourcingOrdersErrorMessage(error: unknown): string {
   }
 }
 
-// PageOutsourcingOrderResDto (GET /outsourcing-orders, danh sách) khớp thẳng OutsourcingOrder.
+// PageOutsourcingOrderRes (GET /outsourcing-orders, danh sách) khớp thẳng OutsourcingOrder.
 // `status` gửi thẳng BE (POSTED/CANCELLED).
 export const getOutsourcingOrders = createServerFn({ method: 'GET' })
   .validator(outsourcingOrdersSearchSchema)

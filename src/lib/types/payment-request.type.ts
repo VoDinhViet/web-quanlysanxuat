@@ -23,7 +23,7 @@ export const paymentRequestStatusLabels: Record<PaymentRequestStatus, string> =
     [PaymentRequestStatus.CANCELLED]: 'Đã hủy',
   };
 
-/** Mirrors the backend's `PaymentRequestSupplierRefResDto` (`PickType(SupplierResDto, [...])`) —
+/** Mirrors the backend's `PaymentRequestSupplierRefRes` (`PickType(SupplierRes, [...])`) —
  *  `address`/`phoneNumber` are non-null there, only `email` is nullable. */
 export type PaymentRequestSupplierRef = {
   id: string;
@@ -34,7 +34,7 @@ export type PaymentRequestSupplierRef = {
   email: string | null;
 };
 
-/** Mirrors the backend's `PaymentRequestPurchaseOrderRefResDto` — `paymentTerm`/`expectedDate`/
+/** Mirrors the backend's `PaymentRequestPurchaseOrderRefRes` — `paymentTerm`/`expectedDate`/
  *  `assignedUser` let the detail header explain *why* `dueDate` falls where it does, and who's
  *  handling the PO, without a second query to `purchase-orders`. */
 export type PaymentRequestPoRef = {
@@ -46,7 +46,7 @@ export type PaymentRequestPoRef = {
   assignedUser: PaymentRequestUserRef | null;
 };
 
-/** Mirrors the backend's `UserRefResDto`, nested on `createdBy`/`paidBy`/`cancelledBy` — same
+/** Mirrors the backend's `UserRefRes`, nested on `createdBy`/`paidBy`/`cancelledBy` — same
  *  shape as `PurchaseOrderUserRef` (`purchase-order.type.ts`), declared locally per the
  *  "features don't import each other's domain types" convention already applied there. */
 export type PaymentRequestUserRef = {
@@ -55,7 +55,7 @@ export type PaymentRequestUserRef = {
   fullName: string;
 };
 
-/** Wire-accurate mirror of `PagePaymentRequestResDto` — the list page's row. */
+/** Wire-accurate mirror of `PagePaymentRequestRes` — the list page's row. */
 export type PaymentRequest = {
   id: string;
   code: string;
@@ -80,7 +80,7 @@ export type PaymentRequest = {
 };
 
 /** One supply line inside a payment request — read back from the source PO's items, not
- *  stored on `payment_requests` itself. Mirrors `PaymentRequestItemResDto`. */
+ *  stored on `payment_requests` itself. Mirrors `PaymentRequestItemRes`. */
 export type PaymentRequestItem = {
   id: string;
   supplyCode: string;
@@ -98,7 +98,7 @@ export type PaymentRequestItem = {
   amountWithVat: number;
 };
 
-/** Wire-accurate mirror of `PaymentRequestResDto` (`GET /payment-requests/:id`) — no
+/** Wire-accurate mirror of `PaymentRequestRes` (`GET /payment-requests/:id`) — no
  *  `statusHistory` array on the wire; the sidebar timeline is built client-side from
  *  `createdBy/createdAt`, `paidBy/paidAt`, `cancelledBy/cancelledAt`, see
  *  `payment-request-timeline.ts`. */
@@ -167,7 +167,7 @@ export const paymentRequestLogActionLabels: Record<
   [PaymentRequestLogAction.REJECTED]: 'Từ chối thanh toán',
 };
 
-/** Mirrors the backend's `PaymentRequestLogResDto` — one row of
+/** Mirrors the backend's `PaymentRequestLogRes` — one row of
  *  `GET /payment-requests/:id/logs`. `content` is already a ready-to-display Vietnamese sentence
  *  generated server-side at write time — not raw data to build a sentence from client-side.
  *  `performerBy` NULL means the automatic `CREATED` milestone, not a deleted user. */

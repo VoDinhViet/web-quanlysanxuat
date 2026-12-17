@@ -94,7 +94,7 @@ export type PurchaseOrderSourceRef = {
   code: string;
 };
 
-/** Mirrors the backend's `UserRefResDto`, nested on `ordererBy`/`cancellerBy`/`creatorBy` — not
+/** Mirrors the backend's `UserRefRes`, nested on `ordererBy`/`cancellerBy`/`creatorBy` — not
  *  just "creator" (renamed from `PurchaseOrderCreatorRef`, which only fit the mock's single
  *  `creator` field). */
 export type PurchaseOrderUserRef = {
@@ -103,8 +103,8 @@ export type PurchaseOrderUserRef = {
   fullName: string;
 };
 
-/** Wire-accurate mirror of `PagePurchaseOrderResDto`
- *  (`be-quanlysanxuat/src/api/purchase-orders/dto/page-purchase-order.res.dto.ts`) — the PO list
+/** Wire-accurate mirror of `PagePurchaseOrderRes`
+ *  (`be-quanlysanxuat/src/api/purchase-orders/schemas/page-purchase-order.res.schema.ts`) — the PO list
  *  page's row, and also what the RFQ detail page's "Đơn đặt hàng NCC đã sinh" card reads off
  *  `GET /purchase-orders?quotationId=...` (same DTO, narrower query). `progress` is computed by
  *  the backend, not re-derived client-side (see `PurchaseOrderProgress` above). The list DTO
@@ -139,7 +139,7 @@ export type PurchaseOrder = {
   updatedAt: string;
 };
 
-/** Mirrors the backend's `PurchaseOrderItemResDto`, nested on `PurchaseOrderDetail.items` below —
+/** Mirrors the backend's `PurchaseOrderItemRes`, nested on `PurchaseOrderDetail.items` below —
  *  one PO line, sourced from exactly one đề xuất mua hàng (PR) line. `note` is currently always
  *  `null`: no route (including PO auto-generation from an approved RFQ) ever writes it — only
  *  `quantityAdjustmentReason` is editable, via `updatePurchaseOrderItem`. */
@@ -179,9 +179,9 @@ export type PurchaseOrderItemDetail = {
   };
 };
 
-/** Mirrors the backend's `PurchaseOrderResDto` (`GET /purchase-orders/:id`) field-for-field — the
+/** Mirrors the backend's `PurchaseOrderRes` (`GET /purchase-orders/:id`) field-for-field — the
  *  PO detail page's read. This is now a dedicated detail DTO, distinct from the list's
- *  `PagePurchaseOrderResDto` (which carries `itemCount`/`totalAmount` aggregates instead of full
+ *  `PagePurchaseOrderRes` (which carries `itemCount`/`totalAmount` aggregates instead of full
  *  `items`/`note`/`cancellationReason`) — mirror `purchase-quotations`'s list/detail split, not
  *  the single-DTO shape this used to reuse. `quotation` is the single RFQ this PO was generated
  *  from — `null` only if the RFQ link was cleared (`onDelete: set null`); a PO's items still

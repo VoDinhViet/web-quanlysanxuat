@@ -42,7 +42,7 @@ export const productionJobStatusLabels: Record<ProductionJobStatus, string> = {
   [ProductionJobStatus.COMPLETED]: 'Hoàn thành',
 };
 
-/** Mirrors the backend's ProductionJobStatsResDto (GET /api/production-jobs/stats): Job counts per
+/** Mirrors the backend's ProductionJobStatsRes (GET /api/production-jobs/stats): Job counts per
  *  status under the list's filters, status itself excluded. */
 export type ProductionJobStats = {
   total: number;
@@ -53,7 +53,7 @@ export type ProductionJobStats = {
   completed: number;
 };
 
-/** Mirrors the backend's ProductionJobResDto — one row of `GET /production-jobs`, the "Quản lý
+/** Mirrors the backend's ProductionJobRes — one row of `GET /production-jobs`, the "Quản lý
  *  sản xuất" screen. Split off from the detail shape 2026-07-31: the list only carries the columns
  *  the table needs, not the full Job (no `product` object, `startedAt` — those are
  *  `GET /production-jobs/:jobId`-only). `warning`/`producedQty` removed 2026-08-01 along with
@@ -75,9 +75,9 @@ export type ProductionJob = {
   ncrAction: NcrProductionAction | null;
 };
 
-/** Mirrors the backend's ProductionJobDetailResDto (`GET /production-jobs/:jobId`) — joins in
- *  the parent order, its partner and the FG item (`OrderBaseResDto`/`BusinessPartnerBaseResDto`/
- *  `ItemRefResDto` server-side). `productionOrderId` has no matching LSX code on this endpoint —
+/** Mirrors the backend's ProductionJobDetailRes (`GET /production-jobs/:jobId`) — joins in
+ *  the parent order, its partner and the FG item (`OrderBaseRes`/`BusinessPartnerBaseRes`/
+ *  `ItemRefRes` server-side). `productionOrderId` has no matching LSX code on this endpoint —
  *  the detail screen links to the LSX by id instead of rendering its code. */
 export type ProductionJobDetail = {
   id: string;
@@ -124,7 +124,7 @@ export type ProductionExecutionJobDetail = ProductionJobDetail & {
   image: FileResource | null;
 };
 
-/** Mirrors the backend's ProductionJobBomOperationResDto, nested in ProductionJobBomItem below —
+/** Mirrors the backend's ProductionJobBomOperationRes, nested in ProductionJobBomItem below —
  *  the as-used routing snapshot copied from `routing_steps` onto a single BOM node at Job `start`
  *  time (`production_job_operations`) — not LSX approval; a `PENDING` Job has no rows here yet
  *  (`docs/decisions/job-snapshot-at-start.md` backend). `code`/`name`/`type`/`sortOrder`/`note`/
@@ -169,7 +169,7 @@ export type ProductionJobOperation = {
   createdAt: string;
 };
 
-/** Mirrors the backend's `UserRefResDto`, nested on `manualClosedBy`. */
+/** Mirrors the backend's `UserRefRes`, nested on `manualClosedBy`. */
 export type ProductionJobOperationUserRef = {
   id: string;
   code: string;
@@ -183,7 +183,7 @@ export type ProductionJobOperationUserRef = {
  *  backend, mục "Đừng hoàn lại": Job snapshot giữ node `FG` riêng, không gộp vào `ROOT`). */
 export type ProductionJobBomItemType = 'FG' | 'COMPONENT' | 'SUPPLY';
 
-/** Mirrors the backend's ProductionJobBomItemResDto (`GET /production-jobs/:jobId/operations`,
+/** Mirrors the backend's ProductionJobBomItemRes (`GET /production-jobs/:jobId/operations`,
  *  a plain array, not paginated) — "Công đoạn sản xuất" tab: every BOM node (part) that has at
  *  least one as-used operation, each carrying its own `operations[]` (server-grouped — no more
  *  client-side grouping needed). Despite the name, this is NOT the full BOM tree: it's scoped to
@@ -207,7 +207,7 @@ export type JobOperationReportRow = {
   operation: ProductionJobOperation;
 };
 
-/** Mirrors the backend's ProductionJobItemResDto, nested in ProductionJobIssue below — a snapshot
+/** Mirrors the backend's ProductionJobItemRes, nested in ProductionJobIssue below — a snapshot
  *  text ref off the shared dimension table `production_job_items` (no `id`; identity is the
  *  content triple `(itemId, code, name)`, see docs/domains/production.md). */
 export type ProductionJobIssueItemRef = {
@@ -215,14 +215,14 @@ export type ProductionJobIssueItemRef = {
   name: string;
 };
 
-/** Mirrors the backend's ProductionJobUnitResDto, nested in ProductionJobIssue below — same
+/** Mirrors the backend's ProductionJobUnitRes, nested in ProductionJobIssue below — same
  *  snapshot-dimension idiom as ProductionJobIssueItemRef above, off `production_job_units`. */
 export type ProductionJobIssueUnitRef = {
   code: string;
   name: string;
 };
 
-/** Mirrors the backend's ProductionJobIssueResDto (`GET /production-jobs/:jobId/bom`, paginated,
+/** Mirrors the backend's ProductionJobIssueRes (`GET /production-jobs/:jobId/bom`, paginated,
  *  `q` filters `item.code`/`item.name`) — "BOM vật tư" tab: the Job's supply demand, read off
  *  `production_job_issues` joined to the two shared dimension tables. Despite the route's name
  *  (`.../bom`), this is NOT the BOM tree — the tree has no read route at all (see
@@ -245,14 +245,14 @@ export type ProductionJobIssue = {
   remainingQuantity: number;
 };
 
-/** Mirrors the backend's UserRefResDto nested in ProductionJobNoteResDto. */
+/** Mirrors the backend's UserRefRes nested in ProductionJobNoteRes. */
 export type ProductionJobNoteCreator = {
   id: string;
   code: string;
   fullName: string;
 };
 
-/** Mirrors the backend's ProductionJobNoteResDto (`GET /production-jobs/:jobId/notes`,
+/** Mirrors the backend's ProductionJobNoteRes (`GET /production-jobs/:jobId/notes`,
  *  paginated, sorted asc(createdAt) — a free-form conversation feed, not an audit log). */
 export type ProductionJobNote = {
   id: string;
@@ -287,14 +287,14 @@ export const productionJobLogActionLabels: Record<
   [ProductionJobLogAction.ITEMS_EDITED]: 'Sửa vật tư',
 };
 
-/** Mirrors the backend's UserRefResDto nested in ProductionJobLogResDto. */
+/** Mirrors the backend's UserRefRes nested in ProductionJobLogRes. */
 export type ProductionJobLogPerformerRef = {
   id: string;
   code: string;
   fullName: string;
 };
 
-/** Mirrors the backend's ProductionJobLogResDto (`GET /production-jobs/:jobId/logs`, paginated,
+/** Mirrors the backend's ProductionJobLogRes (`GET /production-jobs/:jobId/logs`, paginated,
  *  sorted desc(createdAt) — audit log thật, khác `ProductionJobNote` (hội thoại tự do, asc)).
  *  `content` là câu tiếng Việt dựng sẵn ở backend lúc ghi — không tự suy diễn/dựng câu ở đây.
  *  `performerBy` NULL nghĩa là mốc tự động (không có actor), không phải user bị xoá. */

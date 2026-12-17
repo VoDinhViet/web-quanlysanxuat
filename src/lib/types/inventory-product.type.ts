@@ -1,7 +1,7 @@
 import type { FileResource } from '@/lib/types/file.type';
 import type { UnitRef } from '@/lib/types/unit.type';
 
-/** Mirrors the backend's InventoryProductResDto (GET /api/inventory-products) — field names match
+/** Mirrors the backend's InventoryProductRes (GET /api/inventory-products) — field names match
  *  the backend 1:1 (not translated to friendlier FE names). No `type`/`supplier`/`minStock`
  *  (SUPPLY-only concepts, backend never sends them here) and no `status` — the backend deliberately
  *  doesn't classify tồn kho status on this response; nothing in this feature reads it today (FG's

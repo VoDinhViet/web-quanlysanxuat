@@ -82,7 +82,7 @@ export const oqcDispositionDescriptions: Record<OqcDisposition, string> = {
     'Sàng lọc lô: phần OK nhập kho, phần NG tự sinh NCR nội bộ để xử lý.',
 };
 
-/** Mirrors the backend's PageOqcResDto (GET /api/oqc) — only the fields this list screen reads.
+/** Mirrors the backend's PageOqcRes (GET /api/oqc) — only the fields this list screen reads.
  *  `productionJob` is guaranteed present — the backend FK it's read through
  *  (`productionJobOperationId`) can't be orphaned: once a Job's LSX is `APPROVED`, nothing can
  *  delete its Job/operation/BOM-item rows anymore. `operation`/`bomItem` are read-only snapshots
@@ -115,7 +115,7 @@ export type Oqc = {
   image?: FileResource | null;
 };
 
-/** Mirrors the backend's OqcResDto (GET /api/oqc/:oqcId) — adds the confirm fields over `Oqc`,
+/** Mirrors the backend's OqcRes (GET /api/oqc/:oqcId) — adds the confirm fields over `Oqc`,
  *  all null until `POST /oqc/:oqcId/confirm` runs. The server-derived PASS/FAIL is deliberately
  *  not modeled here — `result` is chosen by QC, not server-computed.
  *  `disposition`/`dispositionNote` (the latter only) only ever set when `result = FAIL` (DB check
@@ -127,9 +127,9 @@ export type Oqc = {
  *  `disposition`/`dispositionNote`.
  *  `item`/`creatorBy`/`createdAt` only exist on this detail response — the list response (`Oqc`
  *  above) doesn't send them, no list column reads them. `unit` is a sibling of `item`, NOT
- *  nested inside it — OQC's `item` is `ItemRefResDto` (no `unit`), unlike IQC's `ItemUnitRefResDto`
+ *  nested inside it — OQC's `item` is `ItemRefRes` (no `unit`), unlike IQC's `ItemUnitRefRes`
  *  (`unit` nested). Don't copy IQC's `item.unit` shape here again. `ncrAction` is list-only:
- *  OqcResDto doesn't send it. */
+ *  OqcRes doesn't send it. */
 export type OqcDetail = Omit<Oqc, 'ncrAction'> & {
   item: { id: string; code: string; name: string };
   creatorBy: UserRef | null;

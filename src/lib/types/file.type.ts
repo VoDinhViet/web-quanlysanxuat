@@ -52,7 +52,7 @@ export enum FileKind {
 }
 
 /**
- * Mirrors the backend's FileResDto — returned by POST /api/files and embedded in
+ * Mirrors the backend's FileRes — returned by POST /api/files and embedded in
  * every entity response (`product.image`, `user.avatar`, `supply.image`).
  *
  * `url` is a public, permanent, host-relative static link — render it through

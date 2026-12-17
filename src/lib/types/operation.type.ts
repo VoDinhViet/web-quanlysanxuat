@@ -23,7 +23,7 @@ export const operationStatusLabels: Record<OperationStatus, string> = {
 };
 
 /**
- * Mirrors backend's OperationRefResDto: the picker row (GET /operations/options) and the
+ * Mirrors backend's OperationRefRes: the picker row (GET /operations/options) and the
  * `operation` nested in a routing/BOM step. The catalog `type` here is not the step's own `type`
  * (see `ProductOperation`).
  */
@@ -34,7 +34,7 @@ export type OperationRef = {
   type: OperationType;
 };
 
-/** Mirrors backend's OperationResDto (GET/POST/PATCH /operations) — the full catalogue record for
+/** Mirrors backend's OperationRes (GET/POST/PATCH /operations) — the full catalogue record for
  * the management screen; `OperationRef` above stays the narrow ref other features embed. */
 export type Operation = OperationRef & {
   note: string | null;
@@ -45,7 +45,7 @@ export type Operation = OperationRef & {
 };
 
 /**
- * Mirrors backend's RoutingOperationResDto / BomOperationResDto — one step of a product or BOM item
+ * Mirrors backend's RoutingOperationRes / BomOperationRes — one step of a product or BOM item
  * routing. `type` is chosen per attachment (the same catalog operation can be Inhouse on one
  * routing and Outsource on another) — it's a top-level sibling of `operation`, not nested under it.
  */

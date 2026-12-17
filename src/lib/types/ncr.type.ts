@@ -102,7 +102,7 @@ export type NcrDepartmentRef = {
   name: string;
 };
 
-/** Mirrors the backend's NcrResDto (GET /api/ncrs). `order` is the SO the NCR hangs on — the
+/** Mirrors the backend's NcrRes (GET /api/ncrs). `order` is the SO the NCR hangs on — the
  *  original order for an NCR-NB from OQC, picked by the user for a manual NCR-KH; only an NCR
  *  with an `order` can create a LSX phụ. `rework + remake ≤ ng`; the rest is "chỉ ghi nhận". */
 export type Ncr = {
@@ -186,7 +186,7 @@ export type NcrOqcRef = {
   quantity: number;
 };
 
-/** Mirrors the backend's NcrDetailResDto (GET /api/ncrs/:ncrId). */
+/** Mirrors the backend's NcrDetailRes (GET /api/ncrs/:ncrId). */
 export type NcrDetail = Ncr & {
   /** Detail only: the product carries its image (the list's `item` does not). */
   item: ItemRef & { image: FileResource | null };
@@ -205,13 +205,13 @@ export type NcrDetail = Ncr & {
   reinspections: NcrOqcRef[];
 };
 
-/** Mirrors the backend's NcrSummaryResDto (GET /api/ncrs/summary). */
+/** Mirrors the backend's NcrSummaryRes (GET /api/ncrs/summary). */
 export type NcrSummary = {
   count: number;
   totalNgQty: number;
 };
 
-/** Mirrors the backend's NcrOperationResDto (GET /api/ncrs/:ncrId/operations) — the routing
+/** Mirrors the backend's NcrOperationRes (GET /api/ncrs/:ncrId/operations) — the routing
  *  operations a REWORK LSX can be restricted to. */
 export type NcrOperation = {
   operationId: string;

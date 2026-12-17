@@ -3,7 +3,7 @@ import type { FileResource } from '@/lib/types/file.type';
 import type { PositionRef } from '@/lib/types/position.type';
 import type { RoleRef } from '@/lib/types/role.type';
 
-/** Mirrors the backend's UserRefResDto (GET /users/options). */
+/** Mirrors the backend's UserRefRes (GET /users/options). */
 export type UserRef = {
   id: string;
   code: string;
@@ -25,7 +25,7 @@ export const employeeStatusLabels: Record<EmployeeStatus, string> = {
   RESIGNED: 'Đã nghỉ việc',
 };
 
-/** Mirrors the credential summary nested in the backend's UserResDto. */
+/** Mirrors the credential summary nested in the backend's UserRes. */
 export type UserCredential = {
   id: string;
   username: string;
@@ -35,7 +35,7 @@ export type UserCredential = {
   role: RoleRef | null;
 };
 
-/** Mirrors the backend's UserResDto (GET /users/:userId) — the detail shape. Note there is no
+/** Mirrors the backend's UserRes (GET /users/:userId) — the detail shape. Note there is no
  *  `email` here: login email lives on `credential.email`, `users` carries no email column. */
 export type User = {
   id: string;
@@ -57,7 +57,7 @@ export type User = {
   updatedAt: string;
 };
 
-/** Mirrors the backend's PageUserResDto (GET /users) — the list shape, distinct from `User`:
+/** Mirrors the backend's PageUserRes (GET /users) — the list shape, distinct from `User`:
  *  flat `email`/`role` (read off the joined credential row) instead of a nested `credential`. */
 export type UserListItem = {
   id: string;

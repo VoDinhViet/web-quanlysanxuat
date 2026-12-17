@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { FileKind, UploadType } from '@/lib/types/file.type';
 
 /**
- * Form-state shape for one uploaded file — mirrors the backend's FileResDto in
+ * Form-state shape for one uploaded file — mirrors the backend's FileRes in
  * full (see `FileResource`, file.type.ts). `id` is the only part that reaches
  * the backend (as `imageFileId` / `avatarFileId` / `fileIds`); the
  * rest renders the preview and file list.

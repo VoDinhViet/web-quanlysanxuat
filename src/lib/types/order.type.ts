@@ -134,7 +134,7 @@ export const orderItemStatusLabels: Record<OrderItemStatus, string> = {
   [OrderItemStatus.CANCELLED]: 'Đã hủy',
 };
 
-// Mirrors the backend's BusinessPartnerBaseResDto (a subset — orders only ever nest this much of a
+// Mirrors the backend's BusinessPartnerBaseRes (a subset — orders only ever nest this much of a
 // partner). taxCode/phoneNumber/email/address are what the order detail page now reads for
 // "contact" info, since the order itself no longer snapshots a contact (see `Order` below).
 export type OrderBusinessPartnerRef = {
@@ -147,7 +147,7 @@ export type OrderBusinessPartnerRef = {
   address: string | null;
 };
 
-/** Mirrors the backend's UserRefResDto — shared by every order-level user relation
+/** Mirrors the backend's UserRefRes — shared by every order-level user relation
  *  (assignedUser, creatorBy, approverBy, rejecterBy). */
 export type OrderUserRef = {
   id: string;
@@ -157,7 +157,7 @@ export type OrderUserRef = {
 
 /** Lightweight order reference nested inside another module's response DTO (e.g.
  *  `ProductionOrderDetail.order`, `ProductionJobDetail.order`) — a subset of the backend's
- *  `OrderBaseResDto`. */
+ *  `OrderBaseRes`. */
 export type OrderRef = {
   id: string;
   code: string;
@@ -168,7 +168,7 @@ export type OrderRef = {
   note: string | null;
 };
 
-// Mirrors the backend's OrderResDto. There is no per-order delivered/remaining
+// Mirrors the backend's OrderRes. There is no per-order delivered/remaining
 // amount on the wire yet (only the dashboard stats have a "Đã giao" proxy) —
 // don't add those fields back until the backend actually computes them.
 // No `contactName`/`contactPhone` snapshot anymore — the backend dropped it, contact info
@@ -195,10 +195,10 @@ export type Order = {
   updatedAt: string;
 };
 
-/** Mirrors the backend's OrderItemRefResDto — a different, older nested-item shape than the
+/** Mirrors the backend's OrderItemRefRes — a different, older nested-item shape than the
  *  order-item endpoint below uses now. Kept only because `ProductionOrderDetailItem`
  *  (production-order.type.ts) still nests `unit`/`image` inside `item` for its own resource
- *  (ProductionOrderItemResDto) — not used by `OrderItem` itself anymore, see its own doc comment.
+ *  (ProductionOrderItemRes) — not used by `OrderItem` itself anymore, see its own doc comment.
  */
 export type OrderItemRef = {
   id: string;
@@ -210,7 +210,7 @@ export type OrderItemRef = {
   files?: ItemFile[];
 };
 
-/** Mirrors the backend's OrderItemResDto — one line of an order's item list (GET
+/** Mirrors the backend's OrderItemRes — one line of an order's item list (GET
  *  /api/orders/:orderId/items, a separate endpoint from the order detail — see `OrderDetail`
  *  below). `unit`/`image` are top-level siblings of `item`, not nested inside it — `item` itself
  *  is just the lightweight {id, code, name} `ItemRef`. */
@@ -239,13 +239,13 @@ export type OrderItem = {
   image: FileResource | null;
 };
 
-/** Mirrors the backend's OrderFileResDto — a join row carrying the registry file it points at. */
+/** Mirrors the backend's OrderFileRes — a join row carrying the registry file it points at. */
 export type OrderFile = {
   id: string;
   file: FileResource;
 };
 
-// Mirrors the backend's OrderResDto in full — GET /api/orders/:id only. The list
+// Mirrors the backend's OrderRes in full — GET /api/orders/:id only. The list
 // endpoint (GET /api/orders, `Order` above) intentionally skips items/files
 // for query performance (see OrdersService.getOrders vs. getOrderDetail), so this
 // extends `Order` rather than folding everything onto one shared type. Items are their own
@@ -284,7 +284,7 @@ export type OrderDetail = Order & {
   completionReason: string | null;
 };
 
-// Mirrors the backend's OrderStatsResDto exactly (the 6 dashboard cards). Trend/ratio
+// Mirrors the backend's OrderStatsRes exactly (the 6 dashboard cards). Trend/ratio
 // math is fully backend-computed — the FE only formats and colors what it's given.
 export type OrderStats = {
   totalOrders: number;

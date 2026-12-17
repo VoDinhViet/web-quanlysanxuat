@@ -64,7 +64,7 @@ export type SupplierRef = {
   name: string;
 };
 
-/** Mirrors the backend's SupplierRepresentativeResDto — a supplier can have
+/** Mirrors the backend's SupplierRepresentativeRes — a supplier can have
  *  several representatives; at most one has `isPrimary: true`. */
 export type SupplierRepresentative = {
   id: string;
@@ -81,7 +81,7 @@ export function getPrimaryRepresentative(
   return representatives.find((rep) => rep.isPrimary) ?? representatives[0];
 }
 
-/** Mirrors the backend's SupplierPaymentResDto — always present, sub-fields nullable. */
+/** Mirrors the backend's SupplierPaymentRes — always present, sub-fields nullable. */
 export type SupplierPayment = {
   bankName: string | null;
   bankAccountNumber: string | null;
@@ -93,14 +93,14 @@ export type SupplierPayment = {
   creditLimitStartDate: string | null;
 };
 
-/** Mirrors the backend's SupplierFileResDto — a join row carrying the
+/** Mirrors the backend's SupplierFileRes — a join row carrying the
  *  registry file it points at. */
 export type SupplierFile = {
   id: string;
   file: FileResource;
 };
 
-/** Mirrors the backend's SupplierResDto (GET /api/suppliers, GET /api/suppliers/:id). */
+/** Mirrors the backend's SupplierRes (GET /api/suppliers, GET /api/suppliers/:id). */
 export type Supplier = {
   id: string;
   code: string;

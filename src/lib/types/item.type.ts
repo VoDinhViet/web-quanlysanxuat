@@ -26,7 +26,7 @@ export const itemTypeLabels: Record<ItemType, string> = {
   [ItemType.FG]: 'Thành phẩm',
 };
 
-/** Mirrors the backend's ItemRefResDto — a lightweight {id, code, name} ref,
+/** Mirrors the backend's ItemRefRes — a lightweight {id, code, name} ref,
  *  used both for the `clonedFrom` relation and by other domains' BOM/order
  *  snapshots that reference an item. */
 export type ItemRef = {
@@ -37,14 +37,14 @@ export type ItemRef = {
   unit?: UnitRef;
 };
 
-/** Mirrors the backend's nested creator relation (UserRefResDto). */
+/** Mirrors the backend's nested creator relation (UserRefRes). */
 export type ItemCreator = {
   id: string;
   code: string;
   fullName: string;
 };
 
-/** Mirrors the backend's ItemFileResDto — one row of the item's attached-documents
+/** Mirrors the backend's ItemFileRes — one row of the item's attached-documents
  *  list (item_files), distinct from the single `image` field. */
 export type ItemFile = {
   id: string;
@@ -52,7 +52,7 @@ export type ItemFile = {
 };
 
 /**
- * Mirrors the backend's ItemResDto/ItemDetailResDto (GET /api/items,
+ * Mirrors the backend's ItemRes/ItemDetailRes (GET /api/items,
  * GET /api/items/:id) narrowed to the fields this feature (FG only) reads.
  * The backend also returns a set of SUPPLY-only fields (supplier, minStock,
  * supplyGrade, technicalStandard, dimensions, specificWeight, colorSurface,
@@ -79,7 +79,7 @@ export type Item = {
   updatedAt: string;
 };
 
-// Mirrors the backend's ItemIssueResDto (GET /api/items/:itemId/issues,
+// Mirrors the backend's ItemIssueRes (GET /api/items/:itemId/issues,
 // paginated, `q` filters code/name) — "Thành phần vật tư" tab: every SUPPLY
 // this item's BOM tree consumes, one row per supply (grouped by
 // `itemId`, not per `bom_items` node — the same supply can appear under
