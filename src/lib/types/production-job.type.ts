@@ -157,8 +157,23 @@ export type ProductionJobOperation = {
   rejectedQuantity: number;
   completedDate: string | null;
   lastReportedAt: string | null;
+  /** Set when the operation was closed by hand while `completedQuantity` was still below plan. */
+  manualClosedAt: string | null;
+  manualClosedBy: ProductionJobOperationUserRef | null;
+  manualCloseReason: string | null;
+  /** Max NG the production order allows for this operation; null when the order sets none. */
+  allowedRejectedQuantity: number | null;
+  /** NG went past the allowance — a warning only, reports are never blocked. */
+  isRejectedOverAllowance: boolean;
   dueDate: string | null;
   createdAt: string;
+};
+
+/** Mirrors the backend's `UserRefResDto`, nested on `manualClosedBy`. */
+export type ProductionJobOperationUserRef = {
+  id: string;
+  code: string;
+  fullName: string;
 };
 
 /** `FG` = node Cấp 0 (lắp ráp/đóng gói thành phẩm, luôn đứng cuối bảng "Công đoạn sản xuất",

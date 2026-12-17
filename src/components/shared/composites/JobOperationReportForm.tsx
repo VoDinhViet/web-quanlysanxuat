@@ -16,6 +16,7 @@ import { createJobOperationReportSchema } from '@/lib/create-job-operation-repor
 import { decimalFormatter } from '@/lib/currency';
 import type { FileFieldValue } from '@/lib/file-field.schema';
 import type { JobOperationReportRow } from '@/lib/types/production-job.type';
+import { roundDecimal } from '@/lib/utils';
 
 type JobOperationReportFormProps = {
   row: JobOperationReportRow;
@@ -149,6 +150,19 @@ export function JobOperationReportForm({
               </form.AppField>
             </div>
 
+            <form.Subscribe
+              selector={(state) => ({
+                rejectedQuantityDelta: state.values.rejectedQuantityDelta,
+              })}
+            >
+              {({ rejectedQuantityDelta }) => (
+                <RejectedOverAllowanceNotice
+                  operation={operation}
+                  rejectedQuantityDelta={rejectedQuantityDelta}
+                />
+              )}
+            </form.Subscribe>
+
             <form.AppField name="note">
               {(field) => (
                 <field.TextareaField
@@ -187,5 +201,33 @@ export function JobOperationReportForm({
         )}
       </PermissionGate>
     </>
+  );
+}
+
+type RejectedOverAllowanceNoticeProps = {
+  operation: JobOperationReportRow['operation'];
+  rejectedQuantityDelta: number;
+};
+
+// Warning only: the report still saves when NG goes past the production order's allowance.
+function RejectedOverAllowanceNotice({
+  operation,
+  rejectedQuantityDelta,
+}: RejectedOverAllowanceNoticeProps) {
+  const { allowedRejectedQuantity } = operation;
+  if (allowedRejectedQuantity === null) return null;
+
+  const totalRejected = roundDecimal(
+    operation.rejectedQuantity + rejectedQuantityDelta,
+  );
+  if (totalRejected <= allowedRejectedQuantity) return null;
+
+  return (
+    <Alert className="border-warning/30 bg-warning/10 py-2.5">
+      <TriangleAlert className="text-warning" />
+      <AlertDescription className="text-xs text-warning/90">
+        {`Tổng NG ${decimalFormatter.format(totalRejected)} pcs vượt mức cho phép ${decimalFormatter.format(allowedRejectedQuantity)} pcs của lệnh sản xuất. Báo cáo vẫn được lưu.`}
+      </AlertDescription>
+    </Alert>
   );
 }

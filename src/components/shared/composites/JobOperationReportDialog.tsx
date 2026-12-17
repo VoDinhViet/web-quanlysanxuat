@@ -51,12 +51,16 @@ export function resolveJobOperationReportDisabledReason(
   jobStatus: ProductionJobStatus,
   operationType: OperationType,
   isAssemblyBlocked?: boolean,
+  isManuallyClosed?: boolean,
 ): string | null {
   if (jobStatus === ProductionJobStatus.PENDING) {
     return 'Job chưa bắt đầu sản xuất — bấm "Xác nhận" ở trang Quản lý sản xuất trước.';
   }
   if (jobStatus !== ProductionJobStatus.IN_PROGRESS) {
     return 'Job đã hoàn thành mọi công đoạn — không thể báo cáo thêm.';
+  }
+  if (isManuallyClosed) {
+    return 'Công đoạn đã đóng tay — mở lại công đoạn để nhập báo cáo.';
   }
   if (operationType === OperationType.OUTSOURCE) {
     return 'Công đoạn gia công ngoài tự cập nhật khi nhận hàng (OS-IN), không nhập tay.';

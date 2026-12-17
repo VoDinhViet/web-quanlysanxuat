@@ -2,6 +2,12 @@ import { ClipboardCheck, SendSquare } from '@solar-icons/react';
 import { ClipboardList } from 'lucide-react';
 import { formatJobOperationDueDate } from '@/components/shared/composites/JobOperationDueDateCell';
 import {
+  JobOperationManualCloseAction,
+  JobOperationManualCloseBadge,
+  JobOperationManualCloseNote,
+  JobOperationRejectedOverBadge,
+} from '@/components/shared/composites/JobOperationManualCloseControls';
+import {
   JobOperationReportDialog,
   resolveJobOperationReportDisabledReason,
 } from '@/components/shared/composites/JobOperationReportDialog';
@@ -56,7 +62,7 @@ export function ProductionExecutionPartsTable({
   );
 
   return (
-    <div className="overflow-x-auto rounded-md border border-border/50 bg-card">
+    <div className="@container overflow-x-auto rounded-md border border-border/50 bg-card">
       <Table aria-label="Danh sách chi tiết sản phẩm trong Job">
         <TableHeader className="[&>tr]:h-12 [&>tr]:bg-muted/40 [&>tr]:hover:bg-muted/40">
           <TableRow>
@@ -155,67 +161,92 @@ function PartTableRow({
       : undefined;
 
   return (
-    <TableRow className="h-16 bg-card hover:bg-muted/25">
-      <TableCell className="text-center text-muted-foreground tabular-nums">
-        {index + 1}
-      </TableCell>
-      <TableCell>
-        <div className="flex justify-center">
-          <ProductionExecutionImageCell image={bomItem.image} />
-        </div>
-      </TableCell>
-      <TableCell className="font-mono">{bomItem.code}</TableCell>
-      <TableCell className="font-medium text-foreground">
-        {bomItem.name}
-        {operation.isReady && (
-          <Badge variant="info" className="ml-2">
-            Sẵn sàng
-          </Badge>
-        )}
-      </TableCell>
-      <TableCell className="text-center tabular-nums">
-        {decimalFormatter.format(operation.plannedQuantity)}
-      </TableCell>
-      <TableCell className="text-center tabular-nums">
-        <span className="font-medium text-foreground">
-          {decimalFormatter.format(operation.completedQuantity)}
-        </span>
-        {outsourceable && (
-          <p className="text-xs text-muted-foreground">
-            Đã gửi {decimalFormatter.format(outsourceable.sentQuantity)}/
-            {decimalFormatter.format(operation.plannedQuantity)}
-          </p>
-        )}
-      </TableCell>
-      <TableCell
-        className={cn(
-          'text-center tabular-nums',
-          operation.rejectedQuantity > 0
-            ? 'font-medium text-destructive'
-            : 'text-muted-foreground',
-        )}
-      >
-        {decimalFormatter.format(operation.rejectedQuantity)}
-      </TableCell>
-      <TableCell className="text-center text-muted-foreground">
-        {formatJobOperationDueDate(operation.completedDate)}
-      </TableCell>
-      <TableCell className="text-center text-muted-foreground">
-        {formatJobOperationDueDate(operation.dueDate)}
-      </TableCell>
-      <TableCell className="text-center">
-        {operation.nextOperationName ?? '—'}
-      </TableCell>
-      <TableCell className="text-center">
-        <PartActionCell
-          productionJobId={productionJobId}
-          row={row}
-          jobStatus={jobStatus}
-          isAssemblyBlocked={isAssemblyBlocked}
-          outsourceable={outsourceable}
-        />
-      </TableCell>
-    </TableRow>
+    <>
+      <TableRow className="h-16 bg-card hover:bg-muted/25">
+        <TableCell className="text-center text-muted-foreground tabular-nums">
+          {index + 1}
+        </TableCell>
+        <TableCell>
+          <div className="flex justify-center">
+            <ProductionExecutionImageCell image={bomItem.image} />
+          </div>
+        </TableCell>
+        <TableCell className="font-mono">{bomItem.code}</TableCell>
+        <TableCell className="font-medium text-foreground">
+          {bomItem.name}
+          {operation.isReady && (
+            <Badge variant="info" className="ml-2">
+              Sẵn sàng
+            </Badge>
+          )}
+          {operation.manualClosedAt !== null && (
+            <span className="ml-2 inline-flex">
+              <JobOperationManualCloseBadge operation={operation} />
+            </span>
+          )}
+        </TableCell>
+        <TableCell className="text-center tabular-nums">
+          {decimalFormatter.format(operation.plannedQuantity)}
+        </TableCell>
+        <TableCell className="text-center tabular-nums">
+          <span className="font-medium text-foreground">
+            {decimalFormatter.format(operation.completedQuantity)}
+          </span>
+          {outsourceable && (
+            <p className="text-xs text-muted-foreground">
+              Đã gửi {decimalFormatter.format(outsourceable.sentQuantity)}/
+              {decimalFormatter.format(operation.plannedQuantity)}
+            </p>
+          )}
+        </TableCell>
+        <TableCell
+          className={cn(
+            'text-center tabular-nums',
+            operation.rejectedQuantity > 0
+              ? 'font-medium text-destructive'
+              : 'text-muted-foreground',
+          )}
+        >
+          {decimalFormatter.format(operation.rejectedQuantity)}
+          {operation.isRejectedOverAllowance && (
+            <p className="mt-1">
+              <JobOperationRejectedOverBadge operation={operation} />
+            </p>
+          )}
+        </TableCell>
+        <TableCell className="text-center text-muted-foreground">
+          {formatJobOperationDueDate(operation.completedDate)}
+        </TableCell>
+        <TableCell className="text-center text-muted-foreground">
+          {formatJobOperationDueDate(operation.dueDate)}
+        </TableCell>
+        <TableCell className="text-center">
+          {operation.nextOperationName ?? '—'}
+        </TableCell>
+        <TableCell className="text-center">
+          <PartActionCell
+            productionJobId={productionJobId}
+            row={row}
+            jobStatus={jobStatus}
+            isAssemblyBlocked={isAssemblyBlocked}
+            outsourceable={outsourceable}
+          />
+        </TableCell>
+      </TableRow>
+      {operation.manualClosedAt !== null ? (
+        <TableRow className="bg-warning-soft hover:bg-warning-soft">
+          <TableCell colSpan={columnCount} className="py-3">
+            {/* The table scrolls sideways: pin the note to the visible width so "Mở lại" stays in view. */}
+            <div className="sticky left-0 w-[calc(100cqw-1rem)]">
+              <JobOperationManualCloseNote
+                operation={operation}
+                jobStatus={jobStatus}
+              />
+            </div>
+          </TableCell>
+        </TableRow>
+      ) : null}
+    </>
   );
 }
 
@@ -236,22 +267,45 @@ function PartActionCell({
 }: PartActionCellProps) {
   const { operation } = row;
 
-  if (operation.type === OperationType.OUTSOURCE) {
-    return (
-      <OutsourceSendButton
-        productionJobId={productionJobId}
-        operationId={operation.operationId}
-        isFullySent={
-          outsourceable !== undefined && outsourceable.remainingQuantity <= 0
-        }
-      />
-    );
-  }
+  return (
+    <div className="flex items-center justify-center gap-2">
+      {operation.type === OperationType.OUTSOURCE ? (
+        <OutsourceSendButton
+          productionJobId={productionJobId}
+          operationId={operation.operationId}
+          isFullySent={
+            outsourceable !== undefined && outsourceable.remainingQuantity <= 0
+          }
+        />
+      ) : (
+        <PartReportButton
+          row={row}
+          jobStatus={jobStatus}
+          isAssemblyBlocked={isAssemblyBlocked}
+        />
+      )}
+      <JobOperationManualCloseAction row={row} jobStatus={jobStatus} />
+    </div>
+  );
+}
 
+type PartReportButtonProps = {
+  row: PartRow;
+  jobStatus: ProductionJobStatus;
+  isAssemblyBlocked: boolean;
+};
+
+function PartReportButton({
+  row,
+  jobStatus,
+  isAssemblyBlocked,
+}: PartReportButtonProps) {
+  const { operation } = row;
   const disabledReason = resolveJobOperationReportDisabledReason(
     jobStatus,
     operation.type,
     isAssemblyBlocked,
+    operation.manualClosedAt !== null,
   );
 
   return (

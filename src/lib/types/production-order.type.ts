@@ -81,6 +81,10 @@ export type ProductionOrderDetail = {
   items: ProductionOrderDetailItem[];
   // Bản scan/PDF của LSX đã ký tên đóng dấu
   signedFile?: FileResource | null;
+  // Mức NG cho phép áp từng công đoạn của mỗi JOB: theo % SL kế hoạch hoặc SL cố định, tối đa một
+  // trong hai có giá trị; cả hai null = chưa đặt. Vượt mức chỉ cảnh báo.
+  allowedNgPercent: number | null;
+  allowedNgQuantity: number | null;
 };
 
 /** Mirrors the backend's `production_order_logs.action` column. `COMPLETED` ghi khi LSX tự đóng
@@ -91,6 +95,7 @@ export enum ProductionOrderLogAction {
   APPROVED = 'APPROVED',
   SIGNED_FILE_UPDATED = 'SIGNED_FILE_UPDATED',
   COMPLETED = 'COMPLETED',
+  NG_ALLOWANCE_UPDATED = 'NG_ALLOWANCE_UPDATED',
 }
 
 export const productionOrderLogActionLabels: Record<
@@ -102,6 +107,7 @@ export const productionOrderLogActionLabels: Record<
   [ProductionOrderLogAction.APPROVED]: 'Duyệt LSX',
   [ProductionOrderLogAction.SIGNED_FILE_UPDATED]: 'Cập nhật file LSX đã ký',
   [ProductionOrderLogAction.COMPLETED]: 'Hoàn thành LSX',
+  [ProductionOrderLogAction.NG_ALLOWANCE_UPDATED]: 'Đặt mức NG cho phép',
 };
 
 /** Mirrors the backend's UserRefResDto, for the log's `performerBy` relation. Not shared with

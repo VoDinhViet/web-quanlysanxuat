@@ -278,6 +278,10 @@ export type OrderDetail = Order & {
   rejecterBy: OrderUserRef | null;
   rejectedAt: string | null;
   rejectionReason: string | null;
+  // Set when the order turns COMPLETED (fully delivered, or closed by hand); completionReason
+  // only for a hand-closed order.
+  completedAt: string | null;
+  completionReason: string | null;
 };
 
 // Mirrors the backend's OrderStatsResDto exactly (the 6 dashboard cards). Trend/ratio

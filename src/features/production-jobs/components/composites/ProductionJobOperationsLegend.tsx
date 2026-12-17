@@ -1,6 +1,7 @@
 import {
   Info,
   Lightbulb,
+  LockKeyhole,
   Logs,
   MousePointerClick,
   NotebookPen,
@@ -35,6 +36,12 @@ const actions: ActionRow[] = [
     label: 'Nhập báo cáo',
     description:
       'Bấm "Nhập báo cáo" ở cột Thao tác để ghi SL hoàn thành/không đạt của lần này, kèm ngày, ghi chú và ảnh — số được cộng dồn vào SL hiện có.',
+  },
+  {
+    icon: LockKeyhole,
+    label: 'Đóng / Mở lại',
+    description:
+      'Công đoạn không thể làm đủ SL kế hoạch: bấm "Đóng" và nhập lý do để công đoạn được tính hoàn thành, "Mở lại" để nhập báo cáo tiếp.',
   },
   {
     icon: Logs,

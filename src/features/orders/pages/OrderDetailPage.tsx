@@ -6,6 +6,7 @@ import {
   orderItemsQueryOptions,
   orderQueryOptions,
 } from '@/features/orders/api/options';
+import { OrderCompletionNotice } from '@/features/orders/components/composites/OrderCompletionNotice';
 import { OrderDetailAddressCard } from '@/features/orders/components/composites/OrderDetailAddressCard';
 import { OrderDetailFilesCard } from '@/features/orders/components/composites/OrderDetailFilesCard';
 import { OrderDetailInfoCard } from '@/features/orders/components/composites/OrderDetailInfoCard';
@@ -37,6 +38,7 @@ export function OrderDetailPage() {
       <div className="flex w-full flex-col gap-4 p-4 sm:p-5 lg:p-6">
         <OrderDetailSummaryCard order={order} items={items} />
         <OrderRejectionNotice order={order} />
+        <OrderCompletionNotice order={order} />
 
         {/* minmax(0,1fr) (not 1fr) so the items table scrolls inside its own
             column instead of blowing the grid out horizontally. */}

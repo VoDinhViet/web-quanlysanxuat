@@ -1,5 +1,5 @@
 import type { IconProps } from '@solar-icons/react';
-import { PenNewSquare, TrashBinTrash } from '@solar-icons/react';
+import { CheckCircle, PenNewSquare, TrashBinTrash } from '@solar-icons/react';
 import { useNavigate } from '@tanstack/react-router';
 import type { ComponentType } from 'react';
 import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
@@ -10,6 +10,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { CompleteOrderDialog } from '@/features/orders/components/composites/CompleteOrderDialog';
 import { DeleteOrderDialog } from '@/features/orders/components/composites/DeleteOrderDialog';
 import { OrderApprovalActions } from '@/features/orders/components/layouts/OrderApprovalActions';
 import { OrderExportActions } from '@/features/orders/components/layouts/OrderExportActions';
@@ -54,6 +55,20 @@ export function OrderDetailActions({ order }: OrderDetailActionsProps) {
           label="Chỉnh sửa"
           hint={resolveOrderUpdateDisabledHint(order.status)}
         />
+      )}
+
+      {order.status === OrderStatus.IN_PROGRESS && (
+        <PermissionGate permission="orders:update">
+          <CompleteOrderDialog
+            order={order}
+            trigger={
+              <Button type="button" variant="outline">
+                <CheckCircle className="size-4" />
+                Hoàn thành đơn
+              </Button>
+            }
+          />
+        </PermissionGate>
       )}
 
       {canDelete && (

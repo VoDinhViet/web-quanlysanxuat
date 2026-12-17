@@ -96,9 +96,9 @@ export function buildOrderTimeline(order: OrderDetail): TimelineStep[] {
       key: 'completed',
       label: 'Hoàn thành đơn hàng',
       state: isCompleted ? 'done' : 'upcoming',
-      timestamp: isCompleted ? order.updatedAt : null,
+      timestamp: isCompleted ? (order.completedAt ?? order.updatedAt) : null,
       actor: null,
-      detail: null,
+      detail: isCompleted ? order.completionReason : null,
     },
   );
 

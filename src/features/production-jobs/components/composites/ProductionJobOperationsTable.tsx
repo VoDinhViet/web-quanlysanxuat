@@ -1,13 +1,18 @@
 import { ClipboardCheck, SendSquare } from '@solar-icons/react';
 import { useParams } from '@tanstack/react-router';
 import { format, parseISO } from 'date-fns';
-import { Package } from 'lucide-react';
+import { LockKeyhole, Package } from 'lucide-react';
 import { Fragment, useMemo } from 'react';
 import {
   formatJobOperationDueDate,
   JobOperationDueDateCell,
   resolveJobOperationDueDateDisabledReason,
 } from '@/components/shared/composites/JobOperationDueDateCell';
+import {
+  JobOperationManualCloseAction,
+  JobOperationManualCloseNote,
+  JobOperationRejectedOverBadge,
+} from '@/components/shared/composites/JobOperationManualCloseControls';
 import {
   JobOperationReportDialog,
   resolveJobOperationReportDisabledReason,
@@ -99,6 +104,8 @@ function resolveOperationProgressStatus(
   return 'NOT_STARTED';
 }
 
+// A hand-closed operation keeps the "Hoàn thành" label but turns amber with a lock, so one badge
+// tells both "done" and "done by hand"; the banner row below explains why.
 function OperationStatusBadge({
   operation,
 }: {
@@ -106,6 +113,15 @@ function OperationStatusBadge({
 }) {
   const { label, badge, dot } =
     operationProgressStatusStyles[resolveOperationProgressStatus(operation)];
+
+  if (operation.manualClosedAt !== null) {
+    return (
+      <Badge variant="warning" className="whitespace-nowrap">
+        <LockKeyhole className="size-3" />
+        {label}
+      </Badge>
+    );
+  }
 
   return (
     <Badge variant="outline" className={cn('whitespace-nowrap', badge)}>
@@ -164,6 +180,7 @@ function OperationCompletedQuantityCell({
           NG: {decimalFormatter.format(operation.rejectedQuantity)}
         </span>
       )}
+      <JobOperationRejectedOverBadge operation={operation} />
     </div>
   );
 }
@@ -336,108 +353,125 @@ function OperationRow({
     jobStatus,
     operation.type,
     isAssemblyBlocked,
+    operation.manualClosedAt !== null,
   );
   const dueDateDisabledReason =
     resolveJobOperationDueDateDisabledReason(jobStatus);
 
   return (
-    <TableRow id={operation.id} className="h-16 bg-card hover:bg-muted/20">
-      <TableCell className="py-3">
-        <div className="flex items-start gap-2.5">
-          <span className="mt-0.5 shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
-            {groupIndex + 1}.{operationIndex + 1}
-          </span>
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="font-medium text-foreground">
-                {operation.name}
-              </span>
-              <span className="font-mono text-xs text-muted-foreground">
-                ({operation.code})
-              </span>
-            </div>
-            {operation.note ? (
-              <p className="mt-1 text-xs text-muted-foreground">
-                {operation.note}
-              </p>
-            ) : null}
-          </div>
-        </div>
-      </TableCell>
-      <TableCell className="text-center">
-        <OperationTypeBadge type={operation.type} />
-      </TableCell>
-      <TableCell className="text-center text-foreground tabular-nums">
-        {decimalFormatter.format(operation.plannedQuantity)}
-      </TableCell>
-      <TableCell>
-        <OperationCompletedQuantityCell operation={operation} />
-      </TableCell>
-      <TableCell className="text-center text-muted-foreground">
-        <OperationSentQuantityCell
-          operation={operation}
-          outsourceableByOperationId={outsourceableByOperationId}
-        />
-      </TableCell>
-      <TableCell className="text-center">
-        <OperationStatusBadge operation={operation} />
-      </TableCell>
-      <TableCell className="text-center">
-        <PermissionGate
-          permission="production:update"
-          fallback={
-            <span className="text-muted-foreground">
-              {formatJobOperationDueDate(operation.dueDate)}
+    <>
+      <TableRow id={operation.id} className="h-16 bg-card hover:bg-muted/20">
+        <TableCell className="py-3">
+          <div className="flex items-start gap-2.5">
+            <span className="mt-0.5 shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
+              {groupIndex + 1}.{operationIndex + 1}
             </span>
-          }
-        >
-          <JobOperationDueDateCell
-            productionJobId={productionJobId}
-            jobOperationId={operation.id}
-            dueDate={operation.dueDate}
-            disabledReason={dueDateDisabledReason}
-          />
-        </PermissionGate>
-      </TableCell>
-      <TableCell className="text-center text-muted-foreground">
-        {operation.lastReportedAt === null
-          ? '—'
-          : format(
-              parseISO(operation.lastReportedAt, { in: vnZone }),
-              'dd/MM/yyyy HH:mm',
-            )}
-      </TableCell>
-      <TableCell className="text-center">
-        <div className="flex items-center justify-center gap-2">
-          {operation.type !== OperationType.OUTSOURCE ? (
-            <PermissionGate permission="production:update">
-              <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <JobOperationReportDialog
-                      row={{ bomItem, operation }}
-                      disabledReason={reportDisabledReason}
-                      trigger={
-                        <Button type="button" aria-label="Nhập báo cáo">
-                          <ClipboardCheck className="size-4" />
-                        </Button>
-                      }
-                    />
-                  }
-                />
-                <TooltipContent>
-                  {reportDisabledReason ?? 'Nhập báo cáo hoàn thành'}
-                </TooltipContent>
-              </Tooltip>
-            </PermissionGate>
-          ) : null}
-          <OperationSendActionCell
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-medium text-foreground">
+                  {operation.name}
+                </span>
+                <span className="font-mono text-xs text-muted-foreground">
+                  ({operation.code})
+                </span>
+              </div>
+              {operation.note ? (
+                <p className="mt-1 text-xs text-muted-foreground">
+                  {operation.note}
+                </p>
+              ) : null}
+            </div>
+          </div>
+        </TableCell>
+        <TableCell className="text-center">
+          <OperationTypeBadge type={operation.type} />
+        </TableCell>
+        <TableCell className="text-center text-foreground tabular-nums">
+          {decimalFormatter.format(operation.plannedQuantity)}
+        </TableCell>
+        <TableCell>
+          <OperationCompletedQuantityCell operation={operation} />
+        </TableCell>
+        <TableCell className="text-center text-muted-foreground">
+          <OperationSentQuantityCell
             operation={operation}
             outsourceableByOperationId={outsourceableByOperationId}
           />
-        </div>
-      </TableCell>
-    </TableRow>
+        </TableCell>
+        <TableCell className="text-center">
+          <OperationStatusBadge operation={operation} />
+        </TableCell>
+        <TableCell className="text-center">
+          <PermissionGate
+            permission="production:update"
+            fallback={
+              <span className="text-muted-foreground">
+                {formatJobOperationDueDate(operation.dueDate)}
+              </span>
+            }
+          >
+            <JobOperationDueDateCell
+              productionJobId={productionJobId}
+              jobOperationId={operation.id}
+              dueDate={operation.dueDate}
+              disabledReason={dueDateDisabledReason}
+            />
+          </PermissionGate>
+        </TableCell>
+        <TableCell className="text-center text-muted-foreground">
+          {operation.lastReportedAt === null
+            ? '—'
+            : format(
+                parseISO(operation.lastReportedAt, { in: vnZone }),
+                'dd/MM/yyyy HH:mm',
+              )}
+        </TableCell>
+        <TableCell className="text-center">
+          <div className="flex items-center justify-center gap-2">
+            {operation.type !== OperationType.OUTSOURCE ? (
+              <PermissionGate permission="production:update">
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <JobOperationReportDialog
+                        row={{ bomItem, operation }}
+                        disabledReason={reportDisabledReason}
+                        trigger={
+                          <Button type="button" aria-label="Nhập báo cáo">
+                            <ClipboardCheck className="size-4" />
+                          </Button>
+                        }
+                      />
+                    }
+                  />
+                  <TooltipContent>
+                    {reportDisabledReason ?? 'Nhập báo cáo hoàn thành'}
+                  </TooltipContent>
+                </Tooltip>
+              </PermissionGate>
+            ) : null}
+            <JobOperationManualCloseAction
+              row={{ bomItem, operation }}
+              jobStatus={jobStatus}
+            />
+            <OperationSendActionCell
+              operation={operation}
+              outsourceableByOperationId={outsourceableByOperationId}
+            />
+          </div>
+        </TableCell>
+      </TableRow>
+      {operation.manualClosedAt !== null ? (
+        <TableRow className="bg-warning-soft hover:bg-warning-soft">
+          <TableCell colSpan={columnCount} className="py-3">
+            <JobOperationManualCloseNote
+              operation={operation}
+              jobStatus={jobStatus}
+            />
+          </TableCell>
+        </TableRow>
+      ) : null}
+    </>
   );
 }
 
@@ -485,7 +519,7 @@ export function ProductionJobOperationsTable({
             <TableRow>
               <TableHead
                 id="operation"
-                className="min-w-56 font-semibold text-foreground"
+                className="min-w-52 font-semibold text-foreground"
               >
                 CÔNG ĐOẠN
               </TableHead>
@@ -503,19 +537,19 @@ export function ProductionJobOperationsTable({
               </TableHead>
               <TableHead
                 id="completedQuantity"
-                className="w-40 text-center font-semibold text-foreground"
+                className="w-32 text-center font-semibold text-foreground"
               >
                 SL HOÀN THÀNH
               </TableHead>
               <TableHead
                 id="sentQuantity"
-                className="w-28 text-center font-semibold text-foreground"
+                className="w-24 text-center font-semibold text-foreground"
               >
                 SL ĐÃ GỬI
               </TableHead>
               <TableHead
                 id="status"
-                className="w-36 text-center font-semibold text-foreground"
+                className="w-32 text-center font-semibold text-foreground"
               >
                 TRẠNG THÁI
               </TableHead>
@@ -533,7 +567,7 @@ export function ProductionJobOperationsTable({
               </TableHead>
               <TableHead
                 id="actions"
-                className="w-28 text-center font-semibold text-foreground"
+                className="w-52 text-center font-semibold text-foreground"
               >
                 THAO TÁC
               </TableHead>

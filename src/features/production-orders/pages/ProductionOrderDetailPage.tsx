@@ -20,6 +20,7 @@ import { updateProductionOrder } from '@/features/production-orders/api/server-f
 import { ProductionOrderDetailSummaryCard } from '@/features/production-orders/components/composites/ProductionOrderDetailSummaryCard';
 import { ProductionOrderItemsCard } from '@/features/production-orders/components/composites/ProductionOrderItemsCard';
 import { ProductionOrderLogsCard } from '@/features/production-orders/components/composites/ProductionOrderLogsCard';
+import { ProductionOrderNgAllowanceCard } from '@/features/production-orders/components/composites/ProductionOrderNgAllowanceCard';
 import { ProductionOrderSignedFileCard } from '@/features/production-orders/components/composites/ProductionOrderSignedFileCard';
 import { getChangedProductionItems } from '@/features/production-orders/constants/production-order-decision';
 import type { UpdateProductionOrderSchema } from '@/features/production-orders/schemas/update-production-order.schema';
@@ -120,6 +121,11 @@ export function ProductionOrderDetailPage() {
             isSaving={isPending}
           />
         </section>
+
+        <ProductionOrderNgAllowanceCard
+          key={production.id}
+          production={production}
+        />
 
         <ProductionOrderSignedFileCard
           key={production.id}
