@@ -136,8 +136,8 @@ export function PaymentRequestDetailActions({
   if (!isEditableByBuyer && !isAwaitingPayment) return null;
 
   return (
-    <div className="flex shrink-0 flex-col items-end gap-2">
-      <div className="flex items-center gap-2">
+    <div className="flex max-w-full flex-col items-end gap-2">
+      <div className="flex flex-wrap items-center justify-end gap-2">
         {isEditableByBuyer && hasUnsavedChanges && onRevert && (
           <Button
             type="button"

@@ -1,11 +1,11 @@
 import { FileText } from 'lucide-react';
 
 import { formatSignedAmount } from '@/features/orders/constants/order-totals';
+import { amountToWords } from '@/lib/amount-to-words';
 import { decimalFormatter, factorFormatter } from '@/lib/currency';
 import type { OrderDetail } from '@/lib/types/order.type';
 import { Currency, OrderDiscountType } from '@/lib/types/order.type';
 import { paymentTermLabels } from '@/lib/types/payment-term.type';
-import { toVietnameseCurrencyWords } from '@/lib/vietnamese-number-words';
 
 type OrderDetailPaymentSummaryProps = {
   order: OrderDetail;
@@ -61,7 +61,7 @@ export function OrderDetailPaymentSummary({
                 Số tiền viết bằng chữ:{' '}
               </span>
               <span className="font-medium text-foreground italic">
-                {toVietnameseCurrencyWords(order.totalVnd)}
+                {amountToWords(order.totalVnd, Currency.VND)}
               </span>
             </div>
           </div>
@@ -103,11 +103,11 @@ export function OrderDetailPaymentSummary({
           </dl>
 
           <div className="border-t border-border/60 pt-3">
-            <div className="flex items-baseline justify-between">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <span className="font-heading text-sm font-medium text-foreground">
                 Tổng thanh toán
               </span>
-              <div className="text-right">
+              <div className="ml-auto text-right">
                 <span className="font-mono text-2xl font-semibold tracking-tight text-primary tabular-nums">
                   {decimalFormatter.format(order.total)}
                 </span>

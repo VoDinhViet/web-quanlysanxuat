@@ -13,6 +13,7 @@ import {
   CostRow,
   SuffixedInput,
 } from '@/features/purchase-orders/components/primitives/PurchaseOrderCostRow';
+import { amountToWords } from '@/lib/amount-to-words';
 import {
   currencyUnitLabels,
   decimalFormatter,
@@ -21,7 +22,6 @@ import {
 import { Currency } from '@/lib/types/order.type';
 import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 import { roundDecimal } from '@/lib/utils';
-import { toVietnameseCurrencyWords } from '@/lib/vietnamese-number-words';
 
 type PurchaseOrderCostsSectionProps = {
   purchaseOrder: PurchaseOrderDetail;
@@ -105,19 +105,18 @@ export function PurchaseOrderCostsSection({
           )}
         </div>
 
-        {/* Amount in words exists for VND only; a USD order shows its exchange rate here. */}
-        {purchaseOrder.currency === Currency.VND ? (
-          <p className="text-sm">
-            <span className="text-muted-foreground">Bằng chữ: </span>
-            <span className="font-medium text-foreground italic">
-              {toVietnameseCurrencyWords(
-                showAdvancePayment
-                  ? purchaseOrder.balanceDue
-                  : purchaseOrder.totalAmount,
-              )}
-            </span>
-          </p>
-        ) : (
+        <p className="text-sm">
+          <span className="text-muted-foreground">Bằng chữ: </span>
+          <span className="font-medium text-foreground italic">
+            {amountToWords(
+              showAdvancePayment
+                ? purchaseOrder.balanceDue
+                : purchaseOrder.totalAmount,
+              purchaseOrder.currency,
+            )}
+          </span>
+        </p>
+        {purchaseOrder.currency !== Currency.VND && (
           <PurchaseOrderExchangeRateField
             purchaseOrder={purchaseOrder}
             editable={editable}
@@ -165,11 +164,11 @@ export function PurchaseOrderCostsSection({
           </CostRow>
         </dl>
 
-        <div className="flex items-start justify-between gap-3 border-t border-border/60 pt-3">
+        <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 border-t border-border/60 pt-3">
           <span className="pt-1 font-heading text-sm font-medium text-foreground">
             Tổng thanh toán
           </span>
-          <div className="text-right">
+          <div className="ml-auto text-right">
             <span className="font-mono text-2xl font-semibold tracking-tight text-primary tabular-nums">
               {decimalFormatter.format(purchaseOrder.totalAmount)}
             </span>

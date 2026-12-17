@@ -15,6 +15,7 @@ import { PaymentRequestFormSection } from '@/features/payment-requests/component
 import { PaymentRequestInvoiceField } from '@/features/payment-requests/components/composites/PaymentRequestInvoiceField';
 import { buildPaymentRequestItemColumns } from '@/features/payment-requests/components/composites/PaymentRequestItemsTableColumns';
 import { PaymentRequestNoteField } from '@/features/payment-requests/components/composites/PaymentRequestNoteField';
+import { amountToWords } from '@/lib/amount-to-words';
 import {
   currencyUnitLabels,
   decimalFormatter,
@@ -26,7 +27,6 @@ import { Currency } from '@/lib/types/order.type';
 import type { PaymentRequestDetail } from '@/lib/types/payment-request.type';
 import { PaymentRequestStatus } from '@/lib/types/payment-request.type';
 import { roundDecimal } from '@/lib/utils';
-import { toVietnameseCurrencyWords } from '@/lib/vietnamese-number-words';
 
 type FooterRowProps = {
   label: string;
@@ -176,17 +176,17 @@ export function PaymentRequestItemsSection({
                   dòng so với đơn đặt.
                 </p>
               )}
-              {/* Amount in words exists for VND only. */}
-              {paymentRequest.currency === Currency.VND && (
-                <p>
-                  <span className="text-muted-foreground">
-                    Số tiền viết bằng chữ:{' '}
-                  </span>
-                  <span className="font-medium text-foreground italic">
-                    {toVietnameseCurrencyWords(paymentRequest.requestedAmount)}
-                  </span>
-                </p>
-              )}
+              <p>
+                <span className="text-muted-foreground">
+                  Số tiền viết bằng chữ:{' '}
+                </span>
+                <span className="font-medium text-foreground italic">
+                  {amountToWords(
+                    paymentRequest.requestedAmount,
+                    paymentRequest.currency,
+                  )}
+                </span>
+              </p>
               {paymentRequest.otherCostNote && (
                 <p className="text-muted-foreground">
                   <span className="font-medium text-foreground">
@@ -246,11 +246,11 @@ export function PaymentRequestItemsSection({
                 )}
               </dl>
 
-              <div className="flex items-start justify-between gap-3 border-t border-border/60 pt-3">
+              <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 border-t border-border/60 pt-3">
                 <span className="pt-1 font-heading text-sm font-medium text-foreground">
                   Còn lại phải thanh toán
                 </span>
-                <div className="text-right">
+                <div className="ml-auto text-right">
                   <span className="font-mono text-2xl font-semibold tracking-tight text-primary tabular-nums">
                     {decimalFormatter.format(paymentRequest.requestedAmount)}
                   </span>

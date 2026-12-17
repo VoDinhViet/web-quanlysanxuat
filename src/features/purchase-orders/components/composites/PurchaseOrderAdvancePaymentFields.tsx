@@ -120,11 +120,11 @@ export function PurchaseOrderAdvancePaymentFields({
           </CostRow>
         </dl>
 
-        <div className="flex items-center justify-between gap-3 rounded-md bg-primary/5 px-3 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-md bg-primary/5 px-3 py-2.5">
           <span className="font-heading text-sm font-medium text-foreground">
             Còn lại phải thanh toán
           </span>
-          <div className="text-right">
+          <div className="ml-auto text-right">
             <span className="font-mono text-2xl font-semibold tracking-tight text-primary tabular-nums">
               {decimalFormatter.format(purchaseOrder.balanceDue)}
             </span>

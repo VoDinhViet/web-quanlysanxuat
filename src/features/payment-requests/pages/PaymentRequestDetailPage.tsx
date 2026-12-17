@@ -130,7 +130,7 @@ export function PaymentRequestDetailPage() {
       <div className="flex w-full flex-col gap-4 p-4 sm:p-5 lg:p-6">
         <PaymentRequestStatusNotice paymentRequest={effectivePaymentRequest} />
 
-        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
           {/* Main content */}
           <div className="flex flex-col gap-4">
             <Surface>
