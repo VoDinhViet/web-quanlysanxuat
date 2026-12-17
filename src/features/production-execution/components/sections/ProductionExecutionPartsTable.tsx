@@ -46,8 +46,8 @@ type ProductionExecutionPartsTableProps = {
   hasSearchTerm: boolean;
 };
 
-// Một dòng / Part của công đoạn đang chọn. Bước Lắp ráp (node itemType = 'FG') chỉ mở khi mọi
-// chi tiết khác (non-FG) đã hoàn thành (E210) — tính từ chính `rows` (mỗi Part có đúng công
+// Một dòng / node của công đoạn đang chọn. Bước Lắp ráp (node itemType = 'FG') chỉ mở khi mọi
+// chi tiết khác (non-FG) đã hoàn thành (E210) — tính từ chính `rows` (mỗi node có đúng công
 // đoạn đang chọn nên đây là điều kiện trên công đoạn này, không phải toàn routing).
 export function ProductionExecutionPartsTable({
   productionJobId,
@@ -171,7 +171,11 @@ function PartTableRow({
             <ProductionExecutionImageCell image={bomItem.image} />
           </div>
         </TableCell>
-        <TableCell className="font-mono">{bomItem.code}</TableCell>
+        <TableCell className="font-mono">
+          {bomItem.revision
+            ? `${bomItem.code} · ${bomItem.revision}`
+            : bomItem.code}
+        </TableCell>
         <TableCell className="font-medium text-foreground">
           {bomItem.name}
           {operation.isReady && (

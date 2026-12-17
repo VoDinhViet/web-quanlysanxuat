@@ -17,7 +17,7 @@ function resolveRequestProductionJobQcErrorMessage(error: unknown): string {
     case 'oqc_inspection.error.job_not_in_progress':
       return 'Job không còn đang sản xuất (IN_PROGRESS).';
     case 'production_job.error.no_final_assembly':
-      return 'Job không có công đoạn lắp ráp Cấp 0 — không thể yêu cầu QC qua đây.';
+      return 'Job không có công đoạn lắp ráp thành phẩm — không thể yêu cầu QC qua đây.';
     case 'oqc_inspection.error.item_not_resolvable':
       return 'Không xác định được vật tư cần QC — dữ liệu BOM của Job đã mất liên kết.';
     case 'oqc_inspection.error.lot_size_exceeded':
@@ -31,7 +31,7 @@ function resolveRequestProductionJobQcErrorMessage(error: unknown): string {
   }
 }
 
-// Yêu cầu OQC thành phẩm theo lô — server tự resolve công đoạn Cấp 0 (xem production-job.type.ts).
+// Yêu cầu OQC thành phẩm theo lô — server tự resolve công đoạn lắp ráp thành phẩm (xem production-job.type.ts).
 // `quantity` bỏ trống = toàn bộ SL đã hoàn thành chưa kiểm. Không có đường hoàn tác — SL vượt phần
 // chưa kiểm sẽ bị BE chặn (oqc_inspection.error.operation_completed_quantity_insufficient).
 export const requestProductionJobQc = createServerFn({ method: 'POST' })

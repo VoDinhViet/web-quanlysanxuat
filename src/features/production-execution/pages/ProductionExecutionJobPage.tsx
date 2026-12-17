@@ -84,7 +84,7 @@ function ProductionExecutionJobContent({
     productionExecutionJobQueryOptions(productionJobId, operationId),
   );
 
-  // BE lọc sẵn theo công đoạn đang chọn (`operationId` trên URL), mỗi Part kèm công đoạn kế tiếp.
+  // BE lọc sẵn theo công đoạn đang chọn (`operationId` trên URL), mỗi node kèm công đoạn kế tiếp.
   const operationsQuery = useQuery(
     productionExecutionJobOperationsQueryOptions(productionJobId, operationId),
   );

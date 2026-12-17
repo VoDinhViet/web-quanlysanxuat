@@ -28,7 +28,7 @@ type RequestProductionJobQcDialogProps = {
   trigger: ReactElement;
 };
 
-// Tạo 1 phiếu OQC (một lô) gắn vào công đoạn Cấp 0 của Job — SL mặc định = toàn bộ phần đã hoàn thành
+// Tạo 1 phiếu OQC (một lô) gắn vào công đoạn lắp ráp thành phẩm của Job — SL mặc định = toàn bộ phần đã hoàn thành
 // chưa kiểm, giảm được nếu chỉ muốn kiểm một phần. Ghi vào bảng `oqc` nên invalidate cả 2 root,
 // không riêng "production-jobs" (khác StartProductionJobDialog.tsx, chỉ đổi status của chính Job).
 export function RequestProductionJobQcDialog({

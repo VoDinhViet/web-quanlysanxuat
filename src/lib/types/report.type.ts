@@ -87,7 +87,7 @@ export type PendingApprovals = {
   salesIssuesToPost: number;
   iqcToInspect: number;
   oqcToInspect: number;
-  /** Số công đoạn của Part đã sẵn sàng làm trong các công đoạn người dùng được phân công (mọi công
+  /** Số công đoạn của các node đã sẵn sàng làm trong các công đoạn người dùng được phân công (mọi công
    *  đoạn với người có quyền xem tất cả); ai cũng gọi được, chưa được phân công thì 0. */
   productionOperationsWaiting: number;
 };

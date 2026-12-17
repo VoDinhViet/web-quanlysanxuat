@@ -85,7 +85,7 @@ export function ProductionExecutionReportHistoryTable({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span className="text-xs font-medium text-muted-foreground">
-            Lọc theo Part:
+            Lọc theo chi tiết:
           </span>
           <Select
             value={selectedBomItemId ?? 'ALL'}
@@ -94,11 +94,11 @@ export function ProductionExecutionReportHistoryTable({
             }
           >
             <SelectTrigger className="h-8 w-56 text-xs">
-              <SelectValue placeholder="Tất cả Part" />
+              <SelectValue placeholder="Tất cả chi tiết" />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="ALL" className="text-xs">
-                Tất cả Part
+                Tất cả chi tiết
               </SelectItem>
               {partOptions.map((part) => (
                 <SelectItem key={part.id} value={part.id} className="text-xs">
@@ -127,7 +127,7 @@ export function ProductionExecutionReportHistoryTable({
           title="Chưa có báo cáo nào"
           description={
             selectedBomItemId
-              ? 'Part này chưa có lần báo cáo sản lượng nào.'
+              ? 'Chi tiết này chưa có lần báo cáo sản lượng nào.'
               : 'Công đoạn này chưa có lần báo cáo sản lượng nào được ghi nhận.'
           }
         />
@@ -140,9 +140,7 @@ export function ProductionExecutionReportHistoryTable({
                 <TableHead className="min-w-36 text-xs">
                   Người báo cáo
                 </TableHead>
-                <TableHead className="min-w-44 text-xs">
-                  Part / Chi tiết
-                </TableHead>
+                <TableHead className="min-w-44 text-xs">Chi tiết</TableHead>
                 <TableHead className="min-w-28 text-center text-xs">
                   SL Đạt
                 </TableHead>

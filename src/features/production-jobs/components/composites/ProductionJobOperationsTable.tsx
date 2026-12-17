@@ -1,5 +1,5 @@
 import { ClipboardCheck, SendSquare } from '@solar-icons/react';
-import { useParams } from '@tanstack/react-router';
+import { Link, useParams } from '@tanstack/react-router';
 import { format, parseISO } from 'date-fns';
 import { LockKeyhole, Package } from 'lucide-react';
 import { Fragment, useMemo } from 'react';
@@ -277,18 +277,20 @@ function OperationSendActionCell({
   );
 }
 
-// One BOM item's group header — part image (generic icon when it has none) + code/name, ahead of
-// its operation rows below. `itemType === "FG"` is
-// the node Cấp 0 backend snapshots from the FG's own routing
-// (`copyFinalAssemblyRouting`, luôn đứng cuối bảng) — gắn thẳng badge "Lắp ráp thành phẩm" tại đây,
-// không tách component riêng cho một nhãn điều kiện đơn giản như vậy.
-export function BomItemHeaderRow({
+// One snapshot node's group header ahead of its operation lines: image, code · revision and name.
+// A nested product (`PRODUCT`) links to its product; the `FG` node is the Job product's own
+// assembly, always last.
+export function BomItemGroupHeader({
   bomItem,
   columnSpan = columnCount,
 }: {
   bomItem: Omit<ProductionJobBomItem, 'operations'>;
   columnSpan?: number;
 }) {
+  const codeLabel = bomItem.revision
+    ? `${bomItem.code} · ${bomItem.revision}`
+    : bomItem.code;
+
   return (
     <TableRow
       id={`${bomItem.id}-header`}
@@ -304,16 +306,30 @@ export function BomItemHeaderRow({
             )}
           </div>
           <span className="font-mono font-medium text-foreground">
-            {bomItem.code}
+            {codeLabel}
           </span>
           <span className="text-muted-foreground">-</span>
-          <span className="font-medium text-foreground">{bomItem.name}</span>
-          {bomItem.itemType === 'FG' && (
-            <Badge
-              variant="outline"
-              className="bg-violet-50 whitespace-nowrap text-violet-700 dark:bg-violet-500/10 dark:text-violet-400"
+          {bomItem.itemType === 'PRODUCT' && bomItem.itemId ? (
+            <Link
+              to="/manage/products/$productId"
+              params={{ productId: bomItem.itemId }}
+              search={{ tab: 'boms' }}
+              className="font-medium text-foreground hover:text-primary hover:underline"
+              title="Mở sản phẩm"
             >
-              <span className="size-1.5 rounded-full bg-violet-500 dark:bg-violet-400" />
+              {bomItem.name}
+            </Link>
+          ) : (
+            <span className="font-medium text-foreground">{bomItem.name}</span>
+          )}
+          {bomItem.itemType === 'PRODUCT' && (
+            <Badge variant="info" className="whitespace-nowrap">
+              Sản phẩm
+            </Badge>
+          )}
+          {bomItem.itemType === 'FG' && (
+            <Badge variant="violet" className="whitespace-nowrap">
+              <span className="size-1.5 rounded-full bg-current" />
               Lắp ráp thành phẩm
             </Badge>
           )}
@@ -334,7 +350,7 @@ type OperationRowProps = {
 };
 
 // One operation row — split out of ProductionJobOperationsTable's render (code-quality.md: split
-// over ~150 lines), mirror BomItemHeaderRow being its own component for the group header above
+// over ~150 lines), mirror BomItemGroupHeader being its own component for the group header above
 // it. `groupIndex`/`operationIndex` are 0-based positions the caller's `.map()` already tracks —
 // formatted here (not pre-joined by the caller) so numbering stays colocated with its own cell.
 function OperationRow({
@@ -477,7 +493,7 @@ function OperationRow({
 
 // Công đoạn as-used của Job (GET /production-jobs/:jobId/operations) — backend đã nhóm sẵn theo
 // BOM item, mỗi phần tử mảng là một BOM item kèm operations[] của riêng nó (không cần tự dựng
-// nhóm ở FE nữa). Mỗi BOM item hiện một khối header (BomItemHeaderRow) rồi tới các dòng công đoạn
+// nhóm ở FE nữa). Mỗi BOM item hiện một khối header (BomItemGroupHeader) rồi tới các dòng công đoạn
 // của riêng nó (OperationRow), theo thứ tự backend trả (đã sort sortOrder/createdAt). "SL KẾ
 // HOẠCH" đọc thẳng `plannedQuantity` — cùng một BOM item thì mọi công đoạn của nó có cùng số. 9
 // cột tách bạch: CÔNG ĐOẠN (STT + tên/mã/ghi chú), LOẠI (Trong xưởng/Gia công ngoài — 1 BOM item
@@ -586,7 +602,7 @@ export function ProductionJobOperationsTable({
             ) : (
               groups.map((bomItem, groupIndex) => (
                 <Fragment key={bomItem.id}>
-                  <BomItemHeaderRow bomItem={bomItem} />
+                  <BomItemGroupHeader bomItem={bomItem} />
                   {bomItem.operations.map((operation, operationIndex) => (
                     <OperationRow
                       key={operation.id}

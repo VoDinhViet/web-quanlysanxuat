@@ -46,7 +46,7 @@ export function JobOperationReportDialog({
 
 // Gộp 2 tầng lý do khoá đang tách rời trước migration này: job-level (Job chưa `start`/đã xong)
 // và row-level (công đoạn OUTSOURCE tự cập nhật qua OS-IN, không nhập tay; công đoạn Lắp ráp FG
-// chưa thể báo khi còn Part khác chưa xong) — ưu tiên job-level trước.
+// chưa thể báo khi còn chi tiết khác chưa xong) — ưu tiên job-level trước.
 export function resolveJobOperationReportDisabledReason(
   jobStatus: ProductionJobStatus,
   operationType: OperationType,

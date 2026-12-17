@@ -125,7 +125,7 @@ export type ProductionExecutionJobDetail = ProductionJobDetail & {
 };
 
 /** Mirrors the backend's ProductionJobBomOperationRes, nested in ProductionJobBomItem below —
- *  the as-used routing snapshot copied from `routing_steps` onto a single BOM node at Job `start`
+ *  the as-used operations snapshot copied from the product steps onto a single node at Job `start`
  *  time (`production_job_operations`) — not LSX approval; a `PENDING` Job has no rows here yet
  *  (`docs/decisions/job-snapshot-at-start.md` backend). `code`/`name`/`type`/`sortOrder`/`note`/
  *  `operationId` stay frozen; `completedQuantity`/`rejectedQuantity`/`completedDate` are editable
@@ -176,29 +176,32 @@ export type ProductionJobOperationUserRef = {
   fullName: string;
 };
 
-/** `FG` = node Cấp 0 (lắp ráp/đóng gói thành phẩm, luôn đứng cuối bảng "Công đoạn sản xuất",
- *  `ProductionJobsService.copyFinalAssemblyRouting` backend) — `COMPONENT`/`SUPPLY` = node cây BOM thường
- *  (`BomItemType`, bom-item.type.ts). Enum riêng của snapshot Job, có thể là cả 3 giá trị — cố ý
- *  tách khỏi `BomItemType`/`ROOT` dù cả hai giờ đều có 3 giá trị (`docs/decisions/root-bom-item.md`
- *  backend, mục "Đừng hoàn lại": Job snapshot giữ node `FG` riêng, không gộp vào `ROOT`). */
-export type ProductionJobBomItemType = 'FG' | 'COMPONENT' | 'SUPPLY';
+/** Mirrors the backend's `ProductionJobBomItemType`: `FG` is the Job product's own assembly
+ *  steps (always last in "Công đoạn sản xuất"), `PRODUCT` a nested product from its BOM, `SUPPLY` a
+ *  supply. `COMPONENT` only appears on Jobs snapshotted before nested products replaced Parts. */
+export type ProductionJobBomItemType =
+  | 'FG'
+  | 'PRODUCT'
+  | 'COMPONENT'
+  | 'SUPPLY';
 
 /** Mirrors the backend's ProductionJobBomItemRes (`GET /production-jobs/:jobId/operations`,
- *  a plain array, not paginated) — "Công đoạn sản xuất" tab: every BOM node (part) that has at
- *  least one as-used operation, each carrying its own `operations[]` (server-grouped — no more
- *  client-side grouping needed). Despite the name, this is NOT the full BOM tree: it's scoped to
- *  parts with operations, flat (no `parentId`) — no gia công ngoài counts (see
- *  ProductionJobOperation's doc comment for `plannedQuantity`, carried per-operation not here). */
+ *  a plain array, not paginated) — "Công đoạn sản xuất" tab: every node of the Job snapshot that
+ *  has at least one operation, each carrying its own `operations[]` (server-grouped), flat (no
+ *  parent link). `itemId` opens a nested product; it is null on old `COMPONENT` nodes, and
+ *  `revision` is null there too. */
 export type ProductionJobBomItem = {
   id: string;
+  itemId: string | null;
   code: string;
+  revision: string | null;
   name: string;
   itemType: ProductionJobBomItemType;
   image: FileResource | null;
   operations: ProductionJobOperation[];
 };
 
-/** Một dòng "Part × công đoạn" cho dialog nhập báo cáo — dùng bởi cả bảng "DANH SÁCH COMPONENT"
+/** Một cặp "node × công đoạn" cho dialog nhập báo cáo — dùng bởi cả bảng "DANH SÁCH COMPONENT"
  *  (màn "Thực hiện sản xuất") lẫn bảng "Công đoạn sản xuất" (chi tiết Job). Không mirror DTO
  *  nào: cả 2 màn tự ghép từ `GET /production-jobs/:jobId/operations` (BE nhóm sẵn theo BOM
  *  item). */
@@ -227,7 +230,7 @@ export type ProductionJobIssueUnitRef = {
  *  `production_job_issues` joined to the two shared dimension tables. Despite the route's name
  *  (`.../bom`), this is NOT the BOM tree — the tree has no read route at all (see
  *  ProductionJobOperation's doc comment and docs/domains/production.md, "Common mistakes" #15).
- *  `requiredQty` is BOM demand exploded through every ancestor COMPONENT node × SL Job, computed once
+ *  `requiredQty` is BOM demand exploded through every enclosing product × SL Job, computed once
  *  at LSX approval (BUG-086 fix, 2026-08-26) — same concept as ItemIssue.requiredQty in
  *  item.type.ts, different seed (SL Job here vs. 1 unit of the root item there). `id` is the
  *  Job's own line id (PATCH/DELETE `.../bom/:issueId`). No `itemId`/`unitQty` on this DTO. */
@@ -308,7 +311,7 @@ export type ProductionJobLog = {
 
 /** Mirrors `GET /production-execution/operations` — một dòng / công đoạn có ít nhất 1 Job khớp
  *  filter, dùng để dựng dãy thẻ "CHỌN CÔNG ĐOẠN". Các `*JobCount` đếm số Job phân biệt, không phải số
- *  dòng (Job × Part). */
+ *  dòng (Job × node). */
 export type ProductionExecutionOperation = {
   operationId: string;
   code: string;
@@ -320,7 +323,7 @@ export type ProductionExecutionOperation = {
   notDoneJobCount: number;
   /** Số Job có công đoạn này quá hạn chưa xong (`operationStatus` OVERDUE). */
   overdueJobCount: number;
-  /** Số công đoạn của Part đã sẵn sàng làm ở công đoạn này — không phụ thuộc bộ lọc của màn. */
+  /** Số công đoạn của các node đã sẵn sàng làm ở công đoạn này — không phụ thuộc bộ lọc của màn. */
   waitingPartCount: number;
   /** Công đoạn nhiều chi tiết sẵn sàng nhất (> 0); tối đa một thẻ — màn mở mặc định vào thẻ này. */
   isBusiest: boolean;
@@ -407,7 +410,7 @@ export type ProductionJobByOperation = {
   orderDate: string;
   dueDate: string | null;
   jobStatus: ProductionJobStatus;
-  /** Hạn hoàn thành công đoạn đang chọn — muộn nhất qua mọi part; null = chưa đặt hạn. */
+  /** Hạn hoàn thành công đoạn đang chọn — muộn nhất qua mọi node; null = chưa đặt hạn. */
   operationDueDate: string | null;
   operationStatus: ProductionOperationProgressStatus;
   operationEvaluation: ProductionOperationEvaluation | null;

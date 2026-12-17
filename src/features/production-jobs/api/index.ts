@@ -3,7 +3,7 @@
 // import rule) — never reach into `api/server-functions/` or `api/options/` directly.
 
 export { productionJobQueryOptions } from '@/features/production-jobs/api/options/production-job.options';
-// Đọc bởi production-execution — Part table của màn "Thực hiện sản xuất" gọi kèm `operationId`
+// Đọc bởi production-execution — bảng chi tiết của màn "Thực hiện sản xuất" gọi kèm `operationId`
 // để lọc phía BE theo đúng công đoạn đang chọn, không cần route riêng.
 export { productionJobOperationsQueryOptions } from '@/features/production-jobs/api/options/production-job-operations.options';
 export { productionJobOptionsQueryOptions } from '@/features/production-jobs/api/options/production-job-options.options';

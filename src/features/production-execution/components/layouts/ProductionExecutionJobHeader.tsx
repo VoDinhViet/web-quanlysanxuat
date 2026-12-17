@@ -26,7 +26,7 @@ type ProductionExecutionJobHeaderProps = {
   image: FileResource | null;
   revision: string | undefined;
   operationId: string | undefined;
-  // Hạn hoàn thành của công đoạn đang chọn (muộn nhất qua các Part) — null khi chưa đặt hạn.
+  // Hạn hoàn thành của công đoạn đang chọn (muộn nhất qua các node) — null khi chưa đặt hạn.
   dueDate: string | null;
   isDueDateOverdue: boolean;
 };
