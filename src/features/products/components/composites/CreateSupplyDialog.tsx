@@ -21,7 +21,9 @@ import {
 import { SuppliesPickerTable } from '@/features/products/components/composites/SuppliesPickerTable';
 import type { SupplyPickerRow } from '@/features/products/components/composites/SupplyPickerColumns';
 import { ProductOperationSelect } from '@/features/products/components/primitives/ProductOperationSelect';
+import { SuppliedBySelect } from '@/features/products/components/primitives/SuppliedBySelect';
 import type { CreateBomLineSchema } from '@/features/products/schemas/create-bom-line.schema';
+import type { SuppliedByParty } from '@/lib/types/bom-line.type';
 import type { ProductOperation } from '@/lib/types/operation.type';
 import { getStepNav } from '@/lib/wizard-steps';
 
@@ -85,6 +87,7 @@ function CreateSupplyWizard({
   const [productOperationId, setProductOperationId] = useState(
     defaultProductOperationId,
   );
+  const [suppliedBy, setSuppliedBy] = useState<SuppliedByParty>('COMPANY');
 
   const canGoToDetails = picked.size > 0;
   const canSubmit =
@@ -158,6 +161,7 @@ function CreateSupplyWizard({
           itemId: item.row.id,
           quantity: item.quantity,
           productOperationId,
+          suppliedBy,
           note: item.note,
         })),
     );
@@ -225,6 +229,19 @@ function CreateSupplyWizard({
               onValueChange={setProductOperationId}
               disabled={isSaving}
               className="max-w-xs"
+            />
+            <Label
+              htmlFor="supply-supplied-by"
+              className="ml-3 shrink-0 text-xs font-medium text-foreground"
+            >
+              Nguồn
+            </Label>
+            <SuppliedBySelect
+              id="supply-supplied-by"
+              value={suppliedBy}
+              onValueChange={setSuppliedBy}
+              disabled={isSaving}
+              className="w-36"
             />
           </div>
           <CreateSupplyDetailsTable

@@ -4,8 +4,11 @@ import type { ReactNode } from 'react';
 import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import type { BomLineType } from '@/lib/types/bom-line.type';
-import { bomLineTypeLabels } from '@/lib/types/bom-line.type';
+import type { BomLineType, SuppliedByParty } from '@/lib/types/bom-line.type';
+import {
+  bomLineTypeLabels,
+  suppliedByPartyLabels,
+} from '@/lib/types/bom-line.type';
 import type { FileResource } from '@/lib/types/file.type';
 import { cn } from '@/lib/utils';
 
@@ -16,6 +19,8 @@ type BomLineSummaryProps = {
   image: FileResource | null;
   // Kind badge ("Sản phẩm" / "Vật tư"); the root product has none.
   type?: BomLineType;
+  // A customer-supplied line shows "Khách cấp" in place of the kind badge.
+  suppliedBy?: SuppliedByParty | null;
   // Tree guides and the expand toggle sit ahead of the image.
   leading?: ReactNode;
 };
@@ -27,6 +32,7 @@ export function BomLineSummary({
   name,
   image,
   type,
+  suppliedBy,
   leading,
 }: BomLineSummaryProps) {
   return (
@@ -42,7 +48,11 @@ export function BomLineSummary({
       <span className="truncate font-mono font-semibold text-foreground">
         {code} · {revision}
       </span>
-      {type ? (
+      {suppliedBy === 'PARTNER' ? (
+        <Badge variant="warning" className="shrink-0">
+          {suppliedByPartyLabels.PARTNER}
+        </Badge>
+      ) : type ? (
         <Badge
           variant={type === 'FG' ? 'info' : 'neutral'}
           className="shrink-0"

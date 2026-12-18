@@ -24,9 +24,10 @@ import {
 } from '@/features/products/components/primitives/BomLineSummary';
 import { BomTreeGuides } from '@/features/products/components/primitives/BomTreeGuides';
 import { ProductOperationSelect } from '@/features/products/components/primitives/ProductOperationSelect';
+import { SuppliedBySelect } from '@/features/products/components/primitives/SuppliedBySelect';
 import type { UseProductBomResult } from '@/features/products/hooks/use-product-bom';
 import { factorFormatter } from '@/lib/currency';
-import type { BomLine } from '@/lib/types/bom-line.type';
+import type { BomLine, SuppliedByParty } from '@/lib/types/bom-line.type';
 import type { ProductOperation } from '@/lib/types/operation.type';
 import { cn } from '@/lib/utils';
 
@@ -36,6 +37,8 @@ export const bomTreeColumnCount = 8;
 type BomLineDraft = {
   quantity: number | undefined;
   productOperationId: string;
+  // null on a product line.
+  suppliedBy: SuppliedByParty | null;
   note: string;
 };
 
@@ -48,7 +51,7 @@ export type BomLineEditing = {
 
 type EditableBomLineProps = {
   bomLine: BomLine;
-  // Position in the tree, e.g. "0.2" or "0.2.1".
+  // STT by BOM level, e.g. "2" or "2.1".
   path: string;
   level: number;
   ancestorGuides: boolean[];
@@ -87,6 +90,7 @@ export function EditableBomLine({
             name={bomLine.name}
             image={bomLine.image}
             type={bomLine.type}
+            suppliedBy={bomLine.suppliedBy}
             leading={
               <>
                 <BomTreeGuides
@@ -102,7 +106,7 @@ export function EditableBomLine({
             }
           />
         </TableCell>
-        <TableCell className="max-w-48">
+        <TableCell className="max-w-40">
           {isProduct ? (
             <Link
               to="/manage/products/$productId"
@@ -146,6 +150,10 @@ export function EditableBomLine({
                   setDraft({
                     quantity: bomLine.quantity,
                     productOperationId: bomLine.productOperationId ?? '',
+                    // Supplies always get the source select; products never do.
+                    suppliedBy: isProduct
+                      ? null
+                      : (bomLine.suppliedBy ?? 'COMPANY'),
                     note: bomLine.note ?? '',
                   })
                 }
@@ -202,6 +210,7 @@ function BomLineEditor({
         bomLineId: bomLine.id,
         quantity: draft.quantity,
         productOperationId: draft.productOperationId,
+        ...(draft.suppliedBy && { suppliedBy: draft.suppliedBy }),
         note: draft.note,
       },
       () => onDraftChange(null),
@@ -222,6 +231,17 @@ function BomLineEditor({
             disabled={bom.isSaving}
             className="w-56"
           />
+          {draft.suppliedBy ? (
+            <SuppliedBySelect
+              aria-label="Nguồn vật tư"
+              value={draft.suppliedBy}
+              onValueChange={(suppliedBy) =>
+                onDraftChange({ ...draft, suppliedBy })
+              }
+              disabled={bom.isSaving}
+              className="w-32"
+            />
+          ) : null}
           <NumericCellInput
             aria-label="Số lượng"
             value={draft.quantity}

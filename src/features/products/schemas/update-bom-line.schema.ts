@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { SuppliedByParty } from '@/lib/types/bom-line.type';
 
 import { emptyToNull } from '@/lib/zod-transforms';
 
@@ -10,6 +11,8 @@ export const updateBomLineSchema = z.object({
     .number('Số lượng phải lớn hơn 0')
     .positive('Số lượng phải lớn hơn 0'),
   productOperationId: z.string().transform(emptyToNull),
+  // Sent for supply lines only.
+  suppliedBy: z.enum(SuppliedByParty).optional(),
   note: z
     .string()
     .trim()

@@ -4,6 +4,7 @@ import { format, parseISO } from 'date-fns';
 import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Badge } from '@/components/ui/badge';
 import { Button, LinkButton } from '@/components/ui/button';
 import { DeleteProductDialog } from '@/features/products/components/composites/DeleteProductDialog';
 import { ProductDetailTabs } from '@/features/products/components/layouts/ProductDetailTabs';
@@ -85,6 +86,9 @@ export function ProductDetailHeader({
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
+            {product.isBomConfirmed ? null : (
+              <Badge variant="warning">Cần rà BOM</Badge>
+            )}
             <ProductStatusBadge status={product.status} />
           </div>
         </div>

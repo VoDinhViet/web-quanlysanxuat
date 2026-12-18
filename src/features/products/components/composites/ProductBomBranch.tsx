@@ -38,8 +38,6 @@ type OperationGroup = {
   // null is the "Chưa gán công đoạn" branch.
   productOperation: ProductOperation | null;
   bomLines: BomLine[];
-  // Tree number of the group's first line, counted across the earlier groups.
-  firstNumber: number;
 };
 
 // One branch per product step in run order, then the lines with no step (or a removed one).
@@ -65,18 +63,16 @@ function groupByOperation(
       : []),
   ];
 
-  let firstNumber = 1;
-  return branches.map((branch, index) => {
-    const group = { ...branch, stepNumber: index + 1, firstNumber };
-    firstNumber += branch.bomLines.length;
-    return group;
-  });
+  return branches.map((branch, index) => ({
+    ...branch,
+    stepNumber: index + 1,
+  }));
 }
 
 type ProductBomBranchProps = {
   bomLines: BomLine[];
   productOperations: ProductOperation[];
-  // Path of the product that owns these lines ("0" for the root).
+  // STT of the product that owns these lines ("" for the root, which is 0).
   path: string;
   // Level of these lines: 1 under the root product.
   level: number;
@@ -86,7 +82,8 @@ type ProductBomBranchProps = {
 };
 
 /** A product's BOM below its own node: a branch per step, each holding the lines used there.
- *  Without any step the lines hang straight under the product. Lines are numbered in tree order. */
+ *  Without any step the lines hang straight under the product. A line's STT is the owner's STT,
+ *  then its step number, then its place in that step (e.g. 2.1.3), so no two lines share one. */
 export function ProductBomBranch({
   bomLines,
   productOperations,
@@ -99,7 +96,6 @@ export function ProductBomBranch({
     return (
       <BranchLines
         bomLines={bomLines}
-        firstNumber={1}
         path={path}
         level={level}
         ancestorGuides={ancestorGuides}
@@ -112,6 +108,9 @@ export function ProductBomBranch({
 
   return groups.map((group, groupIndex) => {
     const isLastGroup = groupIndex === groups.length - 1;
+    const groupPath = path
+      ? `${path}.${group.stepNumber}`
+      : `${group.stepNumber}`;
 
     return (
       <OperationBranch
@@ -123,8 +122,7 @@ export function ProductBomBranch({
       >
         <BranchLines
           bomLines={group.bomLines}
-          firstNumber={group.firstNumber}
-          path={path}
+          path={groupPath}
           level={level}
           ancestorGuides={[...ancestorGuides, !isLastGroup]}
           editing={editing}
@@ -154,14 +152,15 @@ function OperationBranch({
   return (
     <>
       <TableRow className="h-14 bg-muted/20 hover:bg-muted/30">
+        {/* STT numbers BOM lines only; a step is where lines are used, not a line. */}
         <TableCell />
         <TableCell colSpan={2}>
           <div className="flex min-w-0 items-center gap-2">
             <BomTreeGuides ancestorGuides={ancestorGuides} isLast={isLast} />
             {group.productOperation ? (
               <>
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 font-mono text-xs font-semibold text-primary">
-                  {group.stepNumber}
+                <span className="shrink-0 font-mono text-xs font-medium text-muted-foreground">
+                  CĐ{group.stepNumber} ·
                 </span>
                 <span className="truncate font-medium text-foreground">
                   {group.productOperation.operation.name}
@@ -201,7 +200,6 @@ function OperationBranch({
 
 type BranchLinesProps = {
   bomLines: BomLine[];
-  firstNumber: number;
   path: string;
   level: number;
   ancestorGuides: boolean[];
@@ -210,14 +208,13 @@ type BranchLinesProps = {
 
 function BranchLines({
   bomLines,
-  firstNumber,
   path,
   level,
   ancestorGuides,
   editing,
 }: BranchLinesProps) {
   return bomLines.map((bomLine, index) => {
-    const linePath = `${path}.${firstNumber + index}`;
+    const linePath = path ? `${path}.${index + 1}` : `${index + 1}`;
     const isLast = index === bomLines.length - 1;
 
     return (

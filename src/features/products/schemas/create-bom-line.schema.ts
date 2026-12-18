@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { SuppliedByParty } from '@/lib/types/bom-line.type';
 
 import { emptyToUndefined } from '@/lib/zod-transforms';
 
@@ -13,6 +14,8 @@ export const createBomLineSchema = z.object({
     .optional()
     .pipe(z.number('Số lượng phải lớn hơn 0')),
   productOperationId: z.string().transform(emptyToUndefined),
+  // Supply lines only; the backend defaults to COMPANY and ignores it on a product line.
+  suppliedBy: z.enum(SuppliedByParty).optional(),
   note: z
     .string()
     .trim()

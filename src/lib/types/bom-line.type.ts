@@ -11,9 +11,24 @@ export const bomLineTypeLabels: Record<BomLineType, string> = {
   SUPPLY: 'Vật tư',
 };
 
+/** Who provides a supply line: bought by the company, or supplied by the customer. */
+export const SuppliedByParty = {
+  COMPANY: 'COMPANY',
+  PARTNER: 'PARTNER',
+} as const;
+
+export type SuppliedByParty =
+  (typeof SuppliedByParty)[keyof typeof SuppliedByParty];
+
+export const suppliedByPartyLabels: Record<SuppliedByParty, string> = {
+  COMPANY: 'Vật tư mua',
+  PARTNER: 'Khách cấp',
+};
+
 /** Mirrors the backend's BomLineRes (`GET /items/:itemId/bom`): one flat line of a product's BOM.
  *  `productOperationId` is the product's own step where the line is used; null means unassigned.
- *  `hasBom` tells whether a product line has lines of its own to expand. */
+ *  `hasBom` tells whether a product line has lines of its own to expand. `suppliedBy` is null on
+ *  product lines. */
 export type BomLine = {
   id: string;
   type: BomLineType;
@@ -25,6 +40,7 @@ export type BomLine = {
   image: FileResource | null;
   quantity: number;
   productOperationId: string | null;
+  suppliedBy: SuppliedByParty | null;
   sortOrder: number;
   note: string | null;
   hasBom: boolean;

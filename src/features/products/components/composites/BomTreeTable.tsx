@@ -58,12 +58,12 @@ export function BomTreeTable({
         <TableHeader className="[&>tr]:h-12 [&>tr]:hover:bg-muted/45">
           <TableRow>
             <TableHead className="w-16">STT</TableHead>
-            <TableHead className="min-w-72">MÃ BẢN VẼ</TableHead>
-            <TableHead className="min-w-44">TÊN BẢN VẼ</TableHead>
+            <TableHead className="min-w-64">MÃ BẢN VẼ</TableHead>
+            <TableHead className="min-w-40">TÊN BẢN VẼ</TableHead>
             <TableHead className="w-16">CẤP</TableHead>
-            <TableHead className="w-24 text-center">SỐ LƯỢNG</TableHead>
+            <TableHead className="w-20 text-center">SỐ LƯỢNG</TableHead>
             <TableHead className="w-16">ĐVT</TableHead>
-            <TableHead className="min-w-28">GHI CHÚ</TableHead>
+            <TableHead className="min-w-24">GHI CHÚ</TableHead>
             <TableHead className="w-36 text-right">THAO TÁC</TableHead>
           </TableRow>
         </TableHeader>
@@ -80,7 +80,7 @@ export function BomTreeTable({
                 image={product.image}
               />
             </TableCell>
-            <TableCell className="max-w-48">
+            <TableCell className="max-w-40">
               <span
                 className="block truncate font-semibold text-foreground"
                 title={product.name}
@@ -162,7 +162,7 @@ export function BomTreeTable({
             <ProductBomBranch
               bomLines={bomLines}
               productOperations={productOperations}
-              path="0"
+              path=""
               level={1}
               ancestorGuides={[]}
               editing={editing}
