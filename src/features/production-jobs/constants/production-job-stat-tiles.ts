@@ -3,6 +3,7 @@ import {
   CheckCircle,
   ClipboardList,
   ClockCircle,
+  DangerTriangle,
   Delivery,
   Settings,
   ShieldCheck,
@@ -45,6 +46,13 @@ export const productionJobStatTiles: ProductionJobStatTile[] = [
     icon: Settings,
     iconClassName: 'bg-info-soft text-info-ink',
     statKey: 'inProgress',
+  },
+  {
+    label: productionJobStatusLabels[ProductionJobStatus.SUSPENDED],
+    status: ProductionJobStatus.SUSPENDED,
+    icon: DangerTriangle,
+    iconClassName: 'bg-destructive/10 text-destructive',
+    statKey: 'suspended',
   },
   {
     label: productionJobStatusLabels[ProductionJobStatus.WAITING_QC],

@@ -92,6 +92,11 @@ export function NcrInfoCard({ ncr }: NcrInfoCardProps) {
                 '—'
               )}
             </InfoItem>
+            {ncr.productionJobOperation && (
+              <InfoItem label="Công đoạn">
+                {ncr.productionJobOperation.name}
+              </InfoItem>
+            )}
             <InfoItem label="Bộ phận phát sinh">
               {ncr.department?.name ?? '—'}
             </InfoItem>

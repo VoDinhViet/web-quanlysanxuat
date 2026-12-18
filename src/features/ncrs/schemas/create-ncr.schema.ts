@@ -11,6 +11,8 @@ export const createNcrSchema = z
     itemId: z.string().trim().min(1, 'Vui lòng chọn sản phẩm'),
     partnerId: z.string().trim().transform(emptyToUndefined),
     orderId: z.string().trim().transform(emptyToUndefined),
+    // Set when the NCR is raised from a Job operation; the backend then derives Job and order.
+    productionJobOperationId: z.uuid().optional(),
     departmentId: z.string().trim().transform(emptyToUndefined),
     ngQty: z.number().min(0, 'SL không được âm').optional(),
     defectDescription: z

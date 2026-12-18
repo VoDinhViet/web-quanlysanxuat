@@ -93,7 +93,7 @@ export type PendingApprovals = {
 };
 
 /** Mirrors the backend's ProductionProgressRes (GET /api/reports/production-progress).
- *  `breakdown` is always exactly 5 entries, in ProductionJobStatus declaration order, even when
+ *  `breakdown` is always one entry per status, in ProductionJobStatus declaration order, even when
  *  a status has 0 jobs — the caller never needs to fill in missing statuses itself. */
 export type ProductionProgress = {
   total: number;

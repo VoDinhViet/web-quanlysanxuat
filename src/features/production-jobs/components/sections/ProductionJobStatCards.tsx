@@ -8,7 +8,7 @@ import { productionJobStatsSearchSchema } from '@/features/production-jobs/schem
 import type { ProductionJobStatus } from '@/lib/types/production-job.type';
 import { cn } from '@/lib/utils';
 
-const gridClassName = 'grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6';
+const gridClassName = 'grid grid-cols-2 gap-3 sm:grid-cols-4 2xl:grid-cols-7';
 
 // Floor progress changes without this user's own writes (other users report, OQC closes Jobs), so
 // the counts poll on top of the `["production-jobs"]` invalidation that Job-changing mutations do.

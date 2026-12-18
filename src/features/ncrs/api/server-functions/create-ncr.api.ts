@@ -16,6 +16,10 @@ function resolveCreateNcrErrorMessage(error: unknown): string {
       return 'NCR khách hàng cần chọn khách hàng.';
     case 'ncr.error.department_required':
       return 'Vui lòng chọn bộ phận phát sinh NCR.';
+    case 'ncr.error.rejected_quantity_exceeds_uncovered':
+      return 'SL NG vượt phần NG của công đoạn chưa lập NCR.';
+    case 'production_job.error.invalid_status_transition':
+      return 'Job không còn ở trạng thái sản xuất — không lập NCR công đoạn được.';
     case 'item.error.not_found':
       return 'Sản phẩm không tồn tại.';
     case 'department.error.not_found':

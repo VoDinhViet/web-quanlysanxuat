@@ -29,6 +29,7 @@ export const NcrOriginType = {
   OQC: 'OQC',
   RECEIPT: 'RECEIPT',
   MANUAL: 'MANUAL',
+  OPERATION: 'OPERATION',
 } as const;
 
 export type NcrOriginType = (typeof NcrOriginType)[keyof typeof NcrOriginType];
@@ -37,6 +38,7 @@ export const ncrOriginTypeLabels: Record<NcrOriginType, string> = {
   [NcrOriginType.OQC]: 'Từ OQC sàng lọc',
   [NcrOriginType.RECEIPT]: 'Từ phiếu nhập kho đếm thiếu',
   [NcrOriginType.MANUAL]: 'Tạo tay',
+  [NcrOriginType.OPERATION]: 'Từ công đoạn sản xuất',
 };
 
 export const NcrStatus = {
@@ -115,10 +117,13 @@ export type Ncr = {
   partner: BusinessPartnerRef | null;
   order: { id: string; code: string } | null;
   productionJob: { id: string; code: string } | null;
+  productionJobOperation: { id: string; code: string; name: string } | null;
   department: NcrDepartmentRef | null;
   ngQty: number;
   reworkQty: number;
   remakeQty: number;
+  // Special acceptance (operation NCR): moved from NG to good when approved.
+  specialAcceptQty: number;
   defectDescription: string | null;
   rootCause: string | null;
   correctiveAction: string | null;

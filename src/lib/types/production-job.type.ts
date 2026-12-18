@@ -13,6 +13,8 @@ import type { UnitRef } from '@/lib/types/unit.type';
 export enum ProductionJobStatus {
   PENDING = 'PENDING',
   IN_PROGRESS = 'IN_PROGRESS',
+  // An undecided operation NCR, or NG over the allowance with no NCR: no report, close or reopen.
+  SUSPENDED = 'SUSPENDED',
   WAITING_QC = 'WAITING_QC',
   WAITING_DELIVERY = 'WAITING_DELIVERY',
   COMPLETED = 'COMPLETED',
@@ -38,6 +40,7 @@ export const productionJobWarningLabels: Record<ProductionJobWarning, string> =
 export const productionJobStatusLabels: Record<ProductionJobStatus, string> = {
   [ProductionJobStatus.PENDING]: 'Chưa SX',
   [ProductionJobStatus.IN_PROGRESS]: 'Đang SX',
+  [ProductionJobStatus.SUSPENDED]: 'Treo vì NCR',
   [ProductionJobStatus.WAITING_QC]: 'Yêu cầu QC',
   [ProductionJobStatus.WAITING_DELIVERY]: 'Chờ giao hàng',
   [ProductionJobStatus.COMPLETED]: 'Hoàn thành',
@@ -49,6 +52,7 @@ export type ProductionJobStats = {
   total: number;
   pending: number;
   inProgress: number;
+  suspended: number;
   waitingQc: number;
   waitingDelivery: number;
   completed: number;
@@ -291,6 +295,10 @@ export enum ProductionJobLogAction {
   WAITING_DELIVERY = 'WAITING_DELIVERY',
   COMPLETED = 'COMPLETED',
   ITEMS_EDITED = 'ITEMS_EDITED',
+  OPERATION_CLOSED = 'OPERATION_CLOSED',
+  OPERATION_REOPENED = 'OPERATION_REOPENED',
+  SUSPENDED = 'SUSPENDED',
+  RESUMED = 'RESUMED',
 }
 
 // Động từ mô tả hành động vừa xảy ra — khác `productionJobStatusLabels` phía trên (danh từ trạng
@@ -305,6 +313,10 @@ export const productionJobLogActionLabels: Record<
   [ProductionJobLogAction.WAITING_DELIVERY]: 'Chuyển chờ giao hàng',
   [ProductionJobLogAction.COMPLETED]: 'Hoàn thành Job',
   [ProductionJobLogAction.ITEMS_EDITED]: 'Sửa vật tư',
+  [ProductionJobLogAction.OPERATION_CLOSED]: 'Đóng công đoạn',
+  [ProductionJobLogAction.OPERATION_REOPENED]: 'Mở lại công đoạn',
+  [ProductionJobLogAction.SUSPENDED]: 'Treo Job',
+  [ProductionJobLogAction.RESUMED]: 'Chạy tiếp',
 };
 
 /** Mirrors the backend's UserRefRes nested in ProductionJobLogRes. */

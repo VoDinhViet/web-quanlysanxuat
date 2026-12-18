@@ -120,6 +120,7 @@ export function ProductionExecutionJobActionsCell({
 const lifecycleBadgeClassNames: Record<ProductionJobStatus, string> = {
   [ProductionJobStatus.PENDING]: 'bg-muted text-muted-foreground',
   [ProductionJobStatus.IN_PROGRESS]: 'bg-success/10 text-success',
+  [ProductionJobStatus.SUSPENDED]: 'bg-destructive/10 text-destructive',
   [ProductionJobStatus.WAITING_QC]: 'bg-info/10 text-info',
   [ProductionJobStatus.WAITING_DELIVERY]: 'bg-info/10 text-info',
   [ProductionJobStatus.COMPLETED]: 'bg-success/10 text-success',

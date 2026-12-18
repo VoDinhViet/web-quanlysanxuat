@@ -1,5 +1,6 @@
 import { decimalFormatter } from '@/lib/currency';
 import type { NcrDetail } from '@/lib/types/ncr.type';
+import { NcrOriginType } from '@/lib/types/ncr.type';
 import { cn } from '@/lib/utils';
 
 type NcrSummaryCardsProps = {
@@ -14,7 +15,34 @@ type SummaryStat = {
 };
 
 function buildSummaryStats(ncr: NcrDetail): SummaryStat[] {
-  const recordOnlyQty = Math.max(0, ncr.ngQty - ncr.reworkQty - ncr.remakeQty);
+  const isOperationNcr = ncr.originType === NcrOriginType.OPERATION;
+  const recordOnlyQty = Math.max(
+    0,
+    ncr.ngQty - ncr.reworkQty - ncr.remakeQty - ncr.specialAcceptQty,
+  );
+  const handlingStats: SummaryStat[] = isOperationNcr
+    ? [
+        {
+          label: 'Chấp nhận đặc biệt',
+          value: decimalFormatter.format(ncr.specialAcceptQty),
+          caption: 'Chuyển từ NG sang đạt khi duyệt',
+          valueClassName: 'text-success-ink',
+        },
+      ]
+    : [
+        {
+          label: 'Sửa chữa',
+          value: decimalFormatter.format(ncr.reworkQty),
+          caption: 'Giữ hàng, sửa lại công đoạn đã chọn',
+          valueClassName: 'text-warning-ink',
+        },
+        {
+          label: 'Làm mới',
+          value: decimalFormatter.format(ncr.remakeQty),
+          caption: 'Huỷ hàng lỗi, sản xuất lại đủ routing',
+          valueClassName: 'text-info-ink',
+        },
+      ];
 
   return [
     {
@@ -23,18 +51,7 @@ function buildSummaryStats(ncr: NcrDetail): SummaryStat[] {
       caption: 'Tổng số lượng NG',
       valueClassName: 'text-destructive',
     },
-    {
-      label: 'Sửa chữa',
-      value: decimalFormatter.format(ncr.reworkQty),
-      caption: 'Giữ hàng, sửa lại công đoạn đã chọn',
-      valueClassName: 'text-warning-ink',
-    },
-    {
-      label: 'Làm mới',
-      value: decimalFormatter.format(ncr.remakeQty),
-      caption: 'Huỷ hàng lỗi, sản xuất lại đủ routing',
-      valueClassName: 'text-info-ink',
-    },
+    ...handlingStats,
     {
       label: 'Chỉ ghi nhận',
       value: decimalFormatter.format(recordOnlyQty),
@@ -51,8 +68,15 @@ function buildSummaryStats(ncr: NcrDetail): SummaryStat[] {
 
 // Stat row rendered inside the header surface: dividers only, no shell of its own.
 export function NcrSummaryCards({ ncr }: NcrSummaryCardsProps) {
+  const isOperationNcr = ncr.originType === NcrOriginType.OPERATION;
+
   return (
-    <dl className="grid grid-cols-2 gap-px border-t border-border bg-border sm:grid-cols-3 xl:grid-cols-5">
+    <dl
+      className={cn(
+        'grid grid-cols-2 gap-px border-t border-border bg-border sm:grid-cols-3',
+        isOperationNcr ? 'xl:grid-cols-4' : 'xl:grid-cols-5',
+      )}
+    >
       {buildSummaryStats(ncr).map((stat) => (
         <div key={stat.label} className="space-y-1 bg-card px-4 py-4 sm:px-5">
           <dt className="text-xs font-medium text-muted-foreground">

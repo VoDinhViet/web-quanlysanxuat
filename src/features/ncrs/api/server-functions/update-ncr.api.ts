@@ -17,11 +17,15 @@ function resolveUpdateNcrErrorMessage(error: unknown): string {
     case 'ncr.error.invalid_status':
       return 'NCR không còn ở trạng thái phù hợp. Vui lòng tải lại trang.';
     case 'ncr.error.quantity_exceeds_ng':
-      return 'SL sửa chữa + SL làm mới không được vượt SL hàng lỗi.';
+      return 'SL sửa chữa + làm mới + chấp nhận đặc biệt không được vượt SL hàng lỗi.';
     case 'department.error.not_found':
       return 'Bộ phận đã chọn không tồn tại.';
     case 'auth.error.forbidden':
       return 'Bạn không có quyền sửa NCR.';
+    case 'ncr.error.operation_ncr_rework_not_supported':
+      return 'NCR công đoạn chỉ chấp nhận đặc biệt hoặc ghi nhận, chưa sửa chữa hay làm mới được.';
+    case 'ncr.error.rejected_quantity_exceeds_uncovered':
+      return 'SL NG vượt phần NG của công đoạn chưa lập NCR.';
     case 'ncr.error.auto_generated_not_editable':
       return 'NCR tự sinh từ OQC không sửa được SL hàng lỗi.';
     case 'ncr.error.rework_operation_invalid':

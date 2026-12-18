@@ -16,6 +16,8 @@ function resolveCreateJobOperationReportErrorMessage(error: unknown): string {
   switch (error.response?.data.errorCode) {
     case 'production_job.error.not_found':
       return 'Không tìm thấy Job.';
+    case 'production_execution.error.job_suspended':
+      return 'Job đang treo vì NCR công đoạn. Quyết định NCR trước khi thao tác tiếp.';
     case 'production_job.error.invalid_status_transition':
       return 'Chỉ có thể báo cáo khi Job đang sản xuất.';
     case 'production_job_operation.error.not_found':

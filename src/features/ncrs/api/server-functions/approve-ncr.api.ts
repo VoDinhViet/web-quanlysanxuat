@@ -16,6 +16,8 @@ function resolveApproveNcrErrorMessage(error: unknown): string {
       return 'Không tìm thấy NCR.';
     case 'ncr.error.invalid_status':
       return 'NCR không còn ở trạng thái phù hợp. Vui lòng tải lại trang.';
+    case 'ncr.error.rejected_quantity_exceeds_uncovered':
+      return 'SL chấp nhận đặc biệt vượt NG hiện có của công đoạn.';
     case 'auth.error.forbidden':
       return 'Bạn không có quyền duyệt NCR.';
     default:

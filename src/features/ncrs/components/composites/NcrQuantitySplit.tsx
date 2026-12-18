@@ -6,20 +6,30 @@ import { decimalFormatter } from '@/lib/currency';
 type NcrQuantitySplitProps = {
   disabled: boolean;
   isNgQtyLocked: boolean;
+  // NCR from a Job operation: only special acceptance, no repair / remake.
+  isOperationNcr: boolean;
   unitName: string | undefined;
 };
 
 const defaultProps: NcrQuantitySplitProps = {
   disabled: false,
   isNgQtyLocked: false,
+  isOperationNcr: false,
   unitName: undefined,
 };
 
-// NG quantity split into repair / remake, with the rest shown as "chỉ ghi nhận".
+// NG quantity split into repair / remake (special acceptance for an operation NCR), with the rest
+// shown as "chỉ ghi nhận".
 export const NcrQuantitySplit = withForm({
   defaultValues: updateNcrFormDefaultValues,
   props: defaultProps,
-  render: function Render({ form, disabled, isNgQtyLocked, unitName }) {
+  render: function Render({
+    form,
+    disabled,
+    isNgQtyLocked,
+    isOperationNcr,
+    unitName,
+  }) {
     const unitSuffix = unitName ? ` (${unitName})` : '';
 
     return (
@@ -39,26 +49,41 @@ export const NcrQuantitySplit = withForm({
               />
             )}
           </form.AppField>
-          <form.AppField name="reworkQty">
-            {(field) => (
-              <field.NumberField
-                label={`SL sửa chữa${unitSuffix}`}
-                placeholder="0"
-                description="Hàng sửa lại để đạt yêu cầu"
-                disabled={disabled}
-              />
-            )}
-          </form.AppField>
-          <form.AppField name="remakeQty">
-            {(field) => (
-              <field.NumberField
-                label={`SL làm mới${unitSuffix}`}
-                placeholder="0"
-                description="Hàng sản xuất lại từ đầu"
-                disabled={disabled}
-              />
-            )}
-          </form.AppField>
+          {isOperationNcr ? (
+            <form.AppField name="specialAcceptQty">
+              {(field) => (
+                <field.NumberField
+                  label={`SL chấp nhận đặc biệt${unitSuffix}`}
+                  placeholder="0"
+                  description="Khi duyệt, chuyển từ NG sang đạt của công đoạn"
+                  disabled={disabled}
+                />
+              )}
+            </form.AppField>
+          ) : (
+            <>
+              <form.AppField name="reworkQty">
+                {(field) => (
+                  <field.NumberField
+                    label={`SL sửa chữa${unitSuffix}`}
+                    placeholder="0"
+                    description="Hàng sửa lại để đạt yêu cầu"
+                    disabled={disabled}
+                  />
+                )}
+              </form.AppField>
+              <form.AppField name="remakeQty">
+                {(field) => (
+                  <field.NumberField
+                    label={`SL làm mới${unitSuffix}`}
+                    placeholder="0"
+                    description="Hàng sản xuất lại từ đầu"
+                    disabled={disabled}
+                  />
+                )}
+              </form.AppField>
+            </>
+          )}
         </div>
 
         <form.Subscribe
@@ -66,20 +91,31 @@ export const NcrQuantitySplit = withForm({
             ngQty: state.values.ngQty,
             reworkQty: state.values.reworkQty,
             remakeQty: state.values.remakeQty,
+            specialAcceptQty: state.values.specialAcceptQty,
           })}
         >
-          {({ ngQty, reworkQty, remakeQty }) => {
-            const recordOnlyQty = ngQty - reworkQty - remakeQty;
+          {({ ngQty, reworkQty, remakeQty, specialAcceptQty }) => {
+            const recordOnlyQty =
+              ngQty - reworkQty - remakeQty - specialAcceptQty;
 
             return (
               <div className="flex flex-wrap items-center gap-2 text-xs text-foreground/70">
                 <span>Phân bổ {decimalFormatter.format(ngQty)} hàng lỗi:</span>
-                <Badge variant="warning">
-                  Sửa chữa {decimalFormatter.format(reworkQty)}
-                </Badge>
-                <Badge variant="info">
-                  Làm mới {decimalFormatter.format(remakeQty)}
-                </Badge>
+                {isOperationNcr ? (
+                  <Badge variant="success">
+                    Chấp nhận đặc biệt{' '}
+                    {decimalFormatter.format(specialAcceptQty)}
+                  </Badge>
+                ) : (
+                  <>
+                    <Badge variant="warning">
+                      Sửa chữa {decimalFormatter.format(reworkQty)}
+                    </Badge>
+                    <Badge variant="info">
+                      Làm mới {decimalFormatter.format(remakeQty)}
+                    </Badge>
+                  </>
+                )}
                 {recordOnlyQty < 0 ? (
                   <Badge variant="destructive">
                     Vượt {decimalFormatter.format(-recordOnlyQty)}

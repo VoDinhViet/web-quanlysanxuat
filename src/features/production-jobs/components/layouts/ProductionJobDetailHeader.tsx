@@ -5,7 +5,9 @@ import { ProductionJobHeaderActions } from '@/features/production-jobs/component
 import { ProductionJobHeaderFacts } from '@/features/production-jobs/components/composites/ProductionJobHeaderFacts';
 import { ProductionJobDetailTabs } from '@/features/production-jobs/components/layouts/ProductionJobDetailTabs';
 import { ProductionJobStatusBadge } from '@/features/production-jobs/components/primitives/ProductionJobBadges';
+import { ProductionJobSuspendedNotice } from '@/features/production-jobs/components/primitives/ProductionJobSuspendedNotice';
 import type { ProductionJobDetail } from '@/lib/types/production-job.type';
+import { ProductionJobStatus } from '@/lib/types/production-job.type';
 
 type ProductionJobDetailHeaderProps = {
   productionJob: ProductionJobDetail;
@@ -41,6 +43,10 @@ export function ProductionJobDetailHeader({
 
           <ProductionJobHeaderActions job={productionJob} />
         </div>
+
+        {productionJob.status === ProductionJobStatus.SUSPENDED && (
+          <ProductionJobSuspendedNotice productionJobId={productionJob.id} />
+        )}
 
         <ProductionJobHeaderFacts job={productionJob} />
       </div>

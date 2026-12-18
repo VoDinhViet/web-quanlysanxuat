@@ -14,6 +14,8 @@ function resolveCloseJobOperationErrorMessage(error: unknown): string {
   switch (error.response?.data.errorCode) {
     case 'production_job_operation.error.not_found':
       return 'Không tìm thấy công đoạn.';
+    case 'production_execution.error.job_suspended':
+      return 'Job đang treo vì NCR công đoạn. Quyết định NCR trước khi thao tác tiếp.';
     case 'production_job.error.invalid_status_transition':
       return 'Chỉ đóng được công đoạn khi Job đang sản xuất.';
     case 'production_execution.error.operation_already_completed':

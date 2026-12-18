@@ -23,14 +23,19 @@ export const updateNcrSchema = z
     ngQty: z.number().min(0, 'SL không được âm'),
     reworkQty: z.number().min(0, 'SL không được âm'),
     remakeQty: z.number().min(0, 'SL không được âm'),
+    specialAcceptQty: z.number().min(0, 'SL không được âm'),
     reworkOperationIds: z.array(z.uuid()),
   })
   .superRefine((value, ctx) => {
-    if (value.reworkQty + value.remakeQty > value.ngQty) {
+    if (
+      value.reworkQty + value.remakeQty + value.specialAcceptQty >
+      value.ngQty
+    ) {
       ctx.addIssue({
         code: 'custom',
-        path: ['reworkQty'],
-        message: 'SL sửa chữa + làm mới không được vượt SL hàng lỗi',
+        path: ['ngQty'],
+        message:
+          'SL sửa chữa + làm mới + chấp nhận đặc biệt không được vượt SL hàng lỗi',
       });
     }
   });
@@ -49,6 +54,7 @@ export type UpdateNcrFormValue = {
   ngQty: number;
   reworkQty: number;
   remakeQty: number;
+  specialAcceptQty: number;
   reworkOperationIds: string[];
 };
 
@@ -63,6 +69,7 @@ export function getNcrDefaultValues(ncr: NcrDetail): UpdateNcrFormValue {
     ngQty: ncr.ngQty,
     reworkQty: ncr.reworkQty,
     remakeQty: ncr.remakeQty,
+    specialAcceptQty: ncr.specialAcceptQty,
     reworkOperationIds: ncr.reworkOperationIds,
   };
 }
@@ -78,5 +85,6 @@ export const updateNcrFormDefaultValues: UpdateNcrFormValue = {
   ngQty: 0,
   reworkQty: 0,
   remakeQty: 0,
+  specialAcceptQty: 0,
   reworkOperationIds: [],
 };

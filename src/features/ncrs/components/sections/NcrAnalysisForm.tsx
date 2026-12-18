@@ -60,6 +60,7 @@ export function NcrAnalysisForm({ ncr }: NcrAnalysisFormProps) {
     onSubmit: ({ value }) => save(value).catch(() => undefined),
   });
 
+  const isOperationNcr = ncr.originType === NcrOriginType.OPERATION;
   const disabled = !isEditable || isPending;
 
   return (
@@ -161,47 +162,57 @@ export function NcrAnalysisForm({ ncr }: NcrAnalysisFormProps) {
             icon={Layers}
             tone="warning"
             title="Phân bổ số lượng xử lý"
-            description="Chia SL hàng lỗi thành sửa chữa và làm mới; phần còn lại chỉ ghi nhận"
+            description={
+              isOperationNcr
+                ? 'Phần chấp nhận đặc biệt chuyển sang đạt khi duyệt; phần còn lại chỉ ghi nhận'
+                : 'Chia SL hàng lỗi thành sửa chữa và làm mới; phần còn lại chỉ ghi nhận'
+            }
           >
             <NcrQuantitySplit
               form={form}
               disabled={disabled}
-              isNgQtyLocked={ncr.originType !== NcrOriginType.MANUAL}
+              isNgQtyLocked={
+                ncr.originType !== NcrOriginType.MANUAL &&
+                ncr.originType !== NcrOriginType.OPERATION
+              }
+              isOperationNcr={isOperationNcr}
               unitName={ncr.item.unit?.name}
             />
           </NcrFormSection>
 
-          <form.Subscribe selector={(state) => state.values.reworkQty > 0}>
-            {(hasRework) => (
-              <NcrFormSection
-                icon={Routing}
-                tone={hasRework ? 'primary' : 'neutral'}
-                title={
-                  hasRework
-                    ? 'Công đoạn cần sửa chữa *'
-                    : 'Công đoạn cần sửa chữa'
-                }
-                description="Công đoạn trong quy trình mà lệnh sửa chữa sẽ chạy lại"
-              >
-                {hasRework ? (
-                  <form.Field name="reworkOperationIds">
-                    {(field) => (
-                      <NcrReworkOperationsPicker
-                        ncrId={ncr.id}
-                        selectedIds={field.state.value}
-                        disabled={disabled}
-                        onChange={field.handleChange}
-                      />
-                    )}
-                  </form.Field>
-                ) : (
-                  <p className="rounded-lg border border-dashed border-border px-3 py-4 text-center text-xs text-foreground/70">
-                    Nhập SL sửa chữa lớn hơn 0 để chọn công đoạn cần sửa chữa
-                  </p>
-                )}
-              </NcrFormSection>
-            )}
-          </form.Subscribe>
+          {!isOperationNcr && (
+            <form.Subscribe selector={(state) => state.values.reworkQty > 0}>
+              {(hasRework) => (
+                <NcrFormSection
+                  icon={Routing}
+                  tone={hasRework ? 'primary' : 'neutral'}
+                  title={
+                    hasRework
+                      ? 'Công đoạn cần sửa chữa *'
+                      : 'Công đoạn cần sửa chữa'
+                  }
+                  description="Công đoạn trong quy trình mà lệnh sửa chữa sẽ chạy lại"
+                >
+                  {hasRework ? (
+                    <form.Field name="reworkOperationIds">
+                      {(field) => (
+                        <NcrReworkOperationsPicker
+                          ncrId={ncr.id}
+                          selectedIds={field.state.value}
+                          disabled={disabled}
+                          onChange={field.handleChange}
+                        />
+                      )}
+                    </form.Field>
+                  ) : (
+                    <p className="rounded-lg border border-dashed border-border px-3 py-4 text-center text-xs text-foreground/70">
+                      Nhập SL sửa chữa lớn hơn 0 để chọn công đoạn cần sửa chữa
+                    </p>
+                  )}
+                </NcrFormSection>
+              )}
+            </form.Subscribe>
+          )}
         </div>
 
         {isEditable && (

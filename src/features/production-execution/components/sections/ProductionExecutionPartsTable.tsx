@@ -1,5 +1,6 @@
 import { ClipboardCheck, SendSquare } from '@solar-icons/react';
 import { ClipboardList } from 'lucide-react';
+import { CreateOperationNcrDialog } from '@/components/shared/composites/CreateOperationNcrDialog';
 import { formatJobOperationDueDate } from '@/components/shared/composites/JobOperationDueDateCell';
 import {
   JobOperationManualCloseAction,
@@ -293,6 +294,11 @@ function PartActionCell({
           isAssemblyBlocked={isAssemblyBlocked}
         />
       )}
+      <CreateOperationNcrDialog
+        row={row}
+        productionJobId={productionJobId}
+        jobStatus={jobStatus}
+      />
       <JobOperationManualCloseAction row={row} jobStatus={jobStatus} />
     </div>
   );

@@ -75,7 +75,11 @@ export function NcrTraceCard({ ncr }: NcrTraceCardProps) {
             <OqcTraceRow oqc={qualityInspection} />
           ) : (
             <TraceRow>
-              <span className="text-muted-foreground">NCR tạo thủ công</span>
+              <span className="text-muted-foreground">
+                {ncr.productionJobOperation
+                  ? `NCR lập từ công đoạn ${ncr.productionJobOperation.name}`
+                  : 'NCR tạo thủ công'}
+              </span>
             </TraceRow>
           )}
           {parentNcr && (

@@ -56,6 +56,9 @@ export function resolveJobOperationReportDisabledReason(
   if (jobStatus === ProductionJobStatus.PENDING) {
     return 'Job chưa bắt đầu sản xuất — bấm "Xác nhận" ở trang Quản lý sản xuất trước.';
   }
+  if (jobStatus === ProductionJobStatus.SUSPENDED) {
+    return 'Job đang treo vì NCR công đoạn — quyết định NCR trước khi báo cáo tiếp.';
+  }
   if (jobStatus !== ProductionJobStatus.IN_PROGRESS) {
     return 'Job đã hoàn thành mọi công đoạn — không thể báo cáo thêm.';
   }

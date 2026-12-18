@@ -31,6 +31,7 @@ import { cn } from '@/lib/utils';
 const productionJobStatusStyles: Record<ProductionJobStatus, string> = {
   [ProductionJobStatus.PENDING]: 'bg-muted text-muted-foreground',
   [ProductionJobStatus.IN_PROGRESS]: 'bg-info-soft text-info-ink',
+  [ProductionJobStatus.SUSPENDED]: 'bg-destructive/10 text-destructive',
   [ProductionJobStatus.WAITING_QC]: 'bg-info-soft text-info-ink',
   [ProductionJobStatus.WAITING_DELIVERY]: 'bg-warning-soft text-warning-ink',
   [ProductionJobStatus.COMPLETED]: 'bg-success/15 text-success',

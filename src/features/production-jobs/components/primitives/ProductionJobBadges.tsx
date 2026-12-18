@@ -25,6 +25,10 @@ const statusStyles: Record<ProductionJobStatus, StatusBadgeStyle> = {
     badge: 'bg-info-soft text-info-ink',
     dot: 'bg-blue-500 dark:bg-blue-400',
   },
+  [ProductionJobStatus.SUSPENDED]: {
+    badge: 'bg-destructive/10 text-destructive',
+    dot: 'bg-destructive',
+  },
   [ProductionJobStatus.WAITING_QC]: {
     badge: 'bg-warning-soft text-warning-ink',
     dot: 'bg-amber-500 dark:bg-amber-400',

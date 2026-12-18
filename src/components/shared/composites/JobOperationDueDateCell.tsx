@@ -80,6 +80,9 @@ export function resolveJobOperationDueDateDisabledReason(
   if (jobStatus === ProductionJobStatus.PENDING) {
     return 'Job chưa bắt đầu sản xuất — bấm "Xác nhận" ở trang Quản lý sản xuất trước.';
   }
+  if (jobStatus === ProductionJobStatus.SUSPENDED) {
+    return 'Job đang treo vì NCR công đoạn — chưa đặt được hạn.';
+  }
   if (jobStatus !== ProductionJobStatus.IN_PROGRESS) {
     return 'Job đã hoàn thành mọi công đoạn — không đặt được hạn.';
   }

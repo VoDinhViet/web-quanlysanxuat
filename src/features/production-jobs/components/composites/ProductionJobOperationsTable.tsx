@@ -3,6 +3,7 @@ import { Link, useParams } from '@tanstack/react-router';
 import { format, parseISO } from 'date-fns';
 import { ClipboardMinus, LockKeyhole, Package } from 'lucide-react';
 import { Fragment, useMemo } from 'react';
+import { CreateOperationNcrDialog } from '@/components/shared/composites/CreateOperationNcrDialog';
 import {
   formatJobOperationDueDate,
   JobOperationDueDateCell,
@@ -496,6 +497,11 @@ function OperationRow({
                 </Tooltip>
               </RoutePermissionGate>
             ) : null}
+            <CreateOperationNcrDialog
+              row={{ bomItem, operation }}
+              productionJobId={productionJobId}
+              jobStatus={jobStatus}
+            />
             <JobOperationManualCloseAction
               row={{ bomItem, operation }}
               jobStatus={jobStatus}
