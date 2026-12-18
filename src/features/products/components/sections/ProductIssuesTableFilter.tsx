@@ -7,11 +7,13 @@ import { Label } from '@/components/ui/label';
 
 type ProductIssuesTableFilterProps = {
   q: string | undefined;
+  unitName: string;
   onSearchChange: (q: string | undefined) => void;
 };
 
 export function ProductIssuesTableFilter({
   q,
+  unitName,
   onSearchChange,
 }: ProductIssuesTableFilterProps) {
   const [value, setValue] = useState(q ?? '');
@@ -24,8 +26,8 @@ export function ProductIssuesTableFilter({
   }, 300);
 
   return (
-    <div className="bg-card px-4 py-4 lg:px-5">
-      <div className="max-w-sm space-y-1.5">
+    <div className="flex items-end justify-between gap-4 bg-card px-4 py-4 lg:px-5">
+      <div className="w-full max-w-sm space-y-1.5">
         <Label
           htmlFor="product-supplies-search"
           className="text-xs font-medium text-muted-foreground"
@@ -46,6 +48,9 @@ export function ProductIssuesTableFilter({
           <Search className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
         </div>
       </div>
+      <p className="shrink-0 pb-2 text-xs text-muted-foreground">
+        Định mức cho 1 {unitName}
+      </p>
     </div>
   );
 }

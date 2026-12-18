@@ -36,6 +36,7 @@ export function ProductIssuesTab({ product }: ProductIssuesTabProps) {
     <div className="flex min-w-0 flex-col">
       <ProductIssuesTableFilter
         q={search.q}
+        unitName={product.unit.name}
         onSearchChange={handleSearchChange}
       />
 
@@ -49,6 +50,7 @@ export function ProductIssuesTab({ product }: ProductIssuesTabProps) {
       ) : (
         <ProductIssuesTable
           rows={suppliesQuery.data.data}
+          hasFilters={search.q !== undefined}
           pagination={suppliesQuery.data.pagination}
           isPending={suppliesQuery.isFetching}
         />

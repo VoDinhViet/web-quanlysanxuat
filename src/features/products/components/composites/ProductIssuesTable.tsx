@@ -1,5 +1,5 @@
 import { flexRender, useTable } from '@tanstack/react-table';
-import { ClipboardList } from 'lucide-react';
+import { ClipboardList, SearchX } from 'lucide-react';
 import { Pagination } from '@/components/shared/composites/Pagination';
 import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
@@ -19,14 +19,16 @@ import { cn } from '@/lib/utils';
 
 type ProductIssuesTableProps = {
   rows: ItemIssue[];
+  hasFilters: boolean;
   pagination: PaginationMeta;
   isPending: boolean;
 };
 
-// Bảng vật tư trong cấu trúc sản phẩm (tab BOM) — tự dựng useReactTable/flexRender thay vì qua
-// một khung DataTable dùng chung, để mỗi bảng tự do tiến hoá riêng.
+// Supplies the product consumes through its structure. Builds its own useTable/flexRender
+// instead of a shared DataTable, so each table can evolve on its own.
 export function ProductIssuesTable({
   rows,
+  hasFilters,
   pagination,
   isPending,
 }: ProductIssuesTableProps) {
@@ -47,9 +49,13 @@ export function ProductIssuesTable({
     >
       {rows.length === 0 ? (
         <TableEmpty
-          icon={ClipboardList}
-          title="Chưa có vật tư nào"
-          description='Thêm vật tư vào cấu trúc sản phẩm ở tab "Cấu trúc & Công đoạn" để hiển thị tại đây.'
+          icon={hasFilters ? SearchX : ClipboardList}
+          title={hasFilters ? 'Không tìm thấy vật tư' : 'Chưa có vật tư nào'}
+          description={
+            hasFilters
+              ? 'Thử từ khoá khác.'
+              : 'Thêm vật tư vào cấu trúc sản phẩm ở tab "Cấu trúc & Công đoạn" để hiển thị tại đây.'
+          }
         />
       ) : (
         <div className="overflow-x-auto rounded-md border border-border/50 bg-card">

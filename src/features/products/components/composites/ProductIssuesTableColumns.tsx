@@ -20,7 +20,7 @@ export const itemIssueColumns = col.columns([
   col.display({
     id: 'supply',
     header: 'Vật tư',
-    meta: { headerClassName: 'min-w-64' },
+    meta: { headerClassName: 'w-full min-w-52' },
     cell: ({ row }) => {
       const supply = row.original;
       const image =
@@ -50,13 +50,43 @@ export const itemIssueColumns = col.columns([
   col.accessor((row) => row.unit.name, {
     id: 'unit',
     header: 'ĐVT',
-    meta: { headerClassName: 'min-w-20' },
+    meta: { headerClassName: 'min-w-16 whitespace-nowrap' },
+  }),
+  col.accessor('purchasedQty', {
+    header: 'Mua',
+    meta: {
+      headerClassName: 'min-w-20 text-right',
+      cellClassName: 'text-right tabular-nums',
+    },
+    cell: ({ getValue }) => {
+      const quantity = getValue();
+      return quantity > 0 ? (
+        factorFormatter.format(quantity)
+      ) : (
+        <span className="text-muted-foreground/60">—</span>
+      );
+    },
+  }),
+  col.accessor('partnerSuppliedQty', {
+    header: 'Khách cấp',
+    meta: {
+      headerClassName: 'min-w-20 whitespace-nowrap text-right',
+      cellClassName: 'text-right tabular-nums',
+    },
+    cell: ({ getValue }) => {
+      const quantity = getValue();
+      return quantity > 0 ? (
+        factorFormatter.format(quantity)
+      ) : (
+        <span className="text-muted-foreground/60">—</span>
+      );
+    },
   }),
   col.accessor('requiredQty', {
-    header: 'Định mức / 1 bộ',
+    header: 'Tổng',
     meta: {
-      headerClassName: 'min-w-32 text-right',
-      cellClassName: 'text-right font-medium text-foreground',
+      headerClassName: 'min-w-20 text-right',
+      cellClassName: 'text-right font-semibold tabular-nums text-foreground',
     },
     cell: ({ getValue }) => factorFormatter.format(getValue()),
   }),

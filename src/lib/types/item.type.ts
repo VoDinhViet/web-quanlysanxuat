@@ -97,12 +97,13 @@ export type Item = {
 // Mirrors the backend's ItemIssueRes (GET /api/items/:itemId/issues,
 // paginated, `q` filters code/name) — "Thành phần vật tư" tab: every SUPPLY
 // this product consumes through its BOM and its nested products, one entry
-// per supply (grouped by `itemId`, so there is no per-line
-// `id`/`sortOrder`/`note`; see BomLine in bom-line.type.ts for the lines).
+// per supply (no per-line `id`/`sortOrder`/`note`, see BomLine in
+// bom-line.type.ts for the lines).
 //
 // `requiredQty` is the exploded amount for 1 unit of the root item —
 // multiplied cumulatively through every enclosing product's quantity,
-// then summed across all occurrences of that supply. Same field name as
+// then summed across occurrences; `purchasedQty` and `partnerSuppliedQty`
+// split it by who supplies the line. Same field name as
 // the production-job supply demand (`ProductionJobIssue.requiredQty`,
 // see production-job.type.ts) — same concept, different seed (1 unit of
 // the root item here vs. the Job quantity there). Named `*Issue` to match
@@ -115,5 +116,7 @@ export type ItemIssue = {
   name: string;
   unit: UnitRef;
   image: FileResource | string | null;
+  purchasedQty: number;
+  partnerSuppliedQty: number;
   requiredQty: number;
 };
