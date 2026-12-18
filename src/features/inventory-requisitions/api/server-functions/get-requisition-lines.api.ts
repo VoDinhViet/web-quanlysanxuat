@@ -11,6 +11,7 @@ const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 const getRequisitionLinesSchema = z.object({
   productionJobId: z.uuid().optional(),
+  productionJobOperationId: z.uuid().optional(),
   page: z.number(),
   limit: z.number(),
   q: optional(z.string().trim()),

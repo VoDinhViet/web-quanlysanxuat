@@ -92,6 +92,7 @@ export const inventoryRequisitionsColumns = col.columns([
     meta: { headerClassName: 'min-w-32' },
     cell: ({ row }) => {
       const jobCode = row.original.productionJob?.code;
+      const operationName = row.original.productionJobOperation?.name;
       const lsxCode = row.original.productionOrder?.code;
       if (!jobCode && !lsxCode) {
         return <span className="text-muted-foreground">—</span>;
@@ -100,6 +101,11 @@ export const inventoryRequisitionsColumns = col.columns([
         <div className="flex flex-col gap-0.5 font-mono text-xs">
           {jobCode ? (
             <span className="font-medium text-foreground">{jobCode}</span>
+          ) : null}
+          {operationName ? (
+            <span className="font-sans text-xs text-foreground">
+              {operationName}
+            </span>
           ) : null}
           {lsxCode ? (
             <span className="text-xs text-muted-foreground">{lsxCode}</span>

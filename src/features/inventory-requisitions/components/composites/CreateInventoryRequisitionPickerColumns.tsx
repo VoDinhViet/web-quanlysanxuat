@@ -49,6 +49,8 @@ type BuildCreateInventoryRequisitionPickerColumnsArgs = {
   disabled: boolean;
   allChecked: boolean;
   hasPickableRows?: boolean;
+  // A step is chosen: show how much of each supply that step needs.
+  showOperationQuantity?: boolean;
   onToggleRow: (row: InventoryRequisitionLine) => void;
   onToggleAll: (checked: boolean) => void;
 };
@@ -62,6 +64,7 @@ export function buildCreateInventoryRequisitionPickerColumns({
   disabled,
   allChecked,
   hasPickableRows = true,
+  showOperationQuantity = false,
   onToggleRow,
   onToggleAll,
 }: BuildCreateInventoryRequisitionPickerColumnsArgs) {
@@ -169,6 +172,27 @@ export function buildCreateInventoryRequisitionPickerColumns({
         return val === null ? '—' : decimalFormatter.format(val);
       },
     }),
+    ...(showOperationQuantity
+      ? [
+          inventoryRequisitionPickerColumnHelper.accessor('operationQuantity', {
+            header: () => (
+              <ColumnHeaderWithHint
+                label="Cần cho công đoạn"
+                hint="Định mức của vật tư ở công đoạn đã chọn. SL lãnh gợi ý không vượt số này."
+              />
+            ),
+            meta: {
+              headerClassName: 'min-w-24 text-right',
+              cellClassName:
+                'text-right font-medium tabular-nums text-foreground',
+            },
+            cell: ({ getValue }) => {
+              const val = getValue();
+              return val === null ? '—' : decimalFormatter.format(val);
+            },
+          }),
+        ]
+      : []),
     inventoryRequisitionPickerColumnHelper.accessor('issuedQuantity', {
       header: () => (
         <ColumnHeaderWithHint

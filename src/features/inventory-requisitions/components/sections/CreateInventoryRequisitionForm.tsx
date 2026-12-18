@@ -82,6 +82,7 @@ export function CreateInventoryRequisitionForm() {
       type: initialType,
       departmentId: currentUser?.departmentId ?? '',
       productionJobId: initialJobId,
+      productionJobOperationId: search.productionJobOperationId ?? '',
     },
     validationLogic: revalidateLogic(),
     validators: {
@@ -98,22 +99,38 @@ export function CreateInventoryRequisitionForm() {
   const isJobFlow = type === InventoryRequisitionType.PRODUCTION;
   const productionJobId = useField({ form, name: 'productionJobId' }).state
     .value;
+  const productionJobOperationId = useField({
+    form,
+    name: 'productionJobOperationId',
+  }).state.value;
   const items = useField({ form, name: 'items' }).state.value;
 
-  // Đổi nguồn lãnh hoặc Job thì xoá sạch dòng đã chọn — "6 số" trong snapshot mỗi dòng được tính
-  // theo đúng nguồn/Job lúc chọn, giữ dòng cũ là submit số đã hỏng. Đổi sang thủ công thì xoá luôn
-  // `productionJobId` để payload không mang Job cũ theo. Ref-guard để không reset ngay lần render
-  // đầu.
-  const prevSourceRef = useRef({ type, productionJobId });
+  // Picked lines carry numbers computed for one source, job and operation, so any change clears
+  // them. A new job drops the old job's operation; manual flow drops the job. The ref skips the
+  // first render.
+  const prevSourceRef = useRef({
+    type,
+    productionJobId,
+    productionJobOperationId,
+  });
   useEffect(() => {
     const prev = prevSourceRef.current;
-    prevSourceRef.current = { type, productionJobId };
-    if (prev.type === type && prev.productionJobId === productionJobId) return;
+    prevSourceRef.current = { type, productionJobId, productionJobOperationId };
+    if (
+      prev.type === type &&
+      prev.productionJobId === productionJobId &&
+      prev.productionJobOperationId === productionJobOperationId
+    ) {
+      return;
+    }
     form.setFieldValue('items', []);
+    if (prev.productionJobId !== productionJobId) {
+      form.setFieldValue('productionJobOperationId', '');
+    }
     if (type !== InventoryRequisitionType.PRODUCTION) {
       form.setFieldValue('productionJobId', '');
     }
-  }, [type, productionJobId, form]);
+  }, [type, productionJobId, productionJobOperationId, form]);
 
   // Backend không tự suy ra LSX từ Job — cột "PO / Lý do" ở danh sách/chi tiết đọc thẳng
   // productionOrderId nên phải tự điền ngay khi chọn Job (appliedJobIdRef bên dưới).

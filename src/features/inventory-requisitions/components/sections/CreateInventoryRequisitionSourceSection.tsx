@@ -22,7 +22,10 @@ import {
 } from '@/components/ui/table';
 import { buildCreateInventoryRequisitionJobPickerColumns } from '@/features/inventory-requisitions/components/composites/CreateInventoryRequisitionJobPickerColumns';
 import { createInventoryRequisitionFormDefaultValues } from '@/features/inventory-requisitions/schemas/create-inventory-requisition.schema';
-import { productionJobOptionsQueryOptions } from '@/features/production-jobs/api';
+import {
+  productionJobOperationsQueryOptions,
+  productionJobOptionsQueryOptions,
+} from '@/features/production-jobs/api';
 import { withForm } from '@/hooks/use-app-form';
 import { appTableFeatures } from '@/lib/table-features';
 import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
@@ -69,6 +72,24 @@ export const CreateInventoryRequisitionSourceSection = withForm({
   render: function Render({ form, disabled }) {
     const type = useField({ form, name: 'type' }).state.value;
     const isJobFlow = type === InventoryRequisitionType.PRODUCTION;
+    const productionJobId = useField({ form, name: 'productionJobId' }).state
+      .value;
+
+    // Steps of the chosen job, labelled with the product they belong to: the same step name can
+    // run on several products of one job.
+    const jobOperationsQuery = useQuery({
+      ...productionJobOperationsQueryOptions(productionJobId),
+      enabled: isJobFlow && Boolean(productionJobId),
+      select: (bomItems) => [
+        { value: '', label: 'Cả JOB' },
+        ...bomItems.flatMap((bomItem) =>
+          bomItem.operations.map((operation) => ({
+            value: operation.id,
+            label: `${bomItem.code} · ${operation.name}`,
+          })),
+        ),
+      ],
+    });
 
     // Chọn Job bằng React Table đồng bộ với toàn hệ thống: backend lọc IN_PROGRESS trực tiếp qua statuses
     // — Job PENDING chưa có snapshot vật tư nào để lãnh (be-quanlysanxuat/docs/decisions/job-snapshot-at-start.md).
@@ -287,6 +308,19 @@ export const CreateInventoryRequisitionSourceSection = withForm({
               </span>
             </div>
           )}
+
+          {isJobFlow && productionJobId ? (
+            <form.AppField name="productionJobOperationId">
+              {(field) => (
+                <field.SelectField
+                  label="Công đoạn"
+                  options={jobOperationsQuery.data ?? []}
+                  isPending={jobOperationsQuery.isPending}
+                  disabled={disabled}
+                />
+              )}
+            </form.AppField>
+          ) : null}
         </div>
       </div>
     );

@@ -90,14 +90,24 @@ export const CreateInventoryRequisitionPickerSection = withForm({
     const type = useField({ form, name: 'type' }).state.value;
     const productionJobId = useField({ form, name: 'productionJobId' }).state
       .value;
+    const productionJobOperationId = useField({
+      form,
+      name: 'productionJobOperationId',
+    }).state.value;
     const isJobFlow = type === InventoryRequisitionType.PRODUCTION;
+    const jobId = isJobFlow ? productionJobId || undefined : undefined;
+    // An operation only narrows the list inside a chosen job.
+    const jobOperationId = jobId
+      ? productionJobOperationId || undefined
+      : undefined;
 
     const itemsField = useField({ form, name: 'items' });
     const items = itemsField.state.value;
 
     const linesQuery = useQuery({
       ...requisitionLinesQueryOptions({
-        productionJobId: isJobFlow ? productionJobId || undefined : undefined,
+        productionJobId: jobId,
+        productionJobOperationId: jobOperationId,
         page,
         limit: pageSize,
         q: debouncedQ.trim() || undefined,
@@ -171,6 +181,7 @@ export const CreateInventoryRequisitionPickerSection = withForm({
           disabled,
           allChecked,
           hasPickableRows: pickableRows.length > 0,
+          showOperationQuantity: Boolean(jobOperationId),
           onToggleRow: toggleRow,
           onToggleAll: toggleAll,
         }),
@@ -179,6 +190,7 @@ export const CreateInventoryRequisitionPickerSection = withForm({
         disabled,
         allChecked,
         pickableRows.length,
+        jobOperationId,
         toggleRow,
         toggleAll,
       ],

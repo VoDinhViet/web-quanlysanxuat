@@ -4,6 +4,8 @@ import { getRequisitionLines } from '@/features/inventory-requisitions/api/serve
 
 type RequisitionLinesParams = {
   productionJobId?: string;
+  // Narrows to the supplies used at this step of the job.
+  productionJobOperationId?: string;
   page: number;
   limit: number;
   q?: string;

@@ -76,6 +76,8 @@ export const createInventoryRequisitionSchema = z
     departmentId: z.string().trim().transform(emptyToUndefined),
     productionOrderId: z.string().trim().transform(emptyToUndefined),
     productionJobId: z.string().trim().transform(emptyToUndefined),
+    // One step of the job; empty means the whole job (backend E374 if not the job's own step).
+    productionJobOperationId: z.string().trim().transform(emptyToUndefined),
     reason: z
       .string()
       .trim()
@@ -111,6 +113,7 @@ export const createInventoryRequisitionFormDefaultValues: CreateInventoryRequisi
     departmentId: '',
     productionOrderId: '',
     productionJobId: '',
+    productionJobOperationId: '',
     reason: '',
     note: '',
     items: [],

@@ -22,6 +22,8 @@ function resolveApproveInventoryRequisitionErrorMessage(
       return 'Có dòng vật tư vượt quá số lượng có thể lãnh — kiểm tra lại tồn kho.';
     case 'inventory_requisition_item.error.quantity_exceeds_bom_remaining':
       return 'Có dòng vật tư vượt quá số lượng BOM còn lại của Job.';
+    case 'inventory_requisition.error.operation_not_in_job':
+      return 'Công đoạn của phiếu không thuộc Job. Sửa phiếu, chọn lại công đoạn rồi duyệt.';
     case 'auth.error.forbidden':
       return 'Bạn không có quyền duyệt phiếu lãnh vật tư này.';
     default:

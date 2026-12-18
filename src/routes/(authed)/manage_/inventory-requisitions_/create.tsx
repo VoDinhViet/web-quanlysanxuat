@@ -7,6 +7,7 @@ import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type
 const inventoryRequisitionCreateSearchSchema = z.object({
   type: z.enum(InventoryRequisitionType).optional().catch(undefined),
   productionJobId: z.string().optional().catch(undefined),
+  productionJobOperationId: z.string().optional().catch(undefined),
 });
 
 export const Route = createFileRoute(

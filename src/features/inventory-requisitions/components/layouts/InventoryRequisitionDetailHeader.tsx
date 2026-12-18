@@ -101,6 +101,12 @@ export function InventoryRequisitionDetailHeader({
                 }
               />
             ) : null}
+            {detail.productionJob ? (
+              <MetaField
+                label="Công đoạn"
+                value={detail.productionJobOperation?.name ?? 'Cả JOB'}
+              />
+            ) : null}
             <MetaField label="Bộ phận" value={detail.department?.name ?? '—'} />
             <MetaField
               label="Ngày lãnh"

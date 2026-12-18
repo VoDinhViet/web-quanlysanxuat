@@ -1,4 +1,5 @@
 import type { FileResource } from '@/lib/types/file.type';
+import type { ProductionJobOperation } from '@/lib/types/production-job.type';
 // Lifecycle (be-quanlysanxuat/docs/workflows/inventory-requisition.md):
 // DRAFT --send--> PENDING_APPROVAL --approve--> APPROVED --(kho post PXK)--> ISSUED (điểm cuối)
 //                        |
@@ -67,6 +68,12 @@ export type InventoryRequisitionJobRef = {
   code: string;
 };
 
+/** Mirrors the backend's job operation ref on a requisition: the step it issues supplies for. */
+export type InventoryRequisitionJobOperationRef = Pick<
+  ProductionJobOperation,
+  'id' | 'code' | 'name' | 'sortOrder'
+>;
+
 /** Mirrors the backend's `OrderRefRes` as nested on `productionOrder`. */
 export type InventoryRequisitionOrderRef = {
   id: string;
@@ -103,6 +110,8 @@ export type InventoryRequisition = {
   // LSX liên quan — productionOrder.order.buyerPoNo là số PO hiển thị ở cột "PO / Lý do".
   productionOrder: InventoryRequisitionProductionOrderRef | null;
   productionJob: InventoryRequisitionJobRef | null;
+  // null: the requisition is for the whole job.
+  productionJobOperation: InventoryRequisitionJobOperationRef | null;
   // Lý do lãnh — chỉ có ý nghĩa khi type = OTHER.
   reason: string | null;
   creatorBy: InventoryRequisitionUserRef | null;
@@ -158,6 +167,8 @@ export type InventoryRequisitionLine = {
   reservedQuantity: number;
   issuableQuantity: number;
   availableQuantity: number;
+  // Exploded norm of the supply at the step being filtered; null without a step filter.
+  operationQuantity: number | null;
   suggestedQuantity: number | null;
   remainingBom: number | null;
   isFullyIssued: boolean;
