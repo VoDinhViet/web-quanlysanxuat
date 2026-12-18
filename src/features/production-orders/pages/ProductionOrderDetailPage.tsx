@@ -126,10 +126,12 @@ export function ProductionOrderDetailPage() {
           />
         </section>
 
-        <ProductionOrderNgAllowanceCard
-          key={production.id}
-          production={production}
-        />
+        {!production.usesNgThreshold && (
+          <ProductionOrderNgAllowanceCard
+            key={production.id}
+            production={production}
+          />
+        )}
 
         <ProductionOrderSignedFileCard
           key={production.id}

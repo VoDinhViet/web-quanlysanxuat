@@ -23,7 +23,9 @@ function resolveCreateJobOperationReportErrorMessage(error: unknown): string {
     case 'production_job_operation.error.outsource_not_editable':
       return 'Công đoạn gia công ngoài tự cập nhật khi nhận hàng (OS-IN), không nhập tay.';
     case 'production_job_operation.error.assembly_not_ready':
-      return 'Chưa thể báo cáo công đoạn Lắp ráp vì vẫn còn chi tiết khác trong Job chưa hoàn thành.';
+      return 'Chưa thể báo cáo công đoạn này vì bước đứng trước hoặc chi tiết khác trong Job chưa hoàn thành.';
+    case 'production_execution.error.report_exceeds_input':
+      return 'SL đạt + SL không đạt không được vượt mức đầu vào của công đoạn.';
     case 'production_execution.error.operation_closed_manually':
       return 'Công đoạn đã đóng tay — mở lại công đoạn để nhập báo cáo.';
     case 'production_job_operation.error.quantity_required':

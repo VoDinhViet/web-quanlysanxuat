@@ -154,6 +154,9 @@ export type ProductionJobOperation = {
   /** Job đang sản xuất, công đoạn chưa xong và mọi bước đứng trước (nếu có) đã xong. */
   isReady: boolean;
   plannedQuantity: number;
+  /** Input level of the NG-threshold rule (what the previous step passed on, or planned + NG % for
+   *  the first step); null on a legacy Job, which keeps the old plan-based rule. */
+  inputQuantity: number | null;
   completedQuantity: number;
   rejectedQuantity: number;
   completedDate: string | null;

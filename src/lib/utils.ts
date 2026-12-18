@@ -2,6 +2,8 @@ import type { ClassValue } from 'clsx';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
+import type { ProductionJobOperation } from '@/lib/types/production-job.type';
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
@@ -60,4 +62,26 @@ export function buildOptionsFromLabels<T extends string>(
     value,
     label: labels[value],
   }));
+}
+
+// NG-threshold Job: the quantity good pieces must reach before the operation may be closed (the
+// plan, capped by the input it received); null on a legacy Job, which closes below plan.
+export function getRequiredQuantity(
+  operation: ProductionJobOperation,
+): number | null {
+  if (operation.inputQuantity === null) return null;
+
+  return Math.min(operation.plannedQuantity, operation.inputQuantity);
+}
+
+export function hasReachedRequiredQuantity(
+  operation: ProductionJobOperation,
+): boolean {
+  const requiredQuantity = getRequiredQuantity(operation);
+
+  return (
+    requiredQuantity === null ||
+    (operation.completedQuantity > 0 &&
+      operation.completedQuantity >= requiredQuantity)
+  );
 }

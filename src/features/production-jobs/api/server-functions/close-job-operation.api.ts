@@ -19,7 +19,9 @@ function resolveCloseJobOperationErrorMessage(error: unknown): string {
     case 'production_execution.error.operation_already_completed':
       return 'Công đoạn đã hoàn thành hoặc đã được đóng. Vui lòng tải lại trang.';
     case 'production_job_operation.error.assembly_not_ready':
-      return 'Chưa thể đóng công đoạn Lắp ráp vì vẫn còn chi tiết khác trong Job chưa hoàn thành.';
+      return 'Chưa thể đóng công đoạn vì bước đứng trước hoặc chi tiết khác trong Job chưa hoàn thành.';
+    case 'production_execution.error.manual_close_not_allowed':
+      return 'SL đạt chưa chạm mức yêu cầu của công đoạn nên chưa đóng được.';
     case 'production_execution.error.operation_not_assigned':
       return 'Bạn không được phân công công đoạn này.';
     case 'auth.error.forbidden':
@@ -29,15 +31,15 @@ function resolveCloseJobOperationErrorMessage(error: unknown): string {
   }
 }
 
-// Closes an operation by hand while its good quantity is still below plan; the reason is required
-// and goes into the Job's log. POST /production-execution/operations/:jobOperationId/close → 204.
+// Closes an operation by hand. A legacy Job closes below plan with a required reason that goes into
+// the Job's log; an NG-threshold Job closes once the required quantity is reached, no reason. POST /production-execution/operations/:jobOperationId/close → 204.
 export const closeJobOperation = createServerFn({ method: 'POST' })
   .validator(closeJobOperationSchema)
   .handler(async ({ data }): Promise<void> => {
     try {
       await http.post(
         `/api/production-execution/operations/${data.jobOperationId}/close`,
-        { reason: data.reason },
+        { reason: data.reason || undefined },
       );
     } catch (error) {
       logHttpError(error, 'closeJobOperation');

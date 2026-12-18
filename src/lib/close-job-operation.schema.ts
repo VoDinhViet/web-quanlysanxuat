@@ -6,11 +6,9 @@ import { z } from 'zod';
 // `production_job_operations` id, not the catalog operation id.
 export const closeJobOperationSchema = z.object({
   jobOperationId: z.uuid(),
-  reason: z
-    .string()
-    .trim()
-    .min(1, 'Vui lòng nhập lý do đóng công đoạn')
-    .max(500, 'Lý do tối đa 500 ký tự'),
+  // Required on a legacy Job (CloseJobOperationDialog checks it); an NG-threshold Job closes
+  // with an empty one.
+  reason: z.string().trim().max(500, 'Lý do tối đa 500 ký tự'),
 });
 
 export type CloseJobOperationSchema = z.infer<typeof closeJobOperationSchema>;

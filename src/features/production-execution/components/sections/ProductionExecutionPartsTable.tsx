@@ -125,7 +125,9 @@ export function ProductionExecutionPartsTable({
                 index={index}
                 jobStatus={jobStatus}
                 isAssemblyBlocked={
-                  row.bomItem.itemType === 'FG' && hasPendingNonFgOperations
+                  row.bomItem.itemType === 'FG' &&
+                  row.operation.inputQuantity === null &&
+                  hasPendingNonFgOperations
                 }
                 outsourceableByOperationId={outsourceableByOperationId}
               />
@@ -189,6 +191,11 @@ function PartTableRow({
         </TableCell>
         <TableCell className="text-center tabular-nums">
           {decimalFormatter.format(operation.plannedQuantity)}
+          {operation.inputQuantity !== null && (
+            <p className="text-xs text-muted-foreground">
+              Đầu vào {decimalFormatter.format(operation.inputQuantity)}
+            </p>
+          )}
         </TableCell>
         <TableCell className="text-center tabular-nums">
           <span className="font-medium text-foreground">

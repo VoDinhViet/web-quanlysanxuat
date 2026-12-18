@@ -12,6 +12,7 @@ import type {
   ProductionJobOperation,
 } from '@/lib/types/production-job.type';
 import { ProductionJobStatus } from '@/lib/types/production-job.type';
+import { hasReachedRequiredQuantity } from '@/lib/utils';
 
 type JobOperationManualCloseActionProps = {
   row: JobOperationReportRow;
@@ -19,7 +20,8 @@ type JobOperationManualCloseActionProps = {
 };
 
 // "Đóng" while the operation is still open; reopening a hand-closed one is in the note. Shown
-// only on an in-progress Job and for production-execution:close.
+// only on an in-progress Job and for production-execution:close. On an NG-threshold Job the
+// button stays disabled until the good quantity reaches the required quantity.
 export function JobOperationManualCloseAction({
   row,
   jobStatus,
@@ -41,6 +43,12 @@ export function JobOperationManualCloseAction({
             type="button"
             size="sm"
             variant="outline"
+            disabled={!hasReachedRequiredQuantity(operation)}
+            title={
+              hasReachedRequiredQuantity(operation)
+                ? undefined
+                : 'SL đạt chưa chạm mức yêu cầu của công đoạn'
+            }
             className="border-warning/60 text-warning-ink hover:bg-warning-soft hover:text-warning-ink"
           >
             <LockKeyhole className="size-3.5" />
@@ -95,7 +103,7 @@ export function JobOperationManualCloseNote({
         <div className="min-w-0 whitespace-normal">
           <p className="text-sm text-foreground">
             <span className="font-semibold">Đóng tay vì:</span>{' '}
-            {operation.manualCloseReason}
+            {operation.manualCloseReason ?? 'đạt mức yêu cầu'}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
             {operation.manualClosedBy?.fullName ?? 'Không rõ người đóng'} đóng

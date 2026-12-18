@@ -89,6 +89,8 @@ export type ProductionOrderDetail = {
   // trong hai có giá trị; cả hai null = chưa đặt. Vượt mức chỉ cảnh báo.
   allowedNgPercent: number | null;
   allowedNgQuantity: number | null;
+  // Every Job follows the NG-threshold rule, so the per-operation allowance above does not apply.
+  usesNgThreshold: boolean;
 };
 
 /** Mirrors the backend's `production_order_logs.action` column. `COMPLETED` ghi khi LSX tự đóng
