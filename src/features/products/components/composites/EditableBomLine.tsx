@@ -8,6 +8,7 @@ import type { ReactNode } from 'react';
 import { useState } from 'react';
 
 import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
+import { SuppliedBySelect } from '@/components/shared/primitives/SuppliedBySelect';
 import { TableTextCellInput } from '@/components/shared/primitives/TableTextCellInput';
 import { Button } from '@/components/ui/button';
 import { TableCell, TableRow } from '@/components/ui/table';
@@ -23,7 +24,6 @@ import {
 } from '@/features/products/components/primitives/BomLineSummary';
 import { BomTreeGuides } from '@/features/products/components/primitives/BomTreeGuides';
 import { ProductOperationSelect } from '@/features/products/components/primitives/ProductOperationSelect';
-import { SuppliedBySelect } from '@/features/products/components/primitives/SuppliedBySelect';
 import type { UseProductBomResult } from '@/features/products/hooks/use-product-bom';
 import { factorFormatter } from '@/lib/currency';
 import type { BomLine, SuppliedByParty } from '@/lib/types/bom-line.type';

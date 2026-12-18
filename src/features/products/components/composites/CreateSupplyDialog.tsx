@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, Box, CheckCircle } from '@solar-icons/react';
 import { useState } from 'react';
-
+import { SuppliedBySelect } from '@/components/shared/primitives/SuppliedBySelect';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -21,7 +21,6 @@ import {
 import { SuppliesPickerTable } from '@/features/products/components/composites/SuppliesPickerTable';
 import type { SupplyPickerRow } from '@/features/products/components/composites/SupplyPickerColumns';
 import { ProductOperationSelect } from '@/features/products/components/primitives/ProductOperationSelect';
-import { SuppliedBySelect } from '@/features/products/components/primitives/SuppliedBySelect';
 import type { CreateBomLineSchema } from '@/features/products/schemas/create-bom-line.schema';
 import type { SuppliedByParty } from '@/lib/types/bom-line.type';
 import type { ProductOperation } from '@/lib/types/operation.type';

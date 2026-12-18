@@ -70,7 +70,7 @@ function QuantityInput({ productionJobId, issue }: QuantityInputProps) {
     <NumericFormat
       customInput={Input}
       aria-label={`Số lượng cần của ${issue.item.code}`}
-      className="h-8 w-28 text-right text-xs tabular-nums"
+      className="h-8 w-24 text-right text-xs tabular-nums"
       value={draft === null ? issue.requiredQty : (draft ?? '')}
       thousandSeparator="."
       decimalSeparator=","
