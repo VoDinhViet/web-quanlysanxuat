@@ -1,19 +1,13 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { outboundOrdersSearchSchema } from '@/features/outbound-orders/schemas/outbound-orders-search.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 const defaultExportFilename = 'don-giao-hang.xlsx';
 
 function resolveExportOutboundOrdersErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'auth.error.forbidden':
       return 'Bạn không có quyền xuất Excel danh sách đơn giao hàng.';
     default:

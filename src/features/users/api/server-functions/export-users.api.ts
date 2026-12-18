@@ -1,19 +1,13 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { usersSearchSchema } from '@/features/users/schemas/users-search.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 const defaultExportFilename = 'nhan-su.xlsx';
 
 function resolveExportUsersErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'auth.error.forbidden':
       return 'Bạn không có quyền xuất Excel danh sách nhân sự.';
     default:

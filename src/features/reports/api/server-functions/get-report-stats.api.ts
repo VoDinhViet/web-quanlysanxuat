@@ -1,8 +1,6 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 import { z } from 'zod';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import type { ReportStats } from '@/lib/types/report.type';
 
 // Independent of any one consumer's search schema — `/manage`'s date range is the only caller
@@ -15,11 +13,7 @@ const getReportStatsParamsSchema = z.object({
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveGetReportStatsErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'auth.error.forbidden':
       return 'Bạn không có quyền xem báo cáo tổng quan.';
     default:

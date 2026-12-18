@@ -1,10 +1,8 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { updateSupplierSchema } from '@/features/suppliers/schemas/update-supplier.schema';
 import { resolveApiFileId, resolveApiFileIds } from '@/lib/file-field.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
 type SupplierRepresentativePayload = {
   name: string;
@@ -42,11 +40,7 @@ const updateSupplierPayloadSchema = updateSupplierSchema.transform(
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveUpdateSupplierErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'supplier.error.tax_code_exists':
       return 'Mã số thuế đã tồn tại.';
     case 'supplier.error.code_exists':

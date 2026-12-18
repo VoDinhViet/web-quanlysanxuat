@@ -2,18 +2,13 @@ import { notFound } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
 import axios from 'axios';
 import { z } from 'zod';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import type { OutsourcingOrderDetail } from '@/lib/types/outsourcing-order.type';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveGetOutsourcingOrderErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'outsourcing_order.error.not_found':
       return 'Không tìm thấy phiếu gia công ngoài.';
     case 'auth.error.forbidden':

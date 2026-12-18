@@ -1,10 +1,8 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { createUserSchema } from '@/features/users/schemas/create-user.schema';
 import { resolveApiFileId } from '@/lib/file-field.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
 // The form holds the whole uploaded-file object so it can render a preview; the
 // backend only wants the file id.
@@ -18,11 +16,7 @@ const createUserPayloadSchema = createUserSchema.transform(
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveCreateUserErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'credential.error.username_or_email_exists':
       return 'Tên đăng nhập hoặc email đăng nhập đã tồn tại.';
     case 'credential.error.email_exists':

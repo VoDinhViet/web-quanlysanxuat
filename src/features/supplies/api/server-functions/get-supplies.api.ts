@@ -1,7 +1,5 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 import { z } from 'zod';
-import type { ApiErrorResponse } from '@/lib/http';
 import { http, logHttpError } from '@/lib/http';
 import { ItemStatus } from '@/lib/types/item.type';
 import type { PaginatedResponse } from '@/lib/types/pagination.type';
@@ -9,17 +7,6 @@ import type { Supply } from '@/lib/types/supply.type';
 import { optional } from '@/lib/zod-transforms';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
-
-function resolveGetSuppliesErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
-    default:
-      return GENERIC_ERROR_MESSAGE;
-  }
-}
 
 // Broader than any single caller's own search schema — see get-business-partners.api.ts for why
 // (route-facing `suppliesSearchSchema` stays local to the supplies route, this one just needs
@@ -48,6 +35,6 @@ export const getSupplies = createServerFn({ method: 'GET' })
     } catch (error) {
       logHttpError(error, 'getSupplies');
 
-      throw new Error(resolveGetSuppliesErrorMessage(error));
+      throw new Error(GENERIC_ERROR_MESSAGE);
     }
   });

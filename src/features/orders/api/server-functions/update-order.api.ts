@@ -1,10 +1,8 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { updateOrderSchema } from '@/features/orders/schemas/update-order.schema';
 import { resolveApiFileIds } from '@/lib/file-field.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import { OrderStatus } from '@/lib/types/order.type';
 
 // Every field is already wire-ready by the time this runs — string->number mapping happens
@@ -32,11 +30,7 @@ const updateOrderPayloadSchema = updateOrderSchema.transform(
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveUpdateOrderErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'order.error.not_found':
       return 'Không tìm thấy đơn hàng.';
     case 'order.error.not_editable':

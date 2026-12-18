@@ -1,10 +1,8 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { createOrderSchema } from '@/features/orders/schemas/create-order.schema';
 import { resolveApiFileIds } from '@/lib/file-field.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import type { OrderDetail } from '@/lib/types/order.type';
 
 // Every field is already wire-ready by the time this runs — string->number
@@ -23,11 +21,7 @@ const createOrderPayloadSchema = createOrderSchema.transform(
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveCreateOrderErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'order.error.code_exists':
       return 'Mã đơn hàng đã tồn tại.';
     case 'order.error.partner_not_found':

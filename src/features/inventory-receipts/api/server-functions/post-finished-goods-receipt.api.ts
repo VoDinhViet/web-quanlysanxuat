@@ -1,18 +1,12 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 import { z } from 'zod';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import { emptyToUndefined } from '@/lib/zod-transforms';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolvePostFinishedGoodsReceiptErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'inventory_document.error.invalid_status_transition':
       return 'Phiếu đã đổi trạng thái. Vui lòng tải lại trang.';
     case 'inventory_document.error.item_not_found':

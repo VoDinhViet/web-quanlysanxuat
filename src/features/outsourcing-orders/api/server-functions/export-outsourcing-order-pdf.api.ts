@@ -1,22 +1,16 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 import { z } from 'zod';
 import {
   arrayBufferToBase64,
   getFilenameFromContentDisposition,
 } from '@/lib/export';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 const defaultExportFilename = 'phieu-xuat-gia-cong-ngoai.pdf';
 
 function resolveExportOutsourcingOrderPdfErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'outsourcing_order.error.not_found':
       return 'Không tìm thấy phiếu xuất gia công ngoài.';
     case 'auth.error.forbidden':

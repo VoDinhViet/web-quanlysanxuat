@@ -1,8 +1,6 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 import { z } from 'zod';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import type { ProductionProgress } from '@/lib/types/report.type';
 
 const getProductionProgressParamsSchema = z.object({
@@ -13,11 +11,7 @@ const getProductionProgressParamsSchema = z.object({
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveGetProductionProgressErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'auth.error.forbidden':
       return 'Bạn không có quyền xem tiến độ sản xuất.';
     default:

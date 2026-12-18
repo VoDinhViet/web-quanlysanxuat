@@ -1,18 +1,12 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { createPurchaseRequestItemsSchema } from '@/features/purchase-requests/schemas/create-purchase-request-items.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveCreatePurchaseRequestItemsErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'purchase_request.error.not_found':
       return 'Không tìm thấy đề xuất mua hàng.';
     case 'purchase_request.error.archived':

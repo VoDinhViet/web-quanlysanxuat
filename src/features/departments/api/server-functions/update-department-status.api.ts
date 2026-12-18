@@ -1,18 +1,12 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { updateDepartmentStatusSchema } from '@/features/departments/schemas/update-department-status.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveUpdateDepartmentStatusErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'department.error.not_found':
       return 'Không tìm thấy phòng ban.';
     case 'auth.error.forbidden':

@@ -1,18 +1,12 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { createUnitSchema } from '@/features/units/schemas/create-unit.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveCreateUnitErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'unit.error.code_exists':
       return 'Mã đơn vị tính đã tồn tại.';
     case 'auth.error.forbidden':

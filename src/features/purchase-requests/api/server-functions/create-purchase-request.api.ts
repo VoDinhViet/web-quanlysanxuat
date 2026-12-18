@@ -1,18 +1,12 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { createPurchaseRequestSchema } from '@/features/purchase-requests/schemas/create-purchase-request.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveCreatePurchaseRequestErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'purchase_request.error.no_items':
       return 'Đề xuất cần ít nhất một dòng vật tư.';
     case 'purchase_request_item.error.duplicate_item':

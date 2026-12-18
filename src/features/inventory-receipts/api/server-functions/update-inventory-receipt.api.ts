@@ -1,19 +1,13 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { RECEIPT_DATE_OUT_OF_RANGE_MESSAGE } from '@/features/inventory-receipts/constants/receipt-date';
 import { updateInventoryReceiptSchema } from '@/features/inventory-receipts/schemas/update-inventory-receipt.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveUpdateInventoryReceiptErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'inventory_document.error.not_found':
       return 'Không tìm thấy phiếu nhập kho.';
     case 'inventory_document.error.invalid_status_transition':

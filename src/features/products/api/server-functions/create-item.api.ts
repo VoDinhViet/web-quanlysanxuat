@@ -1,10 +1,8 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { createProductSchema } from '@/features/products/schemas/create-product.schema';
 import { resolveApiFileId, resolveApiFileIds } from '@/lib/file-field.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
 // The form holds the whole uploaded-file object so it can render a preview; the
 // backend only wants the file id(s).
@@ -20,11 +18,7 @@ const createProductPayloadSchema = createProductSchema.transform(
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveCreateItemErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'item.error.code_exists':
       return 'Mã + phiên bản này đã tồn tại.';
     case 'file.error.not_found':

@@ -1,20 +1,14 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { purchaseLedgerSearchSchema } from '@/features/purchase-ledger/schemas/purchase-ledger-search.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import type { PaginatedResponse } from '@/lib/types/pagination.type';
 import type { PurchaseLedgerApiRow } from '@/lib/types/purchase-ledger.type';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveGetPurchaseLedgerErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'auth.error.forbidden':
       return 'Bạn không có quyền xem sổ cái mua hàng.';
     default:

@@ -1,22 +1,16 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 import { z } from 'zod';
 import {
   arrayBufferToBase64,
   getFilenameFromContentDisposition,
 } from '@/lib/export';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 const defaultExportFilename = 'phieu-xuat-tra-nha-cung-cap.pdf';
 
 function resolveExportSupplierReturnPdfErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'supplier_return.error.not_found':
       return 'Không tìm thấy phiếu xuất trả nhà cung cấp.';
     case 'auth.error.forbidden':

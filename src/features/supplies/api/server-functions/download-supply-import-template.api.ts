@@ -1,22 +1,16 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import {
   arrayBufferToBase64,
   getFilenameFromContentDisposition,
 } from '@/lib/export';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 const defaultTemplateFilename = 'mau-nhap-vat-tu.xlsx';
 
 function resolveDownloadTemplateErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'auth.error.forbidden':
       return 'Bạn không có quyền tải file mẫu nhập vật tư.';
     default:

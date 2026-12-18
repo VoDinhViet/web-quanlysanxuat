@@ -1,10 +1,8 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { confirmIqcSchema } from '@/features/iqc/schemas/confirm-iqc.schema';
 import { resolveApiFileIds } from '@/lib/file-field.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import { IqcResult } from '@/lib/types/iqc.type';
 
 // `totalQuantity` is FE-only (see confirm-iqc.schema.ts) — dropped here, never sent.
@@ -34,11 +32,7 @@ const confirmIqcPayloadSchema = confirmIqcSchema.transform(
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveConfirmIqcErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'iqc_inspection.error.not_found':
       return 'Không tìm thấy phiếu IQC.';
     case 'iqc.error.cancelled':

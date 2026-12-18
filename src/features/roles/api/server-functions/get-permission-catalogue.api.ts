@@ -1,7 +1,5 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import type { PermissionCode } from '@/lib/types/permission.type';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
@@ -26,11 +24,7 @@ export type PermissionCatalogueResource = {
 };
 
 function resolveGetPermissionCatalogueErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'auth.error.forbidden':
       return 'Bạn không có quyền xem danh mục quyền hạn.';
     default:

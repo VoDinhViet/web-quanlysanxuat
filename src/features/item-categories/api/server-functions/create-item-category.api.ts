@@ -1,19 +1,13 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { createItemCategorySchema } from '@/features/item-categories/schemas/create-item-category.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import { emptyToUndefined } from '@/lib/zod-transforms';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveCreateItemCategoryErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'item_category.error.code_exists':
       return 'Mã nhóm vật tư đã tồn tại.';
     case 'auth.error.forbidden':

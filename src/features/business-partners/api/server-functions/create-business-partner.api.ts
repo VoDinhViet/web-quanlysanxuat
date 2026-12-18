@@ -1,19 +1,13 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { createBusinessPartnerSchema } from '@/features/business-partners/schemas/create-business-partner.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import type { BusinessPartner } from '@/lib/types/business-partner.type';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveCreateBusinessPartnerErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'business_partner.error.code_exists':
       return 'Mã khách hàng đã tồn tại.';
     case 'business_partner.error.tax_code_exists':

@@ -1,10 +1,8 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { createQuotationFormSchema } from '@/features/purchase-quotations/schemas/create-purchase-quotation.schema';
 import { resolveApiFileIds } from '@/lib/file-field.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import { emptyToUndefined } from '@/lib/zod-transforms';
 
 // Mirrors CreateQuotationReqDto exactly — one POST carries the whole item→allocations/suppliers
@@ -44,11 +42,7 @@ const createQuotationPayloadSchema = createQuotationFormSchema.transform(
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveCreatePurchaseQuotationErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'supplier.error.not_found':
       return 'Nhà cung cấp không tồn tại.';
     case 'purchase_ledger.error.line_not_purchasable':

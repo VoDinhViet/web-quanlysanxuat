@@ -1,7 +1,5 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 import { z } from 'zod';
-import type { ApiErrorResponse } from '@/lib/http';
 import { http, logHttpError } from '@/lib/http';
 import { toEndOfDayUtcIso } from '@/lib/time';
 import type { ProductInventoryItem } from '@/lib/types/inventory-product.type';
@@ -9,17 +7,6 @@ import type { PaginatedResponse } from '@/lib/types/pagination.type';
 import { optional } from '@/lib/zod-transforms';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
-
-function resolveGetProductInventoryErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
-    default:
-      return GENERIC_ERROR_MESSAGE;
-  }
-}
 
 const getProductInventorySchema = z
   .object({
@@ -48,7 +35,7 @@ export const getProductInventory = createServerFn({ method: 'GET' })
       } catch (error) {
         logHttpError(error, 'getProductInventory');
 
-        throw new Error(resolveGetProductInventoryErrorMessage(error));
+        throw new Error(GENERIC_ERROR_MESSAGE);
       }
     },
   );

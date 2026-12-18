@@ -1,9 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { ordersSearchSchema } from '@/features/orders/schemas/orders-search.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import type { Order, OrderStatus } from '@/lib/types/order.type';
 import type { PaginatedResponse, SortOrder } from '@/lib/types/pagination.type';
 
@@ -35,11 +33,7 @@ const getOrdersParamsSchema = ordersSearchSchema.transform(
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveGetOrdersErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'order.error.invalid_date_range':
       return 'Khoảng ngày đặt hàng không hợp lệ.';
     case 'auth.error.forbidden':

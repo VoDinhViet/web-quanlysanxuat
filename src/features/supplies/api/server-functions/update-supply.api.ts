@@ -1,10 +1,8 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { updateSupplySchema } from '@/features/supplies/schemas/update-supply.schema';
 import { resolveApiFileId } from '@/lib/file-field.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
 // `image` carries a display URL the backend has no field for — only the file id goes on the
 // wire. No `type` on the wire — this feature never changes an item's type away from SUPPLY.
@@ -18,11 +16,7 @@ const updateSupplyPayloadSchema = updateSupplySchema.transform(
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveUpdateSupplyErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'item.error.not_found':
       return 'Không tìm thấy vật tư.';
     case 'item.error.code_exists':

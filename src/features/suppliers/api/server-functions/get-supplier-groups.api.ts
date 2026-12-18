@@ -1,22 +1,9 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
-import type { ApiErrorResponse } from '@/lib/http';
 import { http, logHttpError } from '@/lib/http';
 import type { PaginatedResponse } from '@/lib/types/pagination.type';
 import type { SupplierGroupRef } from '@/lib/types/supplier.type';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
-
-function resolveGetSupplierGroupsErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
-    default:
-      return GENERIC_ERROR_MESSAGE;
-  }
-}
 
 export const getSupplierGroups = createServerFn({ method: 'GET' }).handler(
   async (): Promise<SupplierGroupRef[]> => {
@@ -30,7 +17,7 @@ export const getSupplierGroups = createServerFn({ method: 'GET' }).handler(
     } catch (error) {
       logHttpError(error, 'getSupplierGroups');
 
-      throw new Error(resolveGetSupplierGroupsErrorMessage(error));
+      throw new Error(GENERIC_ERROR_MESSAGE);
     }
   },
 );

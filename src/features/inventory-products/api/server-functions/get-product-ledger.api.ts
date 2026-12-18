@@ -1,24 +1,11 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 import { z } from 'zod';
-import type { ApiErrorResponse } from '@/lib/http';
 import { http, logHttpError } from '@/lib/http';
 import type { PaginatedResponse } from '@/lib/types/pagination.type';
 import type { ProductLedgerEntry } from '@/lib/types/product-ledger.type';
 import { optional } from '@/lib/zod-transforms';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
-
-function resolveGetProductLedgerErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
-    default:
-      return GENERIC_ERROR_MESSAGE;
-  }
-}
 
 // `endDate` means "đến hết ngày này" — the backend's GetProductLedgerReqDto already gives it an
 // exclusive-next-day boundary server-side, so a bare "yyyy-MM-dd" is sent as-is, same idiom as
@@ -45,6 +32,6 @@ export const getProductLedger = createServerFn({ method: 'GET' })
     } catch (error) {
       logHttpError(error, 'getProductLedger');
 
-      throw new Error(resolveGetProductLedgerErrorMessage(error));
+      throw new Error(GENERIC_ERROR_MESSAGE);
     }
   });

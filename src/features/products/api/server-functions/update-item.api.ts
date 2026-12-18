@@ -1,10 +1,8 @@
 import { createServerFn } from '@tanstack/react-start';
-import axios from 'axios';
 
 import { updateProductSchema } from '@/features/products/schemas/update-product.schema';
 import { resolveApiFileId, resolveApiFileIds } from '@/lib/file-field.schema';
-import type { ApiErrorResponse } from '@/lib/http';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
 // `image`/`files` carry a display URL the backend has no field for — only the file id(s) go on
 // the wire. `updateProductSchema` already leaves every other field wire-ready (emptyToNull-
@@ -21,11 +19,7 @@ const updateProductPayloadSchema = updateProductSchema.transform(
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 function resolveUpdateItemErrorMessage(error: unknown): string {
-  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    return GENERIC_ERROR_MESSAGE;
-  }
-
-  switch (error.response?.data.errorCode) {
+  switch (getApiErrorCode(error)) {
     case 'item.error.not_found':
       return 'Không tìm thấy sản phẩm.';
     case 'item.error.code_exists':
