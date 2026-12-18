@@ -97,7 +97,7 @@ export type Item = {
 // Mirrors the backend's ItemIssueRes (GET /api/items/:itemId/issues,
 // paginated, `q` filters code/name) — "Thành phần vật tư" tab: every SUPPLY
 // this product consumes through its BOM and its nested products, one entry
-// per supply (no per-line `id`/`sortOrder`/`note`, see BomLine in
+// per supply (no per-line `id`/`note`, see BomLine in
 // bom-line.type.ts for the lines).
 //
 // `requiredQty` is the exploded amount for 1 unit of the root item —

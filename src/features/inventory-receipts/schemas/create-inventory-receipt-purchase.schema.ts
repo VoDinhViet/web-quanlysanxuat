@@ -5,8 +5,6 @@ import {
   RECEIPT_DATE_OUT_OF_RANGE_MESSAGE,
 } from '@/features/inventory-receipts/constants/receipt-date';
 
-import { InventoryReceiptAssetType } from '@/lib/types/inventory-receipt.type';
-
 // Bước ③ của wizard "Nhập kho từ PO" — một dòng cho mỗi dòng PO đã chọn ở bước ②. purchaseOrderCode/
 // itemLabel/itemUnit/itemImage/itemOnHand/requestedQuantity/remainingQuantity là UI-only (hiển thị lại không
 // cần fetch lần 2, cùng idiom inventory-receipt-item-form.schema.ts). Cố ý không có `unitPrice` —
@@ -78,7 +76,6 @@ export const createInventoryReceiptPurchaseFormSchema = z.object({
     .array(z.string().trim().min(1))
     .min(1, 'Vui lòng chọn ít nhất một PO cần nhập'),
   requiresIqc: z.enum(['no', 'yes']),
-  assetType: z.enum(InventoryReceiptAssetType),
   items: z
     .array(inventoryReceiptPurchaseItemSchema)
     .min(1, 'Cần ít nhất một dòng vật tư'),
@@ -93,6 +90,5 @@ export const createInventoryReceiptPurchaseFormDefaultValues: CreateInventoryRec
     receiptDate: '',
     purchaseOrderIds: [],
     requiresIqc: 'no',
-    assetType: InventoryReceiptAssetType.COMPANY,
     items: [],
   };

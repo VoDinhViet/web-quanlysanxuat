@@ -2,6 +2,7 @@ import { AltArrowLeft } from '@solar-icons/react';
 import { format, parseISO } from 'date-fns';
 import type { ReactNode } from 'react';
 
+import { PartnerSuppliedBadge } from '@/components/shared/primitives/PartnerSuppliedBadge';
 import { LinkButton } from '@/components/ui/button';
 import { InventoryReceiptDetailActions } from '@/features/inventory-receipts/components/layouts/InventoryReceiptDetailActions';
 import {
@@ -12,7 +13,6 @@ import { InventoryReceiptSourceCell } from '@/features/inventory-receipts/compon
 import { vnZone } from '@/lib/time';
 import type { InventoryReceiptDetail } from '@/lib/types/inventory-receipt.type';
 import {
-  inventoryReceiptAssetTypeLabels,
   inventoryReceiptTypeLabels,
   ReceiptStockKind,
 } from '@/lib/types/inventory-receipt.type';
@@ -76,13 +76,10 @@ export function InventoryReceiptDetailHeader({
                   <InventoryReceiptItemTypeBadge
                     stockKind={inventoryReceipt.stockKind}
                   />
+                  {inventoryReceipt.suppliedBy === 'PARTNER' ? (
+                    <PartnerSuppliedBadge />
+                  ) : null}
                 </span>
-              }
-            />
-            <MetaField
-              label="Loại tài sản"
-              value={
-                inventoryReceiptAssetTypeLabels[inventoryReceipt.assetType]
               }
             />
           </div>

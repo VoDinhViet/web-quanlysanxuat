@@ -18,15 +18,9 @@ import { createInventoryReceiptPurchaseFormDefaultValues } from '@/features/inve
 import { withForm } from '@/hooks/use-app-form';
 import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
-import { inventoryReceiptAssetTypeLabels } from '@/lib/types/inventory-receipt.type';
-import { buildOptionsFromLabels } from '@/lib/utils';
 
-const assetTypeOptions = buildOptionsFromLabels(
-  inventoryReceiptAssetTypeLabels,
-);
-
-// Bước ③ — bật/tắt yêu cầu QC (IQC) cho cả phiếu, rồi nhập SL nhận thực tế + ghi chú cho từng
-// dòng đã seed từ bước ②. Footer + 2 khối ghi chú nghiệp vụ theo đúng ảnh mẫu.
+// Step ③: the QC choice for the whole receipt, then the received quantity and note of each line
+// seeded in step ②.
 export const CreateInventoryReceiptPurchaseItemsSection = withForm({
   defaultValues: createInventoryReceiptPurchaseFormDefaultValues,
   props: { disabled: false, isPoFetching: false },
@@ -93,17 +87,6 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
                   { value: 'no', label: 'Không yêu cầu QC' },
                   { value: 'yes', label: 'Yêu cầu QC' },
                 ]}
-              />
-            )}
-          </form.AppField>
-
-          <form.AppField name="assetType">
-            {(field) => (
-              <field.RadioPillField
-                label="Loại tài sản"
-                required
-                disabled={disabled}
-                options={assetTypeOptions}
               />
             )}
           </form.AppField>
@@ -205,21 +188,6 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
               {decimalFormatter.format(totalQuantity)}
             </span>
           </span>
-        </div>
-
-        <div className="mt-4 grid grid-cols-1 gap-3 text-xs text-muted-foreground sm:grid-cols-2">
-          <ul className="list-inside list-disc space-y-1">
-            <li>
-              “Số lượng nhận lần này” không được lớn hơn “Số lượng còn lại”.
-            </li>
-            <li>Có thể bỏ bớt (xóa) vật tư khỏi danh sách nhận lần này.</li>
-          </ul>
-          <ul className="list-inside list-disc space-y-1">
-            <li>
-              Tích chọn “Yêu cầu QC (IQC)” nếu cần kiểm tra chất lượng đầu vào.
-            </li>
-            <li>Có thể nhập ghi chú cho từng vật tư (nếu cần).</li>
-          </ul>
         </div>
       </div>
     );

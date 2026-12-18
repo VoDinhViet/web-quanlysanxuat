@@ -25,18 +25,6 @@ export const CreateInventoryReceiptOtherHeaderSection = withForm({
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
-          <form.AppField name="receiptDate">
-            {(field) => (
-              <field.DateField
-                label="Ngày nhập"
-                required
-                disabled={disabled}
-                minDate={min}
-                maxDate={max}
-              />
-            )}
-          </form.AppField>
-
           <form.AppField name="reason">
             {(field) => (
               <field.TextField
@@ -49,23 +37,23 @@ export const CreateInventoryReceiptOtherHeaderSection = withForm({
             )}
           </form.AppField>
 
-          <form.AppField name="note">
+          <form.AppField name="receiptDate">
             {(field) => (
-              <field.TextareaField
-                label="Ghi chú"
-                placeholder="Ghi chú hiển thị trên phiếu (nếu có)"
+              <field.DateField
+                label="Ngày nhập"
+                required
                 disabled={disabled}
-                className="sm:col-span-2 lg:col-span-4"
+                minDate={min}
+                maxDate={max}
               />
             )}
           </form.AppField>
 
-          {/* `requiresIqc` là boolean trong form state, cùng lý do
-              CreateInventoryReceiptReturnHeaderSection.tsx. */}
+          {/* `requiresIqc` stays a boolean, see CreateInventoryReceiptReturnHeaderSection.tsx. */}
           <form.Field name="requiresIqc">
             {(field) => (
-              <div className="space-y-1.5 sm:col-span-2 lg:col-span-4">
-                <span className="block text-xs font-medium text-foreground">
+              <div className="flex flex-col gap-3 sm:col-span-2 lg:col-span-4">
+                <span className="flex gap-2 text-xs leading-snug font-medium text-foreground">
                   Yêu cầu QC (IQC) <span className="text-destructive">*</span>
                 </span>
                 <RadioGroup
@@ -81,7 +69,7 @@ export const CreateInventoryReceiptOtherHeaderSection = withForm({
                     <Radio.Root
                       key={option.value}
                       value={option.value}
-                      className="cursor-pointer gap-2 rounded-md border border-input px-4 py-2 text-xs font-medium text-foreground data-checked:border-primary data-checked:bg-primary/5 data-checked:text-primary"
+                      className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-input px-4 text-xs font-medium text-foreground data-checked:border-primary data-checked:bg-primary/5 data-checked:text-primary"
                     >
                       {option.label}
                     </Radio.Root>
@@ -90,6 +78,17 @@ export const CreateInventoryReceiptOtherHeaderSection = withForm({
               </div>
             )}
           </form.Field>
+
+          <form.AppField name="note">
+            {(field) => (
+              <field.TextareaField
+                label="Ghi chú"
+                placeholder="Ghi chú hiển thị trên phiếu (nếu có)"
+                disabled={disabled}
+                className="sm:col-span-2 lg:col-span-4"
+              />
+            )}
+          </form.AppField>
         </div>
       </div>
     );

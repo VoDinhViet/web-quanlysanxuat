@@ -88,8 +88,8 @@ type InventoryReceiptItemTypeBadgeProps = {
   className?: string;
 };
 
-// Phân biệt phiếu nhập vật tư (SUPPLY) hay thành phẩm (FG) theo `stockKind` — trục khác với `assetType`
-// ("Vật tư công ty"/"Vật tư khách hàng" = ai sở hữu, không phải loại hàng gì).
+// What kind of goods a receipt holds (supplies or finished goods), by `stockKind`. Who supplies
+// them is a separate axis: `suppliedBy`, shown by PartnerSuppliedBadge.
 export function InventoryReceiptItemTypeBadge({
   stockKind,
   className,

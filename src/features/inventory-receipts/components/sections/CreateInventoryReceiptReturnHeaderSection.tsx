@@ -6,11 +6,9 @@ import { getReceiptDateRange } from '@/features/inventory-receipts/constants/rec
 import { createInventoryReceiptReturnFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-return.schema';
 import { withForm } from '@/hooks/use-app-form';
 
-// Bước ① của wizard "Khách hàng" — tính năng nhận vật tư DO khách hàng cung cấp (không phải
-// khách hàng trả lại hàng đã mua). Chỉ 1 loại phiếu cố định RETURN, không có field "Loại phiếu",
-// khác CreateInventoryReceiptHeaderSection.tsx ở combobox "Khách hàng cung cấp" thay cho các
-// combobox NCC/PO/Job. Cùng lý do, `assetType` cũng khoá cứng PARTNER (không hiện field chọn) —
-// lane này chỉ có đúng 1 tình huống hợp lệ, để chọn tay dễ nhầm sang COMPANY.
+// Step 1 of the "Khách hàng" wizard: goods the customer supplies (not a return of goods it bought).
+// The receipt type is fixed to RETURN, so the backend records it as customer-supplied (PARTNER);
+// a "Khách hàng cung cấp" combobox replaces the supplier/PO/job comboboxes.
 export const CreateInventoryReceiptReturnHeaderSection = withForm({
   defaultValues: createInventoryReceiptReturnFormDefaultValues,
   props: { disabled: false },
@@ -30,39 +28,29 @@ export const CreateInventoryReceiptReturnHeaderSection = withForm({
         </div>
 
         <div className="mt-4 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
-          <form.AppField name="receiptDate">
-            {(field) => (
-              <field.DateField
-                label="Ngày nhập"
-                required
-                disabled={disabled}
-                minDate={min}
-                maxDate={max}
-              />
-            )}
-          </form.AppField>
-
           <form.Field name="partnerId">
             {(field) => (
-              <ComboboxField
-                id={field.name}
-                label="Khách hàng cung cấp"
-                required
-                placeholder="Chọn khách hàng"
-                value={field.state.value || undefined}
-                onValueChange={(next) => field.handleChange(next ?? '')}
-                onBlur={field.handleBlur}
-                isInvalid={
-                  field.state.meta.isTouched &&
-                  field.state.meta.errors.length > 0
-                }
-                errors={field.state.meta.errors}
-                options={partner.options}
-                onSearchChange={partner.onSearchChange}
-                isPending={partner.isFetching}
-                emptyMessage="Không tìm thấy khách hàng"
-                disabled={disabled}
-              />
+              <div className="sm:col-span-2">
+                <ComboboxField
+                  id={field.name}
+                  label="Khách hàng cung cấp"
+                  required
+                  placeholder="Chọn khách hàng"
+                  value={field.state.value || undefined}
+                  onValueChange={(next) => field.handleChange(next ?? '')}
+                  onBlur={field.handleBlur}
+                  isInvalid={
+                    field.state.meta.isTouched &&
+                    field.state.meta.errors.length > 0
+                  }
+                  errors={field.state.meta.errors}
+                  options={partner.options}
+                  onSearchChange={partner.onSearchChange}
+                  isPending={partner.isFetching}
+                  emptyMessage="Không tìm thấy khách hàng"
+                  disabled={disabled}
+                />
+              </div>
             )}
           </form.Field>
 
@@ -78,24 +66,24 @@ export const CreateInventoryReceiptReturnHeaderSection = withForm({
             )}
           </form.AppField>
 
-          <form.AppField name="note">
+          <form.AppField name="receiptDate">
             {(field) => (
-              <field.TextareaField
-                label="Ghi chú"
-                placeholder="Ghi chú hiển thị trên phiếu (nếu có)"
+              <field.DateField
+                label="Ngày nhập"
+                required
                 disabled={disabled}
-                className="sm:col-span-2 lg:col-span-4"
+                minDate={min}
+                maxDate={max}
               />
             )}
           </form.AppField>
 
-          {/* `requiresIqc` là boolean trong form state (không đổi sang chuỗi "no"/"yes" như
-              CreateInventoryReceiptPurchaseItemsSection.tsx's field.RadioPillField) — đổi type sẽ làm
-              form lệch khỏi CreateInventoryReceiptSchema mà các section bên dưới đang khoá cứng. */}
+          {/* `requiresIqc` stays a boolean here (the purchase lane's RadioPillField uses "no"/"yes"):
+              the later sections are typed against CreateInventoryReceiptSchema. */}
           <form.Field name="requiresIqc">
             {(field) => (
-              <div className="space-y-1.5 sm:col-span-2 lg:col-span-4">
-                <span className="block text-xs font-medium text-foreground">
+              <div className="flex flex-col gap-3 lg:col-span-3">
+                <span className="flex gap-2 text-xs leading-snug font-medium text-foreground">
                   Yêu cầu QC (IQC) <span className="text-destructive">*</span>
                 </span>
                 <RadioGroup
@@ -111,7 +99,7 @@ export const CreateInventoryReceiptReturnHeaderSection = withForm({
                     <Radio.Root
                       key={option.value}
                       value={option.value}
-                      className="cursor-pointer gap-2 rounded-md border border-input px-4 py-2 text-xs font-medium text-foreground data-checked:border-primary data-checked:bg-primary/5 data-checked:text-primary"
+                      className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-input px-4 text-xs font-medium text-foreground data-checked:border-primary data-checked:bg-primary/5 data-checked:text-primary"
                     >
                       {option.label}
                     </Radio.Root>
@@ -120,6 +108,17 @@ export const CreateInventoryReceiptReturnHeaderSection = withForm({
               </div>
             )}
           </form.Field>
+
+          <form.AppField name="note">
+            {(field) => (
+              <field.TextareaField
+                label="Ghi chú"
+                placeholder="Ghi chú hiển thị trên phiếu (nếu có)"
+                disabled={disabled}
+                className="sm:col-span-2 lg:col-span-4"
+              />
+            )}
+          </form.AppField>
         </div>
       </div>
     );

@@ -4,6 +4,7 @@ import { Trash2 } from 'lucide-react';
 
 import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
 import { DisabledAction } from '@/components/shared/primitives/DisabledAction';
+import { PartnerSuppliedBadge } from '@/components/shared/primitives/PartnerSuppliedBadge';
 import { RowActions } from '@/components/shared/primitives/RowActions';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -11,7 +12,6 @@ import { DeleteProductionJobIssueDialog } from '@/features/production-jobs/compo
 import { ProductionJobIssueQuantityCell } from '@/features/production-jobs/components/composites/ProductionJobIssueQuantityCell';
 import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
-import { suppliedByPartyLabels } from '@/lib/types/bom-line.type';
 import type { ProductionJobIssue } from '@/lib/types/production-job.type';
 import { cn } from '@/lib/utils';
 
@@ -104,9 +104,7 @@ export function buildProductionJobBomColumns({
                     </span>
                   ) : null}
                   {usage.suppliedBy === 'PARTNER' ? (
-                    <Badge variant="warning">
-                      {suppliedByPartyLabels.PARTNER}
-                    </Badge>
+                    <PartnerSuppliedBadge />
                   ) : null}
                 </div>
                 {usage.operationName ? (

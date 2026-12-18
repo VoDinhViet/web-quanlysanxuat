@@ -27,23 +27,20 @@ const laneItems: LaneItem[] = [
   { value: 'other', receiptType: InventoryReceiptType.OTHER, icon: Inbox },
 ];
 
-// Chỉ vẽ dải trigger — Tabs root (value/onValueChange) + TabsContent panel sống ở
-// CreateInventoryReceiptPage.tsx, cùng cách ProductDetailTabs.tsx tách ("Only the
-// triggers — the panels live in the page"). Không có prop khoá/disable như
-// CreateInventoryReceiptPurchaseStepsTabs.tsx — 3 làn không phụ thuộc dữ liệu lẫn nhau, luôn tự
-// do chuyển qua lại.
+// Only the lane switch; the Tabs root and the panels live in CreateInventoryReceiptPage.tsx. A
+// segmented control, not a line tab strip, so it does not read as a second row of wizard steps.
 export function CreateInventoryReceiptLaneTabs() {
   return (
-    <div className="border-b border-border">
-      <TabsList
-        variant="line"
-        className="w-full justify-start gap-1 rounded-none p-0 group-data-horizontal/tabs:h-auto"
-      >
+    <div className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-3 sm:px-5">
+      <span className="text-xs font-medium text-muted-foreground">
+        Loại phiếu
+      </span>
+      <TabsList>
         {laneItems.map((item) => (
           <TabsTrigger
             key={item.value}
             value={item.value}
-            className="h-12 flex-none gap-2 rounded-none px-4 capitalize after:bg-primary group-data-horizontal/tabs:after:-bottom-px hover:bg-muted/40 data-active:text-primary group-data-[variant=line]/tabs-list:data-active:bg-primary/5"
+            className="gap-2 px-3 text-xs data-active:bg-primary data-active:text-primary-foreground dark:data-active:border-transparent dark:data-active:bg-primary dark:data-active:text-primary-foreground"
           >
             <item.icon className="size-3.5" />
             {inventoryReceiptTypeLabels[item.receiptType]}

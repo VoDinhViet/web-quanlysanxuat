@@ -11,9 +11,10 @@ export const bomLineTypeLabels: Record<BomLineType, string> = {
   SUPPLY: 'Vật tư',
 };
 
-/** Who provides a supply line: bought by the company, or supplied by the customer. */
+/** Who provides goods: bought by the company, or supplied by the customer. Shared by BOM lines,
+ *  job nodes and inventory receipts. */
 export const SuppliedByParty = {
-  COMPANY: 'COMPANY',
+  PURCHASED: 'PURCHASED',
   PARTNER: 'PARTNER',
 } as const;
 
@@ -21,7 +22,7 @@ export type SuppliedByParty =
   (typeof SuppliedByParty)[keyof typeof SuppliedByParty];
 
 export const suppliedByPartyLabels: Record<SuppliedByParty, string> = {
-  COMPANY: 'Vật tư mua',
+  PURCHASED: 'Hàng công ty',
   PARTNER: 'Khách cấp',
 };
 
@@ -41,7 +42,6 @@ export type BomLine = {
   quantity: number;
   productOperationId: string | null;
   suppliedBy: SuppliedByParty | null;
-  sortOrder: number;
   note: string | null;
   hasBom: boolean;
 };

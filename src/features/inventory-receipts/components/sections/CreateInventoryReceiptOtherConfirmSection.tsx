@@ -1,20 +1,10 @@
 import { useField } from '@tanstack/react-form';
 import { format, parseISO } from 'date-fns';
 
-import { InventoryReceiptStatusBadge } from '@/features/inventory-receipts/components/primitives/InventoryReceiptBadges';
+import { InventoryReceiptStatusFlow } from '@/features/inventory-receipts/components/composites/InventoryReceiptStatusFlow';
 import { createInventoryReceiptOtherFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-other.schema';
 import { withForm } from '@/hooks/use-app-form';
 import { vnZone } from '@/lib/time';
-import {
-  InventoryReceiptStatus,
-  inventoryReceiptStatusDescriptions,
-} from '@/lib/types/inventory-receipt.type';
-
-const previewStatuses = [
-  InventoryReceiptStatus.DRAFT,
-  InventoryReceiptStatus.PENDING_RECEIPT,
-  InventoryReceiptStatus.PENDING_IQC,
-] as const;
 
 type PreviewFieldProps = {
   label: string;
@@ -69,33 +59,7 @@ export const CreateInventoryReceiptOtherConfirmSection = withForm({
           <PreviewField label="Ghi chú" value={note || 'Không có'} />
         </div>
 
-        <div className="mt-4 rounded-md bg-muted/30 p-4">
-          <p className="text-xs font-medium text-foreground">
-            Ý nghĩa trạng thái
-          </p>
-          <ul className="mt-2 space-y-1.5">
-            {previewStatuses.map((status) => (
-              <li key={status} className="flex items-start gap-2 text-xs">
-                <InventoryReceiptStatusBadge
-                  status={status}
-                  className="mt-0.5 shrink-0 text-xs"
-                />
-                <span className="text-muted-foreground">
-                  {inventoryReceiptStatusDescriptions[status]}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <p className="mt-3 text-xs text-muted-foreground">
-          Phiếu sẽ ở trạng thái{' '}
-          <strong className="font-medium text-foreground">
-            {requiresIqc ? 'Chờ IQC' : 'Chờ nhập kho'}
-          </strong>{' '}
-          nếu bạn bấm Xác nhận — đổi lựa chọn "Yêu cầu QC" ở bước ① nếu muốn
-          khác.
-        </p>
+        <InventoryReceiptStatusFlow requiresIqc={requiresIqc ?? false} />
       </div>
     );
   },

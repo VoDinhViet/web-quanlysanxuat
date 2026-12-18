@@ -6,7 +6,6 @@ import { useState } from 'react';
 import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
-import { CreateFinishedGoodsReceiptHelpPanel } from '@/features/inventory-receipts/components/composites/CreateFinishedGoodsReceiptHelpPanel';
 import { CreateFinishedGoodsReceiptConfirmSection } from '@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptConfirmSection';
 import { CreateFinishedGoodsReceiptHeaderSection } from '@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptHeaderSection';
 import { CreateFinishedGoodsReceiptItemsSection } from '@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptItemsSection';
@@ -85,7 +84,6 @@ export function CreateFinishedGoodsReceiptForm() {
         form.handleSubmit();
       }}
       noValidate
-      className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_20rem]"
     >
       <div className="overflow-hidden rounded-lg bg-card shadow-card">
         <Tabs
@@ -213,8 +211,6 @@ export function CreateFinishedGoodsReceiptForm() {
           )}
         </div>
       </div>
-
-      <CreateFinishedGoodsReceiptHelpPanel />
     </form>
   );
 }

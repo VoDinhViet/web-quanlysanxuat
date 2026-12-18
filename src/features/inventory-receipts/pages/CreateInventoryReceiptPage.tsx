@@ -7,10 +7,8 @@ import { CreateInventoryReceiptPurchaseForm } from '@/features/inventory-receipt
 import { CreateInventoryReceiptReturnForm } from '@/features/inventory-receipts/components/sections/CreateInventoryReceiptReturnForm';
 import { createInventoryReceiptLaneSchema } from '@/features/inventory-receipts/schemas/create-inventory-receipt-lane-search.schema';
 
-// Trang gộp cả 3 làn tạo phiếu nhập kho (Nhập mua hàng — wizard từ PO / Nhập từ khách hàng / Nhập từ khác) — một route, phân
-// làn bằng `?lane=`, thay vì route riêng. Mỗi TabsContent render nguyên 1 form tự chứa (bg-card +
-// help panel riêng) — dải tab không bọc card, không gộp "one continuous panel" như
-// ProductDetailPage.tsx, tránh card lồng card.
+// One route for the three receipt lanes, switched by `?lane=`. The lane switch and the active
+// lane's wizard share one card, like ProductDetailPage.tsx.
 export function CreateInventoryReceiptPage() {
   const { lane } = useSearch({
     from: '/(authed)/manage_/inventory-receipts_/create-receipt',
@@ -41,21 +39,23 @@ export function CreateInventoryReceiptPage() {
       />
 
       <div className="w-full p-4 sm:p-5 lg:p-6">
-        <Tabs value={lane} onValueChange={handleLaneChange} className="gap-4">
-          <CreateInventoryReceiptLaneTabs />
+        <section className="overflow-hidden rounded-lg bg-card shadow-card">
+          <Tabs value={lane} onValueChange={handleLaneChange} className="gap-0">
+            <CreateInventoryReceiptLaneTabs />
 
-          <TabsContent value="po">
-            <CreateInventoryReceiptPurchaseForm />
-          </TabsContent>
+            <TabsContent value="po" className="m-0 outline-none">
+              <CreateInventoryReceiptPurchaseForm />
+            </TabsContent>
 
-          <TabsContent value="return">
-            <CreateInventoryReceiptReturnForm />
-          </TabsContent>
+            <TabsContent value="return" className="m-0 outline-none">
+              <CreateInventoryReceiptReturnForm />
+            </TabsContent>
 
-          <TabsContent value="other">
-            <CreateInventoryReceiptOtherForm />
-          </TabsContent>
-        </Tabs>
+            <TabsContent value="other" className="m-0 outline-none">
+              <CreateInventoryReceiptOtherForm />
+            </TabsContent>
+          </Tabs>
+        </section>
       </div>
     </main>
   );

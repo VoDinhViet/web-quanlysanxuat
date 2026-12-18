@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { createColumnHelper } from '@tanstack/react-table';
 import { format, parseISO } from 'date-fns';
+import { PartnerSuppliedBadge } from '@/components/shared/primitives/PartnerSuppliedBadge';
 import {
   InventoryReceiptItemTypeBadge,
   InventoryReceiptStatusBadge,
@@ -35,17 +36,22 @@ export const inventoryReceiptsColumns = col.columns([
     header: 'Mã phiếu nhập',
     meta: { headerClassName: 'min-w-32' },
     cell: ({ getValue, row }) => (
-      <Link
-        to={
-          row.original.stockKind === ReceiptStockKind.FINISHED_GOODS
-            ? '/manage/finished-goods-receipts/$inventoryReceiptId'
-            : '/manage/inventory-receipts/$inventoryReceiptId'
-        }
-        params={{ inventoryReceiptId: row.original.id }}
-        className="font-mono text-xs font-medium text-primary hover:underline"
-      >
-        {getValue()}
-      </Link>
+      <div className="flex items-center gap-2">
+        <Link
+          to={
+            row.original.stockKind === ReceiptStockKind.FINISHED_GOODS
+              ? '/manage/finished-goods-receipts/$inventoryReceiptId'
+              : '/manage/inventory-receipts/$inventoryReceiptId'
+          }
+          params={{ inventoryReceiptId: row.original.id }}
+          className="font-mono text-xs font-medium text-primary hover:underline"
+        >
+          {getValue()}
+        </Link>
+        {row.original.suppliedBy === 'PARTNER' ? (
+          <PartnerSuppliedBadge />
+        ) : null}
+      </div>
     ),
   }),
 

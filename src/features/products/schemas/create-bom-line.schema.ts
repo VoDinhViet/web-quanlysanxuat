@@ -14,7 +14,7 @@ export const createBomLineSchema = z.object({
     .optional()
     .pipe(z.number('Số lượng phải lớn hơn 0')),
   productOperationId: z.uuid('Vui lòng chọn công đoạn'),
-  // Supply lines only; the backend defaults to COMPANY and ignores it on a product line.
+  // Supply lines only; the backend defaults to PURCHASED and ignores it on a product line.
   suppliedBy: z.enum(SuppliedByParty).optional(),
   note: z
     .string()

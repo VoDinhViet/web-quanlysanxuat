@@ -2,13 +2,11 @@ import { AltArrowDown, AltArrowRight, Gallery } from '@solar-icons/react';
 import type { ReactNode } from 'react';
 
 import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { PartnerSuppliedBadge } from '@/components/shared/primitives/PartnerSuppliedBadge';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import type { BomLineType, SuppliedByParty } from '@/lib/types/bom-line.type';
-import {
-  bomLineTypeLabels,
-  suppliedByPartyLabels,
-} from '@/lib/types/bom-line.type';
+import { bomLineTypeLabels } from '@/lib/types/bom-line.type';
 import type { FileResource } from '@/lib/types/file.type';
 import { cn } from '@/lib/utils';
 
@@ -49,9 +47,7 @@ export function BomLineSummary({
         {code} · {revision}
       </span>
       {suppliedBy === 'PARTNER' ? (
-        <Badge variant="warning" className="shrink-0">
-          {suppliedByPartyLabels.PARTNER}
-        </Badge>
+        <PartnerSuppliedBadge />
       ) : type ? (
         <Badge
           variant={type === 'FG' ? 'info' : 'neutral'}

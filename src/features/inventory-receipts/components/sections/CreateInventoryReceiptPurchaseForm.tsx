@@ -17,7 +17,6 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { confirmInventoryReceipt } from '@/features/inventory-receipts/api/server-functions/confirm-inventory-receipt.api';
 import { createInventoryReceipt } from '@/features/inventory-receipts/api/server-functions/create-inventory-receipt.api';
-import { CreateInventoryReceiptPurchaseHelpPanel } from '@/features/inventory-receipts/components/composites/CreateInventoryReceiptPurchaseHelpPanel';
 import { CreateInventoryReceiptPurchaseConfirmSection } from '@/features/inventory-receipts/components/sections/CreateInventoryReceiptPurchaseConfirmSection';
 import { CreateInventoryReceiptPurchaseItemsSection } from '@/features/inventory-receipts/components/sections/CreateInventoryReceiptPurchaseItemsSection';
 import { CreateInventoryReceiptPurchasePickerSection } from '@/features/inventory-receipts/components/sections/CreateInventoryReceiptPurchasePickerSection';
@@ -62,7 +61,6 @@ function buildCreateInventoryReceiptPayload(
   return {
     code: '',
     receiptType: InventoryReceiptType.PURCHASE,
-    assetType: value.assetType,
     receiptDate: value.receiptDate,
     supplierId,
     partnerId: '',
@@ -368,176 +366,171 @@ export function CreateInventoryReceiptPurchaseForm() {
         form.handleSubmit();
       }}
       noValidate
-      className="w-full space-y-4"
     >
-      <div className="overflow-hidden rounded-lg bg-card shadow-card">
-        <Tabs
-          value={step}
-          onValueChange={handleStepValueChange}
-          className="gap-0"
+      <Tabs
+        value={step}
+        onValueChange={handleStepValueChange}
+        className="gap-0"
+      >
+        <form.Subscribe
+          selector={(state) => ({
+            hasPurchaseOrder: state.values.purchaseOrderIds.length > 0,
+            hasItems: state.values.items.length > 0,
+          })}
         >
+          {({ hasPurchaseOrder, hasItems }) => (
+            <CreateInventoryReceiptPurchaseStepsTabs
+              canGoToPreview={hasPurchaseOrder}
+              canGoToItems={hasPurchaseOrder && hasItems}
+            />
+          )}
+        </form.Subscribe>
+
+        <TabsContent value="po" keepMounted className="m-0 outline-none">
+          <CreateInventoryReceiptPurchasePickerSection
+            form={form}
+            disabled={isPending}
+            lockedSupplierId={supplierId}
+          />
+        </TabsContent>
+        <TabsContent value="preview" keepMounted className="m-0 outline-none">
+          <CreateInventoryReceiptPurchasePreviewSection
+            form={form}
+            disabled={isPending}
+            purchaseOrders={purchaseOrders}
+            isPoFetching={isPoFetching}
+          />
+        </TabsContent>
+        <TabsContent value="items" keepMounted className="m-0 outline-none">
+          <CreateInventoryReceiptPurchaseItemsSection
+            form={form}
+            disabled={isPending}
+            isPoFetching={isPoFetching}
+          />
+          <CreateInventoryReceiptPurchaseConfirmSection
+            form={form}
+            disabled={isPending}
+            purchaseOrders={purchaseOrders}
+          />
+        </TabsContent>
+      </Tabs>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5">
+        {prevStep ? (
+          <Button
+            type="button"
+            variant="ghost"
+            className="text-muted-foreground hover:text-foreground"
+            disabled={isPending}
+            onClick={() => handleStepChange(prevStep)}
+          >
+            <AltArrowLeft className="size-4" />
+            {prevLabel}
+          </Button>
+        ) : (
+          <Button
+            type="button"
+            variant="ghost"
+            className="text-muted-foreground hover:text-foreground"
+            disabled={isPending}
+            onClick={() =>
+              void navigate({
+                to: '/manage/inventory-receipts',
+                search: { page: 1, limit: 10 },
+              })
+            }
+          >
+            Thoát
+          </Button>
+        )}
+
+        {nextStep ? (
           <form.Subscribe
             selector={(state) => ({
               hasPurchaseOrder: state.values.purchaseOrderIds.length > 0,
               hasItems: state.values.items.length > 0,
             })}
           >
-            {({ hasPurchaseOrder, hasItems }) => (
-              <CreateInventoryReceiptPurchaseStepsTabs
-                canGoToPreview={hasPurchaseOrder}
-                canGoToItems={hasPurchaseOrder && hasItems}
-              />
-            )}
+            {({ hasPurchaseOrder, hasItems }) => {
+              const canAdvance =
+                step === 'po'
+                  ? hasPurchaseOrder
+                  : step === 'preview'
+                    ? hasPurchaseOrder && hasItems && !isPoFetching
+                    : hasItems;
+
+              return (
+                <Button
+                  type="button"
+                  disabled={!canAdvance}
+                  onClick={() => handleStepChange(nextStep)}
+                >
+                  {isPoFetching && step === 'preview' ? (
+                    <>
+                      <Loader2 className="size-4 animate-spin" />
+                      Đang tải vật tư…
+                    </>
+                  ) : (
+                    <>
+                      {nextLabel}
+                      <AltArrowRight className="size-4" />
+                    </>
+                  )}
+                </Button>
+              );
+            }}
           </form.Subscribe>
-
-          <TabsContent value="po" keepMounted className="m-0 outline-none">
-            <CreateInventoryReceiptPurchasePickerSection
-              form={form}
-              disabled={isPending}
-              lockedSupplierId={supplierId}
-            />
-          </TabsContent>
-          <TabsContent value="preview" keepMounted className="m-0 outline-none">
-            <CreateInventoryReceiptPurchasePreviewSection
-              form={form}
-              disabled={isPending}
-              purchaseOrders={purchaseOrders}
-              isPoFetching={isPoFetching}
-            />
-          </TabsContent>
-          <TabsContent value="items" keepMounted className="m-0 outline-none">
-            <CreateInventoryReceiptPurchaseItemsSection
-              form={form}
-              disabled={isPending}
-              isPoFetching={isPoFetching}
-            />
-            <CreateInventoryReceiptPurchaseConfirmSection
-              form={form}
-              disabled={isPending}
-              purchaseOrders={purchaseOrders}
-            />
-          </TabsContent>
-        </Tabs>
-
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-5">
-          {prevStep ? (
+        ) : (
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               type="button"
-              variant="ghost"
-              className="text-muted-foreground hover:text-foreground"
+              variant="outline"
               disabled={isPending}
-              onClick={() => handleStepChange(prevStep)}
+              onClick={() => {
+                shouldConfirmRef.current = false;
+                if (form.state.isSubmitting) return;
+                form.handleSubmit();
+              }}
             >
-              <AltArrowLeft className="size-4" />
-              {prevLabel}
+              <Diskette className="size-4" />
+              Lưu nháp
             </Button>
-          ) : (
-            <Button
-              type="button"
-              variant="ghost"
-              className="text-muted-foreground hover:text-foreground"
-              disabled={isPending}
-              onClick={() =>
-                void navigate({
-                  to: '/manage/inventory-receipts',
-                  search: { page: 1, limit: 10 },
-                })
-              }
-            >
-              Thoát
-            </Button>
-          )}
-
-          {nextStep ? (
             <form.Subscribe
               selector={(state) => ({
-                hasPurchaseOrder: state.values.purchaseOrderIds.length > 0,
-                hasItems: state.values.items.length > 0,
+                canSubmit: state.canSubmit,
+                isSubmitting: state.isSubmitting,
+                requiresIqc: state.values.requiresIqc,
               })}
             >
-              {({ hasPurchaseOrder, hasItems }) => {
-                const canAdvance =
-                  step === 'po'
-                    ? hasPurchaseOrder
-                    : step === 'preview'
-                      ? hasPurchaseOrder && hasItems && !isPoFetching
-                      : hasItems;
-
-                return (
-                  <Button
-                    type="button"
-                    disabled={!canAdvance}
-                    onClick={() => handleStepChange(nextStep)}
-                  >
-                    {isPoFetching && step === 'preview' ? (
-                      <>
-                        <Loader2 className="size-4 animate-spin" />
-                        Đang tải vật tư…
-                      </>
-                    ) : (
-                      <>
-                        {nextLabel}
-                        <AltArrowRight className="size-4" />
-                      </>
-                    )}
-                  </Button>
-                );
-              }}
+              {({ canSubmit, isSubmitting, requiresIqc }) => (
+                <Button
+                  type="button"
+                  disabled={!canSubmit || isSubmitting || isPending}
+                  onClick={() => {
+                    shouldConfirmRef.current = true;
+                    if (form.state.isSubmitting) return;
+                    form.handleSubmit();
+                  }}
+                >
+                  {isSubmitting || isPending ? (
+                    <>
+                      <Loader2 className="animate-spin" />
+                      Đang xử lý
+                    </>
+                  ) : (
+                    <>
+                      <CheckCircle className="size-4" />
+                      {requiresIqc === 'yes'
+                        ? 'Xác nhận & Gửi IQC'
+                        : 'Xác nhận (Chờ nhập kho)'}
+                    </>
+                  )}
+                </Button>
+              )}
             </form.Subscribe>
-          ) : (
-            <div className="flex flex-wrap items-center gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                disabled={isPending}
-                onClick={() => {
-                  shouldConfirmRef.current = false;
-                  if (form.state.isSubmitting) return;
-                  form.handleSubmit();
-                }}
-              >
-                <Diskette className="size-4" />
-                Lưu nháp
-              </Button>
-              <form.Subscribe
-                selector={(state) => ({
-                  canSubmit: state.canSubmit,
-                  isSubmitting: state.isSubmitting,
-                  requiresIqc: state.values.requiresIqc,
-                })}
-              >
-                {({ canSubmit, isSubmitting, requiresIqc }) => (
-                  <Button
-                    type="button"
-                    disabled={!canSubmit || isSubmitting || isPending}
-                    onClick={() => {
-                      shouldConfirmRef.current = true;
-                      if (form.state.isSubmitting) return;
-                      form.handleSubmit();
-                    }}
-                  >
-                    {isSubmitting || isPending ? (
-                      <>
-                        <Loader2 className="animate-spin" />
-                        Đang xử lý
-                      </>
-                    ) : (
-                      <>
-                        <CheckCircle className="size-4" />
-                        {requiresIqc === 'yes'
-                          ? 'Xác nhận & Gửi IQC'
-                          : 'Xác nhận (Chờ nhập kho)'}
-                      </>
-                    )}
-                  </Button>
-                )}
-              </form.Subscribe>
-            </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
-
-      <CreateInventoryReceiptPurchaseHelpPanel />
     </form>
   );
 }

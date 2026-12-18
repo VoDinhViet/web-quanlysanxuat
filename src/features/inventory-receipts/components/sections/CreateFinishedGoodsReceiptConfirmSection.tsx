@@ -1,19 +1,10 @@
 import { useField } from '@tanstack/react-form';
 import { format, parseISO } from 'date-fns';
 
-import { InventoryReceiptStatusBadge } from '@/features/inventory-receipts/components/primitives/InventoryReceiptBadges';
+import { InventoryReceiptStatusFlow } from '@/features/inventory-receipts/components/composites/InventoryReceiptStatusFlow';
 import { createFinishedGoodsReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema';
 import { withForm } from '@/hooks/use-app-form';
 import { vnZone } from '@/lib/time';
-import {
-  InventoryReceiptStatus,
-  inventoryReceiptStatusDescriptions,
-} from '@/lib/types/inventory-receipt.type';
-
-const previewStatuses = [
-  InventoryReceiptStatus.DRAFT,
-  InventoryReceiptStatus.PENDING_RECEIPT,
-] as const;
 
 type PreviewFieldProps = {
   label: string;
@@ -63,30 +54,10 @@ export const CreateFinishedGoodsReceiptConfirmSection = withForm({
           <PreviewField label="Ghi chú" value={note || 'Không có'} />
         </div>
 
-        <div className="mt-4 rounded-md bg-muted/30 p-4">
-          <p className="text-xs font-medium text-foreground">
-            Ý nghĩa trạng thái
-          </p>
-          <ul className="mt-2 space-y-1.5">
-            {previewStatuses.map((status) => (
-              <li key={status} className="flex items-start gap-2 text-xs">
-                <InventoryReceiptStatusBadge
-                  status={status}
-                  className="mt-0.5 shrink-0 text-xs"
-                />
-                <span className="text-muted-foreground">
-                  {inventoryReceiptStatusDescriptions[status]}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <p className="mt-3 text-xs text-muted-foreground">
-          Phiếu thành phẩm không qua IQC: bấm Xác nhận để chuyển sang{' '}
-          <strong className="font-medium text-foreground">Chờ nhập kho</strong>,
-          kho bấm “Xác nhận nhập kho” ở trang chi tiết để cộng tồn.
-        </p>
+        <InventoryReceiptStatusFlow
+          requiresIqc={false}
+          note="Thành phẩm từ lệnh sản xuất tự có phiếu sau OQC; phiếu này cho nhập ngoài sản xuất."
+        />
       </div>
     );
   },

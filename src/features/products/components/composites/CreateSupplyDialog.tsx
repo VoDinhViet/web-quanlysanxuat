@@ -87,7 +87,7 @@ function CreateSupplyWizard({
   const [productOperationId, setProductOperationId] = useState(
     defaultProductOperationId,
   );
-  const [suppliedBy, setSuppliedBy] = useState<SuppliedByParty>('COMPANY');
+  const [suppliedBy, setSuppliedBy] = useState<SuppliedByParty>('PURCHASED');
 
   const canGoToDetails = picked.size > 0;
   const canSubmit =

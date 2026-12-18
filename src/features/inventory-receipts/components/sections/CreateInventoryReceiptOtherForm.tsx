@@ -6,7 +6,6 @@ import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
-import { CreateInventoryReceiptOtherHelpPanel } from '@/features/inventory-receipts/components/composites/CreateInventoryReceiptOtherHelpPanel';
 import { CreateInventoryReceiptOtherConfirmSection } from '@/features/inventory-receipts/components/sections/CreateInventoryReceiptOtherConfirmSection';
 import { CreateInventoryReceiptOtherHeaderSection } from '@/features/inventory-receipts/components/sections/CreateInventoryReceiptOtherHeaderSection';
 import { CreateInventoryReceiptOtherPickerSection } from '@/features/inventory-receipts/components/sections/CreateInventoryReceiptOtherPickerSection';
@@ -83,132 +82,127 @@ export function CreateInventoryReceiptOtherForm() {
         form.handleSubmit();
       }}
       noValidate
-      className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_20rem]"
     >
-      <div className="overflow-hidden rounded-lg bg-card shadow-card">
-        <Tabs
-          value={step}
-          onValueChange={handleStepValueChange}
-          className="gap-0"
-        >
-          <CreateInventoryReceiptOtherStepsTabs
-            canGoToPicker={hasInfo}
-            canGoToItems={hasInfo && hasItems}
+      <Tabs
+        value={step}
+        onValueChange={handleStepValueChange}
+        className="gap-0"
+      >
+        <CreateInventoryReceiptOtherStepsTabs
+          canGoToPicker={hasInfo}
+          canGoToItems={hasInfo && hasItems}
+        />
+
+        <TabsContent value="info" className="m-0 outline-none">
+          <CreateInventoryReceiptOtherHeaderSection
+            form={form}
+            disabled={isPending}
           />
+        </TabsContent>
+        <TabsContent value="picker" className="m-0 outline-none">
+          <CreateInventoryReceiptOtherPickerSection
+            form={form}
+            disabled={isPending}
+          />
+        </TabsContent>
+        <TabsContent value="items" className="m-0 outline-none">
+          <CreateInventoryReceiptReturnItemsSection
+            form={form}
+            disabled={isPending}
+          />
+          <CreateInventoryReceiptOtherConfirmSection
+            form={form}
+            disabled={isPending}
+          />
+        </TabsContent>
+      </Tabs>
 
-          <TabsContent value="info" className="m-0 outline-none">
-            <CreateInventoryReceiptOtherHeaderSection
-              form={form}
-              disabled={isPending}
-            />
-          </TabsContent>
-          <TabsContent value="picker" className="m-0 outline-none">
-            <CreateInventoryReceiptOtherPickerSection
-              form={form}
-              disabled={isPending}
-            />
-          </TabsContent>
-          <TabsContent value="items" className="m-0 outline-none">
-            <CreateInventoryReceiptReturnItemsSection
-              form={form}
-              disabled={isPending}
-            />
-            <CreateInventoryReceiptOtherConfirmSection
-              form={form}
-              disabled={isPending}
-            />
-          </TabsContent>
-        </Tabs>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-4 sm:px-5">
+        {prevStep ? (
+          <Button
+            type="button"
+            variant="ghost"
+            className="text-muted-foreground hover:text-foreground"
+            disabled={isPending}
+            onClick={() => setStep(prevStep)}
+          >
+            <AltArrowLeft className="size-4" />
+            {prevLabel}
+          </Button>
+        ) : (
+          <Button
+            type="button"
+            variant="ghost"
+            className="text-muted-foreground hover:text-foreground"
+            disabled={isPending}
+            onClick={() =>
+              void navigate({
+                to: '/manage/inventory-receipts',
+                search: { page: 1, limit: 10 },
+              })
+            }
+          >
+            Thoát
+          </Button>
+        )}
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-4 sm:px-5">
-          {prevStep ? (
+        {nextStep ? (
+          <Button
+            type="button"
+            disabled={!(step === 'info' ? hasInfo : hasItems)}
+            onClick={() => setStep(nextStep)}
+          >
+            {nextLabel}
+            <AltArrowRight className="size-4" />
+          </Button>
+        ) : (
+          <div className="flex flex-wrap items-center gap-2">
             <Button
               type="button"
-              variant="ghost"
-              className="text-muted-foreground hover:text-foreground"
+              variant="outline"
               disabled={isPending}
-              onClick={() => setStep(prevStep)}
+              onClick={() => {
+                shouldConfirmRef.current = false;
+                if (form.state.isSubmitting) return;
+                form.handleSubmit();
+              }}
             >
-              <AltArrowLeft className="size-4" />
-              {prevLabel}
+              <Save className="size-4" />
+              Lưu nháp (Draft)
             </Button>
-          ) : (
-            <Button
-              type="button"
-              variant="ghost"
-              className="text-muted-foreground hover:text-foreground"
-              disabled={isPending}
-              onClick={() =>
-                void navigate({
-                  to: '/manage/inventory-receipts',
-                  search: { page: 1, limit: 10 },
-                })
-              }
-            >
-              Thoát
-            </Button>
-          )}
 
-          {nextStep ? (
-            <Button
-              type="button"
-              disabled={!(step === 'info' ? hasInfo : hasItems)}
-              onClick={() => setStep(nextStep)}
+            <form.Subscribe
+              selector={(state) => [state.canSubmit, state.isSubmitting]}
             >
-              {nextLabel}
-              <AltArrowRight className="size-4" />
-            </Button>
-          ) : (
-            <div className="flex flex-wrap items-center gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                disabled={isPending}
-                onClick={() => {
-                  shouldConfirmRef.current = false;
-                  if (form.state.isSubmitting) return;
-                  form.handleSubmit();
-                }}
-              >
-                <Save className="size-4" />
-                Lưu nháp (Draft)
-              </Button>
-
-              <form.Subscribe
-                selector={(state) => [state.canSubmit, state.isSubmitting]}
-              >
-                {([canSubmit, isSubmitting]) => (
-                  <Button
-                    type="button"
-                    disabled={!canSubmit || isSubmitting || isPending}
-                    onClick={() => {
-                      shouldConfirmRef.current = true;
-                      if (form.state.isSubmitting) return;
-                      form.handleSubmit();
-                    }}
-                  >
-                    {isSubmitting || isPending ? (
-                      <>
-                        <Loader2 className="animate-spin" />
-                        Đang xử lý
-                      </>
-                    ) : (
-                      <>
-                        <CheckCircle className="size-4" />
-                        {requiresIqc
-                          ? 'Xác nhận (Chờ IQC)'
-                          : 'Xác nhận (Chờ nhập kho)'}
-                      </>
-                    )}
-                  </Button>
-                )}
-              </form.Subscribe>
-            </div>
-          )}
-        </div>
+              {([canSubmit, isSubmitting]) => (
+                <Button
+                  type="button"
+                  disabled={!canSubmit || isSubmitting || isPending}
+                  onClick={() => {
+                    shouldConfirmRef.current = true;
+                    if (form.state.isSubmitting) return;
+                    form.handleSubmit();
+                  }}
+                >
+                  {isSubmitting || isPending ? (
+                    <>
+                      <Loader2 className="animate-spin" />
+                      Đang xử lý
+                    </>
+                  ) : (
+                    <>
+                      <CheckCircle className="size-4" />
+                      {requiresIqc
+                        ? 'Xác nhận (Chờ IQC)'
+                        : 'Xác nhận (Chờ nhập kho)'}
+                    </>
+                  )}
+                </Button>
+              )}
+            </form.Subscribe>
+          </div>
+        )}
       </div>
-
-      <CreateInventoryReceiptOtherHelpPanel />
     </form>
   );
 }

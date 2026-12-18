@@ -3,10 +3,7 @@ import {
   createInventoryReceiptFormDefaultValues,
   createInventoryReceiptSchema,
 } from '@/features/inventory-receipts/schemas/create-inventory-receipt.schema';
-import {
-  InventoryReceiptAssetType,
-  InventoryReceiptType,
-} from '@/lib/types/inventory-receipt.type';
+import { InventoryReceiptType } from '@/lib/types/inventory-receipt.type';
 
 // Validator cho làn "Khách hàng" (?lane=return trên route create-receipt,
 // CreateInventoryReceiptReturnForm.tsx) — dùng lại nguyên createInventoryReceiptSchema, chỉ
@@ -34,6 +31,5 @@ export const createInventoryReceiptReturnFormDefaultValues: CreateInventoryRecei
   {
     ...createInventoryReceiptFormDefaultValues,
     receiptType: InventoryReceiptType.RETURN,
-    assetType: InventoryReceiptAssetType.PARTNER,
     requiresIqc: false,
   };

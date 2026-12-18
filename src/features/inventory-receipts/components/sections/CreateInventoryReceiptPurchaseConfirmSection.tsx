@@ -1,23 +1,12 @@
 import { useField } from '@tanstack/react-form';
 import { useQuery } from '@tanstack/react-query';
-import { InventoryReceiptStatusBadge } from '@/features/inventory-receipts/components/primitives/InventoryReceiptBadges';
+import { InventoryReceiptStatusFlow } from '@/features/inventory-receipts/components/composites/InventoryReceiptStatusFlow';
 import { getReceiptDateRange } from '@/features/inventory-receipts/constants/receipt-date';
 import { createInventoryReceiptPurchaseFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema';
 import { supplierQueryOptions } from '@/features/suppliers/api';
 import { withForm } from '@/hooks/use-app-form';
-import {
-  InventoryReceiptStatus,
-  inventoryReceiptAssetTypeLabels,
-  inventoryReceiptStatusDescriptions,
-} from '@/lib/types/inventory-receipt.type';
 import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 import { getPrimaryRepresentative } from '@/lib/types/supplier.type';
-
-const previewStatuses = [
-  InventoryReceiptStatus.DRAFT,
-  InventoryReceiptStatus.PENDING_RECEIPT,
-  InventoryReceiptStatus.PENDING_IQC,
-] as const;
 
 type PreviewFieldProps = {
   label: string;
@@ -44,7 +33,6 @@ export const CreateInventoryReceiptPurchaseConfirmSection = withForm({
   render: function Render({ form, purchaseOrders }) {
     const requiresIqc =
       useField({ form, name: 'requiresIqc' }).state.value === 'yes';
-    const assetType = useField({ form, name: 'assetType' }).state.value;
 
     const purchaseOrderSupplier = purchaseOrders.at(0)?.supplier;
     const { data: supplier } = useQuery({
@@ -71,10 +59,6 @@ export const CreateInventoryReceiptPurchaseConfirmSection = withForm({
 
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <PreviewField label="Nguồn nhập" value="Từ PO (Nhà cung cấp)" />
-          <PreviewField
-            label="Loại tài sản"
-            value={inventoryReceiptAssetTypeLabels[assetType]}
-          />
           <form.AppField name="receiptDate">
             {(field) => (
               <field.DateField
@@ -106,33 +90,7 @@ export const CreateInventoryReceiptPurchaseConfirmSection = withForm({
           />
         </div>
 
-        <div className="mt-4 rounded-md bg-muted/30 p-4">
-          <p className="text-xs font-medium text-foreground">
-            Ý nghĩa trạng thái
-          </p>
-          <ul className="mt-2 space-y-1.5">
-            {previewStatuses.map((status) => (
-              <li key={status} className="flex items-start gap-2 text-xs">
-                <InventoryReceiptStatusBadge
-                  status={status}
-                  className="mt-0.5 shrink-0 text-xs"
-                />
-                <span className="text-muted-foreground">
-                  {inventoryReceiptStatusDescriptions[status]}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <p className="mt-3 text-xs text-muted-foreground">
-          Phiếu sẽ ở trạng thái{' '}
-          <strong className="font-medium text-foreground">
-            {requiresIqc ? 'Chờ IQC' : 'Chờ nhập kho'}
-          </strong>{' '}
-          nếu bạn bấm Xác nhận — đổi lựa chọn "Yêu cầu QC" ở bước ③ nếu muốn
-          khác.
-        </p>
+        <InventoryReceiptStatusFlow requiresIqc={requiresIqc} />
       </div>
     );
   },

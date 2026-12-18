@@ -153,7 +153,7 @@ export function EditableBomLine({
                     // Supplies always get the source select; products never do.
                     suppliedBy: isProduct
                       ? null
-                      : (bomLine.suppliedBy ?? 'COMPANY'),
+                      : (bomLine.suppliedBy ?? 'PURCHASED'),
                     note: bomLine.note ?? '',
                   })
                 }

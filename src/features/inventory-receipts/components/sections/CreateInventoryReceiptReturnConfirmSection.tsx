@@ -2,22 +2,10 @@ import { useField } from '@tanstack/react-form';
 import { useQuery } from '@tanstack/react-query';
 import { format, parseISO } from 'date-fns';
 import { businessPartnerQueryOptions } from '@/features/business-partners/api';
-import { InventoryReceiptStatusBadge } from '@/features/inventory-receipts/components/primitives/InventoryReceiptBadges';
+import { InventoryReceiptStatusFlow } from '@/features/inventory-receipts/components/composites/InventoryReceiptStatusFlow';
 import { createInventoryReceiptReturnFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-return.schema';
 import { withForm } from '@/hooks/use-app-form';
 import { vnZone } from '@/lib/time';
-import {
-  InventoryReceiptAssetType,
-  InventoryReceiptStatus,
-  inventoryReceiptAssetTypeLabels,
-  inventoryReceiptStatusDescriptions,
-} from '@/lib/types/inventory-receipt.type';
-
-const previewStatuses = [
-  InventoryReceiptStatus.DRAFT,
-  InventoryReceiptStatus.PENDING_RECEIPT,
-  InventoryReceiptStatus.PENDING_IQC,
-] as const;
 
 type PreviewFieldProps = {
   label: string;
@@ -41,7 +29,6 @@ export const CreateInventoryReceiptReturnConfirmSection = withForm({
   props: { disabled: false },
   render: function Render({ form }) {
     const receiptDate = useField({ form, name: 'receiptDate' }).state.value;
-    const assetType = useField({ form, name: 'assetType' }).state.value;
     const partnerId = useField({ form, name: 'partnerId' }).state.value;
     const reason = useField({ form, name: 'reason' }).state.value;
     const note = useField({ form, name: 'note' }).state.value;
@@ -66,14 +53,6 @@ export const CreateInventoryReceiptReturnConfirmSection = withForm({
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <PreviewField label="Nguồn nhập" value="Nhập từ khách hàng" />
           <PreviewField
-            label="Loại tài sản"
-            value={
-              inventoryReceiptAssetTypeLabels[
-                assetType ?? InventoryReceiptAssetType.PARTNER
-              ]
-            }
-          />
-          <PreviewField
             label="Ngày nhập"
             value={
               receiptDate
@@ -93,33 +72,10 @@ export const CreateInventoryReceiptReturnConfirmSection = withForm({
           <PreviewField label="Ghi chú" value={note || 'Không có'} />
         </div>
 
-        <div className="mt-4 rounded-md bg-muted/30 p-4">
-          <p className="text-xs font-medium text-foreground">
-            Ý nghĩa trạng thái
-          </p>
-          <ul className="mt-2 space-y-1.5">
-            {previewStatuses.map((status) => (
-              <li key={status} className="flex items-start gap-2 text-xs">
-                <InventoryReceiptStatusBadge
-                  status={status}
-                  className="mt-0.5 shrink-0 text-xs"
-                />
-                <span className="text-muted-foreground">
-                  {inventoryReceiptStatusDescriptions[status]}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <p className="mt-3 text-xs text-muted-foreground">
-          Phiếu sẽ ở trạng thái{' '}
-          <strong className="font-medium text-foreground">
-            {requiresIqc ? 'Chờ IQC' : 'Chờ nhập kho'}
-          </strong>{' '}
-          nếu bạn bấm Xác nhận — đổi lựa chọn "Yêu cầu QC" ở bước ① nếu muốn
-          khác.
-        </p>
+        <InventoryReceiptStatusFlow
+          requiresIqc={requiresIqc ?? false}
+          note="Hàng khách cấp không đạt IQC chỉ được chấp nhận có điều kiện, chưa trả lại khách được."
+        />
       </div>
     );
   },

@@ -1,3 +1,4 @@
+import type { SuppliedByParty } from '@/lib/types/bom-line.type';
 import type { BusinessPartnerRef } from '@/lib/types/business-partner.type';
 import type { FileResource } from '@/lib/types/file.type';
 import type { ItemRef } from '@/lib/types/item.type';
@@ -114,24 +115,6 @@ export function resolveInventoryReceiptItemType(
   return receiptType === InventoryReceiptType.PRODUCTION ? 'FG' : 'SUPPLY';
 }
 
-// Nhãn phân loại tài sản — chọn tay độc lập, không tách inventory_balances theo chủ sở hữu, xem
-// docs/domains/inventory.md (be-quanlysanxuat) mục "Nhập từ khách hàng".
-export const InventoryReceiptAssetType = {
-  COMPANY: 'COMPANY',
-  PARTNER: 'PARTNER',
-} as const;
-
-export type InventoryReceiptAssetType =
-  (typeof InventoryReceiptAssetType)[keyof typeof InventoryReceiptAssetType];
-
-export const inventoryReceiptAssetTypeLabels: Record<
-  InventoryReceiptAssetType,
-  string
-> = {
-  [InventoryReceiptAssetType.COMPANY]: 'Vật tư công ty',
-  [InventoryReceiptAssetType.PARTNER]: 'Vật tư khách hàng',
-};
-
 /** Mirrors the backend's `UserRefRes` as nested on a receipt row — declared locally rather
  *  than imported from `user.type.ts`, same idiom as `PurchaseRequestUserRef`/`PurchaseOrderUserRef`:
  *  each domain owns its own ref shape even where it coincides with another domain's. */
@@ -215,7 +198,8 @@ export type InventoryReceipt = {
   code: string;
   receiptType: InventoryReceiptType;
   stockKind: ReceiptStockKind;
-  assetType: InventoryReceiptAssetType;
+  // Derived by the backend from `receiptType`: RETURN ("Nhập từ khách hàng") is PARTNER.
+  suppliedBy: SuppliedByParty;
   status: InventoryReceiptStatus;
   receiptDate: string;
   supplier: SupplierRef | null;
