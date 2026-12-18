@@ -1,3 +1,4 @@
+import type { SuppliedByParty } from '@/lib/types/bom-line.type';
 import type { FileResource } from '@/lib/types/file.type';
 import type { ItemFile, ItemRef } from '@/lib/types/item.type';
 import type { NcrProductionAction } from '@/lib/types/ncr.type';
@@ -225,6 +226,17 @@ export type ProductionJobIssueUnitRef = {
   name: string;
 };
 
+/** Mirrors the backend's ProductionJobIssueUsageRes: one place in the Job's BOM snapshot that uses
+ *  the supply. `operationName` is null on older jobs whose lines had no step. */
+export type ProductionJobIssueUsage = {
+  id: string;
+  productCode: string;
+  productRevision: string | null;
+  operationName: string | null;
+  plannedQuantity: number;
+  suppliedBy: SuppliedByParty | null;
+};
+
 /** Mirrors the backend's ProductionJobIssueRes (`GET /production-jobs/:jobId/bom`, paginated,
  *  `q` filters `item.code`/`item.name`) — "BOM vật tư" tab: the Job's supply demand, read off
  *  `production_job_issues` joined to the two shared dimension tables. Despite the route's name
@@ -246,6 +258,8 @@ export type ProductionJobIssue = {
   requiredQty: number;
   issuedQuantity: number;
   remainingQuantity: number;
+  // Empty for a supply added by hand on the Job.
+  usages: ProductionJobIssueUsage[];
 };
 
 /** Mirrors the backend's UserRefRes nested in ProductionJobNoteRes. */

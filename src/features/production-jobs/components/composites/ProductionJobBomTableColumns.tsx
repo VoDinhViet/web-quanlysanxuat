@@ -11,6 +11,7 @@ import { DeleteProductionJobIssueDialog } from '@/features/production-jobs/compo
 import { ProductionJobIssueQuantityCell } from '@/features/production-jobs/components/composites/ProductionJobIssueQuantityCell';
 import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
+import { suppliedByPartyLabels } from '@/lib/types/bom-line.type';
 import type { ProductionJobIssue } from '@/lib/types/production-job.type';
 import { cn } from '@/lib/utils';
 
@@ -71,6 +72,52 @@ export function buildProductionJobBomColumns({
       meta: {
         headerClassName: 'min-w-44 font-semibold text-foreground',
         cellClassName: 'py-3 font-medium text-foreground',
+      },
+    }),
+    col.accessor('usages', {
+      header: 'Dùng ở',
+      meta: {
+        headerClassName: 'min-w-44 font-semibold text-foreground',
+        cellClassName: 'py-3',
+      },
+      cell: ({ getValue }) => {
+        const usages = getValue();
+
+        if (usages.length === 0) {
+          return <span className="text-muted-foreground">—</span>;
+        }
+
+        // Quantities matter only when the supply is split over several places.
+        return (
+          <ul className="space-y-1.5 text-xs">
+            {usages.map((usage) => (
+              <li key={usage.id}>
+                <div className="flex items-center gap-1.5 whitespace-nowrap">
+                  <span className="font-mono text-foreground">
+                    {[usage.productCode, usage.productRevision]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </span>
+                  {usages.length > 1 ? (
+                    <span className="text-muted-foreground tabular-nums">
+                      × {decimalFormatter.format(usage.plannedQuantity)}
+                    </span>
+                  ) : null}
+                  {usage.suppliedBy === 'PARTNER' ? (
+                    <Badge variant="warning">
+                      {suppliedByPartyLabels.PARTNER}
+                    </Badge>
+                  ) : null}
+                </div>
+                {usage.operationName ? (
+                  <div className="text-muted-foreground">
+                    {usage.operationName}
+                  </div>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        );
       },
     }),
     col.accessor((row) => row.unit.name, {
