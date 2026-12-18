@@ -91,6 +91,7 @@ function CreateSupplyWizard({
 
   const canGoToDetails = picked.size > 0;
   const canSubmit =
+    productOperationId !== '' &&
     picked.size > 0 &&
     Array.from(picked.values()).every(
       (item) => item.quantity !== undefined && item.quantity > 0,
@@ -228,6 +229,7 @@ function CreateSupplyWizard({
               value={productOperationId}
               onValueChange={setProductOperationId}
               disabled={isSaving}
+              aria-invalid={productOperationId === ''}
               className="max-w-xs"
             />
             <Label

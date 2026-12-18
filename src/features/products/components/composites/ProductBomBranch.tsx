@@ -41,8 +41,9 @@ export type BomTreeEditing = BomLineEditing & {
 };
 
 type OperationGroup = {
+  // 0 for the "Chưa gán công đoạn" branch, so its lines never read as a step's lines.
   stepNumber: number;
-  // null is the "Chưa gán công đoạn" branch.
+  // null is the "Chưa gán công đoạn" branch: legacy lines saved before a step was required.
   productOperation: ProductOperation | null;
   bomLines: BomLine[];
 };
@@ -58,22 +59,20 @@ function groupByOperation(
       bomLine.productOperationId === null ||
       !operationIds.has(bomLine.productOperationId),
   );
-  const branches = [
-    ...productOperations.map((productOperation) => ({
-      productOperation,
-      bomLines: bomLines.filter(
-        (bomLine) => bomLine.productOperationId === productOperation.id,
-      ),
-    })),
-    ...(unassignedLines.length > 0
-      ? [{ productOperation: null, bomLines: unassignedLines }]
-      : []),
-  ];
-
-  return branches.map((branch, index) => ({
-    ...branch,
+  const stepBranches = productOperations.map((productOperation, index) => ({
+    productOperation,
+    bomLines: bomLines.filter(
+      (bomLine) => bomLine.productOperationId === productOperation.id,
+    ),
     stepNumber: index + 1,
   }));
+
+  return unassignedLines.length > 0
+    ? [
+        ...stepBranches,
+        { productOperation: null, bomLines: unassignedLines, stepNumber: 0 },
+      ]
+    : stepBranches;
 }
 
 type ProductBomBranchProps = {
@@ -100,8 +99,8 @@ export function ProductBomBranch({
   ancestorGuides,
   editing,
 }: ProductBomBranchProps) {
-  // Without steps the lines hang straight under the product, except at an editable root, where they
-  // sit under "Chưa gán công đoạn" so the add-step row below keeps the tree joined.
+  // Without steps the lines hang straight under the product, except at an editable root, where
+  // legacy lines sit under "Chưa gán công đoạn" so the add-step row below keeps the tree joined.
   if (productOperations.length === 0 && !editing) {
     return (
       <BranchLines
@@ -173,7 +172,7 @@ function OperationBranch({
   operationMenu,
   children,
 }: OperationBranchProps) {
-  const productOperationId = group.productOperation?.id ?? '';
+  const { productOperation } = group;
 
   return (
     <>
@@ -183,15 +182,15 @@ function OperationBranch({
         <TableCell colSpan={2}>
           <div className="flex min-w-0 items-center gap-2">
             <BomTreeGuides ancestorGuides={ancestorGuides} isLast={isLast} />
-            {group.productOperation ? (
+            {productOperation ? (
               <>
                 <Badge variant="neutral" className="font-mono">
                   CĐ{group.stepNumber}
                 </Badge>
                 <span className="truncate font-medium text-foreground">
-                  {group.productOperation.operation.name}
+                  {productOperation.operation.name}
                 </span>
-                <OperationTypeBadge type={group.productOperation.type} />
+                <OperationTypeBadge type={productOperation.type} />
               </>
             ) : (
               <span className="font-medium text-muted-foreground">
@@ -207,15 +206,16 @@ function OperationBranch({
         </TableCell>
         <TableCell colSpan={4} className="max-w-48">
           <span className="block truncate text-xs text-muted-foreground">
-            {group.productOperation?.note ?? ''}
+            {productOperation?.note ?? ''}
           </span>
         </TableCell>
         <TableCell className="text-right">
-          {editing ? (
+          {/* Lines are added to a step only; legacy unassigned lines can just be moved out. */}
+          {editing && productOperation ? (
             <div className="flex justify-end gap-1">
               <AddLineMenu
-                onAddProduct={() => editing.onAddProduct(productOperationId)}
-                onAddSupply={() => editing.onAddSupply(productOperationId)}
+                onAddProduct={() => editing.onAddProduct(productOperation.id)}
+                onAddSupply={() => editing.onAddSupply(productOperation.id)}
               />
               {operationMenu}
             </div>

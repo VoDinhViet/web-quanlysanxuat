@@ -200,7 +200,10 @@ function BomLineEditor({
   onDraftChange,
 }: BomLineEditorProps) {
   const { bom } = editing;
-  const canSave = draft.quantity !== undefined && draft.quantity > 0;
+  const canSave =
+    draft.productOperationId !== '' &&
+    draft.quantity !== undefined &&
+    draft.quantity > 0;
 
   function save() {
     if (draft.quantity === undefined) return;
@@ -229,6 +232,7 @@ function BomLineEditor({
               onDraftChange({ ...draft, productOperationId })
             }
             disabled={bom.isSaving}
+            aria-invalid={draft.productOperationId === ''}
             className="w-56"
           />
           {draft.suppliedBy ? (

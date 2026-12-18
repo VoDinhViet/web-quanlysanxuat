@@ -50,7 +50,7 @@ export function BomTreeTable({
     onMoveOperation: move,
     onRemoveOperation: remove,
   };
-  const firstOperationId = productOperations[0]?.id ?? '';
+  const firstOperation = productOperations[0];
   // An editor sees the add-step row instead, so the empty notice is for viewers only.
   const isEmpty =
     !editing && bomLines.length === 0 && productOperations.length === 0;
@@ -106,11 +106,12 @@ export function BomTreeTable({
                 : 'Chưa có công đoạn'}
             </TableCell>
             <TableCell className="text-right">
-              {editing ? (
+              {/* Lines sit in a step, so a product with no step offers only "Thêm công đoạn". */}
+              {editing && firstOperation ? (
                 <AddLineMenu
                   variant="default"
-                  onAddProduct={() => editing.onAddProduct(firstOperationId)}
-                  onAddSupply={() => editing.onAddSupply(firstOperationId)}
+                  onAddProduct={() => editing.onAddProduct(firstOperation.id)}
+                  onAddSupply={() => editing.onAddSupply(firstOperation.id)}
                 />
               ) : null}
             </TableCell>

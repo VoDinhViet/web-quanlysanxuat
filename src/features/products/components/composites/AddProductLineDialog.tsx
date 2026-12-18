@@ -11,7 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Field, FieldLabel } from '@/components/ui/field';
+import { Field, FieldError, FieldLabel } from '@/components/ui/field';
 import { ProductOperationSelect } from '@/features/products/components/primitives/ProductOperationSelect';
 import { useBomProductOptions } from '@/features/products/hooks/use-bom-product-options';
 import type { CreateBomLineSchema } from '@/features/products/schemas/create-bom-line.schema';
@@ -131,22 +131,29 @@ function AddProductLineForm({
       </div>
 
       <form.Field name="productOperationId">
-        {(field) => (
-          <Field>
-            <FieldLabel
-              htmlFor={field.name}
-              className="text-xs font-medium text-foreground"
-            >
-              Lắp ở công đoạn
-            </FieldLabel>
-            <ProductOperationSelect
-              id={field.name}
-              productOperations={productOperations}
-              value={field.state.value}
-              onValueChange={field.handleChange}
-            />
-          </Field>
-        )}
+        {(field) => {
+          const isInvalid =
+            field.state.meta.isTouched && field.state.meta.errors.length > 0;
+
+          return (
+            <Field data-invalid={isInvalid}>
+              <FieldLabel
+                htmlFor={field.name}
+                className="text-xs font-medium text-foreground"
+              >
+                Lắp ở công đoạn <span className="text-destructive">*</span>
+              </FieldLabel>
+              <ProductOperationSelect
+                id={field.name}
+                productOperations={productOperations}
+                value={field.state.value}
+                onValueChange={field.handleChange}
+                aria-invalid={isInvalid}
+              />
+              <FieldError errors={field.state.meta.errors} />
+            </Field>
+          );
+        }}
       </form.Field>
 
       <form.AppField name="note">

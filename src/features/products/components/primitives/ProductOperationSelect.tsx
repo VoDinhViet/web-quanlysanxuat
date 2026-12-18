@@ -10,13 +10,14 @@ import { cn } from '@/lib/utils';
 
 type ProductOperationSelectProps = {
   productOperations: ProductOperation[];
-  // '' means "Chưa gán công đoạn".
+  // '' means no step picked yet (a legacy unassigned line, or a new line).
   value: string;
   onValueChange: (productOperationId: string) => void;
   disabled?: boolean;
   className?: string;
   id?: string;
   'aria-label'?: string;
+  'aria-invalid'?: boolean;
 };
 
 // Picks the product's own step where a BOM line is used, numbered in run order.
@@ -28,19 +29,17 @@ export function ProductOperationSelect({
   className,
   id,
   'aria-label': ariaLabel,
+  'aria-invalid': ariaInvalid,
 }: ProductOperationSelectProps) {
-  const options = [
-    { value: '', label: 'Chưa gán công đoạn' },
-    ...productOperations.map((productOperation, index) => ({
-      value: productOperation.id,
-      label: `${index + 1}. ${productOperation.operation.name}`,
-    })),
-  ];
+  const options = productOperations.map((productOperation, index) => ({
+    value: productOperation.id,
+    label: `${index + 1}. ${productOperation.operation.name}`,
+  }));
 
   return (
     <Select
       items={options}
-      value={value}
+      value={value || null}
       onValueChange={(nextValue) =>
         nextValue !== null && onValueChange(nextValue)
       }
@@ -49,9 +48,10 @@ export function ProductOperationSelect({
       <SelectTrigger
         id={id}
         aria-label={ariaLabel}
+        aria-invalid={ariaInvalid}
         className={cn('h-9 w-full bg-card text-xs', className)}
       >
-        <SelectValue />
+        <SelectValue placeholder="Chọn công đoạn" />
       </SelectTrigger>
       <SelectContent>
         {options.map((option) => (
