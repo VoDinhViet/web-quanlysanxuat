@@ -36,6 +36,20 @@ export type ItemRef = {
   unit?: UnitRef;
 };
 
+/** A sales order, production order or job that still uses an item. */
+export type BlockingDocument = {
+  id: string;
+  code: string;
+};
+
+/** Mirrors the backend's ItemDeleteBlockersRes: up to 20 of each kind; all empty means deletable. */
+export type ItemDeleteBlockers = {
+  products: ItemRef[];
+  orders: BlockingDocument[];
+  productionOrders: BlockingDocument[];
+  productionJobs: BlockingDocument[];
+};
+
 /** Mirrors the backend's nested creator relation (UserRefRes). */
 export type ItemCreator = {
   id: string;
