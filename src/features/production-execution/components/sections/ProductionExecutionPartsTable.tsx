@@ -35,7 +35,7 @@ import { decimalFormatter } from '@/lib/currency';
 import { OperationType } from '@/lib/types/operation.type';
 import type { OutsourceableOperation } from '@/lib/types/outsourcing-order.type';
 import type { ProductionJobStatus } from '@/lib/types/production-job.type';
-import { cn } from '@/lib/utils';
+import { cn, formatCodeRevision } from '@/lib/utils';
 
 const columnCount = 11;
 type ProductionExecutionPartsTableProps = {
@@ -172,9 +172,7 @@ function PartTableRow({
           </div>
         </TableCell>
         <TableCell className="font-mono">
-          {bomItem.revision
-            ? `${bomItem.code} · ${bomItem.revision}`
-            : bomItem.code}
+          {formatCodeRevision(bomItem.code, bomItem.revision)}
         </TableCell>
         <TableCell className="font-medium text-foreground">
           {bomItem.name}

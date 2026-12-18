@@ -46,7 +46,7 @@ import type {
   ProductionJobOperation,
   ProductionJobStatus,
 } from '@/lib/types/production-job.type';
-import { cn } from '@/lib/utils';
+import { cn, formatCodeRevision } from '@/lib/utils';
 
 const columnCount = 9;
 export type OperationProgressStatus =
@@ -289,9 +289,7 @@ export function BomItemGroupHeader({
   bomItem: Omit<ProductionJobBomItem, 'operations'>;
   columnSpan?: number;
 }) {
-  const codeLabel = bomItem.revision
-    ? `${bomItem.code} · ${bomItem.revision}`
-    : bomItem.code;
+  const codeLabel = formatCodeRevision(bomItem.code, bomItem.revision);
 
   return (
     <TableRow

@@ -25,6 +25,14 @@ export function roundDecimal(value: number, decimals = 4): number {
   return (Math.sign(value) * Math.round(scaled)) / factor;
 }
 
+// "DEMO-BL-500 · R01"; just the code when there is no revision.
+export function formatCodeRevision(
+  code: string,
+  revision?: string | null,
+): string {
+  return revision ? `${code} · ${revision}` : code;
+}
+
 export interface SelectOptionItem {
   id: string;
   name: string;
