@@ -26,12 +26,10 @@ const statusStyles: Record<OperationStatus, string> = {
   [OperationStatus.INACTIVE]: 'bg-muted text-muted-foreground',
 };
 
-// Tints copied from the product routing's type badge (features may not import each other's
-// components); the catalog column drops its icon to stay compact.
-const typeStyles: Record<OperationType, string> = {
-  [OperationType.INHOUSE]: 'bg-primary/15 text-primary',
-  [OperationType.OUTSOURCE]:
-    'bg-amber-500/15 text-amber-700 dark:text-amber-400',
+// Same tones as the type badge on the product BOM and the job screen.
+const typeBadgeVariants: Record<OperationType, 'info' | 'warning'> = {
+  [OperationType.INHOUSE]: 'info',
+  [OperationType.OUTSOURCE]: 'warning',
 };
 
 const operationColumnHelper = createColumnHelper<
@@ -82,7 +80,7 @@ export const buildOperationColumns = ({ offset }: OperationColumnsOptions) =>
         const type = getValue();
 
         return (
-          <Badge variant="outline" className={typeStyles[type]}>
+          <Badge variant={typeBadgeVariants[type]}>
             {operationTypeLabels[type]}
           </Badge>
         );

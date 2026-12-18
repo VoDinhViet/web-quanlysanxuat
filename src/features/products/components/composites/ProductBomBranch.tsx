@@ -2,6 +2,7 @@ import { AddSquare, AltArrowDown, Box, Layers } from '@solar-icons/react';
 import { useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -20,8 +21,12 @@ import {
   bomTreeColumnCount,
   EditableBomLine,
 } from '@/features/products/components/composites/EditableBomLine';
-import { OperationTypeBadge } from '@/features/products/components/composites/ProductOperationsPanel';
+import {
+  OperationTypeBadge,
+  ProductOperationMenu,
+} from '@/features/products/components/composites/ProductOperationActions';
 import { BomTreeGuides } from '@/features/products/components/primitives/BomTreeGuides';
+import type { UseProductOperationsResult } from '@/features/products/hooks/use-product-operations';
 import type { BomLine } from '@/lib/types/bom-line.type';
 import type { ProductOperation } from '@/lib/types/operation.type';
 
@@ -31,6 +36,8 @@ const MAX_NESTED_LEVEL = 10;
 export type BomTreeEditing = BomLineEditing & {
   onAddSupply: (productOperationId: string) => void;
   onAddProduct: (productOperationId: string) => void;
+  onMoveOperation: UseProductOperationsResult['move'];
+  onRemoveOperation: UseProductOperationsResult['remove'];
 };
 
 type OperationGroup = {
@@ -77,7 +84,8 @@ type ProductBomBranchProps = {
   // Level of these lines: 1 under the root product.
   level: number;
   ancestorGuides: boolean[];
-  // null for a nested product, which is shown read-only.
+  // null for a nested product, which is shown read-only. Only the editable root is followed by
+  // the add-step row.
   editing: BomTreeEditing | null;
 };
 
@@ -92,7 +100,9 @@ export function ProductBomBranch({
   ancestorGuides,
   editing,
 }: ProductBomBranchProps) {
-  if (productOperations.length === 0) {
+  // Without steps the lines hang straight under the product, except at an editable root, where they
+  // sit under "Chưa gán công đoạn" so the add-step row below keeps the tree joined.
+  if (productOperations.length === 0 && !editing) {
     return (
       <BranchLines
         bomLines={bomLines}
@@ -107,18 +117,32 @@ export function ProductBomBranch({
   const groups = groupByOperation(bomLines, productOperations);
 
   return groups.map((group, groupIndex) => {
-    const isLastGroup = groupIndex === groups.length - 1;
+    // The add-step row follows the root's last branch, so that branch keeps its line going.
+    const isLastGroup = groupIndex === groups.length - 1 && !editing;
+    const { productOperation } = group;
     const groupPath = path
       ? `${path}.${group.stepNumber}`
       : `${group.stepNumber}`;
 
     return (
       <OperationBranch
-        key={group.productOperation?.id ?? 'unassigned'}
+        key={productOperation?.id ?? 'unassigned'}
         group={group}
         ancestorGuides={ancestorGuides}
         isLast={isLastGroup}
         editing={editing}
+        operationMenu={
+          editing && productOperation ? (
+            <ProductOperationMenu
+              operationName={productOperation.operation.name}
+              index={group.stepNumber - 1}
+              count={productOperations.length}
+              bomLines={group.bomLines}
+              onMove={editing.onMoveOperation}
+              onRemove={() => editing.onRemoveOperation(productOperation.id)}
+            />
+          ) : null
+        }
       >
         <BranchLines
           bomLines={group.bomLines}
@@ -137,6 +161,7 @@ type OperationBranchProps = {
   ancestorGuides: boolean[];
   isLast: boolean;
   editing: BomTreeEditing | null;
+  operationMenu: ReactNode;
   children: ReactNode;
 };
 
@@ -145,13 +170,14 @@ function OperationBranch({
   ancestorGuides,
   isLast,
   editing,
+  operationMenu,
   children,
 }: OperationBranchProps) {
   const productOperationId = group.productOperation?.id ?? '';
 
   return (
     <>
-      <TableRow className="h-14 bg-muted/20 hover:bg-muted/30">
+      <TableRow className="h-14 bg-muted/40 hover:bg-muted/50">
         {/* STT numbers BOM lines only; a step is where lines are used, not a line. */}
         <TableCell />
         <TableCell colSpan={2}>
@@ -159,9 +185,9 @@ function OperationBranch({
             <BomTreeGuides ancestorGuides={ancestorGuides} isLast={isLast} />
             {group.productOperation ? (
               <>
-                <span className="shrink-0 font-mono text-xs font-medium text-muted-foreground">
-                  CĐ{group.stepNumber} ·
-                </span>
+                <Badge variant="neutral" className="font-mono">
+                  CĐ{group.stepNumber}
+                </Badge>
                 <span className="truncate font-medium text-foreground">
                   {group.productOperation.operation.name}
                 </span>
@@ -186,10 +212,13 @@ function OperationBranch({
         </TableCell>
         <TableCell className="text-right">
           {editing ? (
-            <AddLineMenu
-              onAddProduct={() => editing.onAddProduct(productOperationId)}
-              onAddSupply={() => editing.onAddSupply(productOperationId)}
-            />
+            <div className="flex justify-end gap-1">
+              <AddLineMenu
+                onAddProduct={() => editing.onAddProduct(productOperationId)}
+                onAddSupply={() => editing.onAddSupply(productOperationId)}
+              />
+              {operationMenu}
+            </div>
           ) : null}
         </TableCell>
       </TableRow>

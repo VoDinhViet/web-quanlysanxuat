@@ -13,7 +13,6 @@ import { AddProductLineDialog } from '@/features/products/components/composites/
 import { BomTreeTable } from '@/features/products/components/composites/BomTreeTable';
 import { CreateSupplyDialog } from '@/features/products/components/composites/CreateSupplyDialog';
 import { DeleteBomLineDialog } from '@/features/products/components/composites/DeleteBomLineDialog';
-import type { BomTreeEditing } from '@/features/products/components/composites/ProductBomBranch';
 import { useProductBom } from '@/features/products/hooks/use-product-bom';
 import { useHasPermission } from '@/hooks/use-permissions';
 import type { BomLine } from '@/lib/types/bom-line.type';
@@ -65,7 +64,7 @@ export function ProductBomTab({ product }: ProductBomTabProps) {
     );
   }
 
-  const editing: BomTreeEditing | null = canEdit
+  const editing = canEdit
     ? {
         bom,
         productOperations,

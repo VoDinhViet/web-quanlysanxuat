@@ -15,7 +15,13 @@ type SortOrderChange = {
 };
 
 export interface UseProductOperationsResult {
-  create: (operationId: string, note?: string) => void;
+  // onCreated runs only after the step is saved.
+  create: (
+    operationId: string,
+    note: string | undefined,
+    onCreated: () => void,
+  ) => void;
+  isCreating: boolean;
   move: (index: number, direction: MoveDirection) => void;
   remove: (productOperationId: string) => void;
 }
@@ -64,13 +70,20 @@ export function useProductOperations(
     onError: (error) => toast.error(error.message),
   });
 
-  function create(operationId: string, note?: string) {
+  function create(
+    operationId: string,
+    note: string | undefined,
+    onCreated: () => void,
+  ) {
     const lastSortOrder = productOperations.reduce(
       (max, productOperation) => Math.max(max, productOperation.sortOrder),
       -1,
     );
 
-    createMutation.mutate({ operationId, sortOrder: lastSortOrder + 1, note });
+    createMutation.mutate(
+      { operationId, sortOrder: lastSortOrder + 1, note },
+      { onSuccess: onCreated },
+    );
   }
 
   // Renumbers the whole list after the swap, since converted data can share one sort order and a
@@ -95,5 +108,10 @@ export function useProductOperations(
     moveMutation.mutate(changes);
   }
 
-  return { create, move, remove: deleteMutation.mutate };
+  return {
+    create,
+    isCreating: createMutation.isPending,
+    move,
+    remove: deleteMutation.mutate,
+  };
 }

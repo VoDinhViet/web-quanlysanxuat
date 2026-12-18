@@ -1,9 +1,6 @@
-import { Routing } from '@solar-icons/react';
 import { ClipboardList } from 'lucide-react';
-import { useState } from 'react';
 
 import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
-import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -12,22 +9,18 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
 import { bomTreeColumnCount } from '@/features/products/components/composites/EditableBomLine';
 import type { BomTreeEditing } from '@/features/products/components/composites/ProductBomBranch';
 import {
   AddLineMenu,
   ProductBomBranch,
 } from '@/features/products/components/composites/ProductBomBranch';
-import { ProductOperationsPanel } from '@/features/products/components/composites/ProductOperationsPanel';
+import { AddProductOperationRow } from '@/features/products/components/composites/ProductOperationActions';
 import {
   BomLevelBadge,
   BomLineSummary,
 } from '@/features/products/components/primitives/BomLineSummary';
+import { useProductOperations } from '@/features/products/hooks/use-product-operations';
 import type { BomLine } from '@/lib/types/bom-line.type';
 import type { Item } from '@/lib/types/item.type';
 import type { ProductOperation } from '@/lib/types/operation.type';
@@ -36,8 +29,8 @@ type BomTreeTableProps = {
   product: Item;
   bomLines: BomLine[];
   productOperations: ProductOperation[];
-  // null when the viewer cannot manage the BOM.
-  editing: BomTreeEditing | null;
+  // null when the viewer cannot manage the BOM. The step actions are added here.
+  editing: Omit<BomTreeEditing, 'onMoveOperation' | 'onRemoveOperation'> | null;
 };
 
 /** The product's BOM tree: node 0 is the product, its steps branch below it and each step holds
@@ -48,9 +41,19 @@ export function BomTreeTable({
   productOperations,
   editing,
 }: BomTreeTableProps) {
-  const [isEditingOperations, setIsEditingOperations] = useState(false);
+  const { create, isCreating, move, remove } = useProductOperations(
+    product.id,
+    productOperations,
+  );
+  const branchEditing = editing && {
+    ...editing,
+    onMoveOperation: move,
+    onRemoveOperation: remove,
+  };
   const firstOperationId = productOperations[0]?.id ?? '';
-  const isEmpty = bomLines.length === 0 && productOperations.length === 0;
+  // An editor sees the add-step row instead, so the empty notice is for viewers only.
+  const isEmpty =
+    !editing && bomLines.length === 0 && productOperations.length === 0;
 
   return (
     <div className="overflow-x-auto rounded-md border border-border/50 bg-card">
@@ -104,48 +107,14 @@ export function BomTreeTable({
             </TableCell>
             <TableCell className="text-right">
               {editing ? (
-                <div className="flex justify-end gap-1">
-                  <Tooltip>
-                    <TooltipTrigger
-                      render={
-                        <Button
-                          type="button"
-                          variant={
-                            isEditingOperations ? 'secondary' : 'outline'
-                          }
-                          size="icon-sm"
-                          aria-label="Sửa công đoạn"
-                          aria-expanded={isEditingOperations}
-                          onClick={() =>
-                            setIsEditingOperations((value) => !value)
-                          }
-                        >
-                          <Routing className="size-3.5" />
-                        </Button>
-                      }
-                    />
-                    <TooltipContent>Sửa công đoạn</TooltipContent>
-                  </Tooltip>
-                  <AddLineMenu
-                    variant="default"
-                    onAddProduct={() => editing.onAddProduct(firstOperationId)}
-                    onAddSupply={() => editing.onAddSupply(firstOperationId)}
-                  />
-                </div>
+                <AddLineMenu
+                  variant="default"
+                  onAddProduct={() => editing.onAddProduct(firstOperationId)}
+                  onAddSupply={() => editing.onAddSupply(firstOperationId)}
+                />
               ) : null}
             </TableCell>
           </TableRow>
-
-          {isEditingOperations ? (
-            <TableRow className="bg-muted/5 hover:bg-muted/5">
-              <TableCell colSpan={bomTreeColumnCount} className="p-3">
-                <ProductOperationsPanel
-                  productId={product.id}
-                  productOperations={productOperations}
-                />
-              </TableCell>
-            </TableRow>
-          ) : null}
 
           {isEmpty ? (
             <TableRow className="hover:bg-transparent">
@@ -154,7 +123,6 @@ export function BomTreeTable({
                   icon={ClipboardList}
                   colSpan={bomTreeColumnCount}
                   title="BOM chưa có gì"
-                  description="Thêm công đoạn, rồi thêm sản phẩm hoặc vật tư vào từng công đoạn."
                 />
               </TableCell>
             </TableRow>
@@ -165,9 +133,13 @@ export function BomTreeTable({
               path=""
               level={1}
               ancestorGuides={[]}
-              editing={editing}
+              editing={branchEditing}
             />
           )}
+
+          {editing ? (
+            <AddProductOperationRow onAdd={create} isPending={isCreating} />
+          ) : null}
         </TableBody>
       </Table>
     </div>
