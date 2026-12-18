@@ -5,16 +5,16 @@ import {
   RECEIPT_DATE_OUT_OF_RANGE_MESSAGE,
 } from '@/features/inventory-receipts/constants/receipt-date';
 
-// Bước ③ của wizard "Nhập kho từ PO" — một dòng cho mỗi dòng PO đã chọn ở bước ②. purchaseOrderCode/
-// itemLabel/itemUnit/itemImage/itemOnHand/requestedQuantity/remainingQuantity là UI-only (hiển thị lại không
-// cần fetch lần 2, cùng idiom inventory-receipt-item-form.schema.ts). Cố ý không có `unitPrice` —
-// ảnh mẫu không cho sửa đơn giá ở luồng này; submit lấy thẳng unitPrice từ dòng PO gốc (xem
-// CreateInventoryReceiptPurchaseForm.tsx's buildCreateInventoryReceiptPayload).
+// Step ③ of the purchase wizard: one entry per PO line picked in step ②. purchaseOrderCode, itemCode,
+// itemName, itemUnit, itemImage, itemOnHand, requestedQuantity and remainingQuantity are UI-only, so the
+// screen needs no second fetch. There is no `unitPrice`: submit takes it from the PO line (see
+// buildCreateInventoryReceiptPayload in CreateInventoryReceiptPurchaseForm.tsx).
 const inventoryReceiptPurchaseItemFields = {
   purchaseOrderItemId: z.string().trim().min(1),
   purchaseOrderCode: z.string(),
   itemId: z.string().trim().min(1),
-  itemLabel: z.string(),
+  itemCode: z.string(),
+  itemName: z.string(),
   itemUnit: z.string(),
   itemImage: z.object({ url: z.string() }).nullable(),
   itemOnHand: z.number(),

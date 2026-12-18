@@ -26,8 +26,8 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
   props: { disabled: false, isPoFetching: false },
   render: function Render({ form, disabled, isPoFetching }) {
     const [itemSearch, setItemSearch] = useState('');
-    const hasPurchaseOrder =
-      useField({ form, name: 'purchaseOrderIds' }).state.value.length > 0;
+    const purchaseOrderCount = useField({ form, name: 'purchaseOrderIds' })
+      .state.value.length;
 
     const itemsField = useField({ form, name: 'items' });
     const items = itemsField.state.value;
@@ -39,7 +39,8 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
       if (!term) return items;
       return items.filter(
         (item) =>
-          item.itemLabel.toLowerCase().includes(term) ||
+          item.itemCode.toLowerCase().includes(term) ||
+          item.itemName.toLowerCase().includes(term) ||
           item.note.toLowerCase().includes(term),
       );
     }, [items, searchTerm]);
@@ -49,8 +50,10 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
         buildCreateInventoryReceiptPurchaseItemColumns({
           itemsField,
           disabled,
+          // A single PO is already named in "PO / Lý do".
+          showPurchaseOrder: purchaseOrderCount > 1,
         }),
-      [itemsField, disabled],
+      [itemsField, disabled, purchaseOrderCount],
     );
 
     const table = useTable({
@@ -149,7 +152,7 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
                           ? 'Vui lòng chờ trong giây lát'
                           : searchTerm
                             ? 'Thử tìm kiếm với tên hoặc mã vật tư khác.'
-                            : hasPurchaseOrder
+                            : purchaseOrderCount > 0
                               ? 'Các đơn đặt hàng NCC đã chọn không còn vật tư nào cần nhập (đã nhận đủ).'
                               : 'Quay lại bước ① để chọn PO.'
                       }

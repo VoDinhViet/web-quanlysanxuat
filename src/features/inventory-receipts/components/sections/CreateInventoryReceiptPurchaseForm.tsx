@@ -92,7 +92,7 @@ function buildCreateInventoryReceiptPayload(
 
       return {
         itemId: item.itemId,
-        itemLabel: item.itemLabel,
+        itemLabel: `${item.itemCode} — ${item.itemName}`,
         itemUnit: item.itemUnit,
         purchaseOrderItemId: item.purchaseOrderItemId,
         quantity: item.quantity,
@@ -317,7 +317,8 @@ export function CreateInventoryReceiptPurchaseForm() {
           purchaseOrderItemId: line.id,
           purchaseOrderCode,
           itemId: line.purchaseRequestItem.item.id,
-          itemLabel: `${line.purchaseRequestItem.item.code} — ${line.purchaseRequestItem.item.name}`,
+          itemCode: line.purchaseRequestItem.item.code,
+          itemName: line.purchaseRequestItem.item.name,
           itemUnit: line.purchaseRequestItem.item.unit.name,
           itemImage: line.purchaseRequestItem.item.image ?? null,
           itemOnHand: line.onHand,
