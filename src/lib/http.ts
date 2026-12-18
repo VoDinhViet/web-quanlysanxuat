@@ -99,6 +99,17 @@ http.interceptors.response.use(undefined, async (error: unknown) => {
   return http.request(config);
 });
 
+// The backend `errorCode` of a failed call, for server functions to switch on.
+// Undefined for errors that never reached the API or came back without a body
+// (network failure, timeout, a proxy 502).
+export function getApiErrorCode(error: unknown): string | undefined {
+  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
+    return undefined;
+  }
+
+  return error.response?.data?.errorCode;
+}
+
 export function logHttpError(error: unknown, context: string) {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
     console.error(`[API Error] ${context}`, error);
