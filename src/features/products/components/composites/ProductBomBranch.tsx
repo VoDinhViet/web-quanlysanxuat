@@ -1,8 +1,13 @@
-import { AddSquare, AltArrowDown, Box, Layers } from '@solar-icons/react';
+import {
+  AddSquare,
+  AltArrowDown,
+  Box,
+  Layers,
+  Settings,
+} from '@solar-icons/react';
 import { useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -176,17 +181,22 @@ function OperationBranch({
 
   return (
     <>
-      <TableRow className="h-14 bg-muted/40 hover:bg-muted/50">
+      {/* White like every data row: only the table header is grey. The primary bar on the left
+          marks where a step's group starts. */}
+      <TableRow className="h-14 border-t border-border">
         {/* STT numbers BOM lines only; a step is where lines are used, not a line. */}
-        <TableCell />
+        <TableCell className="shadow-[inset_3px_0_0_0_var(--color-primary)]" />
         <TableCell colSpan={2}>
           <div className="flex min-w-0 items-center gap-2">
             <BomTreeGuides ancestorGuides={ancestorGuides} isLast={isLast} />
             {productOperation ? (
               <>
-                <Badge variant="neutral" className="font-mono">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                  <Settings className="size-4" />
+                </span>
+                <span className="shrink-0 font-mono text-xs font-medium text-primary">
                   CĐ{group.stepNumber}
-                </Badge>
+                </span>
                 <span className="truncate font-medium text-foreground">
                   {productOperation.operation.name}
                 </span>

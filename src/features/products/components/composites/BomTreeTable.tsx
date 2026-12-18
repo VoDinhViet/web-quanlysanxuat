@@ -71,7 +71,7 @@ export function BomTreeTable({
           </TableRow>
         </TableHeader>
         <TableBody>
-          <TableRow className="h-14 bg-muted/10">
+          <TableRow className="h-14">
             <TableCell className="font-mono text-sm font-semibold text-foreground">
               0
             </TableCell>
