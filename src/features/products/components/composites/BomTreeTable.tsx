@@ -62,7 +62,6 @@ export function BomTreeTable({
           <TableRow>
             <TableHead className="w-16">STT</TableHead>
             <TableHead className="min-w-64">MÃ BẢN VẼ</TableHead>
-            <TableHead className="min-w-40">TÊN BẢN VẼ</TableHead>
             <TableHead className="w-16">CẤP</TableHead>
             <TableHead className="w-20 text-center">SỐ LƯỢNG</TableHead>
             <TableHead className="w-16">ĐVT</TableHead>
@@ -82,14 +81,6 @@ export function BomTreeTable({
                 name={product.name}
                 image={product.image}
               />
-            </TableCell>
-            <TableCell className="max-w-40">
-              <span
-                className="block truncate font-semibold text-foreground"
-                title={product.name}
-              >
-                {product.name}
-              </span>
             </TableCell>
             <TableCell>
               <BomLevelBadge level={0} />

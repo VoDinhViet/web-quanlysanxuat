@@ -186,7 +186,7 @@ function OperationBranch({
       <TableRow className="h-14 border-t border-border">
         {/* STT numbers BOM lines only; a step is where lines are used, not a line. */}
         <TableCell className="shadow-[inset_3px_0_0_0_var(--color-primary)]" />
-        <TableCell colSpan={2}>
+        <TableCell>
           <div className="flex min-w-0 items-center gap-2">
             <BomTreeGuides ancestorGuides={ancestorGuides} isLast={isLast} />
             {productOperation ? (

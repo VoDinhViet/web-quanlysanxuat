@@ -1,4 +1,5 @@
 import { AltArrowDown, AltArrowRight, Gallery } from '@solar-icons/react';
+import { Link } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 
 import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
@@ -21,9 +22,11 @@ type BomLineSummaryProps = {
   suppliedBy?: SuppliedByParty | null;
   // Tree guides and the expand toggle sit ahead of the image.
   leading?: ReactNode;
+  // A sub-product's name links to its own BOM.
+  productId?: string;
 };
 
-/** Image, code · revision and kind of a node in the BOM tree. */
+/** Image, code · revision, kind and name of a node in the BOM tree. */
 export function BomLineSummary({
   code,
   revision,
@@ -32,6 +35,7 @@ export function BomLineSummary({
   type,
   suppliedBy,
   leading,
+  productId,
 }: BomLineSummaryProps) {
   return (
     <div className="flex min-w-0 items-center gap-1.5">
@@ -43,19 +47,38 @@ export function BomLineSummary({
           <Gallery className="size-3.5 text-muted-foreground/50" />
         )}
       </div>
-      <span className="truncate font-mono font-semibold text-foreground">
-        {code} · {revision}
-      </span>
-      {suppliedBy === 'PARTNER' ? (
-        <PartnerSuppliedBadge />
-      ) : type ? (
-        <Badge
-          variant={type === 'FG' ? 'info' : 'neutral'}
-          className="shrink-0"
-        >
-          {bomLineTypeLabels[type]}
-        </Badge>
-      ) : null}
+      <div className="min-w-0">
+        <div className="flex min-w-0 items-center gap-1.5">
+          <span className="truncate font-mono font-semibold text-foreground">
+            {code} · {revision}
+          </span>
+          {suppliedBy === 'PARTNER' ? (
+            <PartnerSuppliedBadge />
+          ) : type ? (
+            <Badge
+              variant={type === 'FG' ? 'info' : 'neutral'}
+              className="shrink-0"
+            >
+              {bomLineTypeLabels[type]}
+            </Badge>
+          ) : null}
+        </div>
+        {productId ? (
+          <Link
+            to="/manage/products/$productId"
+            params={{ productId }}
+            search={{ tab: 'boms' }}
+            className="block truncate text-xs text-muted-foreground hover:text-primary hover:underline"
+            title={name}
+          >
+            {name}
+          </Link>
+        ) : (
+          <p className="truncate text-xs text-muted-foreground" title={name}>
+            {name}
+          </p>
+        )}
+      </div>
     </div>
   );
 }

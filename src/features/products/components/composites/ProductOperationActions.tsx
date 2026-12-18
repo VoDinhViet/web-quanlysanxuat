@@ -250,7 +250,7 @@ function AddProductOperationForm({
       }}
     >
       <TableCell />
-      <TableCell colSpan={2}>
+      <TableCell>
         <div className="flex items-center gap-2">
           <BomTreeGuides ancestorGuides={[]} isLast />
           <ComboboxField

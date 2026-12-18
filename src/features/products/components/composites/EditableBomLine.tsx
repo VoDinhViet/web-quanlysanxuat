@@ -4,7 +4,6 @@ import {
   Pen,
   TrashBinTrash,
 } from '@solar-icons/react';
-import { Link } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 
@@ -31,8 +30,8 @@ import type { BomLine, SuppliedByParty } from '@/lib/types/bom-line.type';
 import type { ProductOperation } from '@/lib/types/operation.type';
 import { cn } from '@/lib/utils';
 
-// STT, code, name, level, quantity, unit, note, actions.
-export const bomTreeColumnCount = 8;
+// STT, code and name, level, quantity, unit, note, actions.
+export const bomTreeColumnCount = 7;
 
 type BomLineDraft = {
   quantity: number | undefined;
@@ -91,6 +90,7 @@ export function EditableBomLine({
             image={bomLine.image}
             type={bomLine.type}
             suppliedBy={bomLine.suppliedBy}
+            productId={isProduct ? bomLine.itemId : undefined}
             leading={
               <>
                 <BomTreeGuides
@@ -105,26 +105,6 @@ export function EditableBomLine({
               </>
             }
           />
-        </TableCell>
-        <TableCell className="max-w-40">
-          {isProduct ? (
-            <Link
-              to="/manage/products/$productId"
-              params={{ productId: bomLine.itemId }}
-              search={{ tab: 'boms' }}
-              className="block truncate font-medium text-foreground hover:text-primary hover:underline"
-              title="Mở sản phẩm"
-            >
-              {bomLine.name}
-            </Link>
-          ) : (
-            <span
-              className="block truncate font-medium text-foreground"
-              title={bomLine.name}
-            >
-              {bomLine.name}
-            </span>
-          )}
         </TableCell>
         <TableCell>
           <BomLevelBadge level={level} />
