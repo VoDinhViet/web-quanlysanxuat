@@ -1,5 +1,20 @@
 import type { UpdateProductionOrderSchema } from '@/features/production-orders/schemas/update-production-order.schema';
-import type { ProductionOrderDetail } from '@/lib/types/production-order.type';
+import type {
+  ProductionOrderDetail,
+  ProductionOrderDetailItem,
+} from '@/lib/types/production-order.type';
+
+// Form values for the accepted NG of a saved line: only the active mode is set.
+export function toAcceptedNgFormValues(
+  item: Pick<ProductionOrderDetailItem, 'ngPercent' | 'ngQuantity'>,
+): Pick<
+  UpdateProductionOrderSchema['items'][number],
+  'ngPercent' | 'ngQuantity'
+> {
+  return item.ngQuantity === null
+    ? { ngPercent: item.ngPercent }
+    : { ngQuantity: item.ngQuantity };
+}
 
 // Diffs form values against the last-saved snapshot rather than relying on TanStack Form's own
 // `state.isDirty` — after a successful save the form's mount-time `defaultValues` go stale, and
@@ -15,11 +30,18 @@ export function getChangedProductionItems(
   values: UpdateProductionOrderSchema,
   production: ProductionOrderDetail,
 ): UpdateProductionOrderSchema['items'] {
-  const savedQuantities = new Map(
-    production.items.map((item) => [item.orderItemId, item.quantity]),
+  const savedItems = new Map(
+    production.items.map((item) => [item.orderItemId, item]),
   );
 
-  return values.items.filter(
-    (item) => item.quantity !== savedQuantities.get(item.orderItemId),
-  );
+  return values.items.filter((item) => {
+    const saved = savedItems.get(item.orderItemId);
+    const savedNg = saved && toAcceptedNgFormValues(saved);
+
+    return (
+      item.quantity !== saved?.quantity ||
+      item.ngPercent !== savedNg?.ngPercent ||
+      item.ngQuantity !== savedNg?.ngQuantity
+    );
+  });
 }

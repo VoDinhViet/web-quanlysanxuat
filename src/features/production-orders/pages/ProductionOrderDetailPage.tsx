@@ -22,7 +22,10 @@ import { ProductionOrderItemsCard } from '@/features/production-orders/component
 import { ProductionOrderLogsCard } from '@/features/production-orders/components/composites/ProductionOrderLogsCard';
 import { ProductionOrderNgAllowanceCard } from '@/features/production-orders/components/composites/ProductionOrderNgAllowanceCard';
 import { ProductionOrderSignedFileCard } from '@/features/production-orders/components/composites/ProductionOrderSignedFileCard';
-import { getChangedProductionItems } from '@/features/production-orders/constants/production-order-decision';
+import {
+  getChangedProductionItems,
+  toAcceptedNgFormValues,
+} from '@/features/production-orders/constants/production-order-decision';
 import type { UpdateProductionOrderSchema } from '@/features/production-orders/schemas/update-production-order.schema';
 import { updateProductionOrderSchema } from '@/features/production-orders/schemas/update-production-order.schema';
 import { useAppForm } from '@/hooks/use-app-form';
@@ -36,6 +39,7 @@ function getProductionOrderDefaultValues(
     items: production.items.map((item) => ({
       orderItemId: item.orderItemId,
       quantity: item.quantity,
+      ...toAcceptedNgFormValues(item),
     })),
   };
 }

@@ -4,14 +4,40 @@ import { z } from 'zod';
 // onSubmit validator for the decision table. No integer refinement or upper bound: the backend
 // column is numeric(18,4) and its DTO only enforces >= 0 — a line can be produced over the
 // order quantity on purpose.
-export const updateProductionOrderItemSchema = z.object({
-  orderItemId: z.uuid(),
-  quantity: z
-    .number('Số lượng phải là số không âm')
-    .min(0, 'Số lượng phải là số không âm')
-    .optional()
-    .pipe(z.number('Số lượng phải là số không âm')),
-});
+export const updateProductionOrderItemSchema = z
+  .object({
+    orderItemId: z.uuid(),
+    quantity: z
+      .number('Số lượng phải là số không âm')
+      .min(0, 'Số lượng phải là số không âm')
+      .optional()
+      .pipe(z.number('Số lượng phải là số không âm')),
+    // Accepted NG: either a percent or a fixed quantity, never both. The field the user is not
+    // editing stays undefined.
+    ngPercent: z
+      .number('NG % phải từ 0 đến 100')
+      .min(0, 'NG % phải từ 0 đến 100')
+      .max(100, 'NG % phải từ 0 đến 100')
+      .optional(),
+    ngQuantity: z
+      .number('NG phải là số không âm')
+      .min(0, 'NG phải là số không âm')
+      .optional(),
+  })
+  .superRefine((item, context) => {
+    if (item.ngPercent === undefined && item.ngQuantity === undefined) {
+      const message = 'Nhập NG chấp nhận';
+      context.addIssue({ code: 'custom', message, path: ['ngPercent'] });
+      context.addIssue({ code: 'custom', message, path: ['ngQuantity'] });
+    }
+    if (item.ngQuantity !== undefined && item.ngQuantity > item.quantity) {
+      context.addIssue({
+        code: 'custom',
+        message: 'NG không vượt số lượng sản xuất',
+        path: ['ngQuantity'],
+      });
+    }
+  });
 
 export const updateProductionOrderSchema = z.object({
   productionOrderId: z.uuid(),

@@ -16,6 +16,10 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import {
+  ProductionOrderAcceptedNgCell,
+  ProductionOrderAcceptedNgText,
+} from '@/features/production-orders/components/composites/ProductionOrderAcceptedNgCell';
 import { buildProductionOrderItemsColumns } from '@/features/production-orders/components/composites/ProductionOrderItemsColumns';
 import { getChangedProductionItems } from '@/features/production-orders/constants/production-order-decision';
 import { updateProductionOrderFormDefaultValues } from '@/features/production-orders/schemas/update-production-order.schema';
@@ -100,6 +104,22 @@ export const ProductionOrderItemsCard = withForm({
             ) : (
               <ProductionOrderQuantityStatic quantity={item.quantity} />
             ),
+          renderNgCell: (item, index) =>
+            isPending ? (
+              <PermissionGate
+                permission="production:update"
+                fallback={<ProductionOrderAcceptedNgText item={item} />}
+              >
+                <ProductionOrderAcceptedNgCell
+                  form={form}
+                  index={index}
+                  unitName={item.item.unit.name}
+                  isSaving={isSaving}
+                />
+              </PermissionGate>
+            ) : (
+              <ProductionOrderAcceptedNgText item={item} />
+            ),
         }),
       [form, isPending, isSaving],
     );
@@ -150,7 +170,10 @@ export const ProductionOrderItemsCard = withForm({
           ) : (
             <div className="space-y-3">
               <div className="overflow-x-auto rounded-md border border-border/50">
-                <Table aria-label="Danh sách dòng sản phẩm">
+                <Table
+                  aria-label="Danh sách dòng sản phẩm"
+                  className="[&_td]:px-2 [&_th]:px-2"
+                >
                   <TableHeader className="[&>tr]:h-12 [&>tr]:hover:bg-muted/45">
                     <TableRow>
                       {table.getFlatHeaders().map((header) => (
@@ -218,6 +241,7 @@ export const ProductionOrderItemsCard = withForm({
                           }
                         </form.Subscribe>
                       </TableCell>
+                      <TableCell />
                       <TableCell className="text-right font-medium tabular-nums">
                         {decimalFormatter.format(totalFromStockQty)}
                       </TableCell>
@@ -232,7 +256,9 @@ export const ProductionOrderItemsCard = withForm({
                 Khả dụng (nếu Khả dụng ≥ 0, ngược lại bằng SL theo đơn hàng) tại
                 thời điểm đơn hàng được duyệt, và có thể chỉnh lại khi LSX còn
                 chờ duyệt. Lấy từ tồn = SL theo đơn hàng − Số lượng sản xuất
-                (không âm), được tính lại sau mỗi lần lưu.
+                (không âm), được tính lại sau mỗi lần lưu. NG chấp nhận (theo %
+                hoặc theo số lượng) được cộng vào số lượng vật tư mua của Job,
+                vật tư khách cấp giữ đúng số lượng; khoá sau khi duyệt LSX.
               </p>
 
               <form.Subscribe

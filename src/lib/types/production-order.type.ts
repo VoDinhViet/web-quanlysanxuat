@@ -62,6 +62,10 @@ export type ProductionOrderDetailItem = {
   availableQty: number;
   // Số lượng sản xuất — sửa được qua PATCH khi LSX còn PENDING, chốt lại khi duyệt LSX.
   quantity: number;
+  // Accepted NG, added to the job's purchased supplies; editable with the quantity while the order
+  // is PENDING. A fixed quantity when `ngQuantity` is set (`ngPercent` is then 0), otherwise a percent.
+  ngPercent: number;
+  ngQuantity: number | null;
   // Lấy từ tồn — max(0, SL PO - Số lượng sản xuất), backend tính lại sau mỗi lần lưu.
   fromStockQty: number;
 };

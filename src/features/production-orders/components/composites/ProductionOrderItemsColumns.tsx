@@ -30,10 +30,12 @@ type BuildProductionOrderItemsColumnsArgs = {
     item: ProductionOrderDetailItem,
     index: number,
   ) => ReactNode;
+  renderNgCell: (item: ProductionOrderDetailItem, index: number) => ReactNode;
 };
 
 export function buildProductionOrderItemsColumns({
   renderQuantityCell,
+  renderNgCell,
 }: BuildProductionOrderItemsColumnsArgs) {
   return productionOrderItemsColumnHelper.columns([
     productionOrderItemsColumnHelper.display({
@@ -48,7 +50,7 @@ export function buildProductionOrderItemsColumns({
     productionOrderItemsColumnHelper.display({
       id: 'product',
       header: 'Sản phẩm',
-      meta: { headerClassName: 'min-w-64' },
+      meta: { headerClassName: 'min-w-52' },
       cell: ({ row }) => {
         const { item } = row.original;
 
@@ -72,69 +74,73 @@ export function buildProductionOrderItemsColumns({
                 {item.name}
               </Link>
               <p className="truncate font-mono text-xs text-muted-foreground">
-                {item.code}
+                {item.code} · Rev {item.revision}
               </p>
             </div>
           </div>
         );
       },
     }),
-    productionOrderItemsColumnHelper.accessor((row) => row.item.revision, {
-      id: 'revision',
-      header: 'Rev',
-      meta: {
-        headerClassName: 'w-16 text-center',
-        cellClassName: 'text-center font-mono',
-      },
-    }),
     productionOrderItemsColumnHelper.accessor((item) => item.item.unit.name, {
       id: 'unit',
       header: 'ĐVT',
       meta: {
-        headerClassName: 'w-20 text-center',
+        headerClassName: 'w-14 text-center',
         cellClassName: 'text-center text-muted-foreground',
       },
     }),
     productionOrderItemsColumnHelper.display({
       id: 'drawings',
       header: 'Bản vẽ',
-      meta: { headerClassName: 'min-w-44' },
+      meta: { headerClassName: 'min-w-32' },
       cell: ({ row }) => <ProductDrawingsCell item={row.original.item} />,
     }),
     productionOrderItemsColumnHelper.accessor('orderQty', {
-      header: 'SL theo đơn hàng',
+      header: 'SL đơn hàng',
       meta: {
-        headerClassName: 'text-right',
+        headerClassName: 'w-24 text-right whitespace-normal',
         cellClassName: 'text-right tabular-nums',
       },
       cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     productionOrderItemsColumnHelper.accessor('onHandQty', {
-      header: 'Tồn kho TP (Hiện có)',
+      header: 'Tồn TP hiện có',
       meta: {
-        headerClassName: 'text-right',
+        headerClassName: 'w-24 text-right whitespace-normal',
         cellClassName: 'text-right font-medium text-info tabular-nums',
       },
       cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     productionOrderItemsColumnHelper.accessor('availableQty', {
-      header: 'Tồn kho TP (Khả dụng)',
+      header: 'Tồn TP khả dụng',
       meta: {
-        headerClassName: 'text-right',
+        headerClassName: 'w-24 text-right whitespace-normal',
         cellClassName: 'text-right font-medium text-info tabular-nums',
       },
       cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     productionOrderItemsColumnHelper.display({
       id: 'quantity',
-      header: 'Số lượng sản xuất',
-      meta: { headerClassName: 'text-right', cellClassName: 'text-right' },
+      header: 'SL sản xuất',
+      meta: {
+        headerClassName: 'text-right whitespace-normal',
+        cellClassName: 'text-right',
+      },
       cell: ({ row }) => renderQuantityCell(row.original, row.index),
+    }),
+    productionOrderItemsColumnHelper.display({
+      id: 'ng',
+      header: 'NG chấp nhận',
+      meta: {
+        headerClassName: 'text-right whitespace-normal',
+        cellClassName: 'text-right',
+      },
+      cell: ({ row }) => renderNgCell(row.original, row.index),
     }),
     productionOrderItemsColumnHelper.accessor('fromStockQty', {
       header: 'Lấy từ tồn',
       meta: {
-        headerClassName: 'text-right',
+        headerClassName: 'w-24 text-right whitespace-normal',
         cellClassName: 'text-right text-muted-foreground tabular-nums',
       },
       cell: ({ getValue }) => decimalFormatter.format(getValue()),
@@ -164,7 +170,7 @@ function ProductDrawingsCell({ item }: ProductDrawingsCellProps) {
         href={resolveFileUrl(firstFile.file.url)}
         target="_blank"
         rel="noreferrer"
-        className="group inline-flex max-w-44 items-center gap-1.5 rounded-md border border-border/60 bg-muted/30 px-2 py-1 text-xs text-foreground transition-all hover:border-border hover:bg-muted/70 hover:text-primary"
+        className="group inline-flex max-w-32 items-center gap-1.5 rounded-md border border-border/60 bg-muted/30 px-2 py-1 text-xs text-foreground transition-all hover:border-border hover:bg-muted/70 hover:text-primary"
         title={`${firstFile.file.originalName} (Nhấn để mở)`}
       >
         <FileText className="size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
@@ -180,7 +186,7 @@ function ProductDrawingsCell({ item }: ProductDrawingsCellProps) {
         href={resolveFileUrl(firstFile.file.url)}
         target="_blank"
         rel="noreferrer"
-        className="group inline-flex max-w-36 items-center gap-1.5 rounded-md border border-border/60 bg-muted/30 px-2 py-1 text-xs text-foreground transition-all hover:border-border hover:bg-muted/70 hover:text-primary"
+        className="group inline-flex max-w-24 items-center gap-1.5 rounded-md border border-border/60 bg-muted/30 px-2 py-1 text-xs text-foreground transition-all hover:border-border hover:bg-muted/70 hover:text-primary"
         title={`${firstFile.file.originalName} (Nhấn để mở)`}
       >
         <FileText className="size-3.5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
