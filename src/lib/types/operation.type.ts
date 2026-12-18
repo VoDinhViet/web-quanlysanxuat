@@ -13,7 +13,7 @@ export enum OperationStatus {
 }
 
 export const operationTypeLabels: Record<OperationType, string> = {
-  [OperationType.INHOUSE]: 'Nội bộ',
+  [OperationType.INHOUSE]: 'Trong xưởng',
   [OperationType.OUTSOURCE]: 'Gia công ngoài',
 };
 

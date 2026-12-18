@@ -1,7 +1,7 @@
 import { ClipboardCheck, SendSquare } from '@solar-icons/react';
 import { Link, useParams } from '@tanstack/react-router';
 import { format, parseISO } from 'date-fns';
-import { LockKeyhole, Package } from 'lucide-react';
+import { ClipboardMinus, LockKeyhole, Package } from 'lucide-react';
 import { Fragment, useMemo } from 'react';
 import {
   formatJobOperationDueDate,
@@ -38,7 +38,8 @@ import {
 } from '@/components/ui/tooltip';
 import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
-import { OperationType } from '@/lib/types/operation.type';
+import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
+import { OperationType, operationTypeLabels } from '@/lib/types/operation.type';
 import type { OutsourceableOperation } from '@/lib/types/outsourcing-order.type';
 import type {
   ProductionJobBomItem,
@@ -134,6 +135,7 @@ function OperationStatusBadge({
 type ProductionJobOperationsTableProps = {
   groups: ProductionJobBomItem[];
   jobStatus: ProductionJobStatus;
+  canRequestSupplies: boolean;
   outsourceableByOperationId: Map<string, OutsourceableOperation>;
 };
 
@@ -158,7 +160,7 @@ export function OperationTypeBadge({ type }: { type: OperationType }) {
             : 'bg-amber-500 dark:bg-amber-400',
         )}
       />
-      {isInhouse ? 'Trong xưởng' : 'Gia công ngoài'}
+      {operationTypeLabels[type]}
     </Badge>
   );
 }
@@ -345,6 +347,7 @@ type OperationRowProps = {
   groupIndex: number;
   operationIndex: number;
   jobStatus: ProductionJobStatus;
+  canRequestSupplies: boolean;
   isAssemblyBlocked?: boolean;
   outsourceableByOperationId: Map<string, OutsourceableOperation>;
 };
@@ -359,6 +362,7 @@ function OperationRow({
   groupIndex,
   operationIndex,
   jobStatus,
+  canRequestSupplies,
   isAssemblyBlocked,
   outsourceableByOperationId,
 }: OperationRowProps) {
@@ -466,6 +470,29 @@ function OperationRow({
                 </Tooltip>
               </PermissionGate>
             ) : null}
+            {canRequestSupplies ? (
+              <RoutePermissionGate route="/manage/inventory-requisitions/create">
+                <Tooltip>
+                  <TooltipTrigger
+                    render={
+                      <LinkButton
+                        to="/manage/inventory-requisitions/create"
+                        search={{
+                          type: InventoryRequisitionType.PRODUCTION,
+                          productionJobId,
+                          productionJobOperationId: operation.id,
+                        }}
+                        variant="outline"
+                        aria-label="Lãnh vật tư"
+                      >
+                        <ClipboardMinus className="size-4" />
+                      </LinkButton>
+                    }
+                  />
+                  <TooltipContent>Lãnh vật tư cho công đoạn</TooltipContent>
+                </Tooltip>
+              </RoutePermissionGate>
+            ) : null}
             <JobOperationManualCloseAction
               row={{ bomItem, operation }}
               jobStatus={jobStatus}
@@ -514,6 +541,7 @@ function OperationRow({
 export function ProductionJobOperationsTable({
   groups,
   jobStatus,
+  canRequestSupplies,
   outsourceableByOperationId,
 }: ProductionJobOperationsTableProps) {
   // Bước Lắp ráp (node itemType = 'FG') chỉ mở khi mọi chi tiết khác (non-FG) đã hoàn thành (E210).
@@ -611,6 +639,7 @@ export function ProductionJobOperationsTable({
                       groupIndex={groupIndex}
                       operationIndex={operationIndex}
                       jobStatus={jobStatus}
+                      canRequestSupplies={canRequestSupplies}
                       isAssemblyBlocked={
                         bomItem.itemType === 'FG' && hasPendingNonFgOperations
                       }

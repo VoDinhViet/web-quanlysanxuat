@@ -9,6 +9,7 @@ import { productionJobOperationsQueryOptions } from '@/features/production-jobs/
 import { ProductionJobOperationsLegend } from '@/features/production-jobs/components/composites/ProductionJobOperationsLegend';
 import { ProductionJobOperationsTable } from '@/features/production-jobs/components/composites/ProductionJobOperationsTable';
 import { ProductionJobPlanNotice } from '@/features/production-jobs/components/primitives/ProductionJobPlanNotice';
+import { NcrProductionAction } from '@/lib/types/ncr.type';
 import type { OutsourceableOperation } from '@/lib/types/outsourcing-order.type';
 import { ProductionJobStatus } from '@/lib/types/production-job.type';
 
@@ -23,6 +24,7 @@ const outsourceableOperationsLimit = 200;
 type ProductionJobOperationsTabProps = {
   productionJobId: string;
   status: ProductionJobStatus;
+  ncrAction: NcrProductionAction | null;
 };
 
 // Reads GET /production-jobs/:jobId/operations directly (client-driven, tab-gated) — the backend
@@ -35,8 +37,12 @@ type ProductionJobOperationsTabProps = {
 export function ProductionJobOperationsTab({
   productionJobId,
   status,
+  ncrAction,
 }: ProductionJobOperationsTabProps) {
   const isPending = status === ProductionJobStatus.PENDING;
+  // Same gate as the job BOM tab: no requisition before the plan is confirmed, none for REWORK.
+  const canRequestSupplies =
+    !isPending && ncrAction !== NcrProductionAction.REWORK;
   const operationsQuery = useQuery(
     productionJobOperationsQueryOptions(productionJobId),
   );
@@ -89,6 +95,7 @@ export function ProductionJobOperationsTab({
         <ProductionJobOperationsTable
           groups={groups}
           jobStatus={status}
+          canRequestSupplies={canRequestSupplies}
           outsourceableByOperationId={outsourceableByOperationId}
         />
       )}

@@ -71,6 +71,7 @@ export function ProductionJobDetailPage() {
               <ProductionJobOperationsTab
                 productionJobId={productionJobId}
                 status={productionJob.status}
+                ncrAction={productionJob.ncrAction}
               />
             </TabsContent>
           </Tabs>
