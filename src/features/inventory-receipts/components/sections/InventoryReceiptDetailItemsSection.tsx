@@ -7,6 +7,7 @@ import {
 import { AlertTriangle, PackageSearch } from 'lucide-react';
 import { useMemo } from 'react';
 import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 import { StockQualityBadge } from '@/components/shared/primitives/StockQualityBadge';
 import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
@@ -17,6 +18,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { CorrectReceiptItemDialog } from '@/features/inventory-receipts/components/composites/CorrectReceiptItemDialog';
+import { ReceiptItemCorrectionHistory } from '@/features/inventory-receipts/components/composites/ReceiptItemCorrectionHistory';
 import { PurchaseOrderLinks } from '@/features/inventory-receipts/components/primitives/InventoryReceiptTableCells';
 import {
   currencySymbols,
@@ -28,7 +31,11 @@ import type {
   InventoryReceiptDetail,
   InventoryReceiptItemDetail,
 } from '@/lib/types/inventory-receipt.type';
-import { ReceiptStockKind } from '@/lib/types/inventory-receipt.type';
+import {
+  InventoryReceiptStatus,
+  InventoryReceiptType,
+  ReceiptStockKind,
+} from '@/lib/types/inventory-receipt.type';
 import { Currency } from '@/lib/types/order.type';
 import { cn, roundDecimal } from '@/lib/utils';
 
@@ -63,10 +70,13 @@ function buildInventoryReceiptDetailItemColumns({
   itemNoun,
   hasQuotation,
   isFinishedGoods,
+  correctableReceiptId,
 }: {
   itemNoun: string;
   hasQuotation: boolean;
   isFinishedGoods: boolean;
+  // Set on a posted purchase receipt: its lines can be corrected.
+  correctableReceiptId: string | null;
 }) {
   return col.columns([
     col.display({
@@ -217,6 +227,19 @@ function buildInventoryReceiptDetailItemColumns({
                 )}
               </div>
             )}
+
+            <div className="flex flex-col items-end gap-0.5">
+              <ReceiptItemCorrectionHistory item={item} />
+            </div>
+
+            {correctableReceiptId && item.purchaseOrderItem && (
+              <PermissionGate permission="inventory:update">
+                <CorrectReceiptItemDialog
+                  receiptId={correctableReceiptId}
+                  item={item}
+                />
+              </PermissionGate>
+            )}
           </div>
         );
       },
@@ -359,14 +382,24 @@ export function InventoryReceiptDetailItemsSection({
     [inventoryReceipt.items],
   );
 
+  let correctableReceiptId: string | null = null;
+  if (
+    !isFinishedGoods &&
+    inventoryReceipt.receiptType === InventoryReceiptType.PURCHASE &&
+    inventoryReceipt.status === InventoryReceiptStatus.POSTED
+  ) {
+    correctableReceiptId = inventoryReceipt.id;
+  }
+
   const columns = useMemo(
     () =>
       buildInventoryReceiptDetailItemColumns({
         itemNoun,
         hasQuotation,
         isFinishedGoods,
+        correctableReceiptId,
       }),
-    [itemNoun, hasQuotation, isFinishedGoods],
+    [itemNoun, hasQuotation, isFinishedGoods, correctableReceiptId],
   );
 
   const table = useTable({
@@ -456,7 +489,10 @@ export function InventoryReceiptDetailItemsSection({
                 {row.getVisibleCells().map((cell) => (
                   <TableCell
                     key={cell.id}
-                    className={cell.column.columnDef.meta?.cellClassName}
+                    className={cn(
+                      'py-2',
+                      cell.column.columnDef.meta?.cellClassName,
+                    )}
                   >
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>

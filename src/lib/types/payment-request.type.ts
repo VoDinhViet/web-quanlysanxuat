@@ -109,6 +109,8 @@ export type PaymentRequestItem = {
   receivedQty: number | null;
   /** In the quoted unit when there is one; negative on a supplier return credit. */
   billedQuantity: number | null;
+  /** The warehouse corrected the received quantity of the receipt line. */
+  isCorrected: boolean;
   /** Still billable on the same receipt line, on top of this one. */
   unbilledQuantity: number | null;
   unitPrice: number | null;

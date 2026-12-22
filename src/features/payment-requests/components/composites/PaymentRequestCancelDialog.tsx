@@ -102,8 +102,8 @@ function PaymentRequestCancelForm({
           Hủy yêu cầu thanh toán {paymentRequest.code}
         </DialogTitle>
         <DialogDescription className="text-xs leading-normal">
-          Yêu cầu thanh toán sẽ chuyển sang trạng thái "Đã hủy". Người có quyền
-          duyệt thanh toán vẫn có thể tạo lại phiếu sau khi hủy.
+          Yêu cầu thanh toán sẽ chuyển sang trạng thái "Đã hủy". Các dòng phiếu
+          nhập trong yêu cầu quay về chờ đề nghị thanh toán.
         </DialogDescription>
       </DialogHeader>
 

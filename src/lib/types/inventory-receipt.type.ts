@@ -177,6 +177,15 @@ export type InventoryReceiptItem = {
   note: string | null;
 };
 
+export type InventoryReceiptItemCorrection = {
+  id: string;
+  quantityDelta: number;
+  quotationQuantityDelta: number | null;
+  reason: string;
+  createdAt: string;
+  createdByName: string | null;
+};
+
 /** Mirrors the backend's `InventoryReceiptItemRes` — the line shape on the **detail** route
  *  (`GET /inventory-receipts/:id`). `onHand`/`bomDemand`/`available`/`fromStock` are computed at
  *  read time (`item-stock.query.ts` on the backend), not stored columns. */
@@ -189,6 +198,10 @@ export type InventoryReceiptItemDetail = InventoryReceiptItem & {
   bomDemand: number;
   available: number;
   fromStock: number;
+  /** Quantities a correction accepts; only on lines of a posted purchase receipt. */
+  correctionRange?: { min: number; max: number };
+  /** Warehouse corrections of the received quantity, oldest first. */
+  corrections?: InventoryReceiptItemCorrection[];
   returnedQuantity?: number;
   actualQuantity?: number;
   /** Not yet in a payment request, in the quoted unit when there is one. */

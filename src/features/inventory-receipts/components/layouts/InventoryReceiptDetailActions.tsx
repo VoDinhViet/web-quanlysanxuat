@@ -31,9 +31,11 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { cancelInventoryReceipt } from '@/features/inventory-receipts/api/server-functions/cancel-inventory-receipt.api';
+import { closeReceivedPurchaseOrder } from '@/features/inventory-receipts/api/server-functions/close-received-purchase-order.api';
 import { confirmInventoryReceipt } from '@/features/inventory-receipts/api/server-functions/confirm-inventory-receipt.api';
 import { exportInventoryReceiptPdf } from '@/features/inventory-receipts/api/server-functions/export-inventory-receipt-pdf.api';
 import { postInventoryReceipt } from '@/features/inventory-receipts/api/server-functions/post-inventory-receipt.api';
+import { ClosePurchaseOrdersField } from '@/features/inventory-receipts/components/composites/ClosePurchaseOrdersField';
 import { PostFinishedGoodsReceiptDialog } from '@/features/inventory-receipts/components/composites/PostFinishedGoodsReceiptDialog';
 import {
   downloadBase64File,
@@ -125,6 +127,7 @@ export function InventoryReceiptDetailActions({
       queryClient.invalidateQueries({ queryKey: ['production-jobs'] }),
       queryClient.invalidateQueries({ queryKey: ['purchase-orders'] }),
       queryClient.invalidateQueries({ queryKey: ['purchase-ledger'] }),
+      queryClient.invalidateQueries({ queryKey: ['purchase-requests'] }),
       queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
       queryClient.invalidateQueries({ queryKey: ['reports'] }),
     ]);
@@ -138,10 +141,27 @@ export function InventoryReceiptDetailActions({
     },
   });
 
+  const [closingOrderIds, setClosingOrderIds] = useState<string[]>([]);
+  const [closeReason, setCloseReason] = useState('');
+  const closeReceivedPurchaseOrderFn = useServerFn(closeReceivedPurchaseOrder);
+
   const postMutation = useMutation({
     mutationFn: () =>
       postInventoryReceiptFn({ data: { receiptId, stockKind } }),
     onSuccess: async () => {
+      // The receipt is already posted: a close that fails is reported, not rolled back.
+      for (const purchaseOrderId of closingOrderIds) {
+        try {
+          await closeReceivedPurchaseOrderFn({
+            data: { purchaseOrderId, reason: closeReason },
+          });
+        } catch (error) {
+          const message = error instanceof Error ? error.message : '';
+          toast.error(
+            `Đã nhập kho nhưng chưa đóng được đơn đặt hàng: ${message}`,
+          );
+        }
+      }
       await invalidate();
       setConfirmAction(null);
     },
@@ -183,6 +203,8 @@ export function InventoryReceiptDetailActions({
       confirmMutation.reset();
       postMutation.reset();
       cancelMutation.reset();
+      setClosingOrderIds([]);
+      setCloseReason('');
     }
   };
 
@@ -336,7 +358,8 @@ export function InventoryReceiptDetailActions({
                     </span>{' '}
                     sẽ cộng tồn kho theo các dòng{' '}
                     {isFinishedGoods ? 'thành phẩm' : 'vật tư'} đã khai báo. Sau
-                    khi xác nhận, phiếu không thể sửa được nữa.
+                    khi xác nhận, phiếu không thể sửa được nữa (phiếu mua chỉ
+                    điều chỉnh được số lượng nhập, kèm lý do).
                   </>
                 ) : (
                   <>
@@ -350,6 +373,18 @@ export function InventoryReceiptDetailActions({
                 )}
               </DialogDescription>
             </DialogHeader>
+
+            {confirmAction === 'post' && !isFinishedGoods && (
+              <PermissionGate permission="purchasing:approve">
+                <ClosePurchaseOrdersField
+                  inventoryReceipt={inventoryReceipt}
+                  closingOrderIds={closingOrderIds}
+                  onClosingOrderIdsChange={setClosingOrderIds}
+                  reason={closeReason}
+                  onReasonChange={setCloseReason}
+                />
+              </PermissionGate>
+            )}
 
             {activeMutation.error && (
               <p className="text-sm text-destructive">
@@ -376,7 +411,12 @@ export function InventoryReceiptDetailActions({
                     cancelMutation.mutate();
                   }
                 }}
-                disabled={activeMutation.isPending}
+                disabled={
+                  activeMutation.isPending ||
+                  (confirmAction === 'post' &&
+                    closingOrderIds.length > 0 &&
+                    closeReason.trim() === '')
+                }
               >
                 {activeMutation.isPending ? 'Đang xử lý…' : 'Xác nhận'}
               </Button>

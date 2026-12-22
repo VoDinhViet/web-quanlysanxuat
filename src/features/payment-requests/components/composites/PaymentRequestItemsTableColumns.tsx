@@ -89,6 +89,16 @@ export function buildPaymentRequestItemColumns({
               Trừ hàng trả NCC
             </Badge>
           )}
+          {row.original.itemType ===
+            PaymentRequestItemType.RECEIPT_CORRECTION && (
+            <Badge variant="outline" className="text-warning">
+              Trừ do điều chỉnh SL nhập
+            </Badge>
+          )}
+          {row.original.itemType === PaymentRequestItemType.RECEIPT &&
+            row.original.isCorrected && (
+              <Badge variant="outline">Kho đã điều chỉnh</Badge>
+            )}
         </div>
       ),
     }),
