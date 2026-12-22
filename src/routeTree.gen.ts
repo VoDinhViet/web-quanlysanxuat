@@ -25,6 +25,7 @@ import { Route as authedManageInventoryRequisitionsRouteRouteImport } from './ro
 import { Route as authedManageInventorySuppliesRouteRouteImport } from './routes/(authed)/manage_/inventory-supplies/route'
 import { Route as authedManageIqcRouteRouteImport } from './routes/(authed)/manage_/iqc/route'
 import { Route as authedManageNcrsRouteRouteImport } from './routes/(authed)/manage_/ncrs/route'
+import { Route as authedManageNgReportRouteRouteImport } from './routes/(authed)/manage_/ng-report/route'
 import { Route as authedManageOperationsRouteRouteImport } from './routes/(authed)/manage_/operations/route'
 import { Route as authedManageOqcRouteRouteImport } from './routes/(authed)/manage_/oqc/route'
 import { Route as authedManageOrdersRouteRouteImport } from './routes/(authed)/manage_/orders/route'
@@ -71,6 +72,7 @@ import { Route as authedManageIqcIqcIdRouteImport } from './routes/(authed)/mana
 import { Route as authedManageNcrsIndexRouteImport } from './routes/(authed)/manage_/ncrs/index'
 import { Route as authedManageNcrsNcrIdRouteImport } from './routes/(authed)/manage_/ncrs_/$ncrId'
 import { Route as authedManageNcrsCreateRouteImport } from './routes/(authed)/manage_/ncrs_/create'
+import { Route as authedManageNgReportIndexRouteImport } from './routes/(authed)/manage_/ng-report/index'
 import { Route as authedManageOperationsIndexRouteImport } from './routes/(authed)/manage_/operations/index'
 import { Route as authedManageOperationsOperationIdRouteImport } from './routes/(authed)/manage_/operations_/$operationId'
 import { Route as authedManageOqcIndexRouteImport } from './routes/(authed)/manage_/oqc/index'
@@ -228,6 +230,12 @@ const authedManageNcrsRouteRoute = authedManageNcrsRouteRouteImport.update({
   path: '/manage/ncrs',
   getParentRoute: () => authedRouteRoute,
 } as any)
+const authedManageNgReportRouteRoute =
+  authedManageNgReportRouteRouteImport.update({
+    id: '/manage_/ng-report',
+    path: '/manage/ng-report',
+    getParentRoute: () => authedRouteRoute,
+  } as any)
 const authedManageOperationsRouteRoute =
   authedManageOperationsRouteRouteImport.update({
     id: '/manage_/operations',
@@ -494,6 +502,12 @@ const authedManageNcrsCreateRoute = authedManageNcrsCreateRouteImport.update({
   path: '/manage/ncrs/create',
   getParentRoute: () => authedRouteRoute,
 } as any)
+const authedManageNgReportIndexRoute =
+  authedManageNgReportIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => authedManageNgReportRouteRoute,
+  } as any)
 const authedManageOperationsIndexRoute =
   authedManageOperationsIndexRouteImport.update({
     id: '/',
@@ -917,6 +931,7 @@ export interface FileRoutesByFullPath {
   '/manage/inventory-supplies': typeof authedManageInventorySuppliesRouteRouteWithChildren
   '/manage/iqc': typeof authedManageIqcRouteRouteWithChildren
   '/manage/ncrs': typeof authedManageNcrsRouteRouteWithChildren
+  '/manage/ng-report': typeof authedManageNgReportRouteRouteWithChildren
   '/manage/operations': typeof authedManageOperationsRouteRouteWithChildren
   '/manage/oqc': typeof authedManageOqcRouteRouteWithChildren
   '/manage/orders': typeof authedManageOrdersRouteRouteWithChildren
@@ -995,6 +1010,7 @@ export interface FileRoutesByFullPath {
   '/manage/inventory-supplies/': typeof authedManageInventorySuppliesIndexRoute
   '/manage/iqc/': typeof authedManageIqcIndexRoute
   '/manage/ncrs/': typeof authedManageNcrsIndexRoute
+  '/manage/ng-report/': typeof authedManageNgReportIndexRoute
   '/manage/operations/': typeof authedManageOperationsIndexRoute
   '/manage/oqc/': typeof authedManageOqcIndexRoute
   '/manage/orders/': typeof authedManageOrdersIndexRoute
@@ -1087,6 +1103,7 @@ export interface FileRoutesByTo {
   '/manage/inventory-supplies': typeof authedManageInventorySuppliesIndexRoute
   '/manage/iqc': typeof authedManageIqcIndexRoute
   '/manage/ncrs': typeof authedManageNcrsIndexRoute
+  '/manage/ng-report': typeof authedManageNgReportIndexRoute
   '/manage/operations': typeof authedManageOperationsIndexRoute
   '/manage/oqc': typeof authedManageOqcIndexRoute
   '/manage/orders': typeof authedManageOrdersIndexRoute
@@ -1143,6 +1160,7 @@ export interface FileRoutesById {
   '/(authed)/manage_/inventory-supplies': typeof authedManageInventorySuppliesRouteRouteWithChildren
   '/(authed)/manage_/iqc': typeof authedManageIqcRouteRouteWithChildren
   '/(authed)/manage_/ncrs': typeof authedManageNcrsRouteRouteWithChildren
+  '/(authed)/manage_/ng-report': typeof authedManageNgReportRouteRouteWithChildren
   '/(authed)/manage_/operations': typeof authedManageOperationsRouteRouteWithChildren
   '/(authed)/manage_/oqc': typeof authedManageOqcRouteRouteWithChildren
   '/(authed)/manage_/orders': typeof authedManageOrdersRouteRouteWithChildren
@@ -1221,6 +1239,7 @@ export interface FileRoutesById {
   '/(authed)/manage_/inventory-supplies/': typeof authedManageInventorySuppliesIndexRoute
   '/(authed)/manage_/iqc/': typeof authedManageIqcIndexRoute
   '/(authed)/manage_/ncrs/': typeof authedManageNcrsIndexRoute
+  '/(authed)/manage_/ng-report/': typeof authedManageNgReportIndexRoute
   '/(authed)/manage_/operations/': typeof authedManageOperationsIndexRoute
   '/(authed)/manage_/oqc/': typeof authedManageOqcIndexRoute
   '/(authed)/manage_/orders/': typeof authedManageOrdersIndexRoute
@@ -1276,6 +1295,7 @@ export interface FileRouteTypes {
     | '/manage/inventory-supplies'
     | '/manage/iqc'
     | '/manage/ncrs'
+    | '/manage/ng-report'
     | '/manage/operations'
     | '/manage/oqc'
     | '/manage/orders'
@@ -1354,6 +1374,7 @@ export interface FileRouteTypes {
     | '/manage/inventory-supplies/'
     | '/manage/iqc/'
     | '/manage/ncrs/'
+    | '/manage/ng-report/'
     | '/manage/operations/'
     | '/manage/oqc/'
     | '/manage/orders/'
@@ -1446,6 +1467,7 @@ export interface FileRouteTypes {
     | '/manage/inventory-supplies'
     | '/manage/iqc'
     | '/manage/ncrs'
+    | '/manage/ng-report'
     | '/manage/operations'
     | '/manage/oqc'
     | '/manage/orders'
@@ -1501,6 +1523,7 @@ export interface FileRouteTypes {
     | '/(authed)/manage_/inventory-supplies'
     | '/(authed)/manage_/iqc'
     | '/(authed)/manage_/ncrs'
+    | '/(authed)/manage_/ng-report'
     | '/(authed)/manage_/operations'
     | '/(authed)/manage_/oqc'
     | '/(authed)/manage_/orders'
@@ -1579,6 +1602,7 @@ export interface FileRouteTypes {
     | '/(authed)/manage_/inventory-supplies/'
     | '/(authed)/manage_/iqc/'
     | '/(authed)/manage_/ncrs/'
+    | '/(authed)/manage_/ng-report/'
     | '/(authed)/manage_/operations/'
     | '/(authed)/manage_/oqc/'
     | '/(authed)/manage_/orders/'
@@ -1736,6 +1760,13 @@ declare module '@tanstack/react-router' {
       path: '/manage/ncrs'
       fullPath: '/manage/ncrs'
       preLoaderRoute: typeof authedManageNcrsRouteRouteImport
+      parentRoute: typeof authedRouteRoute
+    }
+    '/(authed)/manage_/ng-report': {
+      id: '/(authed)/manage_/ng-report'
+      path: '/manage/ng-report'
+      fullPath: '/manage/ng-report'
+      preLoaderRoute: typeof authedManageNgReportRouteRouteImport
       parentRoute: typeof authedRouteRoute
     }
     '/(authed)/manage_/operations': {
@@ -2059,6 +2090,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/manage/ncrs/create'
       preLoaderRoute: typeof authedManageNcrsCreateRouteImport
       parentRoute: typeof authedRouteRoute
+    }
+    '/(authed)/manage_/ng-report/': {
+      id: '/(authed)/manage_/ng-report/'
+      path: '/'
+      fullPath: '/manage/ng-report/'
+      preLoaderRoute: typeof authedManageNgReportIndexRouteImport
+      parentRoute: typeof authedManageNgReportRouteRoute
     }
     '/(authed)/manage_/operations/': {
       id: '/(authed)/manage_/operations/'
@@ -2716,6 +2754,20 @@ const authedManageNcrsRouteRouteWithChildren =
     authedManageNcrsRouteRouteChildren,
   )
 
+interface authedManageNgReportRouteRouteChildren {
+  authedManageNgReportIndexRoute: typeof authedManageNgReportIndexRoute
+}
+
+const authedManageNgReportRouteRouteChildren: authedManageNgReportRouteRouteChildren =
+  {
+    authedManageNgReportIndexRoute: authedManageNgReportIndexRoute,
+  }
+
+const authedManageNgReportRouteRouteWithChildren =
+  authedManageNgReportRouteRoute._addFileChildren(
+    authedManageNgReportRouteRouteChildren,
+  )
+
 interface authedManageOperationsRouteRouteChildren {
   authedManageOperationsIndexRoute: typeof authedManageOperationsIndexRoute
 }
@@ -3150,6 +3202,7 @@ interface authedRouteRouteChildren {
   authedManageInventorySuppliesRouteRoute: typeof authedManageInventorySuppliesRouteRouteWithChildren
   authedManageIqcRouteRoute: typeof authedManageIqcRouteRouteWithChildren
   authedManageNcrsRouteRoute: typeof authedManageNcrsRouteRouteWithChildren
+  authedManageNgReportRouteRoute: typeof authedManageNgReportRouteRouteWithChildren
   authedManageOperationsRouteRoute: typeof authedManageOperationsRouteRouteWithChildren
   authedManageOqcRouteRoute: typeof authedManageOqcRouteRouteWithChildren
   authedManageOrdersRouteRoute: typeof authedManageOrdersRouteRouteWithChildren
@@ -3246,6 +3299,7 @@ const authedRouteRouteChildren: authedRouteRouteChildren = {
     authedManageInventorySuppliesRouteRouteWithChildren,
   authedManageIqcRouteRoute: authedManageIqcRouteRouteWithChildren,
   authedManageNcrsRouteRoute: authedManageNcrsRouteRouteWithChildren,
+  authedManageNgReportRouteRoute: authedManageNgReportRouteRouteWithChildren,
   authedManageOperationsRouteRoute:
     authedManageOperationsRouteRouteWithChildren,
   authedManageOqcRouteRoute: authedManageOqcRouteRouteWithChildren,

@@ -83,6 +83,8 @@ const routePermissions: Record<ManageRoutePath, PermissionCode | null> = {
   '/manage/ncrs/create': 'ncr:create',
   '/manage/ncrs/$ncrId': 'ncr:read',
 
+  '/manage/ng-report': 'ncr:read',
+
   '/manage/oqc': 'oqc:read',
   '/manage/oqc/$oqcId': 'oqc:read',
 
