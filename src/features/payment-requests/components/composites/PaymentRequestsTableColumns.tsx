@@ -97,7 +97,16 @@ export const paymentRequestsColumns = col.columns([
       headerClassName: 'min-w-36 text-center',
       cellClassName: 'text-center',
     },
-    cell: ({ getValue }) => <PaymentRequestStatusBadge status={getValue()} />,
+    cell: ({ getValue, row }) => (
+      <div className="flex flex-col items-center gap-1">
+        <PaymentRequestStatusBadge status={getValue()} />
+        {row.original.staleRejectionDays && (
+          <span className="text-[11px] font-medium text-destructive">
+            Từ chối {row.original.staleRejectionDays} ngày
+          </span>
+        )}
+      </div>
+    ),
   }),
 
   col.accessor('createdAt', {

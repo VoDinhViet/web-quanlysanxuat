@@ -36,6 +36,11 @@ const urgencyOptions = [
   { value: 'normal', label: 'Bình thường' },
 ];
 
+const warningOptions = [
+  { value: 'all', label: 'Tất cả' },
+  { value: 'stale-rejection', label: 'Từ chối quá hạn' },
+];
+
 function urgencyFilterValue(isUrgent: boolean | undefined): string {
   if (isUrgent === undefined) return 'all';
   return isUrgent ? 'urgent' : 'normal';
@@ -98,6 +103,13 @@ export function PaymentRequestsTableFilter() {
     void navigate({ search: (prev) => ({ ...prev, isUrgent, page: 1 }) });
   };
 
+  const handleWarningChange = (value: string) => {
+    const isStaleRejection = value === 'stale-rejection' || undefined;
+    void navigate({
+      search: (prev) => ({ ...prev, isStaleRejection, page: 1 }),
+    });
+  };
+
   const handleDateRangeChange = (
     startDate: string | undefined,
     endDate: string | undefined,
@@ -123,6 +135,7 @@ export function PaymentRequestsTableFilter() {
           q: _q,
           status: _status,
           isUrgent: _isUrgent,
+          isStaleRejection: _isStaleRejection,
           supplierId: _supplierId,
           poCode: _poCode,
           startDate: _startDate,
@@ -137,7 +150,7 @@ export function PaymentRequestsTableFilter() {
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
       <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
-        <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-[minmax(12rem,1.2fr)_minmax(16rem,1.8fr)_minmax(9rem,0.8fr)_minmax(9rem,0.8fr)_minmax(8rem,0.7fr)_minmax(12rem,1.2fr)]">
+        <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-[minmax(12rem,1.2fr)_minmax(14rem,1.6fr)_minmax(8rem,0.8fr)_minmax(8rem,0.8fr)_minmax(8rem,0.7fr)_minmax(9rem,0.8fr)_minmax(12rem,1.2fr)]">
           {/* Từ ngày / Đến ngày */}
           <div className="space-y-1.5 sm:col-span-2 lg:col-span-1">
             <Label
@@ -249,6 +262,34 @@ export function PaymentRequestsTableFilter() {
               </SelectTrigger>
               <SelectContent>
                 {urgencyOptions.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          {/* Cảnh báo */}
+          <div className="flex flex-col gap-1.5">
+            <Label
+              htmlFor="pr-warning"
+              className="text-xs font-medium text-muted-foreground"
+            >
+              Cảnh báo
+            </Label>
+            <Select
+              items={warningOptions}
+              value={search.isStaleRejection ? 'stale-rejection' : 'all'}
+              onValueChange={(value) =>
+                value !== null && handleWarningChange(value)
+              }
+            >
+              <SelectTrigger id="pr-warning" className="w-full text-xs">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {warningOptions.map((option) => (
                   <SelectItem key={option.value} value={option.value}>
                     {option.label}
                   </SelectItem>

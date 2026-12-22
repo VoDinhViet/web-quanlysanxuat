@@ -18,6 +18,8 @@ export const paymentRequestsSearchSchema = z.object({
     .catch(undefined),
   // Urgency filter: true = gấp, false = bình thường
   isUrgent: z.boolean().optional().catch(undefined),
+  // Only requests rejected too long ago without being sent again.
+  isStaleRejection: z.boolean().optional().catch(undefined),
   // Date range (ISO yyyy-MM-dd) — matches the "Từ ngày / Đến ngày" DateRangePicker pair
   startDate: z.iso.date().optional().catch(undefined),
   endDate: z.iso.date().optional().catch(undefined),

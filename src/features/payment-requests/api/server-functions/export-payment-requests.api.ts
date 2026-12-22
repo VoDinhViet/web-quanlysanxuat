@@ -21,6 +21,7 @@ const exportPaymentRequestsParamsSchema = paymentRequestsSearchSchema.pick({
   poCode: true,
   status: true,
   isUrgent: true,
+  isStaleRejection: true,
   startDate: true,
   endDate: true,
 });

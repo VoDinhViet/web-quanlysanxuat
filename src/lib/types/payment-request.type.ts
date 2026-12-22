@@ -78,6 +78,8 @@ export type PaymentRequest = {
   isUrgent: boolean;
   status: PaymentRequestStatus;
   createdAt: string;
+  /** Days since the rejection; set on the list only, once the rejection is stale. */
+  staleRejectionDays?: number | null;
 };
 
 export const PaymentRequestItemType = {
