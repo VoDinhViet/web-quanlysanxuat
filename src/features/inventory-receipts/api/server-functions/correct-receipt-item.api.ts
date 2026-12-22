@@ -11,9 +11,9 @@ function resolveCorrectReceiptItemErrorMessage(error: unknown): string {
       return 'Không điều chỉnh được dòng này: phiếu phải là phiếu mua đã ghi sổ và đơn đặt hàng còn hiệu lực.';
     case 'inventory_receipt.error.corrected_quantity_out_of_range':
       return 'Số lượng không hợp lệ: không được nhỏ hơn số trả NCC (kể cả phiếu trả đang nháp) và không được làm đơn đặt hàng nhận vượt số đặt.';
-    case 'inventory_receipt.error.receipt_line_pending_payment':
+    case 'inventory_receipt.error.receipt_line_payment_locked':
     case 'supplier_return.error.receipt_line_pending_payment':
-      return 'Dòng này đang trong yêu cầu thanh toán chờ duyệt. Từ chối yêu cầu đó rồi mới điều chỉnh.';
+      return 'Dòng này đã vào yêu cầu thanh toán chờ duyệt hoặc đã thanh toán, không điều chỉnh được.';
     case 'inventory_document.error.insufficient_stock':
       return 'Tồn kho không đủ để giảm (hàng đã xuất dùng). Hãy kiểm kê trước.';
     case 'inventory_receipt.error.quotation_quantity_required':

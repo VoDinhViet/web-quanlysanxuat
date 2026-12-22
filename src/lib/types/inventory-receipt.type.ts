@@ -200,6 +200,8 @@ export type InventoryReceiptItemDetail = InventoryReceiptItem & {
   fromStock: number;
   /** Quantities a correction accepts; only on lines of a posted purchase receipt. */
   correctionRange?: { min: number; max: number };
+  /** In a payment request that is pending or paid: no more corrections. */
+  isPaymentLocked?: boolean;
   /** Warehouse corrections of the received quantity, oldest first. */
   corrections?: InventoryReceiptItemCorrection[];
   returnedQuantity?: number;

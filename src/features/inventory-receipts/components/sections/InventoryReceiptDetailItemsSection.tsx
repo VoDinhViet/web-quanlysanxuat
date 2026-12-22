@@ -232,14 +232,22 @@ function buildInventoryReceiptDetailItemColumns({
               <ReceiptItemCorrectionHistory item={item} />
             </div>
 
-            {correctableReceiptId && item.purchaseOrderItem && (
-              <PermissionGate permission="inventory:update">
-                <CorrectReceiptItemDialog
-                  receiptId={correctableReceiptId}
-                  item={item}
-                />
-              </PermissionGate>
+            {correctableReceiptId && item.isPaymentLocked && (
+              <p className="text-[11px] text-muted-foreground">
+                Đã vào thanh toán
+              </p>
             )}
+
+            {correctableReceiptId &&
+              item.purchaseOrderItem &&
+              !item.isPaymentLocked && (
+                <PermissionGate permission="inventory:update">
+                  <CorrectReceiptItemDialog
+                    receiptId={correctableReceiptId}
+                    item={item}
+                  />
+                </PermissionGate>
+              )}
           </div>
         );
       },
