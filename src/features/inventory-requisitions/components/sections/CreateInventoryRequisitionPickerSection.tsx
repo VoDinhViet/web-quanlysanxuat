@@ -45,6 +45,7 @@ function buildPickedRequisitionItem(
       itemImage: line.image,
       bomQuantity: line.bomQuantity,
       issuedQuantity: line.issuedQuantity,
+      awaitingIssueQuantity: line.awaitingIssueQuantity,
       onHand: line.onHand,
       reservedQuantity: line.reservedQuantity,
       issuableQuantity: line.issuableQuantity,

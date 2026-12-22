@@ -29,7 +29,7 @@ function resolveCreateInventoryRequisitionErrorMessage(error: unknown): string {
     case 'inventory_requisition_item.error.quantity_exceeds_issuable':
       return 'Có dòng có SL lãnh vượt SL có thể lãnh.';
     case 'inventory_requisition_item.error.quantity_exceeds_bom_remaining':
-      return 'Có dòng có SL lãnh vượt SL BOM còn lại.';
+      return 'Có dòng có SL lãnh vượt SL BOM còn lại (đã trừ phiếu chờ xuất).';
     case 'inventory_requisition.error.operation_not_in_job':
       return 'Công đoạn đã chọn không thuộc Job của phiếu. Vui lòng chọn lại công đoạn.';
     case 'auth.error.forbidden':

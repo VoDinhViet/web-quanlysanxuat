@@ -16,10 +16,10 @@ function resolveUpdateInventoryRequisitionErrorMessage(error: unknown): string {
       return 'Không tìm thấy phiếu lãnh vật tư.';
     case 'inventory_requisition.error.not_editable':
       return 'Phiếu không ở trạng thái có thể chỉnh sửa (chỉ sửa khi Nháp hoặc Từ chối).';
-    case 'inventory_requisition.error.quantity_exceeds_issuable':
+    case 'inventory_requisition_item.error.quantity_exceeds_issuable':
       return 'Số lượng lãnh vượt quá số lượng có thể xuất kho.';
-    case 'inventory_requisition.error.quantity_exceeds_bom':
-      return 'Số lượng lãnh vượt quá định mức BOM còn lại của Job.';
+    case 'inventory_requisition_item.error.quantity_exceeds_bom_remaining':
+      return 'Số lượng lãnh vượt quá định mức BOM còn lại của Job (đã trừ phiếu chờ xuất).';
     case 'auth.error.forbidden':
       return 'Bạn không có quyền chỉnh sửa phiếu lãnh vật tư này.';
     default:

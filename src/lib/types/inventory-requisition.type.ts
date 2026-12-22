@@ -145,6 +145,8 @@ export type InventoryRequisitionItem = {
   quantity: number;
   bomQuantity: number | null;
   issuedQuantity: number | null;
+  // Approved requisitions the warehouse has not issued yet: already taken off the BOM remainder.
+  awaitingIssueQuantity: number | null;
   onHand: number;
   reservedQuantity: number;
   issuableQuantity: number;
@@ -163,6 +165,8 @@ export type InventoryRequisitionLine = {
   image: FileResource | null;
   bomQuantity: number | null;
   issuedQuantity: number | null;
+  // Approved requisitions the warehouse has not issued yet: already taken off the BOM remainder.
+  awaitingIssueQuantity: number | null;
   onHand: number;
   reservedQuantity: number;
   issuableQuantity: number;

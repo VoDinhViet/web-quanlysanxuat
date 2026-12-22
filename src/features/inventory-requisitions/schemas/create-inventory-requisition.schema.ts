@@ -3,6 +3,7 @@ import { z } from 'zod';
 
 import { vnZone } from '@/lib/time';
 import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
+import { roundDecimal } from '@/lib/utils';
 import { emptyToNull, emptyToUndefined } from '@/lib/zod-transforms';
 
 // Snapshot dòng picker giữ trong form. Không chỉ để hiển thị: 2 `.refine` bên dưới đọc chính nó
@@ -17,6 +18,7 @@ const requisitionLineSnapshotSchema = z.object({
   itemImage: z.object({ url: z.string() }).nullish(),
   bomQuantity: z.number().nullable(),
   issuedQuantity: z.number().nullable(),
+  awaitingIssueQuantity: z.number().nullable(),
   onHand: z.number(),
   reservedQuantity: z.number(),
   issuableQuantity: z.number(),
@@ -47,7 +49,14 @@ export const inventoryRequisitionItemFormSchema = z
     (item) =>
       item.line.bomQuantity === null ||
       item.quantity <=
-        Math.max(0, item.line.bomQuantity - (item.line.issuedQuantity ?? 0)),
+        Math.max(
+          0,
+          roundDecimal(
+            item.line.bomQuantity -
+              (item.line.issuedQuantity ?? 0) -
+              (item.line.awaitingIssueQuantity ?? 0),
+          ),
+        ),
     { message: 'SL lãnh vượt SL BOM còn lại', path: ['quantity'] }, // backend E232
   );
 
@@ -122,13 +131,14 @@ export const createInventoryRequisitionFormDefaultValues: CreateInventoryRequisi
 export type RequisitionLineLike = {
   bomQuantity: number | null;
   issuedQuantity: number | null;
+  awaitingIssueQuantity: number | null;
   issuableQuantity: number;
   suggestedQuantity?: number | null;
 };
 
 /**
  * Tính SL lãnh mặc định cho dòng vật tư khi chọn vào phiếu:
- * - Nếu thuộc Job (có bomQuantity): không vượt quá SL BOM còn lại (BOM - đã lãnh) và không vượt tồn kho có thể lãnh.
+ * - Nếu thuộc Job (có bomQuantity): không vượt quá SL BOM còn lại (BOM - đã lãnh - chờ xuất) và không vượt tồn kho có thể lãnh.
  * - Nếu lãnh thủ công / khác: bằng SL có thể lãnh trong kho (issuableQuantity).
  */
 export function resolveDefaultRequisitionQuantity(
@@ -136,7 +146,14 @@ export function resolveDefaultRequisitionQuantity(
 ): number | undefined {
   const bomRemaining =
     line.bomQuantity !== null
-      ? Math.max(0, line.bomQuantity - (line.issuedQuantity ?? 0))
+      ? Math.max(
+          0,
+          roundDecimal(
+            line.bomQuantity -
+              (line.issuedQuantity ?? 0) -
+              (line.awaitingIssueQuantity ?? 0),
+          ),
+        )
       : null;
 
   const maxIssuable =

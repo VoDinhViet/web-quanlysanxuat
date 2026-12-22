@@ -15,6 +15,7 @@ import type { InventoryRequisitionItemFormValue } from '@/features/inventory-req
 import { resolveDefaultRequisitionQuantity } from '@/features/inventory-requisitions/schemas/create-inventory-requisition.schema';
 import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
+import { roundDecimal } from '@/lib/utils';
 
 const createInventoryRequisitionItemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -123,7 +124,7 @@ export function buildCreateInventoryRequisitionItemColumns({
       header: () => (
         <ColumnHeaderWithHint
           label="SL BOM còn lại"
-          hint="Định mức BOM trừ phần đã lãnh trước đó cho Job này. Trống nếu lãnh thủ công."
+          hint="Định mức BOM trừ phần đã lãnh và phần chờ xuất cho Job này. Trống nếu lãnh thủ công."
         />
       ),
       meta: {
@@ -131,10 +132,18 @@ export function buildCreateInventoryRequisitionItemColumns({
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
       cell: ({ row }) => {
-        const { bomQuantity, issuedQuantity } = row.original.line;
+        const { bomQuantity, issuedQuantity, awaitingIssueQuantity } =
+          row.original.line;
         if (bomQuantity === null) return '—';
         return decimalFormatter.format(
-          Math.max(0, bomQuantity - (issuedQuantity ?? 0)),
+          Math.max(
+            0,
+            roundDecimal(
+              bomQuantity -
+                (issuedQuantity ?? 0) -
+                (awaitingIssueQuantity ?? 0),
+            ),
+          ),
         );
       },
     }),
@@ -144,13 +153,25 @@ export function buildCreateInventoryRequisitionItemColumns({
       meta: { headerClassName: 'w-36 text-right' },
       cell: ({ row }) => {
         const item = row.original;
-        const { issuableQuantity, bomQuantity, issuedQuantity } = item.line;
+        const {
+          issuableQuantity,
+          bomQuantity,
+          issuedQuantity,
+          awaitingIssueQuantity,
+        } = item.line;
         const quantity = item.quantity ?? 0;
         const exceedsIssuable = quantity > issuableQuantity;
         const bomRemaining =
           bomQuantity === null
             ? null
-            : Math.max(0, bomQuantity - (issuedQuantity ?? 0));
+            : Math.max(
+                0,
+                roundDecimal(
+                  bomQuantity -
+                    (issuedQuantity ?? 0) -
+                    (awaitingIssueQuantity ?? 0),
+                ),
+              );
         const exceedsBom = bomRemaining !== null && quantity > bomRemaining;
 
         return (

@@ -120,6 +120,7 @@ export function buildCreateInventoryRequisitionPickerColumns({
         const isFullyIssued = row.original.isFullyIssued;
         const isOutOfStock = row.original.issuableQuantity <= 0;
         const isUnpickable = isFullyIssued || isOutOfStock;
+        const isAwaitingIssue = (row.original.awaitingIssueQuantity ?? 0) > 0;
 
         return (
           <div>
@@ -134,7 +135,7 @@ export function buildCreateInventoryRequisitionPickerColumns({
               </p>
               {isFullyIssued && (
                 <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
-                  Đã lãnh đủ
+                  {isAwaitingIssue ? 'Chờ xuất đủ' : 'Đã lãnh đủ'}
                 </span>
               )}
               {!isFullyIssued && isOutOfStock && (
@@ -214,6 +215,14 @@ export function buildCreateInventoryRequisitionPickerColumns({
         return (
           <div>
             <span className="text-xs">{decimalFormatter.format(val)}</span>
+            {(row.original.awaitingIssueQuantity ?? 0) > 0 && (
+              <p className="text-xs text-muted-foreground">
+                {decimalFormatter.format(
+                  row.original.awaitingIssueQuantity ?? 0,
+                )}{' '}
+                chờ xuất
+              </p>
+            )}
             {remainingBom > 0 ? (
               <p className="text-xs font-medium text-amber-600 dark:text-amber-400">
                 Thiếu {decimalFormatter.format(remainingBom)}

@@ -103,9 +103,21 @@ function buildItemColumns(
         headerClassName: 'min-w-20 text-right',
         cellClassName: 'text-right tabular-nums text-muted-foreground',
       },
-      cell: ({ getValue }) => {
+      cell: ({ row, getValue }) => {
         const value = getValue();
-        return value !== null ? decimalFormatter.format(value) : '—';
+        if (value === null) return '—';
+        const awaitingIssueQuantity = row.original.awaitingIssueQuantity ?? 0;
+
+        return (
+          <div>
+            {decimalFormatter.format(value)}
+            {awaitingIssueQuantity > 0 && (
+              <p className="text-xs">
+                {decimalFormatter.format(awaitingIssueQuantity)} chờ xuất
+              </p>
+            )}
+          </div>
+        );
       },
     }),
 
