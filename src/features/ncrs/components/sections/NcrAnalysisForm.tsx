@@ -164,7 +164,7 @@ export function NcrAnalysisForm({ ncr }: NcrAnalysisFormProps) {
             title="Phân bổ số lượng xử lý"
             description={
               isOperationNcr
-                ? 'Phần chấp nhận đặc biệt chuyển sang đạt khi duyệt; phần còn lại chỉ ghi nhận'
+                ? 'Chấp nhận đặc biệt chuyển sang đạt khi duyệt, làm mới cụm cộng lại Job gốc; phần còn lại chỉ ghi nhận'
                 : 'Chia SL hàng lỗi thành sửa chữa và làm mới; phần còn lại chỉ ghi nhận'
             }
           >

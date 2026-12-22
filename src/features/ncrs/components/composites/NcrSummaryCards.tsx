@@ -28,6 +28,12 @@ function buildSummaryStats(ncr: NcrDetail): SummaryStat[] {
           caption: 'Chuyển từ NG sang đạt khi duyệt',
           valueClassName: 'text-success-ink',
         },
+        {
+          label: 'Làm mới',
+          value: decimalFormatter.format(ncr.remakeQty),
+          caption: `Đã cộng lại Job gốc ${decimalFormatter.format(ncr.returnedQty)} / ${decimalFormatter.format(ncr.remakeQty)}`,
+          valueClassName: 'text-info-ink',
+        },
       ]
     : [
         {
@@ -68,15 +74,8 @@ function buildSummaryStats(ncr: NcrDetail): SummaryStat[] {
 
 // Stat row rendered inside the header surface: dividers only, no shell of its own.
 export function NcrSummaryCards({ ncr }: NcrSummaryCardsProps) {
-  const isOperationNcr = ncr.originType === NcrOriginType.OPERATION;
-
   return (
-    <dl
-      className={cn(
-        'grid grid-cols-2 gap-px border-t border-border bg-border sm:grid-cols-3',
-        isOperationNcr ? 'xl:grid-cols-4' : 'xl:grid-cols-5',
-      )}
-    >
+    <dl className="grid grid-cols-2 gap-px border-t border-border bg-border sm:grid-cols-3 xl:grid-cols-5">
       {buildSummaryStats(ncr).map((stat) => (
         <div key={stat.label} className="space-y-1 bg-card px-4 py-4 sm:px-5">
           <dt className="text-xs font-medium text-muted-foreground">

@@ -6,7 +6,7 @@ import { decimalFormatter } from '@/lib/currency';
 type NcrQuantitySplitProps = {
   disabled: boolean;
   isNgQtyLocked: boolean;
-  // NCR from a Job operation: only special acceptance, no repair / remake.
+  // NCR from a Job operation: special acceptance or remake of the sub-assembly, no repair.
   isOperationNcr: boolean;
   unitName: string | undefined;
 };
@@ -18,8 +18,8 @@ const defaultProps: NcrQuantitySplitProps = {
   unitName: undefined,
 };
 
-// NG quantity split into repair / remake (special acceptance for an operation NCR), with the rest
-// shown as "chỉ ghi nhận".
+// NG quantity split into repair / remake (special acceptance / remake for an operation NCR), with
+// the rest shown as "chỉ ghi nhận".
 export const NcrQuantitySplit = withForm({
   defaultValues: updateNcrFormDefaultValues,
   props: defaultProps,
@@ -50,16 +50,28 @@ export const NcrQuantitySplit = withForm({
             )}
           </form.AppField>
           {isOperationNcr ? (
-            <form.AppField name="specialAcceptQty">
-              {(field) => (
-                <field.NumberField
-                  label={`SL chấp nhận đặc biệt${unitSuffix}`}
-                  placeholder="0"
-                  description="Khi duyệt, chuyển từ NG sang đạt của công đoạn"
-                  disabled={disabled}
-                />
-              )}
-            </form.AppField>
+            <>
+              <form.AppField name="specialAcceptQty">
+                {(field) => (
+                  <field.NumberField
+                    label={`SL chấp nhận đặc biệt${unitSuffix}`}
+                    placeholder="0"
+                    description="Khi duyệt, chuyển từ NG sang đạt của công đoạn"
+                    disabled={disabled}
+                  />
+                )}
+              </form.AppField>
+              <form.AppField name="remakeQty">
+                {(field) => (
+                  <field.NumberField
+                    label={`SL làm mới${unitSuffix}`}
+                    placeholder="0"
+                    description="LSX phụ làm lại cụm tới công đoạn này, cộng lại Job gốc"
+                    disabled={disabled}
+                  />
+                )}
+              </form.AppField>
+            </>
           ) : (
             <>
               <form.AppField name="reworkQty">
@@ -107,15 +119,13 @@ export const NcrQuantitySplit = withForm({
                     {decimalFormatter.format(specialAcceptQty)}
                   </Badge>
                 ) : (
-                  <>
-                    <Badge variant="warning">
-                      Sửa chữa {decimalFormatter.format(reworkQty)}
-                    </Badge>
-                    <Badge variant="info">
-                      Làm mới {decimalFormatter.format(remakeQty)}
-                    </Badge>
-                  </>
+                  <Badge variant="warning">
+                    Sửa chữa {decimalFormatter.format(reworkQty)}
+                  </Badge>
                 )}
+                <Badge variant="info">
+                  Làm mới {decimalFormatter.format(remakeQty)}
+                </Badge>
                 {recordOnlyQty < 0 ? (
                   <Badge variant="destructive">
                     Vượt {decimalFormatter.format(-recordOnlyQty)}

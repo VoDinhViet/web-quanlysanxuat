@@ -17,7 +17,11 @@ function resolveUpdateNcrErrorMessage(error: unknown): string {
     case 'auth.error.forbidden':
       return 'Bạn không có quyền sửa NCR.';
     case 'ncr.error.operation_ncr_rework_not_supported':
-      return 'NCR công đoạn chỉ chấp nhận đặc biệt hoặc ghi nhận, chưa sửa chữa hay làm mới được.';
+      return 'NCR công đoạn chưa sửa chữa được, chỉ chấp nhận đặc biệt hoặc làm mới cụm.';
+    case 'ncr.error.remake_partner_supplied':
+      return 'Cụm có vật tư khách cấp nên không làm mới được, chỉ chấp nhận đặc biệt hoặc ghi nhận.';
+    case 'ncr.error.remake_step_not_found':
+      return 'Không xác định được công đoạn NG trong BOM của cụm nên không làm mới được.';
     case 'ncr.error.rejected_quantity_exceeds_uncovered':
       return 'SL NG vượt phần NG của công đoạn chưa lập NCR.';
     case 'ncr.error.auto_generated_not_editable':

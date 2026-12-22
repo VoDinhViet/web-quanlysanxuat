@@ -19,6 +19,12 @@ function resolveCreateNcrProductionOrderErrorMessage(error: unknown): string {
       return 'Hướng xử lý này có SL bằng 0 nên không thực hiện được.';
     case 'ncr.error.rework_operations_required':
       return 'Vui lòng chọn công đoạn cần sửa chữa trước khi gửi duyệt.';
+    case 'ncr.error.operation_ncr_rework_not_supported':
+      return 'NCR công đoạn chưa tạo được LSX sửa chữa.';
+    case 'ncr.error.remake_partner_supplied':
+      return 'Cụm có vật tư khách cấp nên không làm mới được, chỉ chấp nhận đặc biệt hoặc ghi nhận.';
+    case 'ncr.error.remake_step_not_found':
+      return 'Không xác định được công đoạn NG trong BOM của cụm nên không làm mới được.';
     case 'auth.error.forbidden':
       return 'Bạn không có quyền tạo LSX từ NCR.';
     default:

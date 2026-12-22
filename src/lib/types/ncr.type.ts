@@ -124,6 +124,8 @@ export type Ncr = {
   remakeQty: number;
   // Special acceptance (operation NCR): moved from NG to good when approved.
   specialAcceptQty: number;
+  // Remake of an operation NCR: sub-assemblies already returned to the original Job.
+  returnedQty: number;
   defectDescription: string | null;
   rootCause: string | null;
   correctiveAction: string | null;
