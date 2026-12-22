@@ -2,7 +2,7 @@ import { useField } from '@tanstack/react-form';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { flexRender, useTable } from '@tanstack/react-table';
 import { Search } from 'lucide-react';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDebounceValue } from 'usehooks-ts';
 import type { PageSize } from '@/components/shared/composites/Pagination';
 import { Pagination } from '@/components/shared/composites/Pagination';
@@ -83,7 +83,6 @@ export const CreateInventoryRequisitionPickerSection = withForm({
   props: { disabled: false },
   render: function Render({ form, disabled }) {
     const [page, setPage] = useState(1);
-    const [pageSize, setPageSize] = useState<PageSize>(10);
     const [q, setQ] = useState('');
     const [debouncedQ] = useDebounceValue(q, 300);
 
@@ -100,6 +99,12 @@ export const CreateInventoryRequisitionPickerSection = withForm({
     const jobOperationId = jobId
       ? productionJobOperationId || undefined
       : undefined;
+
+    // An operation's supplies are pre-ticked from the first page, so that page has to hold them all.
+    const [pageSize, setPageSize] = useState<PageSize>(() => {
+      if (jobOperationId) return 50;
+      return 10;
+    });
 
     const itemsField = useField({ form, name: 'items' });
     const items = itemsField.state.value;
@@ -153,6 +158,27 @@ export const CreateInventoryRequisitionPickerSection = withForm({
     const allChecked =
       pickableRows.length > 0 &&
       pickableRows.every((row) => pickedIds.has(row.item.id));
+
+    // Coming from an operation ("Lãnh vật tư cho công đoạn này"): its supplies start ticked, at
+    // the BOM quantity it still needs.
+    const prefilledOperationRef = useRef<string>(undefined);
+    useEffect(() => {
+      if (!jobOperationId || !linesQuery.data || linesQuery.isPlaceholderData) {
+        return;
+      }
+      if (prefilledOperationRef.current === jobOperationId) return;
+
+      prefilledOperationRef.current = jobOperationId;
+      if (itemsField.state.value.length === 0) {
+        itemsField.setValue(pickableRows.map(buildPickedRequisitionItem));
+      }
+    }, [
+      jobOperationId,
+      linesQuery.data,
+      linesQuery.isPlaceholderData,
+      pickableRows,
+      itemsField,
+    ]);
 
     // Một `setValue` duy nhất thay vì loop pushValue/removeValue theo từng dòng — lọc kỹ trùng ID
     const toggleAll = useCallback(
