@@ -5,11 +5,11 @@
 # server output, so the production server is `vite preview`, which serves the
 # built SSR bundle and the server-function RPC endpoints on a port.
 #
-# node:24 (glibc, not alpine/musl) — Vite 8 / rolldown ship native binaries that
+# node:26 (glibc, not alpine/musl) — Vite 8 / rolldown ship native binaries that
 # are less troublesome on glibc. Matches local dev's Node version.
 
 # ---- Base: pin pnpm to match the lockfile (v9) ----
-FROM node:24-bookworm-slim AS base
+FROM node:26-bookworm-slim AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 RUN corepack enable && corepack prepare pnpm@12.29.0 --activate
