@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
 import { ClipboardMinus, TriangleAlert } from 'lucide-react';
-import { useDebounceValue } from 'usehooks-ts';
 
 import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
 import { LinkButton } from '@/components/ui/button';
@@ -9,38 +8,24 @@ import { decimalFormatter } from '@/lib/currency';
 import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
 import type { OperationSupplyStatus } from '@/lib/types/supply-status.type';
 
-/** What the operation still misses if it reports `quantity` more (good + NG). */
-export function useOperationSupplyStatus(
-  jobOperationId: string,
-  quantity: number,
-) {
-  const [debouncedQuantity] = useDebounceValue(quantity, 300);
-  const { data } = useQuery(
-    operationSupplyStatusQueryOptions(jobOperationId, debouncedQuantity),
-  );
+/** What the operation still misses before it can report. */
+export function useOperationSupplyStatus(jobOperationId: string) {
+  const { data } = useQuery(operationSupplyStatusQueryOptions(jobOperationId));
   const shortages = data?.shortages ?? [];
 
-  return {
-    shortages,
-    isBlocked: quantity > 0 && shortages.length > 0,
-  };
+  return { shortages, isBlocked: shortages.length > 0 };
 }
 
 type OperationSupplyShortageProps = {
   jobOperationId: string;
   productionJobId: string;
-  quantity: number;
 };
 
 export function OperationSupplyShortage({
   jobOperationId,
   productionJobId,
-  quantity,
 }: OperationSupplyShortageProps) {
-  const { shortages, isBlocked } = useOperationSupplyStatus(
-    jobOperationId,
-    quantity,
-  );
+  const { shortages, isBlocked } = useOperationSupplyStatus(jobOperationId);
 
   if (!isBlocked) return null;
 

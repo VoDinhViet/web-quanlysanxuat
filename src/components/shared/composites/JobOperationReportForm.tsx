@@ -299,20 +299,10 @@ export function JobOperationReportForm({
               )}
             </form.Subscribe>
 
-            <form.Subscribe
-              selector={(state) =>
-                (state.values.completedQuantityDelta || 0) +
-                (state.values.rejectedQuantityDelta || 0)
-              }
-            >
-              {(quantity) => (
-                <OperationSupplyShortage
-                  jobOperationId={operation.id}
-                  productionJobId={productionJobId}
-                  quantity={quantity}
-                />
-              )}
-            </form.Subscribe>
+            <OperationSupplyShortage
+              jobOperationId={operation.id}
+              productionJobId={productionJobId}
+            />
 
             <form.AppField name="note">
               {(field) => (
@@ -344,20 +334,10 @@ export function JobOperationReportForm({
               >
                 Hủy
               </Button>
-              <form.Subscribe
-                selector={(state) =>
-                  (state.values.completedQuantityDelta || 0) +
-                  (state.values.rejectedQuantityDelta || 0)
-                }
-              >
-                {(quantity) => (
-                  <ReportSubmitButton
-                    jobOperationId={operation.id}
-                    quantity={quantity}
-                    isPending={isPending}
-                  />
-                )}
-              </form.Subscribe>
+              <ReportSubmitButton
+                jobOperationId={operation.id}
+                isPending={isPending}
+              />
             </DialogFooter>
           </form>
         )}
@@ -368,17 +348,15 @@ export function JobOperationReportForm({
 
 type ReportSubmitButtonProps = {
   jobOperationId: string;
-  quantity: number;
   isPending: boolean;
 };
 
-// Locked while the typed quantity needs supplies that were not issued; the server checks again.
+// Locked until the operation's supplies are all issued; the server checks again.
 function ReportSubmitButton({
   jobOperationId,
-  quantity,
   isPending,
 }: ReportSubmitButtonProps) {
-  const { isBlocked } = useOperationSupplyStatus(jobOperationId, quantity);
+  const { isBlocked } = useOperationSupplyStatus(jobOperationId);
 
   return (
     <Button type="submit" disabled={isPending || isBlocked}>

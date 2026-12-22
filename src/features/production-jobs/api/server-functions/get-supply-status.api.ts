@@ -16,14 +16,11 @@ function resolveGetSupplyStatusErrorMessage(error: unknown): string {
 }
 
 export const getSupplyStatus = createServerFn({ method: 'GET' })
-  .validator(
-    z.object({ jobOperationId: z.uuid(), quantity: z.number().min(0) }),
-  )
+  .validator(z.object({ jobOperationId: z.uuid() }))
   .handler(async ({ data }): Promise<OperationSupplyStatus> => {
     try {
       const response = await http.get<OperationSupplyStatus>(
         `/api/production-execution/operations/${data.jobOperationId}/supply-status`,
-        { params: { quantity: data.quantity } },
       );
 
       return response.data;
