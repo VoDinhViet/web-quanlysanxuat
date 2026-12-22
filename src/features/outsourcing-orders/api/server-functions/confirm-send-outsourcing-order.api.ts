@@ -18,6 +18,8 @@ function resolveConfirmSendOutsourcingOrderErrorMessage(
       return 'Không tìm thấy phiếu gia công ngoài.';
     case 'inventory_document.error.invalid_status_transition':
       return 'Phiếu đã đổi trạng thái. Vui lòng tải lại trang.';
+    case 'production_execution.error.supply_not_issued':
+      return `Chưa lãnh đủ vật tư: ${error.response.data.details?.map((detail) => detail.message).join('; ')}.`;
     case 'auth.error.forbidden':
       return 'Bạn không có quyền xác nhận xuất gia công ngoài.';
     default:

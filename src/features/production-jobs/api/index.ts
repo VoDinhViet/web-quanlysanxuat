@@ -2,6 +2,7 @@
 // import from `production-jobs` (see .claude/rules/architecture.md's cross-feature
 // import rule) — never reach into `api/server-functions/` or `api/options/` directly.
 
+export { operationSupplyStatusQueryOptions } from '@/features/production-jobs/api/options/operation-supply-status.options';
 export { productionJobQueryOptions } from '@/features/production-jobs/api/options/production-job.options';
 // Đọc bởi production-execution — bảng chi tiết của màn "Thực hiện sản xuất" gọi kèm `operationId`
 // để lọc phía BE theo đúng công đoạn đang chọn, không cần route riêng.

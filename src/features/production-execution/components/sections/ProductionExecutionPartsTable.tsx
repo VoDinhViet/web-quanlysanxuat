@@ -1,5 +1,6 @@
 import { ClipboardCheck, SendSquare } from '@solar-icons/react';
 import { ClipboardList } from 'lucide-react';
+import { type MouseEvent, useState } from 'react';
 import { CreateOperationNcrDialog } from '@/components/shared/composites/CreateOperationNcrDialog';
 import { formatJobOperationDueDate } from '@/components/shared/composites/JobOperationDueDateCell';
 import {
@@ -30,6 +31,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { JobOperationReportHistoryDialog } from '@/features/production-execution/components/composites/JobOperationReportHistoryDialog';
 import { ProductionExecutionImageCell } from '@/features/production-execution/components/primitives/ProductionExecutionJobTableCells';
 import type { PartRow } from '@/features/production-execution/constants/production-execution-parts';
 import { decimalFormatter } from '@/lib/currency';
@@ -162,10 +164,23 @@ function PartTableRow({
     operation.type === OperationType.OUTSOURCE
       ? outsourceableByOperationId.get(operation.id)
       : undefined;
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+
+  function openHistory(event: MouseEvent<HTMLTableRowElement>) {
+    const { target, currentTarget } = event;
+    // React bubbles clicks out of the row's dialogs too, although their DOM sits outside the row.
+    if (!(target instanceof Element) || !currentTarget.contains(target)) return;
+    if (target.closest('button, a')) return;
+
+    setIsHistoryOpen(true);
+  }
 
   return (
     <>
-      <TableRow className="h-16 bg-card hover:bg-muted/25">
+      <TableRow
+        className="h-16 cursor-pointer bg-card hover:bg-muted/25"
+        onClick={openHistory}
+      >
         <TableCell className="text-center text-muted-foreground tabular-nums">
           {index + 1}
         </TableCell>
@@ -178,7 +193,14 @@ function PartTableRow({
           {formatCodeRevision(bomItem.code, bomItem.revision)}
         </TableCell>
         <TableCell className="font-medium text-foreground">
-          {bomItem.name}
+          <button
+            type="button"
+            title="Xem lịch sử báo cáo"
+            className="cursor-pointer text-left hover:underline"
+            onClick={() => setIsHistoryOpen(true)}
+          >
+            {bomItem.name}
+          </button>
           {operation.isReady && (
             <Badge variant="info" className="ml-2">
               Sẵn sàng
@@ -256,6 +278,12 @@ function PartTableRow({
           </TableCell>
         </TableRow>
       ) : null}
+      <JobOperationReportHistoryDialog
+        productionJobId={productionJobId}
+        row={row}
+        open={isHistoryOpen}
+        onOpenChange={setIsHistoryOpen}
+      />
     </>
   );
 }
@@ -289,6 +317,7 @@ function PartActionCell({
         />
       ) : (
         <PartReportButton
+          productionJobId={productionJobId}
           row={row}
           jobStatus={jobStatus}
           isAssemblyBlocked={isAssemblyBlocked}
@@ -305,12 +334,14 @@ function PartActionCell({
 }
 
 type PartReportButtonProps = {
+  productionJobId: string;
   row: PartRow;
   jobStatus: ProductionJobStatus;
   isAssemblyBlocked: boolean;
 };
 
 function PartReportButton({
+  productionJobId,
   row,
   jobStatus,
   isAssemblyBlocked,
@@ -329,6 +360,7 @@ function PartReportButton({
         <TooltipTrigger
           render={
             <JobOperationReportDialog
+              productionJobId={productionJobId}
               row={row}
               disabledReason={disabledReason}
               trigger={

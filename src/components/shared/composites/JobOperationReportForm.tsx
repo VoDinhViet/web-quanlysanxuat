@@ -2,6 +2,10 @@ import { revalidateLogic } from '@tanstack/react-form';
 import { CircleCheck, TriangleAlert } from 'lucide-react';
 import { useState } from 'react';
 import { JobOperationReportEvidenceField } from '@/components/shared/composites/JobOperationReportEvidenceField';
+import {
+  OperationSupplyShortage,
+  useOperationSupplyStatus,
+} from '@/components/shared/composites/OperationSupplyShortage';
 import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -29,6 +33,7 @@ import {
 
 type JobOperationReportFormProps = {
   row: JobOperationReportRow;
+  productionJobId: string;
   // null = có thể báo cáo; ngược lại là lý do bị khoá, hiện thay cho khối input thay vì để người
   // dùng bấm rồi mới báo lỗi từ BE.
   disabledReason: string | null;
@@ -42,6 +47,7 @@ type JobOperationReportFormProps = {
 // `createJobOperationReport` (ProductionExecutionService).
 export function JobOperationReportForm({
   row,
+  productionJobId,
   disabledReason,
   onClose,
 }: JobOperationReportFormProps) {
@@ -293,6 +299,21 @@ export function JobOperationReportForm({
               )}
             </form.Subscribe>
 
+            <form.Subscribe
+              selector={(state) =>
+                (state.values.completedQuantityDelta || 0) +
+                (state.values.rejectedQuantityDelta || 0)
+              }
+            >
+              {(quantity) => (
+                <OperationSupplyShortage
+                  jobOperationId={operation.id}
+                  productionJobId={productionJobId}
+                  quantity={quantity}
+                />
+              )}
+            </form.Subscribe>
+
             <form.AppField name="note">
               {(field) => (
                 <field.TextareaField
@@ -323,14 +344,46 @@ export function JobOperationReportForm({
               >
                 Hủy
               </Button>
-              <Button type="submit" disabled={isPending}>
-                {isPending ? 'Đang lưu...' : 'Lưu báo cáo'}
-              </Button>
+              <form.Subscribe
+                selector={(state) =>
+                  (state.values.completedQuantityDelta || 0) +
+                  (state.values.rejectedQuantityDelta || 0)
+                }
+              >
+                {(quantity) => (
+                  <ReportSubmitButton
+                    jobOperationId={operation.id}
+                    quantity={quantity}
+                    isPending={isPending}
+                  />
+                )}
+              </form.Subscribe>
             </DialogFooter>
           </form>
         )}
       </PermissionGate>
     </>
+  );
+}
+
+type ReportSubmitButtonProps = {
+  jobOperationId: string;
+  quantity: number;
+  isPending: boolean;
+};
+
+// Locked while the typed quantity needs supplies that were not issued; the server checks again.
+function ReportSubmitButton({
+  jobOperationId,
+  quantity,
+  isPending,
+}: ReportSubmitButtonProps) {
+  const { isBlocked } = useOperationSupplyStatus(jobOperationId, quantity);
+
+  return (
+    <Button type="submit" disabled={isPending || isBlocked}>
+      {isPending ? 'Đang lưu...' : 'Lưu báo cáo'}
+    </Button>
   );
 }
 

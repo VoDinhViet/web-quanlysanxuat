@@ -458,6 +458,7 @@ function OperationRow({
                   <TooltipTrigger
                     render={
                       <JobOperationReportDialog
+                        productionJobId={productionJobId}
                         row={{ bomItem, operation }}
                         disabledReason={reportDisabledReason}
                         trigger={

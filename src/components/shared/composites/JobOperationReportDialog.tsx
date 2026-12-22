@@ -8,6 +8,7 @@ import { ProductionJobStatus } from '@/lib/types/production-job.type';
 
 type JobOperationReportDialogProps = {
   row: JobOperationReportRow;
+  productionJobId: string;
   disabledReason: string | null;
   trigger: ReactElement;
 };
@@ -25,6 +26,7 @@ type JobOperationReportDialogProps = {
 // (`@/features/auth/api`) mà PageTitleBar.tsx đang dùng.
 export function JobOperationReportDialog({
   row,
+  productionJobId,
   disabledReason,
   trigger,
 }: JobOperationReportDialogProps) {
@@ -36,6 +38,7 @@ export function JobOperationReportDialog({
       <DialogContent className="sm:max-w-xl">
         <JobOperationReportForm
           row={row}
+          productionJobId={productionJobId}
           disabledReason={disabledReason}
           onClose={() => setOpen(false)}
         />

@@ -6,15 +6,7 @@ import { Pagination } from '@/components/shared/composites/Pagination';
 import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import { TableQueryError } from '@/components/shared/primitives/TableQueryError';
 import { TableQueryLoading } from '@/components/shared/primitives/TableQueryLoading';
-import { Badge } from '@/components/ui/badge';
 import { ImageLightbox } from '@/components/ui/image-lightbox';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import {
   Table,
   TableBody,
@@ -29,12 +21,6 @@ import { vnZone } from '@/lib/time';
 import type { Pagination as PaginationMeta } from '@/lib/types/pagination.type';
 import type { ProductionExecutionReport } from '@/lib/types/production-job.type';
 
-type PartOption = {
-  id: string;
-  code: string;
-  name: string;
-};
-
 type ProductionExecutionReportHistoryTableProps = {
   reports: ProductionExecutionReport[];
   pagination?: PaginationMeta;
@@ -44,9 +30,6 @@ type ProductionExecutionReportHistoryTableProps = {
   isError: boolean;
   error?: string;
   onRetry?: () => void;
-  partOptions: PartOption[];
-  selectedBomItemId: string | null;
-  onSelectBomItemId: (bomItemId: string | null) => void;
 };
 
 export function ProductionExecutionReportHistoryTable({
@@ -58,9 +41,6 @@ export function ProductionExecutionReportHistoryTable({
   isError,
   error,
   onRetry,
-  partOptions,
-  selectedBomItemId,
-  onSelectBomItemId,
 }: ProductionExecutionReportHistoryTableProps) {
   const [activeImage, setActiveImage] = useState<{
     src: string;
@@ -82,54 +62,11 @@ export function ProductionExecutionReportHistoryTable({
 
   return (
     <div className="flex flex-col gap-3.5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-muted-foreground">
-            Lọc theo chi tiết:
-          </span>
-          <Select
-            value={selectedBomItemId ?? 'ALL'}
-            onValueChange={(val) =>
-              onSelectBomItemId(val === 'ALL' ? null : val)
-            }
-          >
-            <SelectTrigger className="h-8 w-56 text-xs">
-              <SelectValue placeholder="Tất cả chi tiết" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="ALL" className="text-xs">
-                Tất cả chi tiết
-              </SelectItem>
-              {partOptions.map((part) => (
-                <SelectItem key={part.id} value={part.id} className="text-xs">
-                  <span className="font-mono font-medium">{part.code}</span> —{' '}
-                  {part.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <span>Tổng số lượt báo cáo:</span>
-          <Badge
-            variant="secondary"
-            className="px-2 py-0.5 text-xs font-medium"
-          >
-            {pagination?.totalRecords ?? 0}
-          </Badge>
-        </div>
-      </div>
-
       {reports.length === 0 ? (
         <TableEmpty
           icon={History}
           title="Chưa có báo cáo nào"
-          description={
-            selectedBomItemId
-              ? 'Chi tiết này chưa có lần báo cáo sản lượng nào.'
-              : 'Công đoạn này chưa có lần báo cáo sản lượng nào được ghi nhận.'
-          }
+          description="Chi tiết này chưa có lần báo cáo sản lượng nào ở công đoạn này."
         />
       ) : (
         <div className="overflow-x-auto rounded-md border border-border/50 bg-card">
@@ -140,7 +77,6 @@ export function ProductionExecutionReportHistoryTable({
                 <TableHead className="min-w-36 text-xs">
                   Người báo cáo
                 </TableHead>
-                <TableHead className="min-w-44 text-xs">Chi tiết</TableHead>
                 <TableHead className="min-w-28 text-center text-xs">
                   SL Đạt
                 </TableHead>
@@ -188,17 +124,6 @@ export function ProductionExecutionReportHistoryTable({
                           Hệ thống
                         </span>
                       )}
-                    </TableCell>
-
-                    <TableCell className="py-2.5">
-                      <div className="flex min-w-0 flex-col">
-                        <span className="truncate text-xs font-medium text-foreground">
-                          {report.bomItem.name}
-                        </span>
-                        <span className="font-mono text-xs text-muted-foreground">
-                          {report.bomItem.code}
-                        </span>
-                      </div>
                     </TableCell>
 
                     <TableCell className="py-2.5 text-center">

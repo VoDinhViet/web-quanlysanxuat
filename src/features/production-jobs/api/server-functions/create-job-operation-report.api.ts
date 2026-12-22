@@ -14,6 +14,8 @@ function resolveCreateJobOperationReportErrorMessage(error: unknown): string {
   }
 
   switch (error.response?.data.errorCode) {
+    case 'production_execution.error.supply_not_issued':
+      return `Chưa lãnh đủ vật tư: ${error.response.data.details?.map((detail) => detail.message).join('; ')}.`;
     case 'production_job.error.not_found':
       return 'Không tìm thấy Job.';
     case 'production_execution.error.job_suspended':

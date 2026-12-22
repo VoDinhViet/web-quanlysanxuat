@@ -1,9 +1,8 @@
-import { DocumentText, History, Layers, Magnifer } from '@solar-icons/react';
+import { DocumentText, Layers, Magnifer } from '@solar-icons/react';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { Navigate, useParams, useSearch } from '@tanstack/react-router';
 import { format } from 'date-fns';
 import { useMemo, useState } from 'react';
-import type { PageSize } from '@/components/shared/composites/Pagination';
 import { ProductDocumentList } from '@/components/shared/composites/ProductDocumentList';
 import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
 import { Surface } from '@/components/shared/layouts/Surface';
@@ -14,14 +13,12 @@ import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { outsourceableOperationsQueryOptions } from '@/features/outsourcing-orders/api';
 import {
-  jobOperationReportsQueryOptions,
   productionExecutionJobOperationsQueryOptions,
   productionExecutionJobQueryOptions,
 } from '@/features/production-execution/api';
 import { ProductionExecutionJobHeader } from '@/features/production-execution/components/layouts/ProductionExecutionJobHeader';
 import { ProductionExecutionOperationsLegend } from '@/features/production-execution/components/sections/ProductionExecutionOperationsLegend';
 import { ProductionExecutionPartsTable } from '@/features/production-execution/components/sections/ProductionExecutionPartsTable';
-import { ProductionExecutionReportHistoryTable } from '@/features/production-execution/components/sections/ProductionExecutionReportHistoryTable';
 import {
   buildPartRows,
   isAllPartsCompleted,
@@ -73,12 +70,6 @@ function ProductionExecutionJobContent({
 }: ProductionExecutionJobContentProps) {
   const [activeTab, setActiveTab] = useState<string>('parts');
   const [partSearch, setPartSearch] = useState('');
-  const [selectedBomItemId, setSelectedBomItemId] = useState<string | null>(
-    null,
-  );
-  const [reportPage, setReportPage] = useState(1);
-  const [reportPageSize, setReportPageSize] = useState<PageSize>(10);
-
   // Header Job kèm ảnh sản phẩm tổng — BE kiểm công đoạn đang chọn nằm trong phạm vi được phân công.
   const { data: job } = useSuspenseQuery(
     productionExecutionJobQueryOptions(productionJobId, operationId),
@@ -117,17 +108,6 @@ function ProductionExecutionJobContent({
     [outsourceableQuery.data],
   );
 
-  // Lịch sử các lần báo cáo hoàn thành
-  const reportsQuery = useQuery(
-    jobOperationReportsQueryOptions({
-      productionJobId,
-      operationId,
-      bomItemId: selectedBomItemId ?? undefined,
-      page: reportPage,
-      limit: reportPageSize,
-    }),
-  );
-
   const partRows = useMemo(() => buildPartRows(groups), [groups]);
 
   const searchTerm = partSearch.trim().toLowerCase();
@@ -147,16 +127,6 @@ function ProductionExecutionJobContent({
     latestDueDate !== null &&
     !isAllPartsCompleted(partRows) &&
     latestDueDate < format(new Date(), 'yyyy-MM-dd', { in: vnZone });
-
-  const partOptions = useMemo(
-    () =>
-      groups.map((group) => ({
-        id: group.id,
-        code: group.code,
-        name: group.name,
-      })),
-    [groups],
-  );
 
   const image =
     job.image ?? groups.find((group) => group.itemType === 'FG')?.image ?? null;
@@ -200,13 +170,6 @@ function ProductionExecutionJobContent({
                   Chi tiết sản phẩm
                   <Badge variant="secondary" className="h-5 px-1.5 text-xs">
                     {partRows.length}
-                  </Badge>
-                </TabsTrigger>
-                <TabsTrigger value="reports" className={tabTriggerClassName}>
-                  <History className="size-3.5" />
-                  Lịch sử báo cáo
-                  <Badge variant="secondary" className="h-5 px-1.5 text-xs">
-                    {reportsQuery.data?.pagination.totalRecords ?? 0}
                   </Badge>
                 </TabsTrigger>
                 <TabsTrigger value="documents" className={tabTriggerClassName}>
@@ -253,31 +216,6 @@ function ProductionExecutionJobContent({
                   <ProductionExecutionOperationsLegend />
                 </>
               )}
-            </TabsContent>
-
-            <TabsContent
-              value="reports"
-              className="m-0 p-4 outline-none sm:p-5"
-            >
-              <ProductionExecutionReportHistoryTable
-                reports={reportsQuery.data?.data ?? []}
-                pagination={reportsQuery.data?.pagination}
-                onPageChange={setReportPage}
-                onPageSizeChange={(size) => {
-                  setReportPageSize(size);
-                  setReportPage(1);
-                }}
-                isPending={reportsQuery.isPending}
-                isError={reportsQuery.isError}
-                error={reportsQuery.error?.message}
-                onRetry={() => void reportsQuery.refetch()}
-                partOptions={partOptions}
-                selectedBomItemId={selectedBomItemId}
-                onSelectBomItemId={(bomItemId) => {
-                  setSelectedBomItemId(bomItemId);
-                  setReportPage(1);
-                }}
-              />
             </TabsContent>
 
             <TabsContent
