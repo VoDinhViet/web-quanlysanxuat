@@ -1,5 +1,5 @@
 import { flexRender, useTable } from '@tanstack/react-table';
-import { PackageSearch, TriangleAlert } from 'lucide-react';
+import { PackageSearch } from 'lucide-react';
 import { useMemo } from 'react';
 import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
@@ -10,11 +10,13 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { AddPaymentRequestItemsDialog } from '@/features/payment-requests/components/composites/AddPaymentRequestItemsDialog';
 import { PaymentRequestExtraCostField } from '@/features/payment-requests/components/composites/PaymentRequestExtraCostField';
 import { PaymentRequestFormSection } from '@/features/payment-requests/components/composites/PaymentRequestFormSection';
 import { PaymentRequestInvoiceField } from '@/features/payment-requests/components/composites/PaymentRequestInvoiceField';
 import { buildPaymentRequestItemColumns } from '@/features/payment-requests/components/composites/PaymentRequestItemsTableColumns';
 import { PaymentRequestNoteField } from '@/features/payment-requests/components/composites/PaymentRequestNoteField';
+import { useHasPermission } from '@/hooks/use-permissions';
 import { amountToWords } from '@/lib/amount-to-words';
 import {
   currencyUnitLabels,
@@ -99,30 +101,50 @@ export function PaymentRequestItemsSection({
   onSave,
   onRevert,
 }: PaymentRequestItemsSectionProps) {
+  const canUpdate = useHasPermission('purchasing:update');
+  const isDraftOrRejected =
+    paymentRequest.status === PaymentRequestStatus.DRAFT ||
+    paymentRequest.status === PaymentRequestStatus.REJECTED;
+  const canEditLines = canUpdate && isDraftOrRejected;
   const columns = useMemo(
-    () => buildPaymentRequestItemColumns(paymentRequest.currency),
-    [paymentRequest.currency],
+    () =>
+      buildPaymentRequestItemColumns({
+        paymentRequestId: paymentRequest.id,
+        currency: paymentRequest.currency,
+        editable: canEditLines,
+      }),
+    [paymentRequest.id, paymentRequest.currency, canEditLines],
   );
   const unitLabel = currencyUnitLabels[paymentRequest.currency];
+  // Other cost and advance are totals in the footer, not goods lines.
+  const goodsLines = useMemo(
+    () =>
+      paymentRequest.items.filter(
+        (item) => item.inventoryReceiptItemId !== null,
+      ),
+    [paymentRequest.items],
+  );
 
   const table = useTable({
-    data: paymentRequest.items,
+    data: goodsLines,
     columns,
     features: appTableFeatures,
+    getRowId: (item) => item.id,
   });
-
-  const shortageCount = paymentRequest.items.filter(
-    (item) => item.receivedQty < item.orderedQty,
-  ).length;
 
   return (
     <div className="border-b border-border not-first:border-t">
       <h3 className="flex items-center gap-2 border-b border-border bg-muted/30 px-4 py-3 text-xs font-medium tracking-wide text-foreground uppercase sm:px-5">
         <PackageSearch className="size-3.5 text-muted-foreground" />
         Danh sách vật tư / hàng hóa
+        {canEditLines && (
+          <span className="ml-auto tracking-normal normal-case">
+            <AddPaymentRequestItemsDialog paymentRequest={paymentRequest} />
+          </span>
+        )}
       </h3>
 
-      {paymentRequest.items.length === 0 ? (
+      {goodsLines.length === 0 ? (
         <TableEmpty
           icon={PackageSearch}
           title="Chưa có vật tư nào"
@@ -169,13 +191,6 @@ export function PaymentRequestItemsSection({
               amount is reached (goods + VAT + other cost − advance + extra cost). */}
           <div className="grid grid-cols-1 gap-4 border-t border-border px-4 py-4 sm:px-5 lg:grid-cols-2 lg:gap-10">
             <div className="space-y-2 text-xs">
-              {shortageCount > 0 && (
-                <p className="flex items-start gap-2 rounded-lg bg-warning/10 px-3 py-2 font-medium text-warning">
-                  <TriangleAlert className="mt-0.5 size-3.5 shrink-0" />
-                  Đã nhận thiếu {shortageCount}/{paymentRequest.items.length}{' '}
-                  dòng so với đơn đặt.
-                </p>
-              )}
               <p>
                 <span className="text-muted-foreground">
                   Số tiền viết bằng chữ:{' '}
@@ -226,7 +241,7 @@ export function PaymentRequestItemsSection({
                   unitLabel={unitLabel}
                 />
                 <FooterRow
-                  label="Tổng giá trị PO"
+                  label="Tổng giá trị"
                   value={paymentRequest.purchaseOrderTotalAmount}
                   unitLabel={unitLabel}
                 />
@@ -307,10 +322,7 @@ export function PaymentRequestItemsSection({
               currentExtraCost={currentExtraCost}
               currentExtraCostNote={currentExtraCostNote}
               currency={paymentRequest.currency}
-              editable={
-                paymentRequest.status === PaymentRequestStatus.DRAFT ||
-                paymentRequest.status === PaymentRequestStatus.REJECTED
-              }
+              editable={isDraftOrRejected}
               hasUnsavedChanges={hasUnsavedChanges}
               isSaving={isSaving}
               errorMessage={

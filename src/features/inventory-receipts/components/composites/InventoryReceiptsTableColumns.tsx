@@ -5,6 +5,7 @@ import { PartnerSuppliedBadge } from '@/components/shared/primitives/PartnerSupp
 import {
   InventoryReceiptItemTypeBadge,
   InventoryReceiptStatusBadge,
+  ReceiptBillingStatusBadge,
 } from '@/features/inventory-receipts/components/primitives/InventoryReceiptBadges';
 import {
   InventoryReceiptActionsCell,
@@ -131,6 +132,20 @@ export const inventoryReceiptsColumns = col.columns([
       cellClassName: 'text-center',
     },
     cell: ({ getValue }) => <InventoryReceiptStatusBadge status={getValue()} />,
+  }),
+
+  col.accessor('billingStatus', {
+    header: 'Thanh toán',
+    meta: {
+      headerClassName: 'min-w-32 text-center',
+      cellClassName: 'text-center',
+    },
+    cell: ({ getValue }) => {
+      const billingStatus = getValue();
+      if (!billingStatus)
+        return <span className="text-xs text-muted-foreground">—</span>;
+      return <ReceiptBillingStatusBadge status={billingStatus} />;
+    },
   }),
 
   col.display({

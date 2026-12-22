@@ -78,6 +78,7 @@ export type PendingApprovals = {
   finishedGoodsReceiptsToPost: number;
   paymentRequestsToSubmit: number;
   paymentRequestsPending: number;
+  purchaseOrdersOverdue: number;
   ncrsPending: number;
   ncrsToProcess: number;
   outsourcingOrdersPending: number;

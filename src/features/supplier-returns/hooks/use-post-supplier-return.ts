@@ -38,6 +38,8 @@ export function usePostSupplierReturn({
         queryClient.invalidateQueries({ queryKey: ['inventory-products'] }),
         queryClient.invalidateQueries({ queryKey: ['purchase-orders'] }),
         queryClient.invalidateQueries({ queryKey: ['purchase-ledger'] }),
+        // Posting shrinks the lines of draft payment requests holding the returned goods.
+        queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
         queryClient.invalidateQueries({ queryKey: ['outsourcing-orders'] }),
         queryClient.invalidateQueries({ queryKey: ['outsourcing-receipts'] }),
         queryClient.invalidateQueries({ queryKey: ['production-jobs'] }),

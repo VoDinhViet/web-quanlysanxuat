@@ -23,6 +23,8 @@ function resolvePostInventoryReceiptErrorMessage(error: unknown): string {
       return 'Vui lòng nhập lý do nhập kho.';
     case 'inventory_receipt.error.other_no_partner':
       return 'Phiếu nhập từ khác không được gắn PO, nhà cung cấp, khách hàng hay Job.';
+    case 'inventory_receipt.error.purchase_order_closed':
+      return 'Đơn đặt hàng NCC đã đóng sớm, không nhập thêm được.';
     case 'auth.error.forbidden':
       return 'Bạn không có quyền xác nhận nhập kho.';
     default:

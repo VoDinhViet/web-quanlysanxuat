@@ -70,6 +70,7 @@ function PaymentRequestCancelForm({
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
         queryClient.invalidateQueries({ queryKey: ['reports'] }),
+        queryClient.invalidateQueries({ queryKey: ['inventory-receipts'] }),
       ]);
     },
   });

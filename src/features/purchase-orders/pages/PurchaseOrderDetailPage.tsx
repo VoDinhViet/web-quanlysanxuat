@@ -7,6 +7,7 @@ import { purchaseOrderQueryOptions } from '@/features/purchase-orders/api/option
 import { PurchaseOrderCancellationNotice } from '@/features/purchase-orders/components/composites/PurchaseOrderCancellationNotice';
 import { PurchaseOrderClosureNotice } from '@/features/purchase-orders/components/composites/PurchaseOrderClosureNotice';
 import { PurchaseOrderDetailTimelineCard } from '@/features/purchase-orders/components/composites/PurchaseOrderDetailTimelineCard';
+import { PurchaseOrderReceiptsCard } from '@/features/purchase-orders/components/composites/PurchaseOrderReceiptsCard';
 import { PurchaseOrderRelatedNotesCard } from '@/features/purchase-orders/components/composites/PurchaseOrderRelatedNotesCard';
 import { PurchaseOrderStatusLegend } from '@/features/purchase-orders/components/composites/PurchaseOrderStatusLegend';
 import { PurchaseOrderSummaryCard } from '@/features/purchase-orders/components/composites/PurchaseOrderSummaryCard';
@@ -31,7 +32,7 @@ export function PurchaseOrderDetailPage() {
   const orderInfoEditable =
     useHasPermission('purchasing:update') &&
     purchaseOrder.status === PurchaseOrderStatus.PENDING_CONFIRMATION;
-  // Tạm ứng NCC sửa được cả khi PO đã đặt (tới khi YCTT đã chi — BE chặn bằng E284).
+  // Tạm ứng NCC sửa được cả khi PO đã đặt (tới khi khoản tạm ứng đã chi — BE chặn bằng E284).
   const advancePaymentEditable =
     useHasPermission('purchasing:update') &&
     purchaseOrder.status !== PurchaseOrderStatus.CANCELLED;
@@ -74,6 +75,11 @@ export function PurchaseOrderDetailPage() {
             advancePaymentEditable={advancePaymentEditable}
           />
         </PurchaseOrderItemsSection>
+
+        <PurchaseOrderReceiptsCard
+          purchaseOrderId={purchaseOrder.id}
+          supplierId={purchaseOrder.supplier.id}
+        />
 
         <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
           <PurchaseOrderDetailTimelineCard purchaseOrder={purchaseOrder} />

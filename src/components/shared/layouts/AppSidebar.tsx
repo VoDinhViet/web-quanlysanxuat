@@ -78,6 +78,8 @@ type MenuItem = {
   href: ManageRoutePath;
   // Số đếm "chờ duyệt" của module này trên PendingApprovals — không set thì không có badge.
   badgeKey?: keyof PendingApprovals;
+  // What the red badge counts; defaults to "chờ duyệt".
+  badgeLabel?: string;
   // Số đếm "cần xử lý" (không phải chờ duyệt) hiện thêm bên trái badge chính — nền primary.
   todoBadgeKey?: keyof PendingApprovals;
   todoBadgeLabel?: string;
@@ -175,6 +177,8 @@ const menuGroups: MenuGroup[] = [
         href: '/manage/purchase-orders',
         todoBadgeKey: 'purchaseOrders',
         todoBadgeLabel: 'đơn chờ xác nhận',
+        badgeKey: 'purchaseOrdersOverdue',
+        badgeLabel: 'đơn trễ hạn giao',
       },
       {
         label: 'Yêu cầu thanh toán',
@@ -482,6 +486,7 @@ function MenuButton({
     ? (pendingApprovals?.[item.badgeKey] ?? 0)
     : 0;
   const hasBadge = badgeCount > 0;
+  const badgeLabel = item.badgeLabel ?? 'chờ duyệt';
   const todoCount = item.todoBadgeKey
     ? (pendingApprovals?.[item.todoBadgeKey] ?? 0)
     : 0;
@@ -491,7 +496,7 @@ function MenuButton({
   const hasWaitingPopper = hasTodoCaption && sidebarState !== 'collapsed';
   const tooltip = [
     item.label,
-    hasBadge && `${badgeCount} chờ duyệt`,
+    hasBadge && `${badgeCount} ${badgeLabel}`,
     hasTodoBadge && `${todoCount} ${item.todoBadgeLabel}`,
   ]
     .filter(Boolean)
@@ -512,7 +517,11 @@ function MenuButton({
     >
       <Icon />
       <span className="min-w-0 truncate">{item.label}</span>
-      {hasBadge && <span className="sr-only">, {badgeCount} chờ duyệt</span>}
+      {hasBadge && (
+        <span className="sr-only">
+          , {badgeCount} {badgeLabel}
+        </span>
+      )}
       {hasTodoBadge && (
         <span className="sr-only">
           , {todoCount} {item.todoBadgeLabel}

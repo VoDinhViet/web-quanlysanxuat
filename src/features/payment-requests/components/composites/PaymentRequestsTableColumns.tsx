@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { createColumnHelper } from '@tanstack/react-table';
 import { format, parseISO } from 'date-fns';
+import { PaymentRequestMoreLinks } from '@/features/payment-requests/components/composites/PaymentRequestMoreLinks';
 import {
   PaymentRequestStatusBadge,
   PaymentRequestUrgentBadge,
@@ -34,18 +35,22 @@ export const paymentRequestsColumns = col.columns([
     ),
   }),
 
-  col.accessor((row) => row.purchaseOrder.code, {
-    id: 'purchaseOrder',
+  col.accessor('purchaseOrders', {
     header: 'PO',
     meta: { headerClassName: 'min-w-28' },
-    cell: ({ row }) => (
-      <Link
-        to="/manage/purchase-orders/$purchaseOrderId"
-        params={{ purchaseOrderId: row.original.purchaseOrder.id }}
-        className="font-mono text-xs font-medium text-primary hover:underline"
-      >
-        {row.original.purchaseOrder.code}
-      </Link>
+    cell: ({ getValue }) => (
+      <PaymentRequestMoreLinks
+        links={getValue().map((purchaseOrder) => (
+          <Link
+            key={purchaseOrder.id}
+            to="/manage/purchase-orders/$purchaseOrderId"
+            params={{ purchaseOrderId: purchaseOrder.id }}
+            className="font-mono text-xs font-medium text-primary hover:underline"
+          >
+            {purchaseOrder.code}
+          </Link>
+        ))}
+      />
     ),
   }),
 
@@ -53,31 +58,6 @@ export const paymentRequestsColumns = col.columns([
     id: 'supplier',
     header: 'Nhà cung cấp',
     meta: { headerClassName: 'min-w-40' },
-  }),
-
-  col.accessor((row) => row.purchaseOrder.orderDate, {
-    id: 'poDate',
-    header: 'Ngày PO',
-    meta: {
-      headerClassName: 'min-w-28 text-center',
-      cellClassName: 'text-center',
-    },
-    cell: ({ getValue }) =>
-      format(parseISO(getValue(), { in: vnZone }), 'dd/MM/yyyy'),
-  }),
-
-  col.accessor('purchaseOrderTotalAmount', {
-    header: 'Giá trị PO',
-    meta: {
-      headerClassName: 'min-w-36 text-right',
-      cellClassName: 'text-right',
-    },
-    cell: ({ row, getValue }) => (
-      <PaymentRequestAmountCell
-        value={getValue()}
-        currency={row.original.currency}
-      />
-    ),
   }),
 
   col.accessor('requestedAmount', {

@@ -8,6 +8,7 @@ import { PdfExportActions } from '@/components/shared/composites/PdfExportAction
 import { LinkButton } from '@/components/ui/button';
 import { exportPaymentRequestPdf } from '@/features/payment-requests/api/server-functions/export-payment-request-pdf.api';
 import { PaymentRequestAmountStrip } from '@/features/payment-requests/components/composites/PaymentRequestAmountStrip';
+import { PaymentRequestMoreLinks } from '@/features/payment-requests/components/composites/PaymentRequestMoreLinks';
 import { PaymentRequestUrgencyToggle } from '@/features/payment-requests/components/composites/PaymentRequestUrgencyToggle';
 import { PaymentRequestDetailActions } from '@/features/payment-requests/components/layouts/PaymentRequestDetailActions';
 import { PaymentRequestStatusBadge } from '@/features/payment-requests/components/primitives/PaymentRequestBadges';
@@ -25,7 +26,7 @@ type PaymentRequestDetailHeaderProps = {
 };
 
 // Nhà cung cấp đã dời sang PaymentRequestSupplierCard.tsx (sidebar) — header giờ chỉ còn 4 ô về
-// *chứng từ*: PO / Ngày PO / Giá trị PO / Ngày tạo YCTT. Số tiền đề nghị chi + hạn thanh toán lên
+// *chứng từ*: PO / Phiếu nhập / Tổng giá trị / Ngày tạo YCTT. Số tiền đề nghị chi + hạn thanh toán lên
 // PaymentRequestAmountStrip (điểm nhấn chính của trang).
 export function PaymentRequestDetailHeader({
   paymentRequest,
@@ -35,6 +36,13 @@ export function PaymentRequestDetailHeader({
   onRevert,
 }: PaymentRequestDetailHeaderProps) {
   const exportPaymentRequestPdfFn = useServerFn(exportPaymentRequestPdf);
+  // Other cost and advance lines carry no receipt.
+  const receiptCodeById = new Map(
+    paymentRequest.items.flatMap((item) => {
+      if (!item.inventoryReceiptId) return [];
+      return [[item.inventoryReceiptId, item.receiptCode] as const];
+    }),
+  );
 
   return (
     <div className="flex flex-col gap-4 px-4 py-4 sm:px-5">
@@ -97,24 +105,39 @@ export function PaymentRequestDetailHeader({
         <MetaField
           label="PO"
           value={
-            <Link
-              to="/manage/purchase-orders/$purchaseOrderId"
-              params={{ purchaseOrderId: paymentRequest.purchaseOrder.id }}
-              className="font-mono text-primary hover:underline"
-            >
-              {paymentRequest.purchaseOrder.code}
-            </Link>
+            <PaymentRequestMoreLinks
+              links={paymentRequest.purchaseOrders.map((purchaseOrder) => (
+                <Link
+                  key={purchaseOrder.id}
+                  to="/manage/purchase-orders/$purchaseOrderId"
+                  params={{ purchaseOrderId: purchaseOrder.id }}
+                  className="font-mono text-primary hover:underline"
+                >
+                  {purchaseOrder.code}
+                </Link>
+              ))}
+            />
           }
         />
         <MetaField
-          label="Ngày PO"
-          value={format(
-            parseISO(paymentRequest.purchaseOrder.orderDate, { in: vnZone }),
-            'dd/MM/yyyy',
-          )}
+          label="Phiếu nhập"
+          value={
+            <PaymentRequestMoreLinks
+              links={[...receiptCodeById].map(([receiptId, receiptCode]) => (
+                <Link
+                  key={receiptId}
+                  to="/manage/inventory-receipts/$inventoryReceiptId"
+                  params={{ inventoryReceiptId: receiptId }}
+                  className="font-mono text-primary hover:underline"
+                >
+                  {receiptCode}
+                </Link>
+              ))}
+            />
+          }
         />
         <MetaField
-          label="Giá trị PO"
+          label="Tổng giá trị"
           value={`${decimalFormatter.format(paymentRequest.purchaseOrderTotalAmount)} ${currencySymbols[paymentRequest.currency]}`}
         />
         <MetaField
@@ -140,7 +163,7 @@ function MetaField({ label, value }: MetaFieldProps) {
       <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
         {label}
       </p>
-      <p className="truncate text-sm font-medium text-foreground">{value}</p>
+      <div className="text-sm font-medium text-foreground">{value}</div>
     </div>
   );
 }

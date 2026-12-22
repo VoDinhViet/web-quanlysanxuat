@@ -17,6 +17,10 @@ function resolveCancelPurchaseOrderErrorMessage(error: unknown): string {
       return 'Báo giá còn đơn đặt hàng khác đã đặt. Hãy huỷ các đơn đó trước khi mở lại báo giá.';
     case 'payment_request.error.already_paid':
       return 'Yêu cầu thanh toán của đơn đặt hàng NCC này đã thanh toán, không thể huỷ.';
+    case 'payment_request.error.pending_approval':
+      return 'Đơn này nằm trong yêu cầu thanh toán chờ duyệt cùng đơn khác. Hãy chờ kế toán xử lý hoặc từ chối.';
+    case 'payment_request.error.requested_amount_negative':
+      return 'Huỷ đơn làm số đề nghị thanh toán âm. Giảm khoản giảm trừ của yêu cầu thanh toán trước.';
     case 'auth.error.forbidden':
       return 'Bạn không có quyền huỷ đơn đặt hàng NCC này.';
     default:

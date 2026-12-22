@@ -15,6 +15,8 @@ export const purchaseOrdersSearchSchema = z.object({
   limit: z.union([z.literal(10), z.literal(20), z.literal(50)]).catch(10),
   q: z.string().trim().min(1).optional().catch(undefined),
   progress: z.enum(PurchaseOrderProgress).optional().catch(undefined),
+  // Past the expected delivery date and still waiting for goods.
+  isOverdue: z.boolean().optional().catch(undefined),
   supplierId: z.string().trim().min(1).optional().catch(undefined),
   startDate: z.iso.date().optional().catch(undefined),
   endDate: z.iso.date().optional().catch(undefined),

@@ -16,6 +16,10 @@ function resolvePostSupplierReturnErrorMessage(error: unknown): string {
       return 'Không thể xác nhận — thao tác sẽ làm tồn một mặt hàng xuống âm.';
     case 'iqc_inspection.error.not_waiting_return':
       return 'Phiếu IQC liên kết không còn ở trạng thái Chờ trả NCC. Vui lòng tải lại trang.';
+    case 'supplier_return.error.receipt_line_pending_payment':
+      return 'Hàng trả đang nằm trong yêu cầu thanh toán chờ duyệt. Kế toán từ chối hoặc thanh toán yêu cầu đó rồi thử lại.';
+    case 'payment_request.error.requested_amount_negative':
+      return 'Trả hàng làm số đề nghị thanh toán âm. Mua hàng giảm khoản giảm trừ của yêu cầu thanh toán trước.';
     case 'auth.error.forbidden':
       return 'Bạn không có quyền xác nhận xuất trả.';
     default:

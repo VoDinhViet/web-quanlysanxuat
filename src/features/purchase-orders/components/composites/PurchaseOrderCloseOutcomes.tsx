@@ -11,8 +11,8 @@ type PurchaseOrderCloseOutcomesProps = {
   shortCount: number;
 };
 
-// What happens after "Đóng sớm PO", as a short ordered flow: PO done → payment request → leftover
-// re-purchase (the only step that stays manual).
+// What happens after "Đóng sớm PO", as a short ordered flow: PO done → payment of the received goods →
+// leftover re-purchase.
 export function PurchaseOrderCloseOutcomes({
   closedAmount,
   currency,
@@ -26,12 +26,12 @@ export function PurchaseOrderCloseOutcomes({
           Đơn chuyển sang <strong>"Hoàn tất"</strong> (đánh dấu Đóng sớm).
         </Outcome>
         <Outcome icon={Wallet} toneClassName="bg-info/10 text-info">
-          Tạo yêu cầu thanh toán{' '}
+          Hàng đã nhập{' '}
           <strong>
             {decimalFormatter.format(closedAmount)}{' '}
             {currencyUnitLabels[currency]}
           </strong>{' '}
-          theo số đã nhập.
+          thanh toán qua yêu cầu thanh toán lập từ phiếu nhập.
         </Outcome>
         <Outcome icon={Cart} toneClassName="bg-warning/15 text-warning">
           Phần thiếu ({shortCount} dòng) cần mua riêng bằng báo giá mới nếu vẫn

@@ -1,10 +1,15 @@
+import { Link } from '@tanstack/react-router';
 import { createColumnHelper } from '@tanstack/react-table';
+
+import { Badge } from '@/components/ui/badge';
+import { PaymentRequestItemQuantityCell } from '@/features/payment-requests/components/composites/PaymentRequestItemQuantityCell';
+import { RemovePaymentRequestItemButton } from '@/features/payment-requests/components/composites/RemovePaymentRequestItemButton';
 
 import { currencySymbols, decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { Currency } from '@/lib/types/order.type';
 import type { PaymentRequestItem } from '@/lib/types/payment-request.type';
-import { cn } from '@/lib/utils';
+import { PaymentRequestItemType } from '@/lib/types/payment-request.type';
 
 const col = createColumnHelper<typeof appTableFeatures, PaymentRequestItem>();
 
@@ -15,7 +20,17 @@ const amountColumnMeta = {
   cellClassName: 'px-2 py-2.5 text-right text-xs tabular-nums',
 };
 
-export function buildPaymentRequestItemColumns(currency: Currency) {
+type BuildPaymentRequestItemColumnsOptions = {
+  paymentRequestId: string;
+  currency: Currency;
+  editable: boolean;
+};
+
+export function buildPaymentRequestItemColumns({
+  paymentRequestId,
+  currency,
+  editable,
+}: BuildPaymentRequestItemColumnsOptions) {
   const symbol = currencySymbols[currency];
 
   return col.columns([
@@ -30,11 +45,36 @@ export function buildPaymentRequestItemColumns(currency: Currency) {
     }),
 
     col.display({
+      id: 'receipt',
+      header: 'Phiếu nhập',
+      meta: {
+        headerClassName: 'px-2 text-xs',
+        cellClassName: 'px-2 py-2.5 text-xs',
+      },
+      cell: ({ row }) => (
+        <div className="space-y-0.5">
+          {row.original.inventoryReceiptId && (
+            <Link
+              to="/manage/inventory-receipts/$inventoryReceiptId"
+              params={{ inventoryReceiptId: row.original.inventoryReceiptId }}
+              className="font-mono font-medium text-primary hover:underline"
+            >
+              {row.original.receiptCode}
+            </Link>
+          )}
+          <p className="font-mono text-muted-foreground">
+            {row.original.purchaseOrderCode}
+          </p>
+        </div>
+      ),
+    }),
+
+    col.display({
       id: 'item',
       header: 'Vật tư / Hàng hóa',
       meta: {
-        headerClassName: 'min-w-40 text-xs',
-        cellClassName: 'py-2.5 text-xs whitespace-normal',
+        headerClassName: 'min-w-32 px-2 text-xs',
+        cellClassName: 'px-2 py-2.5 text-xs whitespace-normal',
       },
       cell: ({ row }) => (
         <div className="space-y-0.5">
@@ -44,15 +84,52 @@ export function buildPaymentRequestItemColumns(currency: Currency) {
           <p className="font-mono text-muted-foreground">
             {row.original.supplyCode}
           </p>
+          {row.original.itemType === PaymentRequestItemType.SUPPLIER_RETURN && (
+            <Badge variant="outline" className="text-warning">
+              Trừ hàng trả NCC
+            </Badge>
+          )}
         </div>
       ),
     }),
 
     col.display({
       id: 'quantity',
-      header: 'SL nhập / đặt',
+      header: 'SL đợt này',
       meta: amountColumnMeta,
-      cell: ({ row }) => <QuantityCell item={row.original} />,
+      cell: ({ row }) => {
+        const {
+          id,
+          itemType,
+          billedQuantity,
+          unbilledQuantity,
+          supplyName,
+          unit,
+          quotationUnit,
+        } = row.original;
+        const isEditableLine =
+          editable && itemType === PaymentRequestItemType.RECEIPT;
+
+        return (
+          <div className="space-y-0.5">
+            {isEditableLine && (
+              <PaymentRequestItemQuantityCell
+                paymentRequestId={paymentRequestId}
+                itemId={id}
+                billedQuantity={billedQuantity ?? 0}
+                unbilledQuantity={unbilledQuantity ?? 0}
+                supplyName={supplyName ?? ''}
+              />
+            )}
+            {!isEditableLine && (
+              <p className="font-semibold text-foreground">
+                {decimalFormatter.format(billedQuantity ?? 0)}
+              </p>
+            )}
+            <p className="text-muted-foreground">{quotationUnit || unit}</p>
+          </div>
+        );
+      },
     }),
 
     col.display({
@@ -62,7 +139,7 @@ export function buildPaymentRequestItemColumns(currency: Currency) {
       cell: ({ row }) => (
         <div className="space-y-0.5">
           <p className="font-medium text-foreground">
-            {decimalFormatter.format(row.original.unitPrice)} {symbol}
+            {decimalFormatter.format(row.original.unitPrice ?? 0)} {symbol}
           </p>
           <p className="text-muted-foreground">
             / {row.original.quotationUnit || row.original.unit}
@@ -89,7 +166,7 @@ export function buildPaymentRequestItemColumns(currency: Currency) {
       cell: ({ row }) => (
         <div className="space-y-0.5">
           <p className="font-medium text-foreground">
-            {decimalFormatter.format(row.original.vatPercent)}%
+            {decimalFormatter.format(row.original.vatPercent ?? 0)}%
           </p>
           <p className="text-muted-foreground">
             {decimalFormatter.format(row.original.vatAmount)} {symbol}
@@ -108,55 +185,29 @@ export function buildPaymentRequestItemColumns(currency: Currency) {
         </span>
       ),
     }),
+
+    ...(editable
+      ? [
+          col.display({
+            id: 'actions',
+            header: '',
+            meta: {
+              headerClassName: 'w-10 px-1',
+              cellClassName: 'px-1 text-right',
+            },
+            cell: ({ row }) => {
+              if (row.original.itemType !== PaymentRequestItemType.RECEIPT)
+                return null;
+              return (
+                <RemovePaymentRequestItemButton
+                  paymentRequestId={paymentRequestId}
+                  itemId={row.original.id}
+                  supplyName={row.original.supplyName ?? ''}
+                />
+              );
+            },
+          }),
+        ]
+      : []),
   ]);
-}
-
-type QuantityCellProps = {
-  item: PaymentRequestItem;
-};
-
-// Received over ordered, plus the quoted unit (which the amount is billed in) when there is one.
-function QuantityCell({ item }: QuantityCellProps) {
-  const isShortage = item.receivedQty < item.orderedQty;
-  const received = item.receivedQuotationQty;
-  const ordered = item.orderedQuotationQty;
-  const quotedDifference =
-    received != null && ordered != null ? received - ordered : 0;
-
-  return (
-    <div className="space-y-0.5">
-      <p>
-        <span
-          className={cn(
-            'font-semibold',
-            isShortage ? 'text-destructive' : 'text-foreground',
-          )}
-        >
-          {decimalFormatter.format(item.receivedQty)}
-        </span>
-        <span className="text-muted-foreground">
-          {' '}
-          / {decimalFormatter.format(item.orderedQty)} {item.unit}
-        </span>
-      </p>
-      {item.quotationUnit?.trim() && received != null && (
-        <p className="text-muted-foreground">
-          Tính tiền: {decimalFormatter.format(received)} {item.quotationUnit}
-        </p>
-      )}
-      {quotedDifference !== 0 && (
-        <p
-          className={cn(
-            'font-medium',
-            quotedDifference < 0
-              ? 'text-amber-600 dark:text-amber-400'
-              : 'text-blue-600 dark:text-blue-400',
-          )}
-        >
-          {quotedDifference < 0 ? 'Hụt ' : 'Vượt +'}
-          {decimalFormatter.format(Math.abs(quotedDifference))}
-        </p>
-      )}
-    </div>
-  );
 }

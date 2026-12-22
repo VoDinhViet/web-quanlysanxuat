@@ -11,6 +11,8 @@ function resolveCancelPaymentRequestErrorMessage(error: unknown): string {
       return 'Không tìm thấy yêu cầu thanh toán.';
     case 'payment_request.error.invalid_status_transition':
       return 'Yêu cầu thanh toán đã đổi trạng thái. Vui lòng tải lại trang.';
+    case 'payment_request.error.requested_amount_negative':
+      return 'Hủy sẽ làm số đề nghị của một yêu cầu khác cùng đơn đặt hàng bị âm. Sửa yêu cầu đó trước.';
     case 'auth.error.forbidden':
       return 'Bạn không có quyền hủy yêu cầu thanh toán này.';
     default:

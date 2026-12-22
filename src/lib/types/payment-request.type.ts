@@ -59,7 +59,8 @@ export type PaymentRequestUserRef = {
 export type PaymentRequest = {
   id: string;
   code: string;
-  purchaseOrder: PaymentRequestPoRef;
+  /** One request may span several purchase orders of the same supplier. */
+  purchaseOrders: PaymentRequestPoRef[];
   supplier: PaymentRequestSupplierRef;
   /** Every amount of the request is in the purchase order's currency. */
   currency: Currency;
@@ -79,23 +80,89 @@ export type PaymentRequest = {
   createdAt: string;
 };
 
-/** One supply line inside a payment request — read back from the source PO's items, not
- *  stored on `payment_requests` itself. Mirrors `PaymentRequestItemRes`. */
+export const PaymentRequestItemType = {
+  RECEIPT: 'RECEIPT',
+  SUPPLIER_RETURN: 'SUPPLIER_RETURN',
+  RECEIPT_CORRECTION: 'RECEIPT_CORRECTION',
+  OTHER_COST: 'OTHER_COST',
+  ADVANCE_PAYMENT: 'ADVANCE_PAYMENT',
+} as const;
+
+export type PaymentRequestItemType =
+  (typeof PaymentRequestItemType)[keyof typeof PaymentRequestItemType];
+
+/** One stored money line of a payment request. Other cost and advance lines belong to a purchase
+ *  order only, so every goods field is `null` on them. Mirrors `PaymentRequestItemRes`. */
 export type PaymentRequestItem = {
   id: string;
+  itemType: PaymentRequestItemType;
+  purchaseOrderId: string;
+  purchaseOrderCode: string;
+  inventoryReceiptId: string | null;
+  inventoryReceiptItemId: string | null;
+  receiptCode: string | null;
+  supplyCode: string | null;
+  supplyName: string | null;
+  unit: string | null;
+  quotationUnit: string | null;
+  orderedQty: number | null;
+  receivedQty: number | null;
+  /** In the quoted unit when there is one; negative on a supplier return credit. */
+  billedQuantity: number | null;
+  /** Still billable on the same receipt line, on top of this one. */
+  unbilledQuantity: number | null;
+  unitPrice: number | null;
+  lineTotal: number;
+  vatPercent: number | null;
+  vatAmount: number;
+  amountWithVat: number;
+};
+
+/** A posted receipt line that is not fully billed yet; a negative quantity is a credit that is
+ *  always taken into the request. Mirrors `billableLineResSchema`. */
+export type BillableLine = {
+  inventoryReceiptItemId: string;
+  inventoryReceiptId: string;
+  receiptCode: string;
+  postedAt: string | null;
+  purchaseOrderId: string;
+  purchaseOrderCode: string;
+  currency: Currency;
   supplyCode: string;
   supplyName: string;
   unit: string;
-  orderedQty: number;
-  receivedQty: number;
-  quotationUnit?: string | null;
-  orderedQuotationQty?: number | null;
-  receivedQuotationQty?: number | null;
+  quotationUnit: string | null;
+  receivedQuantity: number;
+  unbilledQuantity: number;
   unitPrice: number;
-  lineTotal: number;
   vatPercent: number;
+  subtotal: number;
   vatAmount: number;
-  amountWithVat: number;
+  amount: number;
+};
+
+/** Other cost and advance of a purchase order that no payment request has taken yet. */
+export type BillableOrder = {
+  id: string;
+  code: string;
+  otherCost: number;
+  advancePaymentAmount: number;
+};
+
+/** A posted receipt with goods no payment request has taken yet. Mirrors `BillableReceiptRes`. */
+export type BillableReceipt = {
+  id: string;
+  code: string;
+  postedAt: string;
+  supplier: Pick<PaymentRequestSupplierRef, 'id' | 'code' | 'name'>;
+  purchaseOrders: Pick<PaymentRequestPoRef, 'id' | 'code'>[];
+  lineCount: number;
+  amounts: { currency: Currency; amount: number }[];
+};
+
+export type BillableItems = {
+  lines: BillableLine[];
+  purchaseOrders: BillableOrder[];
 };
 
 /** Wire-accurate mirror of `PaymentRequestRes` (`GET /payment-requests/:id`) — no
@@ -105,7 +172,7 @@ export type PaymentRequestItem = {
 export type PaymentRequestDetail = {
   id: string;
   code: string;
-  purchaseOrder: PaymentRequestPoRef;
+  purchaseOrders: PaymentRequestPoRef[];
   supplier: PaymentRequestSupplierRef;
   /** Every amount of the request is in the purchase order's currency. */
   currency: Currency;
@@ -154,6 +221,7 @@ export enum PaymentRequestLogAction {
   CANCELLED = 'CANCELLED',
   SENT = 'SENT',
   REJECTED = 'REJECTED',
+  ITEMS_CHANGED = 'ITEMS_CHANGED',
 }
 
 export const paymentRequestLogActionLabels: Record<
@@ -165,6 +233,7 @@ export const paymentRequestLogActionLabels: Record<
   [PaymentRequestLogAction.CANCELLED]: 'Hủy YCTT',
   [PaymentRequestLogAction.SENT]: 'Đề nghị thanh toán',
   [PaymentRequestLogAction.REJECTED]: 'Từ chối thanh toán',
+  [PaymentRequestLogAction.ITEMS_CHANGED]: 'Đổi dòng thanh toán',
 };
 
 /** Mirrors the backend's `PaymentRequestLogRes` — one row of

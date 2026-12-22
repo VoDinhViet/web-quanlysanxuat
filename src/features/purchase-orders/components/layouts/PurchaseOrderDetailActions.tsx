@@ -30,6 +30,11 @@ export function PurchaseOrderDetailActions({
     purchaseOrder.expectedDate !== null &&
     purchaseOrder.items.every((item) => item.unitPrice !== null);
 
+  // Goods still in stock (net of supplier returns) block cancelling.
+  const hasReceivedGoods = purchaseOrder.items.some(
+    (item) => item.receivedQuantity > 0,
+  );
+
   return (
     <div className="flex shrink-0 flex-col items-end gap-1.5">
       <div className="flex items-center gap-2">
@@ -85,7 +90,8 @@ export function PurchaseOrderDetailActions({
         )}
 
         {purchaseOrder.status !== PurchaseOrderStatus.CANCELLED &&
-          purchaseOrder.progress !== PurchaseOrderProgress.COMPLETED && (
+          purchaseOrder.progress !== PurchaseOrderProgress.COMPLETED &&
+          !hasReceivedGoods && (
             <PermissionGate permission="purchasing:approve">
               <PurchaseOrderCancelDialog
                 purchaseOrder={purchaseOrder}

@@ -114,6 +114,7 @@ const routePermissions: Record<ManageRoutePath, PermissionCode | null> = {
   '/manage/outsourcing-receipts/$outsourcingReceiptId': 'outsourcing:read',
 
   '/manage/payment-requests': 'purchasing:read',
+  '/manage/payment-requests/create': 'purchasing:create',
   '/manage/payment-requests/$paymentRequestId': 'purchasing:read',
 
   '/manage/production-execution': 'production-execution:read',

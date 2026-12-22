@@ -6,11 +6,13 @@ import { Badge } from '@/components/ui/badge';
 import type {
   InventoryReceiptItemType,
   InventoryReceiptStatus,
+  ReceiptBillingStatus,
 } from '@/lib/types/inventory-receipt.type';
 import {
   inventoryReceiptItemTypeLabels,
   inventoryReceiptStatusLabels,
   ReceiptStockKind,
+  receiptBillingStatusLabels,
 } from '@/lib/types/inventory-receipt.type';
 import { cn } from '@/lib/utils';
 
@@ -102,6 +104,27 @@ export function InventoryReceiptItemTypeBadge({
     <Badge variant="outline" className={cn(badge, className)}>
       <Icon />
       {inventoryReceiptItemTypeLabels[itemType]}
+    </Badge>
+  );
+}
+
+const receiptBillingStatusStyles: Record<ReceiptBillingStatus, string> = {
+  UNBILLED: 'border-dashed bg-transparent text-muted-foreground',
+  PARTIALLY_BILLED: 'bg-warning-soft text-warning-ink',
+  BILLED: 'bg-info-soft text-info-ink',
+  PAID: 'bg-success/10 text-success',
+};
+
+type ReceiptBillingStatusBadgeProps = {
+  status: ReceiptBillingStatus;
+};
+
+export function ReceiptBillingStatusBadge({
+  status,
+}: ReceiptBillingStatusBadgeProps) {
+  return (
+    <Badge variant="outline" className={receiptBillingStatusStyles[status]}>
+      {receiptBillingStatusLabels[status]}
     </Badge>
   );
 }

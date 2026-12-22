@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { createColumnHelper } from '@tanstack/react-table';
-import { format, parseISO } from 'date-fns';
+import { differenceInCalendarDays, format, parseISO } from 'date-fns';
 import { PurchaseOrderProgressBadge } from '@/features/purchase-orders/components/primitives/PurchaseOrderBadges';
 import {
   PurchaseOrderActionsCell,
@@ -10,6 +10,7 @@ import {
 import type { appTableFeatures } from '@/lib/table-features';
 import { vnZone } from '@/lib/time';
 import type { PurchaseOrder } from '@/lib/types/purchase-order.type';
+import { PurchaseOrderProgress } from '@/lib/types/purchase-order.type';
 
 const purchaseOrderColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -79,11 +80,26 @@ export const purchaseOrdersColumns = purchaseOrderColumnHelper.columns([
       headerClassName: 'min-w-32 text-center',
       cellClassName: 'text-center',
     },
-    cell: ({ getValue }) => {
+    cell: ({ getValue, row }) => {
       const value = getValue();
-      return value
-        ? format(parseISO(value, { in: vnZone }), 'dd/MM/yyyy')
-        : '—';
+      if (!value) return '—';
+
+      const expectedDate = parseISO(value, { in: vnZone });
+      const lateDays = differenceInCalendarDays(new Date(), expectedDate, {
+        in: vnZone,
+      });
+      const isWaiting =
+        row.original.progress === PurchaseOrderProgress.ORDERED ||
+        row.original.progress === PurchaseOrderProgress.RECEIVING;
+      if (!isWaiting || lateDays <= 0)
+        return format(expectedDate, 'dd/MM/yyyy');
+
+      return (
+        <span className="font-medium text-destructive">
+          {format(expectedDate, 'dd/MM/yyyy')}
+          <span className="block text-xs">trễ {lateDays} ngày</span>
+        </span>
+      );
     },
   }),
 

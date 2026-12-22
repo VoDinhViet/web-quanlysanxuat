@@ -92,6 +92,7 @@ import { Route as authedManageOutsourcingReceiptsOutsourcingReceiptIdRouteImport
 import { Route as authedManageOutsourcingReceiptsCreateRouteImport } from './routes/(authed)/manage_/outsourcing-receipts_/create'
 import { Route as authedManagePaymentRequestsIndexRouteImport } from './routes/(authed)/manage_/payment-requests/index'
 import { Route as authedManagePaymentRequestsPaymentRequestIdRouteImport } from './routes/(authed)/manage_/payment-requests_/$paymentRequestId'
+import { Route as authedManagePaymentRequestsCreateRouteImport } from './routes/(authed)/manage_/payment-requests_/create'
 import { Route as authedManageProductionExecutionIndexRouteImport } from './routes/(authed)/manage_/production-execution/index'
 import { Route as authedManageProductionExecutionProductionJobIdRouteImport } from './routes/(authed)/manage_/production-execution_/$productionJobId'
 import { Route as authedManageProductionJobsIndexRouteImport } from './routes/(authed)/manage_/production-jobs/index'
@@ -619,6 +620,12 @@ const authedManagePaymentRequestsPaymentRequestIdRoute =
     path: '/manage/payment-requests/$paymentRequestId',
     getParentRoute: () => authedRouteRoute,
   } as any)
+const authedManagePaymentRequestsCreateRoute =
+  authedManagePaymentRequestsCreateRouteImport.update({
+    id: '/manage_/payment-requests_/create',
+    path: '/manage/payment-requests/create',
+    getParentRoute: () => authedRouteRoute,
+  } as any)
 const authedManageProductionExecutionIndexRoute =
   authedManageProductionExecutionIndexRouteImport.update({
     id: '/',
@@ -984,6 +991,7 @@ export interface FileRoutesByFullPath {
   '/manage/outsourcing-receipts/$outsourcingReceiptId': typeof authedManageOutsourcingReceiptsOutsourcingReceiptIdRoute
   '/manage/outsourcing-receipts/create': typeof authedManageOutsourcingReceiptsCreateRoute
   '/manage/payment-requests/$paymentRequestId': typeof authedManagePaymentRequestsPaymentRequestIdRoute
+  '/manage/payment-requests/create': typeof authedManagePaymentRequestsCreateRoute
   '/manage/production-execution/$productionJobId': typeof authedManageProductionExecutionProductionJobIdRoute
   '/manage/production-jobs/$productionJobId': typeof authedManageProductionJobsProductionJobIdRoute
   '/manage/production-orders/$productionOrderId': typeof authedManageProductionOrdersProductionOrderIdRoute
@@ -1077,6 +1085,7 @@ export interface FileRoutesByTo {
   '/manage/outsourcing-receipts/$outsourcingReceiptId': typeof authedManageOutsourcingReceiptsOutsourcingReceiptIdRoute
   '/manage/outsourcing-receipts/create': typeof authedManageOutsourcingReceiptsCreateRoute
   '/manage/payment-requests/$paymentRequestId': typeof authedManagePaymentRequestsPaymentRequestIdRoute
+  '/manage/payment-requests/create': typeof authedManagePaymentRequestsCreateRoute
   '/manage/production-execution/$productionJobId': typeof authedManageProductionExecutionProductionJobIdRoute
   '/manage/production-jobs/$productionJobId': typeof authedManageProductionJobsProductionJobIdRoute
   '/manage/production-orders/$productionOrderId': typeof authedManageProductionOrdersProductionOrderIdRoute
@@ -1213,6 +1222,7 @@ export interface FileRoutesById {
   '/(authed)/manage_/outsourcing-receipts_/$outsourcingReceiptId': typeof authedManageOutsourcingReceiptsOutsourcingReceiptIdRoute
   '/(authed)/manage_/outsourcing-receipts_/create': typeof authedManageOutsourcingReceiptsCreateRoute
   '/(authed)/manage_/payment-requests_/$paymentRequestId': typeof authedManagePaymentRequestsPaymentRequestIdRoute
+  '/(authed)/manage_/payment-requests_/create': typeof authedManagePaymentRequestsCreateRoute
   '/(authed)/manage_/production-execution_/$productionJobId': typeof authedManageProductionExecutionProductionJobIdRoute
   '/(authed)/manage_/production-jobs_/$productionJobId': typeof authedManageProductionJobsProductionJobIdRoute
   '/(authed)/manage_/production-orders_/$productionOrderId': typeof authedManageProductionOrdersProductionOrderIdRoute
@@ -1348,6 +1358,7 @@ export interface FileRouteTypes {
     | '/manage/outsourcing-receipts/$outsourcingReceiptId'
     | '/manage/outsourcing-receipts/create'
     | '/manage/payment-requests/$paymentRequestId'
+    | '/manage/payment-requests/create'
     | '/manage/production-execution/$productionJobId'
     | '/manage/production-jobs/$productionJobId'
     | '/manage/production-orders/$productionOrderId'
@@ -1441,6 +1452,7 @@ export interface FileRouteTypes {
     | '/manage/outsourcing-receipts/$outsourcingReceiptId'
     | '/manage/outsourcing-receipts/create'
     | '/manage/payment-requests/$paymentRequestId'
+    | '/manage/payment-requests/create'
     | '/manage/production-execution/$productionJobId'
     | '/manage/production-jobs/$productionJobId'
     | '/manage/production-orders/$productionOrderId'
@@ -1576,6 +1588,7 @@ export interface FileRouteTypes {
     | '/(authed)/manage_/outsourcing-receipts_/$outsourcingReceiptId'
     | '/(authed)/manage_/outsourcing-receipts_/create'
     | '/(authed)/manage_/payment-requests_/$paymentRequestId'
+    | '/(authed)/manage_/payment-requests_/create'
     | '/(authed)/manage_/production-execution_/$productionJobId'
     | '/(authed)/manage_/production-jobs_/$productionJobId'
     | '/(authed)/manage_/production-orders_/$productionOrderId'
@@ -2229,6 +2242,13 @@ declare module '@tanstack/react-router' {
       path: '/manage/payment-requests/$paymentRequestId'
       fullPath: '/manage/payment-requests/$paymentRequestId'
       preLoaderRoute: typeof authedManagePaymentRequestsPaymentRequestIdRouteImport
+      parentRoute: typeof authedRouteRoute
+    }
+    '/(authed)/manage_/payment-requests_/create': {
+      id: '/(authed)/manage_/payment-requests_/create'
+      path: '/manage/payment-requests/create'
+      fullPath: '/manage/payment-requests/create'
+      preLoaderRoute: typeof authedManagePaymentRequestsCreateRouteImport
       parentRoute: typeof authedRouteRoute
     }
     '/(authed)/manage_/production-execution/': {
@@ -3255,6 +3275,7 @@ interface authedRouteRouteChildren {
   authedManageOutsourcingReceiptsOutsourcingReceiptIdRoute: typeof authedManageOutsourcingReceiptsOutsourcingReceiptIdRoute
   authedManageOutsourcingReceiptsCreateRoute: typeof authedManageOutsourcingReceiptsCreateRoute
   authedManagePaymentRequestsPaymentRequestIdRoute: typeof authedManagePaymentRequestsPaymentRequestIdRoute
+  authedManagePaymentRequestsCreateRoute: typeof authedManagePaymentRequestsCreateRoute
   authedManageProductionExecutionProductionJobIdRoute: typeof authedManageProductionExecutionProductionJobIdRoute
   authedManageProductionJobsProductionJobIdRoute: typeof authedManageProductionJobsProductionJobIdRoute
   authedManageProductionOrdersProductionOrderIdRoute: typeof authedManageProductionOrdersProductionOrderIdRoute
@@ -3388,6 +3409,8 @@ const authedRouteRouteChildren: authedRouteRouteChildren = {
     authedManageOutsourcingReceiptsCreateRoute,
   authedManagePaymentRequestsPaymentRequestIdRoute:
     authedManagePaymentRequestsPaymentRequestIdRoute,
+  authedManagePaymentRequestsCreateRoute:
+    authedManagePaymentRequestsCreateRoute,
   authedManageProductionExecutionProductionJobIdRoute:
     authedManageProductionExecutionProductionJobIdRoute,
   authedManageProductionJobsProductionJobIdRoute:

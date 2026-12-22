@@ -24,6 +24,11 @@ const statusFilterOptions = [
   ...buildOptionsFromLabels(purchaseOrderProgressLabels),
 ];
 
+const overdueFilterOptions = [
+  { value: 'all', label: 'Tất cả' },
+  { value: 'overdue', label: 'Trễ hạn' },
+];
+
 export function PurchaseOrdersTableFilter() {
   const search = useSearch({ from: '/(authed)/manage_/purchase-orders/' });
   const navigate = useNavigate({ from: '/manage/purchase-orders/' });
@@ -59,6 +64,11 @@ export function PurchaseOrdersTableFilter() {
     void navigate({ search: (prev) => ({ ...prev, progress, page: 1 }) });
   };
 
+  const handleOverdueChange = (value: string) => {
+    const isOverdue = value === 'overdue' || undefined;
+    void navigate({ search: (prev) => ({ ...prev, isOverdue, page: 1 }) });
+  };
+
   const handleSupplierChange = (value: string) => {
     const supplierId = value === 'all' ? undefined : value;
     void navigate({ search: (prev) => ({ ...prev, supplierId, page: 1 }) });
@@ -88,6 +98,7 @@ export function PurchaseOrdersTableFilter() {
         const {
           q: _q,
           progress: _progress,
+          isOverdue: _isOverdue,
           supplierId: _supplierId,
           startDate: _startDate,
           endDate: _endDate,
@@ -101,7 +112,7 @@ export function PurchaseOrdersTableFilter() {
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
       <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
-        <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(9rem,1fr)_minmax(11rem,1fr)_minmax(14rem,1.3fr)_minmax(14rem,1.4fr)]">
+        <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(9rem,1fr)_minmax(8rem,0.7fr)_minmax(11rem,1fr)_minmax(14rem,1.3fr)_minmax(14rem,1.4fr)]">
           <div className="flex flex-col gap-1.5">
             <Label
               htmlFor="purchase-orders-status"
@@ -124,6 +135,36 @@ export function PurchaseOrdersTableFilter() {
               </SelectTrigger>
               <SelectContent>
                 {statusFilterOptions.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <Label
+              htmlFor="purchase-orders-overdue"
+              className="text-xs font-medium text-muted-foreground"
+            >
+              Hạn giao
+            </Label>
+            <Select
+              items={overdueFilterOptions}
+              value={search.isOverdue ? 'overdue' : 'all'}
+              onValueChange={(value) =>
+                value !== null && handleOverdueChange(value)
+              }
+            >
+              <SelectTrigger
+                id="purchase-orders-overdue"
+                className="w-full text-xs"
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {overdueFilterOptions.map((option) => (
                   <SelectItem key={option.value} value={option.value}>
                     {option.label}
                   </SelectItem>

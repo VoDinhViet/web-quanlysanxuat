@@ -1,13 +1,14 @@
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
-import { Download, RotateCw, Search } from 'lucide-react';
+import { Download, Plus, RotateCw, Search } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { useDebounceCallback } from 'usehooks-ts';
 import { ComboboxField } from '@/components/shared/composites/ComboboxField';
 import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
-import { Button } from '@/components/ui/button';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { Button, LinkButton } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -301,6 +302,16 @@ export function PaymentRequestsTableFilter() {
             <RotateCw className="size-4" />
             Xóa bộ lọc
           </Button>
+
+          <PermissionGate permission="purchasing:create">
+            <LinkButton
+              to="/manage/payment-requests/create"
+              className="text-xs"
+            >
+              <Plus className="size-4" />
+              Tạo YCTT
+            </LinkButton>
+          </PermissionGate>
         </div>
       </div>
     </div>

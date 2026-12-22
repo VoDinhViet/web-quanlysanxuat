@@ -191,6 +191,8 @@ export type InventoryReceiptItemDetail = InventoryReceiptItem & {
   fromStock: number;
   returnedQuantity?: number;
   actualQuantity?: number;
+  /** Not yet in a payment request, in the quoted unit when there is one. */
+  unbilledQuantity?: number | null;
 };
 
 /** Mirrors the backend's `PageInventoryReceiptRes` (`GET /inventory-receipts`) — the list row
@@ -205,6 +207,8 @@ export type InventoryReceipt = {
   suppliedBy: SuppliedByParty;
   status: InventoryReceiptStatus;
   receiptDate: string;
+  /** `null` when no line is payable (not posted, not a purchase, fully returned). */
+  billingStatus: ReceiptBillingStatus | null;
   supplier: SupplierRef | null;
   partner: BusinessPartnerRef | null;
   purchaseRequest: InventoryReceiptPurchaseRequestRef | null;
@@ -231,3 +235,21 @@ export type InventoryReceiptDetail = Omit<InventoryReceipt, 'items'> & {
   items: InventoryReceiptItemDetail[];
   files: FileResource[];
 };
+
+export const ReceiptBillingStatus = {
+  UNBILLED: 'UNBILLED',
+  PARTIALLY_BILLED: 'PARTIALLY_BILLED',
+  BILLED: 'BILLED',
+  PAID: 'PAID',
+} as const;
+
+export type ReceiptBillingStatus =
+  (typeof ReceiptBillingStatus)[keyof typeof ReceiptBillingStatus];
+
+export const receiptBillingStatusLabels: Record<ReceiptBillingStatus, string> =
+  {
+    [ReceiptBillingStatus.UNBILLED]: 'Chưa đề nghị',
+    [ReceiptBillingStatus.PARTIALLY_BILLED]: 'Đề nghị một phần',
+    [ReceiptBillingStatus.BILLED]: 'Đã đề nghị',
+    [ReceiptBillingStatus.PAID]: 'Đã chi',
+  };

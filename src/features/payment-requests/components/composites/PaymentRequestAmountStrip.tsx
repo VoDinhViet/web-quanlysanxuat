@@ -35,7 +35,7 @@ function formatAmountStripSubtitle(
 
   const symbol = currencySymbols[paymentRequest.currency];
   const parts: string[] = [
-    `Tổng PO ${decimalFormatter.format(paymentRequest.purchaseOrderTotalAmount)} ${symbol}`,
+    `Tổng giá trị ${decimalFormatter.format(paymentRequest.purchaseOrderTotalAmount)} ${symbol}`,
   ];
 
   if (hasAdvance) {

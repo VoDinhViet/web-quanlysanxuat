@@ -1,7 +1,7 @@
 import { CheckCircle, CloseCircle, Diskette } from '@solar-icons/react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
-import { Loader2, RotateCcw, Send, Undo2 } from 'lucide-react';
+import { Loader2, Send, Undo2 } from 'lucide-react';
 import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 import { Button } from '@/components/ui/button';
 import {
@@ -19,7 +19,6 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { markPaymentRequestPaid } from '@/features/payment-requests/api/server-functions/mark-payment-request-paid.api';
-import { recreatePaymentRequest } from '@/features/payment-requests/api/server-functions/recreate-payment-request.api';
 import { PaymentRequestCancelDialog } from '@/features/payment-requests/components/composites/PaymentRequestCancelDialog';
 import { PaymentRequestRejectDialog } from '@/features/payment-requests/components/composites/PaymentRequestRejectDialog';
 import { SendPaymentRequestDialog } from '@/features/payment-requests/components/composites/SendPaymentRequestDialog';
@@ -38,8 +37,8 @@ const UNSAVED_EXTRA_COST_HINT =
   'Vui lòng lưu chi phí phát sinh trước khi đề nghị thanh toán';
 
 // PH-134 flow: DRAFT / REJECTED → người mua lưu phát sinh rồi "Đề nghị thanh toán" (hoặc "Đề nghị
-// lại"); PENDING → kế toán "Từ chối" (dialog lý do) hoặc "Xác nhận thanh toán"; CANCELLED →
-// "Tạo lại phiếu" (cần quyền riêng); PAID không còn thao tác. "Hủy yêu cầu" luôn là dialog riêng có lý do bắt buộc — see
+// lại"); PENDING → kế toán "Từ chối" (dialog lý do) hoặc "Xác nhận thanh toán"; PAID và CANCELLED
+// không còn thao tác. "Hủy yêu cầu" luôn là dialog riêng có lý do bắt buộc — see
 // PaymentRequestCancelDialog.tsx.
 export function PaymentRequestDetailActions({
   paymentRequest,
@@ -50,7 +49,6 @@ export function PaymentRequestDetailActions({
 }: PaymentRequestDetailActionsProps) {
   const queryClient = useQueryClient();
   const markPaymentRequestPaidFn = useServerFn(markPaymentRequestPaid);
-  const recreatePaymentRequestFn = useServerFn(recreatePaymentRequest);
 
   const markPaidMutation = useMutation({
     mutationFn: () =>
@@ -63,22 +61,12 @@ export function PaymentRequestDetailActions({
       Promise.all([
         queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
         queryClient.invalidateQueries({ queryKey: ['reports'] }),
+        // The payment status of a receipt follows its requests.
+        queryClient.invalidateQueries({ queryKey: ['inventory-receipts'] }),
       ]),
     // Stale-status guard: a failed transition means the status changed under us, so refetch.
     onError: () =>
       queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
-  });
-
-  const recreateMutation = useMutation({
-    mutationFn: () =>
-      recreatePaymentRequestFn({
-        data: { paymentRequestId: paymentRequest.id },
-      }),
-    onSuccess: () =>
-      Promise.all([
-        queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
-        queryClient.invalidateQueries({ queryKey: ['reports'] }),
-      ]),
   });
 
   const isEditableByBuyer =
@@ -86,52 +74,7 @@ export function PaymentRequestDetailActions({
     paymentRequest.status === PaymentRequestStatus.REJECTED;
   const isAwaitingPayment =
     paymentRequest.status === PaymentRequestStatus.PENDING;
-  const isCancelled = paymentRequest.status === PaymentRequestStatus.CANCELLED;
   const isAmountNegative = paymentRequest.requestedAmount < 0;
-
-  if (isCancelled) {
-    return (
-      <PermissionGate permission="purchasing:approve">
-        <Dialog onOpenChange={(next) => next && recreateMutation.reset()}>
-          <DialogTrigger
-            render={
-              <Button type="button" variant="outline">
-                <RotateCcw className="size-4" />
-                Tạo lại phiếu
-              </Button>
-            }
-          />
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Tạo lại yêu cầu thanh toán</DialogTitle>
-              <DialogDescription>
-                Đưa yêu cầu{' '}
-                <span className="font-mono font-medium">
-                  {paymentRequest.code}
-                </span>{' '}
-                về nháp, giữ nguyên số phiếu. Số tiền được tính lại theo đơn đặt
-                hàng NCC, chi phí phát sinh nhập lại từ đầu.
-              </DialogDescription>
-            </DialogHeader>
-            {recreateMutation.error ? (
-              <p className="text-sm text-destructive">
-                {recreateMutation.error.message}
-              </p>
-            ) : null}
-            <DialogFooter>
-              <Button
-                type="button"
-                disabled={recreateMutation.isPending}
-                onClick={() => recreateMutation.mutate()}
-              >
-                {recreateMutation.isPending ? 'Đang xử lý…' : 'Tạo lại phiếu'}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
-      </PermissionGate>
-    );
-  }
 
   if (!isEditableByBuyer && !isAwaitingPayment) return null;
 

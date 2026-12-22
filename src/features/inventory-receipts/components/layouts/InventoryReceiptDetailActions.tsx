@@ -5,6 +5,7 @@ import {
   DocumentText,
   FileDownload,
   Printer,
+  Wallet,
 } from '@solar-icons/react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
@@ -12,7 +13,7 @@ import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
-import { Button } from '@/components/ui/button';
+import { Button, LinkButton } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -70,6 +71,9 @@ export function InventoryReceiptDetailActions({
     isFinishedGoods &&
     inventoryReceipt.receiptType === InventoryReceiptType.PRODUCTION;
   const isCountingPost = confirmAction === 'post' && needsCounting;
+  const hasUnbilledGoods = inventoryReceipt.items.some(
+    (item) => (item.unbilledQuantity ?? 0) > 0,
+  );
   const readPermission = isFinishedGoods
     ? 'finished-goods-receipts:read'
     : 'inventory:read';
@@ -239,6 +243,21 @@ export function InventoryReceiptDetailActions({
             </DropdownMenuContent>
           </DropdownMenu>
         </PermissionGate>
+
+        {hasUnbilledGoods && inventoryReceipt.supplier && (
+          <PermissionGate permission="purchasing:create">
+            <LinkButton
+              to="/manage/payment-requests/create"
+              search={{
+                supplierId: inventoryReceipt.supplier.id,
+                receiptIds: [receiptId],
+              }}
+            >
+              <Wallet className="size-4" />
+              Tạo YCTT
+            </LinkButton>
+          </PermissionGate>
+        )}
 
         {isDraft && (
           <PermissionGate permission={updatePermission}>

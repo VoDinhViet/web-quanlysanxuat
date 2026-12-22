@@ -17,10 +17,12 @@ import type { InventoryReceiptsSearchSchema } from '@/features/inventory-receipt
 import type {
   InventoryReceiptStatus,
   InventoryReceiptType,
+  ReceiptBillingStatus,
 } from '@/lib/types/inventory-receipt.type';
 import {
   inventoryReceiptStatusLabels,
   inventoryReceiptTypeLabels,
+  receiptBillingStatusLabels,
 } from '@/lib/types/inventory-receipt.type';
 import { buildOptionsFromLabels } from '@/lib/utils';
 
@@ -34,9 +36,14 @@ const statusOptions = [
   ...buildOptionsFromLabels(inventoryReceiptStatusLabels),
 ];
 
+const billingStatusOptions = [
+  { value: 'all', label: 'Tất cả' },
+  ...buildOptionsFromLabels(receiptBillingStatusLabels),
+];
+
 type InventoryReceiptsFilters = Pick<
   InventoryReceiptsSearchSchema,
-  'q' | 'receiptType' | 'status' | 'startDate' | 'endDate'
+  'q' | 'receiptType' | 'status' | 'billingStatus' | 'startDate' | 'endDate'
 >;
 
 type InventoryReceiptsTableFilterProps = {
@@ -50,6 +57,8 @@ type InventoryReceiptsTableFilterProps = {
   createAction: ReactNode;
   // Chỉ danh sách vật tư có nút xuất Excel; trang thành phẩm không truyền.
   exportAction?: ReactNode;
+  // Only material receipts are paid through payment requests.
+  showBillingStatus?: boolean;
 };
 
 export function InventoryReceiptsTableFilter({
@@ -57,6 +66,7 @@ export function InventoryReceiptsTableFilter({
   onSearchChange,
   createAction,
   exportAction,
+  showBillingStatus = false,
 }: InventoryReceiptsTableFilterProps) {
   const [q, setQ] = useState(search.q ?? '');
 
@@ -78,6 +88,13 @@ export function InventoryReceiptsTableFilter({
     });
   };
 
+  const handleBillingStatusChange = (value: string) => {
+    onSearchChange({
+      billingStatus:
+        value === 'all' ? undefined : (value as ReceiptBillingStatus),
+    });
+  };
+
   const handleDateRangeChange = (
     startDate: string | undefined,
     endDate: string | undefined,
@@ -92,6 +109,7 @@ export function InventoryReceiptsTableFilter({
       q: undefined,
       receiptType: undefined,
       status: undefined,
+      billingStatus: undefined,
       startDate: undefined,
       endDate: undefined,
     });
@@ -101,7 +119,7 @@ export function InventoryReceiptsTableFilter({
     <div className="flex flex-col gap-5 bg-card px-4 py-4 lg:px-5">
       {/* Filters section — DANH SÁCH PHIẾU NHẬP KHO */}
       <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
-        <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(14rem,1.4fr)_minmax(10rem,1fr)_minmax(10rem,1fr)_minmax(12rem,1.2fr)]">
+        <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[repeat(auto-fit,minmax(13rem,1fr))]">
           {/* Search input */}
           <div className="space-y-1.5 sm:col-span-2 xl:col-span-1">
             <Label
@@ -180,6 +198,38 @@ export function InventoryReceiptsTableFilter({
               </SelectContent>
             </Select>
           </div>
+
+          {showBillingStatus && (
+            <div className="flex flex-col gap-1.5">
+              <Label
+                htmlFor="nk-billing-status"
+                className="text-xs font-medium text-muted-foreground"
+              >
+                Thanh toán
+              </Label>
+              <Select
+                items={billingStatusOptions}
+                value={search.billingStatus ?? 'all'}
+                onValueChange={(value) =>
+                  value !== null && handleBillingStatusChange(value)
+                }
+              >
+                <SelectTrigger
+                  id="nk-billing-status"
+                  className="w-full text-xs"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {billingStatusOptions.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
 
           {/* DateRangePicker Từ ngày - Đến ngày */}
           <div className="space-y-1.5">

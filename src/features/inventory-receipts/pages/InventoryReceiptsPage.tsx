@@ -27,6 +27,7 @@ export function InventoryReceiptsPage() {
       <Surface contentClassName="min-h-[calc(100svh-13rem)]">
         <InventoryReceiptsTableFilter
           search={search}
+          showBillingStatus
           exportAction={<ExportInventoryReceiptsButton search={search} />}
           createAction={
             <RoutePermissionGate route="/manage/inventory-receipts/create-receipt">
@@ -57,6 +58,7 @@ export function InventoryReceiptsPage() {
           />
         ) : (
           <InventoryReceiptsTable
+            showBillingStatus
             rows={inventoryReceiptsQuery.data.data}
             pagination={inventoryReceiptsQuery.data.pagination}
             isPending={inventoryReceiptsQuery.isFetching}
