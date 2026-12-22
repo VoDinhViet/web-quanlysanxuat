@@ -18,6 +18,7 @@ import {
   OqcDisposition,
   oqcDispositionDescriptions,
   oqcDispositionLabels,
+  splitDispositions,
 } from '@/lib/types/oqc.type';
 import { cn, roundDecimal } from '@/lib/utils';
 
@@ -63,30 +64,42 @@ const legacyOptions: RadioCardOption<OqcDisposition>[] = [
   },
 ];
 
-type SortSplitProps = {
+type OkNgSplitProps = {
   quantity: number;
   unitName: string;
-  sortNgQty: number | undefined;
+  ngQty: number | undefined;
+  disposition: OqcDisposition;
 };
 
 // NG hợp lệ khi nằm trong [0, SL lô]; ngoài khoảng đó (hoặc chưa nhập) thì không có phần OK để hiển thị.
-function resolveSortSplit({ quantity, sortNgQty }: SortSplitProps) {
-  if (sortNgQty === undefined || sortNgQty < 0 || sortNgQty > quantity) {
+function resolveOkNgSplit({ quantity, ngQty }: OkNgSplitProps) {
+  if (ngQty === undefined || ngQty < 0 || ngQty > quantity) {
     return null;
   }
-  const okQty = roundDecimal(quantity - sortNgQty);
-  return { okQty, ngQty: sortNgQty };
+  const okQty = roundDecimal(quantity - ngQty);
+  return { okQty, ngQty };
 }
 
-// Gợi ý dưới ô SL NG: hai chip OK (tự tính, nhập kho) / NG (sinh NCR). Render trong
-// FieldDescription (đã là <p>) nên chỉ trả về inline.
-function SortSplitPreview(props: SortSplitProps) {
-  const split = resolveSortSplit(props);
-  const { quantity, unitName } = props;
+// Where the NG part goes: SORT -> an internal NCR; ACCEPT -> the NG stock compartment (shippable).
+function describeNgOutcome(disposition: OqcDisposition, ngQty: number) {
+  if (disposition === OqcDisposition.ACCEPT) {
+    return 'nhập tồn NG';
+  }
+  if (ngQty > 0) {
+    return 'sinh NCR nội bộ';
+  }
+  return 'không sinh NCR';
+}
+
+// Hint under the NG field: an OK chip (derived, goes to stock) and an NG chip. Rendered inside
+// FieldDescription (already a <p>), so it returns inline elements only.
+function OkNgSplitPreview(props: OkNgSplitProps) {
+  const split = resolveOkNgSplit(props);
+  const { quantity, unitName, disposition } = props;
 
   if (!split) {
     return (
-      <span className={cn(props.sortNgQty !== undefined && 'text-destructive')}>
+      <span className={cn(props.ngQty !== undefined && 'text-destructive')}>
         SL NG phải từ 0 đến {decimalFormatter.format(quantity)} {unitName} (SL
         lô).
       </span>
@@ -100,7 +113,7 @@ function SortSplitPreview(props: SortSplitProps) {
         <span className="font-semibold">
           {decimalFormatter.format(split.okQty)}
         </span>{' '}
-        {unitName} OK nhập kho
+        {unitName} OK nhập tồn OK
       </span>
       <span
         className={cn(
@@ -119,7 +132,7 @@ function SortSplitPreview(props: SortSplitProps) {
         <span className="font-semibold">
           {decimalFormatter.format(split.ngQty)}
         </span>{' '}
-        {unitName} NG {split.ngQty > 0 ? 'sinh NCR nội bộ' : 'không sinh NCR'}
+        {unitName} NG {describeNgOutcome(disposition, split.ngQty)}
       </span>
     </span>
   );
@@ -127,7 +140,7 @@ function SortSplitPreview(props: SortSplitProps) {
 
 // QUYẾT ĐỊNH XỬ LÝ — chỉ được render khi `result` (live) = FAIL, OqcDetailForm.tsx quyết định
 // việc đó. Không chọn phương án nào vẫn lưu được (→ PENDING). Lô mới chọn ACCEPT hoặc SORT
-// (sàng lọc: QC nhập SL NG, SL OK tự tính); REWORK/SCRAP chỉ hiện lại cho lô cũ đã chọn chúng.
+// (cả hai tách OK/NG: QC nhập SL NG, SL OK tự tính); REWORK/SCRAP chỉ hiện lại cho lô cũ.
 export const OqcDispositionCard = withForm({
   defaultValues: confirmOqcFormDefaultValues,
   validators: { onDynamic: confirmOqcSchema },
@@ -170,22 +183,14 @@ export const OqcDispositionCard = withForm({
 
           <form.Subscribe selector={(state) => state.values.disposition}>
             {(disposition) => {
-              if (disposition === OqcDisposition.ACCEPT) {
-                return (
-                  <p className="rounded-lg bg-warning-soft px-3 py-2.5 text-xs font-medium text-warning-ink">
-                    Hoàn thành ngay — không cần kiểm lại.
-                  </p>
-                );
-              }
-
-              if (disposition === OqcDisposition.SORT) {
+              if (disposition && splitDispositions.includes(disposition)) {
                 return (
                   <form.AppField
-                    name="sortNgQty"
+                    name="ngQty"
                     listeners={{
                       onChange: ({ value }) =>
                         form.setFieldValue(
-                          'sortOkQty',
+                          'okQty',
                           value === undefined
                             ? undefined
                             : roundDecimal(quantity - value),
@@ -195,16 +200,17 @@ export const OqcDispositionCard = withForm({
                     {(field) => (
                       <field.NumberField
                         className="max-w-xs"
-                        label={`SL NG (${unitName}) — sinh NCR`}
+                        label={`SL NG (${unitName})`}
                         required
                         placeholder="0"
                         thousandSeparator={false}
                         disabled={disabled}
                         description={
-                          <SortSplitPreview
+                          <OkNgSplitPreview
                             quantity={quantity}
                             unitName={unitName}
-                            sortNgQty={field.state.value}
+                            ngQty={field.state.value}
+                            disposition={disposition}
                           />
                         }
                       />

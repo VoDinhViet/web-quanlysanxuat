@@ -16,6 +16,9 @@ export type ProductInventoryItem = {
   image: Pick<FileResource, 'url' | 'thumbnailUrl'> | null;
   /** Tồn thực tế: Σ nhập − Σ xuất trên các phiếu chưa xoá */
   onHand: number;
+  /** Split of `onHand` by stock compartment (`onHand = okOnHand + ngOnHand`); both ship. */
+  okOnHand: number;
+  ngOnHand: number;
   /** Đã giữ — Σ SL lệnh xuất hàng (DO) đang PENDING_APPROVAL/PENDING_DELIVERY. Khác
    *  `SupplyInventoryItem.reserved` (SUPPLY: Σ phiếu lãnh vật tư APPROVED) — nguồn chứng từ khác nhau. */
   reserved: number;

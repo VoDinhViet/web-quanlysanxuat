@@ -8,16 +8,23 @@ import { FulfillmentType } from '@/lib/types/outbound-order.type';
 // `excludeOutboundOrderId` — BE đã loại trừ chéo DO đang sửa sẵn, xem outbound-orders.query.ts).
 // orderItemId/productionJobId không editable trực tiếp ở UI dù schema cho phép — chỉ
 // gán khi chọn dòng từ popup hoặc round-trip từ dòng có sẵn.
-export const updateOutboundOrderItemSchema = z.object({
-  orderItemId: z.string().trim().min(1),
-  productionJobId: z.string().nullable(),
-  quantity: z
-    .number('SL giao phải lớn hơn 0')
-    .positive('SL giao phải lớn hơn 0')
-    .optional()
-    .pipe(z.number('SL giao phải lớn hơn 0')),
-  note: z.string().trim().max(500, 'Ghi chú tối đa 500 ký tự'),
-});
+export const updateOutboundOrderItemSchema = z
+  .object({
+    orderItemId: z.string().trim().min(1),
+    productionJobId: z.string().nullable(),
+    // Delivered quantity per stock compartment: OK and NG both ship, only their sum must be > 0.
+    quantity: z
+      .number('SL giao OK không được âm')
+      .nonnegative('SL giao OK không được âm')
+      .optional()
+      .pipe(z.number('SL giao OK không được âm')),
+    ngQuantity: z.number().nonnegative('SL giao NG không được âm'),
+    note: z.string().trim().max(500, 'Ghi chú tối đa 500 ký tự'),
+  })
+  .refine((item) => item.quantity + item.ngQuantity > 0, {
+    message: 'SL giao OK + NG phải lớn hơn 0',
+    path: ['quantity'],
+  });
 
 export type UpdateOutboundOrderItemValue = z.input<
   typeof updateOutboundOrderItemSchema

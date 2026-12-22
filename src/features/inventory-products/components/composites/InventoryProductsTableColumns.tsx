@@ -92,6 +92,26 @@ export const inventoryProductsColumns = col.columns([
     cell: ({ getValue }) => <QuantityCell value={getValue()} variant="blue" />,
   }),
 
+  col.accessor('okOnHand', {
+    header: 'Tồn OK',
+    meta: {
+      headerClassName: 'min-w-24 text-right',
+      cellClassName: 'text-right',
+    },
+    cell: ({ getValue }) => <QuantityCell value={getValue()} variant="green" />,
+  }),
+
+  col.accessor('ngOnHand', {
+    header: 'Tồn NG',
+    meta: {
+      headerClassName: 'min-w-24 text-right',
+      cellClassName: 'text-right',
+    },
+    cell: ({ getValue }) => (
+      <QuantityCell value={getValue()} variant="orange" />
+    ),
+  }),
+
   col.accessor('reserved', {
     header: () => (
       <QuantityColumnHeader

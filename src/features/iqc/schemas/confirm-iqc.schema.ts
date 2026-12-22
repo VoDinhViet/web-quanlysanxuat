@@ -41,8 +41,8 @@ export const confirmIqcSchema = z
     qcEvidence: z.array(fileFieldSchema),
     // Optional even for a FAIL row — no disposition picked yet is a valid save (→ PENDING).
     disposition: optionalEnum(IqcDisposition),
-    sortOkQty: z.number().optional(),
-    sortNgQty: z.number().optional(),
+    okQty: z.number().optional(),
+    ngQty: z.number().optional(),
     dispositionNote: z
       .string()
       .trim()
@@ -64,34 +64,34 @@ export const confirmIqcSchema = z
       return;
     }
 
-    if (value.sortNgQty === undefined) {
+    if (value.ngQty === undefined) {
       ctx.addIssue({
         code: 'custom',
-        path: ['sortNgQty'],
+        path: ['ngQty'],
         message: 'Vui lòng nhập SL NG',
       });
       return;
     }
 
-    if (value.sortNgQty > value.totalQuantity) {
+    if (value.ngQty > value.totalQuantity) {
       ctx.addIssue({
         code: 'custom',
-        path: ['sortNgQty'],
+        path: ['ngQty'],
         message: 'SL NG không được vượt quá Tổng SL',
       });
       return;
     }
 
-    // sortOkQty được IqcSortSplitFields tự tính (= totalQuantity − sortNgQty) mỗi khi sortNgQty
+    // okQty được IqcSortSplitFields tự tính (= totalQuantity − ngQty) mỗi khi ngQty
     // đổi — kiểm tra lại tổng ở đây chỉ để bắt trường hợp giá trị chưa kịp đồng bộ.
     if (
-      value.sortOkQty === undefined ||
-      roundDecimal(value.sortOkQty + value.sortNgQty) !==
+      value.okQty === undefined ||
+      roundDecimal(value.okQty + value.ngQty) !==
         roundDecimal(value.totalQuantity)
     ) {
       ctx.addIssue({
         code: 'custom',
-        path: ['sortOkQty'],
+        path: ['okQty'],
         message: 'SL OK chưa được tính đúng — vui lòng nhập lại SL NG',
       });
     }
@@ -108,8 +108,8 @@ export type ConfirmIqcFormValue = {
   resultNote: string;
   qcEvidence: FileFieldValue[];
   disposition: IqcDisposition | '';
-  sortOkQty?: number;
-  sortNgQty?: number;
+  okQty?: number;
+  ngQty?: number;
   dispositionNote: string;
   dispositionEvidence: FileFieldValue[];
   totalQuantity: number;
@@ -129,8 +129,8 @@ export function getIqcDefaultValues(iqc: IqcDetail): ConfirmIqcFormValue {
     resultNote: iqc.resultNote ?? '',
     qcEvidence: iqc.qcEvidence.map((qcFile) => qcFile.file),
     disposition: iqc.disposition ?? '',
-    sortOkQty: iqc.sortOkQty ?? undefined,
-    sortNgQty: iqc.sortNgQty ?? undefined,
+    okQty: iqc.okQty ?? undefined,
+    ngQty: iqc.ngQty ?? undefined,
     dispositionNote: iqc.dispositionNote ?? '',
     dispositionEvidence: iqc.dispositionEvidence.map((qcFile) => qcFile.file),
     totalQuantity: iqc.quantity,

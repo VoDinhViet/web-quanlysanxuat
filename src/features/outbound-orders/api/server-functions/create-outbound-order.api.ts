@@ -57,6 +57,7 @@ const createOutboundOrderPayloadSchema = createOutboundOrderSchema.transform(
       orderItemId: item.orderItemId,
       productionJobId: item.productionJobId,
       quantity: item.quantity,
+      ngQuantity: item.ngQuantity,
       note: emptyToUndefined(item.note),
     })),
   }),

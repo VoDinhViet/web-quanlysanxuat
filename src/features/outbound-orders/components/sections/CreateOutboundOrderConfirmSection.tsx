@@ -64,7 +64,7 @@ export const CreateOutboundOrderConfirmSection = withForm({
         : undefined;
 
     const totalQuantity = items.reduce(
-      (sum, item) => sum + (item.quantity ?? 0),
+      (sum, item) => sum + (item.quantity ?? 0) + item.ngQuantity,
       0,
     );
     const today = format(new Date(), 'dd/MM/yyyy HH:mm', { in: vnZone });

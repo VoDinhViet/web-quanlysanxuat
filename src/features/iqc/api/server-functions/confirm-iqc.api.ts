@@ -19,8 +19,8 @@ const confirmIqcPayloadSchema = confirmIqcSchema.transform(
       ...rest,
       qcEvidenceFileIds: resolveApiFileIds(qcEvidence),
       disposition: isPass ? undefined : rest.disposition,
-      sortOkQty: isPass ? undefined : rest.sortOkQty,
-      sortNgQty: isPass ? undefined : rest.sortNgQty,
+      okQty: isPass ? undefined : rest.okQty,
+      ngQty: isPass ? undefined : rest.ngQty,
       dispositionNote: isPass ? undefined : rest.dispositionNote,
       dispositionEvidenceFileIds: isPass
         ? []

@@ -13,8 +13,8 @@ type IqcSortSplitFieldsProps = {
 
 // Only rendered when disposition = SORT (see IqcDispositionCard.tsx). QC chỉ nhập SL NG (trả
 // NCC) — SL OK tự tính = Tổng SL − SL NG qua `listeners.onChange`, khớp sẵn CHECK
-// `chk_quality_inspection_results_sort_qty_total` ở backend nên không còn cảnh gõ tay 2 số rồi
-// tự cộng lệch tổng. `sortOkQty` vẫn là field thật trong form (gửi cùng `sortNgQty` lên
+// `chk_quality_inspection_results_ok_ng_qty_total` ở backend nên không còn cảnh gõ tay 2 số rồi
+// tự cộng lệch tổng. `okQty` vẫn là field thật trong form (gửi cùng `ngQty` lên
 // confirm-iqc), chỉ không còn ô nhập trực tiếp.
 export function IqcSortSplitFields({
   form,
@@ -28,14 +28,14 @@ export function IqcSortSplitFields({
     <div className="space-y-3 rounded-lg border border-violet-200 bg-violet-50/50 p-3.5 dark:border-violet-500/20 dark:bg-violet-500/5">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <form.AppField
-          name="sortNgQty"
+          name="ngQty"
           listeners={{
             onChange: ({ value }) => {
               const okQty =
                 value === undefined
                   ? undefined
                   : roundDecimal(quantity - value);
-              form.setFieldValue('sortOkQty', okQty);
+              form.setFieldValue('okQty', okQty);
             },
           }}
         >
@@ -50,12 +50,10 @@ export function IqcSortSplitFields({
           )}
         </form.AppField>
 
-        <form.Subscribe selector={(state) => state.values.sortNgQty}>
-          {(sortNgQty) => {
+        <form.Subscribe selector={(state) => state.values.ngQty}>
+          {(ngQty) => {
             const okQty =
-              sortNgQty === undefined
-                ? undefined
-                : roundDecimal(quantity - sortNgQty);
+              ngQty === undefined ? undefined : roundDecimal(quantity - ngQty);
             const isInvalid = okQty !== undefined && okQty < 0;
 
             return (
@@ -80,9 +78,9 @@ export function IqcSortSplitFields({
         </form.Subscribe>
       </div>
 
-      <form.Subscribe selector={(state) => state.values.sortNgQty}>
-        {(sortNgQty) => {
-          const isInvalid = sortNgQty !== undefined && sortNgQty > quantity;
+      <form.Subscribe selector={(state) => state.values.ngQty}>
+        {(ngQty) => {
+          const isInvalid = ngQty !== undefined && ngQty > quantity;
 
           if (isInvalid) {
             return (

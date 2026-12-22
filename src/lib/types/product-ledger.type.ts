@@ -1,6 +1,7 @@
 import { InventoryIssueType } from '@/lib/types/inventory-issue.type';
 import type { InventoryReceiptStatus } from '@/lib/types/inventory-receipt.type';
 import { InventoryReceiptType } from '@/lib/types/inventory-receipt.type';
+import type { StockQualityStatus } from '@/lib/types/stock-quality.type';
 import type { UserRef } from '@/lib/types/user.type';
 
 // Local twins — id+code (plus the couple of extra fields the backend's XRefRes actually
@@ -48,6 +49,8 @@ export type ProductLedgerEntry = {
   createdAt: string;
   /** Có dấu — dương là nhập, âm là xuất. */
   quantity: number;
+  /** Compartment of this entry (OK / NG); `balanceAfter` stays the total of both. */
+  qualityStatus: StockQualityStatus;
   balanceAfter: number;
   inventoryReceipt: ProductLedgerReceiptRef | null;
   inventoryIssue: ProductLedgerIssueRef | null;

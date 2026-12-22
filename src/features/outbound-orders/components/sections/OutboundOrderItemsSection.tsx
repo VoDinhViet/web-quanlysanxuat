@@ -172,7 +172,7 @@ const itemColumns = col.columns([
   }),
 
   col.accessor('quantity', {
-    header: 'SL giao',
+    header: 'SL giao OK',
     meta: {
       headerClassName: 'w-24 text-right',
       cellClassName: 'text-right tabular-nums',
@@ -182,6 +182,15 @@ const itemColumns = col.columns([
         {decimalFormatter.format(getValue())}
       </span>
     ),
+  }),
+
+  col.accessor('ngQuantity', {
+    header: 'SL giao NG',
+    meta: {
+      headerClassName: 'w-24 text-right',
+      cellClassName: 'text-right tabular-nums',
+    },
+    cell: ({ getValue }) => decimalFormatter.format(getValue()),
   }),
 
   col.accessor('note', {
@@ -206,7 +215,10 @@ export function OutboundOrderItemsSection({
     features: appTableFeatures,
   });
 
-  const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0);
+  const totalQuantity = items.reduce(
+    (sum, item) => sum + item.quantity + item.ngQuantity,
+    0,
+  );
 
   return (
     <div className="border-b border-border not-first:border-t">

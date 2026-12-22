@@ -1,5 +1,6 @@
 import { createColumnHelper } from '@tanstack/react-table';
 import { format, parseISO } from 'date-fns';
+import { StockQualityBadge } from '@/components/shared/primitives/StockQualityBadge';
 import { ProductLedgerMovementTypeBadge } from '@/features/inventory-products/components/primitives/InventoryProductLedgerBadges';
 import {
   InventoryProductLedgerBalanceCell,
@@ -49,6 +50,12 @@ export const inventoryProductLedgerColumns = productLedgerColumnHelper.columns([
         type={resolveProductLedgerMovementType(row.original)}
       />
     ),
+  }),
+
+  productLedgerColumnHelper.accessor('qualityStatus', {
+    header: 'Ngăn',
+    meta: { headerClassName: 'min-w-16' },
+    cell: ({ getValue }) => <StockQualityBadge status={getValue()} />,
   }),
 
   productLedgerColumnHelper.display({

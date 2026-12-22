@@ -5,6 +5,7 @@ import { NumericFormat } from 'react-number-format';
 import { toast } from 'sonner';
 
 import { Pagination } from '@/components/shared/composites/Pagination';
+import { StockQualityBadge } from '@/components/shared/primitives/StockQualityBadge';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -109,6 +110,9 @@ function ReceivedQuantityRow({
             {receiptItem.item.code}
           </p>
         </div>
+      </TableCell>
+      <TableCell>
+        <StockQualityBadge status={receiptItem.qualityStatus} />
       </TableCell>
       <TableCell className="text-right tabular-nums">
         <span className="font-medium text-foreground">
@@ -274,6 +278,7 @@ export function PostFinishedGoodsReceiptDialog({
               <TableHeader className="[&>tr]:h-12 [&>tr]:hover:bg-muted/45">
                 <TableRow>
                   <TableHead className="min-w-44">Thành phẩm</TableHead>
+                  <TableHead className="min-w-16">Ngăn</TableHead>
                   <TableHead className="min-w-28 text-right">
                     SL trên phiếu
                   </TableHead>

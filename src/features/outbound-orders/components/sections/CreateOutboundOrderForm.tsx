@@ -124,12 +124,18 @@ export function CreateOutboundOrderForm() {
               hasOrderInfo: Boolean(
                 state.values.fulfillmentDate && state.values.fulfillmentType,
               ),
+              // A line needs OK + NG delivered quantity above 0 (same rule as the schema).
+              hasDeliveredQuantities: state.values.items.every(
+                (item) => (item.quantity ?? 0) + item.ngQuantity > 0,
+              ),
             })}
           >
-            {({ hasItems, hasOrderInfo }) => (
+            {({ hasItems, hasOrderInfo, hasDeliveredQuantities }) => (
               <CreateOutboundOrderTabs
                 canGoToItems={hasItems}
-                canGoToConfirm={hasItems && hasOrderInfo}
+                canGoToConfirm={
+                  hasItems && hasOrderInfo && hasDeliveredQuantities
+                }
               />
             )}
           </form.Subscribe>
@@ -184,11 +190,16 @@ export function CreateOutboundOrderForm() {
                 hasOrderInfo: Boolean(
                   state.values.fulfillmentDate && state.values.fulfillmentType,
                 ),
+                hasDeliveredQuantities: state.values.items.every(
+                  (item) => (item.quantity ?? 0) + item.ngQuantity > 0,
+                ),
               })}
             >
-              {({ hasItems, hasOrderInfo }) => {
+              {({ hasItems, hasOrderInfo, hasDeliveredQuantities }) => {
                 const canAdvance =
-                  tab === 'picker' ? hasItems : hasItems && hasOrderInfo;
+                  tab === 'picker'
+                    ? hasItems
+                    : hasItems && hasOrderInfo && hasDeliveredQuantities;
 
                 return (
                   <Button

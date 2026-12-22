@@ -3,6 +3,7 @@ import type { BusinessPartnerRef } from '@/lib/types/business-partner.type';
 import type { FileResource } from '@/lib/types/file.type';
 import type { ItemRef } from '@/lib/types/item.type';
 import type { Currency } from '@/lib/types/order.type';
+import type { StockQualityStatus } from '@/lib/types/stock-quality.type';
 import type { SupplierRef } from '@/lib/types/supplier.type';
 import type { UnitRef } from '@/lib/types/unit.type';
 
@@ -167,6 +168,8 @@ export type InventoryReceiptItem = {
   item: ItemRef & { image: FileResource | null };
   unit: UnitRef;
   quantity: number;
+  /** Stock compartment of the line: an OQC ACCEPT lot becomes an OK line and an NG line of one receipt. */
+  qualityStatus: StockQualityStatus;
   unitPrice: number | null;
   quotationUnit?: string | null;
   quotationQuantity?: number | null;

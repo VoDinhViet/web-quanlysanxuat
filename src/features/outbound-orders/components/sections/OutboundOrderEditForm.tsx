@@ -39,6 +39,7 @@ function getOutboundOrderEditDefaultValues(
       orderItemId: item.orderItemId,
       productionJobId: item.productionJob?.id ?? null,
       quantity: item.quantity,
+      ngQuantity: item.ngQuantity,
       note: item.note ?? '',
     })),
   };

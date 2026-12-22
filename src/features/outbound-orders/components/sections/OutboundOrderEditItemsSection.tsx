@@ -98,6 +98,7 @@ export const OutboundOrderEditItemsSection = withForm({
         orderItemId: row.orderItemId,
         productionJobId: row.job?.id ?? null,
         quantity: remaining > 0 ? remaining : row.orderedQuantity,
+        ngQuantity: 0,
         note: '',
       });
       setDisplayByOrderItemId((prev) =>
@@ -122,7 +123,7 @@ export const OutboundOrderEditItemsSection = withForm({
     });
 
     const totalQuantity = formItems.reduce(
-      (sum, item) => sum + (item.quantity ?? 0),
+      (sum, item) => sum + (item.quantity ?? 0) + item.ngQuantity,
       0,
     );
 

@@ -147,12 +147,20 @@ export function buildCreateOutboundOrderConfirmColumns(
       },
     }),
     confirmColumnHelper.accessor('quantity', {
-      header: 'SL giao',
+      header: 'SL giao OK',
       meta: {
-        headerClassName: 'w-20 text-right',
+        headerClassName: 'w-24 text-right',
         cellClassName: 'text-right tabular-nums font-medium text-foreground',
       },
       cell: ({ getValue }) => decimalFormatter.format(getValue() ?? 0),
+    }),
+    confirmColumnHelper.accessor('ngQuantity', {
+      header: 'SL giao NG',
+      meta: {
+        headerClassName: 'w-24 text-right',
+        cellClassName: 'text-right tabular-nums font-medium text-foreground',
+      },
+      cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
     confirmColumnHelper.accessor('note', {
       header: 'Ghi chú',

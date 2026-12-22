@@ -116,14 +116,14 @@ export type QcFile = {
 
 /** Mirrors the backend's IqcRes (GET /api/iqc/:iqcId) — adds the confirm-time fields over
  *  `Iqc`, all null until `POST /iqc/:iqcId/confirm` runs. `result` is chosen by QC, not
- *  server-computed; `sortOkQty`/`sortNgQty` are only ever both set together, and only when
+ *  server-computed; `okQty`/`ngQty` are only ever both set together, and only when
  *  `disposition === "SORT"` (DB CHECK constraints). `supplierReturn` is set once `status`
  *  reaches `WAITING_RETURN` (auto-generated DRAFT phiếu trả NCC). */
 export type IqcDetail = Iqc & {
   resultNote: string | null;
   qcEvidence: QcFile[];
-  sortOkQty: number | null;
-  sortNgQty: number | null;
+  okQty: number | null;
+  ngQty: number | null;
   dispositionNote: string | null;
   dispositionEvidence: QcFile[];
   supplierReturn: {

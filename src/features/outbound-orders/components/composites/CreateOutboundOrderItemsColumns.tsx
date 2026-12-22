@@ -189,7 +189,7 @@ export function buildCreateOutboundOrderItemColumns({
       id: 'quantity',
       header: () => (
         <>
-          SL giao <span className="text-destructive">*</span>
+          SL giao OK <span className="text-destructive">*</span>
         </>
       ),
       meta: { headerClassName: 'w-32 text-right' },
@@ -199,17 +199,17 @@ export function buildCreateOutboundOrderItemColumns({
         const remaining = source
           ? Math.max(0, source.orderedQuantity - source.issuedQuantity)
           : undefined;
+        const deliveredQuantity = (item.quantity ?? 0) + item.ngQuantity;
         const exceedsRemaining =
-          remaining !== undefined && (item.quantity ?? 0) > remaining;
+          remaining !== undefined && deliveredQuantity > remaining;
         const exceedsAvailable =
-          source !== undefined &&
-          (item.quantity ?? 0) > source.availableQuantity;
+          source !== undefined && deliveredQuantity > source.availableQuantity;
 
         return (
           <div>
             <NumericCellInput
               value={item.quantity}
-              min={1}
+              min={0}
               disabled={disabled}
               onValueChange={(value) =>
                 itemsField.replaceValue(row.index, { ...item, quantity: value })
@@ -226,6 +226,28 @@ export function buildCreateOutboundOrderItemColumns({
               </p>
             ) : null}
           </div>
+        );
+      },
+    }),
+    createOutboundOrderItemColumnHelper.display({
+      id: 'ngQuantity',
+      header: 'SL giao NG',
+      meta: { headerClassName: 'w-28 text-right' },
+      cell: ({ row }) => {
+        const item = row.original;
+
+        return (
+          <NumericCellInput
+            value={item.ngQuantity}
+            min={0}
+            disabled={disabled}
+            onValueChange={(value) =>
+              itemsField.replaceValue(row.index, {
+                ...item,
+                ngQuantity: value ?? 0,
+              })
+            }
+          />
         );
       },
     }),

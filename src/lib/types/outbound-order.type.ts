@@ -163,7 +163,8 @@ export type OutboundOrderItem = {
   item: ItemRef;
   image: FileResource | null;
   unit: UnitRef;
-  quantity: number; // SL giao dòng này
+  quantity: number; // SL giao dòng này (ngăn OK)
+  ngQuantity: number; // taken from the NG compartment
   note: string | null;
   orderedQuantity: number;
   issuedQuantity: number;

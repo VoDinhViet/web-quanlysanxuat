@@ -5,13 +5,13 @@ import { fileFieldSchema } from '@/lib/file-field.schema';
 import { vnZone } from '@/lib/time';
 import { IqcResult } from '@/lib/types/iqc.type';
 import type { OqcDetail } from '@/lib/types/oqc.type';
-import { OqcDisposition } from '@/lib/types/oqc.type';
+import { OqcDisposition, splitDispositions } from '@/lib/types/oqc.type';
 import { roundDecimal } from '@/lib/utils';
 import { emptyToUndefined, optionalEnum } from '@/lib/zod-transforms';
 
 // Wire contract for POST /api/oqc/:oqcId/confirm — the single "Lưu" button of the whole detail
 // page. `totalQuantity` is FE-only (seeded from the lot's `quantity`, dropped by
-// confirm-oqc.api.ts) — carried so the SORT split check below can compare against it.
+// confirm-oqc.api.ts) — carried so the OK/NG split check below can compare against it.
 export const confirmOqcSchema = z
   .object({
     oqcId: z.uuid(),
@@ -37,8 +37,8 @@ export const confirmOqcSchema = z
       .transform(emptyToUndefined),
     qcEvidence: z.array(fileFieldSchema),
     disposition: optionalEnum(OqcDisposition),
-    sortOkQty: z.number().optional(),
-    sortNgQty: z.number().optional(),
+    okQty: z.number().optional(),
+    ngQty: z.number().optional(),
     dispositionNote: z
       .string()
       .trim()
@@ -48,44 +48,46 @@ export const confirmOqcSchema = z
     totalQuantity: z.number(),
   })
   .superRefine((value, ctx) => {
-    if (value.disposition !== OqcDisposition.SORT) return;
+    if (!value.disposition || !splitDispositions.includes(value.disposition)) {
+      return;
+    }
 
-    if (value.sortNgQty === undefined) {
+    if (value.ngQty === undefined) {
       ctx.addIssue({
         code: 'custom',
-        path: ['sortNgQty'],
+        path: ['ngQty'],
         message: 'Vui lòng nhập SL NG',
       });
       return;
     }
 
-    if (value.sortNgQty < 0) {
+    if (value.ngQty < 0) {
       ctx.addIssue({
         code: 'custom',
-        path: ['sortNgQty'],
+        path: ['ngQty'],
         message: 'SL NG không được âm',
       });
       return;
     }
 
-    if (value.sortNgQty > value.totalQuantity) {
+    if (value.ngQty > value.totalQuantity) {
       ctx.addIssue({
         code: 'custom',
-        path: ['sortNgQty'],
+        path: ['ngQty'],
         message: 'SL NG không được vượt quá SL lô',
       });
       return;
     }
 
-    // sortOkQty is derived (= totalQuantity − sortNgQty) by OqcDispositionCard on every NG change.
+    // okQty is derived (= totalQuantity − ngQty) by OqcDispositionCard on every NG change.
     if (
-      value.sortOkQty === undefined ||
-      roundDecimal(value.sortOkQty + value.sortNgQty) !==
+      value.okQty === undefined ||
+      roundDecimal(value.okQty + value.ngQty) !==
         roundDecimal(value.totalQuantity)
     ) {
       ctx.addIssue({
         code: 'custom',
-        path: ['sortOkQty'],
+        path: ['okQty'],
         message: 'SL OK chưa được tính đúng — vui lòng nhập lại SL NG',
       });
     }
@@ -105,8 +107,8 @@ export type ConfirmOqcFormValue = {
   resultNote: string;
   qcEvidence: FileFieldValue[];
   disposition: OqcDisposition | '';
-  sortOkQty?: number;
-  sortNgQty?: number;
+  okQty?: number;
+  ngQty?: number;
   dispositionNote: string;
   dispositionEvidence: FileFieldValue[];
   totalQuantity: number;
@@ -143,8 +145,8 @@ export function getOqcDefaultValues(oqc: OqcDetail): ConfirmOqcFormValue {
       .filter((qcFile) => qcFile.kind === 'QC_EVIDENCE')
       .map((qcFile) => qcFile.file),
     disposition: oqc.disposition ?? '',
-    sortOkQty: oqc.sortOkQty ?? undefined,
-    sortNgQty: oqc.sortNgQty ?? undefined,
+    okQty: oqc.okQty ?? undefined,
+    ngQty: oqc.ngQty ?? undefined,
     dispositionNote: oqc.dispositionNote ?? '',
     dispositionEvidence: oqc.files
       .filter((qcFile) => qcFile.kind === 'DISPOSITION_EVIDENCE')

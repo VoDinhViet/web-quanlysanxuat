@@ -44,6 +44,7 @@ function buildPickedOutboundOrderItem(
     orderItemId: row.orderItemId,
     productionJobId: row.job?.id ?? null,
     quantity: remainingQuantity > 0 ? remainingQuantity : row.orderedQuantity,
+    ngQuantity: 0,
     note: '',
   };
 }

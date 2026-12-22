@@ -70,10 +70,17 @@ export const oqcResultDescriptions: Record<IqcResult, string> = {
   [IqcResult.FAIL]: 'Lô thành phẩm không đạt — chọn hướng xử lý bên dưới.',
 };
 
+// Dispositions that must split the lot into OK / NG quantities (mirrors the backend's
+// `SPLIT_DISPOSITIONS`).
+export const splitDispositions: readonly OqcDisposition[] = [
+  OqcDisposition.SORT,
+  OqcDisposition.ACCEPT,
+];
+
 // For OqcDispositionCard's radio cards.
 export const oqcDispositionDescriptions: Record<OqcDisposition, string> = {
   [OqcDisposition.ACCEPT]:
-    'Chấp nhận dùng tiếp dù có lỗi, có ghi nhận ngoại lệ.',
+    'Chấp nhận có ngoại lệ: phần OK nhập tồn OK, phần NG nhập tồn NG (vẫn xuất được).',
   [OqcDisposition.REWORK]:
     'Trả xưởng sửa lại, QC kiểm lại trên cùng phiếu này tới khi PASS.',
   [OqcDisposition.SCRAP]:
@@ -136,9 +143,9 @@ export type OqcDetail = Omit<Oqc, 'ncrAction'> & {
   createdAt: string;
   resultNote: string | null;
   dispositionNote: string | null;
-  /** Chỉ có khi `disposition = SORT`. */
-  sortOkQty: number | null;
-  sortNgQty: number | null;
+  /** Only set when `disposition` is one of `splitDispositions`. */
+  okQty: number | null;
+  ngQty: number | null;
   files: QcFile[];
   confirmerBy: UserRef | null;
   confirmedAt: string | null;

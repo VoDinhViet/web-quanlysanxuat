@@ -7,6 +7,7 @@ import {
 import { AlertTriangle, PackageSearch } from 'lucide-react';
 import { useMemo } from 'react';
 import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { StockQualityBadge } from '@/components/shared/primitives/StockQualityBadge';
 import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import {
   Table,
@@ -61,9 +62,11 @@ function calculateLineAmount(item: InventoryReceiptItemDetail) {
 function buildInventoryReceiptDetailItemColumns({
   itemNoun,
   hasQuotation,
+  isFinishedGoods,
 }: {
   itemNoun: string;
   hasQuotation: boolean;
+  isFinishedGoods: boolean;
 }) {
   return col.columns([
     col.display({
@@ -123,6 +126,16 @@ function buildInventoryReceiptDetailItemColumns({
         );
       },
     }),
+
+    ...(isFinishedGoods
+      ? [
+          col.accessor('qualityStatus', {
+            header: 'Ngăn',
+            meta: { headerClassName: 'min-w-16' },
+            cell: ({ getValue }) => <StockQualityBadge status={getValue()} />,
+          }),
+        ]
+      : []),
 
     col.display({
       id: 'purchaseOrderQuantity',
@@ -334,10 +347,9 @@ type InventoryReceiptDetailItemsSectionProps = {
 export function InventoryReceiptDetailItemsSection({
   inventoryReceipt,
 }: InventoryReceiptDetailItemsSectionProps) {
-  const itemNoun =
-    inventoryReceipt.stockKind === ReceiptStockKind.FINISHED_GOODS
-      ? 'thành phẩm'
-      : 'vật tư';
+  const isFinishedGoods =
+    inventoryReceipt.stockKind === ReceiptStockKind.FINISHED_GOODS;
+  const itemNoun = isFinishedGoods ? 'thành phẩm' : 'vật tư';
 
   const hasQuotation = useMemo(
     () =>
@@ -352,8 +364,9 @@ export function InventoryReceiptDetailItemsSection({
       buildInventoryReceiptDetailItemColumns({
         itemNoun,
         hasQuotation,
+        isFinishedGoods,
       }),
-    [itemNoun, hasQuotation],
+    [itemNoun, hasQuotation, isFinishedGoods],
   );
 
   const table = useTable({

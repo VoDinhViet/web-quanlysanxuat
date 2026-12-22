@@ -223,7 +223,7 @@ export function buildOutboundOrderEditItemColumns({
       id: 'quantity',
       header: () => (
         <>
-          SL giao <span className="text-destructive">*</span>
+          SL giao OK <span className="text-destructive">*</span>
         </>
       ),
       meta: { headerClassName: 'w-28 text-right' },
@@ -233,14 +233,15 @@ export function buildOutboundOrderEditItemColumns({
         const remaining = display
           ? Math.max(0, display.orderedQuantity - display.issuedQuantity)
           : undefined;
+        const deliveredQuantity = (item.quantity ?? 0) + item.ngQuantity;
         const exceedsRemaining =
-          remaining !== undefined && (item.quantity ?? 0) > remaining;
+          remaining !== undefined && deliveredQuantity > remaining;
 
         return (
           <div>
             <NumericCellInput
               value={item.quantity}
-              min={1}
+              min={0}
               disabled={disabled}
               onValueChange={(value) =>
                 itemsField.replaceValue(row.index, { ...item, quantity: value })
@@ -252,6 +253,28 @@ export function buildOutboundOrderEditItemColumns({
               </p>
             )}
           </div>
+        );
+      },
+    }),
+    editItemColumnHelper.display({
+      id: 'ngQuantity',
+      header: 'SL giao NG',
+      meta: { headerClassName: 'w-28 text-right' },
+      cell: ({ row }) => {
+        const item = row.original;
+
+        return (
+          <NumericCellInput
+            value={item.ngQuantity}
+            min={0}
+            disabled={disabled}
+            onValueChange={(value) =>
+              itemsField.replaceValue(row.index, {
+                ...item,
+                ngQuantity: value ?? 0,
+              })
+            }
+          />
         );
       },
     }),

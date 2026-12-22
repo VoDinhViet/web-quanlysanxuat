@@ -10,16 +10,23 @@ import { FulfillmentType } from '@/lib/types/outbound-order.type';
 // GET /outbound-orders/unfulfilled-order-items — dòng nào đã chọn cũng chắc chắn có trong cache
 // vì phải hiện ra ở bước ① mới chọn được), không lưu trong item value. SL giao vượt SL đặt cũng
 // không còn chặn ở form nữa — BE tự kiểm khi tạo phiếu (E193).
-export const createOutboundOrderItemSchema = z.object({
-  orderItemId: z.string().trim().min(1),
-  productionJobId: z.string().nullable(),
-  quantity: z
-    .number('SL giao phải lớn hơn 0')
-    .positive('SL giao phải lớn hơn 0')
-    .optional()
-    .pipe(z.number('SL giao phải lớn hơn 0')),
-  note: z.string().trim().max(500, 'Ghi chú tối đa 500 ký tự'),
-});
+export const createOutboundOrderItemSchema = z
+  .object({
+    orderItemId: z.string().trim().min(1),
+    productionJobId: z.string().nullable(),
+    // Delivered quantity per stock compartment: OK and NG both ship, only their sum must be > 0.
+    quantity: z
+      .number('SL giao OK không được âm')
+      .nonnegative('SL giao OK không được âm')
+      .optional()
+      .pipe(z.number('SL giao OK không được âm')),
+    ngQuantity: z.number().nonnegative('SL giao NG không được âm'),
+    note: z.string().trim().max(500, 'Ghi chú tối đa 500 ký tự'),
+  })
+  .refine((item) => item.quantity + item.ngQuantity > 0, {
+    message: 'SL giao OK + NG phải lớn hơn 0',
+    path: ['quantity'],
+  });
 
 export type CreateOutboundOrderItemValue = z.input<
   typeof createOutboundOrderItemSchema

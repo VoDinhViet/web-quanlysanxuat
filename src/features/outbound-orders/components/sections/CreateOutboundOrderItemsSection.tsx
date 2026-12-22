@@ -56,7 +56,7 @@ export const CreateOutboundOrderItemsSection = withForm({
     });
 
     const totalQuantity = items.reduce(
-      (sum, item) => sum + (item.quantity ?? 0),
+      (sum, item) => sum + (item.quantity ?? 0) + item.ngQuantity,
       0,
     );
 
