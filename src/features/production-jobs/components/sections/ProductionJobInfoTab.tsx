@@ -1,4 +1,3 @@
-import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { format, parseISO } from 'date-fns';
 import type { ReactNode } from 'react';
@@ -6,7 +5,6 @@ import type { ReactNode } from 'react';
 import { ProductDocumentList } from '@/components/shared/composites/ProductDocumentList';
 import { ProductionJobLogSection } from '@/features/production-jobs/components/sections/ProductionJobLogSection';
 import { ProductionJobNotesSection } from '@/features/production-jobs/components/sections/ProductionJobNotesSection';
-import { productionOrderQueryOptions } from '@/features/production-orders/api';
 import { vnZone } from '@/lib/time';
 import type { ProductionJobDetail } from '@/lib/types/production-job.type';
 import { cn } from '@/lib/utils';
@@ -17,37 +15,17 @@ type ProductionJobInfoTabProps = {
 
 // "Thông tin chung" tab — main column of flat sections split by rules (no card-in-card: the page
 // already sits in one `Surface`, see ProductionJobDetailPage.tsx), notes aside on the right.
-// Header (ProductionJobDetailHeader.tsx) already shows Sản phẩm/Khách hàng/PO/SL/Ngày giao, so
-// this tab only adds what the header doesn't: linked documents, partner contact, change history.
+// Header (ProductionJobDetailHeader.tsx) already shows the product, partner, quantity, dates and
+// source documents, so this tab only adds what it doesn't: order notes, contact, change history.
 export function ProductionJobInfoTab({
   productionJob,
 }: ProductionJobInfoTabProps) {
-  // Mã LSX không có trên GET /production-jobs/:jobId (chỉ có productionOrderId dạng UUID) — đọc
-  // riêng qua production-orders, client-side, không chặn paint của tab.
-  const productionOrderQuery = useQuery(
-    productionOrderQueryOptions(productionJob.productionOrderId),
-  );
   const { partner, order } = productionJob;
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className="min-w-0 divide-y divide-border">
-        <InfoSection title="Chứng từ liên quan">
-          <InfoField
-            label="Lệnh sản xuất"
-            mono
-            value={
-              <Link
-                to="/manage/production-orders/$productionOrderId"
-                params={{ productionOrderId: productionJob.productionOrderId }}
-                className="text-primary hover:underline"
-              >
-                {productionOrderQuery.isPending
-                  ? '…'
-                  : (productionOrderQuery.data?.code ?? '—')}
-              </Link>
-            }
-          />
+        <InfoSection title="Đơn hàng">
           {productionJob.ncrId && productionJob.ncrCode && (
             <InfoField
               label="NCR nguồn"
@@ -63,19 +41,6 @@ export function ProductionJobInfoTab({
               }
             />
           )}
-          <InfoField
-            label="Đơn hàng"
-            mono
-            value={
-              <Link
-                to="/manage/orders/$orderId"
-                params={{ orderId: order.id }}
-                className="text-primary hover:underline"
-              >
-                {order.code}
-              </Link>
-            }
-          />
           <InfoField
             label="Ngày đặt hàng"
             value={format(

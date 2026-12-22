@@ -1,111 +1,218 @@
+import { Gallery } from '@solar-icons/react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { format, parseISO } from 'date-fns';
+import { differenceInCalendarDays, format, parseISO } from 'date-fns';
 import type { ReactNode } from 'react';
 
+import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { productionJobOperationsQueryOptions } from '@/features/production-jobs/api/options/production-job-operations.options';
+import { productionOrderQueryOptions } from '@/features/production-orders/api';
 import { itemQueryOptions } from '@/features/products/api';
 import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import { formatNcrJobMarker } from '@/lib/types/ncr.type';
-import type { ProductionJobDetail } from '@/lib/types/production-job.type';
+import type {
+  ProductionJobBomItem,
+  ProductionJobDetail,
+} from '@/lib/types/production-job.type';
+import { ProductionJobStatus } from '@/lib/types/production-job.type';
 import { cn } from '@/lib/utils';
+
+const producingStatuses = [
+  ProductionJobStatus.PENDING,
+  ProductionJobStatus.IN_PROGRESS,
+  ProductionJobStatus.SUSPENDED,
+];
 
 type ProductionJobHeaderFactsProps = {
   job: ProductionJobDetail;
 };
 
-function formatDate(value: string | null) {
-  return value === null
-    ? '—'
-    : format(parseISO(value, { in: vnZone }), 'dd/MM/yyyy');
-}
-
-// Two aligned rows of four columns: the long fields (product, partner) take two columns each.
+// Product identity beside the three numbers a planner scans, then the source documents.
 export function ProductionJobHeaderFacts({
   job,
 }: ProductionJobHeaderFactsProps) {
   const { data: item } = useQuery(itemQueryOptions(job.itemId));
+  const { data: productionOrder, isPending: isProductionOrderPending } =
+    useQuery(productionOrderQueryOptions(job.productionOrderId));
+  const { data: bomItems } = useQuery(
+    productionJobOperationsQueryOptions(job.id),
+  );
+
   const unit = job.unit?.name ?? item?.unit.name;
+  const jobDueDate = resolveJobDueDate(bomItems ?? []);
+  const isProducing = producingStatuses.includes(job.status);
+  const isDelivered = job.status === ProductionJobStatus.COMPLETED;
 
   return (
-    <dl className="grid grid-cols-2 gap-x-6 gap-y-4 lg:grid-cols-4">
-      <InfoField
-        className="col-span-2"
-        label="Sản phẩm"
-        value={
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 xl:flex-row xl:items-center">
+        <div className="flex min-w-0 flex-1 items-center gap-4">
+          <div className="flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40">
+            {item?.image ? (
+              <ZoomableImage
+                image={item.image}
+                alt="Ảnh sản phẩm"
+                fit="contain"
+              />
+            ) : (
+              <Gallery className="size-7 text-muted-foreground/50" />
+            )}
+          </div>
+          <div className="min-w-0 space-y-1">
+            <Link
+              to="/manage/products/$productId"
+              params={{ productId: job.itemId }}
+              search={{ tab: 'info' }}
+              className="block truncate font-semibold text-foreground text-lg hover:text-primary hover:underline"
+            >
+              {job.item.name}
+            </Link>
+            <p className="font-mono text-muted-foreground text-sm">
+              {job.item.code} · Rev {job.item.revision}
+            </p>
+            <p className="truncate text-sm">{job.partner?.name ?? '—'}</p>
+            {job.ncrAction && (
+              <p className="font-medium text-destructive text-xs">
+                {formatNcrJobMarker(job.ncrAction)}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <dl className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <StatBlock label="SL sản xuất">
+            {decimalFormatter.format(job.quantity)} {unit}
+          </StatBlock>
+          <DateStatBlock
+            label="Ngày giao hàng"
+            date={job.order.dueDate}
+            showCountdown={!isDelivered}
+          />
+          <DateStatBlock
+            label="Hạn hoàn thành"
+            date={jobDueDate}
+            showCountdown={isProducing}
+          />
+        </dl>
+      </div>
+
+      <dl className="flex flex-wrap gap-y-2 divide-x divide-border/60">
+        <DocumentField label="PO khách hàng">
+          {job.order.buyerPoNo ?? '—'}
+        </DocumentField>
+        <DocumentField label="Lệnh sản xuất">
           <Link
-            to="/manage/products/$productId"
-            params={{ productId: job.itemId }}
-            search={{ tab: 'info' }}
+            to="/manage/production-orders/$productionOrderId"
+            params={{ productionOrderId: job.productionOrderId }}
             className="text-primary hover:underline"
           >
-            {job.item.code} · Rev {job.item.revision} — {job.item.name}
+            {isProductionOrderPending ? '…' : (productionOrder?.code ?? '—')}
           </Link>
-        }
-      />
-      <InfoField
-        label="SL sản xuất"
-        value={
-          unit
-            ? `${decimalFormatter.format(job.quantity)} ${unit}`
-            : decimalFormatter.format(job.quantity)
-        }
-      />
-      <InfoField
-        label="PO khách hàng"
-        mono
-        value={
-          <span className="flex flex-col">
-            {job.order.buyerPoNo ? (
-              <Link
-                to="/manage/orders/$orderId"
-                params={{ orderId: job.order.id }}
-                className="text-primary hover:underline"
-              >
-                {job.order.buyerPoNo}
-              </Link>
-            ) : (
-              '—'
-            )}
-            {job.ncrAction && (
-              <span className="font-sans text-xs font-medium text-destructive">
-                {formatNcrJobMarker(job.ncrAction)}
-              </span>
-            )}
-          </span>
-        }
-      />
-      <InfoField
-        className="col-span-2"
-        label="Khách hàng"
-        value={job.partner?.name ?? '—'}
-      />
-      <InfoField label="Ngày tạo" value={formatDate(job.createdAt)} />
-      <InfoField label="Ngày giao hàng" value={formatDate(job.order.dueDate)} />
-    </dl>
+        </DocumentField>
+        <DocumentField label="Đơn hàng">
+          <Link
+            to="/manage/orders/$orderId"
+            params={{ orderId: job.order.id }}
+            className="text-primary hover:underline"
+          >
+            {job.order.code}
+          </Link>
+        </DocumentField>
+        <DocumentField label="Ngày tạo">
+          {formatDate(job.createdAt)}
+        </DocumentField>
+      </dl>
+    </div>
   );
 }
 
-type InfoFieldProps = {
+function formatDate(value: string) {
+  return format(parseISO(value, { in: vnZone }), 'dd/MM/yyyy');
+}
+
+// The Job has no due date of its own: it is the latest one set on its operations.
+function resolveJobDueDate(bomItems: ProductionJobBomItem[]): string | null {
+  const dueDates = bomItems
+    .flatMap((bomItem) => bomItem.operations)
+    .flatMap((operation) => operation.dueDate ?? []);
+
+  return dueDates.sort().at(-1) ?? null;
+}
+
+type LabelledValueProps = {
   label: string;
-  value: ReactNode;
-  mono?: boolean;
-  className?: string;
+  children: ReactNode;
 };
 
-function InfoField({ label, value, mono, className }: InfoFieldProps) {
+function StatBlock({ label, children }: LabelledValueProps) {
   return (
-    <div className={cn('flex min-w-0 flex-col gap-0.5', className)}>
-      <dt className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-        {label}
-      </dt>
-      <dd
-        className={cn(
-          'truncate text-sm font-medium text-foreground',
-          mono && 'font-mono',
-        )}
-      >
-        {value}
+    <div className="min-w-40 rounded-lg bg-muted/40 px-4 py-3">
+      <dt className="text-muted-foreground text-xs">{label}</dt>
+      <dd className="mt-1 font-semibold text-foreground text-xl tabular-nums">
+        {children}
+      </dd>
+    </div>
+  );
+}
+
+type DateStatBlockProps = {
+  label: string;
+  date: string | null;
+  showCountdown: boolean;
+};
+
+function DateStatBlock({ label, date, showCountdown }: DateStatBlockProps) {
+  if (date === null) {
+    return (
+      <StatBlock label={label}>
+        <span className="text-muted-foreground">—</span>
+      </StatBlock>
+    );
+  }
+
+  const daysLeft = differenceInCalendarDays(
+    parseISO(date, { in: vnZone }),
+    new Date(),
+    { in: vnZone },
+  );
+
+  return (
+    <StatBlock label={label}>
+      <span className={cn(showCountdown && daysLeft < 0 && 'text-destructive')}>
+        {formatDate(date)}
+      </span>
+      {showCountdown && <CountdownNote daysLeft={daysLeft} />}
+    </StatBlock>
+  );
+}
+
+function CountdownNote({ daysLeft }: { daysLeft: number }) {
+  if (daysLeft < 0) {
+    return (
+      <p className="font-medium text-destructive text-xs">
+        Trễ {Math.abs(daysLeft)} ngày
+      </p>
+    );
+  }
+
+  if (daysLeft === 0) {
+    return <p className="font-medium text-warning-ink text-xs">Hôm nay</p>;
+  }
+
+  return (
+    <p className="font-normal text-muted-foreground text-xs">
+      Còn {daysLeft} ngày
+    </p>
+  );
+}
+
+function DocumentField({ label, children }: LabelledValueProps) {
+  return (
+    <div className="px-5 first:pl-0">
+      <dt className="text-muted-foreground text-xs">{label}</dt>
+      <dd className="font-medium font-mono text-foreground text-sm">
+        {children}
       </dd>
     </div>
   );
