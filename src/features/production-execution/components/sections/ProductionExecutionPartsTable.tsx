@@ -9,6 +9,7 @@ import {
   JobOperationManualCloseNote,
   JobOperationRejectedOverBadge,
 } from '@/components/shared/composites/JobOperationManualCloseControls';
+import { JobOperationPlannedQuantity } from '@/components/shared/composites/JobOperationPlannedQuantity';
 import {
   JobOperationReportDialog,
   resolveJobOperationReportDisabledReason,
@@ -82,7 +83,7 @@ export function ProductionExecutionPartsTable({
               Tên sản phẩm
             </TableHead>
             <TableHead className="w-24 text-center font-semibold text-foreground">
-              SL KH
+              Nhận / KH
             </TableHead>
             <TableHead className="w-32 text-center font-semibold text-foreground">
               SL hoàn thành
@@ -213,12 +214,7 @@ function PartTableRow({
           )}
         </TableCell>
         <TableCell className="text-center tabular-nums">
-          {decimalFormatter.format(operation.plannedQuantity)}
-          {operation.inputQuantity !== null && (
-            <p className="text-xs text-muted-foreground">
-              Đầu vào {decimalFormatter.format(operation.inputQuantity)}
-            </p>
-          )}
+          <JobOperationPlannedQuantity operation={operation} />
         </TableCell>
         <TableCell className="text-center tabular-nums">
           <span className="font-medium text-foreground">

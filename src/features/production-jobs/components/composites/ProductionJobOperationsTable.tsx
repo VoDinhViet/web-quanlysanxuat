@@ -14,6 +14,7 @@ import {
   JobOperationManualCloseNote,
   JobOperationRejectedOverBadge,
 } from '@/components/shared/composites/JobOperationManualCloseControls';
+import { JobOperationPlannedQuantity } from '@/components/shared/composites/JobOperationPlannedQuantity';
 import {
   JobOperationReportDialog,
   resolveJobOperationReportDisabledReason,
@@ -406,12 +407,7 @@ function OperationRow({
           <OperationTypeBadge type={operation.type} />
         </TableCell>
         <TableCell className="text-center text-foreground tabular-nums">
-          {decimalFormatter.format(operation.plannedQuantity)}
-          {operation.inputQuantity !== null && (
-            <p className="text-xs text-muted-foreground">
-              Đầu vào {decimalFormatter.format(operation.inputQuantity)}
-            </p>
-          )}
+          <JobOperationPlannedQuantity operation={operation} />
         </TableCell>
         <TableCell>
           <OperationCompletedQuantityCell operation={operation} />
@@ -587,7 +583,7 @@ export function ProductionJobOperationsTable({
                 id="plannedQuantity"
                 className="w-24 text-center font-semibold text-foreground"
               >
-                SL KẾ HOẠCH
+                NHẬN / KH
               </TableHead>
               <TableHead
                 id="completedQuantity"
