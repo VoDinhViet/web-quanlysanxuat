@@ -11,7 +11,7 @@ function resolveUpdateNcrErrorMessage(error: unknown): string {
     case 'ncr.error.invalid_status':
       return 'NCR không còn ở trạng thái phù hợp. Vui lòng tải lại trang.';
     case 'ncr.error.quantity_exceeds_ng':
-      return 'SL sửa chữa + làm mới + chấp nhận đặc biệt không được vượt SL hàng lỗi.';
+      return 'Tổng SL xử lý không được vượt SL hàng lỗi.';
     case 'department.error.not_found':
       return 'Bộ phận đã chọn không tồn tại.';
     case 'auth.error.forbidden':

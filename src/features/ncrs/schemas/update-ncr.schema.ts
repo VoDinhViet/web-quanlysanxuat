@@ -34,8 +34,7 @@ export const updateNcrSchema = z
       ctx.addIssue({
         code: 'custom',
         path: ['ngQty'],
-        message:
-          'SL sửa chữa + làm mới + chấp nhận đặc biệt không được vượt SL hàng lỗi',
+        message: 'Tổng SL xử lý không được vượt SL hàng lỗi',
       });
     }
   });

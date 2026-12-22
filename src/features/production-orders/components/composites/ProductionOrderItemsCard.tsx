@@ -158,7 +158,7 @@ export const ProductionOrderItemsCard = withForm({
               <TableEmpty
                 icon={PackageSearch}
                 title={`LSX phụ từ NCR ${production.ncrCode ?? ''} không có dòng đơn hàng`}
-                description="LSX này sản xuất theo Job đã tạo khi duyệt (sửa chữa / làm mới). Theo dõi tiến độ, báo cáo và yêu cầu OQC tại Quản lý sản xuất với cùng mã LSX."
+                description="LSX này sản xuất theo Job đã tạo khi duyệt NCR. Theo dõi tiến độ, báo cáo và yêu cầu OQC tại Quản lý sản xuất với cùng mã LSX."
               />
             ) : (
               <TableEmpty
