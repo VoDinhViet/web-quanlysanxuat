@@ -8,7 +8,7 @@ export function CreateOutboundOrderPage() {
         title="Tạo phiếu giao hàng (DO)"
         breadcrumbs={[
           { label: 'Bảng điều khiển', href: '/manage' },
-          { label: 'Quản lý bán hàng', href: '/manage/outbound-orders' },
+          { label: 'Quản lý bán hàng' },
           { label: 'Giao hàng (DO)', href: '/manage/outbound-orders' },
           { label: 'Tạo phiếu' },
         ]}
