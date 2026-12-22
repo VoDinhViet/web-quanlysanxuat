@@ -1,7 +1,7 @@
 import type { AnyFieldApi } from '@tanstack/react-form';
 import { Link } from '@tanstack/react-router';
 import { createColumnHelper } from '@tanstack/react-table';
-import { Trash2 } from 'lucide-react';
+import { Trash2, TriangleAlert } from 'lucide-react';
 import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
 import { TableTextCellInput } from '@/components/shared/primitives/TableTextCellInput';
 import { Button } from '@/components/ui/button';
@@ -11,12 +11,18 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { UnfulfilledItemImageCell } from '@/features/outbound-orders/components/primitives/UnfulfilledOrderItemCells';
+import {
+  fulfillmentWarningInputClassNames,
+  fulfillmentWarningTextClassNames,
+  getFulfillmentWarning,
+} from '@/features/outbound-orders/constants/fulfillment-warning';
 import type { UpdateOutboundOrderItemValue } from '@/features/outbound-orders/schemas/update-outbound-order.schema';
 import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { FileResource } from '@/lib/types/file.type';
 import type { ItemRef } from '@/lib/types/item.type';
 import type { UnitRef } from '@/lib/types/unit.type';
+import { cn } from '@/lib/utils';
 
 // Dữ liệu hiển thị (order/job/item/unit + 4 cột tồn kho) cho một dòng đang sửa — không có trong
 // form state (schema chỉ giữ 5 field wire, xem update-outbound-order.schema.ts). Nguồn: dòng có
@@ -54,6 +60,16 @@ export function buildOutboundOrderEditItemColumns({
   disabled,
   displayByOrderItemId,
 }: BuildOutboundOrderEditItemColumnsArgs) {
+  function getRowWarning(item: UpdateOutboundOrderItemValue) {
+    const display = displayByOrderItemId.get(item.orderItemId);
+    if (!display) return undefined;
+    return getFulfillmentWarning({
+      fulfilledQuantity: (item.quantity ?? 0) + item.ngQuantity,
+      orderedQuantity: display.orderedQuantity,
+      issuedQuantity: display.issuedQuantity,
+    });
+  }
+
   return editItemColumnHelper.columns([
     editItemColumnHelper.display({
       id: 'index',
@@ -117,6 +133,7 @@ export function buildOutboundOrderEditItemColumns({
       cell: ({ row }) => {
         const display = displayByOrderItemId.get(row.original.orderItemId);
         if (!display) return '—';
+        const warning = getRowWarning(row.original);
         return (
           <div className="flex flex-col gap-0.5">
             <span className="text-xs leading-tight font-medium text-foreground">
@@ -127,7 +144,71 @@ export function buildOutboundOrderEditItemColumns({
               <span>·</span>
               <span>ĐVT: {display.unit.name}</span>
             </div>
+            {warning && (
+              <p
+                className={cn(
+                  'mt-0.5 flex items-center gap-1 text-xs',
+                  fulfillmentWarningTextClassNames[warning.tone],
+                )}
+              >
+                <TriangleAlert className="size-3 shrink-0" aria-hidden />
+                {warning.message}
+              </p>
+            )}
           </div>
+        );
+      },
+    }),
+    editItemColumnHelper.display({
+      id: 'quantity',
+      header: () => (
+        <>
+          SL giao OK <span className="text-destructive">*</span>
+        </>
+      ),
+      meta: { headerClassName: 'w-28 text-right' },
+      cell: ({ row }) => {
+        const item = row.original;
+        const warning = getRowWarning(item);
+
+        return (
+          <NumericCellInput
+            value={item.quantity}
+            min={0}
+            disabled={disabled}
+            className={
+              warning && fulfillmentWarningInputClassNames[warning.tone]
+            }
+            onValueChange={(value) =>
+              itemsField.replaceValue(row.index, { ...item, quantity: value })
+            }
+          />
+        );
+      },
+    }),
+    editItemColumnHelper.display({
+      id: 'ngQuantity',
+      header: 'SL giao NG',
+      meta: { headerClassName: 'w-28 text-right' },
+      cell: ({ row }) => {
+        const item = row.original;
+        const warning = getRowWarning(item);
+
+        return (
+          <NumericCellInput
+            value={item.ngQuantity}
+            min={0}
+            disabled={disabled}
+            className={
+              warning && fulfillmentWarningInputClassNames[warning.tone]
+            }
+            onValueChange={(value) =>
+              itemsField.replaceValue(row.index, {
+                ...item,
+                ngQuantity: value ?? 0,
+              })
+            }
+          />
         );
       },
     }),
@@ -216,65 +297,6 @@ export function buildOutboundOrderEditItemColumns({
           <span className="font-medium text-emerald-600 tabular-nums dark:text-emerald-400">
             {display ? decimalFormatter.format(display.availableQuantity) : '—'}
           </span>
-        );
-      },
-    }),
-    editItemColumnHelper.display({
-      id: 'quantity',
-      header: () => (
-        <>
-          SL giao OK <span className="text-destructive">*</span>
-        </>
-      ),
-      meta: { headerClassName: 'w-28 text-right' },
-      cell: ({ row }) => {
-        const item = row.original;
-        const display = displayByOrderItemId.get(item.orderItemId);
-        const remaining = display
-          ? Math.max(0, display.orderedQuantity - display.issuedQuantity)
-          : undefined;
-        const deliveredQuantity = (item.quantity ?? 0) + item.ngQuantity;
-        const exceedsRemaining =
-          remaining !== undefined && deliveredQuantity > remaining;
-
-        return (
-          <div>
-            <NumericCellInput
-              value={item.quantity}
-              min={0}
-              disabled={disabled}
-              onValueChange={(value) =>
-                itemsField.replaceValue(row.index, { ...item, quantity: value })
-              }
-            />
-            {exceedsRemaining && (
-              <p className="mt-1 text-right text-xs text-destructive">
-                Vượt SL còn lại ({decimalFormatter.format(remaining)})
-              </p>
-            )}
-          </div>
-        );
-      },
-    }),
-    editItemColumnHelper.display({
-      id: 'ngQuantity',
-      header: 'SL giao NG',
-      meta: { headerClassName: 'w-28 text-right' },
-      cell: ({ row }) => {
-        const item = row.original;
-
-        return (
-          <NumericCellInput
-            value={item.ngQuantity}
-            min={0}
-            disabled={disabled}
-            onValueChange={(value) =>
-              itemsField.replaceValue(row.index, {
-                ...item,
-                ngQuantity: value ?? 0,
-              })
-            }
-          />
         );
       },
     }),

@@ -148,7 +148,7 @@ export const CreateOutboundOrderConfirmSection = withForm({
           <div className="overflow-x-auto">
             <Table
               aria-label="Danh sách dòng giao hàng"
-              className="min-w-[820px] table-fixed"
+              className="min-w-[820px] table-fixed [&_td]:px-2 [&_th]:px-2"
             >
               <TableHeader className="[&>tr]:h-12">
                 <TableRow>
@@ -193,10 +193,13 @@ export const CreateOutboundOrderConfirmSection = withForm({
               </TableBody>
               <TableFooter>
                 <TableRow className="h-12">
-                  <TableCell colSpan={6} className="font-medium">
+                  <TableCell colSpan={7} className="font-medium">
                     Tổng
                   </TableCell>
-                  <TableCell className="text-right font-medium tabular-nums">
+                  <TableCell
+                    colSpan={2}
+                    className="text-right font-medium tabular-nums"
+                  >
                     {decimalFormatter.format(totalQuantity)}
                   </TableCell>
                   <TableCell />

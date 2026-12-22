@@ -89,7 +89,7 @@ export const CreateOutboundOrderItemsSection = withForm({
         <div className="mt-4 overflow-x-auto rounded-md border border-border/50 bg-card">
           <Table
             aria-label="Danh sách dòng giao hàng"
-            className="min-w-[900px]"
+            className="min-w-[900px] [&_td]:px-2 [&_th]:px-2"
           >
             <TableHeader className="[&>tr]:h-12 [&>tr]:hover:bg-muted/45">
               <TableRow>

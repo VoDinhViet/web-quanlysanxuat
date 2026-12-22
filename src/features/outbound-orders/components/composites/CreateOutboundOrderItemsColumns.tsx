@@ -1,7 +1,7 @@
 import type { AnyFieldApi } from '@tanstack/react-form';
 import { Link } from '@tanstack/react-router';
 import { createColumnHelper } from '@tanstack/react-table';
-import { Trash2 } from 'lucide-react';
+import { Trash2, TriangleAlert } from 'lucide-react';
 import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
 import { TableTextCellInput } from '@/components/shared/primitives/TableTextCellInput';
 import { Button } from '@/components/ui/button';
@@ -10,10 +10,16 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import {
+  fulfillmentWarningInputClassNames,
+  fulfillmentWarningTextClassNames,
+  getFulfillmentWarning,
+} from '@/features/outbound-orders/constants/fulfillment-warning';
 import type { CreateOutboundOrderItemValue } from '@/features/outbound-orders/schemas/create-outbound-order.schema';
 import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { UnfulfilledOrderItem } from '@/lib/types/outbound-order.type';
+import { cn } from '@/lib/utils';
 
 const createOutboundOrderItemColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -39,6 +45,17 @@ export function buildCreateOutboundOrderItemColumns({
   disabled,
   lookupUnfulfilledOrderItem,
 }: BuildCreateOutboundOrderItemColumnsArgs) {
+  function getRowWarning(item: CreateOutboundOrderItemValue) {
+    const source = lookupUnfulfilledOrderItem(item.orderItemId);
+    if (!source) return undefined;
+    return getFulfillmentWarning({
+      fulfilledQuantity: (item.quantity ?? 0) + item.ngQuantity,
+      orderedQuantity: source.orderedQuantity,
+      issuedQuantity: source.issuedQuantity,
+      availableQuantity: source.availableQuantity,
+    });
+  }
+
   return createOutboundOrderItemColumnHelper.columns([
     createOutboundOrderItemColumnHelper.display({
       id: 'index',
@@ -49,32 +66,27 @@ export function buildCreateOutboundOrderItemColumns({
       ),
     }),
     createOutboundOrderItemColumnHelper.display({
-      id: 'orderCode',
-      header: 'PO',
+      id: 'poJob',
+      header: 'PO / Job',
       meta: { headerClassName: 'min-w-24' },
       cell: ({ row }) => {
         const source = lookupUnfulfilledOrderItem(row.original.orderItemId);
         if (!source) return '—';
         return (
-          <Link
-            to="/manage/orders/$orderId"
-            params={{ orderId: source.order.id }}
-            className="font-mono text-xs text-primary hover:underline"
-          >
-            {source.order.buyerPoNo ?? '—'}
-          </Link>
+          <div className="flex flex-col gap-0.5">
+            <Link
+              to="/manage/orders/$orderId"
+              params={{ orderId: source.order.id }}
+              className="font-mono text-xs font-medium text-primary hover:underline"
+            >
+              {source.order.buyerPoNo ?? '—'}
+            </Link>
+            <span className="font-mono text-xs text-muted-foreground">
+              {source.job?.code ?? '—'}
+            </span>
+          </div>
         );
       },
-    }),
-    createOutboundOrderItemColumnHelper.display({
-      id: 'jobCode',
-      header: 'Job',
-      meta: {
-        headerClassName: 'min-w-24',
-        cellClassName: 'font-mono text-xs text-muted-foreground',
-      },
-      cell: ({ row }) =>
-        lookupUnfulfilledOrderItem(row.original.orderItemId)?.job?.code ?? '—',
     }),
     createOutboundOrderItemColumnHelper.display({
       id: 'item',
@@ -82,15 +94,80 @@ export function buildCreateOutboundOrderItemColumns({
       meta: { headerClassName: 'min-w-40' },
       cell: ({ row }) => {
         const source = lookupUnfulfilledOrderItem(row.original.orderItemId);
+        const warning = getRowWarning(row.original);
         return (
           <div>
             <p className="text-xs font-medium text-foreground">
               {source?.item.name ?? '—'}
             </p>
             <p className="font-mono text-xs text-muted-foreground">
-              {source?.item.code}
+              {source?.item.code} · ĐVT: {source?.unit.name}
             </p>
+            {warning && (
+              <p
+                className={cn(
+                  'mt-0.5 flex items-center gap-1 text-xs',
+                  fulfillmentWarningTextClassNames[warning.tone],
+                )}
+              >
+                <TriangleAlert className="size-3 shrink-0" aria-hidden />
+                {warning.message}
+              </p>
+            )}
           </div>
+        );
+      },
+    }),
+    createOutboundOrderItemColumnHelper.display({
+      id: 'quantity',
+      header: () => (
+        <>
+          SL giao OK <span className="text-destructive">*</span>
+        </>
+      ),
+      meta: { headerClassName: 'w-32 text-right' },
+      cell: ({ row }) => {
+        const item = row.original;
+        const warning = getRowWarning(item);
+
+        return (
+          <NumericCellInput
+            value={item.quantity}
+            min={0}
+            disabled={disabled}
+            className={
+              warning && fulfillmentWarningInputClassNames[warning.tone]
+            }
+            onValueChange={(value) =>
+              itemsField.replaceValue(row.index, { ...item, quantity: value })
+            }
+          />
+        );
+      },
+    }),
+    createOutboundOrderItemColumnHelper.display({
+      id: 'ngQuantity',
+      header: 'SL giao NG',
+      meta: { headerClassName: 'w-28 text-right' },
+      cell: ({ row }) => {
+        const item = row.original;
+        const warning = getRowWarning(item);
+
+        return (
+          <NumericCellInput
+            value={item.ngQuantity}
+            min={0}
+            disabled={disabled}
+            className={
+              warning && fulfillmentWarningInputClassNames[warning.tone]
+            }
+            onValueChange={(value) =>
+              itemsField.replaceValue(row.index, {
+                ...item,
+                ngQuantity: value ?? 0,
+              })
+            }
+          />
         );
       },
     }),
@@ -104,16 +181,6 @@ export function buildCreateOutboundOrderItemColumns({
       cell: ({ row }) =>
         lookupUnfulfilledOrderItem(row.original.orderItemId)?.item.revision ??
         '—',
-    }),
-    createOutboundOrderItemColumnHelper.display({
-      id: 'unitName',
-      header: 'ĐVT',
-      meta: {
-        headerClassName: 'w-14',
-        cellClassName: 'text-muted-foreground',
-      },
-      cell: ({ row }) =>
-        lookupUnfulfilledOrderItem(row.original.orderItemId)?.unit.name ?? '—',
     }),
     createOutboundOrderItemColumnHelper.display({
       id: 'orderedQuantity',
@@ -183,72 +250,6 @@ export function buildCreateOutboundOrderItemColumns({
         return availableQuantity === undefined
           ? '—'
           : decimalFormatter.format(availableQuantity);
-      },
-    }),
-    createOutboundOrderItemColumnHelper.display({
-      id: 'quantity',
-      header: () => (
-        <>
-          SL giao OK <span className="text-destructive">*</span>
-        </>
-      ),
-      meta: { headerClassName: 'w-32 text-right' },
-      cell: ({ row }) => {
-        const item = row.original;
-        const source = lookupUnfulfilledOrderItem(item.orderItemId);
-        const remaining = source
-          ? Math.max(0, source.orderedQuantity - source.issuedQuantity)
-          : undefined;
-        const deliveredQuantity = (item.quantity ?? 0) + item.ngQuantity;
-        const exceedsRemaining =
-          remaining !== undefined && deliveredQuantity > remaining;
-        const exceedsAvailable =
-          source !== undefined && deliveredQuantity > source.availableQuantity;
-
-        return (
-          <div>
-            <NumericCellInput
-              value={item.quantity}
-              min={0}
-              disabled={disabled}
-              onValueChange={(value) =>
-                itemsField.replaceValue(row.index, { ...item, quantity: value })
-              }
-            />
-            {exceedsRemaining ? (
-              <p className="mt-1 text-right text-xs text-destructive">
-                Vượt SL còn lại ({decimalFormatter.format(remaining)})
-              </p>
-            ) : exceedsAvailable ? (
-              <p className="mt-1 text-right text-xs text-amber-600 dark:text-amber-400">
-                Vượt tồn khả dụng (
-                {decimalFormatter.format(source.availableQuantity)})
-              </p>
-            ) : null}
-          </div>
-        );
-      },
-    }),
-    createOutboundOrderItemColumnHelper.display({
-      id: 'ngQuantity',
-      header: 'SL giao NG',
-      meta: { headerClassName: 'w-28 text-right' },
-      cell: ({ row }) => {
-        const item = row.original;
-
-        return (
-          <NumericCellInput
-            value={item.ngQuantity}
-            min={0}
-            disabled={disabled}
-            onValueChange={(value) =>
-              itemsField.replaceValue(row.index, {
-                ...item,
-                ngQuantity: value ?? 0,
-              })
-            }
-          />
-        );
       },
     }),
     createOutboundOrderItemColumnHelper.display({

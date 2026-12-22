@@ -95,6 +95,28 @@ const itemColumns = col.columns([
     ),
   }),
 
+  col.accessor('quantity', {
+    header: 'SL giao OK',
+    meta: {
+      headerClassName: 'w-24 text-right',
+      cellClassName: 'text-right tabular-nums',
+    },
+    cell: ({ getValue }) => (
+      <span className="inline-block rounded-md bg-primary/10 px-2 py-0.5 font-semibold text-primary dark:bg-primary/20">
+        {decimalFormatter.format(getValue())}
+      </span>
+    ),
+  }),
+
+  col.accessor('ngQuantity', {
+    header: 'SL giao NG',
+    meta: {
+      headerClassName: 'w-24 text-right',
+      cellClassName: 'text-right tabular-nums',
+    },
+    cell: ({ getValue }) => decimalFormatter.format(getValue()),
+  }),
+
   col.accessor((row) => row.item.revision, {
     id: 'revision',
     header: 'Rev',
@@ -167,28 +189,6 @@ const itemColumns = col.columns([
       headerClassName: 'w-24 text-right',
       cellClassName:
         'text-right tabular-nums font-medium text-emerald-600 dark:text-emerald-400',
-    },
-    cell: ({ getValue }) => decimalFormatter.format(getValue()),
-  }),
-
-  col.accessor('quantity', {
-    header: 'SL giao OK',
-    meta: {
-      headerClassName: 'w-24 text-right',
-      cellClassName: 'text-right tabular-nums',
-    },
-    cell: ({ getValue }) => (
-      <span className="inline-block rounded-md bg-primary/10 px-2 py-0.5 font-semibold text-primary dark:bg-primary/20">
-        {decimalFormatter.format(getValue())}
-      </span>
-    ),
-  }),
-
-  col.accessor('ngQuantity', {
-    header: 'SL giao NG',
-    meta: {
-      headerClassName: 'w-24 text-right',
-      cellClassName: 'text-right tabular-nums',
     },
     cell: ({ getValue }) => decimalFormatter.format(getValue()),
   }),

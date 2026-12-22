@@ -1,5 +1,6 @@
 import type { FileResource } from '@/lib/types/file.type';
 import type { ItemRef } from '@/lib/types/item.type';
+import type { StockQualityStatus } from '@/lib/types/stock-quality.type';
 import type { UnitRef } from '@/lib/types/unit.type';
 
 // Shares the backend's `InventoryDocumentStatus` enum at the DB/DTO level with
@@ -89,6 +90,7 @@ export type InventoryIssueItem = {
   item: ItemRef;
   unit: UnitRef;
   quantity: number;
+  qualityStatus: StockQualityStatus;
   orderItemId: string | null;
   note: string | null;
 };

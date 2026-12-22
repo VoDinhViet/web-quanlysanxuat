@@ -5,6 +5,7 @@ import {
 } from '@tanstack/react-table';
 import { PackageSearch } from 'lucide-react';
 import { useMemo } from 'react';
+import { StockQualityBadge } from '@/components/shared/primitives/StockQualityBadge';
 import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 
 import {
@@ -17,9 +18,10 @@ import {
 } from '@/components/ui/table';
 import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
-import type {
-  InventoryIssueDetail,
-  InventoryIssueItem,
+import {
+  type InventoryIssueDetail,
+  type InventoryIssueItem,
+  InventoryIssueType,
 } from '@/lib/types/inventory-issue.type';
 
 const col = createColumnHelper<typeof appTableFeatures, InventoryIssueItem>();
@@ -51,6 +53,13 @@ const columns = col.columns([
     meta: { headerClassName: 'min-w-48' },
   }),
 
+  // Only a sales issue (delivery order) can carry an NG line; other issue types are always OK.
+  col.accessor('qualityStatus', {
+    header: 'Ngăn',
+    meta: { headerClassName: 'min-w-16' },
+    cell: ({ getValue }) => <StockQualityBadge status={getValue()} />,
+  }),
+
   col.accessor('quantity', {
     header: 'Số lượng',
     meta: {
@@ -79,9 +88,16 @@ type InventoryIssueDetailItemsSectionProps = {
 export function InventoryIssueDetailItemsSection({
   inventoryIssue,
 }: InventoryIssueDetailItemsSectionProps) {
+  const isSalesIssue = inventoryIssue.issueType === InventoryIssueType.SALES;
+  const visibleColumns = useMemo(
+    () =>
+      columns.filter((column) => isSalesIssue || column.id !== 'qualityStatus'),
+    [isSalesIssue],
+  );
+
   const table = useTable({
     data: inventoryIssue.items,
-    columns,
+    columns: visibleColumns,
     features: appTableFeatures,
   });
 

@@ -31,32 +31,27 @@ export function buildCreateOutboundOrderConfirmColumns(
       cell: ({ row }) => row.index + 1,
     }),
     confirmColumnHelper.display({
-      id: 'orderCode',
-      header: 'PO',
-      meta: { headerClassName: 'w-24' },
+      id: 'poJob',
+      header: 'PO / Job',
+      meta: { headerClassName: 'w-32' },
       cell: ({ row }) => {
         const source = lookupUnfulfilledOrderItem(row.original.orderItemId);
         if (!source) return '—';
         return (
-          <Link
-            to="/manage/orders/$orderId"
-            params={{ orderId: source.order.id }}
-            className="truncate font-mono text-xs text-primary hover:underline"
-          >
-            {source.order.buyerPoNo ?? '—'}
-          </Link>
+          <div className="flex flex-col gap-0.5">
+            <Link
+              to="/manage/orders/$orderId"
+              params={{ orderId: source.order.id }}
+              className="block truncate font-mono text-xs font-medium text-primary hover:underline"
+            >
+              {source.order.buyerPoNo ?? '—'}
+            </Link>
+            <span className="truncate font-mono text-xs text-muted-foreground">
+              {source.job?.code ?? '—'}
+            </span>
+          </div>
         );
       },
-    }),
-    confirmColumnHelper.display({
-      id: 'jobCode',
-      header: 'Job',
-      meta: {
-        headerClassName: 'w-24',
-        cellClassName: 'truncate font-mono text-xs text-muted-foreground',
-      },
-      cell: ({ row }) =>
-        lookupUnfulfilledOrderItem(row.original.orderItemId)?.job?.code ?? '—',
     }),
     confirmColumnHelper.display({
       id: 'item',
@@ -70,7 +65,7 @@ export function buildCreateOutboundOrderConfirmColumns(
               {source?.item.name ?? '—'}
             </p>
             <p className="truncate font-mono text-xs text-muted-foreground">
-              {source?.item.code}
+              {source?.item.code} · ĐVT: {source?.unit.name}
             </p>
           </div>
         );
@@ -86,16 +81,6 @@ export function buildCreateOutboundOrderConfirmColumns(
       cell: ({ row }) =>
         lookupUnfulfilledOrderItem(row.original.orderItemId)?.item.revision ??
         '—',
-    }),
-    confirmColumnHelper.display({
-      id: 'unitName',
-      header: 'ĐVT',
-      meta: {
-        headerClassName: 'w-14',
-        cellClassName: 'text-muted-foreground',
-      },
-      cell: ({ row }) =>
-        lookupUnfulfilledOrderItem(row.original.orderItemId)?.unit.name ?? '—',
     }),
     confirmColumnHelper.display({
       id: 'orderedQuantity',
@@ -165,7 +150,7 @@ export function buildCreateOutboundOrderConfirmColumns(
     confirmColumnHelper.accessor('note', {
       header: 'Ghi chú',
       meta: {
-        headerClassName: 'w-40',
+        headerClassName: 'w-32',
         cellClassName: 'truncate text-muted-foreground',
       },
       cell: ({ getValue }) => getValue() || '—',
