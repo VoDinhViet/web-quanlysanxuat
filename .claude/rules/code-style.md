@@ -9,7 +9,7 @@
 ## Naming
 
 - Name a collection in the plural (`departments`, never `rows`/`data`/`result`), a callback parameter in the singular, a map `<value>By<Key>`, and an id parameter after its entity, callback props included: `onEdit: (revisionId: string) => void`. A component's own `id` prop for one obvious subject may stay `id`.
-- `row…` names a table row only (react-table `row`, `rowByFeatureKey`). Keep names short: `isActive`, not `departmentActiveStatusValue`.
+- No `Row` / `rows` suffix in variables, components or types: name them after the business thing (`materialNeeds`, `EditableBomLine`). Only react-table's `row` and shadcn `TableRow` keep the word. Keep names short: `isActive`, not `departmentActiveStatusValue`.
 - `queryOptions` factories: list `<entities>QueryOptions`, one record `<entity>QueryOptions(departmentId)`, dropdown `<entity>OptionsQueryOptions`. The file is `<entity>.options.ts` (`department-options.options.ts` for the dropdown).
 - A type nested in another record is `<Entity>Ref = Pick<Entity, …>` with exactly the fields the backend returns there (`DepartmentRef` inside `Position`). An alias that only renames another type (`DepartmentDetail = Department`) is not created.
 - A field the backend always returns is required in the domain type (`isActive: boolean`) and needs no `?? true` or `!== false` guard.
@@ -17,6 +17,8 @@
 
 ## Simplicity
 
+- Write no comments or doc comments; only tool directives (`biome-ignore`, `@ts-expect-error`) stay.
+- Limit `? :`. When it picks between statements or awaits, or spans lines, use `if` with an early return, or `(cond && value) || null`; a one-line ternary in JSX or a template string may stay.
 - Introduce an abstraction at its third use. Split components over ~150 lines and functions over ~40 lines or 3 nesting levels.
 - Extract a function only when there is a real flow to name. A one-line option or map stays inline, and a function whose body only calls another function (or a library call with one fixed option) gets no name: write `format(parseISO(x, { in: vnZone }), "dd/MM/yyyy")` at the call site, and `.map((x) => ({ value: x.id, label: x.name }))` inline.
 - A computed intermediate result keeps its own `const`, one step per line, instead of nesting logic in an object literal, ternary or call argument; readability wins when this pulls against inlining. A constant or variable used 3 times or fewer is inlined, in code you add.

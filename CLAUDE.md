@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Web QLSX: internal ERP for manufacturing management ("Cơ khí Tiến Huy"), TanStack Start (SSR) + React 19 + Tailwind v4. The backend is the sibling repo `../be-quanlysanxuat`. UI text is Vietnamese; code, identifiers, comments and docs are English. Workspace-wide rules (commits, remote DBs, tests) are in `../CLAUDE.md`; conventions load from `.claude/rules/`.
+Web QLSX: internal ERP for manufacturing management ("Cơ khí Tiến Huy"), TanStack Start (SSR) + React 19 + Tailwind v4. The backend is the sibling repo `../be-quanlysanxuat`. UI text is Vietnamese; code, identifiers and docs are English; code carries no comments. Workspace-wide rules (commits, remote DBs, tests) are in `../CLAUDE.md`; conventions load from `.claude/rules/`.
 
 UI work reads `PRODUCT.md` (users, purpose) and `DESIGN.md` (the visual system; `src/styles.css` is the source of truth) first.
 

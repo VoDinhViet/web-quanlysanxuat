@@ -46,6 +46,8 @@ Each feature builds these itself. Most were tried as shared components and rever
 
 ## UI guardrails
 
+- A new control copies its neighbours on the same screen (button style, row layout, text size). An error sits next to what failed (below an image, not over it), and a toast only says what the screen cannot show.
+- Check new UI in a visible browser window against the screen around it.
 - Semantic tone tokens (`bg-warning-soft text-warning-ink`, `Badge variant`) instead of raw palette colours; `text-xs`/`text-sm` only; `rounded-lg` cards.
 - Compose classes with `cn()` (`src/lib/utils.ts`), passing the class string straight in.
 - Icon-only buttons carry `aria-label`; invalid inputs carry `aria-invalid`; every `<button>` inside a `<form>` has an explicit `type`.
