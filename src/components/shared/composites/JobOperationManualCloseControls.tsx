@@ -7,6 +7,7 @@ import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { vnZone } from '@/lib/time';
+import { OperationType } from '@/lib/types/operation.type';
 import type {
   JobOperationReportRow,
   ProductionJobOperation,
@@ -30,6 +31,13 @@ export function JobOperationManualCloseAction({
     return null;
   }
   if (operation.manualClosedAt !== null) return null;
+  if (
+    isWaitingQc &&
+    (operation.type !== OperationType.OUTSOURCE ||
+      operation.inputQuantity === null)
+  ) {
+    return null;
+  }
   if (operation.completedDate !== null && !canStopWaitingForGoods(operation)) {
     return null;
   }

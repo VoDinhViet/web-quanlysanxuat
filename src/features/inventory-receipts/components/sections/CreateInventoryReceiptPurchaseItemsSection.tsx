@@ -114,7 +114,10 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
         )}
 
         <div className="mt-4 overflow-hidden rounded-md border border-border/50 bg-card">
-          <Table aria-label="Danh sách vật tư nhận">
+          <Table
+            aria-label="Danh sách vật tư nhận"
+            className="[&_td]:px-2 [&_th]:px-2"
+          >
             <TableHeader className="[&>tr]:h-12 [&>tr]:hover:bg-muted/45">
               <TableRow>
                 {table.getFlatHeaders().map((header) => (
@@ -160,7 +163,7 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
                 table.getRowModel().rows.map((row) => (
                   <TableRow
                     key={row.original.purchaseOrderItemId}
-                    className="h-16 bg-card hover:bg-muted/25"
+                    className="h-18 bg-card hover:bg-muted/25"
                   >
                     {row.getVisibleCells().map((cell) => (
                       <TableCell

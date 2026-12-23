@@ -9,10 +9,16 @@ import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type
 import type { OperationSupplyStatus } from '@/lib/types/supply-status.type';
 
 export function useOperationSupplyStatus(jobOperationId: string) {
-  const { data } = useQuery(operationSupplyStatusQueryOptions(jobOperationId));
+  const { data, isLoading } = useQuery(
+    operationSupplyStatusQueryOptions(jobOperationId),
+  );
   const shortages = data?.shortages ?? [];
 
-  return { shortages, isBlocked: shortages.length > 0 };
+  return {
+    shortages,
+    isBlocked: shortages.length > 0,
+    isChecking: isLoading,
+  };
 }
 
 type OperationSupplyShortageProps = {

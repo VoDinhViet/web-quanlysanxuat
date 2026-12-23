@@ -12,6 +12,7 @@ import { useServerFn } from '@tanstack/react-start';
 import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { DisabledAction } from '@/components/shared/primitives/DisabledAction';
 import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 import { Button, LinkButton } from '@/components/ui/button';
 import {
@@ -289,10 +290,21 @@ export function InventoryReceiptDetailActions({
 
         {canPost && (
           <PermissionGate permission={updatePermission}>
-            <Button type="button" onClick={() => setConfirmAction('post')}>
-              <CheckCircle className="size-4" />
-              Xác nhận nhập kho
-            </Button>
+            {isPendingIqc ? (
+              <DisabledAction
+                label="Xác nhận nhập kho"
+                hint="phiếu đang chờ IQC hoàn tất"
+                size="default"
+              >
+                <CheckCircle className="size-4" />
+                Xác nhận nhập kho
+              </DisabledAction>
+            ) : (
+              <Button type="button" onClick={() => setConfirmAction('post')}>
+                <CheckCircle className="size-4" />
+                Xác nhận nhập kho
+              </Button>
+            )}
           </PermissionGate>
         )}
 

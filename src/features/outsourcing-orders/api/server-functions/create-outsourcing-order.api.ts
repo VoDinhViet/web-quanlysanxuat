@@ -17,6 +17,10 @@ function resolveCreateOutsourcingOrderErrorMessage(error: unknown): string {
       return 'Mỗi phiếu chỉ được gửi gia công cùng một công đoạn.';
     case 'outsourcing_order.error.planned_quantity_exceeded':
       return 'Số lượng gửi vượt định mức còn lại của công đoạn. Vui lòng kiểm tra lại số lượng.';
+    case 'production_execution.error.job_suspended':
+      return 'Job đang treo vì NCR công đoạn. Quyết định NCR trước khi gửi gia công.';
+    case 'production_job.error.invalid_status_transition':
+      return 'Job không còn nhận gia công ngoài. Vui lòng tải lại trang.';
     case 'auth.error.forbidden':
       return 'Bạn không có quyền tạo phiếu gia công ngoài.';
     case 'common.error.date_before_start':

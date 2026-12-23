@@ -20,6 +20,10 @@ function resolveConfirmSendOutsourcingOrderErrorMessage(
       return 'Phiếu đã đổi trạng thái. Vui lòng tải lại trang.';
     case 'production_execution.error.supply_not_issued':
       return `Chưa lãnh đủ vật tư: ${error.response.data.details?.map((detail) => detail.message).join('; ')}.`;
+    case 'production_execution.error.job_suspended':
+      return 'Job đang treo vì NCR công đoạn. Quyết định NCR trước khi gửi gia công.';
+    case 'production_job.error.invalid_status_transition':
+      return 'Job không còn nhận gia công ngoài. Vui lòng tải lại trang.';
     case 'auth.error.forbidden':
       return 'Bạn không có quyền xác nhận xuất gia công ngoài.';
     default:

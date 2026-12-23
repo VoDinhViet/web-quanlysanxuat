@@ -26,6 +26,7 @@ import {
   CreateInventoryReceiptPurchaseStepsTabs,
   stepItems,
 } from '@/features/inventory-receipts/components/sections/CreateInventoryReceiptPurchaseStepsTabs';
+import { getProportionalQuotationQuantity } from '@/features/inventory-receipts/constants/quotation-quantity';
 import { getReceiptDateRange } from '@/features/inventory-receipts/constants/receipt-date';
 import type { CreateInventoryReceiptSchema } from '@/features/inventory-receipts/schemas/create-inventory-receipt.schema';
 import type {
@@ -41,7 +42,6 @@ import { useAppForm } from '@/hooks/use-app-form';
 import { restoreFormDraft, useFormDraft } from '@/hooks/use-form-draft';
 import { InventoryReceiptType } from '@/lib/types/inventory-receipt.type';
 import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
-import { roundDecimal } from '@/lib/utils';
 import { getStepNav } from '@/lib/wizard-steps';
 
 function buildCreateInventoryReceiptPayload(
@@ -70,20 +70,11 @@ function buildCreateInventoryReceiptPayload(
     items: value.items.map((item) => {
       const poLine = purchaseOrderLineById.get(item.purchaseOrderItemId);
 
-      const orderedQuantity = poLine?.quotationUnit?.trim()
-        ? poLine.quotationQuantity
-        : null;
-
       let finalQuotationQty = item.quotationQuantity;
-      if (
-        finalQuotationQty === undefined &&
-        orderedQuantity != null &&
-        poLine &&
-        poLine.quantity > 0 &&
-        item.quantity !== undefined
-      ) {
-        finalQuotationQty = roundDecimal(
-          (orderedQuantity * item.quantity) / poLine.quantity,
+      if (finalQuotationQty === undefined && poLine) {
+        finalQuotationQty = getProportionalQuotationQuantity(
+          poLine,
+          item.quantity,
         );
       }
 
@@ -246,19 +237,17 @@ export function CreateInventoryReceiptPurchaseForm() {
       );
       if (!purchaseOrderLine || purchaseOrderLine.remaining <= 0) return [];
       const { line: poLine, remaining } = purchaseOrderLine;
-      const orderedQuantity = poLine.quotationUnit?.trim()
-        ? poLine.quotationQuantity
-        : null;
       const currentQty =
         item.quantity === undefined
           ? remaining
           : Math.min(item.quantity, remaining);
 
-      const quotationQty =
-        item.quotationQuantity ??
-        (orderedQuantity != null && poLine.quantity > 0
-          ? roundDecimal((orderedQuantity * currentQty) / poLine.quantity)
-          : undefined);
+      let quotationQty = item.quotationQuantity;
+      const isQuantityCut =
+        item.quantity !== undefined && item.quantity > remaining;
+      if (quotationQty === undefined || isQuantityCut) {
+        quotationQty = getProportionalQuotationQuantity(poLine, currentQty);
+      }
 
       return [
         {
@@ -284,14 +273,6 @@ export function CreateInventoryReceiptPurchaseForm() {
           !seededPurchaseOrderIds.has(purchaseOrderId),
       )
       .map(({ line, purchaseOrderCode, remaining }) => {
-        const orderedQuantity = line.quotationUnit?.trim()
-          ? line.quotationQuantity
-          : null;
-        const initialQuotationQty =
-          orderedQuantity != null && line.quantity > 0
-            ? roundDecimal((orderedQuantity * remaining) / line.quantity)
-            : undefined;
-
         return {
           purchaseOrderItemId: line.id,
           purchaseOrderCode,
@@ -306,7 +287,7 @@ export function CreateInventoryReceiptPurchaseForm() {
           quantity: remaining,
           quotationUnit: line.quotationUnit ?? null,
           orderedQuotationQuantity: line.quotationQuantity ?? null,
-          quotationQuantity: initialQuotationQty,
+          quotationQuantity: getProportionalQuotationQuantity(line, remaining),
           note: line.purchaseRequestItem.note ?? '',
         };
       });

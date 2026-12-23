@@ -19,7 +19,9 @@ export function SuppliesPage() {
   return (
     <div className="flex w-full flex-col gap-4 p-4 sm:p-5 lg:p-6">
       <Surface contentClassName="min-h-[calc(100svh-13rem)]">
-        <SuppliesTableFilter />
+        <SuppliesTableFilter
+          totalRecords={suppliesQuery.data?.pagination.totalRecords ?? 0}
+        />
 
         {suppliesQuery.isPending ? (
           <TableQueryLoading rows={search.limit} />

@@ -19,7 +19,9 @@ export function PaymentRequestsPage() {
   return (
     <div className="flex w-full flex-col gap-4 p-4 sm:p-5 lg:p-6">
       <Surface contentClassName="min-h-[calc(100svh-13rem)]">
-        <PaymentRequestsTableFilter />
+        <PaymentRequestsTableFilter
+          totalRecords={paymentRequestsQuery.data?.pagination.totalRecords ?? 0}
+        />
 
         {paymentRequestsQuery.isPending ? (
           <TableQueryLoading rows={search.limit} />

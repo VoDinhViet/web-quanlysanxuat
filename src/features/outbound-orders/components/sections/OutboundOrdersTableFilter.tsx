@@ -58,7 +58,13 @@ const getFiltersFromSearch = (
 
 const emptyFilters = getFiltersFromSearch({});
 
-export function OutboundOrdersTableFilter() {
+type OutboundOrdersTableFilterProps = {
+  totalRecords: number;
+};
+
+export function OutboundOrdersTableFilter({
+  totalRecords,
+}: OutboundOrdersTableFilterProps) {
   const search = useSearch({ from: '/(authed)/manage_/outbound-orders/' });
   const navigate = useNavigate({ from: '/manage/outbound-orders/' });
 
@@ -96,7 +102,7 @@ export function OutboundOrdersTableFilter() {
 
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
-      <OutboundOrdersTableActions search={search} />
+      <OutboundOrdersTableActions search={search} totalRecords={totalRecords} />
 
       <form
         noValidate

@@ -65,18 +65,18 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
     inventoryReceiptPurchaseItemColumnHelper.display({
       id: 'item',
       header: 'Vật tư',
-      meta: { headerClassName: 'min-w-52' },
+      meta: { headerClassName: 'min-w-48' },
       cell: ({ row }) => (
         <div className="flex min-w-0 items-center gap-3">
           <ItemImageCell
             image={row.original.itemImage}
             name={row.original.itemName}
           />
-          <div className="min-w-0 flex-1">
-            <p className="line-clamp-2 text-xs font-medium text-foreground">
+          <div className="min-w-0 flex-1 whitespace-normal">
+            <p className="line-clamp-2 text-xs font-medium wrap-anywhere text-foreground">
               {row.original.itemName}
             </p>
-            <p className="truncate font-mono text-xs text-muted-foreground">
+            <p className="font-mono text-xs wrap-anywhere text-muted-foreground">
               {row.original.itemCode}
             </p>
           </div>
@@ -121,7 +121,7 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
     inventoryReceiptPurchaseItemColumnHelper.display({
       id: 'quantity',
       header: 'SL nhận lần này',
-      meta: { headerClassName: 'w-32 text-right whitespace-normal' },
+      meta: { headerClassName: 'min-w-32 text-right whitespace-normal' },
       cell: ({ row }) => {
         const item = row.original;
         const maxAllowed =
@@ -131,7 +131,7 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
         const exceedsRemaining = (item.quantity ?? 0) > maxAllowed;
 
         return (
-          <div>
+          <div className="relative">
             <NumericCellInput
               value={item.quantity}
               min={0.0001}
@@ -163,7 +163,7 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
               }}
             />
             {exceedsRemaining && (
-              <p className="mt-1 text-right text-xs text-destructive">
+              <p className="absolute top-full right-0 mt-1 leading-3 text-xs whitespace-nowrap text-destructive">
                 Vượt SL còn lại ({decimalFormatter.format(maxAllowed)})
               </p>
             )}
@@ -202,7 +202,7 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
           actualQty > expectedQty;
 
         return (
-          <div>
+          <div className="relative">
             <div className="flex items-center gap-2">
               <NumericCellInput
                 value={item.quotationQuantity}
@@ -233,13 +233,13 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
               </span>
             </div>
             {isShortage && (
-              <p className="mt-1 text-right text-[11px] font-medium text-amber-600 dark:text-amber-400">
+              <p className="absolute top-full right-0 mt-1 leading-3 text-[11px] font-medium whitespace-nowrap text-amber-600 dark:text-amber-400">
                 Hụt {decimalFormatter.format(expectedQty - actualQty)}{' '}
                 {item.quotationUnit}
               </p>
             )}
             {isExcess && (
-              <p className="mt-1 text-right text-[11px] font-medium text-blue-600 dark:text-blue-400">
+              <p className="absolute top-full right-0 mt-1 leading-3 text-[11px] font-medium whitespace-nowrap text-blue-600 dark:text-blue-400">
                 Vượt +{decimalFormatter.format(actualQty - expectedQty)}{' '}
                 {item.quotationUnit}
               </p>
@@ -264,6 +264,7 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
               id={inputId}
               value={item.note}
               placeholder="Ghi chú (nếu có)"
+              className="min-w-32"
               disabled={disabled}
               onValueChange={(value) => {
                 const index = findItemIndex(

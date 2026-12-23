@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { useDebounceCallback } from 'usehooks-ts';
 import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
+import { DisabledAction } from '@/components/shared/primitives/DisabledAction';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -18,6 +19,7 @@ import {
 } from '@/components/ui/select';
 import { exportOqc } from '@/features/oqc/api/server-functions/export-oqc.api';
 import { downloadBase64File, XLSX_MIME_TYPE } from '@/lib/download-file';
+import { EXPORT_ROW_LIMIT } from '@/lib/export';
 import type { IqcResult } from '@/lib/types/iqc.type';
 import { iqcResultLabels } from '@/lib/types/iqc.type';
 import type { OqcDisposition, OqcStatus } from '@/lib/types/oqc.type';
@@ -40,7 +42,11 @@ const dispositionOptions: SelectOption[] = [
   ...buildOptionsFromLabels(oqcDispositionLabels),
 ];
 
-export function OqcTableFilter() {
+type OqcTableFilterProps = {
+  totalRecords: number;
+};
+
+export function OqcTableFilter({ totalRecords }: OqcTableFilterProps) {
   const search = useSearch({ from: '/(authed)/manage_/oqc/' });
   const navigate = useNavigate({ from: '/manage/oqc/' });
 
@@ -250,16 +256,28 @@ export function OqcTableFilter() {
         Xóa bộ lọc
       </Button>
 
-      <Button
-        type="button"
-        variant="outline"
-        className="gap-1.5 text-xs"
-        disabled={isExporting}
-        onClick={handleExport}
-      >
-        <Download className="size-3.5" />
-        {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
-      </Button>
+      {totalRecords > EXPORT_ROW_LIMIT ? (
+        <DisabledAction
+          label="Xuất Excel"
+          hint="quá 10.000 dòng, hãy thu hẹp bộ lọc"
+          size="default"
+          className="text-xs"
+        >
+          <Download className="size-3.5" />
+          Xuất Excel
+        </DisabledAction>
+      ) : (
+        <Button
+          type="button"
+          variant="outline"
+          className="gap-1.5 text-xs"
+          disabled={isExporting}
+          onClick={handleExport}
+        >
+          <Download className="size-3.5" />
+          {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
+        </Button>
+      )}
     </div>
   );
 }

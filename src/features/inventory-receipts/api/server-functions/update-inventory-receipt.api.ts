@@ -36,6 +36,8 @@ function resolveUpdateInventoryReceiptErrorMessage(error: unknown): string {
       return 'Phiếu nhập từ khác không được gắn PO, nhà cung cấp, khách hàng hay Job.';
     case 'inventory_receipt.error.purchase_order_closed':
       return 'Đơn đặt hàng NCC đã đóng sớm, không nhập thêm được.';
+    case 'inventory_receipt.error.quotation_quantity_required':
+      return 'Vui lòng nhập SL báo giá cho các dòng có đơn vị báo giá.';
     case 'auth.error.forbidden':
       return 'Bạn không có quyền sửa phiếu nhập kho này.';
     case 'inventory_receipt.error.supplier_mismatch':

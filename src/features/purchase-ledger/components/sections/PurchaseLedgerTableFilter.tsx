@@ -8,6 +8,7 @@ import { useDebounceCallback } from 'usehooks-ts';
 import { ComboboxField } from '@/components/shared/composites/ComboboxField';
 import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
 import { UserCombobox } from '@/components/shared/composites/UserCombobox';
+import { DisabledAction } from '@/components/shared/primitives/DisabledAction';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -21,6 +22,7 @@ import {
 import { exportPurchaseLedger } from '@/features/purchase-ledger/api/server-functions/export-purchase-ledger.api';
 import { useGetSupplierOptions } from '@/features/suppliers/api';
 import { downloadBase64File, XLSX_MIME_TYPE } from '@/lib/download-file';
+import { EXPORT_ROW_LIMIT } from '@/lib/export';
 import type { PurchaseLedgerStatus } from '@/lib/types/purchase-ledger.type';
 import { purchaseLedgerStatusLabels } from '@/lib/types/purchase-ledger.type';
 import { buildOptionsFromLabels } from '@/lib/utils';
@@ -30,7 +32,13 @@ const statusFilterOptions = [
   ...buildOptionsFromLabels(purchaseLedgerStatusLabels),
 ];
 
-export function PurchaseLedgerTableFilter() {
+type PurchaseLedgerTableFilterProps = {
+  totalRecords: number;
+};
+
+export function PurchaseLedgerTableFilter({
+  totalRecords,
+}: PurchaseLedgerTableFilterProps) {
   const search = useSearch({ from: '/(authed)/manage_/purchase-ledger/' });
   const navigate = useNavigate({ from: '/manage/purchase-ledger/' });
   const [q, setQ] = useState(search.q ?? '');
@@ -264,16 +272,28 @@ export function PurchaseLedgerTableFilter() {
             Làm mới
           </Button>
 
-          <Button
-            type="button"
-            variant="outline"
-            className="text-xs"
-            disabled={isExporting}
-            onClick={handleExport}
-          >
-            <Download className="size-4" />
-            {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
-          </Button>
+          {totalRecords > EXPORT_ROW_LIMIT ? (
+            <DisabledAction
+              label="Xuất Excel"
+              hint="quá 10.000 dòng, hãy thu hẹp bộ lọc"
+              size="default"
+              className="text-xs"
+            >
+              <Download className="size-4" />
+              Xuất Excel
+            </DisabledAction>
+          ) : (
+            <Button
+              type="button"
+              variant="outline"
+              className="text-xs"
+              disabled={isExporting}
+              onClick={handleExport}
+            >
+              <Download className="size-4" />
+              {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
+            </Button>
+          )}
         </div>
       </div>
     </div>

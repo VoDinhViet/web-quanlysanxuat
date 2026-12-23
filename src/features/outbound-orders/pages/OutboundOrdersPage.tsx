@@ -24,6 +24,7 @@ export function OutboundOrdersPage() {
       <Surface contentClassName="min-h-[calc(100svh-13rem)]">
         <OutboundOrdersTableFilter
           key={`${search.status}-${search.invoiceStatus}`}
+          totalRecords={outboundOrdersQuery.data?.pagination.totalRecords ?? 0}
         />
 
         {outboundOrdersQuery.isPending ? (

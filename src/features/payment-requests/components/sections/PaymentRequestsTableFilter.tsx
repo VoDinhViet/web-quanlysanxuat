@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { useDebounceCallback } from 'usehooks-ts';
 import { ComboboxField } from '@/components/shared/composites/ComboboxField';
 import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
+import { DisabledAction } from '@/components/shared/primitives/DisabledAction';
 import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 import { Button, LinkButton } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -21,6 +22,7 @@ import {
 import { exportPaymentRequests } from '@/features/payment-requests/api/server-functions/export-payment-requests.api';
 import { useGetSupplierOptions } from '@/features/suppliers/api';
 import { downloadBase64File, XLSX_MIME_TYPE } from '@/lib/download-file';
+import { EXPORT_ROW_LIMIT } from '@/lib/export';
 import type { PaymentRequestStatus } from '@/lib/types/payment-request.type';
 import { paymentRequestStatusLabels } from '@/lib/types/payment-request.type';
 import { buildOptionsFromLabels } from '@/lib/utils';
@@ -46,7 +48,13 @@ function urgencyFilterValue(isUrgent: boolean | undefined): string {
   return isUrgent ? 'urgent' : 'normal';
 }
 
-export function PaymentRequestsTableFilter() {
+type PaymentRequestsTableFilterProps = {
+  totalRecords: number;
+};
+
+export function PaymentRequestsTableFilter({
+  totalRecords,
+}: PaymentRequestsTableFilterProps) {
   const search = useSearch({ from: '/(authed)/manage_/payment-requests/' });
   const navigate = useNavigate({ from: '/manage/payment-requests/' });
   const [q, setQ] = useState(search.q ?? '');
@@ -314,16 +322,28 @@ export function PaymentRequestsTableFilter() {
         </div>
 
         <div className="flex w-full shrink-0 flex-wrap items-center justify-end gap-2 lg:ml-auto lg:w-auto lg:self-end">
-          <Button
-            type="button"
-            variant="outline"
-            className="text-xs"
-            disabled={isExporting}
-            onClick={handleExport}
-          >
-            <Download className="size-4" />
-            {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
-          </Button>
+          {totalRecords > EXPORT_ROW_LIMIT ? (
+            <DisabledAction
+              label="Xuất Excel"
+              hint="quá 10.000 dòng, hãy thu hẹp bộ lọc"
+              size="default"
+              className="text-xs"
+            >
+              <Download className="size-4" />
+              Xuất Excel
+            </DisabledAction>
+          ) : (
+            <Button
+              type="button"
+              variant="outline"
+              className="text-xs"
+              disabled={isExporting}
+              onClick={handleExport}
+            >
+              <Download className="size-4" />
+              {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
+            </Button>
+          )}
 
           <Button
             type="button"

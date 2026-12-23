@@ -1,15 +1,24 @@
 import { createServerFn } from '@tanstack/react-start';
+import axios from 'axios';
 
 import { suppliesSearchSchema } from '@/features/supplies/schemas/supplies-search.schema';
-import { getApiErrorCode, http, logHttpError } from '@/lib/http';
+import { getErrorCodeFromArrayBuffer } from '@/lib/export';
+import type { ApiErrorResponse } from '@/lib/http';
+import { http, logHttpError } from '@/lib/http';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 const defaultExportFilename = 'vat-tu.xlsx';
 
 function resolveExportSuppliesErrorMessage(error: unknown): string {
-  switch (getApiErrorCode(error)) {
+  if (!axios.isAxiosError<ApiErrorResponse>(error)) {
+    return GENERIC_ERROR_MESSAGE;
+  }
+
+  switch (getErrorCodeFromArrayBuffer(error)) {
     case 'auth.error.forbidden':
       return 'Bạn không có quyền xuất Excel danh sách vật tư.';
+    case 'export.error.too_many_rows':
+      return 'Danh sách có quá 10.000 dòng. Vui lòng thu hẹp bộ lọc rồi xuất lại.';
     default:
       return GENERIC_ERROR_MESSAGE;
   }

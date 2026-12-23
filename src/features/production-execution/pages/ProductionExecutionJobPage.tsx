@@ -208,7 +208,9 @@ function ProductionExecutionJobContent({
                     productionJobId={productionJobId}
                     rows={visiblePartRows}
                     jobStatus={job.status}
+                    ncrAction={job.ncrAction}
                     outsourceableByOperationId={outsourceableByOperationId}
+                    isOutsourceableLoading={outsourceableQuery.isLoading}
                     hasSearchTerm={searchTerm.length > 0}
                   />
                   <ProductionExecutionOperationsLegend />

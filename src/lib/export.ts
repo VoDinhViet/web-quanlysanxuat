@@ -2,6 +2,8 @@ import type { AxiosError } from 'axios';
 
 import type { ApiErrorResponse } from '@/lib/http';
 
+export const EXPORT_ROW_LIMIT = 10_000;
+
 export function getFilenameFromContentDisposition(
   disposition: string | undefined,
   fallback: string,

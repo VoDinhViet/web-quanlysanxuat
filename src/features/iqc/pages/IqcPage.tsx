@@ -22,7 +22,9 @@ export function IqcPage() {
       <IqcStatCards />
 
       <Surface contentClassName="min-h-[calc(100svh-19rem)]">
-        <IqcTableFilter />
+        <IqcTableFilter
+          totalRecords={iqcsQuery.data?.pagination.totalRecords ?? 0}
+        />
 
         {iqcsQuery.isPending ? (
           <TableQueryLoading rows={search.limit} />

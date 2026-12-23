@@ -8,12 +8,14 @@ import type {
   ProductionJobOperation,
 } from '@/lib/types/production-job.type';
 import { ProductionJobStatus } from '@/lib/types/production-job.type';
+import { roundDecimal } from '@/lib/utils';
 
 type JobOperationReportDialogProps = {
   row: JobOperationReportRow;
   productionJobId: string;
   disabledReason: string | null;
   trigger: ReactElement;
+  disabledTrigger: ReactElement;
 };
 
 export function JobOperationReportDialog({
@@ -21,12 +23,17 @@ export function JobOperationReportDialog({
   productionJobId,
   disabledReason,
   trigger,
+  disabledTrigger,
 }: JobOperationReportDialogProps) {
   const [open, setOpen] = useState(false);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={trigger} />
+      {disabledReason === null ? (
+        <DialogTrigger render={trigger} />
+      ) : (
+        disabledTrigger
+      )}
       <DialogContent className="sm:max-w-xl">
         <JobOperationReportForm
           row={row}
@@ -67,6 +74,23 @@ export function resolveJobOperationReportDisabledReason(
   }
   if (isAssemblyBlocked) {
     return 'Chưa thể báo cáo Lắp ráp vì vẫn còn chi tiết khác trong Job chưa hoàn thành.';
+  }
+  if (operation.inputQuantity === null) return null;
+  if (
+    jobStatus === ProductionJobStatus.IN_PROGRESS &&
+    operation.operationId !== null &&
+    operation.completedDate === null &&
+    !operation.isReady
+  ) {
+    return 'Công đoạn trước chưa hoàn thành.';
+  }
+  const remainingInput = roundDecimal(
+    operation.inputQuantity -
+      operation.completedQuantity -
+      operation.rejectedQuantity,
+  );
+  if (remainingInput <= 0) {
+    return 'Đã hết SL đầu vào.';
   }
   return null;
 }

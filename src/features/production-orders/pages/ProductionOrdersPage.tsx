@@ -19,7 +19,11 @@ export function ProductionOrdersPage() {
   return (
     <div className="flex w-full flex-col gap-4 p-4 sm:p-5 lg:p-6">
       <Surface contentClassName="min-h-[calc(100svh-13rem)]">
-        <ProductionOrdersTableFilter />
+        <ProductionOrdersTableFilter
+          totalRecords={
+            productionOrdersQuery.data?.pagination.totalRecords ?? 0
+          }
+        />
 
         {productionOrdersQuery.isPending ? (
           <TableQueryLoading rows={search.limit} />

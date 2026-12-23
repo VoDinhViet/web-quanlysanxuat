@@ -3,6 +3,7 @@ import { z } from 'zod';
 
 import { fileFieldSchema, resolveApiFileIds } from '@/lib/file-field.schema';
 import { getApiErrorCode, http, logHttpError } from '@/lib/http';
+import { emptyToUndefined } from '@/lib/zod-transforms';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
@@ -30,7 +31,7 @@ function resolvePostSupplierReturnErrorMessage(error: unknown): string {
 const postSupplierReturnParamsSchema = z
   .object({
     supplierReturnId: z.uuid(),
-    note: z.string().trim().max(500).optional(),
+    note: z.string().trim().max(500).transform(emptyToUndefined).optional(),
     files: z.array(fileFieldSchema).default([]),
   })
   .transform(({ files, ...rest }) => ({

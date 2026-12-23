@@ -33,7 +33,7 @@ function resolveUpdateOrderErrorMessage(error: unknown): string {
     case 'order.error.status_not_settable_directly':
       return 'Không thể đặt trạng thái này trực tiếp.';
     case 'order.error.has_approved_production_order':
-      return 'Đơn hàng đã có lệnh sản xuất được duyệt, không thể huỷ.';
+      return 'Đơn hàng đã có lệnh sản xuất được duyệt hoặc hoàn thành, không thể huỷ.';
     case 'order.error.items_locked_by_production':
       return 'Đơn hàng đã có lệnh sản xuất, không thể chỉnh sửa danh sách mặt hàng.';
     case 'order.error.discount_exceeds_subtotal':

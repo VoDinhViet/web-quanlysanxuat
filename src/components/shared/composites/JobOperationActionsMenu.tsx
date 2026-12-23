@@ -16,6 +16,7 @@ import { currentPermissionsQueryOptions } from '@/features/auth/api';
 import { useHasPermission } from '@/hooks/use-permissions';
 import { canAccessRoute } from '@/lib/route-permissions';
 import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
+import type { NcrProductionAction } from '@/lib/types/ncr.type';
 import type { JobOperationReportRow } from '@/lib/types/production-job.type';
 import { ProductionJobStatus } from '@/lib/types/production-job.type';
 
@@ -23,6 +24,7 @@ type JobOperationActionsMenuProps = {
   row: JobOperationReportRow;
   productionJobId: string;
   jobStatus: ProductionJobStatus;
+  ncrAction: NcrProductionAction | null;
   canRequestSupplies?: boolean;
 };
 
@@ -30,6 +32,7 @@ export function JobOperationActionsMenu({
   row,
   productionJobId,
   jobStatus,
+  ncrAction,
   canRequestSupplies = false,
 }: JobOperationActionsMenuProps) {
   const [isNcrOpen, setIsNcrOpen] = useState(false);
@@ -40,7 +43,10 @@ export function JobOperationActionsMenu({
     jobStatus === ProductionJobStatus.IN_PROGRESS ||
     jobStatus === ProductionJobStatus.SUSPENDED;
   const canRaiseNcr =
-    hasNcrPermission && isRaisable && row.bomItem.itemId !== null;
+    hasNcrPermission &&
+    ncrAction === null &&
+    isRaisable &&
+    row.bomItem.itemId !== null;
   const canRequisition =
     canRequestSupplies &&
     canAccessRoute('/manage/inventory-requisitions/create', permissions ?? []);

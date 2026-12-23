@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { useDebounceCallback } from 'usehooks-ts';
 import { DateRangePicker } from '@/components/shared/composites/DateRangePicker';
+import { DisabledAction } from '@/components/shared/primitives/DisabledAction';
 import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 import { Button, LinkButton } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -19,6 +20,7 @@ import {
 } from '@/components/ui/select';
 import { exportProductionOrders } from '@/features/production-orders/api/server-functions/export-production-orders.api';
 import { downloadBase64File, XLSX_MIME_TYPE } from '@/lib/download-file';
+import { EXPORT_ROW_LIMIT } from '@/lib/export';
 import { NcrStatus } from '@/lib/types/ncr.type';
 import type { ProductionOrderStatus } from '@/lib/types/production-order.type';
 import { productionOrderStatusLabels } from '@/lib/types/production-order.type';
@@ -29,7 +31,13 @@ const statusFilterOptions = [
   ...buildOptionsFromLabels(productionOrderStatusLabels),
 ];
 
-export function ProductionOrdersTableFilter() {
+type ProductionOrdersTableFilterProps = {
+  totalRecords: number;
+};
+
+export function ProductionOrdersTableFilter({
+  totalRecords,
+}: ProductionOrdersTableFilterProps) {
   const search = useSearch({ from: '/(authed)/manage_/production-orders/' });
   const navigate = useNavigate({ from: '/manage/production-orders/' });
   const [q, setQ] = useState(search.q ?? '');
@@ -174,16 +182,28 @@ export function ProductionOrdersTableFilter() {
         </div>
 
         <div className="flex w-full shrink-0 flex-wrap items-center justify-end gap-2 lg:ml-auto lg:w-auto lg:self-end">
-          <Button
-            type="button"
-            variant="outline"
-            className="text-xs"
-            disabled={isExporting}
-            onClick={handleExport}
-          >
-            <Download className="size-4" />
-            {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
-          </Button>
+          {totalRecords > EXPORT_ROW_LIMIT ? (
+            <DisabledAction
+              label="Xuất Excel"
+              hint="quá 10.000 dòng, hãy thu hẹp bộ lọc"
+              size="default"
+              className="text-xs"
+            >
+              <Download className="size-4" />
+              Xuất Excel
+            </DisabledAction>
+          ) : (
+            <Button
+              type="button"
+              variant="outline"
+              className="text-xs"
+              disabled={isExporting}
+              onClick={handleExport}
+            >
+              <Download className="size-4" />
+              {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
+            </Button>
+          )}
           <Button
             type="button"
             variant="outline"

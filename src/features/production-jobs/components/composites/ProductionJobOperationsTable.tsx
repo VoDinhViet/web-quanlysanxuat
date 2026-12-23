@@ -22,6 +22,7 @@ import {
 } from '@/components/shared/composites/JobOperationReportDialog';
 import { JobOperationReportHistoryDialog } from '@/components/shared/composites/JobOperationReportHistoryDialog';
 import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
+import { DisabledAction } from '@/components/shared/primitives/DisabledAction';
 import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
 import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
@@ -35,14 +36,10 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
 import { useHasPermission } from '@/hooks/use-permissions';
 import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
+import type { NcrProductionAction } from '@/lib/types/ncr.type';
 import { OperationType, operationTypeLabels } from '@/lib/types/operation.type';
 import type { OutsourceableOperation } from '@/lib/types/outsourcing-order.type';
 import type {
@@ -50,7 +47,11 @@ import type {
   ProductionJobOperation,
   ProductionJobStatus,
 } from '@/lib/types/production-job.type';
-import { cn, formatCodeRevision } from '@/lib/utils';
+import {
+  cn,
+  formatCodeRevision,
+  resolveOutsourcingDisabledReason,
+} from '@/lib/utils';
 
 const columnCount = 9;
 export type OperationProgressStatus =
@@ -131,8 +132,10 @@ function OperationStatusBadge({
 type ProductionJobOperationsTableProps = {
   groups: ProductionJobBomItem[];
   jobStatus: ProductionJobStatus;
+  ncrAction: NcrProductionAction | null;
   canRequestSupplies: boolean;
   outsourceableByOperationId: Map<string, OutsourceableOperation>;
+  isOutsourceableLoading: boolean;
 };
 
 export function OperationTypeBadge({ type }: { type: OperationType }) {
@@ -203,10 +206,14 @@ function OperationSentQuantityCell({
 
 function OperationSendActionCell({
   operation,
+  jobStatus,
   outsourceableByOperationId,
+  isOutsourceableLoading,
 }: {
   operation: ProductionJobOperation;
+  jobStatus: ProductionJobStatus;
   outsourceableByOperationId: Map<string, OutsourceableOperation>;
+  isOutsourceableLoading: boolean;
 }) {
   const { productionJobId } = useParams({
     from: '/(authed)/manage_/production-jobs_/$productionJobId',
@@ -215,45 +222,37 @@ function OperationSendActionCell({
   if (operation.type !== OperationType.OUTSOURCE) return null;
 
   const outsourceable = outsourceableByOperationId.get(operation.id);
-  const isFullySent =
-    outsourceable !== undefined && outsourceable.remainingQuantity <= 0;
-
-  const amberClassName = cn(
-    !isFullySent &&
-      'border-amber-200 bg-amber-50 text-amber-700 hover:border-amber-300 hover:bg-amber-100 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-400 dark:hover:bg-amber-500/20',
-  );
-
-  const button = isFullySent ? (
-    <Button type="button" disabled className={amberClassName}>
-      <SendSquare className="size-3.5" />
-      Gửi gia công ngoài
-    </Button>
-  ) : (
-    <LinkButton
-      to="/manage/outsourcing-orders/create"
-      search={
-        operation.operationId
-          ? { productionJobId, operationId: operation.operationId }
-          : { productionJobId }
-      }
-      className={amberClassName}
-    >
-      <SendSquare className="size-3.5" />
-      Gửi gia công ngoài
-    </LinkButton>
+  const disabledReason = resolveOutsourcingDisabledReason(
+    jobStatus,
+    operation,
+    outsourceable !== undefined && outsourceable.remainingQuantity <= 0,
+    isOutsourceableLoading,
   );
 
   return (
     <RoutePermissionGate route="/manage/outsourcing-orders/create">
-      {isFullySent ? (
-        <Tooltip>
-          <TooltipTrigger
-            render={<span className="inline-block">{button}</span>}
-          />
-          <TooltipContent>Đã gửi đủ định mức</TooltipContent>
-        </Tooltip>
+      {disabledReason === null ? (
+        <LinkButton
+          to="/manage/outsourcing-orders/create"
+          search={
+            operation.operationId
+              ? { productionJobId, operationId: operation.operationId }
+              : { productionJobId }
+          }
+          className="border-amber-200 bg-amber-50 text-amber-700 hover:border-amber-300 hover:bg-amber-100 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-400 dark:hover:bg-amber-500/20"
+        >
+          <SendSquare className="size-3.5" />
+          Gửi gia công ngoài
+        </LinkButton>
       ) : (
-        button
+        <DisabledAction
+          label="Gửi gia công ngoài"
+          hint={disabledReason}
+          size="default"
+        >
+          <SendSquare className="size-3.5" />
+          Gửi gia công ngoài
+        </DisabledAction>
       )}
     </RoutePermissionGate>
   );
@@ -322,9 +321,11 @@ type OperationRowProps = {
   groupIndex: number;
   operationIndex: number;
   jobStatus: ProductionJobStatus;
+  ncrAction: NcrProductionAction | null;
   canRequestSupplies: boolean;
   isAssemblyBlocked: boolean;
   outsourceableByOperationId: Map<string, OutsourceableOperation>;
+  isOutsourceableLoading: boolean;
 };
 
 function OperationRow({
@@ -333,9 +334,11 @@ function OperationRow({
   groupIndex,
   operationIndex,
   jobStatus,
+  ncrAction,
   canRequestSupplies,
   isAssemblyBlocked,
   outsourceableByOperationId,
+  isOutsourceableLoading,
 }: OperationRowProps) {
   const { productionJobId } = useParams({
     from: '/(authed)/manage_/production-jobs_/$productionJobId',
@@ -350,7 +353,8 @@ function OperationRow({
 
     const { target, currentTarget } = event;
     if (!(target instanceof Element) || !currentTarget.contains(target)) return;
-    if (target.closest('button, a, input')) return;
+    if (target.closest('button, a, input, [data-slot="tooltip-trigger"]'))
+      return;
 
     setIsHistoryOpen(true);
   }
@@ -447,7 +451,9 @@ function OperationRow({
             />
             <OperationSendActionCell
               operation={operation}
+              jobStatus={jobStatus}
               outsourceableByOperationId={outsourceableByOperationId}
+              isOutsourceableLoading={isOutsourceableLoading}
             />
             <JobOperationManualCloseAction
               row={{ bomItem, operation }}
@@ -457,6 +463,7 @@ function OperationRow({
               row={{ bomItem, operation }}
               productionJobId={productionJobId}
               jobStatus={jobStatus}
+              ncrAction={ncrAction}
               canRequestSupplies={canRequestSupplies}
             />
           </div>
@@ -506,26 +513,26 @@ function OperationReportButton({
   );
 
   return (
-    <PermissionGate permission="production:update">
-      <Tooltip>
-        <TooltipTrigger
-          render={
-            <JobOperationReportDialog
-              productionJobId={productionJobId}
-              row={{ bomItem, operation }}
-              disabledReason={disabledReason}
-              trigger={
-                <Button type="button" aria-label="Nhập báo cáo">
-                  <ClipboardCheck className="size-4" />
-                </Button>
-              }
-            />
-          }
-        />
-        <TooltipContent>
-          {disabledReason ?? 'Nhập báo cáo hoàn thành'}
-        </TooltipContent>
-      </Tooltip>
+    <PermissionGate permission="production-execution:report">
+      <JobOperationReportDialog
+        productionJobId={productionJobId}
+        row={{ bomItem, operation }}
+        disabledReason={disabledReason}
+        trigger={
+          <Button type="button" aria-label="Nhập báo cáo">
+            <ClipboardCheck className="size-4" />
+          </Button>
+        }
+        disabledTrigger={
+          <DisabledAction
+            label="Nhập báo cáo"
+            hint={disabledReason ?? undefined}
+            size="default"
+          >
+            <ClipboardCheck className="size-4" />
+          </DisabledAction>
+        }
+      />
     </PermissionGate>
   );
 }
@@ -533,8 +540,10 @@ function OperationReportButton({
 export function ProductionJobOperationsTable({
   groups,
   jobStatus,
+  ncrAction,
   canRequestSupplies,
   outsourceableByOperationId,
+  isOutsourceableLoading,
 }: ProductionJobOperationsTableProps) {
   const hasPendingNonFgOperations = useMemo(
     () =>
@@ -630,6 +639,7 @@ export function ProductionJobOperationsTable({
                       groupIndex={groupIndex}
                       operationIndex={operationIndex}
                       jobStatus={jobStatus}
+                      ncrAction={ncrAction}
                       canRequestSupplies={canRequestSupplies}
                       isAssemblyBlocked={
                         bomItem.itemType === 'FG' &&
@@ -637,6 +647,7 @@ export function ProductionJobOperationsTable({
                         hasPendingNonFgOperations
                       }
                       outsourceableByOperationId={outsourceableByOperationId}
+                      isOutsourceableLoading={isOutsourceableLoading}
                     />
                   ))}
                 </Fragment>

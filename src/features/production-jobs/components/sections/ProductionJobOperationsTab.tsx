@@ -9,6 +9,7 @@ import { productionJobOperationsQueryOptions } from '@/features/production-jobs/
 import { ProductionJobOperationsLegend } from '@/features/production-jobs/components/composites/ProductionJobOperationsLegend';
 import { ProductionJobOperationsTable } from '@/features/production-jobs/components/composites/ProductionJobOperationsTable';
 import { ProductionJobPlanNotice } from '@/features/production-jobs/components/primitives/ProductionJobPlanNotice';
+import { useHasPermission } from '@/hooks/use-permissions';
 import { NcrProductionAction } from '@/lib/types/ncr.type';
 import type { OutsourceableOperation } from '@/lib/types/outsourcing-order.type';
 import { ProductionJobStatus } from '@/lib/types/production-job.type';
@@ -37,12 +38,15 @@ export function ProductionJobOperationsTab({
   const isInProgress = status === ProductionJobStatus.IN_PROGRESS;
   const groups = operationsQuery.data ?? [];
 
+  const canReadOutsourcing = useHasPermission('outsourcing:read');
   const outsourceableQuery = useQuery({
     ...outsourceableOperationsQueryOptions({
       productionJobId,
       limit: outsourceableOperationsLimit,
     }),
-    enabled: isInProgress || status === ProductionJobStatus.WAITING_QC,
+    enabled:
+      canReadOutsourcing &&
+      (isInProgress || status === ProductionJobStatus.WAITING_QC),
   });
   const outsourceableByOperationId = useMemo(
     () =>
@@ -79,8 +83,10 @@ export function ProductionJobOperationsTab({
         <ProductionJobOperationsTable
           groups={groups}
           jobStatus={status}
+          ncrAction={ncrAction}
           canRequestSupplies={canRequestSupplies}
           outsourceableByOperationId={outsourceableByOperationId}
+          isOutsourceableLoading={outsourceableQuery.isLoading}
         />
       )}
 

@@ -50,6 +50,7 @@ export function JobOperationReportForm({
   const { mutate: closeOperation, isPending: isClosing } =
     useCloseJobOperation();
   const canClose = useHasPermission('production-execution:close');
+  const { isBlocked, isChecking } = useOperationSupplyStatus(operation.id);
   const [closePrompt, setClosePrompt] = useState<{
     completedQuantity: number;
     rejectedQuantity: number;
@@ -237,6 +238,18 @@ export function JobOperationReportForm({
               {disabledReason}
             </AlertDescription>
           </Alert>
+        ) : isBlocked ? (
+          <div className="space-y-4">
+            <OperationSupplyShortage
+              jobOperationId={operation.id}
+              productionJobId={productionJobId}
+            />
+            <DialogFooter>
+              <Button type="button" variant="outline" onClick={onClose}>
+                Đóng
+              </Button>
+            </DialogFooter>
+          </div>
         ) : (
           <form
             onSubmit={(event) => {
@@ -289,11 +302,6 @@ export function JobOperationReportForm({
               )}
             </form.Subscribe>
 
-            <OperationSupplyShortage
-              jobOperationId={operation.id}
-              productionJobId={productionJobId}
-            />
-
             <form.AppField name="note">
               {(field) => (
                 <field.TextareaField
@@ -324,33 +332,14 @@ export function JobOperationReportForm({
               >
                 Hủy
               </Button>
-              <ReportSubmitButton
-                jobOperationId={operation.id}
-                isPending={isPending}
-              />
+              <Button type="submit" disabled={isPending || isChecking}>
+                {isPending ? 'Đang lưu...' : 'Lưu báo cáo'}
+              </Button>
             </DialogFooter>
           </form>
         )}
       </PermissionGate>
     </>
-  );
-}
-
-type ReportSubmitButtonProps = {
-  jobOperationId: string;
-  isPending: boolean;
-};
-
-function ReportSubmitButton({
-  jobOperationId,
-  isPending,
-}: ReportSubmitButtonProps) {
-  const { isBlocked } = useOperationSupplyStatus(jobOperationId);
-
-  return (
-    <Button type="submit" disabled={isPending || isBlocked}>
-      {isPending ? 'Đang lưu...' : 'Lưu báo cáo'}
-    </Button>
   );
 }
 
