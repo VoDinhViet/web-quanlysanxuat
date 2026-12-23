@@ -82,6 +82,8 @@ export type OutboundOrder = {
 
 export type OutboundOrderStats = {
   total: number;
+  pendingApproval: number;
+  pendingDelivery: number;
   notInvoiced: number;
 };
 
@@ -115,6 +117,7 @@ export type OutboundOrderDetail = {
     code: string;
     status: InventoryIssueStatus;
   } | null;
+  blockedReason: string | null;
   createdAt: string;
   updatedAt: string;
 };

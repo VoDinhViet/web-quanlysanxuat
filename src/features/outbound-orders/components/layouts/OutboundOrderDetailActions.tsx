@@ -7,6 +7,7 @@ import {
 
 import { useServerFn } from '@tanstack/react-start';
 import { PdfExportActions } from '@/components/shared/composites/PdfExportActions';
+import { DisabledAction } from '@/components/shared/primitives/DisabledAction';
 import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 import { Button, LinkButton } from '@/components/ui/button';
 import { exportOutboundOrderPdf } from '@/features/outbound-orders/api/server-functions/export-outbound-order-pdf.api';
@@ -24,11 +25,25 @@ type OutboundOrderDetailActionsProps = {
   order: OutboundOrderDetail;
 };
 
+function getBlockedNotice(status: OutboundOrderStatus) {
+  if (status === OutboundOrderStatus.PENDING_APPROVAL) {
+    return {
+      title: 'Chưa duyệt được',
+      permission: 'outbound:approve',
+    } as const;
+  }
+  return {
+    title: 'Chưa gửi duyệt được',
+    permission: 'outbound:update',
+  } as const;
+}
+
 export function OutboundOrderDetailActions({
   order,
 }: OutboundOrderDetailActionsProps) {
   const exportOutboundOrderPdfFn = useServerFn(exportOutboundOrderPdf);
-  const { status } = order;
+  const { status, blockedReason } = order;
+  const blockedNotice = getBlockedNotice(status);
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -49,15 +64,26 @@ export function OutboundOrderDetailActions({
       {(status === OutboundOrderStatus.DRAFT ||
         status === OutboundOrderStatus.REJECTED) && (
         <PermissionGate permission="outbound:update">
-          <OutboundOrderSendDialog
-            order={order}
-            trigger={
-              <Button type="button">
-                <SendSquare className="size-4" />
-                Gửi duyệt DO
-              </Button>
-            }
-          />
+          {blockedReason ? (
+            <DisabledAction
+              label="Gửi duyệt DO"
+              hint={blockedReason}
+              size="default"
+            >
+              <SendSquare className="size-4" />
+              Gửi duyệt DO
+            </DisabledAction>
+          ) : (
+            <OutboundOrderSendDialog
+              order={order}
+              trigger={
+                <Button type="button">
+                  <SendSquare className="size-4" />
+                  Gửi duyệt DO
+                </Button>
+              }
+            />
+          )}
         </PermissionGate>
       )}
 
@@ -88,15 +114,22 @@ export function OutboundOrderDetailActions({
               </Button>
             }
           />
-          <OutboundOrderApproveDialog
-            order={order}
-            trigger={
-              <Button type="button">
-                <CheckCircle className="size-4" />
-                Duyệt
-              </Button>
-            }
-          />
+          {blockedReason ? (
+            <DisabledAction label="Duyệt" hint={blockedReason} size="default">
+              <CheckCircle className="size-4" />
+              Duyệt
+            </DisabledAction>
+          ) : (
+            <OutboundOrderApproveDialog
+              order={order}
+              trigger={
+                <Button type="button">
+                  <CheckCircle className="size-4" />
+                  Duyệt
+                </Button>
+              }
+            />
+          )}
         </PermissionGate>
       )}
 
@@ -107,6 +140,14 @@ export function OutboundOrderDetailActions({
         permission="outbound:read"
         documentName="phiếu giao hàng"
       />
+
+      {blockedReason && (
+        <PermissionGate permission={blockedNotice.permission}>
+          <p className="w-full text-xs text-warning-ink">
+            {`${blockedNotice.title}: ${blockedReason}.`}
+          </p>
+        </PermissionGate>
+      )}
     </div>
   );
 }

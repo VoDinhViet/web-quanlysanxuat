@@ -18,6 +18,23 @@ function resolveGetOutboundOrderErrorMessage(error: unknown): string {
   }
 }
 
+function resolveBlockedReason(blockedReason: string | null): string | null {
+  switch (blockedReason) {
+    case null:
+      return null;
+    case 'outbound_order.error.oqc_not_completed':
+      return 'có Job chưa qua kiểm tra chất lượng (OQC)';
+    case 'outbound_order.error.order_not_approved':
+      return 'có dòng thuộc đơn hàng chưa duyệt hoặc đã huỷ';
+    case 'outbound_order.error.quantity_exceeds_ordered':
+      return 'có dòng giao vượt số còn phải giao của đơn';
+    case 'outbound_order.error.quantity_exceeds_deliverable':
+      return 'có dòng vượt tồn kho có thể giao';
+    default:
+      return 'phiếu chưa đủ điều kiện';
+  }
+}
+
 export const getOutboundOrder = createServerFn({ method: 'GET' })
   .validator(z.object({ outboundOrderId: z.uuid() }))
   .handler(async ({ data }): Promise<OutboundOrderDetail> => {
@@ -26,7 +43,10 @@ export const getOutboundOrder = createServerFn({ method: 'GET' })
         `/api/outbound-orders/${data.outboundOrderId}`,
       );
 
-      return response.data;
+      return {
+        ...response.data,
+        blockedReason: resolveBlockedReason(response.data.blockedReason),
+      };
     } catch (error) {
       logHttpError(error, 'getOutboundOrder');
 

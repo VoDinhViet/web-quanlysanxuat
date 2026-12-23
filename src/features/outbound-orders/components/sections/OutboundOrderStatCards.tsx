@@ -1,7 +1,7 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import type { LucideIcon } from 'lucide-react';
-import { ClipboardList, Receipt } from 'lucide-react';
+import { ClipboardList, Clock, PackageOpen, Receipt } from 'lucide-react';
 
 import { Skeleton } from '@/components/ui/skeleton';
 import { outboundOrderStatsQueryOptions } from '@/features/outbound-orders/api/options';
@@ -34,6 +34,30 @@ const statTiles: StatTile[] = [
       search.status === undefined && search.invoiceStatus === undefined,
   },
   {
+    label: 'Chờ duyệt',
+    icon: Clock,
+    iconClassName: 'bg-warning-soft text-warning-ink',
+    statKey: 'pendingApproval',
+    filter: {
+      status: OutboundOrderStatus.PENDING_APPROVAL,
+      invoiceStatus: undefined,
+    },
+    isActive: (search) =>
+      search.status === OutboundOrderStatus.PENDING_APPROVAL,
+  },
+  {
+    label: 'Chờ xuất kho',
+    icon: PackageOpen,
+    iconClassName: 'bg-info-soft text-info-ink',
+    statKey: 'pendingDelivery',
+    filter: {
+      status: OutboundOrderStatus.PENDING_DELIVERY,
+      invoiceStatus: undefined,
+    },
+    isActive: (search) =>
+      search.status === OutboundOrderStatus.PENDING_DELIVERY,
+  },
+  {
     label: 'DO chưa xuất hóa đơn',
     icon: Receipt,
     iconClassName: 'bg-warning-soft text-warning-ink',
@@ -48,7 +72,7 @@ const statTiles: StatTile[] = [
   },
 ];
 
-const gridClassName = 'grid grid-cols-2 gap-3 sm:max-w-xl';
+const gridClassName = 'grid grid-cols-2 gap-3 lg:grid-cols-4';
 
 export function OutboundOrderStatCards() {
   const search = useSearch({ from: '/(authed)/manage_/outbound-orders/' });
