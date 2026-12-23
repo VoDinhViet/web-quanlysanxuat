@@ -18,13 +18,10 @@ import { withForm } from '@/hooks/use-app-form';
 import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 
-// Nửa sau bước ② — bảng nhập SL gửi/trọng lượng/diện tích cho từng dòng đã chọn ở bước ①.
 export const CreateOutsourcingOrderItemsSection = withForm({
   defaultValues: createOutsourcingOrderFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    // `useField`, không phải `form.Field`'s render-prop — useReactTable/useMemo bên dưới là hook
-    // thật, cùng lý do CreateOutsourcingOrderPickerSection.tsx.
     const itemsField = useField({ form, name: 'items' });
     const items = itemsField.state.value;
 

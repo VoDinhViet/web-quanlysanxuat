@@ -16,9 +16,6 @@ const purchaseQuotationItemColumnHelper = createColumnHelper<
   PurchaseQuotationItemDetail
 >();
 
-// Read-only twin of QuotationItemsListColumns.tsx's outer columns — no "Thao tác"
-// column and no inputs, so this is a plain module-level array rather than a factory (no
-// per-instance state to close over, unlike the create-flow version).
 export const purchaseQuotationItemsColumns =
   purchaseQuotationItemColumnHelper.columns([
     purchaseQuotationItemColumnHelper.display({
@@ -63,8 +60,6 @@ export const purchaseQuotationItemsColumns =
       header: 'ĐVT',
       meta: { headerClassName: 'w-16' },
     }),
-    // Tổng SL đề xuất của mọi dòng ĐXMH đã gộp vào vật tư này — chi tiết từng dòng xem bảng con
-    // "Nguồn ĐXMH" (PurchaseQuotationAllocationsTable.tsx).
     purchaseQuotationItemColumnHelper.display({
       id: 'requestedQuantity',
       header: 'SL yêu cầu',

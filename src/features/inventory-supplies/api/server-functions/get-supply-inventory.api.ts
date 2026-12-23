@@ -28,8 +28,6 @@ export const getSupplyInventory = createServerFn({ method: 'GET' })
   .handler(
     async ({ data }): Promise<PaginatedResponse<SupplyInventoryItem>> => {
       try {
-        // `/api/inventory-supplies` chỉ trả SUPPLY (be-quanlysanxuat's InventorySuppliesService) —
-        // không còn cần tự gửi `itemType` như route `/api/inventory` cũ.
         const response = await http.get<PaginatedResponse<SupplyInventoryItem>>(
           '/api/inventory-supplies',
           { params: data },

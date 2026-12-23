@@ -8,8 +8,6 @@ import type {
 
 type RelatedNotesCardProps = {
   data: PurchaseChainNotes;
-  // Ẩn đúng 1 dòng tự tham chiếu chứng từ đang xem — note của chính nó đã hiện ở nơi khác trên
-  // trang (header/MetaField riêng của từng feature), không lặp lại ở đây.
   excludeId?: string;
 };
 
@@ -21,10 +19,6 @@ type Group = {
   paramName: string;
 };
 
-// Component dùng chung cho cả 4 trang chi tiết mua hàng (ĐXMH/Báo giá/Đơn mua/Phiếu kho) — không
-// liệt kê note báo giá vì UI báo giá hiện không có ô ghi chú. Biết
-// sẵn các route đích vì đây là widget riêng cho đúng 1 tính năng (ghi chú xuyên chuỗi mua hàng),
-// không phải danh sách tổng quát, nên không cần nhận route qua props.
 export function RelatedNotesCard({ data, excludeId }: RelatedNotesCardProps) {
   const groups: Group[] = [
     {

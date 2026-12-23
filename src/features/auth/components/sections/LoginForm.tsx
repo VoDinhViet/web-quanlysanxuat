@@ -36,12 +36,7 @@ export function LoginForm() {
     mutationFn: (value: LoginSchema) =>
       loginWithEmailPasswordFn({ data: value }),
     onSuccess: async () => {
-      // The QueryClient outlives a logout/login cycle, so a previous user's cache can
-      // still be fresh (default staleTime 30s) — wipe it before the guard below re-reads the
-      // profile, or the new user inherits the old user's permissions and list data.
       queryClient.clear();
-      // The session cookie only exists after the server function resolves, so the
-      // (authed) guard must re-run against it before we navigate into that layout.
       await router.invalidate();
       await navigate({ href: resolveInternalRedirect(redirectTo) });
     },

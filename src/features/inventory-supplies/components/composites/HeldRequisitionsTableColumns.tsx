@@ -26,7 +26,6 @@ function TextOrDash({ value }: { value: string | null }) {
   );
 }
 
-// `firstRowNumber` là STT của dòng đầu trang, để STT nối tiếp qua các trang.
 export function buildHeldRequisitionsColumns(firstRowNumber: number) {
   return heldRequisitionColumnHelper.columns([
     heldRequisitionColumnHelper.display({

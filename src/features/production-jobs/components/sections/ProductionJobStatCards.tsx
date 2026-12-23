@@ -10,12 +10,8 @@ import { cn } from '@/lib/utils';
 
 const gridClassName = 'grid grid-cols-2 gap-3 sm:grid-cols-4 2xl:grid-cols-7';
 
-// Floor progress changes without this user's own writes (other users report, OQC closes Jobs), so
-// the counts poll on top of the `["production-jobs"]` invalidation that Job-changing mutations do.
 const STATS_REFETCH_INTERVAL_MS = 60_000;
 
-// The route loader only prefetches this without awaiting it, so a slow count never blocks the list.
-// Each tile is a status filter: it writes `status` into the same URL search the table filter uses.
 export function ProductionJobStatCards() {
   const search = useSearch({ from: '/(authed)/manage_/production-jobs/' });
   const navigate = useNavigate({ from: '/manage/production-jobs/' });
@@ -51,8 +47,6 @@ export function ProductionJobStatCards() {
     );
   }
 
-  // Stats are secondary to the list: a failed first fetch hides the row instead of erroring the
-  // page; a failed poll keeps showing the last counts.
   if (statsQuery.data === undefined) {
     return null;
   }

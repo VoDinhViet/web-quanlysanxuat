@@ -6,10 +6,6 @@ type PaymentRequestStatusNoticeProps = {
   paymentRequest: PaymentRequestDetail;
 };
 
-// Viết riêng trong feature — không dùng shared StatusNotice, vì tông destructive của nó không
-// hợp với success. Chỉ CANCELLED và REJECTED mới cần dải thông báo (có lý do đi kèm); PAID không
-// hiện gì — badge trạng thái trên header đã đủ nói lên chuyện đó. Lý do từ chối chỉ hiện khi còn
-// REJECTED; sau khi đề nghị lại (PENDING) dải này biến mất. `null` ở các trạng thái còn lại.
 export function PaymentRequestStatusNotice({
   paymentRequest,
 }: PaymentRequestStatusNoticeProps) {

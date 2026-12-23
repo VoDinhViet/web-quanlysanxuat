@@ -10,10 +10,6 @@ import { cn } from '@/lib/utils';
 
 const statusTones = Object.values(PurchaseOrderStatus);
 
-// Mirror PurchaseOrderLegend.tsx's shell but for the 3 real status values (not the list page's
-// synthetic 5-value progress, which needs receivedQuantity the PO API never returns) — a
-// separate component, single-column, sized for this page's 320px sidebar rather than the list
-// page's full-width row.
 export function PurchaseOrderStatusLegend() {
   return (
     <section className="overflow-hidden rounded-lg bg-card shadow-card">

@@ -10,12 +10,6 @@ import { SuppliersTable } from '@/features/suppliers/components/sections/Supplie
 import { SuppliersTableFilter } from '@/features/suppliers/components/sections/SuppliersTableFilter';
 
 export function SuppliersPage() {
-  // useSearch keys off the file-based route id. The loader prefetches this
-  // query; it's a plain useQuery (not useSuspenseQuery) so filter/pagination
-  // changes only update the table, not the whole route. Supplier stats are
-  // non-critical — SupplierStatCards reads and awaits them itself. The filter
-  // reads/writes this same route search itself (its own useSearch/useNavigate)
-  // rather than through props.
   const search = useSearch({ from: '/(authed)/manage_/suppliers/' });
 
   const suppliersQuery = useQuery({

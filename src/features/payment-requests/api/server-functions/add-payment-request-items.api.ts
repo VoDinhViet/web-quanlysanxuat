@@ -3,7 +3,6 @@ import { z } from 'zod';
 import { resolvePaymentRequestItemsErrorMessage } from '@/features/payment-requests/api/server-functions/resolve-payment-request-items-error';
 import { http, logHttpError } from '@/lib/http';
 
-// Only while the request is DRAFT or REJECTED.
 export const addPaymentRequestItems = createServerFn({ method: 'POST' })
   .validator(
     z.object({

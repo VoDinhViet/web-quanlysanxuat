@@ -58,8 +58,6 @@ type ProductionOrderNgAllowanceCardProps = {
   production: ProductionOrderDetail;
 };
 
-// Allowed NG the customer accepts, applied to every operation of every Job of this production
-// order. Editable until the order completes; going over it only warns on the operation rows.
 export function ProductionOrderNgAllowanceCard({
   production,
 }: ProductionOrderNgAllowanceCardProps) {

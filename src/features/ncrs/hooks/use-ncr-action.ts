@@ -6,9 +6,6 @@ type UseNcrActionOptions = {
   successMessage: string;
 };
 
-// One-click NCR workflow action (gửi duyệt / duyệt / đóng / tạo LSX ...) — every one of them can
-// move the NCR, its LSX phụ, the re-OQC sheet and the source Job, so they all refresh the same
-// feature roots.
 export function useNcrAction({
   mutationFn,
   successMessage,

@@ -4,8 +4,6 @@ import { createProductSchema } from '@/features/products/schemas/create-product.
 import { resolveApiFileId, resolveApiFileIds } from '@/lib/file-field.schema';
 import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
-// The form holds the whole uploaded-file object so it can render a preview; the
-// backend only wants the file id(s).
 const createProductPayloadSchema = createProductSchema.transform(
   ({ image, files, ...rest }) => ({
     ...rest,

@@ -26,13 +26,10 @@ type ProductionExecutionJobHeaderProps = {
   image: FileResource | null;
   revision: string | undefined;
   operationId: string | undefined;
-  // Hạn hoàn thành của công đoạn đang chọn (muộn nhất qua các node) — null khi chưa đặt hạn.
   dueDate: string | null;
   isDueDateOverdue: boolean;
 };
 
-// Khối định danh của Job — cùng khuôn ProductDetailHeader.tsx (nút quay lại, ảnh nhỏ, mã + badge
-// trạng thái, dòng meta ngăn bằng dấu chấm) rồi một dải 5 ô thông tin ngăn bằng đường kẻ.
 export function ProductionExecutionJobHeader({
   job,
   image,

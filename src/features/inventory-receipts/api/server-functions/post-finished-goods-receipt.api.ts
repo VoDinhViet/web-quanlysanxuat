@@ -37,9 +37,6 @@ const postFinishedGoodsReceiptSchema = z.object({
   ),
 });
 
-// PENDING_RECEIPT → POSTED cho phiếu thành phẩm từ OQC. `lines` chỉ gồm các dòng kho đã sửa SL thực
-// đếm; dòng không gửi mặc định nhận đủ SL trên phiếu. Thiếu thì BE ghi SL thực đếm vào phiếu và tự
-// lập NCR cho phần thiếu. Xem PostFinishedGoodsReceiptDialog.tsx.
 export const postFinishedGoodsReceipt = createServerFn({ method: 'POST' })
   .validator(postFinishedGoodsReceiptSchema)
   .handler(async ({ data }): Promise<void> => {

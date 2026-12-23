@@ -6,7 +6,6 @@ import type { appTableFeatures } from '@/lib/table-features';
 import type { FileResource } from '@/lib/types/file.type';
 import type { UnitRef } from '@/lib/types/unit.type';
 
-// Shape a `Supply` row satisfies, for the "Thêm vật tư" picker of a product's BOM.
 export type SupplyPickerRow = {
   id: string;
   code: string;
@@ -29,11 +28,6 @@ type BuildSupplyPickerColumnsArgs = {
   onToggleAll: (checked: boolean) => void;
 };
 
-// Bước 1 (chọn vật tư) — chỉ còn cột chọn + thông tin item, không còn Số lượng/Ghi chú (nhập ở
-// bước 2, CreateSupplyDetailsTable.tsx) từ khi dialog "Thêm vật tư" tách thành 2 bước. Own
-// useReactTable columns, mirroring the repo's other checkbox-column pickers (e.g.
-// PurchaseRequestCreateSupplyPickerColumns.tsx) — no shared "select column" helper exists,
-// every one of these tables closes over its own checked/disabled state.
 export function buildSupplyPickerColumns({
   pickedIds,
   disabled,

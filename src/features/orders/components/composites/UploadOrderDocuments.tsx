@@ -42,8 +42,6 @@ function resolveDropRejectionMessage(
 
 export type UploadOrderDocumentsProps = {
   value: FileFieldValue[];
-  // Chấp nhận cả updater function (không chỉ giá trị) — bắt buộc để tránh race khi thả nhiều
-  // file liên tiếp: `field.handleChange` của TanStack Form vốn đã hỗ trợ dạng này (`Updater<TData>`).
   onChange: (
     value: FileFieldValue[] | ((prev: FileFieldValue[]) => FileFieldValue[]),
   ) => void;
@@ -51,10 +49,6 @@ export type UploadOrderDocumentsProps = {
   className?: string;
 };
 
-/**
- * Upload tài liệu, hình ảnh đính kèm đơn hàng (hợp đồng, bản vẽ, chứng từ, ảnh PO).
- * Thiết kế đồng bộ phong cách với UploadProductDocuments.
- */
 export function UploadOrderDocuments({
   value = [],
   onChange,
@@ -92,7 +86,6 @@ export function UploadOrderDocuments({
 
   return (
     <div className={cn('space-y-2.5', className)}>
-      {/* Header đồng bộ phong cách UploadProductDocuments */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="text-xs font-medium text-foreground">
@@ -123,7 +116,6 @@ export function UploadOrderDocuments({
         )}
       </div>
 
-      {/* Dropzone phong cách Linear / Vercel */}
       <div
         {...getRootProps({
           role: 'button',
@@ -156,7 +148,6 @@ export function UploadOrderDocuments({
         </div>
       </div>
 
-      {/* Thông báo lỗi */}
       {clientError && (
         <div className="flex items-center justify-between gap-2 rounded-lg border border-destructive/20 bg-destructive/5 px-3 py-1.5 text-xs text-destructive">
           <div className="flex items-center gap-1.5">
@@ -173,7 +164,6 @@ export function UploadOrderDocuments({
         </div>
       )}
 
-      {/* Danh sách file tối giản, sắc nét */}
       {value.length > 0 && (
         <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {value.map((file) => {
@@ -188,7 +178,6 @@ export function UploadOrderDocuments({
                 key={file.id}
                 className="group relative flex items-center justify-between gap-2 rounded-lg border border-border/60 bg-background px-3 py-2 transition-all hover:border-border hover:bg-muted/20"
               >
-                {/* Thông tin tệp */}
                 <div className="flex min-w-0 flex-1 items-center gap-2.5">
                   <div className="flex size-7 shrink-0 items-center justify-center rounded-md border border-border/60 bg-muted/50 text-muted-foreground">
                     <DocIcon className="size-3.5" strokeWidth={1.75} />
@@ -216,7 +205,6 @@ export function UploadOrderDocuments({
                   </div>
                 </div>
 
-                {/* Nút thao tác tinh gọn */}
                 <div className="flex shrink-0 items-center gap-1">
                   <Tooltip>
                     <TooltipTrigger

@@ -9,7 +9,6 @@ export type FileUpload = {
   file: File;
   controller: AbortController;
   progress: number;
-  // Set once the upload failed; the row then stays until retried or removed.
   error: string | null;
 };
 
@@ -21,20 +20,11 @@ interface UseFileUploadsResult {
   cancel: (upload: FileUpload) => void;
 }
 
-/**
- * The files one field is uploading. `onUploaded` receives the files of one
- * `upload` call together, once all of them have settled.
- *
- * An upload keeps running when the field unmounts (another wizard step), so only
- * `cancel` stops it; a failure after the unmount is toasted instead.
- */
 export function useFileUploads(
   type: UploadType,
   onUploaded: (files: FileResource[]) => void,
 ): UseFileUploadsResult {
   const [uploads, setUploads] = useState<FileUpload[]>([]);
-  // The callback of the latest render: the value it appends to may have changed
-  // while the files were uploading.
   const deliver = useEventCallback(onUploaded);
   const isMountedRef = useRef(true);
   useEffect(() => {
@@ -68,7 +58,6 @@ export function useFileUploads(
         } catch (error) {
           const { message } = error as Error;
           patch(id, { error: message });
-          // The row shows the error; a toast only when the row is gone.
           if (!isMountedRef.current && !controller.signal.aborted) {
             toast.error(`${file.name}: ${message}`);
           }
@@ -100,7 +89,6 @@ export function useFileUploads(
         progress: 0,
         error: null,
       }));
-      // A new pick replaces the earlier failures.
       setUploads((current) => [
         ...current.filter((item) => item.error === null),
         ...items,

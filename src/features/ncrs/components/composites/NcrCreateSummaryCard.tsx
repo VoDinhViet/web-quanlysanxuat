@@ -10,8 +10,6 @@ type NcrCreateSummaryCardProps = {
   isPending: boolean;
 };
 
-// Read-only recap of what will be created, with the page's two actions — sticks to the top
-// of the right column on wide screens.
 export function NcrCreateSummaryCard({
   typeLabel,
   itemLabel,

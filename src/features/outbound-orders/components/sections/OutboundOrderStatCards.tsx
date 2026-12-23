@@ -19,7 +19,6 @@ type StatTile = {
   icon: LucideIcon;
   iconClassName: string;
   statKey: keyof OutboundOrderStats;
-  // Bộ lọc ghi lên URL khi bấm ô; ô "Tổng DO" xóa cả hai.
   filter: Pick<OutboundOrdersSearchSchema, 'status' | 'invoiceStatus'>;
   isActive: (search: OutboundOrdersSearchSchema) => boolean;
 };
@@ -39,7 +38,6 @@ const statTiles: StatTile[] = [
     icon: Receipt,
     iconClassName: 'bg-warning-soft text-warning-ink',
     statKey: 'notInvoiced',
-    // Chỉ DO đã giao mới cần hóa đơn: khớp đúng cách backend đếm ô này.
     filter: {
       status: OutboundOrderStatus.DELIVERED,
       invoiceStatus: OutboundOrderInvoiceStatus.NOT_ISSUED,
@@ -52,8 +50,6 @@ const statTiles: StatTile[] = [
 
 const gridClassName = 'grid grid-cols-2 gap-3 sm:max-w-xl';
 
-// Đếm theo các ô lọc chung (khách, PO, ngày...) nhưng không theo trạng thái, nên con số không đổi
-// khi bấm ô. Thống kê là phụ so với danh sách: lần tải đầu lỗi thì ẩn hàng thay vì báo lỗi cả trang.
 export function OutboundOrderStatCards() {
   const search = useSearch({ from: '/(authed)/manage_/outbound-orders/' });
   const navigate = useNavigate({ from: '/manage/outbound-orders/' });

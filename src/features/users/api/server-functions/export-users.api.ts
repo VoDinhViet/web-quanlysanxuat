@@ -15,8 +15,6 @@ function resolveExportUsersErrorMessage(error: unknown): string {
   }
 }
 
-// Backend (`ExportUsersReqDto`) nhận các bộ lọc của danh sách (q, status, departmentId, positionId)
-// để file Excel khớp với bảng đang xem — bỏ page/limit/order khỏi bộ lọc URL hiện có.
 const exportUsersParamsSchema = usersSearchSchema.pick({
   q: true,
   status: true,
@@ -26,9 +24,6 @@ const exportUsersParamsSchema = usersSearchSchema.pick({
 
 export type ExportUsersResult = { base64: string; filename: string };
 
-// `responseType: "arraybuffer"` vì server function chạy Node, không có Blob của DOM — decode
-// base64 thành Blob ở client qua `downloadBase64File`. Filename đọc từ `Content-Disposition` backend
-// trả sẵn, không tự sinh lại ở FE để khỏi lệch định dạng với BE.
 export const exportUsers = createServerFn({ method: 'GET' })
   .validator(exportUsersParamsSchema)
   .handler(async ({ data }): Promise<ExportUsersResult> => {

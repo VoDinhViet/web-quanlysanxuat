@@ -35,8 +35,6 @@ function describeImportResult({ documents }: InventoryImportResult): string {
   return `Đã nhập tồn kho (phiếu điều chỉnh ${codes})`;
 }
 
-// Nhập tồn thực tế một lần từ file mẫu: không có bước xem trước, BE từ chối cả file nếu còn dòng
-// lỗi nên danh sách lỗi hiện ngay trong dialog để sửa file rồi nhập lại.
 export function InventoryImportDialog() {
   const [open, setOpen] = useState(false);
   const [file, setFile] = useState<File | null>(null);
@@ -68,7 +66,6 @@ export function InventoryImportDialog() {
   };
 
   const handleOpenChange = (nextOpen: boolean) => {
-    // Đang ghi sổ thì không cho đóng, tránh mở lại thấy dialog trống trong khi phiếu vẫn được ghi.
     if (!nextOpen && importMutation.isPending) return;
     setOpen(nextOpen);
     if (nextOpen) selectFile(null);

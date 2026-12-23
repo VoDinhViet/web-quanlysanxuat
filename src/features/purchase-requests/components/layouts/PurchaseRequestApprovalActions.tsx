@@ -12,14 +12,9 @@ type PurchaseRequestApprovalActionsProps = {
   purchaseRequest: PurchaseRequestDetail;
 };
 
-// The 3-button approval flow, mirroring OrderApprovalActions.tsx: DRAFT shows "Gửi duyệt" and
-// REJECTED "Gửi duyệt lại" (purchase-requests:update, same as any edit); PENDING_APPROVAL shows
-// "Từ chối"/"Duyệt" (purchase-requests:approve, director-level — seeded roles never hold both
-// permissions, see credentials.seed.ts). APPROVED shows nothing — there's no action to take.
 export function PurchaseRequestApprovalActions({
   purchaseRequest,
 }: PurchaseRequestApprovalActionsProps) {
-  // Archived requests are read-only: no sending, approving or rejecting until unarchived.
   if (purchaseRequest.archivedAt) {
     return null;
   }

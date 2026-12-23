@@ -22,8 +22,6 @@ import {
 } from '@/lib/types/inventory-issue.type';
 import { buildOptionsFromLabels, cn } from '@/lib/utils';
 
-// SALES issues are listed on the finished-goods issues page, which pins the type and hides this
-// filter, so the filter never offers SALES.
 const issueTypeOptions = [
   { value: 'all', label: 'Tất cả' },
   ...buildOptionsFromLabels(inventoryIssueTypeLabels).filter(
@@ -43,14 +41,11 @@ type InventoryIssuesFilters = Pick<
 
 type InventoryIssuesTableFilterProps = {
   search: InventoryIssuesFilters;
-  // The page owns the route, so it applies the patch to its own search params (and resets `page`).
   onSearchChange: (
     patch: Partial<InventoryIssuesFilters>,
     replace?: boolean,
   ) => void;
-  // Finished-goods issues are always SALES, so that page hides the type filter.
   showIssueType?: boolean;
-  // Nút xuất Excel mang bộ lọc và loại phiếu mà từng trang ghim, nên trang tự truyền vào.
   exportAction: ReactNode;
 };
 
@@ -108,7 +103,6 @@ export function InventoryIssuesTableFilter({
               'xl:grid-cols-[minmax(14rem,1.4fr)_minmax(10rem,1fr)_minmax(12rem,1.2fr)]',
           )}
         >
-          {/* Tìm kiếm */}
           <div className="space-y-1.5 sm:col-span-2 xl:col-span-1">
             <Label
               htmlFor="xk-search"
@@ -131,7 +125,6 @@ export function InventoryIssuesTableFilter({
             </div>
           </div>
 
-          {/* Loại phiếu */}
           {showIssueType && (
             <div className="flex flex-col gap-1.5">
               <Label
@@ -161,7 +154,6 @@ export function InventoryIssuesTableFilter({
             </div>
           )}
 
-          {/* Trạng thái */}
           <div className="flex flex-col gap-1.5">
             <Label
               htmlFor="xk-status"
@@ -189,7 +181,6 @@ export function InventoryIssuesTableFilter({
             </Select>
           </div>
 
-          {/* Từ ngày – Đến ngày */}
           <div className="space-y-1.5">
             <Label
               htmlFor="xk-date-range"

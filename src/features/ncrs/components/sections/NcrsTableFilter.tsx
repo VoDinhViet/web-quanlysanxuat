@@ -46,7 +46,6 @@ export function NcrsTableFilter() {
 
   const [q, setQ] = useState(search.q ?? '');
 
-  // Filters inside the "Bộ lọc" popover, counted so the closed button shows they are active.
   const activeFilterCount = [
     search.type,
     search.departmentId,
@@ -77,11 +76,9 @@ export function NcrsTableFilter() {
       select: (response) =>
         response.data.map((productionOrder) => ({
           value: productionOrder.id,
-          // Only an unapproved order can lack a code.
           label: productionOrder.code ?? productionOrder.order.code,
         })),
     });
-  // Every status: an NCR often belongs to a Job that has already finished.
   const jobSearch = useGetProductionJobOptions(null);
 
   const handleQChange = useDebounceCallback((term: string) => {

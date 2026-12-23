@@ -27,7 +27,6 @@ export function InventoryRequisitionsLegend() {
         }))}
       />
 
-      {/* Tips */}
       <div className="space-y-2.5 border-t border-border/60 pt-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-5">
         <div className="flex items-center gap-1.5 font-medium text-foreground">
           <Lightbulb className="size-4 text-amber-500" />

@@ -25,8 +25,6 @@ type SuppliersTableProps = {
   isPending: boolean;
 };
 
-// Bảng danh sách nhà cung cấp — tự dựng useReactTable/flexRender thay vì qua một khung DataTable
-// dùng chung, để mỗi trang danh sách tự do tiến hoá riêng.
 export function SuppliersTable({
   suppliers,
   pagination,

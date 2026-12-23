@@ -54,9 +54,6 @@ export function ProductionJobsTableFilter({
   const navigate = useNavigate({ from: '/manage/production-jobs/' });
   const [q, setQ] = useState(search.q ?? '');
 
-  // Filters as the user types, 300ms after the last keystroke — same idiom as
-  // ProductionOrdersTableFilter.tsx. An empty term becomes `undefined` so the search
-  // schema's `.optional()` drops `q` from the URL entirely.
   const handleSearch = useDebounceCallback((term: string) => {
     const trimmed = term.trim();
     void navigate({
@@ -100,8 +97,6 @@ export function ProductionJobsTableFilter({
       : 'File tài liệu PDF';
 
   const resetFilters = () => {
-    // Cancel first: a debounced call still in flight would re-apply the term the
-    // user just cleared, ~300ms after the box goes blank.
     handleSearch.cancel();
     setQ('');
     void navigate({

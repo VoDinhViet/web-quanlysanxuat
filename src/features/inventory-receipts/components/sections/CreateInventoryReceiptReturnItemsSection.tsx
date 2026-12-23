@@ -17,8 +17,6 @@ import { withForm } from '@/hooks/use-app-form';
 import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 
-// Bước ③ — nhập SL nhận thực tế + ghi chú cho các dòng đã chọn ở bước ②
-// (CreateInventoryReceiptReturnPickerSection.tsx), cùng khuôn CreateInventoryRequisitionItemsSection.tsx.
 export const CreateInventoryReceiptReturnItemsSection = withForm({
   defaultValues: createInventoryReceiptReturnFormDefaultValues,
   props: { disabled: false },

@@ -2,12 +2,9 @@ import { TableCell } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
 
 type QuotationTreeGuideProps = {
-  // The last child ends the vertical line at its own branch instead of running on to the next row.
   isLast?: boolean;
 };
 
-// First cell of every child row in the RFQ tree table: a vertical guide line under the vật tư's
-// expand arrow plus a short horizontal branch into the row — the classic tree-view connector.
 export function QuotationTreeGuide({ isLast }: QuotationTreeGuideProps) {
   return (
     <TableCell className="relative p-0">

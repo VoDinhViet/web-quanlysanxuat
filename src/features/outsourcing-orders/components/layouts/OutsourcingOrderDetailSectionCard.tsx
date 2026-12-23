@@ -13,8 +13,6 @@ type OutsourcingOrderDetailSectionCardProps = {
   children: ReactNode;
 };
 
-// Shared shell for every content card on this detail page — icon chip + title (+ optional
-// subtitle/action), same idiom as OutsourcingReceiptDetailSectionCard.tsx.
 export function OutsourcingOrderDetailSectionCard({
   icon: Icon,
   title,

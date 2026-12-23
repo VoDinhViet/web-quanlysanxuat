@@ -79,21 +79,11 @@ type NumberFieldProps = {
   placeholder?: string;
   disabled?: boolean;
   className?: string;
-  // Nhóm hàng nghìn kiểu vi-VN ("1.234,5") — tắt cho field luôn nhỏ hơn 1000 (VAT %, chiết
-  // khấu %), nơi nhóm không có tác dụng và chỉ thêm nhiễu mắt. Mặc định bật cho các field
-  // tiền (đơn giá, thành tiền, phí vận chuyển...).
   thousandSeparator?: boolean;
-  // Most decimals the user can type: 4 for quantities and percentages, fewer for money,
-  // 6 for BOM norms and exchange rates.
   decimalScale?: number;
-  // Dòng gợi ý dưới ô nhập (vd "≈ 1.234.000 VND" cho đơn giá ngoại tệ) — có slot này nên chỗ
-  // cần một gợi ý sống theo giá trị đang gõ không phải dựng lại NumericFormat bằng tay.
   description?: ReactNode;
 };
 
-// Field value là number thật (`undefined` khi ô trống) — đúng với `values.floatValue` mà
-// react-number-format trả về, và đúng với kiểu z.input mà mỗi schema số khai báo (xem
-// zod field categories trong kế hoạch). react-number-format chỉ còn lo phần hiển thị.
 export function NumberField({
   label,
   required,
@@ -123,7 +113,6 @@ export function NumberField({
         name={field.name}
         placeholder={placeholder}
         className="h-9 bg-card text-xs"
-        // `?? ""` chỉ để tránh cảnh báo controlled → uncontrolled của React khi ô trống.
         value={field.state.value ?? ''}
         thousandSeparator={thousandSeparator ? '.' : undefined}
         decimalSeparator=","
@@ -150,9 +139,6 @@ type TextareaFieldProps = {
   placeholder?: string;
   disabled?: boolean;
   className?: string;
-  // Caps the HTML input and renders a live "x/N" counter under the field — the Zod schema's
-  // `.max(N)` stays the source of truth for validation; this is only the UX affordance, so the
-  // two must agree at each call site.
   maxLength?: number;
 };
 
@@ -268,9 +254,6 @@ type SelectFieldProps = {
   placeholder?: string;
   options: SelectOption[];
   disabled?: boolean;
-  // Options list is still loading (a `useQuery` the caller can't prefetch in the loader, e.g.
-  // gated behind a permission or another field's value) — swaps the placeholder to "Đang tải..."
-  // instead of the caller building that string itself. Mirrors `ComboboxField`'s `isPending`.
   isPending?: boolean;
 };
 

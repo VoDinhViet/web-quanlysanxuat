@@ -26,8 +26,6 @@ type DeletePurchaseRequestDialogProps = {
   trigger: ReactElement;
 };
 
-// DRAFT/REJECTED only (backend E114 otherwise) — needs purchase-requests:delete. Xóa luôn mọi dòng
-// vật tư, không khôi phục được, nên xong thì về danh sách.
 export function DeletePurchaseRequestDialog({
   purchaseRequest,
   trigger,

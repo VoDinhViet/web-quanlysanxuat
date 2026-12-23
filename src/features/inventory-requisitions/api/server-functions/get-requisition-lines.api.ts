@@ -25,10 +25,6 @@ function resolveGetRequisitionLinesErrorMessage(error: unknown): string {
   }
 }
 
-// Popup chọn vật tư dùng chung cả 2 luồng "Lãnh từ LSX"/"Lãnh thủ công" — `productionJobId`
-// optional quyết định có khoanh vùng theo định mức BOM của Job hay không, không phải hai API khác
-// nhau. Ném lỗi như bình thường (không degrade về mảng rỗng như getProductionJobOptions) — đây là
-// bảng chính của bước ②, rỗng âm thầm sẽ khiến user tưởng không có vật tư nào.
 export const getRequisitionLines = createServerFn({ method: 'GET' })
   .validator(getRequisitionLinesSchema)
   .handler(

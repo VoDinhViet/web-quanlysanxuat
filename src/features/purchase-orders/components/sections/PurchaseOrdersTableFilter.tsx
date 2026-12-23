@@ -34,7 +34,6 @@ export function PurchaseOrdersTableFilter() {
   const navigate = useNavigate({ from: '/manage/purchase-orders/' });
   const [q, setQ] = useState(search.q ?? '');
 
-  // The route loader already prefetches this — resolves synchronously off cache.
   const { data: suppliers } = useSuspenseQuery(supplierOptionsQueryOptions());
   const supplierFilterOptions = [
     { value: 'all', label: 'Tất cả' },
@@ -44,8 +43,6 @@ export function PurchaseOrdersTableFilter() {
     })),
   ];
 
-  // Filters as the user types, 300ms after the last keystroke — same idiom as
-  // PurchaseLedgerTableFilter.tsx.
   const handleSearch = useDebounceCallback((term: string) => {
     const trimmed = term.trim();
     void navigate({
@@ -89,8 +86,6 @@ export function PurchaseOrdersTableFilter() {
   };
 
   const resetFilters = () => {
-    // Cancel first: a debounced call still in flight would re-apply the term the user just
-    // cleared, ~300ms after the box goes blank.
     handleSearch.cancel();
     setQ('');
     void navigate({

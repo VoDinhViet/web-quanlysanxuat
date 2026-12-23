@@ -72,7 +72,6 @@ function buildSummaryStats(ncr: NcrDetail): SummaryStat[] {
   ];
 }
 
-// Stat row rendered inside the header surface: dividers only, no shell of its own.
 export function NcrSummaryCards({ ncr }: NcrSummaryCardsProps) {
   return (
     <dl className="grid grid-cols-2 gap-px border-t border-border bg-border sm:grid-cols-3 xl:grid-cols-5">

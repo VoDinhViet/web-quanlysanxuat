@@ -9,12 +9,6 @@ import { inventoryReceiptItemFormSchema } from '@/features/inventory-receipts/sc
 import { InventoryReceiptType } from '@/lib/types/inventory-receipt.type';
 import { emptyToUndefined, toIsoDate } from '@/lib/zod-transforms';
 
-// Wire contract for POST /api/inventory-receipts — also the client-side onSubmit
-// validator for CreateInventoryReceiptForm. `code` bỏ trống để BE tự sinh
-// (PNK-{năm}-xxxxx). Mọi field optional transform ""→undefined, cùng idiom
-// create-order.schema.ts. Deliberately shares no field definitions with
-// update-inventory-receipt.schema.ts — trên PATCH thiếu key nghĩa là "không đổi",
-// nên hai luồng cần transform rỗng khác nhau (undefined ở đây, null ở update).
 export const createInventoryReceiptSchema = z.object({
   code: z
     .string()
@@ -35,16 +29,12 @@ export const createInventoryReceiptSchema = z.object({
   purchaseRequestId: z.string().trim().transform(emptyToUndefined),
   productionOrderId: z.string().trim().transform(emptyToUndefined),
   productionJobId: z.string().trim().transform(emptyToUndefined),
-  // Plain optional boolean, not a ""→undefined string transform like its neighbors — only
-  // CreateInventoryReceiptPurchaseForm.tsx sets it (already a real boolean by submit time);
-  // CreateInventoryReceiptForm.tsx has no UI for it and omits the key entirely.
   requiresIqc: z.boolean().optional(),
   note: z
     .string()
     .trim()
     .max(1000, 'Ghi chú tối đa 1000 ký tự')
     .transform(emptyToUndefined),
-  // PO / Lý do nhập — BE bắt buộc khi receiptType = OTHER; làn "Nhập từ khác" và "Khách hàng" tự refine bắt buộc.
   reason: z
     .string()
     .trim()

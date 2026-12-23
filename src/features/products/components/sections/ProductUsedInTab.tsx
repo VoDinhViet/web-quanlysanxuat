@@ -20,8 +20,6 @@ type ProductUsedInTabProps = {
   product: Item;
 };
 
-// Products whose own BOM lists this one as a line, so a change here can be checked
-// against every product it goes into.
 export function ProductUsedInTab({ product }: ProductUsedInTabProps) {
   const parentProductsQuery = useQuery(
     productsUsingItemQueryOptions(product.id),

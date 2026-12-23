@@ -17,7 +17,6 @@ function resolveGetProductionJobLogsErrorMessage(error: unknown): string {
   }
 }
 
-// No filters beyond pagination — GetProductionJobLogsReqDto is bare PageOptionsDto.
 export const getProductionJobLogs = createServerFn({ method: 'GET' })
   .validator(
     z.object({

@@ -6,7 +6,6 @@ type OutsourcingOrderRejectionNoticeProps = {
   order: OutsourcingOrderDetail;
 };
 
-// Chỉ hiện khi phiếu còn REJECTED; sau khi gửi duyệt lại dải này biến mất vì BE xoá lý do.
 export function OutsourcingOrderRejectionNotice({
   order,
 }: OutsourcingOrderRejectionNoticeProps) {

@@ -6,11 +6,6 @@ import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import { IqcResult } from '@/lib/types/iqc.type';
 import { splitDispositions } from '@/lib/types/oqc.type';
 
-// PASS force-drops disposition/dispositionNote/dispositionEvidence regardless of whatever the
-// (hidden) form fields still hold — OqcDispositionCard/OqcEvidenceCard (dispositionEvidence) stop
-// rendering once `result` flips back to PASS, but their fields keep their last value in form
-// state until submit, same idiom as confirm-iqc.api.ts. `qcEvidence`/`dispositionEvidence`
-// collapse to `*FileIds`, same idiom as every other file field.
 const confirmOqcPayloadSchema = confirmOqcSchema.transform(
   ({
     disposition,
@@ -63,8 +58,6 @@ function resolveConfirmOqcErrorMessage(error: unknown): string {
   }
 }
 
-// Nút "Lưu" duy nhất của trang chi tiết OQC — gọi lại được nhiều lần, trừ khi dòng đã COMPLETED
-// (khoá vĩnh viễn, khác IQC — không có route "un-complete", xem OqcDetailForm.tsx).
 export const confirmOqc = createServerFn({ method: 'POST' })
   .validator(confirmOqcPayloadSchema)
   .handler(async ({ data }): Promise<void> => {

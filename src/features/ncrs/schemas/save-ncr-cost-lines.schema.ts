@@ -2,7 +2,6 @@ import { z } from 'zod';
 
 import { NcrCostKind } from '@/lib/types/ncr.type';
 
-// Wire contract for PUT /api/ncrs/:ncrId/cost-lines — replaces every cost line of the NCR.
 export const ncrCostLineSchema = z.object({
   kind: z.enum(NcrCostKind),
   description: z

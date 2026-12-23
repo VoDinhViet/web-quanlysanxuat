@@ -9,8 +9,6 @@ type PurchaseQuotationRejectionNoticeProps = {
   purchaseQuotation: PurchaseQuotationDetail;
 };
 
-// Mirrors PurchaseRequestRejectionNotice.tsx. A REJECTED quotation that was edited goes back to
-// DRAFT and keeps its reason until the next send clears it, so DRAFT shows the notice too.
 export function PurchaseQuotationRejectionNotice({
   purchaseQuotation,
 }: PurchaseQuotationRejectionNoticeProps) {

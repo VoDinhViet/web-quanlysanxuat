@@ -13,12 +13,6 @@ type PurchaseQuotationGeneratedOrdersCardProps = {
   purchaseQuotation: PurchaseQuotationDetail;
 };
 
-// Chỉ có ý nghĩa sau khi RFQ đã APPROVED (approve mới sinh PO nháp) — client-interactive read
-// (không loader-prefetch, mirror use-get-business-partner-options.ts idiom cho reads bật theo điều kiện).
-// Mã đơn giờ link được sang trang chi tiết đơn mua thật. Vẫn đọc trạng thái bằng text (labels
-// từ purchase-order.type.ts) chứ không phải PurchaseOrderStatusBadge — badge đó sống trong
-// components/ của feature purchase-orders, import cross-feature qua đó là phạm "Layer
-// boundaries" (chỉ được đọc chéo qua api/index.ts barrel).
 export function PurchaseQuotationGeneratedOrdersCard({
   purchaseQuotation,
 }: PurchaseQuotationGeneratedOrdersCardProps) {

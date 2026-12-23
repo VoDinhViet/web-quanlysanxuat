@@ -143,14 +143,10 @@ export type BuildProductionJobColumnsOptions = {
   onToggleAll: (checked: boolean) => void;
   allChecked: boolean;
   isIndeterminate: boolean;
-  // Biểu mẫu kế hoạch chỉ xuất được cho một khách hàng — đã tích Job của KH nào thì Job của KH
-  // khác (hoặc Job chưa có KH) bị khoá.
   selectedPartnerId: string | undefined;
   hasSelectableRows: boolean;
 };
 
-// Base UI's checkbox exposes `data-disabled`, not the native `disabled` attribute the shared
-// primitive's `disabled:` variants key off, so the dimmed look is applied here.
 const disabledCheckboxClassName =
   'data-disabled:cursor-not-allowed data-disabled:bg-muted data-disabled:opacity-40';
 

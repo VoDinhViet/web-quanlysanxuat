@@ -27,9 +27,6 @@ type OrdersTableProps = {
   onToggleAll?: (checked: boolean) => void;
 };
 
-// Bảng danh sách đơn hàng — tự dựng useReactTable/flexRender thay vì qua một khung DataTable dùng
-// chung, để mỗi trang danh sách tự do tiến hoá riêng. Bổ sung hỗ trợ tích chọn dòng để xuất biểu mẫu
-// theo nghiệp vụ exportOrdersSummaryPdf.
 export function OrdersTable({
   rows,
   pagination,

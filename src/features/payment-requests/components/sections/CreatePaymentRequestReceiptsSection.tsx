@@ -28,7 +28,6 @@ import type { BillableReceipt } from '@/lib/types/payment-request.type';
 import { cn } from '@/lib/utils';
 
 type CreatePaymentRequestReceiptsSectionProps = {
-  // Set once a receipt is ticked: one request pays one supplier.
   lockedSupplierId: string | undefined;
   selectedReceiptIds: string[];
   onToggle: (receipt: BillableReceipt, checked: boolean) => void;

@@ -57,11 +57,6 @@ function toDisplayFromUnfulfilled(
   };
 }
 
-// Bảng dòng ở chế độ Sửa (BUG-090, edit-inline trên trang Chi tiết) — sửa SL/ghi chú/bỏ dòng có
-// sẵn, và thêm dòng mới qua "+ Thêm từ PO/Job" (OutboundOrderAddItemsDialog.tsx, khác quyết định
-// ban đầu "chỉ sửa/xóa dòng có sẵn" — đã mở rộng theo ảnh mock-up UI Spec). `displayByOrderItemId`
-// là Map hiển thị (order/job/item/unit/4 cột tồn kho) — seed từ `items` lúc vào trang, thêm entry
-// mới mỗi khi thêm dòng qua popup; form state chỉ giữ 5 field wire nên không tự có dữ liệu này.
 export const OutboundOrderEditItemsSection = withForm({
   defaultValues: updateOutboundOrderFormDefaultValues,
   props: {

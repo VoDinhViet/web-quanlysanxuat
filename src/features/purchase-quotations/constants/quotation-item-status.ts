@@ -3,8 +3,6 @@ import type { PickedQuotationItemValue } from '@/features/purchase-quotations/sc
 type QuotationItemStatus = {
   requestedTotal: number;
   quotedTotal: number;
-  // Set only for a single-allocation vật tư whose SL báo giá differs from the request — a vật tư
-  // merging ≥2 dòng ĐXMH edits its reasons inside QuotationAllocationsDialog instead.
   allocation: PickedQuotationItemValue['allocations'][number] | undefined;
   isAdjusted: boolean;
   isOver: boolean;
@@ -12,8 +10,6 @@ type QuotationItemStatus = {
   pricedSupplierCount: number;
 };
 
-// Derived read-only numbers of one vật tư, shared by the list row and the supplier drawer so both
-// show the same "thiếu giá / cần lý do" state.
 export function getQuotationItemStatus(
   item: PickedQuotationItemValue,
 ): QuotationItemStatus {

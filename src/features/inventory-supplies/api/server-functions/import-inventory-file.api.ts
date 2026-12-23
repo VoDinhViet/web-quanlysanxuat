@@ -16,7 +16,6 @@ import type { InventoryImportResult } from '@/lib/types/inventory-supply.type';
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 const INVALID_FILE_MESSAGE =
   'File không hợp lệ: cần dùng file Excel (.xlsx) tải từ nút "Tải file mẫu", giữ nguyên dòng tiêu đề.';
-// Hiển thị tối đa số lỗi này; phần còn lại gộp thành một dòng "và N lỗi khác".
 const MAX_LISTED_ERRORS = 15;
 
 type InventoryImportRow = {
@@ -29,8 +28,6 @@ type InventoryImportRow = {
 
 class ImportFileError extends Error {}
 
-// A File can only cross the createServerFn RPC boundary inside FormData.
-// Dropzone chặn sẵn ở client, kiểm lại ở đây vì server fn gọi thẳng được mà không qua dropzone.
 function validateImportFormData(formData: unknown): { file: File } {
   const file = formData instanceof FormData ? formData.get('file') : null;
   if (!(file instanceof File)) {
@@ -46,8 +43,6 @@ function validateImportFormData(formData: unknown): { file: File } {
   return { file };
 }
 
-// Ô số giữ nguyên giá trị gốc thay vì `cell.text` — `text` theo định dạng ô có thể chèn dấu phân
-// cách hàng nghìn mà BE không nhận.
 function readQuantityCell(cell: Cell): string {
   return typeof cell.value === 'number' ? String(cell.value) : cell.text.trim();
 }
@@ -72,11 +67,9 @@ async function readInventoryImportRows(
   worksheet.eachRow((sheetRow, rowNumber) => {
     if (rowNumber === 1) return;
 
-    // Dòng để trống "Tồn thực tế" là vật tư chưa kiểm, bỏ qua thay vì hiểu thành tồn 0.
     const actualQuantity = readQuantityCell(sheetRow.getCell(6));
     if (actualQuantity === '') return;
 
-    // Ô trống gửi `undefined`: field tuỳ chọn của BE từ chối chuỗi rỗng.
     importRows.push({
       rowNumber,
       itemCode: sheetRow.getCell(1).text.trim() || undefined,
@@ -101,7 +94,6 @@ async function readInventoryImportRows(
 function resolveImportInventoryErrorMessage(error: unknown): string {
   if (error instanceof ImportFileError) return error.message;
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
-    // exceljs rejects a non-xlsx/corrupt file with a plain Error.
     return INVALID_FILE_MESSAGE;
   }
 
@@ -109,8 +101,6 @@ function resolveImportInventoryErrorMessage(error: unknown): string {
 
   switch (body?.errorCode) {
     case 'inventory_supply_import.error.rows_invalid': {
-      // `details` là lỗi theo dòng, backend đã sắp theo số dòng; rỗng khi lỗi là vượt số dòng.
-      // Cùng ngoại lệ với `import-supplies.api.ts`: lời lỗi từng dòng do BE viết sẵn tiếng Việt.
       const details = body.details ?? [];
       if (details.length === 0) {
         return `Tối đa ${INVENTORY_IMPORT_MAX_ROWS} dòng mỗi lần nhập.`;
@@ -134,8 +124,6 @@ function resolveImportInventoryErrorMessage(error: unknown): string {
   }
 }
 
-// Đọc file ở server fn rồi POST /api/inventory-supplies/import — BE kiểm từng dòng, sinh phiếu điều
-// chỉnh kiểm kê và ghi sổ ngay. Caller invalidate các query đọc tồn.
 export const importInventoryFile = createServerFn({ method: 'POST' })
   .validator(validateImportFormData)
   .handler(async ({ data }): Promise<InventoryImportResult> => {

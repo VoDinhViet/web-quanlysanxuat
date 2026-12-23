@@ -32,13 +32,10 @@ export const createProductionJobIssuesStepItems: CreateProductionJobIssuesStepIt
   ];
 
 type CreateProductionJobIssuesStepsTabsProps = {
-  // Step 2 only opens once at least one item is picked.
   canGoToDetails: boolean;
   pickedCount: number;
 };
 
-// Only the trigger strip — Tabs root + TabsContent panels live in
-// CreateProductionJobIssuesDialog.tsx.
 export function CreateProductionJobIssuesStepsTabs({
   canGoToDetails,
   pickedCount,

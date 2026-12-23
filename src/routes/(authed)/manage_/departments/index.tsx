@@ -7,8 +7,6 @@ import { departmentsSearchSchema } from '@/features/departments/schemas/departme
 
 export const Route = createFileRoute('/(authed)/manage_/departments/')({
   validateSearch: departmentsSearchSchema,
-  // No loaderDeps: a search-box navigation must not create a new route match (that would
-  // re-trigger this loader and blank the outlet). DepartmentsPage reads the list itself.
   loader: ({ context, location }) => {
     return context.queryClient.query({
       ...departmentsQueryOptions(
@@ -18,8 +16,5 @@ export const Route = createFileRoute('/(authed)/manage_/departments/')({
     });
   },
   component: DepartmentsPage,
-  // The parent route.tsx already renders the real PageTitleBar and never pends, so this only
-  // needs to blank the content area — not LayoutPagePending's full-page header placeholder,
-  // which would stack under the real one.
   pendingComponent: PagePending,
 });

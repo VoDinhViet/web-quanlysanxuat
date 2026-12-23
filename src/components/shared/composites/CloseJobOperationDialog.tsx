@@ -25,9 +25,6 @@ type CloseJobOperationDialogProps = {
   trigger: ReactElement;
 };
 
-// Needs production-execution:close. A Dialog (not AlertDialog) because a legacy Job needs a
-// reason; an NG-threshold Job (inputQuantity set) only confirms.
-// Same data layer split as JobOperationReportDialog: the mutation lives in `production-jobs`.
 export function CloseJobOperationDialog({
   row,
   trigger,
@@ -38,7 +35,6 @@ export function CloseJobOperationDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-md">
-        {/* The dialog unmounts content while closed, so the form re-mounts fresh each time. */}
         <CloseJobOperationForm row={row} onClose={() => setOpen(false)} />
       </DialogContent>
     </Dialog>

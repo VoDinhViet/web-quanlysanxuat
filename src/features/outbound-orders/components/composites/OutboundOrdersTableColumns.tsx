@@ -59,7 +59,6 @@ export const outboundOrdersColumns = col.columns([
     meta: { headerClassName: 'min-w-36' },
   }),
 
-  // Số PO của khách — mảng (1 DO gộp nhiều đơn) nên cắt bằng `truncate`, danh sách đầy đủ nằm ở tooltip.
   col.accessor((row) => row.buyerPoNos.join(', '), {
     id: 'poOrReason',
     header: 'PO / Lý do',
@@ -102,7 +101,6 @@ export const outboundOrdersColumns = col.columns([
     cell: ({ getValue }) => <OutboundOrderStatusBadge status={getValue()} />,
   }),
 
-  // DO chưa giao chưa có hóa đơn để nhập nên chỉ hiện huy hiệu khi đã giao; còn lại để "—".
   col.accessor('invoiceStatus', {
     header: 'Hóa đơn',
     meta: {

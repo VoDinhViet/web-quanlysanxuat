@@ -23,8 +23,6 @@ type OutboundOrdersTableProps = {
   isPending: boolean;
 };
 
-// Bảng danh sách phiếu giao hàng (DO) — tự dựng useReactTable/flexRender thay vì qua một khung
-// DataTable dùng chung, để mỗi trang danh sách tự do tiến hoá riêng.
 export function OutboundOrdersTable({
   rows,
   pagination,

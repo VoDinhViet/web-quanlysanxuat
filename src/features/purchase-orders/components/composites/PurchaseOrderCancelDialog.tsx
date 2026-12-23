@@ -39,10 +39,6 @@ type PurchaseOrderCancelDialogProps = {
   trigger: ReactElement;
 };
 
-// PENDING_CONFIRMATION/ORDERED → CANCELLED (terminal), reason required — mirrors
-// RejectQuotationDialog.tsx. A Dialog (not AlertDialog) because it needs a text field. When the PO
-// came from an APPROVED RFQ the user also picks what happens to that RFQ: leave it alone ("Không
-// mua nữa") or reopen it to DRAFT so the price can be fixed and re-approved.
 export function PurchaseOrderCancelDialog({
   purchaseOrder,
   trigger,
@@ -53,8 +49,6 @@ export function PurchaseOrderCancelDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-xl">
-        {/* The dialog unmounts content while closed, so the form (and its mutation state)
-            re-mounts fresh each time the dialog opens. */}
         <PurchaseOrderCancelForm
           purchaseOrder={purchaseOrder}
           onClose={() => setOpen(false)}

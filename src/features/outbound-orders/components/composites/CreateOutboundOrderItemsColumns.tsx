@@ -34,12 +34,6 @@ type BuildCreateOutboundOrderItemColumnsArgs = {
   ) => UnfulfilledOrderItem | undefined;
 };
 
-// Own useReactTable columns cho bước ② — mỗi ô ghi trực tiếp vào `itemsField` qua row.index, cùng
-// idiom CreateOutsourcingReceiptItemsColumns.tsx. Order/Job/Item/Unit/SL đặt không nằm trong item
-// value (schema chỉ giữ 5 field gửi BE) — tra lại qua `lookupUnfulfilledOrderItem` (cache React
-// Query, xem useUnfulfilledOrderItemLookup). SL giao vượt "SL đặt" vẫn gõ được (không khoá phím);
-// dòng cảnh báo dưới ô chỉ là gợi ý hiển thị — BE tự chặn khi tạo phiếu (E193), FE không chặn nút
-// submit nữa.
 export function buildCreateOutboundOrderItemColumns({
   itemsField,
   disabled,

@@ -2,11 +2,6 @@ import type { PurchaseQuotationDetail } from '@/lib/types/purchase-quotation.typ
 import { PurchaseQuotationStatus } from '@/lib/types/purchase-quotation.type';
 import type { TimelineStep } from '@/lib/types/timeline.type';
 
-// Every step's state derives from `status`, never from a timestamp's mere presence — a
-// reopened quotation (APPROVED → DRAFT) keeps its old `approvedAt`/`approverBy` as history (the
-// backend never clears them), and a re-sent-then-reopened quotation can even keep a stale
-// `sentAt` from a previous cycle. Reading `status` as the single source of truth is what keeps
-// this timeline honest across a reopen.
 export function buildQuotationTimeline(
   purchaseQuotation: PurchaseQuotationDetail,
 ): TimelineStep[] {
@@ -16,8 +11,6 @@ export function buildQuotationTimeline(
     purchaseQuotation.status === PurchaseQuotationStatus.REJECTED ||
     purchaseQuotation.status === PurchaseQuotationStatus.CANCELLED
   ) {
-    // CANCELLED = cancelled after approval (its last PO was cancelled with "Không mua nữa");
-    // REJECTED = not approved while pending approval.
     const isCancelled =
       purchaseQuotation.status === PurchaseQuotationStatus.CANCELLED;
 

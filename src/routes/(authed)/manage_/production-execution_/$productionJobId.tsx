@@ -13,14 +13,10 @@ export const Route = createFileRoute(
   '/(authed)/manage_/production-execution_/$productionJobId',
 )({
   validateSearch: productionExecutionJobSearchSchema,
-  // Unlike the list routes' deliberate "no loaderDeps" (avoids re-triggering on every filter
-  // keystroke), this route's entire dataset depends on `operationId` — it SHOULD re-run the
-  // loader when it changes.
   loaderDeps: ({ search }) => ({ operationId: search.operationId }),
   beforeLoad: ({ params }) => {
     if (!z.uuid().safeParse(params.productionJobId).success) throw notFound();
   },
-  // Thiếu `operationId` (link cũ/gõ tay): bỏ qua loader, trang tự quay về màn chọn công đoạn.
   loader: ({ context, params, deps }) =>
     deps.operationId
       ? Promise.all([

@@ -7,8 +7,6 @@ const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 export const getCurrentProfile = createServerFn({ method: 'GET' }).handler(
   async (): Promise<AuthUserProfile> => {
-    // Cùng lý do get-current-session.api.ts: chặn cache HTTP trả nhầm hồ sơ của tài khoản trước
-    // đó sau khi đổi tài khoản mà không F5 (BUG-005).
     setResponseHeader('Cache-Control', 'no-store');
 
     try {

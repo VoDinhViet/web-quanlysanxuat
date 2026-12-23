@@ -18,9 +18,6 @@ type PurchaseOrderDetailActionsProps = {
   purchaseOrder: PurchaseOrderDetail;
 };
 
-// Header-level status actions. Xác nhận đặt hàng dùng `purchasing:update` (cùng quyền sửa PO);
-// Huỷ PO dùng `purchasing:approve` (khác quyền sửa — backend đòi rõ ràng), nên 2 nút đứng cạnh
-// nhau khi DRAFT thay vì gộp vào 1 status switch như PurchaseQuotationDetailActions.tsx.
 export function PurchaseOrderDetailActions({
   purchaseOrder,
 }: PurchaseOrderDetailActionsProps) {
@@ -30,7 +27,6 @@ export function PurchaseOrderDetailActions({
     purchaseOrder.expectedDate !== null &&
     purchaseOrder.items.every((item) => item.unitPrice !== null);
 
-  // Goods still in stock (net of supplier returns) block cancelling.
   const hasReceivedGoods = purchaseOrder.items.some(
     (item) => item.receivedQuantity > 0,
   );

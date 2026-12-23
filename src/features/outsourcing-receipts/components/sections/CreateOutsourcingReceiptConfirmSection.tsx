@@ -37,10 +37,6 @@ function PreviewField({ label, value, className }: PreviewFieldProps) {
   );
 }
 
-// Bước ③ — xem lại toàn bộ phiếu trước khi tạo, cùng aesthetic "phiếu kho" của
-// CreateOutsourcingOrderConfirmSection.tsx. NCC lấy thẳng từ dòng đã chọn (`items[0].supplierName`)
-// thay vì fetch lại danh sách NCC — mọi dòng luôn cùng 1 NCC vì đã chọn cố định từ đầu bước ①
-// (BE chặn khác NCC — E187), nên không cần gộp theo Set như trước.
 export const CreateOutsourcingReceiptConfirmSection = withForm({
   defaultValues: createOutsourcingReceiptFormDefaultValues,
   props: {},

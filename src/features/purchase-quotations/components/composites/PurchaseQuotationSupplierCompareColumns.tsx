@@ -26,9 +26,7 @@ type BuildPurchaseQuotationSupplierCompareColumnsArgs = {
   isApproved: boolean;
   itemQuantity?: number;
   itemUnit?: string;
-  // VND per 1 USD, so VND and USD quotes can be compared.
   exchangeRate: number;
-  // In VND.
   minPrice?: number;
   minLeadTime?: number;
 };
@@ -43,7 +41,6 @@ export function buildPurchaseQuotationSupplierCompareColumns({
   minLeadTime,
 }: BuildPurchaseQuotationSupplierCompareColumnsArgs) {
   return purchaseQuotationSupplierColumnHelper.columns([
-    // Cột 1: Chọn trúng thầu (khi duyệt) hoặc Badge Trúng thầu (khi đã duyệt)
     purchaseQuotationSupplierColumnHelper.display({
       id: 'select',
       header: 'Trúng thầu',
@@ -82,7 +79,6 @@ export function buildPurchaseQuotationSupplierCompareColumns({
       },
     }),
 
-    // Cột 2: Nhà cung cấp & Lịch sử mua gần nhất (2 tầng thông tin)
     purchaseQuotationSupplierColumnHelper.accessor((row) => row.supplier.name, {
       id: 'supplierName',
       header: 'Nhà cung cấp & Lịch sử',
@@ -101,7 +97,6 @@ export function buildPurchaseQuotationSupplierCompareColumns({
 
         return (
           <div className="space-y-0.5">
-            {/* Tầng 1: Tên NCC + Badge Giá thấp nhất */}
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="font-medium text-foreground">
                 {supplier.supplier.name}
@@ -117,7 +112,6 @@ export function buildPurchaseQuotationSupplierCompareColumns({
               )}
             </div>
 
-            {/* Tầng 2: Lịch sử mua gần nhất */}
             <p className="text-xs text-muted-foreground tabular-nums">
               {lastPurchase ? (
                 <>
@@ -147,7 +141,6 @@ export function buildPurchaseQuotationSupplierCompareColumns({
       },
     }),
 
-    // Cột 3: Đơn giá & Đơn vị báo giá (chỉ rõ ĐVT của NCC hay ĐVT gốc)
     purchaseQuotationSupplierColumnHelper.display({
       id: 'unitPriceAndSpec',
       header: 'Đơn giá & Quy cách',
@@ -166,7 +159,6 @@ export function buildPurchaseQuotationSupplierCompareColumns({
 
         return (
           <div className="space-y-0.5">
-            {/* Tầng 1: Đơn giá báo kèm ĐVT áp dụng */}
             <p className="text-xs font-semibold text-foreground tabular-nums">
               {unitPrice !== null ? (
                 <>
@@ -195,7 +187,6 @@ export function buildPurchaseQuotationSupplierCompareColumns({
               </p>
             )}
 
-            {/* Tầng 2: Nhãn phân biệt rõ ĐVT của NCC hay ĐVT gốc */}
             <p className="text-[11px] tabular-nums">
               {isSupplierUnit ? (
                 <span className="inline-flex items-center gap-1 font-medium text-amber-600 dark:text-amber-400">
@@ -220,7 +211,6 @@ export function buildPurchaseQuotationSupplierCompareColumns({
       },
     }),
 
-    // Cột 4: Thành tiền quy đổi & Diễn giải cơ sở quy đổi
     purchaseQuotationSupplierColumnHelper.display({
       id: 'totalAmount',
       header: 'Thành tiền quy đổi',
@@ -248,7 +238,6 @@ export function buildPurchaseQuotationSupplierCompareColumns({
 
         return (
           <div className="space-y-0.5">
-            {/* Tầng 1: Tổng tiền nổi bật */}
             <p className="text-xs font-bold text-primary tabular-nums">
               {decimalFormatter.format(total)}{' '}
               {currencySymbols[supplier.currency]}
@@ -266,7 +255,6 @@ export function buildPurchaseQuotationSupplierCompareColumns({
               </p>
             )}
 
-            {/* Tầng 2: Diễn giải quy đổi chi tiết */}
             {isSupplierUnit ? (
               <div className="space-y-0.2 text-[10.5px] tabular-nums">
                 <p className="text-muted-foreground">
@@ -294,7 +282,6 @@ export function buildPurchaseQuotationSupplierCompareColumns({
       },
     }),
 
-    // Cột 5: Tiến độ (isShortestLeadTime), Tệp & Ghi chú (2 tầng thông tin)
     purchaseQuotationSupplierColumnHelper.display({
       id: 'leadTimeAndNotes',
       header: 'Tiến độ & Ghi chú',
@@ -313,7 +300,6 @@ export function buildPurchaseQuotationSupplierCompareColumns({
 
         return (
           <div className="space-y-1">
-            {/* Tầng 1: Leadtime + Badge Giao nhanh nhất (isShortestLeadTime) */}
             <div className="flex flex-wrap items-center gap-1.5 text-xs text-foreground">
               <IconClock className="size-3.5 shrink-0 text-muted-foreground" />
               <span className="font-medium tabular-nums">
@@ -332,7 +318,6 @@ export function buildPurchaseQuotationSupplierCompareColumns({
               )}
             </div>
 
-            {/* Tầng 2: Tệp đính kèm & Ghi chú */}
             <div className="flex items-center gap-2 text-xs">
               <QuotationSupplierAttachmentCell
                 supplierName={supplier.supplier.name}

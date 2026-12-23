@@ -12,11 +12,6 @@ const getItemInventorySchema = z.object({
   itemId: z.uuid(),
 });
 
-// `GET /api/inventory-products?itemId=&limit=1` — backend's GetInventoryProductsReqDto.itemId
-// filter (be-quanlysanxuat's InventoryProductsService.getInventoryProducts). Unwraps the single
-// row. Falls back to `null` when the list comes back empty so the page can render a "chưa có dữ
-// liệu tồn kho" state instead of throwing, same non-blocking-degrade posture as the rest of this
-// endpoint family.
 export const getItemInventory = createServerFn({ method: 'GET' })
   .validator(getItemInventorySchema)
   .handler(async ({ data }): Promise<ProductInventoryItem | null> => {

@@ -13,17 +13,6 @@ type JobOperationReportDialogProps = {
   trigger: ReactElement;
 };
 
-// Bấm "Nhập báo cáo" ở một dòng → mở dialog nhập ngay cho đúng công đoạn của dòng đó. Dialog
-// unmounts nội dung khi đóng, nên form (và state mutation của nó) luôn khởi tạo mới mỗi lần mở,
-// cùng idiom OutboundOrderRejectDialog.tsx.
-//
-// Dùng chung bởi 2 màn (production-execution's "DANH SÁCH COMPONENT" và production-jobs' "Công đoạn
-// sản xuất") — cả hai render đúng 1 entity (`ProductionJobOperation`), 1 mutation, không có prop
-// biến thể nào giữa 2 nơi gọi. Data layer (schema/
-// server-function/mutation hook) ở lại `production-jobs` (chủ sở hữu entity); component này gọi
-// ngược qua `@/features/production-jobs/api` — đúng
-// `qlsx/shared-reads-features-through-the-barrel` (eslint.config.js), cùng khuôn `useLogout`
-// (`@/features/auth/api`) mà PageTitleBar.tsx đang dùng.
 export function JobOperationReportDialog({
   row,
   productionJobId,
@@ -47,9 +36,6 @@ export function JobOperationReportDialog({
   );
 }
 
-// Gộp 2 tầng lý do khoá đang tách rời trước migration này: job-level (Job chưa `start`/đã xong)
-// và row-level (công đoạn OUTSOURCE tự cập nhật qua OS-IN, không nhập tay; công đoạn Lắp ráp FG
-// chưa thể báo khi còn chi tiết khác chưa xong) — ưu tiên job-level trước.
 export function resolveJobOperationReportDisabledReason(
   jobStatus: ProductionJobStatus,
   operationType: OperationType,

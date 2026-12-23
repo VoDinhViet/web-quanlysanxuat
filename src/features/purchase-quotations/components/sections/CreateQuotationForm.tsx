@@ -78,8 +78,6 @@ export function CreateQuotationForm() {
 
   const [step, setStep] = useState<CreateQuotationWizardStep>('items');
 
-  // RAC's onSelectionChange returns a `Key` (string | number); `find` narrows it back
-  // without a cast, and an unrecognised value simply doesn't switch steps.
   function handleStepChange(key: Key) {
     const nextStep = createQuotationStepItems.find(
       (item) => item.value === String(key),
@@ -90,10 +88,6 @@ export function CreateQuotationForm() {
     }
   }
 
-  // Auto-restore a saved draft into the form once, after localStorage hydrates. Always resumes on
-  // step 1 (even if the draft already had items picked) — the picker re-shows them pre-checked,
-  // so resuming still asks the user to confirm the selection before step 2, same gate a fresh
-  // form goes through.
   useEffect(() => {
     if (!draftRestoredRef.current && draft) {
       draftRestoredRef.current = true;

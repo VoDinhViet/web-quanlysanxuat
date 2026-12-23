@@ -15,7 +15,6 @@ const purchaseOrderItemColumnHelper = createColumnHelper<
 
 type BuildPurchaseOrderItemColumnsArgs = {
   currency: Currency;
-  // Only the VAT rate is editable; quantity and unit price follow the quotation.
   editable: boolean;
 };
 
@@ -26,7 +25,6 @@ export function buildPurchaseOrderItemColumns({
   const symbol = currencySymbols[currency];
 
   return purchaseOrderItemColumnHelper.columns([
-    // Cột 1: STT
     purchaseOrderItemColumnHelper.display({
       id: 'index',
       header: 'STT',
@@ -37,7 +35,6 @@ export function buildPurchaseOrderItemColumns({
       },
     }),
 
-    // Cột 2: Vật tư & Nguồn yêu cầu (ảnh + tên + mã vật tư + mã PR + ngày cần + ghi chú)
     purchaseOrderItemColumnHelper.display({
       id: 'product',
       header: 'Vật tư & Nguồn yêu cầu',
@@ -48,7 +45,6 @@ export function buildPurchaseOrderItemColumns({
       cell: ({ row }) => <PurchaseOrderItemProductCell item={row.original} />,
     }),
 
-    // Cột 3: Số lượng đặt & Tiến độ giao nhận (2 tầng thông tin gộp SL đặt, ĐVT NCC, đã nhận, còn lại)
     purchaseOrderItemColumnHelper.display({
       id: 'quantityAndProgress',
       header: 'Số lượng & Giao nhận',
@@ -71,7 +67,6 @@ export function buildPurchaseOrderItemColumns({
 
         return (
           <div className="space-y-1">
-            {/* Tầng 1: Số lượng đặt (theo ĐVT gốc và ĐVT NCC nếu có) */}
             <div className="flex items-baseline justify-end gap-1.5 tabular-nums">
               <span className="text-xs font-semibold text-foreground">
                 {decimalFormatter.format(ordered)} {itemUnit}
@@ -84,7 +79,6 @@ export function buildPurchaseOrderItemColumns({
               )}
             </div>
 
-            {/* Tầng 2: Tiến độ giao nhận + Cảnh báo màu sắc */}
             <div className="flex flex-col items-end gap-0.5 text-[11px] tabular-nums">
               <div className="flex items-center gap-1.5">
                 <span
@@ -124,7 +118,6 @@ export function buildPurchaseOrderItemColumns({
       },
     }),
 
-    // Cột 4: Đơn giá PO & Quy cách (2 tầng thông tin)
     purchaseOrderItemColumnHelper.display({
       id: 'unitPriceAndSpec',
       header: 'Đơn giá & Quy cách',
@@ -144,7 +137,6 @@ export function buildPurchaseOrderItemColumns({
 
         return (
           <div className="space-y-0.5">
-            {/* Tầng 1: Đơn giá kèm ĐVT áp dụng */}
             <p className="text-xs font-semibold text-foreground tabular-nums">
               {unitPrice !== null ? (
                 <>
@@ -160,7 +152,6 @@ export function buildPurchaseOrderItemColumns({
               )}
             </p>
 
-            {/* Tầng 2: Phân định ĐVT của NCC hay ĐVT gốc */}
             <p className="text-[11px] tabular-nums">
               {isSupplierUnit ? (
                 <span className="inline-flex items-center gap-1 font-medium text-amber-600 dark:text-amber-400">
@@ -182,7 +173,6 @@ export function buildPurchaseOrderItemColumns({
       },
     }),
 
-    // Cột 5: Thành tiền quy đổi & Diễn giải cơ sở quy đổi
     purchaseOrderItemColumnHelper.display({
       id: 'lineTotal',
       header: 'Thành tiền quy đổi',
@@ -207,12 +197,10 @@ export function buildPurchaseOrderItemColumns({
 
         return (
           <div className="space-y-0.5">
-            {/* Tầng 1: Tổng tiền nổi bật */}
             <p className="text-xs font-bold text-primary tabular-nums">
               {decimalFormatter.format(item.lineTotal)} {symbol}
             </p>
 
-            {/* Tầng 2: Diễn giải quy đổi chi tiết */}
             {isSupplierUnit ? (
               <div className="space-y-0.2 text-[10.5px] tabular-nums">
                 <p className="text-muted-foreground">
@@ -238,7 +226,6 @@ export function buildPurchaseOrderItemColumns({
       },
     }),
 
-    // Columns 6-7: line VAT (rate and amount) and the line amount with VAT
     purchaseOrderItemColumnHelper.display({
       id: 'vat',
       header: 'Thuế VAT',

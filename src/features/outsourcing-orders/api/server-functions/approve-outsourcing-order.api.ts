@@ -17,7 +17,6 @@ function resolveApproveOutsourcingOrderErrorMessage(error: unknown): string {
   }
 }
 
-// PENDING_APPROVAL → APPROVED — xem OutsourcingOrderDetailActions.tsx.
 export const approveOutsourcingOrder = createServerFn({ method: 'POST' })
   .validator(z.object({ outsourcingOrderId: z.uuid() }))
   .handler(async ({ data }): Promise<void> => {

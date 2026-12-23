@@ -10,14 +10,6 @@ import {
   toIsoDate,
 } from '@/lib/zod-transforms';
 
-// Wire contract for the `credential` field of PATCH /api/users/:userId. `credentialId` is
-// UI-only: present means the employee already has an ERP account, so the password may be
-// left blank (blank = keep the current password); absent means submitting this object
-// provisions a brand-new account, so the password becomes required (mirrors BE's E207). The
-// object transform below strips it from the payload, same as orderItemFormSchema strips
-// productLabel/productUnit (orders/schemas/order-item-form.schema.ts). Password is not
-// .trim(): leading/trailing whitespace could be intentional, unlike the other optional
-// fields below. `roleId` is optional, same reasoning as create-user.schema.ts.
 export const updateCredentialSchema = z
   .object({
     credentialId: z.string().optional(),
@@ -48,11 +40,6 @@ export const updateCredentialSchema = z
   })
   .transform(({ credentialId, ...credential }) => credential);
 
-// Wire contract for PATCH /api/users/:userId — also the client-side onSubmit validator for
-// UpdateUserForm. `userId` lives directly in the form's own state (the update flow's sections
-// are their own components, not shared with CreateUserForm), so mutationFn receives the form
-// value as-is — no manual id merge at the call site. Deliberately shares no field definitions
-// with create-user.schema.ts: the two flows evolve independently.
 export const updateUserSchema = z.object({
   userId: z.uuid(),
   fullName: z
@@ -100,9 +87,6 @@ export const updateUserSchema = z.object({
 
 export type UpdateUserSchema = z.input<typeof updateUserSchema>;
 
-// Only used for withForm's type inference in the update flow's own sections — the real values
-// always come from UpdateUserForm's own `defaultValues` (getUpdateUserDefaultValues), so
-// placeholders here are harmless.
 export const updateUserFormDefaultValues: UpdateUserSchema = {
   userId: '',
   fullName: '',
@@ -120,10 +104,6 @@ export const updateUserFormDefaultValues: UpdateUserSchema = {
   credential: undefined,
 };
 
-// User → raw form values: nullable fields become "", ISO datetimes become the yyyy-MM-dd
-// strings the date pickers work with. `credential` carries the existing ERP account's id
-// — updateCredentialSchema reads it to allow a blank password (blank = keep the current
-// password); an employee with no account yet gets undefined.
 export function getUpdateUserDefaultValues(user: User): UpdateUserSchema {
   return {
     userId: user.id,

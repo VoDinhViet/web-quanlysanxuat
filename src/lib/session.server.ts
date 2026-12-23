@@ -19,9 +19,6 @@ function requireSessionSecret(): string {
   return secret;
 }
 
-// `getCookie` only sees the incoming request, so a session saved earlier in the
-// same request (token refresh) would be re-read stale. Writes are mirrored here,
-// per request, and take precedence on read.
 const cookiesWrittenByRequest = new WeakMap<Request, Map<string, string>>();
 
 function createRequestCookieJar(): CookieJar {
@@ -41,7 +38,6 @@ function createRequestCookieJar(): CookieJar {
   };
 }
 
-// An explicit `maxAge: undefined` is iron-session's way to ask for a browser-session cookie.
 function buildSessionOptions(persist: boolean): SessionOptions {
   return {
     cookieName: SESSION_COOKIE_NAME,
@@ -58,11 +54,6 @@ function buildSessionOptions(persist: boolean): SessionOptions {
 }
 
 type AppSessionOptions = {
-  /**
-   * false → no cookie maxAge, so the session ends when the browser closes
-   * ("duy trì đăng nhập" unchecked). Pass it at login only; later calls omit it
-   * and follow the `persist` flag stored in the session.
-   */
   persist?: boolean;
 };
 
@@ -79,7 +70,6 @@ export async function getAppSession(options: AppSessionOptions = {}) {
   return session;
 }
 
-// A missing `sessionExpires` counts as expired: login always sets it.
 export function isSessionExpired(session: AppSessionData): boolean {
   return !session.sessionExpires || session.sessionExpires <= Date.now();
 }

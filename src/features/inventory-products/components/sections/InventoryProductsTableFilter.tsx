@@ -68,7 +68,6 @@ export function InventoryProductsTableFilter() {
 
   return (
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
-      {/* Ô lọc và các nút hành động chung 1 hàng */}
       <div className="flex flex-wrap items-end gap-3">
         <div className="min-w-56 flex-1 space-y-1.5">
           <Label

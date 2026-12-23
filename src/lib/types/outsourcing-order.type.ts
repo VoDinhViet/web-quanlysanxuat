@@ -1,15 +1,8 @@
-// Domain types for Gia công ngoài — Xuất đi gia công (OS-OUT).
-
 import type { FileResource } from '@/lib/types/file.type';
 import type { SupplierRef } from '@/lib/types/supplier.type';
 import type { UnitRef } from '@/lib/types/unit.type';
 import type { UserRef } from '@/lib/types/user.type';
 
-// Khớp `OutsourcingOrderStatus` bên BE (be-quanlysanxuat/src/database/schemas/inventory/
-// outsourcing-orders.ts) — vừa là trạng thái chứng từ vừa là tiến độ nhận hàng, gộp làm một cột DB.
-// Phiếu đi DRAFT → PENDING_APPROVAL → APPROVED (hoặc REJECTED, sửa rồi gửi lại) → SENT khi xác nhận
-// xuất gia công; từ SENT trở đi mới nhận hàng về được. BE không tính "quá hạn" thành giá trị riêng
-// nên không có OVERDUE.
 export const OutsourcingOrderStatus = {
   DRAFT: 'DRAFT',
   PENDING_APPROVAL: 'PENDING_APPROVAL',
@@ -40,7 +33,6 @@ export const outsourcingOrderStatusLabels: Record<
   [OutsourcingOrderStatus.CANCELLED]: 'Đã hủy',
 };
 
-// Khớp `OutsourcingOrderOrigin` bên BE: phiếu lập từ công đoạn của Job hay lập thủ công.
 export const OutsourcingOrderOrigin = {
   FROM_JOB: 'FROM_JOB',
   MANUAL: 'MANUAL',
@@ -49,7 +41,6 @@ export const OutsourcingOrderOrigin = {
 export type OutsourcingOrderOrigin =
   (typeof OutsourcingOrderOrigin)[keyof typeof OutsourcingOrderOrigin];
 
-// Chỉ phiếu nháp hoặc bị từ chối mới sửa và gửi duyệt được (khớp `EDITABLE_STATUSES` bên BE).
 export function canUpdateOutsourcingOrder(
   status: OutsourcingOrderStatus,
 ): boolean {
@@ -59,8 +50,6 @@ export function canUpdateOutsourcingOrder(
   );
 }
 
-// Mô tả dài cho Legend (OutsourcingOrderLegend.tsx) — cùng khuôn `purchaseOrderProgressDescriptions`
-// (purchase-order.type.ts).
 export const outsourcingOrderStatusDescriptions: Record<
   OutsourcingOrderStatus,
   string
@@ -79,31 +68,23 @@ export const outsourcingOrderStatusDescriptions: Record<
   [OutsourcingOrderStatus.CANCELLED]: 'Phiếu đã bị hủy',
 };
 
-// Mirrors PageOutsourcingOrderRes (GET /outsourcing-orders, danh sách) 1:1 — riêng biệt với
-// OutsourcingOrderDetail bên dưới (không compose type này lên cái kia): hai endpoint khác nhau
-// thật sự.
 export type OutsourcingOrder = {
   id: string;
-  code: string; // e.g. OS-OUT-0001
+  code: string;
   supplier: SupplierRef;
   sendDate: string;
-  expectedReturnDate: string | null; // có thể chưa đặt
+  expectedReturnDate: string | null;
   origin: OutsourcingOrderOrigin;
   status: OutsourcingOrderStatus;
   note: string | null;
   creatorBy: UserRef | null;
-  totalQuantity: number; // Tổng SL gửi mọi dòng
-  receivedQuantity: number; // Tổng SL đã nhận mọi dòng (phiếu OS-IN POSTED)
-  remainingQuantity: number; // = totalQuantity - receivedQuantity, BE tính sẵn
+  totalQuantity: number;
+  receivedQuantity: number;
+  remainingQuantity: number;
   createdAt: string;
   updatedAt: string;
 };
 
-// Mirrors OutsourcingOrderItemRes (1 dòng của phiếu — mỗi dòng 1 công đoạn/part).
-// `itemCode`/`itemName` là snapshot bắt buộc và là nguồn hiển thị chính; `item`/`unit` chỉ có khi
-// node gửi đi là SUPPLY (node COMPONENT không phải một item → null). `plannedQuantity` và
-// `sentByOtherOrdersQuantity` tính lại lúc đọc, dùng để dựng form sửa phiếu nháp (còn được gửi =
-// định mức − đã gửi ở phiếu khác).
 export type OutsourcingOrderItem = {
   id: string;
   productionJobOperationId: string | null;
@@ -113,12 +94,12 @@ export type OutsourcingOrderItem = {
   itemName: string;
   item: { id: string; code: string; name: string } | null;
   unit: UnitRef | null;
-  image: FileResource | null; // ảnh node BOM của Job
+  image: FileResource | null;
   productionJob: { id: string; code: string } | null;
   operationCode: string;
   operationName: string;
-  quantity: number; // SL gửi dòng này
-  receivedQuantity: number; // SL đã nhận (Σ dòng OS-IN POSTED trỏ dòng này)
+  quantity: number;
+  receivedQuantity: number;
   plannedQuantity: number | null;
   sentByOtherOrdersQuantity: number;
   weight: number | null;
@@ -126,10 +107,6 @@ export type OutsourcingOrderItem = {
   note: string | null;
 };
 
-// Mirrors OutsourcingOrderRes (GET /outsourcing-orders/:id) — riêng biệt với OutsourcingOrder
-// ở trên (xem comment tại đó). BE hiện chưa join warehouse/items cho endpoint chi tiết (trang chi
-// tiết đọc items qua route riêng, `GET /outsourcing-orders/:id/items`). `posterBy`/`postedAt` chỉ có
-// từ khi xác nhận xuất (SENT); `rejectionReason` chỉ có khi đang REJECTED.
 export type OutsourcingOrderDetail = {
   id: string;
   code: string;
@@ -141,7 +118,7 @@ export type OutsourcingOrderDetail = {
   totalQuantity: number;
   receivedQuantity: number;
   remainingQuantity: number;
-  hasActiveReceipts: boolean; // còn OS-IN chưa hủy → BE chặn hủy phiếu (E169)
+  hasActiveReceipts: boolean;
   note: string | null;
   creatorBy: UserRef | null;
   posterBy: UserRef | null;
@@ -156,28 +133,20 @@ export type OutsourcingOrderDetail = {
   updatedAt: string;
 };
 
-// One row per công đoạn OUTSOURCE as-used of a Job — the create-wizard picker's source, also
-// reused by ProductionJobOperationsTab.tsx to know how much a Job's own operation has already
-// been sent. Mirrors `GET /outsourcing-orders/outsourceable-operations` (OutsourceableOperationRes)
-// 1:1, wire-nested — no client-side flattening needed (get-outsourceable-operations.api.ts just
-// returns response.data). `job`/`bomItem`/`operation` are inlined (each used exactly once, no
-// other domain reuses these exact ref shapes — same idiom as `job: {id, code} | null` in
-// outbound-order.type.ts); `unit` reuses the shared `UnitRef` type since that ref shape repeats
-// across every domain.
 export type OutsourceableOperation = {
-  productionJobOperationId: string; // id gửi lại khi tạo phiếu
-  productionJobBomItemId: string; // node BOM của Job — gửi lại khi tạo phiếu
-  itemId: string | null; // vật tư tham khảo, chỉ khi node là SUPPLY; null với node COMPONENT
+  productionJobOperationId: string;
+  productionJobBomItemId: string;
+  itemId: string | null;
   job: { id: string; code: string };
-  bomItem: { code: string; name: string }; // snapshot BOM của Job — gửi lại làm itemCode/itemName
+  bomItem: { code: string; name: string };
   operation: {
-    operationId: string | null; // liên kết tham khảo tới công đoạn danh mục — null nếu mất liên kết
+    operationId: string | null;
     code: string;
     name: string;
   };
-  unit: UnitRef | null; // chỉ khi node là SUPPLY
-  image: FileResource | null; // ảnh node BOM của Job
-  plannedQuantity: number; // SL định mức (theo Job) — đóng băng lúc duyệt LSX
-  sentQuantity: number; // SL đã gửi (OS-OUT trước, POSTED)
-  remainingQuantity: number; // Còn được phép gửi = plannedQuantity − sentQuantity (BE tính SQL)
+  unit: UnitRef | null;
+  image: FileResource | null;
+  plannedQuantity: number;
+  sentQuantity: number;
+  remainingQuantity: number;
 };

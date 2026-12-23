@@ -12,8 +12,6 @@ function getSnapshot() {
   return window.innerWidth < MOBILE_BREAKPOINT;
 }
 
-// SSR has no viewport to check — match the old hook's pre-mount value (falsy)
-// so hydration doesn't mismatch; the real value takes over on the client.
 function getServerSnapshot() {
   return false;
 }

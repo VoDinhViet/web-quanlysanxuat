@@ -3,7 +3,6 @@ import { z } from 'zod';
 import { resolvePaymentRequestItemsErrorMessage } from '@/features/payment-requests/api/server-functions/resolve-payment-request-items-error';
 import { http, logHttpError } from '@/lib/http';
 
-// The removed quantity goes back to the billable list.
 export const removePaymentRequestItem = createServerFn({ method: 'POST' })
   .validator(z.object({ paymentRequestId: z.uuid(), itemId: z.uuid() }))
   .handler(async ({ data }): Promise<void> => {

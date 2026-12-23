@@ -10,7 +10,6 @@ const statuses = Object.values(InventoryIssueStatus);
 export function InventoryIssuesLegend() {
   return (
     <div className="grid grid-cols-1 gap-4 rounded-lg bg-card p-4 text-xs shadow-card sm:p-5 lg:grid-cols-2">
-      {/* Ghi chú trạng thái */}
       <div className="space-y-2.5">
         <div className="flex items-center gap-1.5 font-medium text-foreground">
           <Info className="size-4 text-primary" />
@@ -31,7 +30,6 @@ export function InventoryIssuesLegend() {
         </ul>
       </div>
 
-      {/* Tips */}
       <div className="space-y-2.5 border-t border-border/60 pt-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-5">
         <div className="flex items-center gap-1.5 font-medium text-foreground">
           <Lightbulb className="size-4 text-amber-500" />

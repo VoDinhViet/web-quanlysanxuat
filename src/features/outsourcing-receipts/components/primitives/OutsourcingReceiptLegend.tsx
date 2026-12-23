@@ -8,8 +8,6 @@ import {
 } from '@/lib/types/outsourcing-receipt.type';
 import { cn } from '@/lib/utils';
 
-// Chỉ POSTED/CANCELLED — DRAFT không còn phát sinh (docs/decisions/outsourcing-no-draft.md phía
-// be-quanlysanxuat), không liệt kê ở đây dù type `InventoryDocumentStatus` vẫn giữ 3 giá trị.
 const docStatuses = [
   InventoryDocumentStatus.POSTED,
   InventoryDocumentStatus.CANCELLED,

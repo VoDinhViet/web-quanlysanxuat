@@ -21,11 +21,6 @@ type ProductionJobHeaderActionsProps = {
   job: ProductionJobDetail;
 };
 
-// Actions follow the one-way lifecycle PENDING → IN_PROGRESS → WAITING_QC → WAITING_DELIVERY →
-// COMPLETED. Order: secondary (outline) first, the one primary action of the current status last.
-// "Tải lại"/"Xác nhận" hide outside PENDING and "Lập kế hoạch" outside IN_PROGRESS; only "Yêu cầu
-// OQC" stays always-rendered + disabled. The backend enforces every precondition and each dialog
-// surfaces its own error inline, so there is no client-side gate beyond each button's own reason.
 export function ProductionJobHeaderActions({
   job,
 }: ProductionJobHeaderActionsProps) {
@@ -112,10 +107,6 @@ function StartJobButton({ job }: { job: ProductionJobDetail }) {
   );
 }
 
-// Disabled (not hidden) khi Job chưa/không còn ở trạng thái sản xuất hoặc chưa có SL hoàn thành mới
-// để kiểm (`job.oqcRequestableQuantity`, OQC theo lô một phần — BE chặn SL lô vượt số này, E198). A
-// plain <Button disabled> swallows pointer events so the Tooltip needs the <span> wrapper trick to
-// still fire.
 function RequestOqcButton({ job }: { job: ProductionJobDetail }) {
   const canRequest =
     job.status === ProductionJobStatus.IN_PROGRESS ||

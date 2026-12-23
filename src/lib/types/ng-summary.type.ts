@@ -17,13 +17,9 @@ export const ngSummaryGroupByLabels: Record<NgSummaryGroupBy, string> = {
 };
 
 type NgQuantities = {
-  /** NG báo ở công đoạn. */
   operationNgQty: number;
-  /** NG của lô OQC kiểm lần đầu. */
   oqcNgQty: number;
-  /** Công đoạn + OQC. */
   totalNgQty: number;
-  /** SL NG đã chuyển NCR, chỉ để đối chiếu, không cộng vào tổng. */
   ncrNgQty: number;
 };
 
@@ -32,7 +28,6 @@ export type NgSummaryGroup = NgQuantities & {
   label: string;
 };
 
-/** Mirrors the backend's NgSummaryRes (GET /api/reports/ng-summary). */
 export type NgSummary = {
   groups: NgSummaryGroup[];
   totals: NgQuantities;

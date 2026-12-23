@@ -12,8 +12,6 @@ export const logout = createServerFn({ method: 'POST' }).handler(
       try {
         await http.post('/api/auth/logout');
       } catch (error) {
-        // A failed backend revoke shouldn't strand the user signed in
-        // locally — the session is cleared below regardless.
         logHttpError(error, 'logout');
       }
     }

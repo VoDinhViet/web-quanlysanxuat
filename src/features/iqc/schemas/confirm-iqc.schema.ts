@@ -8,17 +8,9 @@ import { IqcDisposition, IqcResult } from '@/lib/types/iqc.type';
 import { roundDecimal } from '@/lib/utils';
 import { emptyToUndefined, optionalEnum } from '@/lib/zod-transforms';
 
-// Wire contract for POST /api/iqc/:iqcId/confirm — the single "Lưu" button of the whole
-// detail page (shared by every section card's form.AppField, all under one <form> in
-// IqcDetailForm.tsx). Also the client-side onDynamic validator.
-// `totalQuantity` is FE-only (seeded from the IQC's own `quantity`, never sent — dropped by
-// confirm-iqc.api.ts's payload transform) — carried here purely so the SORT split's cross-field
-// check below has something to compare against, since this schema is a module-level constant and
-// can't close over a specific record's `quantity`.
 export const confirmIqcSchema = z
   .object({
     iqcId: z.uuid(),
-    // `<input type="datetime-local">` value — a Vietnam wall-clock time, sent as a UTC instant.
     inspectionDate: z
       .string()
       .trim()
@@ -39,7 +31,6 @@ export const confirmIqcSchema = z
       .max(500, 'Tối đa 500 ký tự')
       .transform(emptyToUndefined),
     qcEvidence: z.array(fileFieldSchema),
-    // Optional even for a FAIL row — no disposition picked yet is a valid save (→ PENDING).
     disposition: optionalEnum(IqcDisposition),
     okQty: z.number().optional(),
     ngQty: z.number().optional(),
@@ -82,8 +73,6 @@ export const confirmIqcSchema = z
       return;
     }
 
-    // okQty được IqcSortSplitFields tự tính (= totalQuantity − ngQty) mỗi khi ngQty
-    // đổi — kiểm tra lại tổng ở đây chỉ để bắt trường hợp giá trị chưa kịp đồng bộ.
     if (
       value.okQty === undefined ||
       roundDecimal(value.okQty + value.ngQty) !==
@@ -97,10 +86,6 @@ export const confirmIqcSchema = z
     }
   });
 
-// The form's own value type, hand-written rather than derived via `z.input` — `result` and
-// `disposition` both start blank (no sensible default to preselect), which `z.enum(...)`'s input
-// type can't represent. `onDynamic` narrows the blank cases out before calling the mutation (see
-// use-iqc-detail-form.ts).
 export type ConfirmIqcFormValue = {
   iqcId: string;
   inspectionDate: string;
@@ -115,9 +100,6 @@ export type ConfirmIqcFormValue = {
   totalQuantity: number;
 };
 
-// The page is now a form that's always editable, seeded from the saved record (not a blank
-// create form) — every field prefills from `iqc`, including a row still NOT_INSPECTED (all
-// null on the backend, so every field below falls back to its own blank default).
 export function getIqcDefaultValues(iqc: IqcDetail): ConfirmIqcFormValue {
   return {
     iqcId: iqc.id,

@@ -30,39 +30,31 @@ import type { BomLine, SuppliedByParty } from '@/lib/types/bom-line.type';
 import type { ProductOperation } from '@/lib/types/operation.type';
 import { cn } from '@/lib/utils';
 
-// STT, code and name, level, quantity, unit, note, actions.
 export const bomTreeColumnCount = 7;
 
 type BomLineDraft = {
   quantity: number | undefined;
   productOperationId: string;
-  // null on a product line.
   suppliedBy: SuppliedByParty | null;
   note: string;
 };
 
 export type BomLineEditing = {
   bom: UseProductBomResult;
-  // The owner product's steps, for moving the line to another step.
   productOperations: ProductOperation[];
   onDelete: (bomLine: BomLine) => void;
 };
 
 type EditableBomLineProps = {
   bomLine: BomLine;
-  // STT by BOM level, e.g. "2" or "2.1".
   path: string;
   level: number;
   ancestorGuides: boolean[];
   isLast: boolean;
-  // null on the read-only lines of a nested product.
   editing: BomLineEditing | null;
-  // The nested product's own branch, rendered below while expanded.
   renderExpanded: () => ReactNode;
 };
 
-// One BOM line in the tree. A product line expands to its own BOM (read-only); the owner's lines
-// edit their step, quantity and note in place.
 export function EditableBomLine({
   bomLine,
   path,
@@ -130,7 +122,6 @@ export function EditableBomLine({
                   setDraft({
                     quantity: bomLine.quantity,
                     productOperationId: bomLine.productOperationId ?? '',
-                    // Supplies always get the source select; products never do.
                     suppliedBy: isProduct
                       ? null
                       : (bomLine.suppliedBy ?? 'PURCHASED'),

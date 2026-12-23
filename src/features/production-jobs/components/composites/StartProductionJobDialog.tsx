@@ -28,9 +28,6 @@ type StartProductionJobDialogProps = {
   trigger: ReactElement;
 };
 
-// PENDING → IN_PROGRESS, one-way — no revert route exists (production-job.type.ts). Invalidates
-// the whole "production-jobs" root, not just the detail key: the BOM tab's `canEdit` also
-// depends on this status.
 export function StartProductionJobDialog({
   job,
   trigger,

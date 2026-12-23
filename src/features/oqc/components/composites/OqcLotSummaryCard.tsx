@@ -31,9 +31,6 @@ type OqcLotSummaryCardProps = {
   isPending: boolean;
 };
 
-// §1 LÔ KIỂM TRA — header mang luôn danh tính phiếu (mã + 2 badge) và hành động (quay lại, xoá,
-// lưu); thân gồm dải thành phẩm (xem OqcFinishedGoodStrip.tsx) + tham chiếu (PO, Job, Công
-// đoạn, người tạo) + Ngày kiểm tra (field user tự chọn, cùng idiom IqcGeneralInfoCard.tsx).
 export function OqcLotSummaryCard({
   form,
   oqc,

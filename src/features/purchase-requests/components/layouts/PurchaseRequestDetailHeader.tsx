@@ -22,9 +22,6 @@ type PurchaseRequestDetailHeaderProps = {
   itemCount: number;
 };
 
-// Chỉ có 1 đường ghi vào purchase_requests hiện nay — ProductionJobsService.startJob — nên có
-// productionJob/productionOrder nghĩa là đề xuất tự sinh từ đó; ngược lại là thủ công (tương lai,
-// xem docs/domains/purchase-requests.md ở backend).
 const getSourceLabel = ({
   productionJob,
   productionOrder,
@@ -109,17 +106,12 @@ function getApprovalMeta(purchaseRequest: PurchaseRequestDetail): {
   }
 }
 
-// Identity + info row, same single-block idiom as ProductionJobDetailHeader.tsx —
-// `itemCount` is a prop (not `purchaseRequest.items.length`) so "Tổng số vật tư" tracks the page's own
-// editable row list (a vật tư removed locally shouldn't still count here).
 export function PurchaseRequestDetailHeader({
   purchaseRequest,
   itemCount,
 }: PurchaseRequestDetailHeaderProps) {
   const source = getSourceLabel(purchaseRequest);
   const approvalMeta = getApprovalMeta(purchaseRequest);
-  // Ô "PO / Lý do" hiện số PO của đơn khi chưa ai nhập `note`; số này chỉ được ghi vào `note` khi
-  // người dùng sửa và bấm Lưu, nên đơn đổi PO thì ô đổi theo.
   const poOrReason =
     purchaseRequest.note ?? purchaseRequest.productionOrder?.buyerPoNo ?? null;
   const noteDraft = usePurchaseRequestNote(
@@ -136,7 +128,6 @@ export function PurchaseRequestDetailHeader({
 
   return (
     <div className="flex flex-col gap-5 px-4 py-4 sm:px-5 print:hidden">
-      {/* Hàng tiêu đề và các nút tác vụ */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <LinkButton
@@ -163,9 +154,7 @@ export function PurchaseRequestDetailHeader({
         />
       </div>
 
-      {/* Lưới thông tin và ghi chú chia 4 cột cân đối */}
       <div className="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
-        {/* Hàng 1: Nguồn gốc & Liên kết */}
         <MetaField label="Nguồn" value={source} />
         <MetaField
           label="LSX liên quan"
@@ -209,7 +198,6 @@ export function PurchaseRequestDetailHeader({
           value={purchaseRequest.department.name}
         />
 
-        {/* Hàng 2: Nhân sự & Thời gian & Duyệt */}
         <MetaField
           label="Người tạo"
           value={purchaseRequest.requesterBy?.fullName ?? '—'}
@@ -229,7 +217,6 @@ export function PurchaseRequestDetailHeader({
         />
         <MetaField label={approvalMeta.label} value={approvalMeta.value} />
 
-        {/* Hàng 3: Số liệu vật tư & Ghi chú */}
         <MetaField label="Số loại vật tư" value={`${itemCount} loại`} />
         <MetaField label="Tổng SL đề xuất" value={formattedTotalQuantity} />
         <div className="sm:col-span-2 lg:col-span-2">
@@ -245,9 +232,6 @@ type MetaFieldProps = {
   value: ReactNode;
 };
 
-// Same label-above-value tile idiom as ProductionOrderDetailSummaryCard.tsx's MetaField — more
-// scannable than the previous inline "label: value" list, and reuses an existing identity-block
-// pattern instead of inventing a new one.
 function MetaField({ label, value }: MetaFieldProps) {
   return (
     <div className="min-w-0 space-y-1">

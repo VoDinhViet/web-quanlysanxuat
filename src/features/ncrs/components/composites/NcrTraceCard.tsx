@@ -53,8 +53,6 @@ function OqcTraceRow({ oqc }: { oqc: NcrOqcRef }) {
   );
 }
 
-// Truy vết hai chiều của NCR: nó từ đâu ra (OQC nguồn / NCR cha) và sau xử lý đã sinh gì
-// (LSX phụ, phiếu OQC lại, NCR con). Mỗi dòng là liên kết sang chứng từ tương ứng.
 export function NcrTraceCard({ ncr }: NcrTraceCardProps) {
   const {
     qualityInspection,

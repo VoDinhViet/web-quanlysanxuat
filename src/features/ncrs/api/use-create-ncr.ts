@@ -12,15 +12,12 @@ type CreateOperationNcrInput = {
   defectDescription: string;
 };
 
-// Public hook: the "Tạo NCR" dialog on a Job operation lives in shared UI. Raising an NCR can
-// suspend the Job, so the Job views refresh with the NCR list.
 export function useCreateNcr() {
   const queryClient = useQueryClient();
   const createNcrFn = useServerFn(createNcr);
 
   return useMutation({
     mutationFn: (input: CreateOperationNcrInput) =>
-      // The wire schema expects the unused ids as empty strings.
       createNcrFn({
         data: {
           type: NcrType.INTERNAL,

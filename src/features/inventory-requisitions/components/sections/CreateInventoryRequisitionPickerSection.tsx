@@ -30,7 +30,6 @@ import type { InventoryRequisitionLine } from '@/lib/types/inventory-requisition
 import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
 import { cn } from '@/lib/utils';
 
-// Tự động điền SL lãnh mặc định = SL có thể lãnh tối đa (tôn trọng BOM còn lại và tồn kho có thể lãnh)
 function buildPickedRequisitionItem(
   line: InventoryRequisitionLine,
 ): InventoryRequisitionItemFormValue {
@@ -54,9 +53,6 @@ function buildPickedRequisitionItem(
   };
 }
 
-// Thông báo rỗng bảng — tách hàm riêng cho dễ đọc/debug thay vì ternary lồng ngay trong JSX. Có
-// đúng 3 trạng thái loại trừ lẫn nhau: chưa chọn Job (chỉ luồng LSX), đang chờ query, hoặc đã tải
-// xong mà không có dòng nào.
 function resolveRequisitionLinesEmptyTitle(params: {
   isJobFlow: boolean;
   hasProductionJobId: boolean;
@@ -73,12 +69,6 @@ function resolveRequisitionLinesEmptyTitle(params: {
   return 'Không tìm thấy vật tư nào';
 }
 
-// Checkbox picker rập khuôn PurchaseRequestCreateSupplyPickerSection.tsx — đọc lại
-// type/productionJobId của form qua useField (`productionJobId` chọn ở bước Job của luồng LSX).
-// Cả 2 luồng dùng chung 1 API (requisitionLinesQueryOptions) — productionJobId optional quyết
-// định có khoanh vùng theo định mức BOM của Job hay không, không phải hai nguồn dữ liệu khác
-// nhau. useField, không phải form.Field's render-prop: useReactTable/useMemo bên dưới là hook
-// thật, chỉ gọi được ở top level.
 export const CreateInventoryRequisitionPickerSection = withForm({
   defaultValues: createInventoryRequisitionFormDefaultValues,
   props: { disabled: false },
@@ -96,12 +86,10 @@ export const CreateInventoryRequisitionPickerSection = withForm({
     }).state.value;
     const isJobFlow = type === InventoryRequisitionType.PRODUCTION;
     const jobId = isJobFlow ? productionJobId || undefined : undefined;
-    // An operation only narrows the list inside a chosen job.
     const jobOperationId = jobId
       ? productionJobOperationId || undefined
       : undefined;
 
-    // An operation's supplies are pre-ticked from the first page, so that page has to hold them all.
     const [pageSize, setPageSize] = useState<PageSize>(() => {
       if (jobOperationId) return 50;
       return 10;
@@ -160,8 +148,6 @@ export const CreateInventoryRequisitionPickerSection = withForm({
       pickableRows.length > 0 &&
       pickableRows.every((row) => pickedIds.has(row.item.id));
 
-    // Coming from an operation ("Lãnh vật tư cho công đoạn này"): its supplies start ticked, at
-    // the BOM quantity it still needs.
     const prefilledOperationRef = useRef<string>(undefined);
     useEffect(() => {
       if (!jobOperationId || !linesQuery.data || linesQuery.isPlaceholderData) {
@@ -181,7 +167,6 @@ export const CreateInventoryRequisitionPickerSection = withForm({
       itemsField,
     ]);
 
-    // Một `setValue` duy nhất thay vì loop pushValue/removeValue theo từng dòng — lọc kỹ trùng ID
     const toggleAll = useCallback(
       (checked: boolean) => {
         const pageIds = new Set(pickableRows.map((row) => row.item.id));
@@ -331,7 +316,6 @@ export const CreateInventoryRequisitionPickerSection = withForm({
                         isPicked && 'bg-primary/5',
                       )}
                       onClick={(event) => {
-                        // The checkbox toggles the row by itself.
                         const fromCheckbox = (
                           event.target as HTMLElement
                         ).closest('[role="checkbox"], input');

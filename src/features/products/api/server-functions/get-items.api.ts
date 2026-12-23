@@ -17,8 +17,6 @@ const getItemsSchema = z.object({
   order: z.enum(['ASC', 'DESC']).optional(),
 });
 
-// Trang Sản phẩm chỉ còn liệt kê FG (`docs/decisions/wip-removal.md`) — luôn gửi cứng
-// `type=FG`, không còn field lọc "Loại sản phẩm" trên UI.
 export const getItems = createServerFn({ method: 'GET' })
   .validator(getItemsSchema)
   .handler(async ({ data }): Promise<PaginatedResponse<Item>> => {

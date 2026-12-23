@@ -24,8 +24,6 @@ type SendPurchaseRequestDialogProps = {
   trigger: ReactElement;
 };
 
-// DRAFT → PENDING_APPROVAL — needs purchase-requests:update (same permission as any edit; the
-// submitter can't also be the approver, see PurchaseRequestApprovalActions.tsx).
 export function SendPurchaseRequestDialog({
   purchaseRequest,
   trigger,
@@ -53,7 +51,6 @@ export function SendPurchaseRequestDialog({
       open={open}
       onOpenChange={(next) => {
         setOpen(next);
-        // A previous failure shouldn't greet the user on reopen.
         if (next) mutation.reset();
       }}
     >

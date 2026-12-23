@@ -18,8 +18,6 @@ function resolveReqOrderApprovalErrorMessage(error: unknown): string {
   }
 }
 
-// Đơn hàng ở DRAFT → PENDING_CONFIRMATION — a plain PATCH with only `status` (see
-// UpdateOrderReqDto), same permission (orders:update) as any other edit.
 export const reqOrderApproval = createServerFn({ method: 'POST' })
   .validator(z.object({ orderId: z.uuid() }))
   .handler(async ({ data }): Promise<void> => {

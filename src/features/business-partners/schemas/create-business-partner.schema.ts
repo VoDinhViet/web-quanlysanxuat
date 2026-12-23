@@ -4,10 +4,6 @@ import { partnerPeopleSchema } from '@/features/business-partners/schemas/partne
 import { PartnerStatus } from '@/lib/types/business-partner.type';
 import { emptyToUndefined, refineOptionalEmail } from '@/lib/zod-transforms';
 
-// Wire contract for POST /api/business-partners — also the client-side onSubmit validator for
-// CreateBusinessPartnerForm. Every optional field transforms "" straight to undefined here, so the
-// parsed value is already wire-ready — no separate mapping step. Deliberately shares no field
-// definitions with update-business-partner.schema.ts: the two flows evolve independently.
 export const createBusinessPartnerSchema = z
   .object({
     code: z

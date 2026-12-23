@@ -43,8 +43,6 @@ type UnitTypeSelectProps = {
   isInvalid?: boolean;
 };
 
-// Select of the four unit types, each shown with its colored icon tile in both the trigger and the
-// list — the shared SelectField only renders plain text labels.
 export function UnitTypeSelect({
   id,
   value,

@@ -26,8 +26,6 @@ import type { Item } from '@/lib/types/item.type';
 import { hasPendingUploads } from '@/lib/upload-file';
 import { buildSelectOption, cn } from '@/lib/utils';
 
-// Item → raw form values: nullable relations/text become "", the nested
-// unit/partner refs collapse to their id for the selects.
 function getProductDefaultValues(product: Item): UpdateProductSchema {
   return {
     itemId: product.id,
@@ -56,8 +54,6 @@ export function ProductDetailPage() {
 
   const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateProductSchema) => updateItemFn({ data: value }),
-    // Stay on the page: this is a multi-tab authoring screen, so saving one tab
-    // is no reason to navigate away.
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ['items'] });
       toast.success('Đã lưu thông tin sản phẩm');
@@ -72,8 +68,6 @@ export function ProductDetailPage() {
     onSubmit: ({ value }) => update(value).catch(() => undefined),
   });
 
-  // RAC's onSelectionChange returns a `Key` (string | number); safeParse narrows it back
-  // without a cast, and an unrecognised value simply doesn't navigate.
   const handleTabChange = (key: Key) => {
     const nextTab = productDetailTabSchema.safeParse(String(key));
 
@@ -94,8 +88,6 @@ export function ProductDetailPage() {
       />
 
       <div className="flex w-full flex-col gap-4 p-4 sm:p-5 lg:p-6">
-        {/* One continuous panel like the list page: header, tab strip, content
-            and sidebar are separated by rules rather than by gaps. */}
         <section className="overflow-hidden rounded-lg bg-card shadow-card">
           <Tabs value={tab} onValueChange={handleTabChange} className="gap-0">
             <ProductDetailHeader
@@ -108,10 +100,6 @@ export function ProductDetailPage() {
               }}
             />
 
-            {/* `minmax(0,1fr)` (not `1fr`) so a wide table scrolls inside its own
-                column instead of blowing the grid out horizontally. The "boms"
-                tab's grouped BOM table runs wide, so it drops the sidebar column
-                and takes the full width. */}
             <div
               className={cn(
                 'grid grid-cols-1',
@@ -120,10 +108,6 @@ export function ProductDetailPage() {
               )}
             >
               <div className="min-w-0">
-                {/* keepMounted: Base UI unmounts inactive panels by default, which
-                  would discard unsaved form state on every tab switch. Kept mounted
-                  but inactive still gets `data-hidden` as the CSS hook that actually
-                  hides it. */}
                 <TabsContent
                   value="info"
                   keepMounted
@@ -149,8 +133,6 @@ export function ProductDetailPage() {
                 </TabsContent>
               </div>
 
-              {/* A grid item stretches by default, so the rule runs the full
-                  height of the row instead of stopping at the content. */}
               {tab !== 'boms' ? (
                 <aside className="min-w-0 border-t border-border xl:border-t-0 xl:border-l">
                   <ProductDetailSidebar product={product} />

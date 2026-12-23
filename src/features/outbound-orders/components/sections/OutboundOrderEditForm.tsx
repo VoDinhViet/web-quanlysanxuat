@@ -50,10 +50,6 @@ type OutboundOrderEditFormProps = {
   items: OutboundOrderItem[];
 };
 
-// Sửa edit-inline trên trang Chi tiết (BUG-090) — thay cho trang /update riêng ban đầu. Vỏ phẳng
-// (không wizard) khuôn UpdateInventoryReceiptForm.tsx: header + bảng dòng + footer Thoát/Lưu. `Thoát`
-// và lúc lưu thành công đều quay về `?mode=view` trên chính route này (state chia sẻ qua URL, xem
-// outbound-order-detail-search.schema.ts) — không có route riêng để điều hướng tới/lui.
 export function OutboundOrderEditForm({
   order,
   items,

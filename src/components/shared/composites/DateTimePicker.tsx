@@ -155,7 +155,6 @@ export function DateTimePicker({
     const baseDate = selectedDate ?? new Date();
     onChange(format(setHours(baseDate, num), "yyyy-MM-dd'T'HH:mm"));
 
-    // Khi gõ đủ 2 chữ số hoặc số đầu >= 3 (vì giờ tối đa là 23), tự nhảy sang ô phút
     if (trimmed.length === 2 || num >= 3) {
       minuteInputRef.current?.focus();
       minuteInputRef.current?.select();
@@ -273,7 +272,6 @@ export function DateTimePicker({
       />
       <PopoverContent align="start" className="w-auto p-0">
         <div className="flex flex-col divide-y divide-border/50 sm:flex-row sm:divide-x sm:divide-y-0 sm:divide-border/50">
-          {/* Lịch chọn ngày */}
           <div className="p-1 sm:p-2">
             <Calendar
               mode="single"
@@ -284,9 +282,7 @@ export function DateTimePicker({
             />
           </div>
 
-          {/* Phần chọn & nhập giờ trực quan (phẳng, phân tách bằng border mảnh) */}
           <div className="flex flex-col p-3 sm:w-[290px]">
-            {/* Header thời gian & nút tăng giảm phút */}
             <div className="flex items-center justify-between border-b border-border/50 pb-2">
               <div className="flex items-center gap-1.5">
                 <Clock className="size-4 text-muted-foreground" />
@@ -350,7 +346,6 @@ export function DateTimePicker({
                 </div>
               </div>
 
-              {/* Tinh chỉnh nhanh phút: -5, -1, +1, +5 */}
               <div className="flex items-center gap-1">
                 <Button
                   type="button"
@@ -395,7 +390,6 @@ export function DateTimePicker({
               </div>
             </div>
 
-            {/* Phím tắt mốc thời gian nhanh & Hiện tại */}
             <div className="flex items-center gap-1 border-b border-border/50 py-2">
               <button
                 type="button"
@@ -430,7 +424,6 @@ export function DateTimePicker({
               })}
             </div>
 
-            {/* Lưới chọn Giờ (00 - 23: 4 hàng x 6 cột) */}
             <div className="border-b border-border/50 py-2">
               <div className="flex items-center justify-between pb-1.5">
                 <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
@@ -464,7 +457,6 @@ export function DateTimePicker({
               </div>
             </div>
 
-            {/* Lưới chọn Phút (bước 5 phút: 2 hàng x 6 cột) */}
             <div className="pt-2">
               <div className="flex items-center justify-between pb-1.5">
                 <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
@@ -500,7 +492,6 @@ export function DateTimePicker({
           </div>
         </div>
 
-        {/* Thanh công cụ dưới cùng: Tinh giản, thẳng hàng bên phải */}
         <div className="flex items-center justify-end gap-2 border-t border-border/50 bg-muted/20 px-3 py-2">
           {value.length > 0 && (
             <Button

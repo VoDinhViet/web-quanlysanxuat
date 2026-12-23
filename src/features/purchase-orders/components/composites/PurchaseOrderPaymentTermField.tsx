@@ -20,10 +20,6 @@ type PurchaseOrderPaymentTermFieldProps = {
   editable: boolean;
 };
 
-// Mirror PurchaseOrderExpectedDateField.tsx's shape — a plain <Select> (static 4-value enum, no
-// search needed, unlike PurchaseOrderAssigneeField.tsx), commit on change. Bắt buộc — không còn
-// lựa chọn "Chưa chọn"; PO chưa từng đặt điều khoản (paymentTerm null, ví dụ sinh từ RFQ cũ) mặc
-// định hiển thị/chọn "Thanh toán ngay" (IMMEDIATE) thay vì để trống.
 export function PurchaseOrderPaymentTermField({
   purchaseOrderId,
   paymentTerm,
@@ -46,9 +42,6 @@ export function PurchaseOrderPaymentTermField({
     },
   });
 
-  // paymentTerm null only ever means "never committed" (e.g. a PO generated from an old RFQ) —
-  // the select already shows IMMEDIATE as its default, so persist that default for real instead
-  // of leaving the backend field null until the user happens to touch the dropdown themselves.
   useEffect(() => {
     if (editable && paymentTerm === null) {
       save(PaymentTerm.IMMEDIATE);

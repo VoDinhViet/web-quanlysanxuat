@@ -11,8 +11,6 @@ import { cn } from '@/lib/utils';
 const gridClassName =
   'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6';
 
-// Route loader only prefetches this (see routes/(authed)/manage.tsx) — it doesn't block the
-// route, so this component reads it itself via a plain useQuery instead of useSuspenseQuery.
 export function ManageStatCards() {
   const statsQuery = useQuery(reportStatsQueryOptions());
 
@@ -35,8 +33,6 @@ export function ManageStatCards() {
     );
   }
 
-  // Stats are a secondary block on this page — a failed fetch hides the row rather than
-  // replacing the whole page with an error screen.
   if (statsQuery.isError) {
     return null;
   }

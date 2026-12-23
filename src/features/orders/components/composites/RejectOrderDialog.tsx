@@ -25,7 +25,6 @@ type RejectOrderDialogProps = {
   trigger: ReactElement;
 };
 
-// PENDING_CONFIRMATION → REJECTED, reason required — director-level (orders:approve).
 export function RejectOrderDialog({ order, trigger }: RejectOrderDialogProps) {
   const [open, setOpen] = useState(false);
 

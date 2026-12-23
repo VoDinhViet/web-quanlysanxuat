@@ -15,18 +15,12 @@ type BuildCreateOutsourcingOrderPickerColumnsArgs = {
   pickedOperationIds: Set<string>;
   disabled: boolean;
   allChecked: boolean;
-  // "Chọn tất cả" chỉ dùng được khi mọi dòng chọn được trên trang cùng 1 công đoạn (hoặc đã khóa
-  // công đoạn) — một phiếu chỉ gửi 1 công đoạn.
   canToggleAll: boolean;
-  // Đã gửi đủ định mức, hoặc khác công đoạn đang chọn của phiếu.
   isRowLocked: (row: OutsourceableOperation) => boolean;
   onToggleRow: (row: OutsourceableOperation) => void;
   onToggleAll: (checked: boolean) => void;
 };
 
-// Own useReactTable columns, independent of the shared DataTable — same reasoning as
-// PurchaseRequestCreateSupplyPickerColumns.tsx (the repo's other checkbox-column picker). A row
-// đã gửi đủ định mức hoặc khác công đoạn đang chọn (`isRowLocked`) không chọn được, bất kể prop `disabled`.
 export function buildCreateOutsourcingOrderPickerColumns({
   pickedOperationIds,
   disabled,

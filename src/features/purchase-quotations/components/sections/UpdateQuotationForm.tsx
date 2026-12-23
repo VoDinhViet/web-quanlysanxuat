@@ -84,7 +84,6 @@ export function UpdateQuotationForm({
       toast.error('Vui lòng kiểm tra lại thông tin đã nhập trước khi lưu RFQ.'),
   });
 
-  // Start directly on suppliers step since items are already picked
   const [step, setStep] = useState<CreateQuotationWizardStep>('suppliers');
 
   function handleStepChange(key: Key) {

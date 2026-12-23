@@ -20,7 +20,6 @@ export function InventoryRequisitionDetailPage() {
   );
 
   const isRejected = detail.status === InventoryRequisitionStatus.REJECTED;
-  // Cancelled after a rejection keeps the rejection reason on the record.
   const isRejectedOrCancelled =
     (detail.status === InventoryRequisitionStatus.CANCELLED || isRejected) &&
     Boolean(detail.rejectionReason);
@@ -56,13 +55,11 @@ export function InventoryRequisitionDetailPage() {
         )}
 
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
-          {/* Main content: Thông tin header + Bảng danh sách vật tư lãnh */}
           <Surface>
             <InventoryRequisitionDetailHeader detail={detail} />
             <InventoryRequisitionItemsSection detail={detail} />
           </Surface>
 
-          {/* Sidebar: Nhật ký mốc thời gian & phiếu xuất kho liên quan */}
           <div className="flex flex-col gap-4">
             <InventoryRequisitionInfoCard detail={detail} />
           </div>

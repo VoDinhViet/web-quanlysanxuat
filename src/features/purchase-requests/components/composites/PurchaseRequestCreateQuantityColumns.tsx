@@ -23,9 +23,6 @@ type BuildPurchaseRequestQuantityColumnsArgs = {
   disabled: boolean;
 };
 
-// Own useReactTable columns for the tab-2 quantity table — each cell mutates `itemsField`
-// directly via `row.index`/`row.original`, same idiom as
-// QuotationItemsListColumns.tsx's quantity/note columns.
 export function buildPurchaseRequestQuantityColumns({
   itemsField,
   disabled,
@@ -86,9 +83,6 @@ export function buildPurchaseRequestQuantityColumns({
       cell: ({ row }) => {
         const item = row.original;
         const quantityNumber = item.quantity ?? 0;
-        // Reference-only gợi ý, not a validation error — a request below định mức tồn is a
-        // valid business reason to buy less, so this never blocks submit (see the schema's own
-        // positive-number check, the only rule that does).
         const isBelowMinStock =
           quantityNumber > 0 && quantityNumber < item.minStock;
 

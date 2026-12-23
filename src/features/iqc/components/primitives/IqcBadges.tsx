@@ -30,7 +30,6 @@ type IqcResultBadgeProps = {
   className?: string;
 };
 
-// `result` is null for a NOT_INSPECTED row — chưa kiểm nên chưa có PASS/FAIL.
 export function IqcResultBadge({ result, className }: IqcResultBadgeProps) {
   if (!result) {
     return <span className="text-xs text-muted-foreground">—</span>;
@@ -46,9 +45,6 @@ export function IqcResultBadge({ result, className }: IqcResultBadgeProps) {
   );
 }
 
-// 3 distinct tones (not just success/warning/destructive) so the values read apart at a glance —
-// same idiom as PurchaseOrderBadges.tsx's progress map. RETURN reuses the neutral-dashed tone
-// PurchaseOrderBadges uses for DRAFT.
 export const iqcDispositionStyles: Record<IqcDisposition, BadgeStyle> = {
   [IqcDisposition.CONCESSION]: {
     badge: 'bg-warning-soft text-warning-ink',
@@ -69,9 +65,6 @@ type IqcDispositionBadgeProps = {
   className?: string;
 };
 
-// Takes a non-null disposition only — PASS rows have none at all (DB check constraint
-// `chk_iqc_inspections_disposition_requires_fail`), and the table column renders "-" for that
-// case itself rather than teaching this badge about null (see IqcTableColumns.tsx).
 export function IqcDispositionBadge({
   disposition,
   className,

@@ -204,8 +204,6 @@ type OutboundOrderItemsSectionProps = {
   items: OutboundOrderItem[];
 };
 
-// `totalQuantity` tự tính từ items (không có nguồn BE-computed nào ở cấp header — xem
-// outbound-order.type.ts's OutboundOrderDetail comment).
 export function OutboundOrderItemsSection({
   items,
 }: OutboundOrderItemsSectionProps) {

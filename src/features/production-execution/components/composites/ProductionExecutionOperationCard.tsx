@@ -16,8 +16,6 @@ type OperationCardShellProps = {
   waitingPartCount: number;
 };
 
-// Thẻ chọn công đoạn: tên + số liệu, dấu check khi được chọn. Cả thẻ
-// công đoạn lẫn thẻ "Tất cả công đoạn" dùng lại khung này.
 function OperationCardShell({
   value,
   isChecked,
@@ -106,8 +104,6 @@ type AllOperationsCardProps = {
   isChecked: boolean;
 };
 
-// Thẻ đầu tiên "Tất cả công đoạn": cộng số liệu của mọi thẻ. Số job là số cặp (Job × công đoạn)
-// còn chưa xong, nên một Job nhiều công đoạn được đếm mỗi công đoạn một lần.
 export function AllOperationsCard({
   value,
   operations,

@@ -14,7 +14,6 @@ import { withForm } from '@/hooks/use-app-form';
 import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 
-// Giá trị date picker là yyyy-MM-dd: parse theo UTC để không lệch 1 ngày ở múi giờ +07:00.
 function formatPickerDate(value: string) {
   return value ? format(parseISO(value, { in: vnZone }), 'dd/MM/yyyy') : '—';
 }
@@ -34,7 +33,6 @@ function PreviewField({ label, value, className }: PreviewFieldProps) {
   );
 }
 
-// Bước ③: xem lại phiếu như một chứng từ trước khi lưu, cùng bố cục bước xác nhận của luồng từ Job.
 export const StandaloneOutsourcingOrderConfirmSection = withForm({
   defaultValues: standaloneOutsourcingOrderFormDefaultValues,
   props: {},
@@ -57,7 +55,6 @@ export const StandaloneOutsourcingOrderConfirmSection = withForm({
     const supplierLabel = selectedSupplier
       ? `${selectedSupplier.name} (${selectedSupplier.code})`
       : '—';
-    // Cùng danh sách công đoạn bước ① đã tải (không phân trang, tối đa 100 — hiện có 27 công đoạn).
     const operationLabel =
       operationPicker.options.find((option) => option.value === operationId)
         ?.label ?? '—';

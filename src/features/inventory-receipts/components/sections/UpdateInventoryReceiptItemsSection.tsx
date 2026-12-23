@@ -4,7 +4,6 @@ import { updateInventoryReceiptFormDefaultValues } from '@/features/inventory-re
 import { withForm } from '@/hooks/use-app-form';
 import type { InventoryReceiptPurchaseOrderRef } from '@/lib/types/inventory-receipt.type';
 
-// Bản update của InventoryReceiptItemsSection.tsx (dispatcher theo phiếu có/không có PO).
 export const UpdateInventoryReceiptItemsSection = withForm({
   defaultValues: updateInventoryReceiptFormDefaultValues,
   props: {

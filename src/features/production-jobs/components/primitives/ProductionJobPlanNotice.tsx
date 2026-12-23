@@ -1,6 +1,5 @@
 import { ClockCircle } from '@solar-icons/react';
 
-// Job PENDING: BOM/vật tư/công đoạn là snapshot chụp từ sản phẩm lúc tạo Job hoặc lần tải lại gần nhất.
 export function ProductionJobPlanNotice() {
   return (
     <div className="px-4 py-4 sm:px-5">

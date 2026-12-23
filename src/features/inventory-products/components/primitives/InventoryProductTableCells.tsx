@@ -57,9 +57,6 @@ export function QuantityCell({
   );
 }
 
-// Opens the finished-goods stock detail screen ("Thẻ kho thành phẩm") — replaces the old
-// quick-view Dialog, which duplicated a 4-line summary the real detail screen now shows in full
-// (plus the transaction ledger, latest-related-document cards, etc.).
 export function InventoryProductActionsCell({
   product,
 }: {

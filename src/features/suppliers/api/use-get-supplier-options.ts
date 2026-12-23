@@ -3,9 +3,6 @@ import { useDebounceValue } from 'usehooks-ts';
 
 import { supplierOptionsQueryOptions } from '@/features/suppliers/api/options';
 
-// Server-searched options for the "NCC" combobox: debounces the typed term and
-// lets GET /api/suppliers/options filter by code or name. Returns the raw
-// `suppliers` too, for callers that need more than `{value,label}`.
 export function useGetSupplierOptions() {
   const [q, setQ] = useDebounceValue('', 300);
 

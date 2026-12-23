@@ -22,11 +22,6 @@ import {
 } from '@/lib/download-file';
 
 export function OrdersPage() {
-  // useSearch keys off the file-based route id. The loader prefetches this
-  // query; it's a plain useQuery so filter/pagination changes only update the
-  // table, not the whole route. Order stats are non-critical — OrderStatCards
-  // reads and awaits them itself. The filter reads/writes this same route
-  // search itself (its own useSearch/useNavigate) rather than through props.
   const search = useSearch({ from: '/(authed)/manage_/orders/' });
 
   const ordersQuery = useQuery({
@@ -38,8 +33,6 @@ export function OrdersPage() {
     () => new Set(),
   );
 
-  // The filters (not the ids) the "select all matching" choice was made under; changing any filter
-  // makes it stop matching `filterKey`, which drops the choice without an effect.
   const [allMatchingFilterKey, setAllMatchingFilterKey] = useState<
     string | null
   >(null);
@@ -99,7 +92,6 @@ export function OrdersPage() {
     );
   }, [orders]);
 
-  // The current page is ticked too, so the rows on screen look selected.
   const handleSelectAllMatching = () => {
     handleSelectAllPage();
     setAllMatchingFilterKey(filterKey);

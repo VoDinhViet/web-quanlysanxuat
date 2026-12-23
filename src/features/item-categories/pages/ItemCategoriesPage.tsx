@@ -20,7 +20,6 @@ export function ItemCategoriesPage() {
 
   const [q, setQ] = useState(search.q ?? '');
 
-  // `replace` so every debounced keystroke doesn't bury the pre-search page under history entries.
   const handleSearch = useDebounceCallback((term: string) => {
     const trimmed = term.trim();
     void navigate({
@@ -33,7 +32,6 @@ export function ItemCategoriesPage() {
   }, 300);
 
   const resetFilters = () => {
-    // Cancel first: a debounced call still in flight would re-apply the term the user just cleared.
     handleSearch.cancel();
     setQ('');
     void navigate({ search: {}, replace: true });

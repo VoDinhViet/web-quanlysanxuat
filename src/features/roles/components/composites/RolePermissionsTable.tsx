@@ -26,14 +26,6 @@ type RolePermissionsTableProps = {
   onToggleCodes: (codes: PermissionCode[], checked: boolean) => void;
 };
 
-/** Renders through `useTable`/`flexRender` like every other list in the app — `data` is the
- *  flat list of visible feature rows, and `selected`/`disabled`/`onToggleCodes` travel via
- *  `table.options.meta` since they change on every grant, not through the column defs
- *  themselves (see `RolePermissionsTableColumns.tsx`); the block-header "select all" built here
- *  calls `onToggleCodes` directly. Block section
- *  headers aren't part of react-table's row model — it has no built-in group/colSpan row for
- *  this shape — so they're inserted by hand while walking `blocks`, looked up back to their
- *  `flexRender`ed row by feature. */
 export function RolePermissionsTable({
   blocks,
   selected,

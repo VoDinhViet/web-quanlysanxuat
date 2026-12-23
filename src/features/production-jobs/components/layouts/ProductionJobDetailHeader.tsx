@@ -13,8 +13,6 @@ type ProductionJobDetailHeaderProps = {
   productionJob: ProductionJobDetail;
 };
 
-// Back link, then title + status on the left with the lifecycle actions on the right, the facts
-// card below, and the tab strip closing the block (same shape as ProductDetailHeader.tsx).
 export function ProductionJobDetailHeader({
   productionJob,
 }: ProductionJobDetailHeaderProps) {

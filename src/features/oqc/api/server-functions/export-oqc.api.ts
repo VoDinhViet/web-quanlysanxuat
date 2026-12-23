@@ -27,9 +27,6 @@ const exportOqcParamsSchema = oqcSearchSchema.pick({
 
 export type ExportOqcResult = { base64: string; filename: string };
 
-// `responseType: "arraybuffer"` vì server function chạy Node, không có Blob của DOM — decode
-// base64 thành Blob ở client qua `downloadBase64File`. Filename đọc từ `Content-Disposition` backend
-// trả sẵn, không tự sinh lại ở FE.
 export const exportOqc = createServerFn({ method: 'GET' })
   .validator(exportOqcParamsSchema)
   .handler(async ({ data }): Promise<ExportOqcResult> => {

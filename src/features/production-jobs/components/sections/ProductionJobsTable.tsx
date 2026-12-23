@@ -28,8 +28,6 @@ type ProductionJobsTableProps = {
   onToggleAll: (checked: boolean) => void;
 };
 
-// Bảng danh sách Job — tự dựng useReactTable/flexRender thay vì qua một khung DataTable dùng
-// chung, để mỗi trang danh sách tự do tiến hoá riêng.
 export function ProductionJobsTable({
   rows,
   pagination,
@@ -39,7 +37,6 @@ export function ProductionJobsTable({
   onToggleJob,
   onToggleAll,
 }: ProductionJobsTableProps) {
-  // Nút "chọn tất cả" áp cho khách hàng đang khoá, hoặc khách hàng của Job đầu tiên trên trang.
   const targetPartnerId =
     selectedPartnerId ?? rows.find((row) => row.partner !== null)?.partner?.id;
   const selectableRows = rows.filter(
@@ -89,8 +86,6 @@ export function ProductionJobsTable({
       )}
     >
       {rows.length === 0 ? (
-        // No action button — a Job is created automatically when its LSX
-        // (production order) is approved, never by hand from this screen.
         <TableEmpty
           icon={Factory}
           title="Chưa có Job nào"

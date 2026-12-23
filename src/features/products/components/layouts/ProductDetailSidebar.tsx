@@ -36,14 +36,9 @@ type ProductDetailSidebarProps = {
   product: Item;
 };
 
-// Keeps the product's key facts, image and documents in view while the user
-// works in the supplies tab, where the info form isn't rendered. The BOM
-// tab (ProductDetailPage) hides this column entirely — its table runs wide
-// enough to need the full row.
 export function ProductDetailSidebar({ product }: ProductDetailSidebarProps) {
   return (
     <>
-      {/* Code and name aren't repeated — the header already shows them large. */}
       <SidebarSection title="Thông tin sản phẩm" icon={InfoCircle}>
         <dl className="divide-y divide-border">
           <SummaryRow
@@ -105,8 +100,6 @@ export function ProductDetailSidebar({ product }: ProductDetailSidebarProps) {
           />
         </dl>
 
-        {/* A note is free text that would wrap badly in the two-column rows, so
-            it gets its own full-width block. */}
         <div className="border-t border-border px-4 py-3">
           <p className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
             <Notes className="size-3.5 shrink-0" />
@@ -119,8 +112,6 @@ export function ProductDetailSidebar({ product }: ProductDetailSidebarProps) {
       </SidebarSection>
 
       <SidebarSection title="Hình ảnh sản phẩm" icon={Gallery} padded>
-        {/* One image today — `Item.image` is a single file. The multi-image
-            gallery in the mockup arrives with its backend in a later phase. */}
         <ProductImagePreview image={product.image} name={product.name} />
       </SidebarSection>
 
@@ -139,7 +130,6 @@ type SidebarSectionProps = {
   title: string;
   icon: ComponentType<IconProps>;
   children: ReactNode;
-  // The summary list draws its own row padding; other sections need the box.
   padded?: boolean;
 };
 
@@ -150,8 +140,6 @@ function SidebarSection({
   padded,
 }: SidebarSectionProps) {
   return (
-    // One panel, blocks separated by a rule — `not-first` keeps the top edge
-    // clean so the divider only ever falls between two sections.
     <div className="not-first:border-t not-first:border-border">
       <h2 className="flex items-center gap-2 border-b border-border px-4 py-3.5 text-xs font-medium tracking-wide text-foreground uppercase">
         <IconComponent className="size-4 text-muted-foreground" />
@@ -198,8 +186,6 @@ type ProductDocumentsListProps = {
   files: ItemFile[];
 };
 
-// Chỉ-đọc — sửa/xoá tài liệu ở tab "Thông tin sản phẩm" (UploadProductDocuments). Không bọc card
-// riêng, ngồi thẳng trong `SidebarSection` như mọi khối khác của sidebar.
 function ProductDocumentsList({ files }: ProductDocumentsListProps) {
   if (files.length === 0) {
     return (
@@ -261,10 +247,6 @@ type ProductImagePreviewProps = {
 };
 
 function ProductImagePreview({ image, name }: ProductImagePreviewProps) {
-  // File đã upload nhưng bị dọn (orphan sweep/xoá) sẽ 404 khi hiển thị lại — bắt qua `onError` để
-  // rơi về đúng fallback "chưa có hình ảnh" (link "Xem ảnh gốc" cũng vô nghĩa nếu ảnh đã mất).
-  // Reset ngay trong lúc render khi đổi sản phẩm — "adjusting state when a prop changes" theo
-  // khuyến nghị của React, không dùng effect vì compiler chặn setState đồng bộ trong effect.
   const [isBroken, setIsBroken] = useState(false);
   const [prevImageId, setPrevImageId] = useState(image?.id);
   if (image?.id !== prevImageId) {
@@ -285,7 +267,6 @@ function ProductImagePreview({ image, name }: ProductImagePreviewProps) {
 
   return (
     <div className="space-y-2">
-      {/* URL public vĩnh viễn — ảnh gốc mở thẳng ở tab mới, không cần auth header. */}
       <a
         href={resolveFileUrl(image.url)}
         target="_blank"

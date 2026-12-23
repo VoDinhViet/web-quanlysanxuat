@@ -25,8 +25,6 @@ type PurchaseOrderCloseTableProps = {
   rows: PurchaseOrderClosePreviewRow[];
 };
 
-// Before/after preview of what closePurchaseOrder will do to each line. Same columns/styling as
-// PurchaseOrderItemsTableColumns.tsx (Mã/Tên vật tư, ĐVT, right-aligned quantities).
 export function PurchaseOrderCloseTable({
   rows,
 }: PurchaseOrderCloseTableProps) {

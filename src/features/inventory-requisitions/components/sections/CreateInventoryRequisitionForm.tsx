@@ -33,10 +33,6 @@ import { vnZone } from '@/lib/time';
 import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
 import { getStepNav } from '@/lib/wizard-steps';
 
-// Vỏ wizard "Lãnh vật tư" — 1 route/form duy nhất cho cả 2 nguồn lãnh, chọn bằng radio ở bước ①
-// (CreateInventoryRequisitionSourceSection.tsx, field `type`). Không dùng useFormDraft
-// (localStorage) như inventory-receipts' wizard — phiếu đã ở DRAFT thật trên server ngay khi tạo,
-// một "nháp" cục bộ song song sẽ gây nhầm lẫn, không phải giúp ích.
 export function CreateInventoryRequisitionForm() {
   const navigate = useNavigate({
     from: '/manage/inventory-requisitions/create',
@@ -53,8 +49,6 @@ export function CreateInventoryRequisitionForm() {
     search.productionJobId ??
     createInventoryRequisitionFormDefaultValues.productionJobId;
 
-  // Bộ phận mặc định = bộ phận của người đang đăng nhập (hồ sơ đã được nạp sẵn ở layout
-  // `(authed)`), vẫn đổi được ở ô Bộ phận.
   const { data: currentUser } = useQuery(currentUserQueryOptions);
 
   const { mutateAsync: create, isPending } = useMutation({
@@ -105,9 +99,6 @@ export function CreateInventoryRequisitionForm() {
   }).state.value;
   const items = useField({ form, name: 'items' }).state.value;
 
-  // Picked lines carry numbers computed for one source, job and operation, so any change clears
-  // them. A new job drops the old job's operation; manual flow drops the job. The ref skips the
-  // first render.
   const prevSourceRef = useRef({
     type,
     productionJobId,
@@ -132,8 +123,6 @@ export function CreateInventoryRequisitionForm() {
     }
   }, [type, productionJobId, productionJobOperationId, form]);
 
-  // Backend không tự suy ra LSX từ Job — cột "PO / Lý do" ở danh sách/chi tiết đọc thẳng
-  // productionOrderId nên phải tự điền ngay khi chọn Job (appliedJobIdRef bên dưới).
   const jobQuery = useQuery({
     ...productionJobQueryOptions(productionJobId),
     enabled: isJobFlow && Boolean(productionJobId),
@@ -156,8 +145,6 @@ export function CreateInventoryRequisitionForm() {
 
   const canAdvance = step === 'source' ? canGoToItems : canGoToInfo;
 
-  // RAC's onSelectionChange returns a `Key` (string | number); `find` narrows it back
-  // without a cast.
   function handleStepChange(key: Key) {
     const nextStep = createInventoryRequisitionStepItems.find(
       (item) => item.value === String(key),

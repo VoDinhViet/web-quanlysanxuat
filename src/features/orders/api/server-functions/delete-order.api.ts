@@ -17,7 +17,6 @@ function resolveDeleteOrderErrorMessage(error: unknown): string {
   }
 }
 
-// Xoá mềm — chỉ khi đơn chưa được duyệt: DRAFT hoặc REJECTED (order.error.not_deletable nếu khác).
 export const deleteOrder = createServerFn({ method: 'POST' })
   .validator(z.object({ orderId: z.uuid() }))
   .handler(async ({ data }): Promise<void> => {

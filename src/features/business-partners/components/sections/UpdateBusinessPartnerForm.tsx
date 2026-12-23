@@ -14,9 +14,6 @@ import { updateBusinessPartnerSchema } from '@/features/business-partners/schema
 import { useAppForm } from '@/hooks/use-app-form';
 import type { BusinessPartner } from '@/lib/types/business-partner.type';
 
-// BusinessPartner → raw form values: nullable fields become "", people drop the
-// server-assigned id/isPrimary back down to the editable shape (isPrimary is
-// re-derived from array order on submit, see partnerPeopleSchema).
 function getBusinessPartnerDefaultValues(
   partner: BusinessPartner,
 ): UpdateBusinessPartnerSchema {

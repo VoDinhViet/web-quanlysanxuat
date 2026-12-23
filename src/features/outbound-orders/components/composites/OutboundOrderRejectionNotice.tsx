@@ -10,8 +10,6 @@ type OutboundOrderRejectionNoticeProps = {
   order: OutboundOrderDetail;
 };
 
-// DO không có route sửa dòng nên không có nhánh "trả về DRAFT" như OrderRejectionNotice.tsx — chỉ
-// hiện khi đang REJECTED, biến mất ngay khi gửi duyệt lại (PENDING_APPROVAL).
 export function OutboundOrderRejectionNotice({
   order,
 }: OutboundOrderRejectionNoticeProps) {

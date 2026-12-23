@@ -47,7 +47,6 @@ export function OperationDetailPage() {
   const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateOperationSchema) =>
       updateOperationFn({ data: value }),
-    // Stay on the page: saving is no reason to navigate away.
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ['operations'] });
       toast.success('Đã lưu thông tin công đoạn');

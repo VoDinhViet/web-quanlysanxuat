@@ -30,16 +30,10 @@ export const createSupplyStepItems: CreateSupplyStepItem[] = [
 ];
 
 type CreateSupplyStepsTabsProps = {
-  // Bước ② chỉ mở khi đã chọn ít nhất 1 vật tư — xem CreateSupplyDialog.tsx's `picked.size`.
   canGoToDetails: boolean;
-  // Hiện badge số lượng đã chọn ngay trên tab ② — chỉ chỗ này cần con số này, không lặp lại ở
-  // thanh tìm kiếm của bước ① (SuppliesPickerTable.tsx) nữa.
   pickedCount: number;
 };
 
-// Chỉ vẽ dải trigger — Tabs root + TabsContent panel sống ở CreateSupplyDialog.tsx, cùng cách
-// CreateInventoryReceiptPurchaseStepsTabs.tsx tách (dùng @solar-icons/react nên không qua
-// WizardStepsTabs dùng chung — component đó cố định kiểu icon lucide-react).
 export function CreateSupplyStepsTabs({
   canGoToDetails,
   pickedCount,

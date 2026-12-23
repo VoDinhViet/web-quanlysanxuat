@@ -100,7 +100,6 @@ export const partnerColumns = partnerColumnHelper.columns([
       headerClassName: 'min-w-32 text-center',
       cellClassName: 'font-normal',
     },
-    // View/more are placeholders until a detail CRUD pass exists.
     cell: ({ row }) => {
       const partner = row.original;
 

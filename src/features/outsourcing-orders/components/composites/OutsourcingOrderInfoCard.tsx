@@ -11,9 +11,6 @@ type OutsourcingOrderInfoCardProps = {
   order: OutsourcingOrderDetail;
 };
 
-// Ghi chú + người tạo + người duyệt + người/ngày xác nhận xuất. Người duyệt và xác nhận xuất chỉ có
-// từ khi phiếu đi qua các bước đó nên hiện "—" ở phiếu nháp. NCC/ngày đã có ở header's meta grid nên
-// không lặp lại ở đây.
 export function OutsourcingOrderInfoCard({
   order,
 }: OutsourcingOrderInfoCardProps) {

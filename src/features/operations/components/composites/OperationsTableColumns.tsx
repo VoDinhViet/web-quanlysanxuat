@@ -26,7 +26,6 @@ const statusStyles: Record<OperationStatus, string> = {
   [OperationStatus.INACTIVE]: 'bg-muted text-muted-foreground',
 };
 
-// Same tones as the type badge on the product BOM and the job screen.
 const typeBadgeVariants: Record<OperationType, 'info' | 'warning'> = {
   [OperationType.INHOUSE]: 'info',
   [OperationType.OUTSOURCE]: 'warning',
@@ -38,12 +37,9 @@ const operationColumnHelper = createColumnHelper<
 >();
 
 type OperationColumnsOptions = {
-  // Rows already paged past, so the "#" column keeps counting across pages.
   offset: number;
 };
 
-// A factory, not a module constant: the "#" column depends on the current page. The caller
-// memoizes the result.
 export const buildOperationColumns = ({ offset }: OperationColumnsOptions) =>
   operationColumnHelper.columns([
     operationColumnHelper.display({

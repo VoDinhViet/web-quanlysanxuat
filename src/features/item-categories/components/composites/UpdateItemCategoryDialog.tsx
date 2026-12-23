@@ -20,8 +20,6 @@ export function UpdateItemCategoryDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-lg">
-        {/* The dialog unmounts content while closed, so the form re-mounts and re-seeds from
-            `itemCategory` fresh on every open. */}
         <UpdateItemCategoryForm
           itemCategory={itemCategory}
           onSuccess={() => setOpen(false)}

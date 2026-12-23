@@ -24,7 +24,6 @@ type PurchaseLedgerTableProps = {
   isPending: boolean;
 };
 
-// Flags an urgent row the same way InventorySuppliesTable flags a shortage row.
 function purchaseLedgerRowClassName(
   row: PurchaseLedgerRow,
 ): string | undefined {
@@ -33,8 +32,6 @@ function purchaseLedgerRowClassName(
     : undefined;
 }
 
-// Bảng danh mục mua hàng — tự dựng useReactTable/flexRender thay vì qua một khung DataTable dùng
-// chung, để mỗi trang danh sách tự do tiến hoá riêng.
 export function PurchaseLedgerTable({
   rows,
   pagination,

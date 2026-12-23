@@ -23,8 +23,6 @@ type PurchaseQuotationsTableProps = {
   isPending: boolean;
 };
 
-// Bảng danh sách báo giá NCC — tự dựng useReactTable/flexRender thay vì qua một khung DataTable
-// dùng chung, để mỗi trang danh sách tự do tiến hoá riêng.
 export function PurchaseQuotationsTable({
   rows,
   pagination,

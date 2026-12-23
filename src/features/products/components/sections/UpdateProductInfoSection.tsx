@@ -21,7 +21,6 @@ export const UpdateProductInfoSection = withForm({
   },
   render: function Render({ form, disabled, selectedPartner }) {
     const partner = useGetBusinessPartnerOptions();
-    // The route loader already prefetches this — resolves synchronously off cache.
     const { data: unitSelectOptions } = useSuspenseQuery({
       ...unitOptionsQueryOptions(),
       select: (unitOptions) =>

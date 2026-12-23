@@ -30,14 +30,11 @@ type CreateSupplyDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   productOperations: ProductOperation[];
-  // Preselected step: the group the user added from, or the product's first step.
   defaultProductOperationId: string;
   onSubmit: (values: CreateBomLineSchema[]) => void;
   isSaving: boolean;
 };
 
-// Two steps: pick supplies (SuppliesPickerTable), then quantity and note per line plus the one
-// step they are all used at (CreateSupplyDetailsTable). The mutation runs where it is rendered.
 export function CreateSupplyDialog({
   open,
   onOpenChange,
@@ -49,8 +46,6 @@ export function CreateSupplyDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[88vh] overflow-y-auto shadow-lg ring-0 sm:max-w-4xl">
-        {/* `key` buộc remount mỗi lần dialog mở lại — reset cả bước đang đứng lẫn lựa chọn/
-            số lượng/ghi chú còn dở của lượt mở trước. */}
         <CreateSupplyWizard
           key={open ? 'open' : 'closed'}
           productOperations={productOperations}
@@ -80,8 +75,6 @@ function CreateSupplyWizard({
   isSaving,
 }: CreateSupplyWizardProps) {
   const [step, setStep] = useState<CreateSupplyWizardStep>('select');
-  // Nguồn duy nhất cho cả lựa chọn lẫn số lượng/ghi chú — bước 1 (tích/bỏ tích) và bước 2 (sửa số
-  // lượng/ghi chú, hoặc bỏ chọn ngay tại dòng) đều đọc/ghi chung Map này, khoá theo itemId.
   const [picked, setPicked] = useState<Map<string, SupplyDraftItem>>(new Map());
   const [productOperationId, setProductOperationId] = useState(
     defaultProductOperationId,
@@ -195,9 +188,6 @@ function CreateSupplyWizard({
           pickedCount={picked.size}
         />
 
-        {/* keepMounted: bước 1 tự giữ state trang/tìm kiếm riêng (SuppliesPickerTable) — không
-            liên quan tới lựa chọn (đã nâng lên `picked` ở đây), nhưng vẫn cần sống qua lại bước 2
-            để không phải tìm/lật trang lại từ đầu mỗi lần quay lại. */}
         <TabsContent
           value="select"
           keepMounted

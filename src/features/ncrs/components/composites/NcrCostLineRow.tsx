@@ -16,8 +16,6 @@ import type { NcrCostKind } from '@/lib/types/ncr.type';
 import { ncrCostKindLabels } from '@/lib/types/ncr.type';
 import { buildOptionsFromLabels, roundDecimal } from '@/lib/utils';
 
-// Editable cost line (the `id`/`amount` of a saved line are server-owned; `key` is only a React
-// key for rows the user adds before saving).
 export type NcrCostLineDraft = {
   key: string;
   kind: NcrCostKind;
@@ -40,13 +38,11 @@ type CostCellProps = {
   children: ReactNode;
 };
 
-// Shared by the column header and every row so the columns line up.
 export const costLineGridClass =
   'sm:grid-cols-[9.5rem_minmax(0,1fr)_5.5rem_8.5rem_8.5rem_2.25rem]';
 
 const kindOptions = buildOptionsFromLabels(ncrCostKindLabels);
 
-// Below `sm` the column header is hidden, so each cell carries its own visible label.
 function CostCell({ label, className, children }: CostCellProps) {
   return (
     <div className={className}>

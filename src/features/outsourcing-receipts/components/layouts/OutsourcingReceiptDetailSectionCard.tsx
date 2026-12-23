@@ -13,8 +13,6 @@ type OutsourcingReceiptDetailSectionCardProps = {
   children: ReactNode;
 };
 
-// Shared shell for every content card on this detail page — icon chip + title (+ optional
-// subtitle/action), same idiom as SupplierReturnDetailSectionCard.tsx.
 export function OutsourcingReceiptDetailSectionCard({
   icon: Icon,
   title,

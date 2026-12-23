@@ -1,7 +1,3 @@
-// Every read in this feature — one queryOptions factory per file. Query key convention (see
-// .claude/rules/architecture.md): ["reports"] is the feature root, so
-// invalidateQueries({ queryKey: ["reports"] }) refreshes the whole feature.
-
 export { jobDueDateQueryOptions } from '@/features/reports/api/options/job-due-date.options';
 export { outsourcingOrderDueDateQueryOptions } from '@/features/reports/api/options/outsourcing-order-due-date.options';
 export { pendingApprovalsQueryOptions } from '@/features/reports/api/options/pending-approvals.options';

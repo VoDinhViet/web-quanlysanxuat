@@ -2,7 +2,6 @@ import { getApiErrorCode } from '@/lib/http';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
-// Shared by the create / add / change / remove line server functions, which hit the same rules.
 export function resolvePaymentRequestItemsErrorMessage(error: unknown): string {
   switch (getApiErrorCode(error)) {
     case 'payment_request.error.not_found':

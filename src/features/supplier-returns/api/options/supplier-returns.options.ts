@@ -8,7 +8,6 @@ export const supplierReturnsQueryOptions = (
 ) =>
   queryOptions({
     queryKey: ['supplier-returns', 'list', search],
-    // Fast-moving tier (see src/router.tsx): status is synced by other users' IQC/return actions, so always revalidate on mount.
     staleTime: 0,
     queryFn: () => getSupplierReturns({ data: search }),
   });

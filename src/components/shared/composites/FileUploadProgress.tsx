@@ -20,20 +20,16 @@ type UploadRowProps = UploadActions & {
 type FileUploadProgressProps = UploadActions & {
   uploads: FileUpload[];
   className?: string;
-  // Bordered small rows, like the document lists; the default is the flat evidence row.
   compact?: boolean;
 };
 
 type ImageUploadPreviewProps = UploadActions & {
   upload: FileUpload | undefined;
-  // The image box itself: the dropzone and its remove button.
   children: ReactNode;
   className?: string;
-  // Shape of the box being covered.
   overlayClassName?: string;
 };
 
-// The object URL lives exactly as long as the <img> that shows it.
 function useFilePreviewRef(file: File) {
   return useCallback(
     (image: HTMLImageElement) => {
@@ -50,7 +46,6 @@ function resolveStatusLabel(progress: number): string {
   return progress < 100 ? `Đang tải ${progress}%` : 'Đang hoàn tất';
 }
 
-// Same shape as the uploaded row beside it, with the progress on its bottom edge.
 function UploadRow({ upload, onRetry, onCancel, compact }: UploadRowProps) {
   const { file, progress, error } = upload;
   const previewRef = useFilePreviewRef(file);
@@ -143,7 +138,6 @@ function UploadRow({ upload, onRetry, onCancel, compact }: UploadRowProps) {
   );
 }
 
-// One row per file still uploading or failed; uploaded files leave this list.
 export function FileUploadProgress({
   uploads,
   onRetry,
@@ -170,11 +164,6 @@ export function FileUploadProgress({
   );
 }
 
-/**
- * Wraps a single-image box. While its file uploads, the picked image covers the
- * box, so nothing moves when the upload ends; a failure is told below the box.
- * Clicks and drops pass through to the dropzone underneath the cover.
- */
 export function ImageUploadPreview({
   upload,
   onRetry,

@@ -33,7 +33,6 @@ function resolveUpdateOutsourcingOrderErrorMessage(error: unknown): string {
   }
 }
 
-// DRAFT|REJECTED only — thay toàn bộ header và dòng của phiếu.
 export const updateOutsourcingOrder = createServerFn({ method: 'POST' })
   .validator(
     z.object({

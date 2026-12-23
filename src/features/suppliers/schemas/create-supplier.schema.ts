@@ -15,10 +15,6 @@ import {
   refineOptionalEmail,
 } from '@/lib/zod-transforms';
 
-// Wire contract for POST /api/suppliers — also the client-side onSubmit validator for
-// CreateSupplierForm. Every optional field transforms "" straight to undefined here, so the
-// parsed value is already wire-ready — no separate mapping step. Deliberately shares no field
-// definitions with update-supplier.schema.ts: the two flows evolve independently.
 export const createSupplierSchema = z
   .object({
     code: z

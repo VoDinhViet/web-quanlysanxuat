@@ -12,9 +12,6 @@ import type { ComponentType } from 'react';
 
 import type { IqcStats } from '@/lib/types/iqc.type';
 
-// IqcStatsRes only sends raw counts (unlike OrderStats, which has backend-computed trend/
-// percent fields) — each tile's share of `total` is derived here, same formatPercent idiom as
-// SupplierStatCards.tsx.
 const percentFormatter = new Intl.NumberFormat('vi-VN', {
   style: 'percent',
   minimumFractionDigits: 1,
@@ -30,7 +27,6 @@ function formatPercent(count: number, total: number): string {
 export type IqcStatTile = {
   label: string;
   value: number;
-  // null → thẻ tổng, không có phần trăm để so với chính nó.
   percent: string | null;
   icon: ComponentType<IconProps>;
   iconClassName: string;
@@ -41,7 +37,6 @@ type IqcStatTileDef = {
   icon: ComponentType<IconProps>;
   iconClassName: string;
   selectValue: (stats: IqcStats) => number;
-  // null → this tile is the grand total, shown without a share-of-total percentage.
   selectPercentBase: ((stats: IqcStats) => number) | null;
 };
 

@@ -8,8 +8,6 @@ type OrderCompletionNoticeProps = {
   order: OrderDetail;
 };
 
-// Only an order closed by hand carries a completionReason; one completed by full delivery shows
-// nothing here.
 export function OrderCompletionNotice({ order }: OrderCompletionNoticeProps) {
   if (order.status !== OrderStatus.COMPLETED || !order.completionReason) {
     return null;

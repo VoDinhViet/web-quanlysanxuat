@@ -23,11 +23,6 @@ import {
 } from '@/lib/types/file.type';
 import { cn } from '@/lib/utils';
 
-// Bằng chứng kiểm tra/quyết định xử lý OQC — component riêng của feature oqc, không dùng chung
-// với orders/suppliers/iqc (mỗi feature một cách upload/hiển thị riêng, tránh đụng logic nhau
-// khi một bên đổi). `name`/`title`/`description`/`icon`/`hint`/`uploadType` dưới đây chỉ là
-// placeholder default cho kiểu suy của `withForm` — mọi lần dùng thật trong OqcDetailForm.tsx đều
-// ghi đè hết.
 export const OqcEvidenceCard = withForm({
   defaultValues: confirmOqcFormDefaultValues,
   validators: { onDynamic: confirmOqcSchema },

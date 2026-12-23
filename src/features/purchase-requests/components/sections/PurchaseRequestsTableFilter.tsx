@@ -30,7 +30,6 @@ const statusFilterOptions = [
   ...buildOptionsFromLabels(purchaseRequestStatusLabels),
 ];
 
-// Inside the "Đang dùng" tab only: all working requests, or just those that can be archived now.
 const archivableFilterOptions = [
   { value: PurchaseRequestArchiveState.ACTIVE, label: 'Tất cả' },
   {
@@ -47,7 +46,6 @@ export function PurchaseRequestsTableFilter() {
   const isArchivedTab =
     search.archiveState === PurchaseRequestArchiveState.ARCHIVED;
 
-  // Reference list with a fixed key — the loader already prefetched it, resolves synchronously.
   const { data: departments } = useSuspenseQuery(
     departmentOptionsQueryOptions(),
   );
@@ -59,9 +57,6 @@ export function PurchaseRequestsTableFilter() {
     })),
   ];
 
-  // Filters as the user types, 300ms after the last keystroke — same idiom as
-  // ProductionJobsTableFilter.tsx. An empty term becomes `undefined` so the search
-  // schema's `.optional()` drops `q` from the URL entirely.
   const handleSearch = useDebounceCallback((term: string) => {
     const trimmed = term.trim();
     void navigate({
@@ -114,8 +109,6 @@ export function PurchaseRequestsTableFilter() {
   };
 
   const resetFilters = () => {
-    // Cancel first: a debounced call still in flight would re-apply the term the
-    // user just cleared, ~300ms after the box goes blank.
     handleSearch.cancel();
     setQ('');
     void navigate({
@@ -130,7 +123,6 @@ export function PurchaseRequestsTableFilter() {
           createdEndDate: _createdEndDate,
           ...rest
         } = prev;
-        // The tab is not a filter: resetting keeps the archive tab, only drops "Đủ điều kiện".
         const archiveState = isArchivedTab
           ? PurchaseRequestArchiveState.ARCHIVED
           : undefined;

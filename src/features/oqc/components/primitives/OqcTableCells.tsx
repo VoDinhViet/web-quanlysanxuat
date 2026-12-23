@@ -14,8 +14,6 @@ type OqcActionsCellProps = {
   oqc: Pick<Oqc, 'id' | 'code' | 'status'>;
 };
 
-// "Xoá" chỉ hiện khi còn NOT_INSPECTED (E178 chặn mọi trạng thái khác) — xoá thẳng từ danh sách,
-// không bắt phải vào chi tiết mới xoá được. Dùng chung DeleteOqcDialog với OqcDetailActions.tsx.
 export function OqcActionsCell({ oqc }: OqcActionsCellProps) {
   return (
     <div className="flex items-center justify-center gap-1.5">

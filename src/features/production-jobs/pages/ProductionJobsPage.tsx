@@ -19,11 +19,6 @@ import type { ProductionJob } from '@/lib/types/production-job.type';
 type SelectedJobPartner = { id: string; name: string };
 
 export function ProductionJobsPage() {
-  // useSearch keys off the file-based route id. The loader prefetched this
-  // query; it's a plain useQuery so filter/pagination changes only update the
-  // table, not the whole route. The filter reads/writes this same route
-  // search itself (its own useSearch/useNavigate) and fetches its own
-  // reference options, rather than through props.
   const search = useSearch({ from: '/(authed)/manage_/production-jobs/' });
 
   const productionJobsQuery = useQuery({
@@ -31,9 +26,6 @@ export function ProductionJobsPage() {
     placeholderData: keepPreviousData,
   });
 
-  // Biểu mẫu kế hoạch thuộc về đúng một khách hàng: tích Job đầu tiên sẽ khoá khách hàng, các
-  // Job của khách hàng khác bị vô hiệu cho tới khi bỏ chọn hết. Lưu jobId → khách hàng để lựa
-  // chọn giữ được qua các trang.
   const [selection, setSelection] = useState<Map<string, SelectedJobPartner>>(
     () => new Map(),
   );

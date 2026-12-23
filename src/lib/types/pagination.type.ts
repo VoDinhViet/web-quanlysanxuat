@@ -1,4 +1,3 @@
-// Mirrors the backend pagination envelope shared by all list endpoints.
 export type Pagination = {
   limit: number;
   currentPage: number;

@@ -30,8 +30,6 @@ function resolveExportInventoryIssuesErrorMessage(error: unknown): string {
   }
 }
 
-// Hai danh sách dùng chung một endpoint: trang vật tư ghim `excludeIssueType: SALES`, trang thành phẩm
-// ghim `issueType: SALES` (giống `getInventoryIssues`).
 const exportInventoryIssuesParamsSchema = inventoryIssuesSearchSchema
   .pick({
     q: true,
@@ -51,8 +49,6 @@ export type ExportInventoryIssuesParams = z.input<
 
 export type ExportInventoryIssuesResult = { base64: string; filename: string };
 
-// `responseType: "arraybuffer"` vì server function chạy Node, không có Blob của DOM — decode
-// base64 thành Blob ở client qua `downloadBase64File`. Filename đọc từ `Content-Disposition`.
 export const exportInventoryIssues = createServerFn({ method: 'GET' })
   .validator(exportInventoryIssuesParamsSchema)
   .handler(async ({ data }): Promise<ExportInventoryIssuesResult> => {

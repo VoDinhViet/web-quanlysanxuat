@@ -35,7 +35,6 @@ import type { UseProductOperationsResult } from '@/features/products/hooks/use-p
 import type { BomLine } from '@/lib/types/bom-line.type';
 import type { ProductOperation } from '@/lib/types/operation.type';
 
-// Stops the read-only expansion if broken data ever nests too deep (the backend allows 10).
 const MAX_NESTED_LEVEL = 10;
 
 export type BomTreeEditing = BomLineEditing & {
@@ -46,14 +45,11 @@ export type BomTreeEditing = BomLineEditing & {
 };
 
 type OperationGroup = {
-  // 0 for the "Chưa gán công đoạn" branch, so its lines never read as a step's lines.
   stepNumber: number;
-  // null is the "Chưa gán công đoạn" branch: legacy lines saved before a step was required.
   productOperation: ProductOperation | null;
   bomLines: BomLine[];
 };
 
-// One branch per product step in run order, then the lines with no step (or a removed one).
 function groupByOperation(
   bomLines: BomLine[],
   productOperations: ProductOperation[],
@@ -83,19 +79,12 @@ function groupByOperation(
 type ProductBomBranchProps = {
   bomLines: BomLine[];
   productOperations: ProductOperation[];
-  // STT of the product that owns these lines ("" for the root, which is 0).
   path: string;
-  // Level of these lines: 1 under the root product.
   level: number;
   ancestorGuides: boolean[];
-  // null for a nested product, which is shown read-only. Only the editable root is followed by
-  // the add-step row.
   editing: BomTreeEditing | null;
 };
 
-/** A product's BOM below its own node: a branch per step, each holding the lines used there.
- *  Without any step the lines hang straight under the product. A line's STT is the owner's STT,
- *  then its step number, then its place in that step (e.g. 2.1.3), so no two lines share one. */
 export function ProductBomBranch({
   bomLines,
   productOperations,
@@ -104,8 +93,6 @@ export function ProductBomBranch({
   ancestorGuides,
   editing,
 }: ProductBomBranchProps) {
-  // Without steps the lines hang straight under the product, except at an editable root, where
-  // legacy lines sit under "Chưa gán công đoạn" so the add-step row below keeps the tree joined.
   if (productOperations.length === 0 && !editing) {
     return (
       <BranchLines
@@ -121,7 +108,6 @@ export function ProductBomBranch({
   const groups = groupByOperation(bomLines, productOperations);
 
   return groups.map((group, groupIndex) => {
-    // The add-step row follows the root's last branch, so that branch keeps its line going.
     const isLastGroup = groupIndex === groups.length - 1 && !editing;
     const { productOperation } = group;
     const groupPath = path
@@ -181,10 +167,7 @@ function OperationBranch({
 
   return (
     <>
-      {/* White like every data row: only the table header is grey. The primary bar on the left
-          marks where a step's group starts. */}
       <TableRow className="h-14 border-t border-border">
-        {/* STT numbers BOM lines only; a step is where lines are used, not a line. */}
         <TableCell className="shadow-[inset_3px_0_0_0_var(--color-primary)]" />
         <TableCell>
           <div className="flex min-w-0 items-center gap-2">
@@ -220,7 +203,6 @@ function OperationBranch({
           </span>
         </TableCell>
         <TableCell className="text-right">
-          {/* Lines are added to a step only; legacy unassigned lines can just be moved out. */}
           {editing && productOperation ? (
             <div className="flex justify-end gap-1">
               <AddLineMenu
@@ -287,8 +269,6 @@ type NestedProductBranchProps = {
   ancestorGuides: boolean[];
 };
 
-// A nested product's BOM, loaded when its line expands and shown read-only: it is edited on
-// that product's own page.
 function NestedProductBranch({
   productId,
   path,
@@ -348,7 +328,6 @@ type AddLineMenuProps = {
   variant?: 'default' | 'outline';
 };
 
-/** "Thêm ▾": add a product or supplies to the BOM, at the step of the node it sits on. */
 export function AddLineMenu({
   onAddProduct,
   onAddSupply,

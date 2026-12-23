@@ -47,7 +47,6 @@ export function PurchaseOrderAssignee({
   const [q, setQ] = useState('');
   const [debouncedQ] = useDebounceValue(q, 300);
 
-  // Gọi trực tiếp API người dùng có phân trang (usersQueryOptions) thay vì useGetUserOptions
   const { data: usersData, isFetching } = useQuery({
     ...usersQueryOptions({
       page,
@@ -81,7 +80,6 @@ export function PurchaseOrderAssignee({
     return null;
   }, [assignedUser, profile]);
 
-  // Người vừa chọn trong combobox, chỉ giữ tới khi server trả kết quả; undefined là dùng `defaultOption`.
   const [pickedAssignee, setPickedAssignee] = useState<
     UserOption | null | undefined
   >(undefined);
@@ -91,7 +89,6 @@ export function PurchaseOrderAssignee({
   const { mutate: save } = useMutation({
     mutationFn: (assignedUserId: string | null) =>
       updatePurchaseOrderFn({ data: { purchaseOrderId, assignedUserId } }),
-    // Xoá người phụ trách thì giữ ô trống; trả về `defaultOption` sẽ hiện lại user đăng nhập dù server chưa lưu.
     onSuccess: async (_, assignedUserId) => {
       await queryClient.invalidateQueries({ queryKey: ['purchase-orders'] });
       if (assignedUserId !== null) setPickedAssignee(undefined);
@@ -102,7 +99,6 @@ export function PurchaseOrderAssignee({
     },
   });
 
-  // Đơn mua chưa có người phụ trách: mặc định gán theo user đăng nhập
   useEffect(() => {
     if (editable && !assignedUser && profile?.userId) {
       save(profile.userId);

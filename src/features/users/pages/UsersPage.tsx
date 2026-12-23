@@ -9,9 +9,6 @@ import { UsersTable } from '@/features/users/components/sections/UsersTable';
 import { UsersTableFilter } from '@/features/users/components/sections/UsersTableFilter';
 
 export function UsersPage() {
-  // useSearch keys off the file-based route id. The loader prefetched this query
-  // for the first paint; the filtered list is a plain useQuery so filter/pagination
-  // changes only update the table, not the whole route.
   const search = useSearch({ from: '/(authed)/manage_/users/' });
   const usersQuery = useQuery({
     ...usersQueryOptions(search),

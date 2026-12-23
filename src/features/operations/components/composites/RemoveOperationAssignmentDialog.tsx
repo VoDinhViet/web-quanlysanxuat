@@ -38,8 +38,6 @@ export function RemoveOperationAssignmentDialog({
 
   const mutation = useMutation({
     mutationFn: async () => {
-      // The endpoint replaces the whole list, so re-read the current ids right now instead of
-      // trusting a cached copy that another session may have changed.
       const currentIds = await queryClient.query({
         ...operationAssignmentIdsQueryOptions(operationId),
         staleTime: 0,

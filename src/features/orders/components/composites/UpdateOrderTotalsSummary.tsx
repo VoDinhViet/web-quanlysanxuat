@@ -16,9 +16,6 @@ import { buildOptionsFromLabels } from '@/lib/utils';
 
 const discountTypeOptions = buildOptionsFromLabels(orderDiscountTypeLabels);
 
-// Bước ④ của wizard: 4 field tiền qua AppFormFields.tsx's kit + preview tổng tiền đọc trực tiếp
-// từ form qua form.Subscribe. Render bởi UpdateOrderConfirmSection.tsx — cùng khuôn
-// CreateOrderTotalsSummary.tsx (TanStack Form).
 export const UpdateOrderTotalsSummary = withForm({
   defaultValues: updateOrderFormDefaultValues,
   props: { disabled: false },
@@ -92,9 +89,6 @@ export const UpdateOrderTotalsSummary = withForm({
   },
 });
 
-// `form.Subscribe` với selector trả **object** (không phải tuple — giữ đúng kiểu từng field,
-// tránh cast lại) vì cần nhiều field cùng lúc trong 1 lần render, đúng rule trong
-// forms-and-ui.md.
 const OrderTotalsPreview = withForm({
   defaultValues: updateOrderFormDefaultValues,
   props: {},

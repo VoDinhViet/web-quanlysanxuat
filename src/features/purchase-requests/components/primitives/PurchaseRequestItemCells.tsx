@@ -35,9 +35,6 @@ type PurchaseRequestItemQuantityCellProps = {
   editable: boolean;
 };
 
-// A real write to the backend (PATCH .../items/:id, same route the note dialog uses) — lưu khi
-// blur, không lưu theo từng phím gõ, để tránh spam request. `purchaseRequestId` is a route param,
-// read directly via `useParams` rather than threaded down through Section → columns factory.
 export function PurchaseRequestItemQuantityCell({
   purchaseRequestItemId,
   itemName,
@@ -113,12 +110,6 @@ type PurchaseRequestItemNoteCellProps = {
   editable: boolean;
 };
 
-// A dialog (TanStack Form) instead of an inline input — this is a real write to the backend
-// (PATCH .../items/:id), so it gets the same form+mutation treatment as any other entity edit
-// dialog in the repo (see PurchaseRequestItemNoteDialog.tsx — it reads `purchaseRequestId` off
-// the route itself via `useParams`, so it isn't threaded through this cell). `editable` is
-// computed once at the page level (permission + phiếu đang DRAFT) and applied the same way to
-// every row.
 export function PurchaseRequestItemNoteCell({
   purchaseRequestItemId,
   itemName,
@@ -168,7 +159,6 @@ type PurchaseRequestItemPurchasableSelectProps = {
   itemName: string;
   requiresPurchase: boolean;
   canUpdate: boolean;
-  // Chỉ chọn được Mua/Không mua sau khi đề xuất đã duyệt (backend trả E298 nếu chưa).
   isApproved: boolean;
 };
 
@@ -353,7 +343,6 @@ export function PurchaseRequestItemActionsCell({
   canUpdate,
   isLastItem,
 }: PurchaseRequestItemActionsCellProps) {
-  // Chỉ Nháp hoặc Bị từ chối (tự về Nháp khi xóa) mới hiển thị nút xóa
   if (
     status === PurchaseRequestStatus.DRAFT ||
     status === PurchaseRequestStatus.REJECTED
@@ -377,8 +366,6 @@ export function PurchaseRequestItemActionsCell({
     );
 
     if (isLastItem) {
-      // Disabled button swallows pointer events — the wrapper is what the tooltip
-      // actually attaches to (see DisabledAction.tsx for the same trick).
       return (
         <Tooltip>
           <TooltipTrigger
@@ -408,7 +395,6 @@ export function PurchaseRequestItemActionsCell({
     );
   }
 
-  // Các trạng thái còn lại (sau khi duyệt xong) chuyển sang đánh dấu mua / không mua
   return (
     <PurchaseRequestItemPurchasableSelect
       purchaseRequestItemId={purchaseRequestItemId}

@@ -12,9 +12,6 @@ const supplierReturnColumnHelper = createColumnHelper<
   SupplierReturn
 >();
 
-// Trimmed to what's needed to scan the list at a glance — Mã IQC/Mã NK/PO moved to the detail
-// page (opened from "Thao tác"), and mã/tên vật tư + SL trả/ĐVT each collapse into one column,
-// same identity-cell idiom as ProductsTableColumns.
 export const supplierReturnsColumns = supplierReturnColumnHelper.columns([
   supplierReturnColumnHelper.accessor('code', {
     header: 'Mã trả NCC',

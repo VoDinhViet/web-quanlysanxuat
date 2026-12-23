@@ -6,16 +6,12 @@ type FulfillmentWarning = {
 };
 
 type GetFulfillmentWarningArgs = {
-  // OK + NG quantity typed for the line.
   fulfilledQuantity: number;
   orderedQuantity: number;
   issuedQuantity: number;
-  // Omit to skip the stock check (a draft being edited already holds part of its own stock).
   availableQuantity?: number;
 };
 
-// Over the PO remainder is an error (the backend rejects it with E193); over the available stock
-// is only a hint, because the backend checks stock again per compartment when the DO is approved.
 export function getFulfillmentWarning({
   fulfilledQuantity,
   orderedQuantity,

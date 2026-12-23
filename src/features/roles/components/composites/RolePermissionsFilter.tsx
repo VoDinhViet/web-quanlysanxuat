@@ -26,8 +26,6 @@ type RolePermissionsFilterProps = {
   canRevoke: boolean;
 };
 
-/** Search plus the 3 bulk-grant presets, scoped to whatever the search currently shows — a
- *  purely presentational filter bar, the scope logic itself lives in `RolePermissionMatrix`. */
 export function RolePermissionsFilter({
   query,
   onQueryChange,

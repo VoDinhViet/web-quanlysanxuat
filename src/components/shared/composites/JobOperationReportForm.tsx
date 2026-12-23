@@ -34,17 +34,10 @@ import {
 type JobOperationReportFormProps = {
   row: JobOperationReportRow;
   productionJobId: string;
-  // null = có thể báo cáo; ngược lại là lý do bị khoá, hiện thay cho khối input thay vì để người
-  // dùng bấm rồi mới báo lỗi từ BE.
   disabledReason: string | null;
   onClose: () => void;
 };
 
-// Nội dung dialog "Nhập báo cáo hoàn thành" — dùng chung bởi 2 màn (qua
-// JobOperationReportDialog.tsx bọc ngoài): bảng "DANH SÁCH COMPONENT" của "Thực hiện sản xuất"
-// (ProductionExecutionPartsTableColumns.tsx) và bảng "Công đoạn sản xuất" của Job detail
-// (ProductionJobOperationsTable.tsx). Tên component khớp be-quanlysanxuat's
-// `createJobOperationReport` (ProductionExecutionService).
 export function JobOperationReportForm({
   row,
   productionJobId,
@@ -57,15 +50,11 @@ export function JobOperationReportForm({
   const { mutate: closeOperation, isPending: isClosing } =
     useCloseJobOperation();
   const canClose = useHasPermission('production-execution:close');
-  // After a save that reaches the required quantity, ask whether to close the operation.
   const [closePrompt, setClosePrompt] = useState<{
     completedQuantity: number;
     rejectedQuantity: number;
   } | null>(null);
 
-  // NG-threshold Job: good + NG together are capped by the input (E376), and the operation closes
-  // once the good quantity reaches `requiredQuantity`. Legacy Job: good is capped by the plan
-  // (E256) and NG is free, so a shortfall can be made up.
   const requiredQuantity = getRequiredQuantity(operation);
   const remainingInput = Math.max(
     0,
@@ -351,7 +340,6 @@ type ReportSubmitButtonProps = {
   isPending: boolean;
 };
 
-// Locked until the operation's supplies are all issued; the server checks again.
 function ReportSubmitButton({
   jobOperationId,
   isPending,
@@ -370,7 +358,6 @@ type RejectedOverAllowanceNoticeProps = {
   rejectedQuantityDelta: number;
 };
 
-// Warning only: the report still saves when NG goes past the production order's allowance.
 function RejectedOverAllowanceNotice({
   operation,
   rejectedQuantityDelta,

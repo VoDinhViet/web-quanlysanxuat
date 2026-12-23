@@ -22,7 +22,6 @@ function resolveGetProductionJobPlanGroupOperationsErrorMessage(
   }
 }
 
-// GET /api/production-jobs/:productionJobId/operations/plan
 export const getProductionJobPlanGroupOperations = createServerFn({
   method: 'GET',
 })

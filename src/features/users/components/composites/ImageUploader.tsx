@@ -57,7 +57,6 @@ export function ImageUploader({
       disabled,
       onDropAccepted: (files) => {
         setClientError(null);
-        // One image per field: a new pick replaces the one still uploading.
         uploads.forEach(cancel);
         upload(files);
       },

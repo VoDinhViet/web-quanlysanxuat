@@ -17,8 +17,6 @@ import { withForm } from '@/hooks/use-app-form';
 import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 
-// Phần ③ — nhập số lượng nhập + ghi chú cho các thành phẩm đã chọn ở phần ②
-// (CreateFinishedGoodsReceiptPickerSection.tsx), cùng khuôn CreateInventoryReceiptReturnItemsSection.tsx.
 export const CreateFinishedGoodsReceiptItemsSection = withForm({
   defaultValues: createFinishedGoodsReceiptFormDefaultValues,
   props: { disabled: false },

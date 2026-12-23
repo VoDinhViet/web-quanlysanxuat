@@ -9,9 +9,6 @@ type ManageCardLinkProps = {
   className?: string;
 };
 
-/** Shared bottom-right "see more" link used by every dashboard widget, so the
- *  call-to-action reads identically across tables, charts, and cards — gated by
- *  RoutePermissionGate so it never links somewhere the signed-in user can't open. */
 export function ManageCardLink({
   label = 'Xem chi tiết →',
   to,

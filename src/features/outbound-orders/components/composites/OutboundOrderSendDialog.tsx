@@ -24,8 +24,6 @@ type OutboundOrderSendDialogProps = {
   trigger: ReactElement;
 };
 
-// DRAFT/REJECTED → PENDING_APPROVAL. Không tự pre-check gate OQC phía client — cùng nguyên tắc
-// OutboundOrderApproveDialog.tsx/ApproveRequisitionDialog.tsx: chỉ hiện lỗi backend trả về.
 export function OutboundOrderSendDialog({
   order,
   trigger,

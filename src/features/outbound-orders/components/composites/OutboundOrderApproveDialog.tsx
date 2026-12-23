@@ -24,8 +24,6 @@ type OutboundOrderApproveDialogProps = {
   trigger: ReactElement;
 };
 
-// PENDING_APPROVAL → PENDING_DELIVERY ("Chờ xuất kho") — director-level, cần outbound:approve. BE sinh
-// phiếu xuất kho SALES nháp; chưa trừ tồn kho, thủ kho ghi sổ phiếu đó mới trừ tồn và giao xong DO.
 export function OutboundOrderApproveDialog({
   order,
   trigger,

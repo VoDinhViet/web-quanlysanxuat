@@ -25,8 +25,6 @@ import { cn } from '@/lib/utils';
 function resolveDropRejectionMessage(
   rejections: FileRejection[],
 ): string | null {
-  // `.at()` chứ không phải `[0]`: tsconfig không bật `noUncheckedIndexedAccess`, index truy cập
-  // thẳng sẽ bị TS coi là luôn có giá trị dù mảng rỗng.
   const firstError = rejections.at(0)?.errors.at(0);
   switch (firstError?.code) {
     case ErrorCode.FileInvalidType:
@@ -88,7 +86,6 @@ export function UploadProductDocuments({
 
   return (
     <div className={cn('space-y-2.5', className)}>
-      {/* Header tối giản */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="text-xs font-medium text-foreground">
@@ -119,7 +116,6 @@ export function UploadProductDocuments({
         )}
       </div>
 
-      {/* Dropzone tối giản phong cách Linear / Vercel */}
       <div
         {...getRootProps({
           role: 'button',
@@ -151,7 +147,6 @@ export function UploadProductDocuments({
         </div>
       </div>
 
-      {/* Lỗi nếu có */}
       {clientError && (
         <div className="flex items-center justify-between gap-2 rounded-lg border border-destructive/20 bg-destructive/5 px-3 py-1.5 text-xs text-destructive">
           <div className="flex items-center gap-1.5">
@@ -168,7 +163,6 @@ export function UploadProductDocuments({
         </div>
       )}
 
-      {/* Danh sách file tối giản, sắc nét */}
       {value.length > 0 && (
         <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {value.map((file) => {
@@ -183,7 +177,6 @@ export function UploadProductDocuments({
                 key={file.id}
                 className="group relative flex items-center justify-between gap-2 rounded-lg border border-border/60 bg-background px-3 py-2 transition-all hover:border-border hover:bg-muted/20"
               >
-                {/* Thông tin tệp */}
                 <div className="flex min-w-0 flex-1 items-center gap-2.5">
                   <div className="flex size-7 shrink-0 items-center justify-center rounded-md border border-border/60 bg-muted/50 text-muted-foreground">
                     <DocIcon className="size-3.5" strokeWidth={1.75} />
@@ -211,7 +204,6 @@ export function UploadProductDocuments({
                   </div>
                 </div>
 
-                {/* Nút thao tác tinh gọn */}
                 <div className="flex shrink-0 items-center gap-1">
                   <Tooltip>
                     <TooltipTrigger

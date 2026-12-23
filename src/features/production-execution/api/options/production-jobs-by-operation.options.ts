@@ -17,17 +17,11 @@ const emptyPage: PaginatedResponse<ProductionJobByOperation> = {
   },
 };
 
-// "DANH SÁCH CÔNG VIỆC". `search.operationId` is optional at the schema level (the page hasn't
-// selected a tile yet on first paint) but required by the server function — the caller also
-// passes `enabled: Boolean(search.operationId)` so the network call itself never fires without
-// one; this factory just needs to type-check and resolve to something sane in that case too,
-// hence the static `emptyPage` fallback instead of narrowing the whole factory signature.
 export const productionJobsByOperationQueryOptions = (
   search: ProductionExecutionSearchSchema,
 ) =>
   queryOptions({
     queryKey: ['production-execution', 'list', search],
-    // Fast-moving tier (see src/router.tsx): floor progress per operation — always revalidate on mount.
     staleTime: 0,
     queryFn: () =>
       search.operationId

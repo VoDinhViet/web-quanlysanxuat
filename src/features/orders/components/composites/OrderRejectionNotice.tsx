@@ -10,9 +10,6 @@ type OrderRejectionNoticeProps = {
   order: OrderDetail;
 };
 
-// Shown while REJECTED (current state) and while DRAFT after an edit reverted it (history —
-// the person editing still needs to read why it was rejected). Once resubmitted
-// (PENDING_CONFIRMATION) the old rejectionReason is stale, not current state.
 export function OrderRejectionNotice({ order }: OrderRejectionNoticeProps) {
   const isRejected = order.status === OrderStatus.REJECTED;
   const isPastRejection = order.status === OrderStatus.DRAFT;

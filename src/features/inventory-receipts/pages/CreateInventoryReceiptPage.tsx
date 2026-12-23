@@ -7,8 +7,6 @@ import { CreateInventoryReceiptPurchaseForm } from '@/features/inventory-receipt
 import { CreateInventoryReceiptReturnForm } from '@/features/inventory-receipts/components/sections/CreateInventoryReceiptReturnForm';
 import { createInventoryReceiptLaneSchema } from '@/features/inventory-receipts/schemas/create-inventory-receipt-lane-search.schema';
 
-// One route for the three receipt lanes, switched by `?lane=`. The lane switch and the active
-// lane's wizard share one card, like ProductDetailPage.tsx.
 export function CreateInventoryReceiptPage() {
   const { lane } = useSearch({
     from: '/(authed)/manage_/inventory-receipts_/create-receipt',
@@ -17,7 +15,6 @@ export function CreateInventoryReceiptPage() {
     from: '/manage/inventory-receipts/create-receipt',
   });
 
-  // safeParse narrows the tab value back to a lane without a cast, cùng khuôn ProductDetailPage.tsx.
   const handleLaneChange = (value: unknown) => {
     const nextLane = createInventoryReceiptLaneSchema.safeParse(value);
 

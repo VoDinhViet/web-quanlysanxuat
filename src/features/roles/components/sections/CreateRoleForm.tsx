@@ -47,7 +47,6 @@ export function CreateRoleForm() {
     onSubmit: ({ value }) => create(value).catch(() => undefined),
   });
 
-  // Auto-restore a saved draft into the form once, after localStorage hydrates.
   useEffect(() => {
     if (!draftRestoredRef.current && draft) {
       draftRestoredRef.current = true;
@@ -67,7 +66,6 @@ export function CreateRoleForm() {
       className="space-y-6"
     >
       <div className="overflow-hidden rounded-lg bg-card shadow-card">
-        {/* Section 1: Thông tin chung */}
         <div className="px-4 py-4 sm:px-5">
           <h2 className="font-heading text-base font-medium text-foreground">
             Thông tin chung
@@ -112,7 +110,6 @@ export function CreateRoleForm() {
           </form.AppField>
         </div>
 
-        {/* Section 2: Phân quyền theo bảng ma trận nghiệp vụ */}
         <form.Field name="permissions">
           {(field) => (
             <Field
@@ -129,7 +126,6 @@ export function CreateRoleForm() {
           )}
         </form.Field>
 
-        {/* Form Footer */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-4 sm:px-5">
           <Button
             type="button"

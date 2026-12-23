@@ -20,7 +20,6 @@ import { businessPartnersQueryOptions } from '@/features/business-partners/api';
 import { BusinessPartnerPickerOption } from '@/features/orders/components/composites/BusinessPartnerPickerOption';
 import type { BusinessPartner } from '@/lib/types/business-partner.type';
 
-// Fixed page size — the list is a stack of tall rows, six fit without scrolling the dialog.
 const PARTNER_PICKER_PAGE_SIZE = 6;
 
 type BusinessPartnerPickerDialogProps = {
@@ -100,8 +99,6 @@ export function BusinessPartnerPickerDialog({
               </Button>
             )}
           </div>
-          {/* Not LinkButton: the router link renders a <button>, which ignores
-              target="_blank" and so did nothing on click. */}
           <RoutePermissionGate route="/manage/business-partners/create">
             <Button
               type="button"

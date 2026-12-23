@@ -48,16 +48,12 @@ type InventoryReceiptsFilters = Pick<
 
 type InventoryReceiptsTableFilterProps = {
   search: InventoryReceiptsFilters;
-  // The page owns the route, so it applies the patch to its own search params (and resets `page`).
   onSearchChange: (
     patch: Partial<InventoryReceiptsFilters>,
     replace?: boolean,
   ) => void;
-  // The "create receipt" link differs per page (material vs finished goods), so each page passes its own.
   createAction: ReactNode;
-  // Chỉ danh sách vật tư có nút xuất Excel; trang thành phẩm không truyền.
   exportAction?: ReactNode;
-  // Only material receipts are paid through payment requests.
   showBillingStatus?: boolean;
 };
 
@@ -117,10 +113,8 @@ export function InventoryReceiptsTableFilter({
 
   return (
     <div className="flex flex-col gap-5 bg-card px-4 py-4 lg:px-5">
-      {/* Filters section — DANH SÁCH PHIẾU NHẬP KHO */}
       <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
         <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[repeat(auto-fit,minmax(13rem,1fr))]">
-          {/* Search input */}
           <div className="space-y-1.5 sm:col-span-2 xl:col-span-1">
             <Label
               htmlFor="nk-search"
@@ -143,7 +137,6 @@ export function InventoryReceiptsTableFilter({
             </div>
           </div>
 
-          {/* Select Loại phiếu */}
           <div className="flex flex-col gap-1.5">
             <Label
               htmlFor="nk-receipt-type"
@@ -171,7 +164,6 @@ export function InventoryReceiptsTableFilter({
             </Select>
           </div>
 
-          {/* Select Trạng thái */}
           <div className="flex flex-col gap-1.5">
             <Label
               htmlFor="nk-status"
@@ -231,7 +223,6 @@ export function InventoryReceiptsTableFilter({
             </div>
           )}
 
-          {/* DateRangePicker Từ ngày - Đến ngày */}
           <div className="space-y-1.5">
             <Label
               htmlFor="nk-date-range"

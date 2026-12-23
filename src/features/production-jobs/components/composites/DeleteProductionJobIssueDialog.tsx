@@ -26,8 +26,6 @@ type DeleteProductionJobIssueDialogProps = {
   trigger: ReactElement;
 };
 
-// Removes the item from this Job only; the source product keeps it. "Tải lại từ sản phẩm"
-// brings it back.
 export function DeleteProductionJobIssueDialog({
   productionJobId,
   issue,

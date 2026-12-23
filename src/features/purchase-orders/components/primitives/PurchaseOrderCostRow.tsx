@@ -5,7 +5,6 @@ type SuffixedInputProps = {
   children: ReactNode;
 };
 
-// The unit sits inside the input, over its right edge, so the user knows what they are typing in.
 export function SuffixedInput({ suffix, children }: SuffixedInputProps) {
   return (
     <div className="relative w-44">
@@ -19,11 +18,9 @@ export function SuffixedInput({ suffix, children }: SuffixedInputProps) {
 
 type CostRowProps = {
   label: string;
-  // A read-only amount, or the input for it.
   children: ReactNode;
 };
 
-// One money line: label left, amount right (same frame as the sales order payment summary).
 export function CostRow({ label, children }: CostRowProps) {
   return (
     <div className="flex min-h-8 items-center justify-between gap-3 text-sm">

@@ -1,6 +1,5 @@
 import { z } from 'zod';
 
-// Wire contract for POST /api/ncrs/:ncrId/reject — also the RejectNcrDialog's validator.
 export const rejectNcrSchema = z.object({
   ncrId: z.uuid(),
   reason: z

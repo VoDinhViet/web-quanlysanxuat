@@ -1,7 +1,3 @@
-// Every read in this feature — one queryOptions factory per file. Query key convention
-// (see .claude/rules/architecture.md): `["production-jobs"]` is the feature root, so
-// `invalidateQueries({ queryKey: ["production-jobs"] })` refreshes the whole feature.
-
 export { productionJobQueryOptions } from '@/features/production-jobs/api/options/production-job.options';
 export { productionJobBomQueryOptions } from '@/features/production-jobs/api/options/production-job-bom.options';
 export { productionJobLogsQueryOptions } from '@/features/production-jobs/api/options/production-job-logs.options';

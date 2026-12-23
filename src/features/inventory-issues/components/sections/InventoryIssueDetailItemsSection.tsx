@@ -25,10 +25,6 @@ import {
 } from '@/lib/types/inventory-issue.type';
 
 const col = createColumnHelper<typeof appTableFeatures, InventoryIssueItem>();
-// Không tách "vật tư"/"thành phẩm" theo issueType như InventoryReceiptDetailItemsSection —
-// backend không ràng buộc loại kho ↔ loại hàng trên dòng phiếu xuất (cố ý, xem
-// be-quanlysanxuat's InventoryIssuesService.ensureItemsValid), nên nhãn chung "hàng" là đúng cho
-// mọi issueType.
 const columns = col.columns([
   col.display({
     id: 'stt',
@@ -53,7 +49,6 @@ const columns = col.columns([
     meta: { headerClassName: 'min-w-48' },
   }),
 
-  // Only a sales issue (delivery order) can carry an NG line; other issue types are always OK.
   col.accessor('qualityStatus', {
     header: 'Ngăn',
     meta: { headerClassName: 'min-w-16' },

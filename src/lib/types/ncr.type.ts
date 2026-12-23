@@ -6,8 +6,6 @@ import type { OqcStatus } from '@/lib/types/oqc.type';
 import type { ProductionOrderStatus } from '@/lib/types/production-order.type';
 import type { UserRef } from '@/lib/types/user.type';
 
-// `INTERNAL` = NCR-NB (lỗi nội bộ, sinh tự động từ OQC sàng lọc hoặc tạo tay); `PARTNER` =
-// NCR-KH (khách hàng phản hồi, chỉ tạo tay).
 export const NcrType = {
   INTERNAL: 'INTERNAL',
   PARTNER: 'PARTNER',
@@ -63,7 +61,6 @@ export const ncrStatusLabels: Record<NcrStatus, string> = {
   [NcrStatus.REJECTED]: 'Không duyệt',
 };
 
-// Hướng xử lý của LSX phụ sinh từ NCR.
 export const NcrProductionAction = {
   REWORK: 'REWORK',
   REMAKE: 'REMAKE',
@@ -77,7 +74,6 @@ export const ncrProductionActionLabels: Record<NcrProductionAction, string> = {
   [NcrProductionAction.REMAKE]: 'Làm mới',
 };
 
-// Red line under the PO cell of a Job that came from an NCR, e.g. "(sửa chữa)".
 export function formatNcrJobMarker(action: NcrProductionAction): string {
   return `(${ncrProductionActionLabels[action].toLocaleLowerCase('vi')})`;
 }
@@ -104,9 +100,6 @@ export type NcrDepartmentRef = {
   name: string;
 };
 
-/** Mirrors the backend's NcrRes (GET /api/ncrs). `order` is the SO the NCR hangs on — the
- *  original order for an NCR-NB from OQC, picked by the user for a manual NCR-KH; only an NCR
- *  with an `order` can create a LSX phụ. `rework + remake ≤ ng`; the rest is "chỉ ghi nhận". */
 export type Ncr = {
   id: string;
   code: string;
@@ -122,9 +115,7 @@ export type Ncr = {
   ngQty: number;
   reworkQty: number;
   remakeQty: number;
-  // Special acceptance (operation NCR): moved from NG to good when approved.
   specialAcceptQty: number;
-  // Remake of an operation NCR: sub-assemblies already returned to the original Job.
   returnedQty: number;
   defectDescription: string | null;
   rootCause: string | null;
@@ -171,20 +162,17 @@ export type NcrLogAction = (typeof NcrLogAction)[keyof typeof NcrLogAction];
 export type NcrLog = {
   id: string;
   action: NcrLogAction;
-  /** Ready-to-display Vietnamese sentence written server-side. */
   content: string;
   performerBy: UserRef | null;
   createdAt: string;
 };
 
-/** Tham chiếu NCR để truy vết (NCR cha / NCR con / NCR sinh từ một phiếu OQC). */
 export type NcrRef = {
   id: string;
   code: string;
   status: NcrStatus;
 };
 
-/** Tham chiếu phiếu OQC để truy vết: OQC nguồn của NCR hoặc OQC lại đã yêu cầu từ NCR. */
 export type NcrOqcRef = {
   id: string;
   code: string;
@@ -193,9 +181,7 @@ export type NcrOqcRef = {
   quantity: number;
 };
 
-/** Mirrors the backend's NcrDetailRes (GET /api/ncrs/:ncrId). */
 export type NcrDetail = Ncr & {
-  /** Detail only: the product carries its image (the list's `item` does not). */
   item: ItemRef & { image: FileResource | null };
   reworkOperationIds: string[];
   costLines: NcrCostLine[];
@@ -203,23 +189,17 @@ export type NcrDetail = Ncr & {
   productionOrders: NcrProductionOrder[];
   logs: NcrLog[];
   files: FileResource[];
-  /** Phiếu OQC sàng lọc sinh ra NCR này; null = NCR tạo tay. */
   qualityInspection: NcrOqcRef | null;
-  /** NCR cha — NCR này sinh từ phiếu OQC lại của NCR cha; null = NCR gốc. */
   parentNcr: NcrRef | null;
   childNcrs: NcrRef[];
-  /** Các phiếu OQC lại đã yêu cầu từ NCR này. */
   reinspections: NcrOqcRef[];
 };
 
-/** Mirrors the backend's NcrSummaryRes (GET /api/ncrs/summary). */
 export type NcrSummary = {
   count: number;
   totalNgQty: number;
 };
 
-/** Mirrors the backend's NcrOperationRes (GET /api/ncrs/:ncrId/operations) — the routing
- *  operations a REWORK LSX can be restricted to. */
 export type NcrOperation = {
   operationId: string;
   code: string;

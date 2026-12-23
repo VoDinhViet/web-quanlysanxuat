@@ -33,9 +33,6 @@ type CreatePurchaseRequestItemsDialogProps = {
   trigger: ReactElement;
 };
 
-// Adds one or many items to this purchase request (DRAFT/REJECTED — backend flips REJECTED back to
-// DRAFT), same 2-step flow as the Job's "Thêm vật tư": ① pick from a searchable table, ② enter
-// quantities. An item already on the request is locked in step 1; use "Sửa" on its row instead.
 export function CreatePurchaseRequestItemsDialog({
   purchaseRequest,
   trigger,
@@ -70,7 +67,6 @@ export function CreatePurchaseRequestItemsDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="max-h-[88vh] overflow-y-auto shadow-lg ring-0 sm:max-w-4xl">
-        {/* `key` remounts on every open — resets the step and any half-done selection. */}
         <CreatePurchaseRequestItemsWizard
           key={open ? 'open' : 'closed'}
           purchaseRequest={purchaseRequest}
@@ -97,7 +93,6 @@ function CreatePurchaseRequestItemsWizard({
   isSaving,
 }: CreatePurchaseRequestItemsWizardProps) {
   const [step, setStep] = useState<CreatePurchaseRequestItemsStep>('select');
-  // Single source for both the selection (step 1) and the quantities (step 2), keyed by itemId.
   const [picked, setPicked] = useState<Map<string, PurchaseRequestItemDraft>>(
     new Map(),
   );
@@ -176,7 +171,6 @@ function CreatePurchaseRequestItemsWizard({
           pickedCount={picked.size}
         />
 
-        {/* keepMounted: the picker keeps its own page/search state across step 2 round trips. */}
         <TabsContent
           value="select"
           keepMounted

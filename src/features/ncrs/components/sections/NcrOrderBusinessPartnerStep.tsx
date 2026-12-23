@@ -68,8 +68,6 @@ type OrderTableProps = {
   onOrderSelect: (order: Order | null) => void;
 };
 
-// The backend has no "orders containing this item" filter, but its `q` also matches the item
-// code/name on order lines — so searching by the item code lists the orders that hold it.
 function OrderTable({
   itemCode,
   orderId,
@@ -192,8 +190,6 @@ function OrderTable({
   );
 }
 
-// Step 3: locked until a product is picked; the order table is scoped to it.
-// Picking an order fills the partner (the combobox stays editable); the order itself is optional.
 export const NcrOrderBusinessPartnerStep = withForm({
   defaultValues: createNcrFormDefaultValues,
   props: defaultProps,

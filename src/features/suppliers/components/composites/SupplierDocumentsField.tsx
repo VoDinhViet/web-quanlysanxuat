@@ -35,17 +35,12 @@ function resolveDropRejectionMessage(
 
 type SupplierDocumentsFieldProps = {
   value: FileFieldValue[];
-  // Chấp nhận cả updater function (không chỉ giá trị) — bắt buộc để tránh race khi thả nhiều
-  // file liên tiếp (xem onDropAccepted bên dưới): `field.handleChange` của TanStack Form vốn đã
-  // hỗ trợ dạng này (`Updater<TData>`).
   onChange: (
     value: FileFieldValue[] | ((prev: FileFieldValue[]) => FileFieldValue[]),
   ) => void;
   disabled?: boolean;
 };
 
-// Tài liệu đính kèm NCC (hợp đồng, báo giá, chứng nhận chất lượng) — component riêng của feature
-// suppliers, không dùng chung với orders/iqc/oqc.
 export function SupplierDocumentsField({
   value,
   onChange,

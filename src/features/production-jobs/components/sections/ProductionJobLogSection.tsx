@@ -24,13 +24,6 @@ type ProductionJobLogSectionProps = {
   productionJobId: string;
 };
 
-// Sub-section of "Thông tin chung" — InfoSection ở ProductionJobInfoTab.tsx đã sở hữu heading
-// "Lịch sử thay đổi" + icon nên component này chỉ render bảng, không khung/heading riêng (khác
-// ProductionOrderLogsCard.tsx). `page`/`pageSize` là state cục bộ chứ không phải search param của
-// route: `page`/`limit` trên route này đã thuộc tab "Vật tư" — nên tự giữ state rồi truyền
-// onPageChange/onPageSizeChange cho Pagination thay vì patch route search param, cùng khuôn
-// CreateInventoryRequisitionPickerSection.tsx. useTable/flexRender với productionJobLogColumns
-// (module scope, ProductionJobLogColumns.tsx) — cùng khuôn IqcTable.tsx/IqcTableColumns.tsx.
 export function ProductionJobLogSection({
   productionJobId,
 }: ProductionJobLogSectionProps) {

@@ -1,7 +1,5 @@
 import { z } from 'zod';
 
-// Wire contract for PATCH /api/production-jobs/:jobId/bom/:issueId — only the quantity is
-// editable (see UpdateProductionJobIssueReqDto).
 export const updateProductionJobIssueSchema = z.object({
   productionJobId: z.uuid(),
   issueId: z.uuid(),

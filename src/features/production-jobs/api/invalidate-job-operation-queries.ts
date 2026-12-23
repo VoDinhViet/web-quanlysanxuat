@@ -1,6 +1,5 @@
 import type { QueryClient } from '@tanstack/react-query';
 
-// Query roots that read `production_job_operations` or what derives from them.
 const jobOperationQueryRoots = [
   'production-execution',
   'production-jobs',

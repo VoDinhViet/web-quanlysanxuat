@@ -4,9 +4,6 @@ import { updateProductSchema } from '@/features/products/schemas/update-product.
 import { resolveApiFileId, resolveApiFileIds } from '@/lib/file-field.schema';
 import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
-// `image`/`files` carry a display URL the backend has no field for — only the file id(s) go on
-// the wire. `updateProductSchema` already leaves every other field wire-ready (emptyToNull-
-// transformed), so this only maps the file fields.
 const updateProductPayloadSchema = updateProductSchema.transform(
   ({ image, files, ...rest }) => ({
     ...rest,

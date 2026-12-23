@@ -16,12 +16,10 @@ type QuantityChangeLabelProps = {
   unitName: string;
 };
 
-// Says in words, colour and arrow whether a quantity went up or down.
 export function QuantityChangeLabel({
   delta,
   unitName,
 }: QuantityChangeLabelProps) {
-  // Only the quoted-unit quantity changed, or the corrections cancel each other out.
   let Icon = PencilLine;
   let text = 'Đã sửa';
   let tone = 'text-muted-foreground';
@@ -48,7 +46,6 @@ type ReceiptItemCorrectionHistoryProps = {
   item: InventoryReceiptItemDetail;
 };
 
-// One short label in the cell; who, when and why stay behind it.
 export function ReceiptItemCorrectionHistory({
   item,
 }: ReceiptItemCorrectionHistoryProps) {
@@ -61,7 +58,6 @@ export function ReceiptItemCorrectionHistory({
       0,
     ),
   );
-  // The line holds the current quantity, so start from what it was before every correction.
   let quantity = roundDecimal(item.quantity - totalDelta);
   const entries = corrections.map((correction) => {
     const before = quantity;

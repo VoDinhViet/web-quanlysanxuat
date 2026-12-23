@@ -25,8 +25,6 @@ type UsersTableProps = {
   isPending: boolean;
 };
 
-// Bảng danh sách nhân sự — tự dựng useReactTable/flexRender thay vì qua một khung DataTable dùng
-// chung, để mỗi trang danh sách tự do tiến hoá riêng.
 export function UsersTable({ rows, pagination, isPending }: UsersTableProps) {
   const table = useTable({
     data: rows,
@@ -62,7 +60,6 @@ export function UsersTable({ rows, pagination, isPending }: UsersTableProps) {
           }
         />
       ) : (
-        // Bảng rộng nhất tràn màn 1440px khi mở sidebar, phải cuộn ngang bên trong card.
         <div className="overflow-x-auto rounded-md border border-border/50 bg-card">
           <Table aria-label="Danh sách nhân sự">
             <TableHeader className="[&>tr]:h-12 [&>tr]:hover:bg-muted/45">

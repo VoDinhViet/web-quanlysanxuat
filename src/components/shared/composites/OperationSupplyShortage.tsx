@@ -8,7 +8,6 @@ import { decimalFormatter } from '@/lib/currency';
 import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
 import type { OperationSupplyStatus } from '@/lib/types/supply-status.type';
 
-/** What the operation still misses before it can report. */
 export function useOperationSupplyStatus(jobOperationId: string) {
   const { data } = useQuery(operationSupplyStatusQueryOptions(jobOperationId));
   const shortages = data?.shortages ?? [];

@@ -1,8 +1,5 @@
 import { z } from 'zod';
 
-// Wire contract for POST /api/payment-requests/:paymentRequestId/cancel — shared by
-// PaymentRequestCancelDialog's form and the server function's validator, same 1000-char cap as
-// cancel-purchase-order.schema.ts.
 export const cancelPaymentRequestSchema = z.object({
   paymentRequestId: z.uuid(),
   reason: z

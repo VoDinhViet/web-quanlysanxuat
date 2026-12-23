@@ -8,8 +8,6 @@ import {
 } from '@/features/orders/api/options';
 import { OrderDetailPage } from '@/features/orders/pages/OrderDetailPage';
 
-// No `validateSearch`: the page is a single continuous scroll of cards (no
-// tabs), so there's no shareable UI state left to keep in the URL.
 export const Route = createFileRoute('/(authed)/manage_/orders_/$orderId')({
   beforeLoad: ({ params }) => {
     if (!z.uuid().safeParse(params.orderId).success) throw notFound();

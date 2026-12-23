@@ -14,9 +14,6 @@ type FilterLabelProps = {
   tooltip?: ReactNode;
 };
 
-// A label + optional info tooltip for the plain controlled inputs a table
-// filter bar uses — not a form Field, so it carries none of TanStack Form's
-// state/validation plumbing.
 export function FilterLabel({ label, htmlFor, tooltip }: FilterLabelProps) {
   return (
     <div className="flex items-center gap-1">

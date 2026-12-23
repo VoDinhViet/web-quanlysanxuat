@@ -24,17 +24,10 @@ import { buildOptionsFromLabels } from '@/lib/utils';
 
 const fulfillmentTypeOptions = buildOptionsFromLabels(fulfillmentTypeLabels);
 
-// Bước ② — bảng nhập SL giao cho từng dòng đã chọn ở bước ①, cộng ngày giao/hình thức giao/ghi
-// chú cho cả phiếu ở cuối bước (khớp cách CreateOutsourcingReceiptItemsSection.tsx gộp header
-// field vào cùng bước với bảng nhập số lượng, thay vì tách tab info riêng như
-// CreateOutsourcingOrderInfoSection.tsx — DO chỉ có 3 field header, không cần tab riêng). Không
-// có kho xuất hàng — BE bỏ warehouseId khỏi outbound_orders.
 export const CreateOutboundOrderItemsSection = withForm({
   defaultValues: createOutboundOrderFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    // `useField`, không phải `form.Field`'s render-prop — useReactTable/useMemo bên dưới là hook
-    // thật, cùng lý do CreateOutboundOrderPickerSection.tsx.
     const itemsField = useField({ form, name: 'items' });
     const items = itemsField.state.value;
     const lookupUnfulfilledOrderItem = useUnfulfilledOrderItemLookup();

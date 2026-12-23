@@ -40,10 +40,6 @@ type CreateInventoryReceiptPurchaseStepsTabsProps = {
   canGoToItems: boolean;
 };
 
-// Chỉ vẽ dải trigger — Tabs root (value/onValueChange) + TabsContent panel sống ở
-// CreateInventoryReceiptPurchaseForm.tsx, cùng cách tách ProductDetailTabs.tsx ("Only the triggers
-// — the panels live in the page"). 3 bước, mỗi bước có điều kiện riêng để mở khoá (xem
-// CreateInventoryReceiptPurchaseForm.tsx's canGoToX). Bước ① luôn mở được để quay lại đổi PO.
 export function CreateInventoryReceiptPurchaseStepsTabs({
   canGoToPreview,
   canGoToItems,

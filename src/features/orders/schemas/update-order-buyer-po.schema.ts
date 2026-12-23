@@ -1,7 +1,5 @@
 import { z } from 'zod';
 
-// Wire contract for PATCH /api/orders/:orderId/buyer-po — shared by OrderBuyerPoInlineEdit's
-// input and the server function's validator (the backend requires a non-empty PO, max 100).
 export const updateOrderBuyerPoSchema = z.object({
   orderId: z.uuid(),
   buyerPoNo: z

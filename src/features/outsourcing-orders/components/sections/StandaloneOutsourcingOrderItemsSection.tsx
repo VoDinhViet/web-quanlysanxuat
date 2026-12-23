@@ -25,7 +25,6 @@ import { withForm } from '@/hooks/use-app-form';
 import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 
-// Bước ②: bảng nhập hàng gửi gia công, mỗi dòng một mã hàng người dùng tự gõ.
 export const StandaloneOutsourcingOrderItemsSection = withForm({
   defaultValues: standaloneOutsourcingOrderFormDefaultValues,
   props: { disabled: false },
@@ -33,7 +32,6 @@ export const StandaloneOutsourcingOrderItemsSection = withForm({
     const { data: units, isPending: isUnitsPending } = useQuery(
       unitOptionsQueryOptions(),
     );
-    // `useField` thay vì render-prop `form.Field`: useMemo/useTable bên dưới là hook thật.
     const itemsField = useField({ form, name: 'items' });
     const items = itemsField.state.value;
 

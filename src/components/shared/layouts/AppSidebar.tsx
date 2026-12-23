@@ -73,18 +73,11 @@ import { cn } from '@/lib/utils';
 type MenuItem = {
   label: string;
   icon: LucideIcon;
-  // Typed against the generated route tree — a href to a route that doesn't exist is a
-  // compile error, not a silent fallback link.
   href: ManageRoutePath;
-  // Số đếm "chờ duyệt" của module này trên PendingApprovals — không set thì không có badge.
   badgeKey?: keyof PendingApprovals;
-  // What the red badge counts; defaults to "chờ duyệt".
   badgeLabel?: string;
-  // Số đếm "cần xử lý" (không phải chờ duyệt) hiện thêm bên trái badge chính — nền primary.
   todoBadgeKey?: keyof PendingApprovals;
   todoBadgeLabel?: string;
-  // Có chữ này thì số đếm "cần xử lý" hiện thành viên thuốc kèm chữ và chấm nhấp nháy, để nhân viên
-  // thuộc công đoạn nhận ra việc của mình ngay; không set thì vẫn là ô số nhỏ như các menu khác.
   todoBadgeCaption?: string;
 };
 
@@ -575,8 +568,6 @@ function MenuButton({
   );
 }
 
-// Popper của menu "Thực hiện sản xuất": mỗi công đoạn người dùng được phân công đang có bao nhiêu
-// chi tiết chờ. Chỉ gọi API khi popper mở; dùng chung query với thẻ công đoạn.
 function WaitingOperationsCard() {
   const {
     data: operations = [],

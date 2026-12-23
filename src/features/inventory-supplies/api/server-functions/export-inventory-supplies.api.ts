@@ -29,7 +29,6 @@ function resolveExportInventorySuppliesErrorMessage(error: unknown): string {
   }
 }
 
-// `asOfDate` đổi sang cuối ngày giờ VN trước khi gửi, cùng cách `getSupplyInventory`.
 const exportInventorySuppliesParamsSchema = inventorySuppliesSearchSchema
   .pick({
     q: true,
@@ -48,8 +47,6 @@ export type ExportInventorySuppliesResult = {
   filename: string;
 };
 
-// `responseType: "arraybuffer"` vì server function chạy Node, không có Blob của DOM — decode
-// base64 thành Blob ở client qua `downloadBase64File`. Filename đọc từ `Content-Disposition`.
 export const exportInventorySupplies = createServerFn({ method: 'GET' })
   .validator(exportInventorySuppliesParamsSchema)
   .handler(async ({ data }): Promise<ExportInventorySuppliesResult> => {

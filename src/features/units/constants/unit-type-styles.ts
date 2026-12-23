@@ -10,8 +10,6 @@ type UnitTypeStyle = {
   dot: string;
 };
 
-// Icon + color of each unit type — shared by the table (code tile, type dot) and the form's
-// type select so the same type always looks the same.
 export const unitTypeStyles: Record<UnitType, UnitTypeStyle> = {
   [UnitType.QUANTITY]: {
     icon: Stop,

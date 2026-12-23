@@ -5,9 +5,6 @@ import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
-// Strip the UI-only `line` snapshot each item carries (picker's "6 numbers", read on the client
-// by inventoryRequisitionItemFormSchema's own .refine to pre-empt E231/E232) — the only "mapping"
-// this create flow does, kept in the validator per architecture.md's wire-payload-mapping rule.
 const createInventoryRequisitionPayloadSchema =
   createInventoryRequisitionSchema.transform(({ items, ...requisition }) => ({
     ...requisition,
@@ -39,8 +36,6 @@ function resolveCreateInventoryRequisitionErrorMessage(error: unknown): string {
   }
 }
 
-// Luôn tạo ở DRAFT, không đụng tồn kho — gửi duyệt là một hành động riêng
-// (sendInventoryRequisition). Backend trả 204, không có id để điều hướng thẳng vào chi tiết.
 export const createInventoryRequisition = createServerFn({ method: 'POST' })
   .validator(createInventoryRequisitionPayloadSchema)
   .handler(async ({ data }): Promise<void> => {

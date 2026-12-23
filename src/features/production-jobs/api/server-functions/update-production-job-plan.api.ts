@@ -31,8 +31,6 @@ const updateProductionJobPlanParamsSchema = z.object({
   ),
 });
 
-// Cập nhật hàng loạt hạn cần hoàn thành của các công đoạn theo kế hoạch sản xuất:
-// PATCH /api/production-jobs/:productionJobId/operations/plan
 export const updateProductionJobPlan = createServerFn({ method: 'POST' })
   .validator(updateProductionJobPlanParamsSchema)
   .handler(async ({ data }): Promise<void> => {

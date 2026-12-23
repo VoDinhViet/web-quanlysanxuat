@@ -19,12 +19,9 @@ const col = createColumnHelper<typeof appTableFeatures, ProductionJobIssue>();
 
 type BuildProductionJobBomColumnsOptions = {
   productionJobId: string;
-  // Job PENDING: quantity and source are edited inline and lines can be deleted; otherwise the
-  // columns are read-only and the actions column is gone.
   isEditable: boolean;
 };
 
-// Cột "Đã lãnh" và "Còn lại" đọc từ GET /production-jobs/:jobId/bom (kết nối tiến độ xuất kho).
 export function buildProductionJobBomColumns({
   productionJobId,
   isEditable,
@@ -83,8 +80,6 @@ export function buildProductionJobBomColumns({
           return <span className="text-muted-foreground">—</span>;
         }
 
-        // Quantities matter only when the supply is split over several places. Each usage keeps
-        // the same height as its select in the "Nguồn" column so the two lists line up.
         return (
           <ul className="space-y-2 text-xs">
             {usages.map((usage) => (
@@ -115,7 +110,6 @@ export function buildProductionJobBomColumns({
         );
       },
     }),
-    // While the job is PENDING the source of each usage can be switched.
     ...(isEditable
       ? [
           col.accessor('usages', {
@@ -193,7 +187,6 @@ export function buildProductionJobBomColumns({
         );
       },
     }),
-    // A PENDING job has issued nothing yet, so the issue-tracking columns would only be empty.
     ...(isEditable
       ? []
       : [

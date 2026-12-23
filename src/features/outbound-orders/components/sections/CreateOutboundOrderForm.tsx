@@ -28,9 +28,6 @@ import {
 import { useAppForm } from '@/hooks/use-app-form';
 import { useAutoFocusFirstField } from '@/hooks/use-autofocus-first-field';
 
-// Vỏ wizard "Tạo phiếu giao hàng" (DO) — rập khuôn CreateOutsourcingReceiptForm.tsx, 3 tab.
-// POST /outbound-orders trả về void (không có mã phiếu để hiện lại), nên không có dialog thành
-// công — chỉ toast rồi điều hướng thẳng về danh sách.
 export function CreateOutboundOrderForm() {
   const navigate = useNavigate({ from: '/manage/outbound-orders/create' });
   const queryClient = useQueryClient();
@@ -60,9 +57,6 @@ export function CreateOutboundOrderForm() {
     onSubmit: ({ value }) => create({ data: value }).catch(() => undefined),
   });
 
-  // Khách hàng của phiếu do bước ① suy ra từ dòng đầu tiên đã chọn. Đổi sang khách khác thì ghi đè
-  // địa chỉ giao/người nhận/điện thoại theo khách đó (tránh giữ thông tin của khách cũ); người dùng
-  // vẫn sửa tay được vì effect chỉ chạy khi thông tin mặc định của khách đổi.
   const partnerId = useField({ form, name: 'partnerId' }).state.value;
   const { data: partner } = useQuery({
     ...businessPartnerQueryOptions(partnerId),
@@ -88,8 +82,6 @@ export function CreateOutboundOrderForm() {
     form.setFieldValue('receiverPhone', defaultReceiverPhone);
   }, [form, defaultDeliveryAddress, defaultReceiverName, defaultReceiverPhone]);
 
-  // RAC's onSelectionChange returns a `Key` (string | number); `find` narrows it back
-  // without a cast, and an unrecognised value simply doesn't switch tabs.
   function handleTabChange(key: Key) {
     const nextTab = wizardTabs.find((item) => item.value === String(key));
 
@@ -124,7 +116,6 @@ export function CreateOutboundOrderForm() {
               hasOrderInfo: Boolean(
                 state.values.fulfillmentDate && state.values.fulfillmentType,
               ),
-              // A line needs OK + NG delivered quantity above 0 (same rule as the schema).
               hasDeliveredQuantities: state.values.items.every(
                 (item) => (item.quantity ?? 0) + item.ngQuantity > 0,
               ),

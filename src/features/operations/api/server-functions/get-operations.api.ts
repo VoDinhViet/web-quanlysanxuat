@@ -16,9 +16,6 @@ function resolveGetOperationsErrorMessage(error: unknown): string {
   }
 }
 
-// Full-detail, paginated variant for the management screen (list/create/update/delete) — distinct
-// from get-operation-options.api.ts, the silent-fail combobox picker over `GET /api/operations/options`
-// returning the narrower `OperationRef` shape for BOM/routing steps.
 export const getOperations = createServerFn({ method: 'GET' })
   .validator(operationsSearchSchema)
   .handler(async ({ data }): Promise<PaginatedResponse<Operation>> => {

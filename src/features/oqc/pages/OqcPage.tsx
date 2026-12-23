@@ -8,8 +8,6 @@ import { oqcsQueryOptions } from '@/features/oqc/api/options';
 import { OqcTable } from '@/features/oqc/components/sections/OqcTable';
 import { OqcTableFilter } from '@/features/oqc/components/sections/OqcTableFilter';
 
-// No stat cards — unlike IQC, the backend has no GET /oqc/stats, so the content area doesn't
-// reserve the extra ~6rem IqcPage's Surface does.
 export function OqcPage() {
   const search = useSearch({ from: '/(authed)/manage_/oqc/' });
 

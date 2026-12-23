@@ -36,15 +36,11 @@ import { useAutoFocusFirstField } from '@/hooks/use-autofocus-first-field';
 import { restoreFormDraft, useFormDraft } from '@/hooks/use-form-draft';
 import { getStepNav } from '@/lib/wizard-steps';
 
-// Vỏ wizard "Tạo đơn hàng" — 3 bước (CreateOrderStepsTabs.tsx). TanStack Form không có
-// form.trigger() → chỉ 1 gate đơn giản (canGoToSelectItems) để qua bước chọn hàng.
 export function CreateOrderForm() {
   const navigate = useNavigate({ from: '/manage/orders/create' });
   const queryClient = useQueryClient();
   const createOrderFn = useServerFn(createOrder);
 
-  // v3: field `attachments` đổi tên thành `files` (attachments-to-files-registry rename) — bump
-  // để nháp cũ (còn field `attachments`) không âm thầm làm rớt file đã đính kèm khi khôi phục.
   const { draft, saveDraft, clearDraft } = useFormDraft<CreateOrderSchema>(
     'qlsx:draft:create-order-v4',
   );
@@ -72,10 +68,6 @@ export function CreateOrderForm() {
     onSubmit: ({ value }) => create(value).catch(() => undefined),
   });
 
-  // Auto-restore a saved draft into the form once, after localStorage hydrates.
-  // `restoreFormDraft` (setFieldValue per key) refreshes already-mounted field inputs, unlike
-  // `form.reset(values)` in this TanStack Form version.
-  // Nhân viên kinh doanh mặc định là người đang đăng nhập; nháp đã khôi phục (có người khác) thì giữ.
   const { data: profile } = useQuery(currentUserQueryOptions);
   useEffect(() => {
     if (!draftRestoredRef.current && draft) {
@@ -100,10 +92,6 @@ export function CreateOrderForm() {
     Boolean(dueDate) &&
     exchangeRate !== undefined;
 
-  // base-ui's Tabs.Root types onValueChange's value as `any | null` (TabsTabValue) — mọi
-  // TabsTrigger value ở đây đều là string, nên chỉ cần khớp trực tiếp, không phải parse/ép kiểu.
-  // Tab đã bị khoá bởi `canGoToSelectItems` ở CreateOrderStepsTabs nên không cần tự validate
-  // lại ở đây.
   function handleStepChange(value: string | null) {
     const nextStep = createOrderStepItems.find((item) => item.value === value);
     if (nextStep) setStep(nextStep.value);

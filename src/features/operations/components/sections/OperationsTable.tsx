@@ -27,7 +27,6 @@ type OperationsTableProps = {
   isPending: boolean;
 };
 
-// Bảng danh sách công đoạn — phân trang theo `page`/`limit` trên URL (GET /operations trả kèm `pagination`).
 export function OperationsTable({
   operations,
   pagination,

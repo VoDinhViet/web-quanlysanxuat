@@ -15,8 +15,6 @@ export function CreateOperationDialog({ trigger }: CreateOperationDialogProps) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-lg">
-        {/* The dialog unmounts content while closed, so the form (and its draft-restore
-            effect) re-mounts fresh on every open. */}
         <CreateOperationForm
           onSuccess={() => setOpen(false)}
           onCancel={() => setOpen(false)}

@@ -28,10 +28,6 @@ type BuildCreateOrderQuantitiesColumnsArgs = {
   currency: Currency;
 };
 
-// Own useReactTable columns cho nửa đầu bước ③ đã gộp (CreateOrderQuantitiesStep.tsx) — mỗi cell
-// mutate `itemsField` trực tiếp qua `row.index`, cùng idiom
-// PurchaseRequestCreateQuantityColumns.tsx. Header "Đơn giá" đổi theo `currency` sống — truyền
-// tay thay vì đọc lại trong cell vì header không có `row`.
 export function buildCreateOrderQuantitiesColumns({
   itemsField,
   disabled,

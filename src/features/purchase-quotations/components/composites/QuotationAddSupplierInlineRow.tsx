@@ -13,9 +13,6 @@ type QuotationAddSupplierInlineRowProps = {
   onAdd: (supplier: QuotationItemSupplierValue) => void;
 };
 
-// Last child row of a vật tư: pick an NCC right in the table — it is appended immediately as a
-// new child row (price/leadtime/note then edit inline). `value` stays undefined so the combobox
-// resets after every pick; NCC already on this vật tư are filtered out of the options.
 export function QuotationAddSupplierInlineRow({
   itemIndex,
   assignedSupplierIds,

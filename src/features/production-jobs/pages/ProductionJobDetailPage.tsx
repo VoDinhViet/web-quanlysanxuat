@@ -26,9 +26,6 @@ export function ProductionJobDetailPage() {
     productionJobQueryOptions(productionJobId),
   );
 
-  // RAC's onSelectionChange returns a `Key` (string | number); `find` narrows it back to
-  // the search param's literal union without a cast, and an unrecognised value simply
-  // doesn't navigate.
   const handleTabChange = (key: Key) => {
     const nextTab = productionJobDetailTabs.find(
       (item) => item === String(key),

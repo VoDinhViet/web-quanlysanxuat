@@ -25,8 +25,6 @@ type RejectRequisitionDialogProps = {
   trigger: ReactElement;
 };
 
-// PENDING_APPROVAL → REJECTED, lý do bắt buộc. A Dialog (not AlertDialog) because it needs an
-// input field, not just a confirm/cancel choice — same split as RejectPurchaseRequestDialog.tsx.
 export function RejectRequisitionDialog({
   detail,
   trigger,
@@ -37,8 +35,6 @@ export function RejectRequisitionDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-md">
-        {/* The dialog unmounts content while closed, so the form (and its mutation state)
-            re-mounts fresh each time the dialog opens. */}
         <RejectRequisitionForm detail={detail} onClose={() => setOpen(false)} />
       </DialogContent>
     </Dialog>

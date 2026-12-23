@@ -6,7 +6,6 @@ type JobOperationPlannedQuantityProps = {
   operation: ProductionJobOperation;
 };
 
-/** "Received / planned" on an NG-threshold Job; a legacy Job has no input, only the plan. */
 export function JobOperationPlannedQuantity({
   operation,
 }: JobOperationPlannedQuantityProps) {

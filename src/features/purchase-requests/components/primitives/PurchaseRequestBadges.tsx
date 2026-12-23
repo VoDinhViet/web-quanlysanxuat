@@ -50,7 +50,6 @@ export function PurchaseRequestStatusBadge({
   );
 }
 
-// Archiving keeps `status`, so this badge sits next to the status badge instead of replacing it.
 export function PurchaseRequestArchivedBadge({
   className,
 }: {

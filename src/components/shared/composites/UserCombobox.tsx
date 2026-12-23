@@ -27,8 +27,6 @@ export function UserCombobox({
   const { users, isFetching, onSearchChange } = useGetUserOptions();
   const [selected, setSelected] = useState<UserRef | null>(null);
 
-  // `selectedUserId` có thể được đặt từ ngoài (mặc định theo người đăng nhập, nháp khôi phục) khi
-  // chưa chọn gì trong phiên này — lúc đó lấy tên từ danh sách.
   const selectedUser = selectedUserId
     ? ([selected, ...users].find((user) => user?.id === selectedUserId) ?? null)
     : null;

@@ -46,10 +46,6 @@ function resolveCreateJobOperationReportErrorMessage(error: unknown): string {
   }
 }
 
-// Nhận `completedQuantityDelta`/`rejectedQuantityDelta` — SL cộng thêm lần này, BE tự cộng dồn
-// (khoá row, an toàn hơn tự cộng ở FE rồi gửi tuyệt đối). `jobOperationId` là id của
-// `production_job_operations` (route param), khác `operationId` (công đoạn danh mục) — xem
-// create-job-operation-report.schema.ts.
 const createJobOperationReportParamsSchema = z
   .object({
     jobOperationId: z.uuid(),
@@ -63,14 +59,6 @@ const createJobOperationReportParamsSchema = z
     imageFileIds: resolveApiFileIds(images),
   }));
 
-// Nhập báo cáo hoàn thành công đoạn — POST /production-execution/operations/:jobOperationId/reports
-// — đường ghi DUY NHẤT vào `production_job_operations` từ FE (đường ghi đè cũ `PATCH
-// /production-jobs/:jobId/operations/:operationId` đã xoá). Route này cộng dồn phía server + ghi
-// nhật ký từng lần báo cáo (append-only), trả `204`. Tên hàm khớp
-// ProductionExecutionService.createJobOperationReport bên BE. Nằm ở production-jobs (chủ sở hữu
-// entity `production_job_operations`) dù lịch sử được viết cho production-execution — dialog gọi
-// nó (`src/components/shared/composites/JobOperationReportDialog.tsx`) giờ dùng chung bởi cả 2
-// màn.
 export const createJobOperationReport = createServerFn({ method: 'POST' })
   .validator(createJobOperationReportParamsSchema)
   .handler(async ({ data }): Promise<void> => {

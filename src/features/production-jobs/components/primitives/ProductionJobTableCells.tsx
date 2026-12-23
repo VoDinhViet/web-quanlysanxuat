@@ -10,11 +10,6 @@ import {
 } from '@/components/ui/tooltip';
 import type { FileResource } from '@/lib/types/file.type';
 
-// `image` is the product's image, already resolved server-side (ProductionJobRes.image) — the
-// list row no longer carries a `product` object to read it off (see production-job.type.ts), so
-// there's no product name for `alt` either; a generic label is the accepted cost. Cùng khuôn
-// image-cell mọi bảng khác dùng (ProductsTableColumns.tsx/SuppliesTableColumns.tsx/...) —
-// `border border-border/60` quanh ô mới đúng, thiếu viền làm ô trống nhìn như lỗi hiển thị.
 export function ProductImageCell({ image }: { image: FileResource | null }) {
   return (
     <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border/60 bg-muted/40">

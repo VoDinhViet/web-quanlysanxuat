@@ -25,14 +25,10 @@ type UnitsTableProps = {
   isPending: boolean;
 };
 
-// Bảng danh sách đơn vị tính — không phân trang, vì GET /units trả cả danh mục (không quá vài chục
-// dòng) chứ không phải offset/limit như các danh sách khác.
 export function UnitsTable({ units, isPending }: UnitsTableProps) {
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState<PageSize>(10);
 
-  // Clamp so deleting the last row of the last page (or a narrower filter) doesn't strand the
-  // user on an empty page.
   const lastPage = Math.max(1, Math.ceil(units.length / pageSize));
   const currentPage = Math.min(page, lastPage);
   const pageUnits = units.slice(

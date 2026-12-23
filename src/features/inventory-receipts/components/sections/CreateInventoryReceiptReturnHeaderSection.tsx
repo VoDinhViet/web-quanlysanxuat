@@ -6,9 +6,6 @@ import { getReceiptDateRange } from '@/features/inventory-receipts/constants/rec
 import { createInventoryReceiptReturnFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-return.schema';
 import { withForm } from '@/hooks/use-app-form';
 
-// Step 1 of the "Khách hàng" wizard: goods the customer supplies (not a return of goods it bought).
-// The receipt type is fixed to RETURN, so the backend records it as customer-supplied (PARTNER);
-// a "Khách hàng cung cấp" combobox replaces the supplier/PO/job comboboxes.
 export const CreateInventoryReceiptReturnHeaderSection = withForm({
   defaultValues: createInventoryReceiptReturnFormDefaultValues,
   props: { disabled: false },
@@ -78,8 +75,6 @@ export const CreateInventoryReceiptReturnHeaderSection = withForm({
             )}
           </form.AppField>
 
-          {/* `requiresIqc` stays a boolean here (the purchase lane's RadioPillField uses "no"/"yes"):
-              the later sections are typed against CreateInventoryReceiptSchema. */}
           <form.Field name="requiresIqc">
             {(field) => (
               <div className="flex flex-col gap-3 lg:col-span-3">

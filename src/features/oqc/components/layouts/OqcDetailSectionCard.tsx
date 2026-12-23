@@ -5,14 +5,11 @@ type OqcDetailSectionCardProps = {
   icon: ComponentType<IconProps>;
   title: string;
   description?: string;
-  // Inline after the title (vd mã phiếu + badge) và slot hành động bên phải header.
   titleExtra?: ReactNode;
   action?: ReactNode;
   children: ReactNode;
 };
 
-// Shared shell for every content card on this detail page — icon chip + title (+ optional
-// subtitle), same idiom as SupplierReturnDetailSectionCard.tsx/IqcDetailSectionCard.tsx.
 export function OqcDetailSectionCard({
   icon: Icon,
   title,

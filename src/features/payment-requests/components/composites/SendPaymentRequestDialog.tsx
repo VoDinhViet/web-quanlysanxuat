@@ -25,8 +25,6 @@ type SendPaymentRequestDialogProps = {
   trigger: ReactElement;
 };
 
-// DRAFT / REJECTED → PENDING — needs purchasing:update (người mua), kế toán duyệt ở bước sau
-// bằng purchasing:approve. Mirrors SendPurchaseRequestDialog.tsx.
 export function SendPaymentRequestDialog({
   paymentRequest,
   trigger,
@@ -51,7 +49,6 @@ export function SendPaymentRequestDialog({
         queryClient.invalidateQueries({ queryKey: ['reports'] }),
       ]);
     },
-    // Same stale-status guard as PaymentRequestRejectDialog.
     onError: () =>
       queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
   });
@@ -61,7 +58,6 @@ export function SendPaymentRequestDialog({
       open={open}
       onOpenChange={(next) => {
         setOpen(next);
-        // A previous failure shouldn't greet the user on reopen.
         if (next) mutation.reset();
       }}
     >

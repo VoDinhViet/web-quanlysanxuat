@@ -24,10 +24,6 @@ type OutboundOrderCancelDialogProps = {
   trigger: ReactElement;
 };
 
-// DRAFT/PENDING_APPROVAL/PENDING_DELIVERY → CANCELLED (BUG-090) — cùng khuôn
-// OutboundOrderApproveDialog.tsx. Không đụng tồn kho thật (cả ba trạng thái cho phép huỷ đều chưa
-// xuất kho) — giữ chỗ FG tự hết vì HOLDING_STATUSES không còn khớp CANCELLED; phiếu xuất kho nháp
-// BE sinh lúc duyệt huỷ theo.
 export function OutboundOrderCancelDialog({
   order,
   trigger,

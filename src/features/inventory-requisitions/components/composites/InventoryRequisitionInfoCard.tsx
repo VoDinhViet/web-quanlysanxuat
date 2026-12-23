@@ -10,10 +10,6 @@ type InventoryRequisitionInfoCardProps = {
   detail: InventoryRequisitionDetail;
 };
 
-// Nhật ký các mốc thời gian thật (gửi/duyệt/từ chối/xuất) — không dựng timeline node-graph giả
-// nhiều bước, vì lifecycle có nhánh gửi-lại (REJECTED → gửi lại → PENDING_APPROVAL) làm mốc cũ
-// (sentAt/rejectedAt) dễ trở nên không đại diện cho "bước hiện tại" nếu suy diễn từ chúng — cùng
-// lý do InventoryReceiptInfoCard.tsx chọn hiện timestamp thật thay vì dựng timeline.
 export function InventoryRequisitionInfoCard({
   detail,
 }: InventoryRequisitionInfoCardProps) {

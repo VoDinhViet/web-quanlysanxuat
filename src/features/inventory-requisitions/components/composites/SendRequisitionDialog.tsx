@@ -24,7 +24,6 @@ type SendRequisitionDialogProps = {
   trigger: ReactElement;
 };
 
-// DRAFT/REJECTED → PENDING_APPROVAL — cùng khuôn SendQuotationDialog.tsx.
 export function SendRequisitionDialog({
   detail,
   trigger,

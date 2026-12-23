@@ -14,9 +14,6 @@ type OqcDetailActionsProps = {
   isPending: boolean;
 };
 
-// "Lưu" (`type="submit"`, nằm trong <form> bọc cả trang ở OqcDetailForm.tsx) — ẩn hẳn khi
-// `isLocked` (status = COMPLETED, khoá vĩnh viễn — E177 nếu vẫn cố lưu). "Xoá phiếu" chỉ hiện khi
-// NOT_INSPECTED (E178 chặn mọi trạng thái khác).
 export function OqcDetailActions({
   form,
   oqc,

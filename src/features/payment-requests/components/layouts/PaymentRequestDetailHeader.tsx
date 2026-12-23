@@ -25,9 +25,6 @@ type PaymentRequestDetailHeaderProps = {
   onRevert?: () => void;
 };
 
-// Nhà cung cấp đã dời sang PaymentRequestSupplierCard.tsx (sidebar) — header giờ chỉ còn 4 ô về
-// *chứng từ*: PO / Phiếu nhập / Tổng giá trị / Ngày tạo YCTT. Số tiền đề nghị chi + hạn thanh toán lên
-// PaymentRequestAmountStrip (điểm nhấn chính của trang).
 export function PaymentRequestDetailHeader({
   paymentRequest,
   hasUnsavedChanges,
@@ -36,7 +33,6 @@ export function PaymentRequestDetailHeader({
   onRevert,
 }: PaymentRequestDetailHeaderProps) {
   const exportPaymentRequestPdfFn = useServerFn(exportPaymentRequestPdf);
-  // Other cost and advance lines carry no receipt.
   const receiptCodeById = new Map(
     paymentRequest.items.flatMap((item) => {
       if (!item.inventoryReceiptId) return [];
@@ -46,10 +42,6 @@ export function PaymentRequestDetailHeader({
 
   return (
     <div className="flex flex-col gap-4 px-4 py-4 sm:px-5">
-      {/* Back + code + badge, cùng hàng với action buttons — cả 2 là 1 hàng flex full width, để
-          divider của PaymentRequestAmountStrip bên dưới kéo hết chiều rộng thẻ thay vì chỉ hết
-          chiều rộng cột trái (bản cũ lồng amount strip trong cùng flex item với action buttons,
-          border-t vì vậy hụt hẳn phần bên phải). */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <LinkButton
@@ -77,7 +69,6 @@ export function PaymentRequestDetailHeader({
           />
         </div>
 
-        {/* Printing works in every status, so it sits outside the status actions. */}
         <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
           <PdfExportActions
             fetchPdf={() =>
@@ -100,7 +91,6 @@ export function PaymentRequestDetailHeader({
 
       <PaymentRequestAmountStrip paymentRequest={paymentRequest} />
 
-      {/* Meta fields — 4 ô về chứng từ */}
       <div className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-4">
         <MetaField
           label="PO"

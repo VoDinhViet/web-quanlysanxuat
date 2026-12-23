@@ -25,12 +25,9 @@ type SettingsTab = {
   label: string;
   icon: ComponentType<IconProps>;
   permission: PermissionCode;
-  // undefined while the list is still loading.
   count: number | undefined;
 };
 
-// Same tab strip as OutsourcingTabs.tsx (border-b-2 underline on the active tab), plus a record
-// count per catalog.
 const tabLinkClass =
   'flex items-center gap-1.5 border-b-2 border-transparent px-3 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground [&.active]:border-primary [&.active]:text-primary';
 
@@ -40,7 +37,6 @@ function SettingsLayout() {
   const canReadUnits = hasPermission(permissions, 'items:read');
   const canReadOperations = hasPermission(permissions, 'operations:read');
 
-  // Same query keys as the pages' unfiltered lists, so the request is shared, not duplicated.
   const unitsQuery = useQuery({
     ...unitsQueryOptions({}),
     enabled: canReadUnits,

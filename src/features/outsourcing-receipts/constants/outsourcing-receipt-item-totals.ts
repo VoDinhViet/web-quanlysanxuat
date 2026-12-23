@@ -6,8 +6,6 @@ export type OutsourcingReceiptItemTotals = {
   totalArea: number;
 };
 
-// Shared by the items/confirm steps and the post-submit success/print dialogs — same pattern as
-// outsourcing-order-item-totals.ts.
 export function sumOutsourcingReceiptItemTotals(
   items: CreateOutsourcingReceiptItemValue[],
 ): OutsourcingReceiptItemTotals {

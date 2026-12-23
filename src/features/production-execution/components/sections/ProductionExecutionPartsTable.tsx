@@ -50,9 +50,6 @@ type ProductionExecutionPartsTableProps = {
   hasSearchTerm: boolean;
 };
 
-// Một dòng / node của công đoạn đang chọn. Bước Lắp ráp (node itemType = 'FG') chỉ mở khi mọi
-// chi tiết khác (non-FG) đã hoàn thành (E210) — tính từ chính `rows` (mỗi node có đúng công
-// đoạn đang chọn nên đây là điều kiện trên công đoạn này, không phải toàn routing).
 export function ProductionExecutionPartsTable({
   productionJobId,
   rows,
@@ -169,7 +166,6 @@ function PartTableRow({
 
   function openHistory(event: MouseEvent<HTMLTableRowElement>) {
     const { target, currentTarget } = event;
-    // React bubbles clicks out of the row's dialogs too, although their DOM sits outside the row.
     if (!(target instanceof Element) || !currentTarget.contains(target)) return;
     if (target.closest('button, a')) return;
 
@@ -264,7 +260,6 @@ function PartTableRow({
       {operation.manualClosedAt !== null ? (
         <TableRow className="bg-warning-soft hover:bg-warning-soft">
           <TableCell colSpan={columnCount} className="py-3">
-            {/* The table scrolls sideways: pin the note to the visible width so "Mở lại" stays in view. */}
             <div className="sticky left-0 w-[calc(100cqw-1rem)]">
               <JobOperationManualCloseNote
                 operation={operation}

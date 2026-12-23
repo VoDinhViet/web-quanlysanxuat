@@ -23,7 +23,6 @@ function resolveStartProductionJobErrorMessage(error: unknown): string {
   }
 }
 
-// PENDING → IN_PROGRESS, một chiều — không có route lùi (xem production-job.type.ts).
 export const startProductionJob = createServerFn({ method: 'POST' })
   .validator(z.object({ productionJobId: z.uuid() }))
   .handler(async ({ data }): Promise<void> => {

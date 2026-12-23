@@ -1,7 +1,5 @@
 import { z } from 'zod';
 
-// `NONE` clears the allowance; PERCENT and QUANTITY are mutually exclusive, which is the shape the
-// backend enforces (PATCH /api/production-orders/:id/ng-allowance, E369).
 export const ngAllowanceModes = ['NONE', 'PERCENT', 'QUANTITY'] as const;
 
 export type NgAllowanceMode = (typeof ngAllowanceModes)[number];

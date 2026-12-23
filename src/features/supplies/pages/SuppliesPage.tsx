@@ -9,11 +9,6 @@ import { SuppliesTable } from '@/features/supplies/components/sections/SuppliesT
 import { SuppliesTableFilter } from '@/features/supplies/components/sections/SuppliesTableFilter';
 
 export function SuppliesPage() {
-  // useSearch keys off the file-based route id. The loader prefetched this
-  // query; it's a plain useQuery (not useSuspenseQuery) so filter/pagination
-  // changes only update the table, not the whole route. The filter reads/
-  // writes this same route search itself (its own useSearch/useNavigate) and
-  // fetches its own reference options, rather than through props.
   const search = useSearch({ from: '/(authed)/manage_/supplies/' });
 
   const suppliesQuery = useQuery({

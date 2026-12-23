@@ -1,8 +1,3 @@
-/**
- * Đơn vị tính — dùng chung cho mọi field "unit" (product / supply / BOM đều
- * tham chiếu cùng {id, code, name} này, mirrors the backend's UnitRefRes).
- * Đặt ở global types vì nhiều feature dùng lại.
- */
 export type UnitRef = {
   id: string;
   code: string;
@@ -37,8 +32,6 @@ export const unitStatusLabels: Record<UnitStatus, string> = {
   [UnitStatus.INACTIVE]: 'Ngừng hoạt động',
 };
 
-/** Mirrors the backend's UnitRes (GET/POST/PATCH /units) — the full catalogue record for the
- * management screen; `UnitRef` above stays the narrow ref other features embed. */
 export type Unit = UnitRef & {
   type: UnitType;
   status: UnitStatus;

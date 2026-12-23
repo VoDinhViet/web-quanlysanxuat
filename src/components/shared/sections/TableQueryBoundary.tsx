@@ -7,15 +7,9 @@ import { TableQueryLoading } from '@/components/shared/primitives/TableQueryLoad
 type TableQueryBoundaryProps<TData> = {
   query: UseQueryResult<TData, Error>;
   loadingRows: number;
-  // Render-prop, not a plain node: `query.data` only narrows to non-undefined inside this
-  // component's own isPending/isError checks, not in the caller's JSX construction — passing
-  // it as a callback lets the caller receive an already-narrowed `data` instead of re-deriving
-  // the narrowing itself.
   children: (data: TData) => ReactNode;
 };
 
-// The isPending/isError/data 3-way branch every list page repeats verbatim above its table.
-// See InventoryRequisitionsPage.tsx for a call site.
 export function TableQueryBoundary<TData>({
   query,
   loadingRows,

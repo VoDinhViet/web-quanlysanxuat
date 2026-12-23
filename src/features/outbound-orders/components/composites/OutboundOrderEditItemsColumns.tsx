@@ -24,10 +24,6 @@ import type { ItemRef } from '@/lib/types/item.type';
 import type { UnitRef } from '@/lib/types/unit.type';
 import { cn } from '@/lib/utils';
 
-// Dữ liệu hiển thị (order/job/item/unit + 4 cột tồn kho) cho một dòng đang sửa — không có trong
-// form state (schema chỉ giữ 5 field wire, xem update-outbound-order.schema.ts). Nguồn: dòng có
-// sẵn lúc tải trang (OutboundOrderItem) hoặc dòng vừa thêm qua popup (UnfulfilledOrderItem) —
-// OutboundOrderEditItemsSection.tsx build Map này, khớp theo `orderItemId`.
 export type OutboundOrderItemDisplay = {
   order: { id: string; code: string; buyerPoNo: string | null };
   job: { id: string; code: string } | null;
@@ -52,9 +48,6 @@ type BuildOutboundOrderEditItemColumnsArgs = {
   displayByOrderItemId: Map<string, OutboundOrderItemDisplay>;
 };
 
-// 4 cột tồn kho (BUG-090, mở rộng theo UI Spec) là snapshot lúc tải trang/lúc thêm dòng — không
-// tự tính lại khi người dùng sửa SL tại chỗ, chỉ để tham khảo. Chốt chặn thật (E194) vẫn ở BE lúc
-// lưu, xem docs/domains/inventory.md mục "Giao hàng".
 export function buildOutboundOrderEditItemColumns({
   itemsField,
   disabled,

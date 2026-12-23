@@ -7,8 +7,6 @@ import {
 } from '@/lib/types/order.type';
 import { cn } from '@/lib/utils';
 
-// "Trễ hạn" is not an OrderStatus — it gets a style here so the legend and the
-// filter select can render it with the same treatment as the real statuses.
 export type OrderBadgeTone = OrderStatus | typeof overdueTone;
 
 type OrderBadgeStyle = {
@@ -16,11 +14,8 @@ type OrderBadgeStyle = {
   dot: string;
 };
 
-// OrderStatusLegend also reads this map, to render the dot on its own without
-// a badge — so it stays exported here rather than duplicated.
 export const orderBadgeStyles: Record<OrderBadgeTone, OrderBadgeStyle> = {
   [OrderStatus.DRAFT]: {
-    // Dashed + transparent — "not sent yet", distinct from CANCELLED's solid muted tone.
     badge: 'border-dashed bg-transparent text-muted-foreground',
     dot: 'bg-muted-foreground/60',
   },
@@ -29,8 +24,6 @@ export const orderBadgeStyles: Record<OrderBadgeTone, OrderBadgeStyle> = {
     dot: 'bg-amber-500 dark:bg-amber-400',
   },
   [OrderStatus.REJECTED]: {
-    // Rose, not `destructive` — that tone is already overdueTone's, and a
-    // rejected order is a distinct signal from an overdue one.
     badge: 'bg-destructive-soft text-destructive-ink',
     dot: 'bg-rose-500 dark:bg-rose-400',
   },
@@ -47,8 +40,6 @@ export const orderBadgeStyles: Record<OrderBadgeTone, OrderBadgeStyle> = {
     dot: 'bg-success',
   },
   [OrderStatus.CANCELLED]: {
-    // Neutral, not destructive — a cancelled order is inert, not a warning
-    // like "Trễ hạn" (which already owns the destructive tone below).
     badge: 'bg-muted text-muted-foreground',
     dot: 'bg-muted-foreground',
   },

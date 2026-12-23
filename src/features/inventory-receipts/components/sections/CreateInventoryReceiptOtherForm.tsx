@@ -24,9 +24,6 @@ import {
 import { useAppForm } from '@/hooks/use-app-form';
 import { getStepNav } from '@/lib/wizard-steps';
 
-// Vỏ wizard "Nhập từ khác" — 3 bước: Thông tin chung (lý do nhập) → Chọn vật tư (checkbox picker, nhiều
-// vật tư) → Nhập số lượng & Xác nhận (bảng số lượng + tóm tắt phiếu + nút lưu trên cùng một bước), cùng khuôn CreateInventoryReceiptReturnForm.tsx. Bước ② mở
-// khoá khi đã có ngày nhập + lý do.
 export function CreateInventoryReceiptOtherForm() {
   const navigate = useNavigate({
     from: '/manage/inventory-receipts/create-receipt',
@@ -77,7 +74,6 @@ export function CreateInventoryReceiptOtherForm() {
         event.preventDefault();
         event.stopPropagation();
         if (form.state.isSubmitting) return;
-        // Enter trong ô nhập chỉ lưu nháp, không xác nhận phiếu.
         shouldConfirmRef.current = false;
         form.handleSubmit();
       }}

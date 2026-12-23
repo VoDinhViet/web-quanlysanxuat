@@ -12,8 +12,6 @@ type OutsourcingReceiptActionsCellProps = {
   outsourcingReceipt: OutsourcingReceipt;
 };
 
-// Chỉ có "Xem chi tiết" — module chưa có API sửa/xoá/in riêng (post/cancel nằm ở trang chi tiết,
-// không phải hành động ở dòng danh sách).
 export function OutsourcingReceiptActionsCell({
   outsourcingReceipt,
 }: OutsourcingReceiptActionsCellProps) {

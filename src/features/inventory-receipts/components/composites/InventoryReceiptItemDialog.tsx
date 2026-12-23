@@ -21,19 +21,11 @@ import { useAppForm } from '@/hooks/use-app-form';
 type InventoryReceiptItemDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  // `null` = add mode; a row value = edit mode.
   initialValue: InventoryReceiptItemFormValue | null;
   onSubmit: (value: InventoryReceiptItemFormValue) => void;
-  // "SUPPLY" (vật tư) hay "FG" (thành phẩm) — theo `resolveInventoryReceiptItemType(receiptType)`
-  // ở nơi gọi, quyết định combobox tìm trong tập item nào.
   itemType: 'SUPPLY' | 'FG';
 };
 
-// Chế độ chọn vật tư/thành phẩm chung (không theo PO), dùng bởi
-// UpdateInventoryReceiptManualItemsSection.tsx. Không có currency/discountPercent/status như dòng đơn hàng
-// (Create/UpdateOrderQuantitiesStep.tsx): phiếu nhập kho không có khái niệm này.
-// `purchaseOrderItemId` không xuất hiện ở đây — dialog
-// này chỉ dùng khi phiếu chưa chọn PO nguồn.
 export function InventoryReceiptItemDialog({
   open,
   onOpenChange,
@@ -44,8 +36,6 @@ export function InventoryReceiptItemDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="shadow-lg ring-0 sm:max-w-lg">
-        {/* The dialog unmounts content while closed, so this form re-mounts on each
-            open and its state seeds fresh from `initialValue`. */}
         <InventoryReceiptItemDialogForm
           initialValue={initialValue}
           onSubmit={onSubmit}

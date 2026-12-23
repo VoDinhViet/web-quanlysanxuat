@@ -16,19 +16,10 @@ import { createOrderFormDefaultValues } from '@/features/orders/schemas/create-o
 import { withForm } from '@/hooks/use-app-form';
 import { appTableFeatures } from '@/lib/table-features';
 
-// Nửa đầu bước ③ đã gộp (CreateOrderStepsTabs.tsx): đúng những sản phẩm đã tick ở bước ②
-// (CreateOrderSelectItemsStep.tsx), mọi field nhập tay đều inline ngay trong bảng
-// (NumericCellInput cho SL/giá/CK, TableTextCellInput cho ghi chú — cả 2 commit lúc blur) —
-// không còn dialog sửa dòng riêng. Cột định nghĩa ở CreateOrderQuantitiesColumns.tsx, cùng khuôn
-// PurchaseRequestCreateQuantitySection.tsx. Không có cột "Trạng thái" (khác
-// UpdateOrderQuantitiesStep.tsx): mọi dòng mới luôn NORMAL, chỉ có ý nghĩa thật khi huỷ 1 dòng
-// trên đơn đã tồn tại.
 export const CreateOrderQuantitiesStep = withForm({
   defaultValues: createOrderFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    // `useField`, không phải `form.Field`'s render-prop — useTable/useMemo dưới là hook thật,
-    // chỉ gọi được ở top level component. Cùng idiom PurchaseRequestCreateQuantitySection.tsx.
     const itemsField = useField({ form, name: 'items' });
     const items = itemsField.state.value;
     const currency = useField({ form, name: 'currency' }).state.value;

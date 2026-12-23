@@ -8,12 +8,6 @@ import { optional } from '@/lib/zod-transforms';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
-// Broader than the businessPartners feature's route-facing `businessPartnersSearchSchema`
-// (page/limit restricted to 10|20|50, `.catch()` defaults for URL parsing,
-// which stays local to that route) — this one only needs to stay wire-valid
-// for the backend. The cross-domain reference dropdown (supplies/products/
-// orders) no longer goes through here — it calls the dedicated
-// GET /api/business-partners/options endpoint (get-business-partner-options.api.ts) instead.
 const getBusinessPartnersSchema = z.object({
   page: z.number().int().min(1).optional(),
   limit: z.number().int().min(1).optional(),

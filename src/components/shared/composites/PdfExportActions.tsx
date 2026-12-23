@@ -27,9 +27,7 @@ import type { PermissionCode } from '@/lib/types/permission.type';
 type PdfExportActionsProps = {
   fetchPdf: () => Promise<{ base64: string; filename: string }>;
   permission: PermissionCode;
-  /** Tên tài liệu viết thường, vd "phiếu xuất kho"; dùng cho thông báo và nhãn menu. */
   documentName: string;
-  /** Mã biểu mẫu, vd "BM 09-02"; chỉ hiện trong thông báo xuất file. */
   formCode?: string;
 };
 

@@ -18,11 +18,6 @@ import { vnZone } from '@/lib/time';
 import type { Supplier } from '@/lib/types/supplier.type';
 import { getPrimaryRepresentative } from '@/lib/types/supplier.type';
 
-// Supplier → raw form values: nullable fields become "", dates become the
-// yyyy-MM-dd strings the date picker works with. `representatives` is
-// flattened to its primary (or first) entry — the form only has flat
-// representativeName/representativePhone fields today (a known gap, see the
-// update-page plan), so anything beyond one representative isn't editable yet.
 export function getSupplierDefaultValues(
   supplier: Supplier,
 ): UpdateSupplierSchema {

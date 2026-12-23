@@ -38,7 +38,6 @@ export function FinishedGoodsReceiptDetailPage() {
       />
 
       <div className="flex w-full flex-col gap-4 p-4 sm:p-5 lg:p-6">
-        {/* Main content */}
         <Surface>
           <InventoryReceiptDetailHeader inventoryReceipt={inventoryReceipt} />
           <InventoryReceiptDetailItemsSection
@@ -46,7 +45,6 @@ export function FinishedGoodsReceiptDetailPage() {
           />
         </Surface>
 
-        {/* Thông tin phụ: Nhật ký phiếu, Ghi chú liên quan và File đính kèm */}
         <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3 xl:grid-cols-4">
           <div className="flex flex-col gap-4">
             <InventoryReceiptDetailInfoCard

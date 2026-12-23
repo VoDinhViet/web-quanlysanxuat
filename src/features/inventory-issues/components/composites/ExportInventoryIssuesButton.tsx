@@ -9,7 +9,6 @@ import { exportInventoryIssues } from '@/features/inventory-issues/api/server-fu
 import { downloadBase64File, XLSX_MIME_TYPE } from '@/lib/download-file';
 
 type ExportInventoryIssuesButtonProps = {
-  // Gồm cả loại phiếu mà trang đang ghim (`excludeIssueType` hoặc `issueType`).
   params: ExportInventoryIssuesParams;
   documentName: string;
 };

@@ -21,9 +21,6 @@ type OutsourcingReceiptItemsCardProps = {
   items: OutsourcingReceiptItem[];
 };
 
-// Bảng chi tiết từng dòng — cùng khuôn OutsourcingOrderItemsCard.tsx bên OS-OUT (một phiếu giờ
-// có thể nhiều dòng, mỗi dòng ứng với một dòng OS-OUT nguồn). `totalQuantity` tự tính từ `items`
-// (không lấy detail.totalQuantity — endpoint chi tiết hiện không trả field này).
 export function OutsourcingReceiptItemsCard({
   items,
 }: OutsourcingReceiptItemsCardProps) {

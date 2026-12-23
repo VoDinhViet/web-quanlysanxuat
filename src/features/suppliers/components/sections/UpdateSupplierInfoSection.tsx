@@ -15,7 +15,6 @@ export const UpdateSupplierInfoSection = withForm({
     disabled: false,
   },
   render: function Render({ form, disabled }) {
-    // The route loader already prefetches both — resolves synchronously off cache.
     const { data: supplierGroupSelectOptions } = useSuspenseQuery({
       ...supplierGroupOptionsQueryOptions(),
       select: (supplierGroupOptions) =>

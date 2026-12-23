@@ -22,10 +22,6 @@ import { PaymentRequestDetailHeader } from '@/features/payment-requests/componen
 import { PaymentRequestItemsSection } from '@/features/payment-requests/components/sections/PaymentRequestItemsSection';
 import type { PaymentRequestDetail } from '@/lib/types/payment-request.type';
 
-/**
- * Tính toán số liệu thực tế của YCTT khi có chi phí phát sinh sau đặt hàng.
- * Số thanh toán cuối cùng = Tổng PO − Tạm ứng + Chi phí phát sinh.
- */
 function calculateEffectivePaymentRequest(
   original: PaymentRequestDetail,
   extraCost: number,
@@ -57,7 +53,6 @@ export function PaymentRequestDetailPage() {
     paymentRequest.extraCostNote ?? null,
   );
 
-  // Resync ngay trong render (không dùng useEffect) khi server trả giá trị đã lưu khác.
   const [syncedExtraCost, setSyncedExtraCost] = useState(savedExtraCost);
   const [syncedExtraCostNote, setSyncedExtraCostNote] = useState(
     paymentRequest.extraCostNote ?? null,
@@ -131,7 +126,6 @@ export function PaymentRequestDetailPage() {
         <PaymentRequestStatusNotice paymentRequest={effectivePaymentRequest} />
 
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
-          {/* Main content */}
           <div className="flex flex-col gap-4">
             <Surface>
               <PaymentRequestDetailHeader
@@ -165,7 +159,6 @@ export function PaymentRequestDetailPage() {
             <PaymentRequestLogsCard paymentRequestId={paymentRequest.id} />
           </div>
 
-          {/* Sidebar */}
           <div className="flex flex-col gap-4">
             <PaymentRequestSupplierCard
               paymentRequest={effectivePaymentRequest}

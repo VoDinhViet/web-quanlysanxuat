@@ -4,8 +4,6 @@ import { createUserSchema } from '@/features/users/schemas/create-user.schema';
 import { resolveApiFileId } from '@/lib/file-field.schema';
 import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
-// The form holds the whole uploaded-file object so it can render a preview; the
-// backend only wants the file id.
 const createUserPayloadSchema = createUserSchema.transform(
   ({ avatar, ...rest }) => ({
     ...rest,
@@ -42,7 +40,6 @@ function resolveCreateUserErrorMessage(error: unknown): string {
   }
 }
 
-// BE trả 204 No Content.
 export const createUser = createServerFn({ method: 'POST' })
   .validator(createUserPayloadSchema)
   .handler(async ({ data }): Promise<void> => {

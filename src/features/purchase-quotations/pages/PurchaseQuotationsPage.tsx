@@ -10,9 +10,6 @@ import { PurchaseQuotationsTable } from '@/features/purchase-quotations/componen
 import { PurchaseQuotationsTableFilter } from '@/features/purchase-quotations/components/sections/PurchaseQuotationsTableFilter';
 
 export function PurchaseQuotationsPage() {
-  // useSearch keys off the file-based route id. The loader prefetched the list, which resolves
-  // via a plain useQuery so filter/pagination changes only update the table, not the whole route.
-  // The filter reads/writes this same route search itself.
   const search = useSearch({
     from: '/(authed)/manage_/purchase-quotations/',
   });

@@ -3,8 +3,6 @@ import type { ComponentProps } from 'react';
 import { CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
-/** Shared dashboard card/table title — sentence-case semibold, kept identical across
- *  every widget so the whole page reads consistently. */
 export function ManageCardTitle({
   className,
   ...props

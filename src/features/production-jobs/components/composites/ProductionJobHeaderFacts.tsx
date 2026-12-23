@@ -28,7 +28,6 @@ type ProductionJobHeaderFactsProps = {
   job: ProductionJobDetail;
 };
 
-// Product identity beside the three numbers a planner scans, then the source documents.
 export function ProductionJobHeaderFacts({
   job,
 }: ProductionJobHeaderFactsProps) {
@@ -131,7 +130,6 @@ function formatDate(value: string) {
   return format(parseISO(value, { in: vnZone }), 'dd/MM/yyyy');
 }
 
-// The Job has no due date of its own: it is the latest one set on its operations.
 function resolveJobDueDate(bomItems: ProductionJobBomItem[]): string | null {
   const dueDates = bomItems
     .flatMap((bomItem) => bomItem.operations)

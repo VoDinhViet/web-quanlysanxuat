@@ -12,10 +12,6 @@ import {
 } from '@/lib/types/purchase-order.type';
 import { cn } from '@/lib/utils';
 
-// Local, temporary copy of PurchaseOrderProgressBadge's palette (purchase-orders/components/
-// PurchaseOrderBadges.tsx) — a picker column can't import another feature's components/ (see
-// architecture.md's cross-feature import rule). Collapses into the shared StatusBadge kit
-// component once inventory-receipts migrates to it.
 type ProgressBadgeStyle = { badge: string; dot: string };
 
 const purchaseOrderProgressStyles: Record<
@@ -66,12 +62,9 @@ const purchaseOrderPickerColumnHelper = createColumnHelper<
 
 type PickerSupplierLock = {
   selectedPurchaseOrderIds: string[];
-  // NCC của các PO đã chọn; rỗng khi chưa chọn PO nào hoặc PO đã chọn chưa tải xong.
   lockedSupplierId: string;
 };
 
-// Một phiếu chỉ gộp PO cùng NCC. Khi đã có PO được chọn mà NCC chưa biết (đang tải), khóa luôn mọi
-// PO chưa chọn để không lọt PO khác NCC trong lúc chờ.
 export function isOtherSupplierPurchaseOrder(
   purchaseOrder: PurchaseOrder,
   { selectedPurchaseOrderIds, lockedSupplierId }: PickerSupplierLock,
@@ -88,9 +81,6 @@ type PickerColumnsOptions = PickerSupplierLock & {
   onToggle: (purchaseOrderId: string, checked: boolean) => void;
 };
 
-// Own useReactTable columns for bước ① — tick chọn nhiều PO cùng NCC, rút gọn từ
-// PurchaseOrdersTableColumns.tsx (bỏ RFQ nguồn/PR nguồn/người phụ trách/thao tác — không cần
-// thiết ở bước chọn PO của wizard này).
 export function buildCreateInventoryReceiptPurchasePickerColumns({
   selectedPurchaseOrderIds,
   lockedSupplierId,

@@ -89,8 +89,6 @@ type PaymentRequestItemsSectionProps = {
   onRevert?: () => void;
 };
 
-// Section header + table — no pagination; PO line counts are small. Same "tiêu đề dải" idiom as
-// PurchaseOrderItemsSection.tsx.
 export function PaymentRequestItemsSection({
   paymentRequest,
   currentExtraCost,
@@ -116,7 +114,6 @@ export function PaymentRequestItemsSection({
     [paymentRequest.id, paymentRequest.currency, canEditLines],
   );
   const unitLabel = currencyUnitLabels[paymentRequest.currency];
-  // Other cost and advance are totals in the footer, not goods lines.
   const goodsLines = useMemo(
     () =>
       paymentRequest.items.filter(
@@ -187,8 +184,6 @@ export function PaymentRequestItemsSection({
 
       {paymentRequest.items.length > 0 && (
         <>
-          {/* Totals sit right under the table: notes on the left, on the right how the requested
-              amount is reached (goods + VAT + other cost − advance + extra cost). */}
           <div className="grid grid-cols-1 gap-4 border-t border-border px-4 py-4 sm:px-5 lg:grid-cols-2 lg:gap-10">
             <div className="space-y-2 text-xs">
               <p>
@@ -290,7 +285,6 @@ export function PaymentRequestItemsSection({
             </div>
           </div>
 
-          {/* The inputs sit below the totals and use the full width. */}
           <div className="space-y-4 border-t border-border px-4 py-4 sm:px-5">
             <PaymentRequestFormSection
               title="Hóa đơn & ghi chú"
@@ -315,7 +309,6 @@ export function PaymentRequestItemsSection({
               </div>
             </PaymentRequestFormSection>
 
-            {/* Extra cost after ordering */}
             <PaymentRequestExtraCostField
               extraCost={paymentRequest.extraCost}
               extraCostNote={paymentRequest.extraCostNote}

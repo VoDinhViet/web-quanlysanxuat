@@ -19,11 +19,6 @@ function resolveUpdatePurchaseRequestItemErrorMessage(error: unknown): string {
   }
 }
 
-// Shared by both the SL đề xuất cell (sends only `quantity`) and the note dialog (sends only
-// `note`) — the wire DTO accepts either/both, so one server function covers both call sites.
-// `.refine()` rejects an all-undefined body before it reaches the backend: `PATCH` with `{}`
-// hits a drizzle `set({})` 500 there (known bug, not something FE can fix), so every call must
-// carry at least one field.
 export const updatePurchaseRequestItem = createServerFn({ method: 'POST' })
   .validator(
     z

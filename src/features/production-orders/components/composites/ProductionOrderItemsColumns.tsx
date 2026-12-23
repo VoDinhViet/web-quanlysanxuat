@@ -23,9 +23,6 @@ const productionOrderItemsColumnHelper = createColumnHelper<
 >();
 
 type BuildProductionOrderItemsColumnsArgs = {
-  // Rendered by the caller (where `form` is fully typed via `withForm`) rather than taking
-  // `form` here — `AnyFormApi` doesn't carry the `.Field` render-prop typings, only the
-  // concrete `useAppForm`/`withForm` instance does.
   renderQuantityCell: (
     item: ProductionOrderDetailItem,
     index: number,
@@ -210,7 +207,6 @@ function ProductDrawingsCell({ item }: ProductDrawingsCellProps) {
           align="start"
           className="w-80 gap-0 overflow-hidden border border-border/80 p-0 shadow-lg"
         >
-          {/* Header */}
           <div className="flex items-center justify-between border-b border-border/60 bg-muted/25 px-3 py-2.5">
             <div className="flex items-center gap-1.5">
               <FileText className="size-4 text-primary" />
@@ -223,7 +219,6 @@ function ProductDrawingsCell({ item }: ProductDrawingsCellProps) {
             </span>
           </div>
 
-          {/* Danh sách file đính kèm */}
           <div className="max-h-52 space-y-0.5 overflow-y-auto p-1.5">
             {files.map((itemFile) => (
               <a
@@ -252,7 +247,6 @@ function ProductDrawingsCell({ item }: ProductDrawingsCellProps) {
             ))}
           </div>
 
-          {/* Link chuyển sang xem chi tiết sản phẩm */}
           <div className="border-t border-border/50 bg-muted/20 p-2">
             <LinkButton
               to="/manage/products/$productId"

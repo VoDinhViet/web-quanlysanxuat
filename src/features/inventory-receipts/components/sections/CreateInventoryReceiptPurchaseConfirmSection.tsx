@@ -22,11 +22,6 @@ function PreviewField({ label, value }: PreviewFieldProps) {
   );
 }
 
-// Phần dưới của bước ③ — xem lại thông tin phiếu sẽ tạo trước khi Lưu nháp/Xác nhận. Mọi field ở đây tự suy ra
-// từ các PO đã chọn (không có ô nhập tay nào trong 3 bước, xem plan's Context) — NCC/PO nhận từ
-// props `purchaseOrders` (form cha đã fetch), liên hệ/điện thoại từ supplierQueryOptions (đại diện chính, hoặc đại diện đầu tiên nếu
-// không có ai được đánh dấu chính; số điện thoại fallback về số của chính NCC nếu đại diện không
-// có số riêng). Ngày nhập mặc định hôm nay, giới hạn theo `getReceiptDateRange`.
 export const CreateInventoryReceiptPurchaseConfirmSection = withForm({
   defaultValues: createInventoryReceiptPurchaseFormDefaultValues,
   props: { disabled: false, purchaseOrders: [] as PurchaseOrderDetail[] },

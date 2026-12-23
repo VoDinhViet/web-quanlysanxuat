@@ -14,7 +14,6 @@ type PaymentRequestAmountCellProps = {
   currency: Currency;
 };
 
-// Same idiom as PurchaseOrderAmountCell.
 export function PaymentRequestAmountCell({
   value,
   currency,
@@ -26,7 +25,6 @@ export function PaymentRequestAmountCell({
   );
 }
 
-// Icon action button with tooltip linking to the detail page (mirroring users table pattern).
 export function PaymentRequestActionsCell({
   paymentRequestId,
 }: {

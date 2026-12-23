@@ -27,8 +27,6 @@ const deliveryToneClassName: Record<DeliveryTone, string> = {
   normal: 'text-foreground',
 };
 
-// Plain grouping, not style: "currency" — the column header already says (VND),
-// so "125.000.000.000 ₫" would repeat it.
 export function MoneyCell({ value }: { value: number }) {
   return <>{decimalFormatter.format(value)}</>;
 }
@@ -52,15 +50,6 @@ export function DueDateCell({ order }: { order: Order }) {
   );
 }
 
-// A COMPLETED/CANCELLED order can't be edited (backend rejects the PATCH with
-// order.error.not_editable, and the update route's own loader redirects away); PENDING_CONFIRMATION
-// and everything from AWAITING_PRODUCTION onward can't either, but those are a front-end-only rule
-// (the backend still accepts the PATCH) — see canUpdateOrder. Either way "Chỉnh sửa" stays disabled
-// with a status-specific hint. Otherwise it links to the update screen, gated on `orders:update`
-// same as the create button on the toolbar. The <span tabIndex={0}> wrapper on the disabled action
-// is required — a disabled button swallows pointer events and the tooltip would never fire.
-// "Xoá" only works while the order is unapproved — DRAFT or REJECTED (backend gate E264) — every
-// other status keeps DisabledAction, same idiom as OutboundOrderActionsCell.
 export function OrderActionsCell({ order }: { order: Order }) {
   const isEditable = canUpdateOrder(order.status);
   const canDelete =

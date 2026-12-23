@@ -19,23 +19,18 @@ import { buildProductionJobItemPickerColumns } from '@/features/production-jobs/
 import { suppliesQueryOptions } from '@/features/supplies/api';
 import { appTableFeatures } from '@/lib/table-features';
 
-// Dialog table, not a page: 6 rows keeps the dialog short; no page-size selector (Pagination hides
-// it when `onPageSizeChange` is omitted).
 const PAGE_SIZE = 6;
 
 type ProductionJobItemPickerTableProps = {
   disabled: boolean;
   pickedIds: Set<string>;
   onToggleRow: (row: ProductionJobItemPickerRow) => void;
-  // Applies `checked` to every row of the page being viewed — the parent owns the picked state.
   onToggleAllRows: (
     rows: ProductionJobItemPickerRow[],
     checked: boolean,
   ) => void;
 };
 
-// Step 1 (pick items) — searchable, paginated, multi-select table. The selection lives in
-// CreateProductionJobIssuesDialog (`pickedIds`), so step 2 edits the same source.
 export function ProductionJobItemPickerTable({
   disabled,
   pickedIds,

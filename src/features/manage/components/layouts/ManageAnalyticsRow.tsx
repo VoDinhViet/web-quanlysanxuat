@@ -3,7 +3,6 @@ import { ManageQuickActions } from '@/features/manage/components/composites/Mana
 import { ManageCardLink } from '@/features/manage/components/primitives/ManageCardLink';
 import { ManageCardTitle } from '@/features/manage/components/primitives/ManageCardTitle';
 
-/** QC line chart + quick actions. */
 export function ManageAnalyticsRow() {
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">

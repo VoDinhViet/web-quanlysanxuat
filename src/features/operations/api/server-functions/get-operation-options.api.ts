@@ -11,13 +11,6 @@ const getOperationOptionsSchema = z.object({
   type: z.enum(OperationType).optional(),
 });
 
-// `q` drives the backend's search so the combobox can look up operations
-// server-side. Only ACTIVE operations are offered — a retired one shouldn't
-// be picked for a new routing step.
-//
-// Deliberate deviation from the throw-on-error rule: this dropdown is a
-// non-core picker, so a failed fetch degrades to an empty option list instead
-// of taking down the whole routing section.
 export const getOperationOptions = createServerFn({ method: 'GET' })
   .validator(getOperationOptionsSchema)
   .handler(async ({ data }): Promise<OperationRef[]> => {

@@ -23,8 +23,6 @@ type OutsourcingOrdersTableProps = {
   isPending: boolean;
 };
 
-// Bảng danh sách phiếu gia công ngoài (OS-OUT) — tự dựng useReactTable/flexRender thay vì qua một
-// khung DataTable dùng chung, để mỗi trang danh sách tự do tiến hoá riêng.
 export function OutsourcingOrdersTable({
   rows,
   pagination,

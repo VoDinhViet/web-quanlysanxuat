@@ -6,10 +6,6 @@ import { toast } from 'sonner';
 
 import { getCurrentSession } from '@/features/auth/api/server-functions/get-current-session.api';
 
-// `beforeLoad`'s `requireSession` only re-checks the session on navigation — a tab left open and
-// idle never re-enters it, so an expired refresh token only surfaces as a raw error on whatever
-// query/mutation the user eventually retries (BUG-003). This polls the same primitive
-// `beforeLoad` uses so an idle tab gets bounced to /login proactively instead.
 const POLL_INTERVAL_MS = 5 * 60_000;
 
 export function useSessionWatchdog(enabled = true) {
@@ -28,8 +24,6 @@ export function useSessionWatchdog(enabled = true) {
   });
 
   useEffect(() => {
-    // Another watchdog instance (layout vs error screen) may already have sent the user to /login;
-    // redirecting again from there would nest `redirectTo` inside itself.
     if (
       !isError ||
       hasRedirectedRef.current ||
@@ -39,7 +33,6 @@ export function useSessionWatchdog(enabled = true) {
     }
     hasRedirectedRef.current = true;
 
-    // Fixed id: two mounted watchdogs must show one toast, not two.
     toast.error('Phiên làm việc đã hết hạn. Vui lòng đăng nhập lại.', {
       id: 'session-expired',
     });

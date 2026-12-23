@@ -40,9 +40,6 @@ const dispositionOptions: SelectOption[] = [
   ...buildOptionsFromLabels(oqcDispositionLabels),
 ];
 
-// Không còn nút/tác vụ tạo OQC thủ công trên danh sách nữa — lối vào duy nhất giờ là nút
-// "Yêu cầu OQC" ở header chi tiết Job (ProductionJobDetailHeader.tsx), gọi thẳng
-// POST /production-jobs/:jobId/qc, không điều hướng sang màn OQC.
 export function OqcTableFilter() {
   const search = useSearch({ from: '/(authed)/manage_/oqc/' });
   const navigate = useNavigate({ from: '/manage/oqc/' });

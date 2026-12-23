@@ -40,8 +40,6 @@ export function PurchaseRequestItemNoteDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="shadow-lg ring-0 sm:max-w-md">
-        {/* The dialog unmounts content while closed, so this form re-mounts on each
-            open and its state seeds fresh from `note`. */}
         <PurchaseRequestItemNoteDialogForm
           purchaseRequestItemId={purchaseRequestItemId}
           itemName={itemName}
@@ -66,8 +64,6 @@ function PurchaseRequestItemNoteDialogForm({
   note,
   onClose,
 }: PurchaseRequestItemNoteDialogFormProps) {
-  // `purchaseRequestId` is a route param, not per-row data — read it directly instead of
-  // threading it down through Page → Section → columns factory → this cell's whole call chain.
   const { purchaseRequestId } = useParams({
     from: '/(authed)/manage_/purchase-requests_/$purchaseRequestId',
   });

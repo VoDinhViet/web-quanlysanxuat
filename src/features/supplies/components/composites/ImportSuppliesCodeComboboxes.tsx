@@ -20,8 +20,6 @@ function toCodeOption({ code, name }: CodeRef) {
   return { value: code, label: `${code} — ${name}` };
 }
 
-// Rows reference suppliers by code, so the combobox value is the code. Both lists are searched
-// server-side (a tenant can have a huge number of rows) instead of loading them whole.
 export function SupplierCodeCombobox({
   value,
   onValueChange,

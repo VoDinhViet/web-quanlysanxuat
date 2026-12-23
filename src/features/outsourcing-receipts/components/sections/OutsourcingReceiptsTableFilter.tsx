@@ -21,11 +21,6 @@ import {
   outsourcingReceiptStatusLabels,
 } from '@/lib/types/outsourcing-receipt.type';
 
-// `outsourcing_receipts.status` giờ là enum riêng bên BE (OutsourcingReceiptStatus, chỉ
-// POSTED/CANCELLED — "không có nháp", docs/decisions/outsourcing-no-draft.md), không còn
-// DRAFT như `InventoryDocumentStatus` (dùng chung, 3 giá trị) FE vẫn khai. Liệt kê tường minh
-// POSTED/CANCELLED thay vì buildOptionsFromLabels(outsourcingReceiptStatusLabels) — filter gửi
-// status=DRAFT sẽ bị BE validator từ chối (400).
 const statusOptions = [
   { value: 'all', label: 'Tất cả trạng thái' },
   {

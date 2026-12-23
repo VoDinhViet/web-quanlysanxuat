@@ -28,11 +28,6 @@ import { appTableFeatures } from '@/lib/table-features';
 import type { UnfulfilledOrderItem } from '@/lib/types/outbound-order.type';
 import { cn } from '@/lib/utils';
 
-// SL giao mặc định bằng toàn bộ SL đặt (BE chưa trả SL đã giao/còn lại ở endpoint picker — đây là
-// gợi ý tốt nhất có sẵn, người dùng tự sửa nếu cần). Cùng idiom
-// buildPickedOutsourcingReceiptItem trong CreateOutsourcingReceiptPickerSection.tsx. Chỉ giữ 5
-// field OutboundOrderItemReqDto cần — không lưu snapshot hiển thị (xem
-// create-outbound-order.schema.ts, useUnfulfilledOrderItemLookup).
 function buildPickedOutboundOrderItem(
   row: UnfulfilledOrderItem,
 ): CreateOutboundOrderItemValue {
@@ -49,11 +44,6 @@ function buildPickedOutboundOrderItem(
   };
 }
 
-// Bước ① của wizard "Tạo phiếu giao hàng" (DO) — tích các dòng PO chưa hoàn thành cần giao (GET
-// /outbound-orders/unfulfilled-order-items). Khách hàng của cả phiếu tự suy ra theo dòng đầu tiên
-// được tích — BE bắt buộc mọi dòng cùng 1 khách hàng (E192), nên từ dòng thứ 2 trở đi chỉ được
-// tích dòng cùng khách hàng với dòng đã chọn (xem `toggleRow`/`toggleAll`). Khung lọc phía trên
-// (CreateOutboundOrderPickerFilter) lọc ở BE; đổi lọc thì về trang 1, các dòng đã tích vẫn giữ.
 export const CreateOutboundOrderPickerSection = withForm({
   defaultValues: createOutboundOrderFormDefaultValues,
   props: { disabled: false },
@@ -66,8 +56,6 @@ export const CreateOutboundOrderPickerSection = withForm({
 
     const lookupUnfulfilledOrderItem = useUnfulfilledOrderItemLookup();
     const partnerIdField = useField({ form, name: 'partnerId' });
-    // `useField`, không phải `form.Field`'s render-prop — useReactTable/useMemo bên dưới là hook
-    // thật, cùng lý do CreateOutsourcingReceiptPickerSection.tsx.
     const itemsField = useField({ form, name: 'items' });
     const items = itemsField.state.value;
     const lockedPartnerId =

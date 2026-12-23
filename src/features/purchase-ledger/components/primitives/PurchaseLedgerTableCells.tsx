@@ -18,10 +18,6 @@ type PurchaseLedgerSourceCellProps = {
   requestNote: string | null;
 };
 
-// "PO liên quan / Lý do" shows exactly one of the two, never both: the PO / reason on the request
-// header (`requestNote`, editable by the user) when there is one, otherwise the buyer PO number
-// (`buyerPoNo`, via the linked LSX's order), otherwise a dash. Same rule as PurchaseRequestSourceCell
-// (purchase-requests feature). The LSX code is deliberately not shown here (PH-40).
 export function PurchaseLedgerSourceCell({
   buyerPoNo,
   requestNote,
@@ -48,9 +44,6 @@ export function PurchaseLedgerSourceCell({
 
 type QuantityCellTone = 'neutral' | 'primary' | 'ordered' | 'received';
 
-// "ordered" tone reads the value itself, not a fixed class — SL đặt mua = 0 is the same signal
-// PurchaseLedgerWarning.NO_PO is derived from, so it gets flagged red at a glance even before
-// the warning column is read. "received" tone highlights partial receipts in amber and complete in green.
 function resolveQuantityToneClassName(
   tone: QuantityCellTone,
   value: number,
@@ -132,7 +125,6 @@ export function PurchaseLedgerProgressCell({
         closeDelay={120}
         render={
           <div className="group flex cursor-default flex-col gap-0.5 rounded-md px-1.5 py-1 text-left transition-colors hover:bg-muted/70">
-            {/* Dòng 1: Số lượng cần mua */}
             <div className="flex items-baseline gap-1 text-xs">
               <span className="font-medium text-foreground tabular-nums transition-colors group-hover:text-primary">
                 {decimalFormatter.format(quantity)}
@@ -142,7 +134,6 @@ export function PurchaseLedgerProgressCell({
               </span>
             </div>
 
-            {/* Dòng 2: Thực tế Đặt / Nhập */}
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground tabular-nums">
               <span>
                 Đặt:{' '}
@@ -183,7 +174,6 @@ export function PurchaseLedgerProgressCell({
         align="start"
         className="w-72 rounded-lg border border-border/70 bg-popover p-3.5 shadow-lg"
       >
-        {/* Header */}
         <div className="flex items-center justify-between border-b border-border/50 pb-2">
           <div className="flex items-center gap-1.5">
             <CartLargeMinimalistic className="size-3.5 text-muted-foreground" />
@@ -196,7 +186,6 @@ export function PurchaseLedgerProgressCell({
           </span>
         </div>
 
-        {/* Danh sách thông số */}
         <dl className="space-y-2 pt-2.5 text-xs">
           <div className="flex items-center justify-between">
             <dt className="flex items-center gap-1.5 text-muted-foreground">
@@ -260,7 +249,6 @@ export function PurchaseLedgerProgressCell({
           </div>
         </dl>
 
-        {/* Thanh tiến độ hoàn thành tinh tế */}
         <div className="mt-3 border-t border-border/50 pt-2.5">
           <div className="mb-1.5 flex items-center justify-between text-xs text-muted-foreground">
             <span>Tiến độ nhập kho</span>

@@ -13,8 +13,6 @@ type DepartmentOverviewSectionProps = {
   department: Department;
 };
 
-// Cycles the app's chart tokens (see src/styles.css) rather than one flat color — with up to 6
-// positions shown, each bar reads as its own row even at a glance, not just a value gradient.
 const barColorVars = [
   'var(--chart-1)',
   'var(--chart-2)',
@@ -28,8 +26,6 @@ const maxRankedPositions = 6;
 export function DepartmentOverviewSection({
   department,
 }: DepartmentOverviewSectionProps) {
-  // Same query key as DepartmentPositionsSection — React Query dedupes, so this doesn't cost a
-  // second request beyond what that section already fetches.
   const positionsQuery = useQuery(positionOptionsQueryOptions(department.id));
   const positions = positionsQuery.data ?? [];
   const rankedPositions = [...positions]

@@ -20,7 +20,6 @@ function resolveCancelPaymentRequestErrorMessage(error: unknown): string {
   }
 }
 
-// DRAFT / PENDING / REJECTED → CANCELLED, reason required — see PaymentRequestCancelDialog.tsx.
 export const cancelPaymentRequest = createServerFn({ method: 'POST' })
   .validator(cancelPaymentRequestSchema)
   .handler(async ({ data }): Promise<void> => {

@@ -96,7 +96,6 @@ export function NcrsTable({
         </div>
       )}
 
-      {/* Totals cover every NCR matching the filters, not only the current page. */}
       {summary && summary.count > 0 && (
         <p className="pt-3 text-right text-xs text-muted-foreground">
           Tổng:{' '}

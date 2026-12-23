@@ -17,15 +17,9 @@ const productionJobDetailTabItems: ProductionJobDetailTabItem[] = [
   { value: 'operations', label: 'Công đoạn sản xuất', icon: Route },
 ];
 
-// Only the triggers — the panels live in the page, same split as ProductDetailTabs.tsx. No
-// locked tabs here: every tab has at least placeholder content already (see the page). Only 3
-// tabs — "Tài liệu"/"Ghi chú"/"Lịch sử" from the original 6-tab mockup now live as sub-sections
-// inside the "info" panel instead (ProductionJobInfoTab.tsx), so the strip doesn't overflow.
 export function ProductionJobDetailTabs() {
   return (
     <div className="border-b border-border print:hidden">
-      {/* See ProductDetailTabs.tsx for why every override below repeats the primitive's own
-          variant chain verbatim — tailwind-merge only dedupes when the chains match. */}
       <TabsList
         variant="line"
         className="w-full justify-start gap-1 rounded-none p-0 group-data-horizontal/tabs:h-auto"

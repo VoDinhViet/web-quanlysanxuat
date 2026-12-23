@@ -37,9 +37,6 @@ import { buildOptionsFromLabels, cn } from '@/lib/utils';
 
 const currencyOptions = buildOptionsFromLabels(Currency);
 const paymentTermOptions = buildOptionsFromLabels(paymentTermShortLabels);
-// Only the current status and "Đã hủy" are selectable: every other transition goes through the
-// "Gửi duyệt"/"Duyệt"/"Từ chối" actions, the production order or delivery (the backend rejects a
-// PATCH that sets them: order.error.status_not_settable_directly).
 function buildStatusOptions(currentStatus: OrderStatus) {
   const selectableStatuses =
     currentStatus === OrderStatus.CANCELLED
@@ -97,7 +94,6 @@ function OrderFormSection({
   );
 }
 
-// Bước ① của wizard Cập nhật đơn hàng. Giao diện được cấu trúc theo 4 phân vùng trực quan rõ ràng.
 export const UpdateOrderInfoSection = withForm({
   defaultValues: updateOrderFormDefaultValues,
   props: {
@@ -140,9 +136,6 @@ export const UpdateOrderInfoSection = withForm({
 
       const current = form.getFieldValue('exchangeRate');
 
-      // Field no longer holds what we last wrote — someone else (the order's own saved
-      // rate, a manual edit) owns it now. Adopt it and stop auto-filling until the
-      // currency changes again.
       if (current !== appliedRef.current.rate) {
         appliedRef.current = { currency, rate: current };
         return;
@@ -172,7 +165,6 @@ export const UpdateOrderInfoSection = withForm({
 
     return (
       <div>
-        {/* Header thông tin đơn hàng */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-2.5">
             <FileSpreadsheet className="size-5 text-primary" />
@@ -198,9 +190,7 @@ export const UpdateOrderInfoSection = withForm({
           </div>
         </div>
 
-        {/* Thân form chia thành 4 phân vùng bằng đường kẻ border rõ ràng */}
         <div className="divide-y divide-border/70">
-          {/* VÙNG 1: KHÁCH HÀNG & PHỤ TRÁCH */}
           <OrderFormSection
             icon={Building2}
             title="1. Thông tin khách hàng & Phụ trách"
@@ -325,7 +315,6 @@ export const UpdateOrderInfoSection = withForm({
             </div>
           </OrderFormSection>
 
-          {/* VÙNG 2: KẾ HOẠCH & ĐỊA CHỈ GIAO HÀNG */}
           <OrderFormSection
             icon={CalendarDays}
             title="2. Kế hoạch & Địa chỉ giao hàng"
@@ -420,7 +409,6 @@ export const UpdateOrderInfoSection = withForm({
             </div>
           </OrderFormSection>
 
-          {/* VÙNG 3: THANH TOÁN & TIỀN TỆ */}
           <OrderFormSection
             icon={CreditCard}
             title="3. Điều khoản thanh toán & Tiền tệ"
@@ -467,7 +455,6 @@ export const UpdateOrderInfoSection = withForm({
             </div>
           </OrderFormSection>
 
-          {/* VÙNG 4: GHI CHÚ & LƯU Ý */}
           <OrderFormSection
             icon={FileText}
             title="4. Ghi chú & Lưu ý"

@@ -17,7 +17,6 @@ function resolveUpdatePaymentRequestNoteErrorMessage(error: unknown): string {
   }
 }
 
-// Ghi chú của YCTT (PH-132); sửa được ở mọi trạng thái trừ đã huỷ.
 export const updatePaymentRequestNote = createServerFn({ method: 'POST' })
   .validator(
     z.object({

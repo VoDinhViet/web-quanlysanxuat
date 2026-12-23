@@ -26,13 +26,9 @@ import { roundDecimal } from '@/lib/utils';
 type PurchaseOrderItemsSectionProps = {
   purchaseOrder: PurchaseOrderDetail;
   editable: boolean;
-  // Khối thanh toán (PurchaseOrderCostsSection) nằm dưới bảng, trong cùng thẻ.
   children?: ReactNode;
 };
 
-// Thẻ "Chi tiết vật tư" cùng khuôn OrderDetailItemsCard: icon + tiêu đề font-heading, bảng trong
-// khung viền có dòng "Tổng cộng" ở chân, khối thanh toán bên dưới. No pagination — a PO's line
-// count is small and comes back in one response.
 export function PurchaseOrderItemsSection({
   purchaseOrder,
   editable,
@@ -47,8 +43,6 @@ export function PurchaseOrderItemsSection({
     [purchaseOrder.currency, editable],
   );
 
-  // BE không orderBy items — sắp theo mã vật tư (rồi mã PR) để các dòng cùng vật tư (tách từ
-  // cùng 1 dòng RFQ gộp) đứng cạnh nhau, thay vì rải rác theo thứ tự BE trả về.
   const items = useMemo(
     () =>
       [...purchaseOrder.items].sort((a, b) => {

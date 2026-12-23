@@ -9,7 +9,6 @@ const rules = [
   'Phiếu nhập kho chỉ được nhập kho (post) sau khi mọi phiếu IQC liên quan đã Hoàn thành.',
 ];
 
-// QUY TẮC QUAN TRỌNG — tĩnh, không đọc dữ liệu.
 export function IqcRulesCard() {
   return (
     <IqcDetailSectionCard

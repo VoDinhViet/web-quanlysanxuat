@@ -11,11 +11,8 @@ export type PermissionCatalogueAction = {
   description?: string | null;
 };
 
-/** Mirrors the backend catalogue entry; its `resource` is what the matrix shows as a feature. */
 export type PermissionCatalogueResource = {
   resource: string;
-  /** Business block key this feature belongs to, e.g. "warehouse" — the backend already
-   *  orders features by block, so the matrix only needs to bucket consecutive features sharing it. */
   block: string;
   blockLabel: string;
   label: string;

@@ -25,7 +25,6 @@ function resolveReloadProductionJobSnapshotErrorMessage(
   }
 }
 
-// Chụp lại BOM/công đoạn/vật tư từ sản phẩm gốc — chỉ Job PENDING, ghi đè snapshot hiện có.
 export const reloadProductionJobSnapshot = createServerFn({ method: 'POST' })
   .validator(z.object({ productionJobId: z.uuid() }))
   .handler(async ({ data }): Promise<void> => {

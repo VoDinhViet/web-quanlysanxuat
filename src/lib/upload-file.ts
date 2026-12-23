@@ -14,8 +14,6 @@ import { UploadType } from '@/lib/types/file.type';
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
 const uploadQueue = pLimit(2);
-// Queued or running upload -> the page it was started on. A cancelled one stays in
-// the queue until its turn, so it is told apart by its aborted signal.
 const pathBySignal = new Map<AbortSignal, string>();
 
 type UploadFileOptions = {
@@ -24,8 +22,6 @@ type UploadFileOptions = {
   signal: AbortSignal;
 };
 
-// The access token lives in an httpOnly cookie, so the web server asks for the
-// ticket that lets the browser send the file to the API itself.
 const createUploadTicket = createServerFn({ method: 'POST' })
   .validator(z.enum(UploadType))
   .handler(async ({ data }): Promise<string> => {
@@ -66,16 +62,10 @@ function resolveUploadFileErrorMessage(
   }
 }
 
-/**
- * The one upload path for every screen. The original file goes from the browser
- * straight to the API, byte for byte: no compression, no second hop through the
- * web server.
- */
 export async function uploadFile(
   file: File,
   { type, onProgress, signal }: UploadFileOptions,
 ): Promise<FileResource> {
-  // Refused before sending: the answer would only arrive after the whole upload.
   if (file.type === 'image/heic' || file.type === 'image/heif') {
     throw new Error('Ảnh HEIC chưa được hỗ trợ. Vui lòng dùng JPG hoặc PNG.');
   }
@@ -83,7 +73,6 @@ export async function uploadFile(
   pathBySignal.set(signal, window.location.pathname);
   return uploadQueue(async () => {
     signal.throwIfAborted();
-    // Offline, the call fails with the browser's own English message.
     const ticket = await createUploadTicket({ data: type }).catch(() => {
       throw new Error('Mất kết nối hoặc tải quá lâu. Vui lòng thử lại.');
     });
@@ -113,10 +102,6 @@ export async function uploadFile(
   }).finally(() => pathBySignal.delete(signal));
 }
 
-/**
- * True while a file of this page is queued or uploading; nothing must be saved
- * then. An upload left behind on another page blocks nothing here.
- */
 export function hasPendingUploads(): boolean {
   const count = [...pathBySignal].filter(
     ([signal, path]) => !signal.aborted && path === window.location.pathname,
@@ -125,13 +110,10 @@ export function hasPendingUploads(): boolean {
     return false;
   }
 
-  // The progress row already says why nothing happens. A toast is left for when
-  // the uploading field is not on screen (another wizard step).
   const progressBar = document.querySelector('[data-upload-progress]');
   if (progressBar) {
     progressBar.scrollIntoView({ block: 'center', behavior: 'smooth' });
   } else {
-    // The id keeps repeated clicks from stacking toasts.
     toast.info(`Đang tải ${count} file. Đợi tải xong hoặc huỷ file đang tải.`, {
       id: 'pending-uploads',
     });
@@ -139,8 +121,6 @@ export function hasPendingUploads(): boolean {
   return true;
 }
 
-// Capture phase on the window runs before React's own listeners, so no form
-// needs its own check: a submit during an upload would save without the file.
 if (typeof window !== 'undefined') {
   window.addEventListener(
     'submit',

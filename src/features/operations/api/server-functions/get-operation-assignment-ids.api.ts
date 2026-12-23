@@ -15,8 +15,6 @@ function resolveGetOperationAssignmentIdsErrorMessage(error: unknown): string {
   }
 }
 
-// Every assigned user id, unpaginated — the current selection the bulk-assign dialog starts from,
-// and what a single removal replaces (PUT sends the whole list).
 export const getOperationAssignmentIds = createServerFn({ method: 'GET' })
   .validator(z.object({ operationId: z.uuid() }))
   .handler(async ({ data }): Promise<string[]> => {

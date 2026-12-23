@@ -24,7 +24,6 @@ type ApprovePurchaseRequestDialogProps = {
   trigger: ReactElement;
 };
 
-// PENDING_APPROVAL → APPROVED (terminal) — director-level, needs purchase-requests:approve.
 export function ApprovePurchaseRequestDialog({
   purchaseRequest,
   trigger,
@@ -54,7 +53,6 @@ export function ApprovePurchaseRequestDialog({
       open={open}
       onOpenChange={(next) => {
         setOpen(next);
-        // A previous failure shouldn't greet the user on reopen.
         if (next) mutation.reset();
       }}
     >

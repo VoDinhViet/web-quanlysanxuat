@@ -36,8 +36,6 @@ function resolveCreateAskSessionErrorMessage(error: unknown): string {
   }
 }
 
-// Swaps the signed-in user's ERP access token for a short-lived Ask session. The token and the
-// app key only travel server to server: the browser receives just the Ask session (15 minutes).
 export const createAskSession = createServerFn({ method: 'POST' }).handler(
   async (): Promise<AskSession> => {
     setResponseHeader('Cache-Control', 'no-store');
@@ -61,11 +59,7 @@ export const createAskSession = createServerFn({ method: 'POST' }).handler(
         await refreshAccessToken();
       }
 
-      // `refreshAccessToken` saves through its own session handle, so read the token again.
       const { accessToken } = await getAppSession();
-      // A dedicated client on purpose: the shared `http` one targets the ERP BE and would attach
-      // the ERP bearer token to a request for another host. No redirects, so the app key and
-      // user token never follow a redirect to a different host.
       const aiPlatform = createHttpClient({
         baseURL: baseUrl,
         withCredentials: false,

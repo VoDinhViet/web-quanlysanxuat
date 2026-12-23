@@ -20,12 +20,6 @@ type PurchaseOrderDetailHeaderProps = {
   editable: boolean;
 };
 
-// Identity + info row, same shell as PurchaseQuotationDetailHeader.tsx / (purchase-requests' own
-// copy) — 5th duplicate of this MetaField tile idiom, per the repo's own "no abstraction until
-// 3rd use" convention already applied consistently at the other 4 sites. Top row: back/code/status
-// left, actions right. Below, a 12-column grid (from lg): row 1 is read-only (supplier 4, RFQ 3,
-// PR 3, order date 2), row 2 holds the four editable fields (assignee 4, payment term 3, currency 2,
-// expected date 3), and the note takes the whole last row.
 export function PurchaseOrderDetailHeader({
   purchaseOrder,
   editable,

@@ -25,8 +25,6 @@ type PaymentRequestRejectDialogProps = {
   trigger: ReactElement;
 };
 
-// PENDING → REJECTED, reason required — người mua sửa rồi đề nghị lại, khác Hủy (kết thúc hẳn).
-// Mirrors PaymentRequestCancelDialog.tsx; a Dialog (not AlertDialog) because it needs a text field.
 export function PaymentRequestRejectDialog({
   paymentRequest,
   trigger,
@@ -37,8 +35,6 @@ export function PaymentRequestRejectDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-md">
-        {/* The dialog unmounts content while closed, so the form (and its mutation state)
-            re-mounts fresh each time the dialog opens. */}
         <PaymentRequestRejectForm
           paymentRequest={paymentRequest}
           onClose={() => setOpen(false)}
@@ -72,8 +68,6 @@ function PaymentRequestRejectForm({
         queryClient.invalidateQueries({ queryKey: ['reports'] }),
       ]);
     },
-    // A conflicting transition (someone else already paid / rejected it) leaves the page on a stale
-    // status — refetch so the buttons match the real one while the error message stays visible.
     onError: () =>
       queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
   });

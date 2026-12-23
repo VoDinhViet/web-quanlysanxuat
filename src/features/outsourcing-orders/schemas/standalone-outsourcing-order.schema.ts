@@ -6,8 +6,6 @@ import {
   toIsoDate,
 } from '@/lib/zod-transforms';
 
-// Phiếu thủ công: người dùng tự nhập từng dòng, công đoạn chọn từ danh mục gia công ngoài và áp cho
-// cả phiếu. Mirrors CreateStandaloneOutsourcingOrderReqDto.
 export const standaloneOutsourcingOrderItemSchema = z.object({
   itemCode: z
     .string()
@@ -90,7 +88,6 @@ export const standaloneOutsourcingOrderFormDefaultValues: StandaloneOutsourcingO
     items: [emptyStandaloneOutsourcingOrderItem],
   };
 
-// Wire payload: schema của form nối thêm bước đổi kiểu, cùng cách outsourcingOrderPayloadSchema.
 export const standaloneOutsourcingOrderPayloadSchema =
   standaloneOutsourcingOrderSchema.transform(
     ({ sendDate, expectedReturnDate, note, items, ...rest }) => ({

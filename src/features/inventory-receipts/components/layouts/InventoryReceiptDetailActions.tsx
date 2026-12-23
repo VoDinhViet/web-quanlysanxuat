@@ -68,7 +68,6 @@ export function InventoryReceiptDetailActions({
 
   const { id: receiptId, stockKind } = inventoryReceipt;
   const isFinishedGoods = stockKind === ReceiptStockKind.FINISHED_GOODS;
-  // Phiếu thành phẩm từ OQC: kho nhập SL thực đếm khi ghi sổ (xem PostFinishedGoodsReceiptDialog).
   const needsCounting =
     isFinishedGoods &&
     inventoryReceipt.receiptType === InventoryReceiptType.PRODUCTION;
@@ -114,8 +113,6 @@ export function InventoryReceiptDetailActions({
     );
   };
 
-  // Confirming/posting a receipt moves stock, opens IQC inspections and advances the
-  // production order/job it was received for. Cancelling also cancels its draft supplier returns.
   const invalidate = () =>
     Promise.all([
       queryClient.invalidateQueries({ queryKey: ['inventory-receipts'] }),
@@ -149,7 +146,6 @@ export function InventoryReceiptDetailActions({
     mutationFn: () =>
       postInventoryReceiptFn({ data: { receiptId, stockKind } }),
     onSuccess: async () => {
-      // The receipt is already posted: a close that fails is reported, not rolled back.
       for (const purchaseOrderId of closingOrderIds) {
         try {
           await closeReceivedPurchaseOrderFn({
@@ -182,9 +178,6 @@ export function InventoryReceiptDetailActions({
   const isPosted = inventoryReceipt.status === InventoryReceiptStatus.POSTED;
   const isCancelled =
     inventoryReceipt.status === InventoryReceiptStatus.CANCELLED;
-  // `post` accepts PENDING_RECEIPT, PENDING_IQC and IQC_COMPLETED (backend re-checks IQC
-  // completion itself, E153 if not done yet) — same button for all, no local IQC-completion
-  // lookup needed.
   const canPost =
     inventoryReceipt.status === InventoryReceiptStatus.PENDING_RECEIPT ||
     inventoryReceipt.status === InventoryReceiptStatus.IQC_COMPLETED ||

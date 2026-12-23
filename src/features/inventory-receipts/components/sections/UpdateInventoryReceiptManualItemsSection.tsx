@@ -24,10 +24,6 @@ import { decimalFormatter } from '@/lib/currency';
 import { resolveInventoryReceiptItemType } from '@/lib/types/inventory-receipt.type';
 import { roundDecimal } from '@/lib/utils';
 
-// Dòng vật tư/thành phẩm chọn tay (không theo PO) của form sửa phiếu. `withForm` bind theo shape
-// riêng của form update (cùng cách orders tách CreateOrderQuantitiesStep.tsx/
-// UpdateOrderQuantitiesStep.tsx). InventoryReceiptItemDialog tự quản lý form riêng nên không bind
-// theo shape của form cha.
 export const UpdateInventoryReceiptManualItemsSection = withForm({
   defaultValues: updateInventoryReceiptFormDefaultValues,
   props: { disabled: false },

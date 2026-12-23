@@ -12,8 +12,6 @@ import {
 } from '@/lib/types/order.type';
 import { cn } from '@/lib/utils';
 
-// Display order follows the table's typical flow rather than the enum order:
-// active states first, then the waiting states, then the exception.
 const legendTones: OrderBadgeTone[] = [
   OrderStatus.DRAFT,
   OrderStatus.PENDING_CONFIRMATION,

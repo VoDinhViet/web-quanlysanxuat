@@ -3,11 +3,6 @@ import { z } from 'zod';
 import { OperationStatus, OperationType } from '@/lib/types/operation.type';
 import { emptyToUndefined } from '@/lib/zod-transforms';
 
-// Wire contract for POST /api/operations — also the client-side onSubmit validator for
-// CreateOperationForm. `code` is user-entered (the backend 409s on a duplicate). `type` is only
-// the default pre-filled when the operation is attached to a product; each attachment can still
-// change it. Deliberately shares no field definitions with update-operation.schema.ts: the two
-// flows evolve independently.
 export const createOperationSchema = z.object({
   code: z
     .string()

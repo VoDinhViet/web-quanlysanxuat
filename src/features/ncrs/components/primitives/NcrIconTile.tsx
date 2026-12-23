@@ -26,8 +26,6 @@ type NcrIconTileProps = {
   className?: string;
 };
 
-// Rounded tinted square holding one icon — the visual anchor shared by the NCR section cards,
-// summary cards, info items and timeline so the page reads as one system.
 export function NcrIconTile({
   icon: Icon,
   tone = 'primary',

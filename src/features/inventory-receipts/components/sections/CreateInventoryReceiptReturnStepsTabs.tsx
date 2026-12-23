@@ -40,8 +40,6 @@ type CreateInventoryReceiptReturnStepsTabsProps = {
   canGoToItems: boolean;
 };
 
-// Chỉ vẽ dải trigger — Tabs root (value/onValueChange) + TabsContent panel sống ở
-// CreateInventoryReceiptReturnForm.tsx. Bước ① luôn mở được để quay lại đổi khách hàng.
 export function CreateInventoryReceiptReturnStepsTabs({
   canGoToPicker,
   canGoToItems,

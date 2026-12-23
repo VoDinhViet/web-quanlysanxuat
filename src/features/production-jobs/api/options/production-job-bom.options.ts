@@ -8,8 +8,6 @@ type ProductionJobBomParams = {
   q?: string;
 };
 
-// Tab "BOM" — the Job's supply demand, paginated (see get-production-job-bom.api.ts for
-// why this reads GET .../bom despite the tab not being about the BOM tree).
 export const productionJobBomQueryOptions = (
   productionJobId: string,
   params: ProductionJobBomParams,

@@ -17,8 +17,6 @@ type InventoryIssueJobLsxCellProps = {
   productionJob: InventoryIssueProductionJobRef | null;
 };
 
-// Cột "Job / LSX" của danh sách — cùng cách hiển thị với màn Lãnh vật tư
-// (InventoryRequisitionsTableColumns): Job đậm, LSX nhỏ bên dưới, "—" khi phiếu không gắn Job/LSX.
 export function InventoryIssueJobLsxCell({
   productionOrder,
   productionJob,
@@ -44,8 +42,6 @@ type InventoryIssueActionsCellProps = {
   issue: InventoryIssue;
 };
 
-// Nút Xem chi tiết chuyển đến trang chi tiết phiếu — Xuất kho/Hủy phiếu chuyển hẳn sang đó
-// (InventoryIssueDetailActions), cùng idiom InventoryRequisitionActionsCell.
 export function InventoryIssueActionsCell({
   issue,
 }: InventoryIssueActionsCellProps) {

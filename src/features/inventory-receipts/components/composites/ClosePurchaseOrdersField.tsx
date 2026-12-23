@@ -14,7 +14,6 @@ type ClosePurchaseOrdersFieldProps = {
   onReasonChange: (next: string) => void;
 };
 
-// Offers to close the orders that will still be short once this receipt is posted.
 export function ClosePurchaseOrdersField({
   inventoryReceipt,
   closingOrderIds,

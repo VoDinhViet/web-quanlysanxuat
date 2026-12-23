@@ -32,13 +32,10 @@ export const createPurchaseRequestItemsStepItems: CreatePurchaseRequestItemsStep
   ];
 
 type CreatePurchaseRequestItemsStepsTabsProps = {
-  // Step 2 only opens once at least one item is picked.
   canGoToDetails: boolean;
   pickedCount: number;
 };
 
-// Only the trigger strip — Tabs root + TabsContent panels live in
-// CreatePurchaseRequestItemsDialog.tsx.
 export function CreatePurchaseRequestItemsStepsTabs({
   canGoToDetails,
   pickedCount,

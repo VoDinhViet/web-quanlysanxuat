@@ -1,4 +1,3 @@
-/** Mirrors the backend's `SupplyStatusRes`. */
 export type OperationSupplyStatus = {
   shortages: {
     itemId: string;

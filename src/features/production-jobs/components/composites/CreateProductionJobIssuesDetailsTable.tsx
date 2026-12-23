@@ -29,8 +29,6 @@ type CreateProductionJobIssuesDetailsTableProps = {
   onRemove: (itemId: string) => void;
 };
 
-// Step 2 (enter quantities) — flat list of exactly the rows picked in step 1. A row can be
-// dropped here without going back to step 1.
 export function CreateProductionJobIssuesDetailsTable({
   items,
   disabled,

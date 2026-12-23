@@ -21,8 +21,6 @@ function resolveCancelOutsourcingReceiptErrorMessage(error: unknown): string {
   }
 }
 
-// DRAFT|POSTED → CANCELLED — đảo bút toán nếu đã POSTED, chặn nếu đã có IQC liên kết. Xem
-// OutsourcingReceiptDetailActions.tsx.
 export const cancelOutsourcingReceipt = createServerFn({ method: 'POST' })
   .validator(z.object({ outsourcingReceiptId: z.uuid() }))
   .handler(async ({ data }): Promise<void> => {

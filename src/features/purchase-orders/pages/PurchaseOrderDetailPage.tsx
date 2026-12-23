@@ -26,13 +26,9 @@ export function PurchaseOrderDetailPage() {
     purchaseOrderQueryOptions(purchaseOrderId),
   );
 
-  // Phần đầu (người phụ trách, điều khoản thanh toán, ngày giao dự kiến, ghi chú) và chi phí (VAT,
-  // chi phí khác) chỉ sửa được khi PO còn chờ xác nhận: BE bắt các trường này trước khi xác nhận đặt
-  // hàng. Vật tư (SL đặt, đơn giá) vẫn chỉ xem.
   const orderInfoEditable =
     useHasPermission('purchasing:update') &&
     purchaseOrder.status === PurchaseOrderStatus.PENDING_CONFIRMATION;
-  // Tạm ứng NCC sửa được cả khi PO đã đặt (tới khi khoản tạm ứng đã chi — BE chặn bằng E284).
   const advancePaymentEditable =
     useHasPermission('purchasing:update') &&
     purchaseOrder.status !== PurchaseOrderStatus.CANCELLED;
@@ -53,7 +49,6 @@ export function PurchaseOrderDetailPage() {
         <PurchaseOrderCancellationNotice purchaseOrder={purchaseOrder} />
         <PurchaseOrderClosureNotice purchaseOrder={purchaseOrder} />
 
-        {/* minmax(0,1fr) keeps the header grid from blowing the row out horizontally. */}
         <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
           <Surface>
             <PurchaseOrderDetailHeader

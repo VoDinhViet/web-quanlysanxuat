@@ -24,12 +24,6 @@ type ProductionJobBomTabProps = {
   ncrAction: NcrProductionAction | null;
 };
 
-// Tab "BOM" — vật tư cần cho Job này, đọc trực tiếp GET /production-jobs/:jobId/bom
-// (phân trang, cùng route tên "bom" nhưng trả bảng nhu cầu vật tư đã gộp kèm tiến độ xuất kho:
-// số lượng đã lãnh `issuedQuantity` và còn lại `remainingQuantity` — xem doc comment ProductionJobIssue),
-// cùng pattern client-driven useQuery với ProductIssuesTab.tsx. Các cột đọc snapshot text lồng trong
-// `item`/`unit` (item.code/item.name/unit.name). Job `PENDING` đọc snapshot chụp lúc tạo Job (hoặc lúc
-// "Tải lại từ sản phẩm"), chưa lãnh gì cho tới khi "Xác nhận kế hoạch".
 export function ProductionJobBomTab({
   productionJobId,
   status,
@@ -101,9 +95,6 @@ type ProductionJobBomFilterProps = {
   onSearchChange: (q: string | undefined) => void;
 };
 
-// "Thêm vật tư" ở đây, "Sửa"/"Xoá" theo từng dòng trong ProductionJobBomTable — chỉ mở khi Job
-// `PENDING` (sửa riêng Job này, không đổi sản phẩm gốc); từ lúc "Xác nhận kế hoạch" khoá lại.
-// "Lãnh vật tư cho Job" ngược lại: khoá khi `PENDING` — chưa được lãnh.
 function ProductionJobBomFilter({
   productionJobId,
   status,
@@ -113,8 +104,6 @@ function ProductionJobBomFilter({
 }: ProductionJobBomFilterProps) {
   const [value, setValue] = useState(q ?? '');
 
-  // Filters as the user types, 300ms after the last keystroke — same delay as
-  // the other list filters in this app.
   const searchId = useId();
   const handleSearch = useDebounceCallback((term: string) => {
     const trimmed = term.trim();
@@ -141,7 +130,6 @@ function ProductionJobBomFilter({
       </label>
 
       <div className="flex items-center gap-2">
-        {/* Sửa chữa (REWORK) không cấp vật tư mới: không có phiếu lãnh để lập. */}
         {ncrAction === NcrProductionAction.REWORK ? null : status ===
           ProductionJobStatus.PENDING ? (
           <DisabledAction

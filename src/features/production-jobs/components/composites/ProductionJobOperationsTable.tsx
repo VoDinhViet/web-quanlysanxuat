@@ -62,9 +62,6 @@ type OperationProgressStatusStyle = {
   dot: string;
 };
 
-// Exported alongside the label/description maps below so ProductionJobOperationsLegend.tsx can
-// reuse the exact same colors/threshold wording instead of re-deriving them — the legend must
-// never drift from what the badge actually renders.
 export const operationProgressStatusStyles: Record<
   OperationProgressStatus,
   OperationProgressStatusStyle
@@ -86,8 +83,6 @@ export const operationProgressStatusStyles: Record<
   },
 };
 
-// The numeric threshold each status above actually maps to — spelled out for the legend, not
-// shown on the badge itself (the badge only has room for `label`).
 export const operationProgressStatusDescriptions: Record<
   OperationProgressStatus,
   string
@@ -97,8 +92,6 @@ export const operationProgressStatusDescriptions: Record<
   COMPLETED: 'SL hoàn thành đạt đủ SL kế hoạch',
 };
 
-// `completedDate` được server set đúng lúc `completedQuantity` đạt `plannedQuantity` (chốt E088)
-// nên dùng thẳng nó cho trạng thái "Hoàn thành" thay vì so sánh lại 2 số.
 function resolveOperationProgressStatus(
   operation: ProductionJobOperation,
 ): OperationProgressStatus {
@@ -107,8 +100,6 @@ function resolveOperationProgressStatus(
   return 'NOT_STARTED';
 }
 
-// A hand-closed operation keeps the "Hoàn thành" label but turns amber with a lock, so one badge
-// tells both "done" and "done by hand"; the banner row below explains why.
 function OperationStatusBadge({
   operation,
 }: {
@@ -167,8 +158,6 @@ export function OperationTypeBadge({ type }: { type: OperationType }) {
   );
 }
 
-// SL hoàn thành/không đạt chỉ đọc — nhập qua nút "Nhập báo cáo" ở cột THAO TÁC (cộng dồn, kèm
-// ngày/ghi chú/ảnh và một dòng nhật ký), không còn form sửa tại chỗ ghi đè 2 số như trước.
 function OperationCompletedQuantityCell({
   operation,
 }: {
@@ -189,10 +178,6 @@ function OperationCompletedQuantityCell({
   );
 }
 
-// SL đã gửi/còn được phép gửi gia công ngoài — không có trên chính DTO này (Production không
-// ghi/biết gì về OS-OUT), Tab ghép sẵn từ route popup OS-OUT rồi truyền xuống dạng Map theo
-// `productionJobOperationId`. Trống nếu chưa từng gửi (chưa có dòng OS-OUT nào) — coi như còn
-// nguyên định mức.
 function OperationSentQuantityCell({
   operation,
   outsourceableByOperationId,
@@ -213,14 +198,6 @@ function OperationSentQuantityCell({
   );
 }
 
-// Điều hướng thật sang wizard tạo OS-OUT có sẵn (/manage/outsourcing-orders/create), lọc sẵn
-// đúng Job (và Công đoạn nếu còn liên kết catalog — operationId có thể null nếu snapshot mất
-// liên kết) ở bước chọn — Production không tự tạo phiếu OS-OUT (docs/domains/production.md).
-// Chỉ hiện với công đoạn Gia công ngoài; ẩn hẳn nếu người dùng không có quyền outsourcing:create.
-// Khoá nút (kèm tooltip) khi đã gửi đủ định mức (`remainingQuantity <= 0`, đọc từ cùng Map dùng
-// cho cột SL ĐÃ GỬI) — chưa từng gửi (không có trong Map) coi như còn nguyên định mức, vẫn bấm
-// được. `productionJobId` đọc thẳng qua useParams (route param sẵn có của trang) thay vì nhận qua
-// prop — cùng idiom PurchaseRequestItemCells.tsx đọc purchaseRequestId.
 function OperationSendActionCell({
   operation,
   outsourceableByOperationId,
@@ -238,8 +215,6 @@ function OperationSendActionCell({
   const isFullySent =
     outsourceable !== undefined && outsourceable.remainingQuantity <= 0;
 
-  // Đồng bộ màu amber với badge LOẠI "Gia công ngoài" ở trên — nhận ra ngay nút này thuộc về
-  // đúng loại công đoạn nào, thay vì màu mặc định như mọi nút khác.
   const amberClassName = cn(
     !isFullySent &&
       'border-amber-200 bg-amber-50 text-amber-700 hover:border-amber-300 hover:bg-amber-100 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-400 dark:hover:bg-amber-500/20',
@@ -281,9 +256,6 @@ function OperationSendActionCell({
   );
 }
 
-// One snapshot node's group header ahead of its operation lines: image, code · revision and name.
-// A nested product (`PRODUCT`) links to its product; the `FG` node is the Job product's own
-// assembly, always last.
 export function BomItemGroupHeader({
   bomItem,
   columnSpan = columnCount,
@@ -352,10 +324,6 @@ type OperationRowProps = {
   outsourceableByOperationId: Map<string, OutsourceableOperation>;
 };
 
-// One operation row — split out of ProductionJobOperationsTable's render (code-quality.md: split
-// over ~150 lines), mirror BomItemGroupHeader being its own component for the group header above
-// it. `groupIndex`/`operationIndex` are 0-based positions the caller's `.map()` already tracks —
-// formatted here (not pre-joined by the caller) so numbering stays colocated with its own cell.
 function OperationRow({
   bomItem,
   operation,
@@ -524,33 +492,12 @@ function OperationRow({
   );
 }
 
-// Công đoạn as-used của Job (GET /production-jobs/:jobId/operations) — backend đã nhóm sẵn theo
-// BOM item, mỗi phần tử mảng là một BOM item kèm operations[] của riêng nó (không cần tự dựng
-// nhóm ở FE nữa). Mỗi BOM item hiện một khối header (BomItemGroupHeader) rồi tới các dòng công đoạn
-// của riêng nó (OperationRow), theo thứ tự backend trả (đã sort sortOrder/createdAt). "SL KẾ
-// HOẠCH" đọc thẳng `plannedQuantity` — cùng một BOM item thì mọi công đoạn của nó có cùng số. 9
-// cột tách bạch: CÔNG ĐOẠN (STT + tên/mã/ghi chú), LOẠI (Trong xưởng/Gia công ngoài — 1 BOM item
-// có thể có cả 2), SL KẾ HOẠCH, SL HOÀN THÀNH (chỉ đọc — "Đạt"/"NG"), SL ĐÃ GỬI (chỉ dòng Gia
-// công ngoài — ghép từ `outsourceableByOperationId`, xem OperationSentQuantityCell), TRẠNG THÁI
-// (Chưa bắt đầu/Đang thực hiện/Hoàn thành — suy từ completedQuantity/completedDate, không phải
-// field riêng trên DTO), HẠN HOÀN THÀNH (kế hoạch — DatePicker inline, ghi đè ngay khi chọn qua
-// PATCH .../due-date, xem JobOperationDueDateCell.tsx; gate quyền qua PermissionGate ngay ở đây,
-// không đẩy vào component dùng chung), THỜI GIAN CẬP NHẬT (giờ server tự ghi lúc báo cáo tự chọn, không phải
-// ngày lưu), THAO TÁC ("Nhập báo cáo" ở mọi dòng — cộng dồn SL, kèm ngày/ghi chú/ảnh và một dòng nhật ký,
-// xem JobOperationReportDialog.tsx — cùng dialog với màn "Thực hiện sản xuất"; dòng Gia công
-// ngoài có thêm nút Gửi gia công ngoài, khoá khi đã gửi đủ định mức, xem
-// OperationSendActionCell). "Yêu cầu OQC" không còn ở đây nữa — đã gộp thành 1 nút duy nhất ở
-// header chi tiết Job (ProductionJobDetailHeader.tsx), disabled ngoài Job WAITING_QC (mọi công
-// đoạn đã hoàn thành). Khung viền `rounded-md border` quanh bảng + border-r/border-b có sẵn từ
-// Table primitive, khớp khuôn các bảng khác trong repo (`ProductionOrderItemsCard.tsx`,
-// `InventoryIssuesTable.tsx`).
 export function ProductionJobOperationsTable({
   groups,
   jobStatus,
   canRequestSupplies,
   outsourceableByOperationId,
 }: ProductionJobOperationsTableProps) {
-  // Bước Lắp ráp (node itemType = 'FG') chỉ mở khi mọi chi tiết khác (non-FG) đã hoàn thành (E210).
   const hasPendingNonFgOperations = useMemo(
     () =>
       groups.some(

@@ -18,13 +18,6 @@ type ProductionOrderDetailActionsProps = {
   onSave: () => void;
 };
 
-// "Lưu thay đổi" (production:update) và "Duyệt LSX" (production:approve) chỉ còn ý nghĩa khi LSX
-// đang PENDING — một khi đã APPROVED, backend từ chối cả PATCH lẫn approve (not_editable /
-// invalid_approval_state), nên 2 nút này ẩn hẳn thay vì hiện disabled. "Duyệt LSX" tự khoá (kèm
-// tooltip) khi còn thay đổi chưa lưu — approve và lưu là hai quyền khác nhau
-// (production:approve vs production:update), nên không thể tự động lưu rồi duyệt trong 1 lượt
-// bấm như trước đây. Không có nút "Hủy LSX" — backend không có endpoint hủy và cũng không có kế
-// hoạch gần nào cho tính năng này.
 export function ProductionOrderDetailActions({
   production,
   hasUnsavedChanges,

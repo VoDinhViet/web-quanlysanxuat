@@ -11,8 +11,6 @@ type PurchaseOrderCloseOutcomesProps = {
   shortCount: number;
 };
 
-// What happens after "Đóng sớm PO", as a short ordered flow: PO done → payment of the received goods →
-// leftover re-purchase.
 export function PurchaseOrderCloseOutcomes({
   closedAmount,
   currency,

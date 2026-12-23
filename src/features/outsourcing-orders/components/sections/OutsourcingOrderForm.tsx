@@ -31,13 +31,8 @@ import { useAutoFocusFirstField } from '@/hooks/use-autofocus-first-field';
 import { restoreFormDraft, useFormDraft } from '@/hooks/use-form-draft';
 
 type OutsourcingOrderFormProps = {
-  // Deep-link tuỳ chọn từ nút "Gửi gia công ngoài" trên bảng công đoạn của 1 Job
-  // (ProductionJobOperationsTable.tsx) — chỉ seed giá trị khởi tạo cho 2 filter của picker, không
-  // đổi hành vi chọn dòng nào khác.
   initialProductionJobId?: string;
   initialOperationId?: string;
-  // Có giá trị = sửa phiếu nháp/bị từ chối: form nạp sẵn dữ liệu phiếu, mở thẳng tab số lượng và
-  // không dùng bản nháp localStorage của luồng tạo mới.
   editing?: {
     outsourcingOrderId: string;
     defaultValues: CreateOutsourcingOrderSchema;
@@ -45,9 +40,6 @@ type OutsourcingOrderFormProps = {
   };
 };
 
-// Vỏ wizard "Tạo/Sửa phiếu OS-OUT" — rập khuôn CreateInventoryReceiptPurchaseForm.tsx/
-// PurchaseRequestCreateForm.tsx, 3 tab, chỉ 1 hành động submit: POST /outsourcing-orders luôn tạo
-// phiếu ở trạng thái DRAFT, PATCH chỉ sửa được phiếu DRAFT/REJECTED. Gửi duyệt làm ở trang chi tiết.
 export function OutsourcingOrderForm({
   initialProductionJobId,
   initialOperationId,
@@ -64,7 +56,6 @@ export function OutsourcingOrderForm({
     );
   const draftRestoredRef = useRef(false);
 
-  // Thoát và lưu xong đều về chi tiết phiếu khi đang sửa, về danh sách khi đang tạo.
   const leaveForm = () =>
     editing
       ? navigate({
@@ -132,9 +123,6 @@ export function OutsourcingOrderForm({
     }
   }
 
-  // RAC's onSelectionChange returns a `Key` (string | number); `find` narrows it back
-  // without a cast, and an unrecognised value simply doesn't switch tabs. Delegates to the
-  // typed `handleTabChange` above so the draft-on-tab-change behavior stays in one place.
   function handleTabValueChange(key: Key) {
     const nextTab = wizardTabs.find((item) => item.value === String(key));
 

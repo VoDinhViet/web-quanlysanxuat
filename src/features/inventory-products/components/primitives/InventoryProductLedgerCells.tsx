@@ -9,9 +9,6 @@ import {
 } from '@/lib/types/product-ledger.type';
 import { cn } from '@/lib/utils';
 
-// Thẻ kho này là của thành phẩm nên phiếu nhập luôn là phiếu nhập thành phẩm. Một dòng thẻ kho
-// luôn trỏ đúng 1 trong 2: phiếu nhập (có detail route) hoặc phiếu xuất
-// (inventory-issues chưa có detail route, cùng idiom "không link" của PurchaseLedgerSourceCell).
 export function InventoryProductLedgerReferenceCell({
   entry,
 }: {
@@ -45,8 +42,6 @@ export function InventoryProductLedgerReferenceCell({
   return <span className="text-xs text-muted-foreground">—</span>;
 }
 
-// Backend không trả sẵn câu diễn giải — ghép từ loại giao dịch (suy ở FE) + Job/Đơn/DO liên quan
-// + ghi chú của chứng từ, xem product-ledger.type.ts.
 export function InventoryProductLedgerDescriptionCell({
   entry,
 }: {
@@ -79,9 +74,6 @@ type InventoryProductLedgerQuantityCellProps = {
   tone: 'in' | 'out';
 };
 
-// `quantity` on the row is a single signed number — split into the Nhập/Xuất columns at the
-// call site (InventoryProductLedgerColumns.tsx), each cell only renders when its own sign
-// matches, "—" otherwise.
 export function InventoryProductLedgerQuantityCell({
   value,
   tone,

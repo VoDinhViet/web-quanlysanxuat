@@ -11,9 +11,6 @@ export type RadioCardOption<TValue extends string> = {
   label: string;
   description: string;
   icon: ComponentType<IconProps>;
-  // Tailwind classes for the checked-state card border, icon-chip tint, and corner check badge
-  // — each call site supplies its own tone (PASS=success, FAIL=destructive, CONCESSION=amber,
-  // SORT=violet, RETURN=neutral), so this component itself stays domain-agnostic.
   activeClassName: string;
   chipClassName: string;
   badgeClassName: string;
@@ -26,19 +23,6 @@ type RadioCardFieldProps<TValue extends string> = {
   columns?: 2 | 3;
 };
 
-// Large radio cards (icon chip + label + description + a checked badge) — originally built for
-// IQC's §3 KẾT QUẢ (2 cards, PASS/FAIL) and §5 QUYẾT ĐỊNH XỬ LÝ (3 cards, CONCESSION/SORT/
-// RETURN), now shared with OQC's own PASS/FAIL result cards (3rd use — promoted out of
-// src/features/iqc/ per the repo's cross-feature layer boundary). Each card is now the
-// `Radio.Root` primitive thô (Base UI), không qua `RadioGroupItem` chấm tròn của shadcn —
-// không còn nút radio tròn riêng, trạng thái chọn chỉ thể hiện qua viền/nền thẻ
-// (activeClassName) + badge check nổi ở góc trên-phải. Checked state vẫn tính ở JS từ
-// `field.state.value` (not CSS has-*/group-has-* chaining) — simpler to reason about, and the
-// same comparison drives both the card tint and the icon-chip tint. Takes `field: AnyFieldApi`
-// rather than going through useFieldContext/form.AppField's typed registry — call sites bind
-// different enums per feature (IqcResult/IqcDisposition/OqcResult/OqcDisposition), and each
-// feature's form type differs, so a single shared component can't be typed more tightly than
-// this.
 export function RadioCardField<TValue extends string>({
   field,
   options,

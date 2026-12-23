@@ -17,12 +17,6 @@ type OutsourcingReceiptDetailHeaderProps = {
   items: OutsourcingReceiptItem[];
 };
 
-// Identity row + at-a-glance meta grid + header-level actions — same shell as
-// SupplierReturnDetailHeader.tsx. "Số dòng"/"Tổng SL nhận" thay cho "Vật tư nhận"/"SL nhận" cũ (1
-// phiếu giờ có thể nhiều dòng — chi tiết từng dòng xem OutsourcingReceiptItemsCard.tsx). Header
-// (GET /:id) không còn trả `items`/`totalQuantity`/`progress` — "Số dòng"/"Tổng SL nhận" tự tính
-// từ `items` (GET /:id/items, fetch riêng ở Page), badge chuyển sang raw doc status, cùng khuôn
-// OutsourcingOrderDetailHeader.tsx bên OS-OUT.
 export function OutsourcingReceiptDetailHeader({
   receipt,
   items,

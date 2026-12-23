@@ -44,8 +44,6 @@ const col = createColumnHelper<
   InventoryReceiptItemDetail
 >();
 
-// Billed by the quoted-unit quantity when the line has one, otherwise by what was kept after IQC.
-// Null when the line has no price. Lines that do not come from a PO are in VND.
 function calculateLineAmount(item: InventoryReceiptItemDetail) {
   if (item.unitPrice === null) return null;
 
@@ -65,7 +63,6 @@ function calculateLineAmount(item: InventoryReceiptItemDetail) {
   );
 }
 
-// itemNoun: "vật tư" (stockKind MATERIAL) hay "thành phẩm" (FINISHED_GOODS).
 function buildInventoryReceiptDetailItemColumns({
   itemNoun,
   hasQuotation,
@@ -75,7 +72,6 @@ function buildInventoryReceiptDetailItemColumns({
   itemNoun: string;
   hasQuotation: boolean;
   isFinishedGoods: boolean;
-  // Set on a posted purchase receipt: its lines can be corrected.
   correctableReceiptId: string | null;
 }) {
   return col.columns([
@@ -352,7 +348,6 @@ function buildInventoryReceiptDetailItemColumns({
                 ? `${decimalFormatter.format(amount)} ${symbol}`
                 : '—'}
             </p>
-            {/* VAT comes from the PO line and is read-only on the receipt. */}
             {purchaseOrderItem && (
               <p className="text-xs font-normal text-muted-foreground">
                 VAT {decimalFormatter.format(purchaseOrderItem.vatPercent)}%
@@ -431,7 +426,6 @@ export function InventoryReceiptDetailItemsSection({
         Math.max(item.quantity - (item.returnedQuantity ?? 0), 0)),
     0,
   );
-  // One receipt can collect a VND PO and a USD PO of the same supplier, so never add the two.
   const amountByCurrency = new Map<Currency, number>();
   for (const item of inventoryReceipt.items) {
     const currency = item.currency ?? Currency.VND;

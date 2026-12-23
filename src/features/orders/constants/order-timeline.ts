@@ -2,9 +2,6 @@ import type { OrderDetail } from '@/lib/types/order.type';
 import { OrderStatus } from '@/lib/types/order.type';
 import type { TimelineStep } from '@/lib/types/timeline.type';
 
-// Every timestamp/actor here comes straight off `order` — no invented data. A step with
-// no backing field on OrderDetail (submit, start-production) shows no timestamp at all
-// rather than a guessed one. See OrderStatus's doc comment for the lifecycle this mirrors.
 export function buildOrderTimeline(order: OrderDetail): TimelineStep[] {
   const creatorName = order.creatorBy?.fullName ?? 'Hệ thống';
 
@@ -29,9 +26,6 @@ export function buildOrderTimeline(order: OrderDetail): TimelineStep[] {
     ];
   }
 
-  // A reject sends the order to REJECTED; editing it without changing `status` reverts it to
-  // DRAFT (keeping `rejectedAt` as history) — either status with `rejectedAt` set means
-  // "was rejected", current or past.
   const isRejected =
     (order.status === OrderStatus.REJECTED ||
       order.status === OrderStatus.DRAFT) &&

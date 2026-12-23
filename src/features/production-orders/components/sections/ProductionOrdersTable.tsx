@@ -24,13 +24,9 @@ type ProductionOrdersTableProps = {
   rows: ProductionOrder[];
   pagination: PaginationMeta;
   isPending: boolean;
-  // Empty-state copy depends on the active status filter — passed through rather than read via
-  // useSearch, so this component doesn't get tied to one specific route.
   status: ProductionOrderStatus | undefined;
 };
 
-// Bảng danh sách LSX — tự dựng useReactTable/flexRender thay vì qua một khung DataTable dùng
-// chung, để mỗi trang danh sách tự do tiến hoá riêng.
 export function ProductionOrdersTable({
   rows,
   pagination,

@@ -44,10 +44,6 @@ const textFilterFields: {
   },
 ];
 
-// Khung lọc của bước ① "Chọn PO/Job cần giao": Khách hàng, PO (số PO khách hoặc mã SO), Job, Mã/Tên
-// thành phẩm; "Bộ lọc khác" gom công tắc chỉ hiện dòng còn có thể giao. Ô chữ giữ giá trị gõ ở
-// state cục bộ và đẩy lên cha sau 300ms (cùng idiom `OutboundOrdersTableFilter.tsx`); bộ lọc chỉ
-// thu hẹp danh sách, không đổi ràng buộc 1 khách hàng/phiếu của bước chọn.
 export function CreateOutboundOrderPickerFilter({
   filters,
   onChange,

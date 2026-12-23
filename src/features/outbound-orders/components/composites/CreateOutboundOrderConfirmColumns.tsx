@@ -10,11 +10,6 @@ const confirmColumnHelper = createColumnHelper<
   CreateOutboundOrderItemValue
 >();
 
-// Bảng chi tiết chỉ đọc của bước ③ — mirror cột của CreateOutboundOrderItemsColumns.tsx (item
-// value chỉ giữ 5 field gửi BE, Order/Job/Item/Unit/SL đặt tra lại qua
-// `lookupUnfulfilledOrderItem`, xem useUnfulfilledOrderItemLookup), nên giờ là 1 hàm build thay vì
-// hằng module scope như trước — khác idiom CreateOutsourcingReceiptConfirmColumns.tsx (không cần
-// tra cứu gì thêm nên vẫn là hằng).
 export function buildCreateOutboundOrderConfirmColumns(
   lookupUnfulfilledOrderItem: (
     orderItemId: string,

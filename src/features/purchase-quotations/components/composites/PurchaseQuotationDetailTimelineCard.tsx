@@ -8,8 +8,6 @@ type PurchaseQuotationDetailTimelineCardProps = {
   purchaseQuotation: PurchaseQuotationDetail;
 };
 
-// Every node/timestamp comes straight off `purchaseQuotation` via buildQuotationTimeline, no invented
-// data.
 export function PurchaseQuotationDetailTimelineCard({
   purchaseQuotation,
 }: PurchaseQuotationDetailTimelineCardProps) {

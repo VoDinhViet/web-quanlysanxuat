@@ -32,9 +32,6 @@ type HeldRequisitionsFilterProps = {
   onRefresh: () => void;
 };
 
-// Tìm theo mã phiếu, mã Job, số PO hoặc lý do; lọc theo bộ phận và loại phiếu. Không có ô Trạng
-// thái: chỉ phiếu `APPROVED` mới giữ vật tư nên ô đó luôn ra đúng một giá trị. "Làm mới" xoá bộ
-// lọc và đọc lại dữ liệu.
 export function HeldRequisitionsFilter({
   search,
   onSearchChange,

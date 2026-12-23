@@ -4,14 +4,6 @@ import { imageFieldSchema } from '@/lib/file-field.schema';
 import { ItemStatus } from '@/lib/types/item.type';
 import { emptyToUndefined } from '@/lib/zod-transforms';
 
-// Wire contract for POST /api/items (`type` fixed to "SUPPLY" by the server function, not a form
-// field) — also the client-side onSubmit validator for CreateSupplyForm (`code` is
-// user-entered and required; the backend 409s on a duplicate code + revision). Every optional field transforms "" straight to undefined here, so the parsed value
-// is already wire-ready — no separate mapping step. Deliberately shares no field definitions
-// with update-supply.schema.ts: the two flows evolve independently. No `supplyGroupId`/
-// `type` (INTERNAL/PARTNER) — both concepts were dropped when products+supplies merged into
-// `items` (be-quanlysanxuat/docs/decisions/items-merge.md), taking the "PARTNER requires a
-// partner" rule with them. No `attachments` — `supply_attachments` was dropped too.
 export const createSupplySchema = z.object({
   code: z
     .string()
@@ -34,13 +26,11 @@ export const createSupplySchema = z.object({
     .max(1000, 'Ghi chú tối đa 1000 ký tự')
     .transform(emptyToUndefined),
 
-  // Extended information (all optional)
   supplierId: z.string().trim().transform(emptyToUndefined),
   minStock: z
     .number('Định mức tồn tối thiểu phải là số không âm')
     .min(0, 'Định mức tồn tối thiểu phải là số không âm')
     .optional(),
-  // Left empty, the backend applies its default (10%).
   vatPercent: z
     .number('Thuế suất VAT phải từ 0 đến 100')
     .min(0, 'Thuế suất VAT phải từ 0 đến 100')

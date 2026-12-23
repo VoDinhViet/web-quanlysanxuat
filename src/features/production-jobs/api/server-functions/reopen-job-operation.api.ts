@@ -25,7 +25,6 @@ function resolveReopenJobOperationErrorMessage(error: unknown): string {
   }
 }
 
-// POST /production-execution/operations/:jobOperationId/reopen → 204.
 export const reopenJobOperation = createServerFn({ method: 'POST' })
   .validator(reopenJobOperationSchema)
   .handler(async ({ data }): Promise<void> => {

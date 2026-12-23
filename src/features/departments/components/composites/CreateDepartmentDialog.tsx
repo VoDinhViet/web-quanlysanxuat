@@ -17,7 +17,6 @@ export function CreateDepartmentDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-lg">
-        {/* The dialog unmounts content while closed, so the form re-mounts fresh on every open. */}
         <CreateDepartmentForm
           onSuccess={() => setOpen(false)}
           onCancel={() => setOpen(false)}

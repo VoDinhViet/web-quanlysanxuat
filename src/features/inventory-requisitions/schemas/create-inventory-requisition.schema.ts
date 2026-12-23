@@ -6,11 +6,6 @@ import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type
 import { roundDecimal } from '@/lib/utils';
 import { emptyToNull, emptyToUndefined } from '@/lib/zod-transforms';
 
-// Snapshot dòng picker giữ trong form. Không chỉ để hiển thị: 2 `.refine` bên dưới đọc chính nó
-// để chặn E231/E232 ngay trên client thay vì round-trip lên server. Gom một key thay vì rải phẳng
-// (khác inventoryReceiptPurchaseItemSchema's itemLabel/itemUnit/requestedQuantity) để chỗ
-// strip ở validator (create-inventory-requisition.api.ts) là một dòng, và nhìn schema là biết
-// ngay field nào lên wire.
 const requisitionLineSnapshotSchema = z.object({
   itemCode: z.string(),
   itemName: z.string(),
@@ -25,7 +20,6 @@ const requisitionLineSnapshotSchema = z.object({
   availableQuantity: z.number(),
 });
 
-// = CreateInventoryRequisitionItemReqDto + `line` (snapshot UI-only, strip ở server function).
 export const inventoryRequisitionItemFormSchema = z
   .object({
     itemId: z.uuid(),
@@ -42,7 +36,7 @@ export const inventoryRequisitionItemFormSchema = z
     line: requisitionLineSnapshotSchema,
   })
   .refine((item) => item.quantity <= item.line.issuableQuantity, {
-    message: 'SL lãnh vượt SL có thể lãnh', // backend E231
+    message: 'SL lãnh vượt SL có thể lãnh',
     path: ['quantity'],
   })
   .refine(
@@ -57,19 +51,15 @@ export const inventoryRequisitionItemFormSchema = z
               (item.line.awaitingIssueQuantity ?? 0),
           ),
         ),
-    { message: 'SL lãnh vượt SL BOM còn lại', path: ['quantity'] }, // backend E232
+    { message: 'SL lãnh vượt SL BOM còn lại', path: ['quantity'] },
   );
 
 export type InventoryRequisitionItemFormValue = z.input<
   typeof inventoryRequisitionItemFormSchema
 >;
 
-// Wire contract for POST /api/inventory-requisitions — also the client-side onSubmit validator
-// for CreateInventoryRequisitionForm. Field không bắt buộc dùng `emptyToUndefined` (POST —
-// thiếu key nghĩa là "không nhập"); riêng `note` là `nullable: true` ở DTO nên dùng `emptyToNull`.
 export const createInventoryRequisitionSchema = z
   .object({
-    // Giá trị của DateTimePicker là giờ tường Việt Nam (`yyyy-MM-dd'T'HH:mm`), lên wire là mốc UTC.
     requisitionDate: z
       .string()
       .trim()
@@ -85,7 +75,6 @@ export const createInventoryRequisitionSchema = z
     departmentId: z.string().trim().transform(emptyToUndefined),
     productionOrderId: z.string().trim().transform(emptyToUndefined),
     productionJobId: z.string().trim().transform(emptyToUndefined),
-    // One step of the job; empty means the whole job (backend E374 if not the job's own step).
     productionJobOperationId: z.string().trim().transform(emptyToUndefined),
     reason: z
       .string()
@@ -106,7 +95,7 @@ export const createInventoryRequisitionSchema = z
       value.type !== InventoryRequisitionType.PRODUCTION ||
       Boolean(value.productionJobId),
     {
-      message: 'Vui lòng chọn Job cần lãnh vật tư', // backend E233
+      message: 'Vui lòng chọn Job cần lãnh vật tư',
       path: ['productionJobId'],
     },
   );
@@ -136,11 +125,6 @@ export type RequisitionLineLike = {
   suggestedQuantity?: number | null;
 };
 
-/**
- * Tính SL lãnh mặc định cho dòng vật tư khi chọn vào phiếu:
- * - Nếu thuộc Job (có bomQuantity): không vượt quá SL BOM còn lại (BOM - đã lãnh - chờ xuất) và không vượt tồn kho có thể lãnh.
- * - Nếu lãnh thủ công / khác: bằng SL có thể lãnh trong kho (issuableQuantity).
- */
 export function resolveDefaultRequisitionQuantity(
   line: RequisitionLineLike,
 ): number | undefined {

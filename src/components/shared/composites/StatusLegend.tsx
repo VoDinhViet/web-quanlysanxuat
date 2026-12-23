@@ -16,11 +16,6 @@ type StatusLegendProps = {
   className?: string;
 };
 
-// A legend column: icon + title heading, then a wrapping list of status badge + description
-// rows. The badge itself stays a slot (domains keep their own status→badge lookup) — see
-// InventoryRequisitionsLegend.tsx for a call site. Only 1 domain has migrated onto this so
-// far; the repo's other *Legend.tsx files use a visually different (`dl`/`dt`/`dd`) shape that
-// hasn't been reconciled with this one yet.
 export function StatusLegend({
   icon: IconComponent,
   title,

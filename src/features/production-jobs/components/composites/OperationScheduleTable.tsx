@@ -161,10 +161,6 @@ function SortableScheduleRow({
   );
 }
 
-// Operations run in chain (each due date starts from the previous one), so the row order IS the
-// production order. Rows can be dragged and dropped to reorder; a row that sits before an operation
-// of a deeper BOM level (e.g. packaging before painting) is flagged, and "Sắp xếp theo gợi ý" restores
-// the level-based order.
 export function OperationScheduleTable({
   schedule,
   onLeadtimeChange,

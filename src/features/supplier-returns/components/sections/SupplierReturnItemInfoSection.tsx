@@ -17,13 +17,6 @@ type SupplierReturnItemInfoSectionProps = {
   supplierReturn: SupplierReturnDetail;
 };
 
-// Vật tư trả (image + fields) + Tham chiếu (IQC/nhập kho/PO) + Lý do trả folded into one card —
-// same "several related blocks under one header, separated by dividers" idiom as
-// IqcGeneralInfoCard.tsx, replacing what used to be 3 separate, mostly-thin cards
-// (SupplierReturnReferenceCard + this section + SupplierReturnReasonSection). `item` null khi
-// trả node COMPONENT nhận về từ OS-IN (không phải một item, docs/decisions/wip-removal.md) — dòng ảnh
-// dispatch sang `null` (không ảnh để fetch), field mã/tên/đvt fallback về
-// `itemCode`/`itemName`/không có đvt.
 export function SupplierReturnItemInfoSection({
   supplierReturn,
 }: SupplierReturnItemInfoSectionProps) {
@@ -114,8 +107,6 @@ type SupplierReturnItemImageProps = {
   name: string;
 };
 
-// Tách khỏi component cha để `useSuspenseQuery` chỉ chạy khi thật sự có item — node COMPONENT không
-// có `items` row nào để fetch, nên nhánh đó render thẳng `ItemImagePreview` ở call site.
 function SupplierReturnItemImage({
   itemId,
   name,

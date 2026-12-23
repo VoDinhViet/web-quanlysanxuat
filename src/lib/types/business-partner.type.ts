@@ -8,19 +8,14 @@ export const partnerStatusLabels: Record<PartnerStatus, string> = {
   [PartnerStatus.PAUSED]: 'Tạm ngưng',
 };
 
-/** Mirrors the backend's nested partner-group relation (GET /api/partner-groups). */
 export type PartnerGroupRef = {
   id: string;
   code: string;
   name: string;
 };
 
-/** Lightweight reference to a partner itself (GET /api/business-partners) — used by other
- *  domains' nested `partner` relation (e.g. Supply.partner, Product.partner). */
 export type BusinessPartnerRef = Pick<BusinessPartner, 'id' | 'code' | 'name'>;
 
-/** Mirrors the backend's PartnerPersonRes — a partner can have several
- *  people; at most one has `isPrimary: true`. */
 export type PartnerPerson = {
   id: string;
   name: string;
@@ -31,13 +26,11 @@ export type PartnerPerson = {
   isPrimary: boolean;
 };
 
-/** Mirrors the backend's nested creator relation. */
 export type BusinessPartnerCreatorRef = {
   id: string;
   username: string;
 };
 
-/** Mirrors the backend's BusinessPartnerRes (GET /api/business-partners, GET /api/business-partners/:id). */
 export type BusinessPartner = {
   id: string;
   code: string;

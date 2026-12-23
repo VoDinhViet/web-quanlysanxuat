@@ -16,9 +16,6 @@ type PurchaseOrderItemQuantityCellProps = {
   editable: boolean;
 };
 
-// Mirror PurchaseRequestItemQuantityCell.tsx — real PATCH .../items/:id, saved on blur (not per
-// keystroke, to avoid the focus-loss bug hit during the create-RFQ flow). `purchaseOrderId` is a
-// route param, read via `useParams` rather than threaded down through Section → columns factory.
 export function PurchaseOrderItemQuantityCell({
   purchaseOrderItemId,
   itemName,

@@ -11,15 +11,9 @@ import { fulfillmentTypeLabels } from '@/lib/types/outbound-order.type';
 
 type OutboundOrderDetailHeaderProps = {
   order: OutboundOrderDetail;
-  // Khi đang Sửa (BUG-090, edit-inline): ẩn meta grid tĩnh (form OutboundOrderEditForm.tsx thay
-  // thế bằng field editable) và ẩn hàng nút thao tác (Gửi duyệt/Duyệt/Hủy... không hợp lý khi
-  // đang sửa dở) — chỉ back/mã phiếu/badge còn hiển thị.
   isEditing: boolean;
 };
 
-// Meta grid giữ field BE thật sự trả — partner/fulfillmentDate/fulfillmentType (gốc) +
-// deliveryAddress/receiverName/receiverPhone/vehicle (BUG-090, mở rộng theo UI Spec, đều
-// nullable). Không có kho xuất — BE bỏ warehouseId khỏi outbound_orders.
 export function OutboundOrderDetailHeader({
   order,
   isEditing,
@@ -27,7 +21,6 @@ export function OutboundOrderDetailHeader({
   return (
     <div className="flex flex-wrap items-start justify-between gap-4 px-4 py-4 sm:px-5">
       <div className="flex min-w-0 flex-col gap-4">
-        {/* Back + Code + Badge */}
         <div className="flex flex-wrap items-center gap-3">
           <LinkButton
             to="/manage/outbound-orders"

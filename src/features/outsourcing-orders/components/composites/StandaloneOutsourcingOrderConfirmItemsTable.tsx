@@ -21,7 +21,6 @@ type StandaloneOutsourcingOrderConfirmItemsTableProps = {
   totals: OutsourcingOrderItemTotals;
 };
 
-// Bảng chỉ đọc ở bước ③: dòng do người dùng tự gõ, không có id nên key theo vị trí dòng.
 export function StandaloneOutsourcingOrderConfirmItemsTable({
   items,
   unitNameById,

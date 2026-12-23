@@ -23,7 +23,6 @@ type PurchaseOrderAdvancePaymentFieldsProps = {
   editable: boolean;
 };
 
-// Two cells of the parent's two-column grid: the note on the left, the amounts on the right.
 export function PurchaseOrderAdvancePaymentFields({
   purchaseOrder,
   editable,

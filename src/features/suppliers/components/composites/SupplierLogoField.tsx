@@ -43,11 +43,6 @@ export function SupplierLogoField({
   disabled,
 }: SupplierLogoFieldProps) {
   const [clientError, setClientError] = useState<string | null>(null);
-  // File đã upload nhưng bị dọn (orphan sweep sau 24h nếu không gắn vào NCC nào, hoặc bị xoá) sẽ
-  // 404 khi hiển thị lại — bắt qua `onError` để rơi về icon thay vì ảnh vỡ trần trụi, cùng idiom
-  // QcEvidenceThumbnail.tsx. Reset ngay trong lúc render khi đổi ảnh (upload mới/xoá) — "adjusting
-  // state when a prop changes" theo khuyến nghị của React, không dùng effect vì compiler chặn
-  // setState đồng bộ trong effect.
   const [isPreviewBroken, setIsPreviewBroken] = useState(false);
   const [prevValueId, setPrevValueId] = useState(value?.id);
   if (value?.id !== prevValueId) {
@@ -67,7 +62,6 @@ export function SupplierLogoField({
       disabled,
       onDropAccepted: (files) => {
         setClientError(null);
-        // One image per field: a new pick replaces the one still uploading.
         uploads.forEach(cancel);
         upload(files);
       },
@@ -131,9 +125,6 @@ export function SupplierLogoField({
           </div>
         </div>
 
-        {/* Outside the dropzone root, or clicking it would reopen the picker.
-            Without it there is no way to clear an image, which makes the
-            update endpoint's `imageFileId: null` branch unreachable. */}
         {value && !disabled && !uploading ? (
           <button
             type="button"

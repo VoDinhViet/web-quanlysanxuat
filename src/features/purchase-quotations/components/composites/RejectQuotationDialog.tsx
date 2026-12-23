@@ -25,8 +25,6 @@ type RejectQuotationDialogProps = {
   trigger: ReactElement;
 };
 
-// PENDING_APPROVAL → REJECTED (sửa hoặc gửi duyệt lại được), reason required — mirrors
-// RejectPurchaseRequestDialog.tsx. A Dialog (not AlertDialog) because it needs an input field.
 export function RejectQuotationDialog({
   purchaseQuotation,
   trigger,
@@ -37,8 +35,6 @@ export function RejectQuotationDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-md">
-        {/* The dialog unmounts content while closed, so the form (and its mutation state)
-            re-mounts fresh each time the dialog opens. */}
         <RejectQuotationForm
           purchaseQuotation={purchaseQuotation}
           onClose={() => setOpen(false)}

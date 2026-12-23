@@ -6,7 +6,6 @@ import { http, logHttpError } from '@/lib/http';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
-// `property` of each `details` entry of `item.error.in_use`; its `message` lists the document codes.
 const blockingDocumentLabels: Partial<Record<string, string>> = {
   orders: 'đơn hàng',
   productionOrders: 'LSX',

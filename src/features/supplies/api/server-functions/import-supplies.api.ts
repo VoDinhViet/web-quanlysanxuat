@@ -13,7 +13,6 @@ import { http, logHttpError } from '@/lib/http';
 import { supplyImportFields } from '@/lib/types/supply.type';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
-// Hiển thị tối đa số lỗi này; phần còn lại gộp thành một dòng "và N lỗi khác".
 const MAX_LISTED_ERRORS = 15;
 
 function resolveImportSuppliesErrorMessage(error: unknown): string {
@@ -27,7 +26,6 @@ function resolveImportSuppliesErrorMessage(error: unknown): string {
     case 'item.error.import_file_invalid':
       return `File không hợp lệ: cần dùng file Excel (.xlsx) theo đúng file mẫu, có dữ liệu và tối đa ${IMPORT_MAX_ROWS} dòng.`;
     case 'item.error.import_rows_invalid': {
-      // `details` là danh sách lỗi theo dòng, backend đã sắp theo số dòng.
       const details = body.details ?? [];
       const listed = details
         .slice(0, MAX_LISTED_ERRORS)
@@ -51,8 +49,6 @@ function resolveImportSuppliesErrorMessage(error: unknown): string {
   }
 }
 
-// Rebuilds an .xlsx from the edited rows (kept at their original row numbers, so the backend's
-// "Dòng N" errors still point at the line the user saw) and posts it to the existing file import.
 async function buildImportFile(
   rows: ImportSuppliesInput['rows'],
 ): Promise<File> {
@@ -73,7 +69,6 @@ async function buildImportFile(
   });
 }
 
-// POST /api/items/import — backend returns 204, the caller invalidates ["supplies"].
 export const importSupplies = createServerFn({ method: 'POST' })
   .validator(importSuppliesSchema)
   .handler(async ({ data }): Promise<void> => {

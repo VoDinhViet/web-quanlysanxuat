@@ -17,7 +17,6 @@ import { updateOrderBuyerPoSchema } from '@/features/orders/schemas/update-order
 import type { OrderDetail } from '@/lib/types/order.type';
 import { canUpdateOrderBuyerPo } from '@/lib/types/order.type';
 
-// Every screen below prints the PO it reads through the order, and each keeps its own cache.
 const BUYER_PO_QUERY_ROOTS = [
   'orders',
   'production-orders',
@@ -37,9 +36,6 @@ type OrderBuyerPoInlineEditProps = {
   order: Pick<OrderDetail, 'id' | 'status' | 'buyerPoNo'>;
 };
 
-// The PO row of the order info card: the value with a button that turns it into an input in
-// place. Only the PO is written (PATCH /orders/:orderId/buyer-po), so it also works on an approved
-// order where the full edit form is closed.
 export function OrderBuyerPoInlineEdit({ order }: OrderBuyerPoInlineEditProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [draft, setDraft] = useState('');
@@ -51,8 +47,6 @@ export function OrderBuyerPoInlineEdit({ order }: OrderBuyerPoInlineEditProps) {
   const mutation = useMutation({
     mutationFn: (buyerPoNo: string) =>
       updateOrderBuyerPoFn({ data: { orderId: order.id, buyerPoNo } }),
-    // Refetch before closing so the card never shows the old PO next to a success toast; the
-    // mutation stays pending meanwhile, which keeps the input disabled and the spinner on.
     onSuccess: async () => {
       await Promise.all(
         BUYER_PO_QUERY_ROOTS.map((queryRoot) =>

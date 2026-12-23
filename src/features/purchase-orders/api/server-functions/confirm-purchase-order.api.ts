@@ -23,10 +23,6 @@ function resolveConfirmPurchaseOrderErrorMessage(error: unknown): string {
   }
 }
 
-// DRAFT → ORDERED — see PurchaseOrderConfirmDialog.tsx, which pre-checks the same 2 conditions
-// (expectedDate set, every item has unitPrice) client-side for a smoother flow; the backend still
-// re-validates (also gates on paymentTerm, no longer user-facing — PurchaseOrderPaymentTermField
-// self-persists a default).
 export const confirmPurchaseOrder = createServerFn({ method: 'POST' })
   .validator(z.object({ purchaseOrderId: z.uuid() }))
   .handler(async ({ data }): Promise<void> => {

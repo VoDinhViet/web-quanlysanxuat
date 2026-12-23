@@ -21,8 +21,6 @@ type ProductDetailHeaderProps = {
   onSave: () => void;
 };
 
-// Identity, the facts the form doesn't edit, and the tab strip read as one unit,
-// so they share a single card instead of floating as three separate blocks.
 export function ProductDetailHeader({
   product,
   activeTab,
@@ -90,9 +88,6 @@ export function ProductDetailHeader({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {/* Only the info tab buffers edits in a form. The structure and BOM tabs
-              write on each action, so a shared "Lưu" there would either do nothing
-              or silently submit a different tab's data. */}
           {activeTab === 'info' ? (
             <PermissionGate permission="items:update">
               <Button type="button" disabled={isSaving} onClick={onSave}>
@@ -138,7 +133,6 @@ export function ProductDetailHeader({
   );
 }
 
-// A dot separator between the inline meta facts.
 function Dot() {
   return <span className="text-border">•</span>;
 }
@@ -149,10 +143,6 @@ type ProductHeaderThumbnailProps = {
 };
 
 function ProductHeaderThumbnail({ image, name }: ProductHeaderThumbnailProps) {
-  // File đã upload nhưng bị dọn (orphan sweep/xoá) sẽ 404 khi hiển thị lại — bắt qua `onError` để
-  // rơi về đúng fallback "chưa có ảnh" thay vì ảnh vỡ trần trụi. Reset ngay trong lúc render khi
-  // đổi sản phẩm — "adjusting state when a prop changes" theo khuyến nghị của React, không dùng
-  // effect vì compiler chặn setState đồng bộ trong effect.
   const [isBroken, setIsBroken] = useState(false);
   const [prevImageId, setPrevImageId] = useState(image?.id);
   if (image?.id !== prevImageId) {

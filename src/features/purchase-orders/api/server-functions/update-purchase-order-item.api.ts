@@ -17,10 +17,6 @@ function resolveUpdatePurchaseOrderItemErrorMessage(error: unknown): string {
   }
 }
 
-// Shared by the SL đặt cell (sends only `quantity`), the Đơn giá PO cell (sends only
-// `unitPrice`), the VAT cell (sends only `vatPercent`), and the Lý do điều chỉnh SL dialog
-// (sends only `quantityAdjustmentReason`) — mirror update-purchase-request-item.api.ts.
-// `.refine()` rejects an all-undefined body before it reaches the backend.
 export const updatePurchaseOrderItem = createServerFn({ method: 'POST' })
   .validator(
     z

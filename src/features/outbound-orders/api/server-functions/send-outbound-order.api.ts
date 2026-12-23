@@ -25,8 +25,6 @@ function resolveSendOutboundOrderErrorMessage(error: unknown): string {
   }
 }
 
-// DRAFT/REJECTED → PENDING_APPROVAL — gate OQC E205 (không chỉ tin approve sẽ bắt lỗi), chưa trừ
-// tồn kho. Không có body, không idempotent (gọi lại khi đã gửi trả outbound_order.error.not_sendable).
 export const sendOutboundOrder = createServerFn({ method: 'POST' })
   .validator(z.object({ outboundOrderId: z.uuid() }))
   .handler(async ({ data }): Promise<void> => {

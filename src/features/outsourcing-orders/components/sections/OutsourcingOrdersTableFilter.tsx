@@ -17,8 +17,6 @@ import type { OutsourcingOrderStatus } from '@/lib/types/outsourcing-order.type'
 import { outsourcingOrderStatusLabels } from '@/lib/types/outsourcing-order.type';
 import { buildOptionsFromLabels } from '@/lib/utils';
 
-// 5 giá trị (status đã gộp tiến độ, docs/decisions/outsourcing-order-status-progress-merge.md phía
-// be-quanlysanxuat) — khuôn PurchaseOrdersTableFilter.tsx's `statusFilterOptions`.
 const statusOptions = [
   { value: 'all', label: 'Tất cả trạng thái' },
   ...buildOptionsFromLabels(outsourcingOrderStatusLabels),

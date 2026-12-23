@@ -24,8 +24,6 @@ const exportSuppliesParamsSchema = suppliesSearchSchema.pick({
 
 export type ExportSuppliesResult = { base64: string; filename: string };
 
-// `type` không nằm trong schema này — cố định "SUPPLY" mỗi lần gọi, mirror get-supplies.api.ts.
-// Filename đọc từ `Content-Disposition` backend trả sẵn, không tự sinh lại ở FE.
 export const exportSupplies = createServerFn({ method: 'GET' })
   .validator(exportSuppliesParamsSchema)
   .handler(async ({ data }): Promise<ExportSuppliesResult> => {

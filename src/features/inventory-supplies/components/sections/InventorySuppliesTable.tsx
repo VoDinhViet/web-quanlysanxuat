@@ -26,22 +26,17 @@ type InventorySuppliesTableProps = {
   isPending: boolean;
 };
 
-// Flags shortage rows with a left accent so they stand out down the whole
-// list, not just within their own row's status badge.
 function inventoryRowClassName(item: SupplyInventoryItem): string | undefined {
   return resolveInventoryStatus(item.available, item.minStock) === 'SHORTAGE'
     ? 'border-l-2 border-l-destructive'
     : undefined;
 }
 
-// Bảng tồn kho vật tư — tự dựng useReactTable/flexRender thay vì qua một khung DataTable dùng
-// chung, để mỗi trang danh sách tự do tiến hoá riêng.
 export function InventorySuppliesTable({
   rows,
   pagination,
   isPending,
 }: InventorySuppliesTableProps) {
-  // Lưu id thay vì cả dòng để hộp thoại luôn lấy số mới nhất khi danh sách được đọc lại.
   const [heldItemId, setHeldItemId] = useState<string | null>(null);
   const heldItem = rows.find((item) => item.id === heldItemId) ?? null;
 

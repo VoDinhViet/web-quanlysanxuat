@@ -23,8 +23,6 @@ type InventoryRequisitionsTableProps = {
   isPending: boolean;
 };
 
-// Bảng danh sách phiếu lãnh vật tư — tự dựng useReactTable/flexRender, cùng idiom
-// InventoryIssuesTable.
 export function InventoryRequisitionsTable({
   rows,
   pagination,

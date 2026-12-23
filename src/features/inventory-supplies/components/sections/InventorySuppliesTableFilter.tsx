@@ -34,12 +34,9 @@ const statusOptions: SelectOption[] = [
 ];
 
 export function InventorySuppliesTableFilter() {
-  // useSearch keys off the file-based route id; useNavigate's `from` keys off the
-  // resolved URL path — same split InventorySuppliesPage uses for its own copy.
   const search = useSearch({ from: '/(authed)/manage_/inventory-supplies/' });
   const navigate = useNavigate({ from: '/manage/inventory-supplies/' });
 
-  // The route loader already prefetches this — resolves synchronously off cache.
   const { data: supplierOptions } = useSuspenseQuery(
     supplierOptionsQueryOptions(),
   );
@@ -55,9 +52,6 @@ export function InventorySuppliesTableFilter() {
   ];
   const [q, setQ] = useState(search.q ?? '');
 
-  // Debounced keystrokes push many entries into history very fast; `replace`
-  // keeps Back usable. Discrete filter changes below use push (the default)
-  // so Back undoes them one by one.
   const handleSearch = useDebounceCallback((term: string) => {
     const trimmed = term.trim();
     void navigate({
@@ -133,7 +127,6 @@ export function InventorySuppliesTableFilter() {
     <div className="flex flex-col gap-3 bg-card px-4 py-3.5 lg:px-5">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
         <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(12rem,1.5fr)_minmax(8rem,1fr)_minmax(8rem,1fr)_minmax(8rem,1fr)_minmax(9rem,1fr)]">
-          {/* Tìm kiếm */}
           <div className="space-y-1.5 sm:col-span-2 lg:col-span-1">
             <Label
               htmlFor="inventory-supplies-search"
@@ -179,7 +172,6 @@ export function InventorySuppliesTableFilter() {
             </div>
           </div>
 
-          {/* Nhà cung cấp */}
           <div className="flex flex-col gap-1.5">
             <Label
               htmlFor="inventory-supplier"
@@ -214,7 +206,6 @@ export function InventorySuppliesTableFilter() {
             </Select>
           </div>
 
-          {/* Nhóm vật tư */}
           <div className="flex flex-col gap-1.5">
             <Label
               htmlFor="inventory-item-category"
@@ -245,7 +236,6 @@ export function InventorySuppliesTableFilter() {
             </Select>
           </div>
 
-          {/* Trạng thái */}
           <div className="flex flex-col gap-1.5">
             <FilterLabel
               htmlFor="inventory-status"
@@ -278,7 +268,6 @@ export function InventorySuppliesTableFilter() {
             </Select>
           </div>
 
-          {/* Xem tồn tại ngày */}
           <div className="space-y-1.5">
             <FilterLabel
               label="Xem tồn tại ngày"

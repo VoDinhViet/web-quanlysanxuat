@@ -1,8 +1,5 @@
 import { z } from 'zod';
 
-// Wire contract for PATCH /api/outbound-orders/:outboundOrderId/invoice — shared by
-// OutboundOrderInvoiceDialog's form and the server function's validator. Same 100-char cap as the
-// backend's `invoiceNo`.
 export const updateOutboundOrderInvoiceSchema = z.object({
   outboundOrderId: z.uuid(),
   invoiceNo: z

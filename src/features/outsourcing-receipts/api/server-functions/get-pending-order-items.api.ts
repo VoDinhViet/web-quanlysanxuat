@@ -16,8 +16,6 @@ function resolveGetPendingOrderItemsErrorMessage(error: unknown): string {
   }
 }
 
-// Khớp GetPendingOrderItemsReqDto (extends PageOptionsDto) — chỉ page/limit/q/operationId, BE
-// chưa có filter supplierId/onlyRemaining ở endpoint này.
 const getPendingOrderItemsSchema = z.object({
   page: z.number().int().min(1).optional(),
   limit: z.number().int().min(1).optional(),

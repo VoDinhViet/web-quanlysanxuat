@@ -13,10 +13,6 @@ type SupplierReturnWarehouseSectionProps = {
   supplierReturn: SupplierReturnDetail;
 };
 
-// "Kho xuất trả" now lives in the header's meta grid. This card is about the export event
-// itself: `posterBy`/`postedAt`/`postNote`/`files` are all only real once `status` reaches
-// POSTED — `postNote`/`files` come from the `post` call's optional body (see
-// SupplierReturnDetailActions.tsx), so a POSTED return can still legitimately have neither.
 export function SupplierReturnWarehouseSection({
   supplierReturn,
 }: SupplierReturnWarehouseSectionProps) {

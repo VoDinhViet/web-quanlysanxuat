@@ -27,7 +27,6 @@ function resolveConfirmSendOutsourcingOrderErrorMessage(
   }
 }
 
-// APPROVED → SENT: hàng rời xưởng, từ đây mới nhập về được — xem OutsourcingOrderDetailActions.tsx.
 export const confirmSendOutsourcingOrder = createServerFn({ method: 'POST' })
   .validator(z.object({ outsourcingOrderId: z.uuid() }))
   .handler(async ({ data }): Promise<void> => {

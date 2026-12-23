@@ -12,10 +12,6 @@ type OrderDetailSectionCardProps = {
   children: ReactNode;
 };
 
-// Shared shell for every content card on the order detail page — icon +
-// title and an optional right-aligned action slot. A plain
-// <section> (same shell as ProductDetailPage's own top section) rather than
-// the shadcn Card component — see OrderDetailSummaryCard for the same idiom.
 export function OrderDetailSectionCard({
   icon: IconComponent,
   title,

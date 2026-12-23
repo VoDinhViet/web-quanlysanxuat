@@ -7,8 +7,6 @@ type OrderItemProductCellProps = {
   imageUrl?: string;
 };
 
-// Ô "Sản phẩm" của bảng nhập số lượng (bước ③ Tạo/Sửa đơn hàng): ảnh + tên. Ảnh/Rev là field
-// UI-only trong `OrderItemFormValue`, ghi lúc chọn sản phẩm.
 export function OrderItemProductCell({
   name,
   imageUrl,

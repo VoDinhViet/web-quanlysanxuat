@@ -10,9 +10,6 @@ type BadgeStyle = {
   dot: string;
 };
 
-// Same DRAFT/PENDING_APPROVAL/APPROVED/REJECTED/CANCELLED lifecycle as PurchaseRequestBadges — reuse its
-// palette so the two approval flows read consistently across the app. PurchaseQuotationLegend
-// also reads this map, to render the dot on its own without a badge.
 export const purchaseQuotationStatusStyles: Record<
   PurchaseQuotationStatus,
   BadgeStyle

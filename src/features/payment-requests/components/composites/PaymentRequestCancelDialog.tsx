@@ -25,8 +25,6 @@ type PaymentRequestCancelDialogProps = {
   trigger: ReactElement;
 };
 
-// DRAFT / PENDING / REJECTED → CANCELLED (terminal), reason required — mirrors PurchaseOrderCancelDialog.tsx. A
-// Dialog (not AlertDialog) because it needs a text field.
 export function PaymentRequestCancelDialog({
   paymentRequest,
   trigger,
@@ -37,8 +35,6 @@ export function PaymentRequestCancelDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-md">
-        {/* The dialog unmounts content while closed, so the form (and its mutation state)
-            re-mounts fresh each time the dialog opens. */}
         <PaymentRequestCancelForm
           paymentRequest={paymentRequest}
           onClose={() => setOpen(false)}

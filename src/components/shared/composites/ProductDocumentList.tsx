@@ -12,9 +12,6 @@ type ProductDocumentListProps = {
   className?: string;
 };
 
-// Read-only view of a product's drawings/documents, shared by the Job detail and the production
-// execution screen. Images zoom in place; every other type (PDF, CAD, Excel) opens in a new tab,
-// which also lets a phone hand the file to its own viewer.
 export function ProductDocumentList({
   productFiles,
   className,
@@ -79,7 +76,6 @@ export function ProductDocumentList({
               aria-label={`Mở ${file.originalName} trong tab mới`}
               className={cn(
                 buttonVariants({ variant: 'outline', size: 'sm' }),
-                // Shop-floor phones: keep the tap target at 40px below `sm`.
                 'h-10 shrink-0 gap-1 text-xs sm:h-8',
               )}
             >

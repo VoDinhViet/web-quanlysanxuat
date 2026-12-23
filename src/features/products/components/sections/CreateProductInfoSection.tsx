@@ -18,7 +18,6 @@ export const CreateProductInfoSection = withForm({
     disabled: false,
   },
   render: function Render({ form, disabled }) {
-    // The route loader already prefetches this — resolves synchronously off cache.
     const { data: unitSelectOptions } = useSuspenseQuery({
       ...unitOptionsQueryOptions(),
       select: (unitOptions) =>

@@ -15,7 +15,6 @@ export const getItemCategories = createServerFn({ method: 'GET' })
   .validator(getItemCategoriesSchema)
   .handler(async ({ data }): Promise<ItemCategory[]> => {
     try {
-      // Not paginated: returns the whole catalogue as a bare array.
       const response = await http.get<ItemCategory[]>('/api/item-categories', {
         params: { q: data.q },
       });

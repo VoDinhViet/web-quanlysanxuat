@@ -39,8 +39,6 @@ import { buildAssignableUserColumns } from '@/features/operations/components/com
 import { usersQueryOptions } from '@/features/users/api';
 import { appTableFeatures } from '@/lib/table-features';
 
-// Cỡ trang cố định cho bảng trong dialog — không có selector đổi cỡ trang (Pagination ẩn selector
-// khi bỏ qua `onPageSizeChange`).
 const PAGE_SIZE = 10;
 
 type OperationAssignmentsDialogProps = {
@@ -60,7 +58,6 @@ export function OperationAssignmentsDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-4xl">
-        {/* The dialog unmounts content while closed, so the selection starts empty on every open. */}
         <OperationAssignmentsEditor
           operationId={operationId}
           operationName={operationName}
@@ -77,8 +74,6 @@ type OperationAssignmentsEditorProps = {
   onClose: () => void;
 };
 
-// Add-only picker: staff already assigned to this operation are filtered out server-side, so the
-// selection is just who to add; removing someone is the row action on the detail page's table.
 function OperationAssignmentsEditor({
   operationId,
   operationName,
@@ -92,8 +87,6 @@ function OperationAssignmentsEditor({
   const [q, setQ] = useState('');
   const [debouncedQ] = useDebounceValue(q, 300);
 
-  // Only staff still working and not yet on this operation are listed; the selection persists
-  // across pages and searches.
   const usersQuery = useQuery({
     ...usersQueryOptions({
       page,
@@ -112,8 +105,6 @@ function OperationAssignmentsEditor({
 
   const { mutate: save, isPending } = useMutation({
     mutationFn: async () => {
-      // The endpoint replaces the whole list, so re-read the current ids right now and add to
-      // them, instead of trusting a copy another session may have changed.
       const currentIds = await queryClient.query({
         ...operationAssignmentIdsQueryOptions(operationId),
         staleTime: 0,

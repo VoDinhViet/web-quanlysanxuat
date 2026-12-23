@@ -17,9 +17,6 @@ type PurchaseRequestNeededDateFieldProps = {
   isArchived: boolean;
 };
 
-// Đề xuất tự sinh từ Job có ngày cần mặc định = ngày tạo — người dùng phải tự chọn lại ngày cần thật
-// (bắt buộc, không xoá trống được) khi còn Nháp/Bị từ chối (cùng cửa với sửa dòng vật tư). Lưu ngay
-// khi chọn ngày (ô chọn ngày không có rủi ro mất focus như ô gõ).
 export function PurchaseRequestNeededDateField({
   purchaseRequestId,
   neededDate,

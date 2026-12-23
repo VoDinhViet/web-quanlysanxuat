@@ -24,8 +24,6 @@ function resolveCreateFinishedGoodsReceiptErrorMessage(error: unknown): string {
   }
 }
 
-// Luôn tạo ở DRAFT, chưa đụng tồn kho. Trả về id và loại kho (luôn FINISHED_GOODS) cùng dạng
-// createInventoryReceipt để useCreateInventoryReceipt gọi confirm ngay sau đó khi cần.
 export const createFinishedGoodsReceipt = createServerFn({ method: 'POST' })
   .validator(createFinishedGoodsReceiptSchema)
   .handler(

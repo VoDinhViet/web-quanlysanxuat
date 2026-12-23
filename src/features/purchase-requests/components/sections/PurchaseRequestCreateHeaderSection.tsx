@@ -7,8 +7,6 @@ export const PurchaseRequestCreateHeaderSection = withForm({
   defaultValues: createPurchaseRequestFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    // Không loader ở route create — danh sách phòng ban là 1 useQuery nhỏ ngay trong
-    // component, cùng lý do CreateInventoryReceiptHeaderSection.tsx không prefetch kho/NCC.
     const { data: departments = [] } = useQuery(
       departmentOptionsQueryOptions(),
     );

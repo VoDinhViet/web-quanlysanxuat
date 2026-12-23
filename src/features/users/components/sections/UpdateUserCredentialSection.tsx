@@ -10,15 +10,9 @@ export const UpdateUserCredentialSection = withForm({
   defaultValues: updateUserFormDefaultValues,
   props: {
     disabled: false,
-    // True when editing an employee who already has an ERP account: the
-    // toggle is hidden (an existing account can't be un-granted here), the
-    // fields are always shown, and the password becomes optional.
     hasExistingCredential: false,
   },
   render: function Render({ form, disabled, hasExistingCredential }) {
-    // `GET /roles` đòi `roles:read`, còn trang này chỉ đòi `users:update` — không thể prefetch
-    // ở loader (thiếu quyền sẽ làm sập cả trang qua errorComponent chung). `useQuery` để thiếu
-    // quyền chỉ làm rỗng combobox Vai trò, vốn đã optional.
     const rolesQuery = useQuery(rolesQueryOptions());
     const roles = rolesQuery.data ?? [];
     const roleOptions = roles.map((role) => ({
@@ -26,9 +20,6 @@ export const UpdateUserCredentialSection = withForm({
       label: role.name,
     }));
 
-    // Fields stay on screen when the toggle is off so the section keeps its shape — they're
-    // just inert. `credential` is undefined then, so an untoggled account still submits as "no
-    // account".
     const credential = useField({ form, name: 'credential' }).state.value;
     const hasCredential = hasExistingCredential || credential != null;
     const credentialFieldsDisabled = disabled || !hasCredential;

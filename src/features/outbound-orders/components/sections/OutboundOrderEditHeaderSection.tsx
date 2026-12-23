@@ -8,10 +8,6 @@ import { buildOptionsFromLabels } from '@/lib/utils';
 
 const fulfillmentTypeOptions = buildOptionsFromLabels(fulfillmentTypeLabels);
 
-// 7 field sửa được (BUG-090, mở rộng theo UI Spec): Ngày giao/Hình thức giao/Ghi chú (đã có từ bản
-// gốc) + Địa chỉ giao hàng/Người nhận/Điện thoại/Phương tiện (mới). Khách hàng không sửa được (bất
-// biến "1 phiếu = 1 khách hàng") — hiện text tĩnh; "PO / Lý do" cũng đọc-only, tự suy từ các mã PO
-// nguồn của items (không phải field BE riêng).
 export const OutboundOrderEditHeaderSection = withForm({
   defaultValues: updateOutboundOrderFormDefaultValues,
   props: {

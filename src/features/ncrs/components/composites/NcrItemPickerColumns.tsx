@@ -9,8 +9,6 @@ const itemPickerColumnHelper = createColumnHelper<
   Item
 >();
 
-// Single-pick product table for the create-NCR page — radio column + the fields QC needs to
-// tell two products apart.
 export function buildNcrItemPickerColumns() {
   return itemPickerColumnHelper.columns([
     itemPickerColumnHelper.display({

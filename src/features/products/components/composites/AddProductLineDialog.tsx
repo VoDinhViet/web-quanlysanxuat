@@ -24,7 +24,6 @@ type AddProductLineDialogProps = {
   onOpenChange: (open: boolean) => void;
   productId: string;
   productOperations: ProductOperation[];
-  // Preselected step: the group the user added from, or the product's first step.
   defaultProductOperationId: string;
   onSubmit: (value: CreateBomLineSchema) => void;
   isSaving: boolean;
@@ -38,7 +37,6 @@ export function AddProductLineDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
-        {/* The dialog unmounts its content while closed, so each opening starts a fresh form. */}
         <AddProductLineForm
           {...formProps}
           onCancel={() => onOpenChange(false)}

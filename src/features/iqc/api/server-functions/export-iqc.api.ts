@@ -15,8 +15,6 @@ function resolveExportIqcErrorMessage(error: unknown): string {
   }
 }
 
-// Backend (`ExportIqcReqDto`) còn nhận thêm `partnerId`/`disposition` mà `iqcSearchSchema` chưa
-// expose trên URL — bỏ qua, không ảnh hưởng: thiếu field optional chỉ nghĩa là không lọc theo nó.
 const exportIqcParamsSchema = iqcSearchSchema.pick({
   q: true,
   supplierId: true,
@@ -26,9 +24,6 @@ const exportIqcParamsSchema = iqcSearchSchema.pick({
 
 export type ExportIqcResult = { base64: string; filename: string };
 
-// `responseType: "arraybuffer"` vì server function chạy Node, không có Blob của DOM — decode
-// base64 thành Blob ở client qua `downloadBase64File`. Filename đọc từ `Content-Disposition` backend
-// trả sẵn, không tự sinh lại ở FE.
 export const exportIqc = createServerFn({ method: 'GET' })
   .validator(exportIqcParamsSchema)
   .handler(async ({ data }): Promise<ExportIqcResult> => {

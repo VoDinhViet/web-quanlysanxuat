@@ -10,9 +10,6 @@ import { PurchaseLedgerTable } from '@/features/purchase-ledger/components/secti
 import { PurchaseLedgerTableFilter } from '@/features/purchase-ledger/components/sections/PurchaseLedgerTableFilter';
 
 export function PurchaseLedgerPage() {
-  // useSearch keys off the file-based route id. The loader prefetched the list, which resolves
-  // via a plain useQuery so filter/pagination changes only update the table, not the whole
-  // route. The filter reads/writes this same route search itself.
   const search = useSearch({ from: '/(authed)/manage_/purchase-ledger/' });
 
   const purchaseLedgerQuery = useQuery({

@@ -21,8 +21,6 @@ export const Route = createFileRoute(
       staleTime: 'static',
     });
 
-    // Logs are a secondary section on this page — seed the cache without
-    // blocking the route on it (ProductionOrderLogsCard reads it itself).
     void context.queryClient
       .query(productionOrderLogsQueryOptions(params.productionOrderId, 1))
       .catch(noop);

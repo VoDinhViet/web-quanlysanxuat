@@ -11,10 +11,6 @@ import { http, logHttpError } from '@/lib/http';
 import type { PaginatedResponse } from '@/lib/types/pagination.type';
 import type { ProductionJobByOperation } from '@/lib/types/production-job.type';
 
-// `operationId` bắt buộc ở đây (khác schema search chung, nơi nó tuỳ chọn cho tới khi trang chọn
-// xong thẻ đầu tiên) — page chỉ gọi query này khi đã có operationId (`enabled: Boolean(...)`, xem
-// ProductionExecutionPage.tsx). `dueDateFrom`/`dueDateTo` rename `startDate`/`endDate` trên wire,
-// giống get-production-jobs.api.ts.
 const getProductionJobsByOperationParamsSchema = productionExecutionSearchSchema
   .extend({ operationId: z.string().trim().min(1) })
   .transform(({ dueDateFrom, dueDateTo, operationId, ...rest }) => ({
@@ -41,8 +37,6 @@ function resolveGetProductionJobsByOperationErrorMessage(
   }
 }
 
-// "DANH SÁCH CÔNG VIỆC" — GET /production-execution/jobs. Một dòng / (Job × công đoạn đang
-// chọn, hoặc mọi công đoạn được phép khi `operationId` là ALL_OPERATIONS), số lượng gộp qua mọi part của Job có công đoạn đó.
 export const getProductionJobsByOperation = createServerFn({ method: 'GET' })
   .validator(getProductionJobsByOperationParamsSchema)
   .handler(

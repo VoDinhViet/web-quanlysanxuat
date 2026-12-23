@@ -1,9 +1,3 @@
-/**
- * Decodes a JWT's `exp` claim without verifying the signature — verification happens
- * server-side whenever the token is actually used. This purely tells the session guard
- * when to proactively refresh, since the auth backend's login/refresh responses don't
- * include a separate `expiresIn` field.
- */
 export function decodeJwtExpiry(token: string): number | null {
   const payloadSegment = token.split('.')[1];
 

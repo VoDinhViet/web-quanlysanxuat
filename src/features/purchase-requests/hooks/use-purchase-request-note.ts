@@ -15,12 +15,6 @@ type UsePurchaseRequestNoteResult = {
   save: () => void;
 };
 
-// Keeps the typed value in local state, resynced during render when the server `note` changes, and
-// saves only on the "Lưu" button (no autosave on blur, so the user sees when the note is written).
-// Editable in every status (BE `PATCH .../note` does not check status) except an archived request
-// (`E360`), so it needs the permission and a request that is not archived.
-// The input and the button sit in different parts of the header, so the state lives in this hook
-// and the header calls it once.
 export function usePurchaseRequestNote(
   purchaseRequestId: string,
   note: string | null,
@@ -44,8 +38,6 @@ export function usePurchaseRequestNote(
       }),
     onSuccess: async (_, nextNote) => {
       toast.success('Đã lưu PO / Lý do');
-      // Xoá trắng thì `note` về null và ô quay lại số PO của đơn, giá trị truyền vào không đổi nên
-      // nhánh resync ở trên không chạy.
       if (!nextNote) setValue(note ?? '');
       await queryClient.invalidateQueries({ queryKey: ['purchase-requests'] });
     },

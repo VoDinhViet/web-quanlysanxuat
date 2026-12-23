@@ -23,8 +23,6 @@ const exportItemsParamsSchema = productsSearchSchema.pick({
 
 export type ExportItemsResult = { base64: string; filename: string };
 
-// Trang Sản phẩm chỉ còn xuất FG (cùng lý do get-items.api.ts) — luôn gửi cứng `type=FG`.
-// Filename đọc từ `Content-Disposition` backend trả sẵn, không tự sinh lại ở FE.
 export const exportItems = createServerFn({ method: 'GET' })
   .validator(exportItemsParamsSchema)
   .handler(async ({ data }): Promise<ExportItemsResult> => {

@@ -8,9 +8,6 @@ type InventoryReceiptDetailInfoCardProps = {
   inventoryReceipt: InventoryReceiptDetail;
 };
 
-// Backend không có bảng lịch sử trạng thái riêng (`inventory_receipts` chỉ giữ
-// createdBy/createdAt/postedBy/postedAt, không có cột huỷ) — card này gộp các mốc thời gian thật
-// đang có thay vì dựng một timeline giả nhiều bước, xem docs/domains/inventory.md.
 export function InventoryReceiptDetailInfoCard({
   inventoryReceipt,
 }: InventoryReceiptDetailInfoCardProps) {

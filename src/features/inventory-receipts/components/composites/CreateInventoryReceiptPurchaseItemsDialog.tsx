@@ -94,14 +94,6 @@ type CreateInventoryReceiptPurchaseItemsDialogProps = {
   onClose: () => void;
 };
 
-// Dialog "xem nhanh" khi click một hàng ở bước ① — bảng đầy đủ các dòng CÒN phải nhập của PO đó,
-// để quyết định chọn PO nào mà không phải sang bước ②. Đọc lại đúng `purchaseOrderQueryOptions`
-// mà bước ② dùng nên mở xem nhanh cũng làm nóng cache cho bước ② (React Query dedupe theo query
-// key). Cùng luật "còn phải nhập" mà CreateInventoryReceiptPurchaseForm.tsx dùng lúc seed bước ③
-// (`Math.max(quantity - receivedQuantity, 0)` rồi lọc `> 0`) — sửa luật thì sửa cả hai chỗ.
-// Body tách riêng + `key` theo id để state phân trang tự reset khi đổi PO. Không có
-// DialogTrigger bên trong nên `open` chỉ có thể do parent đóng — prop là `onClose`, không phải
-// `onOpenChange(boolean)` mà mọi call site phải tự lọc nhánh `true` chết.
 export function CreateInventoryReceiptPurchaseItemsDialog({
   purchaseOrderId,
   onClose,
@@ -158,10 +150,6 @@ function PurchaseOrderItemsBody({
     [purchaseOrder?.items],
   );
 
-  // PO detail trả về mọi dòng trong 1 request nên phân trang cắt ngay trên client — Pagination
-  // thuần presentational, bind thẳng setPage (không qua useRoutePagination vì state cục bộ).
-  // useMemo để `data` giữ nguyên identity giữa các lần render, không bắt useTable dựng lại row
-  // model — cùng cách filteredItems/filteredLines ở các section anh em.
   const pagedLines = useMemo(
     () => remainingLines.slice((page - 1) * pageSize, page * pageSize),
     [remainingLines, page, pageSize],

@@ -47,8 +47,6 @@ type OperationTypeContent = {
   variant: 'info' | 'warning';
 };
 
-// Same tones as the job screen's type badge. The backend copies a step's `type` from the
-// operation catalog when the step is added, so it is read-only here.
 const operationTypeContent: Record<OperationType, OperationTypeContent> = {
   [OperationType.INHOUSE]: {
     icon: Home,
@@ -72,16 +70,13 @@ export function OperationTypeBadge({ type }: { type: OperationType }) {
 
 type ProductOperationMenuProps = {
   operationName: string;
-  // Place of the step in run order.
   index: number;
   count: number;
-  // Lines used at this step; a step that still has some cannot be removed.
   bomLines: BomLine[];
   onMove: UseProductOperationsResult['move'];
   onRemove: () => void;
 };
 
-/** "⋯" on a step branch: reorder the step, or remove it after a confirmation. */
 export function ProductOperationMenu({
   operationName,
   index,
@@ -181,7 +176,6 @@ type AddProductOperationRowProps = {
   isPending: boolean;
 };
 
-/** Last row of the BOM tree: "+ Thêm công đoạn", which opens into the step picker in place. */
 export function AddProductOperationRow({
   onAdd,
   isPending,
@@ -224,7 +218,6 @@ type AddProductOperationFormProps = AddProductOperationRowProps & {
   onClose: () => void;
 };
 
-// Mounted only while open, so the catalog loads on demand and closing resets everything.
 function AddProductOperationForm({
   onAdd,
   isPending,

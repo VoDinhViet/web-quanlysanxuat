@@ -20,7 +20,6 @@ function resolveUpdateOrderBuyerPoErrorMessage(error: unknown): string {
   }
 }
 
-// Writes only `buyerPoNo`, so it also works on an approved order (the full edit form does not).
 export const updateOrderBuyerPo = createServerFn({ method: 'POST' })
   .validator(updateOrderBuyerPoSchema)
   .handler(async ({ data }): Promise<void> => {

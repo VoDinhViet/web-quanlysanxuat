@@ -6,12 +6,6 @@ type PurchaseRequestRejectionNoticeProps = {
   purchaseRequest: PurchaseRequestDetail;
 };
 
-// Mirrors OrderRejectionNotice.tsx, but the status gate differs: rejecting an order sends it
-// straight back to DRAFT, so that notice only checks `status === DRAFT`. Rejecting a purchase
-// request lands on a distinct REJECTED, which can be resent directly, deleted, or flipped back to
-// DRAFT by an item edit/delete — so this notice stays visible through both REJECTED and the
-// reopened-but-not-yet-resent DRAFT. Once resent (PENDING_APPROVAL) or approved,
-// `rejectionReason` is stale history the backend never clears, so it's hidden past that point.
 export function PurchaseRequestRejectionNotice({
   purchaseRequest,
 }: PurchaseRequestRejectionNoticeProps) {

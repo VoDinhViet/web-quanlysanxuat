@@ -7,18 +7,12 @@ import { resolveFileUrl, resolveThumbnailUrl } from '@/lib/file-url';
 import { cn } from '@/lib/utils';
 
 type ZoomableImageProps = {
-  // The cell shows the thumbnail; the lightbox opens the original.
   image: ImageFile;
   alt: string;
   fit?: 'cover' | 'contain';
   className?: string;
 };
 
-// Ảnh thu nhỏ trong bảng/ô: bấm vào mở `ImageLightbox` (phóng to/xoay/kéo). Lấp đầy ô cha nên
-// khung (kích thước, viền, bo góc) vẫn do nơi gọi quyết định, như `<Image className="size-full">`
-// trước đây. Ảnh lỗi (file đã bị dọn → 404) rơi về icon thay vì ô vỡ. `stopPropagation` ở cả nút
-// lẫn lightbox: sự kiện React nổi lên qua portal, không chặn thì bấm ảnh trong hàng bảng có
-// `onClick` điều hướng sẽ chuyển trang.
 export function ZoomableImage({
   image,
   alt,

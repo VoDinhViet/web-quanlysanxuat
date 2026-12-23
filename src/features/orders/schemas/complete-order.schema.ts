@@ -1,7 +1,5 @@
 import { z } from 'zod';
 
-// Wire contract for POST /api/orders/:orderId/complete — shared by CompleteOrderDialog's form and
-// the server function's validator. The backend stores the reason in a 500-character column.
 export const completeOrderSchema = z.object({
   orderId: z.uuid(),
   reason: z

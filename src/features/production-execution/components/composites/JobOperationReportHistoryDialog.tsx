@@ -22,7 +22,6 @@ type JobOperationReportHistoryDialogProps = {
   onOpenChange: (open: boolean) => void;
 };
 
-/** Report history of one part at the selected operation. */
 export function JobOperationReportHistoryDialog({
   productionJobId,
   row,
@@ -52,7 +51,6 @@ export function JobOperationReportHistoryDialog({
   );
 }
 
-// Mounted only while the dialog is open: the query waits for it and paging starts over each time.
 function JobOperationReportHistory({
   productionJobId,
   row,

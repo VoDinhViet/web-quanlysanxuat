@@ -30,9 +30,6 @@ type InventoryIssueDetailActionsProps = {
   inventoryIssue: InventoryIssueDetail;
 };
 
-// Xuất kho/Hủy phiếu giờ chỉ còn ở đây — bảng danh sách (InventoryIssueTableCells) đổi hẳn sang
-// nút "Xem chi tiết" duy nhất, cùng idiom InventoryRequisitionActionsCell. "Xuất kho" mở form
-// có ghi chú + ảnh bằng chứng (PostInventoryIssueDialog).
 export function InventoryIssueDetailActions({
   inventoryIssue,
 }: InventoryIssueDetailActionsProps) {
@@ -46,8 +43,6 @@ export function InventoryIssueDetailActions({
       cancelInventoryIssueFn({ data: { issueId: inventoryIssue.id } }),
     onSuccess: async () => {
       setIsCancelOpen(false);
-      // Cancelling an issue also cancels the requisition or delivery order it was raised from and
-      // frees any stock its draft held.
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['inventory-issues'] }),
         queryClient.invalidateQueries({ queryKey: ['inventory-requisitions'] }),

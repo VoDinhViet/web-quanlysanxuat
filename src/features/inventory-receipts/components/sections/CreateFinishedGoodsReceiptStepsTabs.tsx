@@ -40,8 +40,6 @@ type CreateFinishedGoodsReceiptStepsTabsProps = {
   canGoToItems: boolean;
 };
 
-// Chỉ vẽ dải trigger — Tabs root (value/onValueChange) + TabsContent panel sống ở
-// CreateFinishedGoodsReceiptForm.tsx. Bước ① luôn mở được để quay lại sửa thông tin chung.
 export function CreateFinishedGoodsReceiptStepsTabs({
   canGoToPicker,
   canGoToItems,

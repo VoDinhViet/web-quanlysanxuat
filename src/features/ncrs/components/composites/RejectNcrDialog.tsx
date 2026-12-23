@@ -25,7 +25,6 @@ type RejectNcrDialogProps = {
   trigger: ReactElement;
 };
 
-// PENDING_APPROVAL → REJECTED, reason required — NCR goes back to the analysis form.
 export function RejectNcrDialog({ ncr, trigger }: RejectNcrDialogProps) {
   const [open, setOpen] = useState(false);
 

@@ -25,8 +25,6 @@ type UnarchivePurchaseRequestDialogProps = {
   trigger: ReactElement;
 };
 
-// Needs purchase-requests:approve. Lines already marked "Không mua" stay that way: buying them
-// again means switching each line back, as before archiving existed.
 export function UnarchivePurchaseRequestDialog({
   purchaseRequest,
   trigger,

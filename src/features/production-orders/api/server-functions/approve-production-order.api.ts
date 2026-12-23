@@ -28,8 +28,6 @@ function resolveApproveProductionOrderErrorMessage(error: unknown): string {
   }
 }
 
-// PENDING → APPROVED, one-way — backend sinh mã LSX, ghi approvedAt, đồng thời đẩy orders.status
-// sang IN_PROGRESS trong cùng transaction. Không có route huỷ duyệt.
 export const approveProductionOrder = createServerFn({ method: 'POST' })
   .validator(z.object({ productionOrderId: z.uuid() }))
   .handler(async ({ data }): Promise<ProductionOrderDetail> => {

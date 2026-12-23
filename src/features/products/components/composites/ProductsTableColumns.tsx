@@ -30,8 +30,6 @@ export const productColumns = productColumnHelper.columns([
       cellClassName: 'text-center text-muted-foreground',
     },
   }),
-  // Combined identity cell — thumbnail + name over code reads far faster than
-  // three separate image / code / name columns.
   productColumnHelper.display({
     id: 'product',
     header: 'Sản phẩm',
@@ -117,8 +115,6 @@ export const productColumns = productColumnHelper.columns([
 
       return (
         <div className="flex items-center justify-center gap-1.5">
-          {/* One destination, one button: the detail screen is where a product
-              is both read and edited, and it guards writes on its own. */}
           <Tooltip>
             <TooltipTrigger
               render={

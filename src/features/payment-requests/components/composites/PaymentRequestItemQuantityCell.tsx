@@ -14,7 +14,6 @@ type PaymentRequestItemQuantityCellProps = {
   supplyName: string;
 };
 
-// Saves as soon as the input loses focus with a different quantity.
 export function PaymentRequestItemQuantityCell({
   paymentRequestId,
   itemId,
@@ -44,7 +43,6 @@ export function PaymentRequestItemQuantityCell({
 
   return (
     <NumericCellInput
-      // Remount after a failed save so the input falls back to the stored quantity.
       key={failureCount}
       aria-label={`SL đợt này của ${supplyName}`}
       className="ml-auto w-24 text-right"

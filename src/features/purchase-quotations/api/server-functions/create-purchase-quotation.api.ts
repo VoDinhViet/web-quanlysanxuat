@@ -5,13 +5,6 @@ import { resolveApiFileIds } from '@/lib/file-field.schema';
 import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import { emptyToUndefined } from '@/lib/zod-transforms';
 
-// Mirrors CreateQuotationReqDto exactly — one POST carries the whole item→allocations/suppliers
-// tree. Chained onto the form's own schema (not a hand-written parallel one) so `data` inside
-// `.handler()` is already wire-ready, same pattern as update-user.api.ts/create-supply.api.ts.
-// unitPrice/leadTimeDays are already number|undefined coming out of the form's own schema; only
-// quantityAdjustmentReason/note (still strings) go through emptyToUndefined — the backend only
-// allows explicit `null` for the header-level `note` (never sent here — an empty header note is
-// simply omitted), so every other optional field must OMIT its key instead, or the request 422s.
 const createQuotationPayloadSchema = createQuotationFormSchema.transform(
   ({ items, note, exchangeRate }) => ({
     note: emptyToUndefined(note),

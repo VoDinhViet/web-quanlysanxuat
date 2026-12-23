@@ -23,8 +23,6 @@ declare global {
 }
 
 const askLabel = 'Hỏi dữ liệu (Ask)';
-// The TanStack devtools toggle (56px, 8px from the corner) sits in the same corner in `pnpm dev`;
-// stack the bubble right above it, on the same column.
 const askOffsetRight = import.meta.env.DEV ? 8 : undefined;
 const askOffsetBottom = import.meta.env.DEV ? 72 : undefined;
 const embedScriptSelector = 'script[data-ask-embed]';
@@ -34,12 +32,8 @@ type EmbedScriptLoad = {
   promise: Promise<void>;
 };
 
-// One load per page, shared by every mount: StrictMode and layout swaps mount the hook twice in
-// a row, and a second <script> for the same file would run `embed.js` twice with separate state.
 let embedScriptLoad: EmbedScriptLoad | null = null;
 
-// `embed.js` reads its own origin from `document.currentScript`, so it has to run as a classic
-// script tag.
 function loadEmbedScript(scriptUrl: string): Promise<void> {
   if (embedScriptLoad?.scriptUrl === scriptUrl) {
     return embedScriptLoad.promise;
@@ -78,8 +72,6 @@ function loadEmbedScript(scriptUrl: string): Promise<void> {
   return promise;
 }
 
-// Floating Ask bubble for the signed-in layout. `embed.js` owns the button and the iframe; this
-// hook mounts it and tears it down when the layout unmounts (logout, route change).
 export function useAskEmbed() {
   const { data: askConfig } = useQuery(askConfigQueryOptions());
 
@@ -103,7 +95,6 @@ export function useAskEmbed() {
           return;
         }
 
-        // Flag first so a throw halfway through `init` still gets its leftovers destroyed.
         isMounted = true;
         window.AiPlatformEmbed.init({
           appId: config.appId,
@@ -112,9 +103,7 @@ export function useAskEmbed() {
           offsetRight: askOffsetRight,
           offsetBottom: askOffsetBottom,
         });
-      } catch {
-        // Ask is optional: a missing or unreachable AI platform must not break the ERP.
-      }
+      } catch {}
     }
 
     void mountAsk(askConfig);

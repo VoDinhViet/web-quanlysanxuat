@@ -18,9 +18,6 @@ type IqcDetailHeaderProps = {
   isPending: boolean;
 };
 
-// Identity + info row, same shell as PurchaseOrderDetailHeader.tsx — 6th duplicate of the
-// MetaField tile idiom, per the repo's own "no abstraction until 3rd use" convention already
-// applied consistently at the other 5 sites.
 export function IqcDetailHeader({
   form,
   iqc,

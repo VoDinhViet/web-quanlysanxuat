@@ -1,7 +1,5 @@
 import { z } from 'zod';
 
-// Wire contract for POST /api/purchase-quotations/:quotationId/cancel — shared by
-// CancelQuotationDialog's form and the server function's validator.
 export const cancelPurchaseQuotationSchema = z.object({
   purchaseQuotationId: z.uuid(),
   reason: z

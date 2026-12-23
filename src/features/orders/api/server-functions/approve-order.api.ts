@@ -20,8 +20,6 @@ function resolveApproveOrderErrorMessage(error: unknown): string {
   }
 }
 
-// PENDING_CONFIRMATION → AWAITING_PRODUCTION, the only path to that status — director-level
-// `orders:approve`, distinct from `orders:update` on every other write.
 export const approveOrder = createServerFn({ method: 'POST' })
   .validator(z.object({ orderId: z.uuid() }))
   .handler(async ({ data }): Promise<OrderDetail> => {

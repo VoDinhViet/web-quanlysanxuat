@@ -5,8 +5,6 @@ type PurchaseOrderClosureNoticeProps = {
   purchaseOrder: PurchaseOrderDetail;
 };
 
-// Neutral tone (not a failure): an early-closed PO is a normal COMPLETED order whose line
-// quantities were cut to what was actually received.
 export function PurchaseOrderClosureNotice({
   purchaseOrder,
 }: PurchaseOrderClosureNoticeProps) {

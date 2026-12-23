@@ -39,8 +39,6 @@ function buildPickedReturnItem(
   };
 }
 
-// Bước ② của wizard "Nhập từ khác" — checkbox picker rập khuôn CreateInventoryReceiptReturnPickerSection.tsx,
-// nhưng không lọc theo khách hàng: nhập khác không có nguồn xác định nên chọn trong toàn bộ vật tư ACTIVE.
 export const CreateInventoryReceiptOtherPickerSection = withForm({
   defaultValues: createInventoryReceiptOtherFormDefaultValues,
   props: { disabled: false },

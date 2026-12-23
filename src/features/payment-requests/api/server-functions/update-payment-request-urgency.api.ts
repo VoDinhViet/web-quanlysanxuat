@@ -25,7 +25,6 @@ function resolveUpdatePaymentRequestUrgencyErrorMessage(
   }
 }
 
-// Đánh dấu YCTT gấp / bình thường (PH-133); chỉ đổi được khi còn chờ thanh toán.
 export const updatePaymentRequestUrgency = createServerFn({ method: 'POST' })
   .validator(
     z.object({

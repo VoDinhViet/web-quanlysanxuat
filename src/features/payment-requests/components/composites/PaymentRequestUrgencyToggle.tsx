@@ -13,8 +13,6 @@ type PaymentRequestUrgencyToggleProps = {
   editable: boolean;
 };
 
-// Nút bật/tắt "Gấp" nằm liền nhóm trạng thái ở đầu trang chi tiết (PH-133); hết chờ thanh toán
-// thì chỉ còn nhãn "Gấp" nếu YCTT đó gấp.
 export function PaymentRequestUrgencyToggle({
   paymentRequestId,
   isUrgent,

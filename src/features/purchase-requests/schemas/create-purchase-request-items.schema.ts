@@ -1,7 +1,5 @@
 import { z } from 'zod';
 
-// Wire contract for POST /api/purchase-requests/:purchaseRequestId/items — the server function's
-// validator. The dialog builds its payload from plain wizard state, so there is no form schema.
 export const createPurchaseRequestItemsSchema = z.object({
   purchaseRequestId: z.uuid(),
   items: z

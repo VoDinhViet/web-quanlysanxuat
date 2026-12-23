@@ -22,13 +22,10 @@ import type { PurchaseRequestRef } from '@/lib/types/purchase-request.type';
 
 type ArchivePurchaseRequestDialogProps = {
   purchaseRequest: PurchaseRequestRef;
-  // An approved request also marks its unfinished lines "Không mua", which the text must say.
   isApproved: boolean;
   trigger: ReactElement;
 };
 
-// Reason required, purchase-requests:approve. A Dialog (not AlertDialog) because it needs an input
-// field, same split as RejectPurchaseRequestDialog.tsx.
 export function ArchivePurchaseRequestDialog({
   purchaseRequest,
   isApproved,
@@ -40,8 +37,6 @@ export function ArchivePurchaseRequestDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-md">
-        {/* The dialog unmounts content while closed, so the form (and its mutation state)
-            re-mounts fresh each time the dialog opens. */}
         <ArchivePurchaseRequestForm
           purchaseRequest={purchaseRequest}
           isApproved={isApproved}
@@ -73,7 +68,6 @@ function ArchivePurchaseRequestForm({
       }),
     onSuccess: async () => {
       onClose();
-      // Archiving marks lines "Không mua", so the ledger, red counters and traces change too.
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['purchase-requests'] }),
         queryClient.invalidateQueries({ queryKey: ['purchase-ledger'] }),

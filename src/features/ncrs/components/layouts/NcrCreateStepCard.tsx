@@ -12,8 +12,6 @@ type NcrCreateStepCardProps = {
   children: ReactNode;
 };
 
-// One numbered step of the create-NCR page: the number turns into a check once the step is
-// filled, and a disabled step (waiting on an earlier one) dims out.
 export function NcrCreateStepCard({
   step,
   title,

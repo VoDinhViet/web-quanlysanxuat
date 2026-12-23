@@ -25,7 +25,6 @@ export function CreateUserForm() {
   const queryClient = useQueryClient();
   const createUserFn = useServerFn(createUser);
 
-  // The credential (password) is never persisted — only non-secret draft fields.
   const { draft, saveDraft, clearDraft } = useFormDraft<
     Omit<CreateUserSchema, 'credential'>
   >('qlsx:draft:create-user');
@@ -50,8 +49,6 @@ export function CreateUserForm() {
     onSubmit: ({ value }) => create(value).catch(() => undefined),
   });
 
-  // Auto-restore a saved draft into the form once, after localStorage hydrates.
-  // Credential is not part of the draft, so it stays at its default.
   useEffect(() => {
     if (!draftRestoredRef.current && draft) {
       draftRestoredRef.current = true;

@@ -52,24 +52,11 @@ type TimelineCardProps = {
   icon: ComponentType<IconProps>;
   title: string;
   steps: TimelineStep[];
-  /** "circle" (default): numbered/icon node (done ✓, cancelled ✕, current pulses, upcoming
-   *  outlined) — used by orders/purchase-orders/purchase-quotations. "dot": a small plain
-   *  dot with no icon or number and denser spacing, no `detail` note row — used by
-   *  payment-requests' sidebar card. */
   variant?: 'circle' | 'dot';
-  /** Tailwind text-color class for a step's `detail` note (ignored by the "dot" variant,
-   *  which never renders one). Domains disagree on tone: orders' note is a clarifying
-   *  remark (text-primary), purchase-orders/purchase-quotations' is a rejection/
-   *  cancellation reason (text-destructive) — default matches the latter, the more common
-   *  case. */
   noteToneClassName?: string;
   className?: string;
 };
 
-// Shared timeline/history card — every detail page with an approval or lifecycle history
-// renders this shell. Only the shell, node style and step→visual mapping are shared; what a
-// step means for a given domain (which state to show when, whether a rejection reverts to
-// DRAFT, ...) stays in that domain's own `logic/*-timeline.ts` builder.
 export function TimelineCard({
   icon: IconComponent,
   title,

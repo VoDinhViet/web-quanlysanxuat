@@ -14,7 +14,6 @@ import { supplyImportFields } from '@/lib/types/supply.type';
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 const INVALID_FILE_MESSAGE = `File không hợp lệ: cần dùng file Excel (.xlsx) theo đúng file mẫu, có dữ liệu và tối đa ${IMPORT_MAX_ROWS} dòng.`;
 
-// A File can only cross the createServerFn RPC boundary inside FormData.
 function validatePreviewFormData(data: unknown): { file: File } {
   const file = data instanceof FormData ? data.get('file') : null;
   if (!(file instanceof File)) {
@@ -24,8 +23,6 @@ function validatePreviewFormData(data: unknown): { file: File } {
   return { file };
 }
 
-// Reads the first sheet into editable rows without touching the backend; unit/supplier/partner
-// codes and duplicates are only checked by the backend when the rows are imported.
 async function readPreviewRows(file: File): Promise<SupplyImportPreviewRow[]> {
   const { default: exceljs } = await import('exceljs');
   const { Workbook } = exceljs;
@@ -54,7 +51,6 @@ async function readPreviewRows(file: File): Promise<SupplyImportPreviewRow[]> {
         row.getCell(index + 1).text.trim(),
       ]),
     ) as Record<SupplyImportKey, string>;
-    // `as`: Object.fromEntries widens the keys to string; the field list covers every key.
 
     if (Object.values(values).some((value) => value !== '')) {
       rows.push({ rowNumber, values });
@@ -74,7 +70,6 @@ export const previewImportSupplies = createServerFn({ method: 'POST' })
     try {
       return await readPreviewRows(data.file);
     } catch (error) {
-      // exceljs rejects a non-xlsx/corrupt file with a plain Error, so every failure here means "invalid file".
       logHttpError(error, 'previewImportSupplies');
 
       throw new Error(INVALID_FILE_MESSAGE);

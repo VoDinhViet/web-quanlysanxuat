@@ -21,9 +21,6 @@ type RolePermissionsTableMeta = {
   onToggleCodes: (codes: PermissionCode[], checked: boolean) => void;
 };
 
-// Extends the app-wide `appTableFeatures` (src/lib/table-features.ts) with a `tableMeta` slot
-// — `tableMeta` is per-table by design (see `metaHelper`'s doc comment), since
-// `selected`/`onToggleCodes` only make sense for this one table.
 export const rolePermissionsTableFeatures = tableFeatures({
   ...appTableFeatures,
   tableMeta: metaHelper<RolePermissionsTableMeta>(),
@@ -141,7 +138,6 @@ export const rolePermissionsColumns = columnHelper.columns([
         const { selected, disabled, onToggleCodes } = getTableMeta(table);
         const permission = feature.byAction[action.key];
 
-        // Phân hệ không có quyền ở cột này: để trống, không vẽ ô checkbox giả.
         if (!permission) {
           return <div className="h-11" />;
         }

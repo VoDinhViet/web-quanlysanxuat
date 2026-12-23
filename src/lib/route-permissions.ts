@@ -4,34 +4,13 @@ import { hasPermission } from '@/lib/permissions';
 import type { PermissionCode } from '@/lib/types/permission.type';
 import type { FileRouteTypes } from '@/routeTree.gen';
 
-/**
- * Every `/manage` route, with `$param` placeholders exactly as a route match reports them.
- * A route split into its own layout route + data-owning child (see `architecture.md`'s
- * "Layer boundaries") produces an extra index-route fullPath ending in "/" — the same page,
- * same permission as its layout's own entry below, so it's excluded here rather than needing
- * a near-duplicate key per split route.
- */
 export type ManageRoutePath = Exclude<
   Extract<FileRouteTypes['fullPaths'], `/manage${string}`>,
   `${string}/`
 >;
 
-/** The `fullPath` of any matched route — spans the whole tree, including the root's `""`. */
 type MatchedRoutePath = MakeRouteMatchUnion['fullPath'];
 
-/**
- * The single source of truth for who may open which page. `Record` (not `Partial`) makes
- * this exhaustive by construction: adding a `/manage/*` route fails `pnpm typecheck` until
- * its access is declared here. `null` means any signed-in user.
- *
- * Read once, in the `(authed)` layout's `beforeLoad`, against the full destination match
- * array (verified against `@tanstack/router-core@1.171.18`: a parent route's `beforeLoad`
- * receives every child match about to render, not just its own) — see `guard.ts`'s
- * `requireRoutePermissions`. No page under `(authed)` needs its own guard.
- *
- * `/manage` MUST stay `null` — it is the redirect target for a denied route, so gating it
- * would bounce an unauthorized user in a loop.
- */
 const routePermissions: Record<ManageRoutePath, PermissionCode | null> = {
   '/manage': null,
 
@@ -54,8 +33,6 @@ const routePermissions: Record<ManageRoutePath, PermissionCode | null> = {
 
   '/manage/inventory-supplies': 'inventory:read',
   '/manage/inventory-products': 'inventory:read',
-  // Guarded on `inventory:read`, not a write permission: a read-only viewer should reach this
-  // screen. It has no write actions of its own — editing stays on the Products feature.
   '/manage/inventory-products/$itemId': 'inventory:read',
 
   '/manage/inventory-receipts': 'inventory:read',
@@ -90,19 +67,13 @@ const routePermissions: Record<ManageRoutePath, PermissionCode | null> = {
 
   '/manage/orders': 'orders:read',
   '/manage/orders/create': 'orders:create',
-  // Guarded on `orders:read`, not `orders:update`: a read-only viewer should reach this
-  // screen. The write action gates itself (`RoutePermissionGate route="/manage/orders/$orderId/update"`).
   '/manage/orders/$orderId': 'orders:read',
   '/manage/orders/$orderId/update': 'orders:update',
 
   '/manage/outbound-orders': 'outbound:read',
   '/manage/outbound-orders/create': 'outbound:create',
-  // No separate `/update` route (BUG-090) — sửa là edit-inline trên chính trang chi tiết
-  // (`?mode=edit`), gate bằng PermissionGate quanh nút "Sửa" chứ không phải route riêng.
   '/manage/outbound-orders/$outboundOrderId': 'outbound:read',
 
-  // The list route had no guard at all before this map — the only one missed. Its create/
-  // detail siblings already require `outsourcing:*`; this closes that gap.
   '/manage/outsourcing-orders': 'outsourcing:read',
   '/manage/outsourcing-orders/create': 'outsourcing:create',
   '/manage/outsourcing-orders/create-standalone': 'outsourcing:create',
@@ -128,8 +99,6 @@ const routePermissions: Record<ManageRoutePath, PermissionCode | null> = {
 
   '/manage/products': 'items:read',
   '/manage/products/create': 'items:create',
-  // Guarded on `items:read`, not `items:update`: a read-only viewer should reach this
-  // screen. The write actions gate themselves with PermissionGate.
   '/manage/products/$productId': 'items:read',
 
   '/manage/purchase-ledger': 'purchasing:read',
@@ -159,55 +128,31 @@ const routePermissions: Record<ManageRoutePath, PermissionCode | null> = {
   '/manage/suppliers/$supplierId': 'suppliers:read',
   '/manage/suppliers/$supplierId/update': 'suppliers:update',
 
-  // Units has no `units:*` permission of its own — it reuses `items:*`, matching the
-  // backend's route guards (`items:create`/`items:update`; there is no `items:delete`, so
-  // delete is also gated on `items:update`). Create/update aren't routes — they're dialogs
-  // opened from this list page — so they gate themselves with `PermissionGate` instead of
-  // an entry here (see UnitsPage.tsx/UnitsTableColumns.tsx).
   '/manage/units': 'items:read',
-  // Settings layout route is open to any user with permission to at least one sub-page.
-  // Child routes gate themselves with items:read / operations:read.
   '/manage/settings': null,
   '/manage/settings/units': 'items:read',
   '/manage/settings/item-categories': 'items:read',
   '/manage/settings/operations': 'operations:read',
 
-  // No `users:read` exists in the backend catalogue — reading the staff list is gated on
-  // `users:update`, matching the backend's own guard.
   '/manage/users': 'users:update',
   '/manage/users/create': 'users:create',
   '/manage/users/$userId/update': 'users:update',
 };
 
-/**
- * Widened view of `routePermissions`. `match.fullPath` spans every route in the tree
- * (including the root's `""`), so it can't index the exhaustive map above directly. A
- * mapped type carries an implicit index signature, so this assignment needs no cast.
- */
 const routePermissionsByPath: Readonly<
   Record<string, PermissionCode | null | undefined>
 > = routePermissions;
 
-/**
- * The permission a matched route requires, or `null` when any signed-in user may open it.
- * Takes a route `fullPath` (with `$param` placeholders) — not a resolved `location.pathname`,
- * which would never match a param segment and silently allow.
- */
 export function requiredPermissionForPath(
   path: MatchedRoutePath,
 ): PermissionCode | null {
   return routePermissionsByPath[path] ?? null;
 }
 
-/**
- * Cho biết người dùng với danh sách quyền `permissions` có được phép truy cập `path` hay không.
- */
 export function canAccessRoute(
   path: ManageRoutePath,
   permissions: string[],
 ): boolean {
-  // `/manage` stays open to everyone in `routePermissions` (redirect target), but its
-  // dashboard content is reports — so the sidebar entry follows `reports:read`.
   if (path === '/manage') {
     return hasPermission(permissions, 'reports:read');
   }
@@ -221,11 +166,6 @@ export function canAccessRoute(
   return required === null || hasPermission(permissions, required);
 }
 
-/**
- * First list page (in `routePermissions` order) the user may read — where a user without
- * dashboard access lands instead. `$param` routes and non-`:read` entries are skipped, so it
- * only ever picks a plain list route. `null` when the user can read nothing.
- */
 export function firstReadableRoute(permissions: string[]): string | null {
   const found = Object.entries(routePermissions).find(
     ([path, required]) =>

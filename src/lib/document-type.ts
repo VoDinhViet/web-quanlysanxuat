@@ -16,16 +16,12 @@ export type DocumentTypeInfo = {
   typeName: string;
 };
 
-/**
- * Nhận diện loại tài liệu trong môi trường sản xuất theo phong cách tối giản, tinh tế.
- */
 export function getDocumentTypeInfo(
   mimetype: string,
   filename: string,
 ): DocumentTypeInfo {
   const ext = filename.split('.').pop()?.toLowerCase() ?? '';
 
-  // 1. Bản vẽ kỹ thuật CAD / Visio
   if (
     ext === 'dwg' ||
     ext === 'dxf' ||
@@ -40,7 +36,6 @@ export function getDocumentTypeInfo(
     };
   }
 
-  // 2. Tài liệu PDF
   if (ext === 'pdf' || mimetype === 'application/pdf') {
     return {
       icon: FileText,
@@ -49,7 +44,6 @@ export function getDocumentTypeInfo(
     };
   }
 
-  // 3. Bảng tính Excel / BOM
   if (
     ext === 'xlsx' ||
     ext === 'xls' ||
@@ -67,7 +61,6 @@ export function getDocumentTypeInfo(
     };
   }
 
-  // 4. Văn bản Word
   if (
     ext === 'docx' ||
     ext === 'doc' ||
@@ -84,7 +77,6 @@ export function getDocumentTypeInfo(
     };
   }
 
-  // 5. Trình chiếu Slide
   if (
     ext === 'pptx' ||
     ext === 'ppt' ||
@@ -99,7 +91,6 @@ export function getDocumentTypeInfo(
     };
   }
 
-  // 6. Tập tin nén
   if (
     ext === 'zip' ||
     ext === 'rar' ||
@@ -117,7 +108,6 @@ export function getDocumentTypeInfo(
     };
   }
 
-  // 7. Hình ảnh minh họa
   if (
     ext === 'jpg' ||
     ext === 'jpeg' ||
@@ -132,7 +122,6 @@ export function getDocumentTypeInfo(
     };
   }
 
-  // 8. Video
   if (
     ext === 'mp4' ||
     ext === 'mov' ||
@@ -146,7 +135,6 @@ export function getDocumentTypeInfo(
     };
   }
 
-  // Mặc định
   return {
     icon: File,
     label: ext ? ext.toUpperCase().slice(0, 4) : 'FILE',

@@ -1,8 +1,5 @@
 import { z } from 'zod';
 
-// Wire contract for POST /api/purchase-requests/:purchaseRequestId/archive — shared by
-// ArchivePurchaseRequestDialog's form and the server function's validator. The backend copies the
-// reason into each line it marks "Không mua", whose column holds 500 characters.
 export const archivePurchaseRequestSchema = z.object({
   purchaseRequestId: z.uuid(),
   reason: z

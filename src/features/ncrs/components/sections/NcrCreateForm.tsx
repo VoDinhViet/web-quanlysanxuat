@@ -52,7 +52,6 @@ const typeCardOptions: RadioCardOption<NcrType>[] = [
   },
 ];
 
-// Manual NCR-NB / NCR-KH. NCR-NB from an OQC sàng lọc is created by the backend, never here.
 export function NcrCreateForm() {
   const navigate = useNavigate({ from: '/manage/ncrs/create' });
   const queryClient = useQueryClient();
@@ -87,7 +86,6 @@ export function NcrCreateForm() {
 
   function handleItemChange(item: Item | undefined) {
     setSelectedItem(item);
-    // The order list belongs to one product, so a stale pick must not outlive it.
     form.setFieldValue('orderId', '');
     setSelectedOrder(null);
   }

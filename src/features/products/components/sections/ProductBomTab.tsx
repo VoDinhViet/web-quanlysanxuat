@@ -21,8 +21,6 @@ type ProductBomTabProps = {
   product: Item;
 };
 
-// The product's BOM tree. Each add dialog opens with a step preselected: the step it was opened
-// from, or the first step from node 0. `null` means closed.
 export function ProductBomTab({ product }: ProductBomTabProps) {
   const canEdit = useHasPermission('items:bom-manage');
   const [supplyOperationId, setSupplyOperationId] = useState<string | null>(

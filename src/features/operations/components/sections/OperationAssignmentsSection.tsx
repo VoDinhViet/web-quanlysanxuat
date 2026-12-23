@@ -60,7 +60,6 @@ export function OperationAssignmentsSection({
   const [positionId, setPositionId] = useState<string | undefined>();
 
   const departmentsQuery = useQuery(departmentOptionsQueryOptions());
-  // Chức vụ thuộc đúng một phòng ban, nên chỉ tải khi đã chọn phòng ban.
   const positionsQuery = useQuery({
     ...positionOptionsQueryOptions(departmentId ?? ''),
     enabled: Boolean(departmentId),

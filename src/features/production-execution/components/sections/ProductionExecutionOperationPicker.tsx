@@ -31,8 +31,6 @@ const operationSortOptions: { value: OperationSort; label: string }[] = [
 
 const skeletonKeys = Array.from({ length: 12 }, (_, index) => index);
 
-// "CHỌN CÔNG ĐOẠN" — lưới thẻ radio. Cùng query key với ProductionExecutionPage.tsx (dùng để
-// tự chọn công đoạn đầu tiên) — React Query dùng chung cache, không gọi API 2 lần.
 export function ProductionExecutionOperationPicker() {
   const search = useSearch({
     from: '/(authed)/manage_/production-execution/',

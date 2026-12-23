@@ -24,16 +24,11 @@ type EvidenceUploadFieldProps = {
   onChange: (
     value: FileFieldValue[] | ((prev: FileFieldValue[]) => FileFieldValue[]),
   ) => void;
-  // Must map to FileKind.EVIDENCE on the backend (images + documents).
   uploadType: UploadType;
   disabled?: boolean;
-  // Lets the parent block submit/close while a photo is still uploading.
   onUploadingChange?: (isUploading: boolean) => void;
 };
 
-// Optional evidence attached when a warehouse document is confirmed (supplier return, stock issue):
-// images and documents, same shape as JobOperationReportEvidenceField. "Chụp ảnh" opens the rear
-// camera on a phone.
 export function EvidenceUploadField({
   value,
   onChange,
@@ -71,7 +66,6 @@ export function EvidenceUploadField({
 
   const handleCameraCapture = (event: ChangeEvent<HTMLInputElement>) => {
     const photos = Array.from(event.target.files ?? []);
-    // Reset so taking the same shot again still fires `change`.
     event.target.value = '';
     if (photos.length > 0) uploadFiles(photos);
   };

@@ -68,9 +68,6 @@ function buildStatTiles(stats: SupplierStats): StatTile[] {
 
 const gridClassName = 'grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4';
 
-// Route loader only prefetches this (see manage_/suppliers.tsx) — it doesn't
-// block the route, so this component reads it itself via a plain useQuery
-// instead of useSuspenseQuery.
 export function SupplierStatCards() {
   const statsQuery = useQuery(supplierStatsQueryOptions());
 
@@ -94,8 +91,6 @@ export function SupplierStatCards() {
     );
   }
 
-  // Stats are a secondary block on this page — a failed fetch hides the row
-  // rather than replacing the whole page with an error screen.
   if (statsQuery.isError) {
     return null;
   }

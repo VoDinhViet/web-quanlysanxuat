@@ -23,7 +23,6 @@ export const updateItemCategory = createServerFn({ method: 'POST' })
   .validator(
     updateItemCategorySchema.transform((value) => ({
       ...value,
-      // PATCH: an omitted key means "leave unchanged", so clearing needs an explicit null.
       description: emptyToNull(value.description),
     })),
   )

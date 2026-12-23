@@ -6,7 +6,6 @@ import { decimalFormatter } from '@/lib/currency';
 type NcrQuantitySplitProps = {
   disabled: boolean;
   isNgQtyLocked: boolean;
-  // NCR from a Job operation: special acceptance or remake of the sub-assembly, no repair.
   isOperationNcr: boolean;
   unitName: string | undefined;
 };
@@ -18,8 +17,6 @@ const defaultProps: NcrQuantitySplitProps = {
   unitName: undefined,
 };
 
-// NG quantity split into repair / remake (special acceptance / remake for an operation NCR), with
-// the rest shown as "chỉ ghi nhận".
 export const NcrQuantitySplit = withForm({
   defaultValues: updateNcrFormDefaultValues,
   props: defaultProps,

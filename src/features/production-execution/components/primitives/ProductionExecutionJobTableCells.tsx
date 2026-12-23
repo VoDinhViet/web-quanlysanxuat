@@ -93,9 +93,6 @@ export function ProductionExecutionEvaluationBadge({
 
 type ProductionExecutionJobActionsCellProps = {
   productionJobId: string;
-  // Công đoạn của chính dòng này — khi xem "Tất cả công đoạn" mỗi dòng một công đoạn khác nhau nên
-  // không đọc từ route search. Trang chi tiết cần đúng operationId này để BE lọc bảng chi tiết
-  // (GET .../operations?operationId=...).
   operationId: string;
 };
 
@@ -126,8 +123,6 @@ const lifecycleBadgeClassNames: Record<ProductionJobStatus, string> = {
   [ProductionJobStatus.COMPLETED]: 'bg-success/10 text-success',
 };
 
-// Trạng thái vòng đời của cả Job (PENDING → … → COMPLETED) — khác badge "Trạng thái" phía trên là
-// tiến độ của MỘT công đoạn trên Job.
 export function ProductionExecutionJobLifecycleBadge({
   status,
 }: {

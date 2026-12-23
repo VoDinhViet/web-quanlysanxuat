@@ -25,10 +25,6 @@ type SendQuotationDialogProps = {
   trigger: ReactElement;
 };
 
-// DRAFT or REJECTED (resend) → PENDING_APPROVAL — the backend validates every vật tư has ≥1 NCC and every NCC has a
-// non-null unitPrice (purchase_quotation.error.item_without_supplier/missing_unit_price); this
-// dialog surfaces those as mutation.error.message rather than pre-computing the same check
-// client-side.
 export function SendQuotationDialog({
   purchaseQuotation,
   trigger,

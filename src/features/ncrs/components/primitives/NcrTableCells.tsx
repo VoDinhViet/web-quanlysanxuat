@@ -12,7 +12,6 @@ type NcrActionsCellProps = {
   ncr: Pick<Ncr, 'id'>;
 };
 
-// No delete here: the backend has no NCR delete — an NCR is closed or rejected from its detail.
 export function NcrActionsCell({ ncr }: NcrActionsCellProps) {
   return (
     <div className="flex items-center justify-center gap-1.5">

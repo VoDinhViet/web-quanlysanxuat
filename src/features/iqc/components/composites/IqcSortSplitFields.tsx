@@ -5,17 +5,10 @@ import { cn, roundDecimal } from '@/lib/utils';
 type IqcSortSplitFieldsProps = {
   form: IqcDetailFormApi;
   quantity: number;
-  // null khi lô kiểm là node COMPONENT nhận về từ OS-IN (không phải một item, không có ĐVT) —
-  // nhãn/banner bỏ hẳn phần đơn vị thay vì hiện ngoặc rỗng.
   unitName: string | null;
   disabled?: boolean;
 };
 
-// Only rendered when disposition = SORT (see IqcDispositionCard.tsx). QC chỉ nhập SL NG (trả
-// NCC) — SL OK tự tính = Tổng SL − SL NG qua `listeners.onChange`, khớp sẵn CHECK
-// `chk_quality_inspection_results_ok_ng_qty_total` ở backend nên không còn cảnh gõ tay 2 số rồi
-// tự cộng lệch tổng. `okQty` vẫn là field thật trong form (gửi cùng `ngQty` lên
-// confirm-iqc), chỉ không còn ô nhập trực tiếp.
 export function IqcSortSplitFields({
   form,
   quantity,

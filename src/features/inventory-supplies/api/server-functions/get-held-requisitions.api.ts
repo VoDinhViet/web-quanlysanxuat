@@ -29,8 +29,6 @@ const getHeldRequisitionsSchema = z.object({
   type: z.enum(['PRODUCTION', 'OTHER']).optional(),
 });
 
-// `GET /api/inventory-supplies/:itemId/held-requisitions` — các phiếu lãnh `APPROVED` đang giữ
-// vật tư, kèm `totalQuantity` của toàn bộ kết quả lọc.
 export const getHeldRequisitions = createServerFn({ method: 'GET' })
   .validator(getHeldRequisitionsSchema)
   .handler(async ({ data }): Promise<HeldRequisitionsResult> => {

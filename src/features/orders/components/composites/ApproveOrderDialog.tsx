@@ -24,7 +24,6 @@ type ApproveOrderDialogProps = {
   trigger: ReactElement;
 };
 
-// PENDING_CONFIRMATION → AWAITING_PRODUCTION — director-level (orders:approve).
 export function ApproveOrderDialog({
   order,
   trigger,

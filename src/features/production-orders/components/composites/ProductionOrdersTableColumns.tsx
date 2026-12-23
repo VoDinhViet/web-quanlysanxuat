@@ -14,7 +14,6 @@ const productionOrderColumnHelper = createColumnHelper<
   ProductionOrder
 >();
 
-// No "Ngày tạo"/"Người tạo" columns — ProductionOrderRes doesn't expose createdAt/creator.
 export const productionOrderColumns = productionOrderColumnHelper.columns([
   productionOrderColumnHelper.accessor('code', {
     header: 'Mã LSX',

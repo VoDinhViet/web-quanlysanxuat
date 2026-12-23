@@ -28,10 +28,6 @@ type PurchaseOrderCloseDialogProps = {
   trigger: ReactElement;
 };
 
-// Partially received ORDERED PO → closed early: each line's quantity drops to what was actually
-// received, lines with nothing received are removed, a payment request is generated for the
-// received amount. The preview amounts come from the backend (`earlyCloseAmount` per line and
-// `earlyCloseTotalAmount`), so they match the payment request it will generate.
 export function PurchaseOrderCloseDialog({
   purchaseOrder,
   trigger,
@@ -42,8 +38,6 @@ export function PurchaseOrderCloseDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-4xl">
-        {/* The dialog unmounts content while closed, so the form (and its mutation state)
-            re-mounts fresh each time the dialog opens. */}
         <PurchaseOrderCloseForm
           purchaseOrder={purchaseOrder}
           onClose={() => setOpen(false)}

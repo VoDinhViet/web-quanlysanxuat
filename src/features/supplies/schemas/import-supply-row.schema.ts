@@ -34,8 +34,6 @@ const optionalNumber = z
   )
   .transform((value) => (value === '' ? undefined : parseCellNumber(value)));
 
-// One Excel row as the user edits it (all cells are strings). Limits mirror the backend's
-// ITEM_IMPORT_FIELDS; the parsed output is already the wire shape for POST /api/items/import.
 export const importSupplyRowSchema = z.object({
   code: requiredText(50),
   revision: optionalText(50),

@@ -36,7 +36,6 @@ function isXlsxFile(file: File) {
   );
 }
 
-// Ba cách đưa file vào như các ô tải lên khác: kéo thả, bấm chọn, hoặc Ctrl+V file đã copy.
 export function InventoryImportDropzone({
   file,
   disabled,

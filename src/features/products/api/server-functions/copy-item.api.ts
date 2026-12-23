@@ -20,8 +20,6 @@ function resolveCopyItemErrorMessage(error: unknown): string {
   }
 }
 
-// POST /api/items/:id/copy — the copy keeps the source's `code`; the backend returns 204, the
-// caller invalidates ["items"] and re-navigates to the list itself (no id/code to jump to here).
 export const copyItem = createServerFn({ method: 'POST' })
   .validator(copyProductSchema)
   .handler(async ({ data }): Promise<void> => {

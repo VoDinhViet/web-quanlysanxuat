@@ -3,8 +3,6 @@ import { z } from 'zod';
 import { fileFieldSchema } from '@/lib/file-field.schema';
 import { emptyToUndefined } from '@/lib/zod-transforms';
 
-// Tên field khớp PostSupplierReturnReqDto (be-quanlysanxuat) — cả `note` lẫn `files` đều tuỳ chọn,
-// cùng khuôn create-job-operation-report.schema.ts.
 export const postSupplierReturnSchema = z.object({
   note: z
     .string()

@@ -201,8 +201,6 @@ export function InventoryRequisitionItemsSection({
   detail,
 }: InventoryRequisitionItemsSectionProps) {
   const canUpdate = useHasPermission('inventory-requisitions:update');
-  // Phiếu `REJECTED` cũng sửa được: BE tự đưa về `DRAFT` ngay lúc lưu (`ensureRequisitionEditable`),
-  // sau đó người dùng bấm "Gửi duyệt" như phiếu nháp.
   const editableStatuses: InventoryRequisitionStatus[] = [
     InventoryRequisitionStatus.DRAFT,
     InventoryRequisitionStatus.REJECTED,
@@ -372,7 +370,6 @@ function InventoryRequisitionQuantityCell({
 }) {
   const queryClient = useQueryClient();
   const updateRequisitionFn = useServerFn(updateInventoryRequisition);
-  // Số đang gõ; null nghĩa là ô hiển thị số lượng đã lưu trên server.
   const [draftQuantity, setDraftQuantity] = useState<number | null>(null);
   const value = draftQuantity ?? item.quantity;
 

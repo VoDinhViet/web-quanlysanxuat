@@ -38,8 +38,6 @@ export function BusinessPartnerCombobox({
     placeholderData: keepPreviousData,
   });
 
-  // `selectedPartnerId` có thể đến từ URL (tải lại trang, link chia sẻ) khi chưa chọn gì trong
-  // phiên này — lúc đó lấy tên khách hàng theo id để ô vẫn hiện đúng tên.
   const isRestoredFromId =
     Boolean(selectedPartnerId) && selected?.id !== selectedPartnerId;
   const { data: restored } = useQuery({

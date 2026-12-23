@@ -9,12 +9,6 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
-/**
- * Light/dark/system switcher for the header. The two icons swap purely via the
- * `dark:` CSS variant (no `useTheme` read during render), so it stays
- * hydration-safe — no `mounted` guard or flash. `next-themes` is already mounted
- * in `src/routes/__root.tsx`.
- */
 export function ThemeToggle() {
   const { setTheme } = useTheme();
 

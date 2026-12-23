@@ -32,8 +32,6 @@ type PurchaseOrderCurrencyFieldProps = {
   editable: boolean;
 };
 
-// The order starts in the quoted currency. Changing it makes the backend recompute every unit
-// price and the other cost with the exchange rate, so it is confirmed in a dialog first.
 export function PurchaseOrderCurrencyField({
   purchaseOrder,
   editable,

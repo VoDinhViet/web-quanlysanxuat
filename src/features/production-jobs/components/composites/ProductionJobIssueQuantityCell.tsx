@@ -9,13 +9,9 @@ import type { ProductionJobIssue } from '@/lib/types/production-job.type';
 type ProductionJobIssueQuantityCellProps = {
   productionJobId: string;
   issue: ProductionJobIssue;
-  // Job PENDING: ô nhập sửa được; còn lại chỉ đọc.
   isEditable: boolean;
 };
 
-// Ô "SL cần" sửa ngay trên bảng. Lưu khi rời ô hoặc nhấn Enter (không lưu theo từng phím — mỗi
-// phím gọi API sẽ mất focus giữa chừng); Esc bỏ thay đổi. Số lượng không hợp lệ (trống, <= 0) hoặc
-// không đổi thì không gọi API, ô trở về số hiện tại.
 export function ProductionJobIssueQuantityCell({
   productionJobId,
   issue,
@@ -42,9 +38,7 @@ type QuantityInputProps = Pick<
 >;
 
 function QuantityInput({ productionJobId, issue }: QuantityInputProps) {
-  // `null` = không đang sửa, hiển thị số từ server; có giá trị = bản nháp người dùng đang gõ.
   const [draft, setDraft] = useState<number | undefined | null>(null);
-  // Esc blur ô trước khi state kịp về `null` — cờ này báo cho `commit` biết là bỏ, không lưu.
   const isCancelled = useRef(false);
   const { mutate: save, isPending } = useUpdateProductionJobIssue();
 
@@ -78,7 +72,6 @@ function QuantityInput({ productionJobId, issue }: QuantityInputProps) {
       allowNegative={false}
       disabled={isPending}
       onValueChange={(values, source) => {
-        // Bỏ qua lần đồng bộ do prop `value` đổi, chỉ nhận thao tác gõ của người dùng.
         if (source.source === 'event') setDraft(values.floatValue);
       }}
       onBlur={commit}

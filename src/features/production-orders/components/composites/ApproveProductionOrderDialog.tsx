@@ -25,8 +25,6 @@ type ApproveProductionOrderDialogProps = {
   trigger: ReactElement;
 };
 
-// PENDING → APPROVED, one-way — no un-approve route exists. Approving also pushes the underlying
-// order to IN_PROGRESS in the same backend transaction, so both query roots get invalidated.
 export function ApproveProductionOrderDialog({
   production,
   trigger,

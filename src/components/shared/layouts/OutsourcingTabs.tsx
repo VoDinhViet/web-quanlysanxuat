@@ -24,9 +24,6 @@ const tabs: TabItem[] = [
   },
 ];
 
-// Nav strip chuyển giữa OS-OUT/OS-IN — dùng chung ở cả OutsourcingOrdersPage.tsx và
-// OutsourcingReceiptsPage.tsx nên không thuộc riêng feature nào (xem "Layer boundaries" trong
-// architecture.md), sống ở đây thay vì trong outsourcing-orders/components/.
 export function OutsourcingTabs() {
   const { pathname } = useLocation();
 

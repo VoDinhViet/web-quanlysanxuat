@@ -14,11 +14,6 @@ type OrderDetailStatTilesProps = {
   items: OrderItem[];
 };
 
-// A single row of 4 flat tinted boxes beside the meta grid in
-// OrderDetailSummaryCard. "Đã giao"/"Còn lại" derive from each line's real
-// `issuedQty` (see OrderItem in order.type.ts) — the delivered share of
-// order.subtotal (goods only, pre-VAT/shipping) is applied to order.totalVnd
-// so the 2 value tiles still sum to "Tổng giá trị" exactly.
 export function OrderDetailStatTiles({
   order,
   items,

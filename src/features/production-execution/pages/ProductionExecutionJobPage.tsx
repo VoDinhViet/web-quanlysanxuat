@@ -40,7 +40,6 @@ export function ProductionExecutionJobPage() {
     from: '/(authed)/manage_/production-execution_/$productionJobId',
   });
 
-  // Mọi dữ liệu của trang phụ thuộc công đoạn đang chọn — thiếu thì quay về màn chọn công đoạn.
   if (!operationId) {
     return (
       <Navigate
@@ -70,12 +69,10 @@ function ProductionExecutionJobContent({
 }: ProductionExecutionJobContentProps) {
   const [activeTab, setActiveTab] = useState<string>('parts');
   const [partSearch, setPartSearch] = useState('');
-  // Header Job kèm ảnh sản phẩm tổng — BE kiểm công đoạn đang chọn nằm trong phạm vi được phân công.
   const { data: job } = useSuspenseQuery(
     productionExecutionJobQueryOptions(productionJobId, operationId),
   );
 
-  // BE lọc sẵn theo công đoạn đang chọn (`operationId` trên URL), mỗi node kèm công đoạn kế tiếp.
   const operationsQuery = useQuery(
     productionExecutionJobOperationsQueryOptions(productionJobId, operationId),
   );
@@ -85,7 +82,6 @@ function ProductionExecutionJobContent({
     [operationsQuery.data],
   );
 
-  // Thông tin số lượng đã gửi cho công đoạn gia công ngoài — cần quyền xem gia công ngoài.
   const canReadOutsourcing = useHasPermission('outsourcing:read');
   const outsourceableQuery = useQuery({
     ...outsourceableOperationsQueryOptions({

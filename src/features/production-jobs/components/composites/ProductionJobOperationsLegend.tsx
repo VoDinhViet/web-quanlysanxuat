@@ -20,16 +20,11 @@ const statuses = Object.keys(
 ) as OperationProgressStatus[];
 
 type ActionRow = {
-  // Loose enough to cover both lucide's LucideIcon and Solar's icon component — the two libraries
-  // don't share an exported prop type, and `className` is all this list actually uses.
   icon: ComponentType<{ className?: string }>;
   label: string;
   description: string;
 };
 
-// "Nhập báo cáo" dùng NotebookPen (lucide) — icon y hệt nút "Nhập báo cáo" thật ở cột Thao tác.
-// 2 dòng còn lại dùng đúng icon lucide 2 nút toolbar đang khoá (ProductionJobOperationsTab.tsx)
-// — icon ở đây phải khớp icon thật để người dùng đối chiếu được.
 const actions: ActionRow[] = [
   {
     icon: NotebookPen,
@@ -57,18 +52,9 @@ const actions: ActionRow[] = [
   },
 ];
 
-// Chú thích cho tab "Công đoạn sản xuất" — nằm full-width dưới bảng (ProductionJobOperationsTab.tsx),
-// 3 cột ngang trên màn lớn, xếp chồng dọc trên mobile — đúng khuôn card tĩnh
-// InventoryIssuesLegend.tsx/InventoryRequisitionsLegend.tsx (không Collapsible — không Legend nào trong
-// repo thu gọn được), chỉ đổi 2 cột thành 3. Mục 1 lấy thẳng
-// operationProgressStatusStyles/Descriptions từ ProductionJobOperationsTable.tsx nên không thể
-// lệch màu/nhãn với badge "Trạng thái" thật. Mục 2 chỉ có 1 chức năng thật (Nhập báo cáo, dùng
-// đúng nút thật đã có) — 2 dòng còn lại là toolbar đang khoá, ghi rõ "chưa được xây dựng" đúng
-// chữ DisabledAction đang dùng, không suy diễn ngưỡng gửi/nhận chưa tồn tại trên DTO.
 export function ProductionJobOperationsLegend() {
   return (
     <div className="grid grid-cols-1 gap-4 rounded-lg bg-card p-3 text-xs shadow-card sm:p-4 lg:grid-cols-3">
-      {/* Giải thích trạng thái */}
       <div className="space-y-2.5">
         <div className="flex items-center gap-1.5 font-medium text-foreground">
           <Info className="size-4 text-primary" />
@@ -94,7 +80,6 @@ export function ProductionJobOperationsLegend() {
         </ul>
       </div>
 
-      {/* Chức năng thao tác */}
       <div className="space-y-2.5 border-t border-border/60 pt-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-5">
         <div className="flex items-center gap-1.5 font-medium text-foreground">
           <MousePointerClick className="size-4 text-primary" />
@@ -115,7 +100,6 @@ export function ProductionJobOperationsLegend() {
         </ul>
       </div>
 
-      {/* Ghi chú */}
       <div className="space-y-2.5 border-t border-border/60 pt-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-5">
         <div className="flex items-center gap-1.5 font-medium text-foreground">
           <Lightbulb className="size-4 text-amber-500" />

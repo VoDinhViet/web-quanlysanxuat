@@ -8,7 +8,6 @@ type OperationUserCellProps = {
   user: UserListItem;
 };
 
-// Avatar + full name, the identity cell shared by the assigned-staff table and the bulk-assign dialog.
 export function OperationUserCell({ user }: OperationUserCellProps) {
   return (
     <div className="flex min-w-0 items-center gap-3">

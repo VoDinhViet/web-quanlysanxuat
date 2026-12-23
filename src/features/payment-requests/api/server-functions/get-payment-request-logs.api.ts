@@ -17,7 +17,6 @@ function resolveGetPaymentRequestLogsErrorMessage(error: unknown): string {
   }
 }
 
-// No filters beyond pagination — GetPaymentRequestLogsReqDto is bare PageOptionsDto.
 export const getPaymentRequestLogs = createServerFn({ method: 'GET' })
   .validator(
     z.object({

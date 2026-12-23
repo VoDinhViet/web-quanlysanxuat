@@ -40,8 +40,6 @@ export function OrderDetailPage() {
         <OrderRejectionNotice order={order} />
         <OrderCompletionNotice order={order} />
 
-        {/* minmax(0,1fr) (not 1fr) so the items table scrolls inside its own
-            column instead of blowing the grid out horizontally. */}
         <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
           <div className="flex min-w-0 flex-col gap-4">
             <OrderDetailInfoCard order={order} />

@@ -25,7 +25,6 @@ export function ProductionJobSuppliedByCell({
       <SuppliedBySelect
         aria-label="Nguồn vật tư"
         className="h-7 w-32"
-        // A null source counts as purchased, like the backend.
         value={suppliedBy ?? 'PURCHASED'}
         disabled={isPending}
         onValueChange={(nextSuppliedBy) =>

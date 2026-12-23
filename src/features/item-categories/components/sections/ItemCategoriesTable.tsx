@@ -26,8 +26,6 @@ type ItemCategoriesTableProps = {
   hasFilter: boolean;
 };
 
-// No server pagination: GET /item-categories returns the whole (small) catalogue, so paging is
-// local.
 export function ItemCategoriesTable({
   itemCategories,
   isPending,
@@ -36,7 +34,6 @@ export function ItemCategoriesTable({
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState<PageSize>(10);
 
-  // Clamp so deleting the last row of the last page doesn't strand the user on an empty page.
   const lastPage = Math.max(1, Math.ceil(itemCategories.length / pageSize));
   const currentPage = Math.min(page, lastPage);
   const pageItemCategories = itemCategories.slice(

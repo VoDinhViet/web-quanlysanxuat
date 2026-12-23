@@ -4,9 +4,6 @@ import { createSupplySchema } from '@/features/supplies/schemas/create-supply.sc
 import { resolveApiFileId } from '@/lib/file-field.schema';
 import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
-// `image` carries a display URL the backend has no field for — only the file id goes on the
-// wire. `type` isn't a form field — this feature only ever creates SUPPLY (vật tư) items, so it's
-// fixed here rather than carried through the form/schema.
 const createSupplyPayloadSchema = createSupplySchema.transform(
   ({ image, ...rest }) => ({
     ...rest,

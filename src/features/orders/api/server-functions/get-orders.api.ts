@@ -17,10 +17,6 @@ type OrdersQueryParams = {
   order?: SortOrder;
 };
 
-// Empty `q` has to drop out entirely — the backend 422s on a present-but-empty `q` (see
-// get-business-partner-options.ts). `orderDateFrom`/`orderDateTo` rename to `startDate`/`endDate` here —
-// GetOrdersReqDto's field names, which filter on `dueDate`, not `orderDate` (the URL param
-// names stay as-is so existing shared links keep working; only the wire shape changes).
 const getOrdersParamsSchema = ordersSearchSchema.transform(
   ({ q, orderDateFrom, orderDateTo, ...rest }): OrdersQueryParams => ({
     ...rest,
@@ -47,7 +43,6 @@ export const getOrders = createServerFn({ method: 'GET' })
   .validator(getOrdersParamsSchema)
   .handler(async ({ data }): Promise<PaginatedResponse<Order>> => {
     try {
-      // `data` is already wire-shaped — no mapping step left in the handler.
       const response = await http.get<PaginatedResponse<Order>>('/api/orders', {
         params: data,
       });

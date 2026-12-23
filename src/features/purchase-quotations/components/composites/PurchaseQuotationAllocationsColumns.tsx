@@ -14,9 +14,6 @@ const purchaseQuotationAllocationColumnHelper = createColumnHelper<
   PurchaseQuotationItemAllocationDetail
 >();
 
-// Read-only, same header/cell classes as PurchaseQuotationSupplierCompareColumns.tsx's inner
-// columns (h-8 header, text-xs labels) — the two nested tables sit stacked in the same outer
-// row, so they read as one visual family.
 export const purchaseQuotationAllocationsColumns =
   purchaseQuotationAllocationColumnHelper.columns([
     purchaseQuotationAllocationColumnHelper.accessor(

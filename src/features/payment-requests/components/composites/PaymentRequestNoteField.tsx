@@ -14,8 +14,6 @@ type PaymentRequestNoteFieldProps = {
   editable: boolean;
 };
 
-// Cùng khuôn PaymentRequestInvoiceField: giữ state cục bộ tới khi blur, resync trong render khi
-// server trả giá trị khác. Chưa có ghi chú riêng của YCTT thì hiện ghi chú của PO (PH-132).
 export function PaymentRequestNoteField({
   paymentRequestId,
   note,

@@ -16,9 +16,6 @@ import { buildOptionsFromLabels } from '@/lib/utils';
 
 const discountTypeOptions = buildOptionsFromLabels(orderDiscountTypeLabels);
 
-// Nửa cuối bước ③ đã gộp (CreateOrderStepsTabs.tsx): 4 field tiền qua AppFormFields.tsx's kit +
-// preview tổng tiền đọc trực tiếp từ form qua form.Subscribe. Render bởi
-// CreateOrderConfirmSection.tsx.
 export const CreateOrderTotalsSummary = withForm({
   defaultValues: createOrderFormDefaultValues,
   props: { disabled: false },
@@ -92,9 +89,6 @@ export const CreateOrderTotalsSummary = withForm({
   },
 });
 
-// `form.Subscribe` với selector trả **object** (không phải tuple — giữ đúng kiểu từng field,
-// tránh cast lại) vì cần nhiều field cùng lúc trong 1 lần render, đúng rule trong
-// forms-and-ui.md.
 const OrderTotalsPreview = withForm({
   defaultValues: createOrderFormDefaultValues,
   props: {},

@@ -39,10 +39,6 @@ import { appTableFeatures } from '@/lib/table-features';
 import type { OutsourceableOperation } from '@/lib/types/outsourcing-order.type';
 import { cn } from '@/lib/utils';
 
-// Item form value mirrors OutsourceableOperation field-for-field (xem create-outsourcing-order.schema.ts)
-// cộng 4 field nhập mới, nên chọn 1 dòng chỉ cần spread — không liệt kê lại từng ref lồng thủ công.
-// SL gửi lần này mặc định bằng toàn bộ "Còn được phép gửi" — người dùng chỉnh xuống ở bước ② nếu
-// chỉ gửi một phần, thay vì phải gõ lại từ ô trống mỗi dòng.
 function buildPickedOutsourcingOrderItem(
   row: OutsourceableOperation,
 ): CreateOutsourcingOrderItemValue {
@@ -59,11 +55,8 @@ export const CreateOutsourcingOrderPickerSection = withForm({
   defaultValues: createOutsourcingOrderFormDefaultValues,
   props: {
     disabled: false,
-    // Deep-link tuỳ chọn (xem OutsourcingOrderForm.tsx) — chỉ seed giá trị khởi tạo cho 2
-    // filter bên dưới, không tự động tick chọn dòng nào.
     initialProductionJobId: undefined as string | undefined,
     initialOperationId: undefined as string | undefined,
-    // Phiếu đang sửa: SL của chính nó không bị trừ khỏi "còn được gửi" ở picker.
     editingOutsourcingOrderId: undefined as string | undefined,
   },
   render: function Render({
@@ -85,13 +78,9 @@ export const CreateOutsourcingOrderPickerSection = withForm({
     const { options: jobOptions } = useGetProductionJobOptions();
     const { options: operationOptions } = useGetOperationOptions();
 
-    // `useField`, not `form.Field`'s render-prop — useReactTable/useMemo below are real hooks,
-    // same reasoning as PurchaseRequestCreateSupplyPickerSection.tsx.
     const itemsField = useField({ form, name: 'items' });
     const items = itemsField.state.value;
 
-    // Một phiếu chỉ gửi 1 công đoạn: dòng đầu tiên được tích khóa công đoạn của cả phiếu. Các dòng
-    // công đoạn khác vẫn hiện nhưng bị vô hiệu hóa (không lọc ẩn đi) — bỏ chọn hết là mở lại.
     const lockedItem = items.at(0);
     const lockedOperationKey = lockedItem
       ? getOutsourcingItemOperationKey(lockedItem)
@@ -143,9 +132,6 @@ export const CreateOutsourcingOrderPickerSection = withForm({
       () => rows.filter((row) => !isRowLocked(row)),
       [rows, isRowLocked],
     );
-    // Chọn cả trang chỉ hợp lệ khi mọi dòng chọn được cùng một công đoạn. Không cần thêm nhánh
-    // `lockedOperationKey !== undefined` (isRowLocked đã loại mọi dòng khác key, nên các dòng còn
-    // lại tất yếu cùng key) lẫn `length > 0` (size === 1 đã bao hàm).
     const canToggleAll =
       new Set(pickableRows.map(getOutsourcingItemOperationKey)).size === 1;
 

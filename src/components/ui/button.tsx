@@ -59,8 +59,6 @@ function Button({
   );
 }
 
-// Router-compatible Button link, following TanStack Router's own recommended pattern
-// (https://tanstack.com/router/latest/docs/how-to/integrate-shadcn-ui#create-router-compatible-button-links).
 const LinkButton = createLink(Button);
 
 export { Button, buttonVariants, LinkButton };

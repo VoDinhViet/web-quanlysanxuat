@@ -10,7 +10,6 @@ type BadgeStyle = {
   dot: string;
 };
 
-// Same palette idiom as PurchaseOrderBadges.tsx.
 export const paymentRequestStatusStyles: Record<
   PaymentRequestStatus,
   BadgeStyle

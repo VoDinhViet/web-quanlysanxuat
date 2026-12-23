@@ -24,7 +24,6 @@ function resolveCreateProductionJobIssuesErrorMessage(error: unknown): string {
   }
 }
 
-// Thêm một hoặc nhiều vật tư riêng cho Job — chỉ Job PENDING, không đụng sản phẩm gốc.
 export const createProductionJobIssues = createServerFn({ method: 'POST' })
   .validator(createProductionJobIssuesSchema)
   .handler(async ({ data }): Promise<void> => {

@@ -20,7 +20,6 @@ function resolveUpdateProductionJobIssueErrorMessage(error: unknown): string {
   }
 }
 
-// Sửa số lượng một vật tư của Job — chỉ Job PENDING.
 export const updateProductionJobIssue = createServerFn({ method: 'POST' })
   .validator(updateProductionJobIssueSchema)
   .handler(async ({ data }): Promise<void> => {

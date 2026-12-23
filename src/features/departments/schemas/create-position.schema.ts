@@ -1,10 +1,5 @@
 import { z } from 'zod';
 
-// Wire contract for POST /api/positions — also the client-side onSubmit validator for
-// CreatePositionForm. `departmentId` is fixed by the department detail page the form is opened
-// from (not a user-editable field), so it isn't rendered — only carried through to the payload.
-// Deliberately shares no field definitions with update-position.schema.ts: the two flows evolve
-// independently.
 export const createPositionSchema = z.object({
   departmentId: z.uuid(),
   code: z

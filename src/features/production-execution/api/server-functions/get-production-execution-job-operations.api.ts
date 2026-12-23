@@ -25,7 +25,6 @@ function resolveGetProductionExecutionJobOperationsErrorMessage(
   }
 }
 
-// Node → công đoạn của Job đã lọc theo `operationId` (`GET /production-execution/jobs/:id/operations`).
 export const getProductionExecutionJobOperations = createServerFn({
   method: 'GET',
 })

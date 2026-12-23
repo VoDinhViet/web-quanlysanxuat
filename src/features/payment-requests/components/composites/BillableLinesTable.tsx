@@ -36,7 +36,6 @@ type BillableLinesTableProps = {
   lines: BillableLine[];
   quantityByReceiptItemId: BilledQuantityByReceiptItemId;
   onQuantitiesChange: (next: BilledQuantityByReceiptItemId) => void;
-  // One request holds one currency: lines of any other one cannot be ticked.
   currency: Currency | undefined;
   disabled?: boolean;
 };
@@ -61,7 +60,6 @@ export function BillableLinesTable({
     );
   }
 
-  // Lines may shrink after a refetch, leaving the current page past the end.
   const currentPage = Math.min(page, Math.ceil(lines.length / pageSize));
   const pageLines = lines.slice(
     (currentPage - 1) * pageSize,
@@ -73,7 +71,6 @@ export function BillableLinesTable({
     linesByReceiptId.set(line.inventoryReceiptId, [...receiptLines, line]);
   }
 
-  // Ticking all with nothing chosen yet takes the currency of the first payable line.
   const payableLines = lines.filter((line) => !isCreditLine(line));
   const tickableCurrency = currency ?? payableLines[0]?.currency;
   const tickableLines = payableLines.filter(
@@ -82,7 +79,6 @@ export function BillableLinesTable({
   const isTicked = (line: BillableLine) =>
     quantityByReceiptItemId[line.inventoryReceiptItemId] !== undefined;
 
-  // Keeps the quantity already typed on lines that stay ticked.
   const setTicked = (changedLines: BillableLine[], ticked: boolean) => {
     const next = { ...quantityByReceiptItemId };
     for (const line of changedLines) {
@@ -260,7 +256,6 @@ export function BillableLinesTable({
 }
 
 type ReceiptGroupHeaderProps = {
-  // Every line of the receipt, including the ones on other pages.
   receiptLines: BillableLine[];
   tickableLines: BillableLine[];
   quantityByReceiptItemId: BilledQuantityByReceiptItemId;
@@ -335,7 +330,6 @@ type LinesCheckboxProps = {
   disabled?: boolean;
 };
 
-// Ticks a group of lines at once (one receipt, or the whole table).
 function LinesCheckbox({
   label,
   lines,

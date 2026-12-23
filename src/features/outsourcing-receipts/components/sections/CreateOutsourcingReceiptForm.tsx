@@ -26,10 +26,6 @@ import {
 import { useAppForm } from '@/hooks/use-app-form';
 import { useAutoFocusFirstField } from '@/hooks/use-autofocus-first-field';
 
-// Vỏ wizard "Nhập hàng gia công về" (OS-IN) — rập khuôn OutsourcingOrderForm.tsx, 3 tab.
-// POST /outsourcing-receipts trả về void (không có mã phiếu để hiện lại), nên không có dialog
-// thành công — chỉ toast rồi điều hướng thẳng về danh sách, cùng pattern
-// CreateInventoryReceiptPurchaseForm.tsx (POST không trả dữ liệu hữu ích để dừng lại xem).
 export function CreateOutsourcingReceiptForm() {
   const navigate = useNavigate({ from: '/manage/outsourcing-receipts/create' });
   const queryClient = useQueryClient();
@@ -61,8 +57,6 @@ export function CreateOutsourcingReceiptForm() {
     onSubmit: ({ value }) => create({ data: value }).catch(() => undefined),
   });
 
-  // RAC's onSelectionChange returns a `Key` (string | number); `find` narrows it back
-  // without a cast, and an unrecognised value simply doesn't switch tabs.
   function handleTabChange(key: Key) {
     const nextTab = wizardTabs.find((item) => item.value === String(key));
 

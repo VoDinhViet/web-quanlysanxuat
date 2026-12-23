@@ -21,8 +21,6 @@ type RolesTableProps = {
   isPending: boolean;
 };
 
-// Bảng danh sách vai trò — không phân trang, vì GET /roles trả cả danh mục (không quá vài chục
-// dòng) chứ không phải offset/limit như các danh sách khác.
 export function RolesTable({ roles, isPending }: RolesTableProps) {
   const table = useTable({
     data: roles,

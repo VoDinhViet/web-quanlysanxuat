@@ -20,7 +20,6 @@ function resolveCopySupplyErrorMessage(error: unknown): string {
   }
 }
 
-// POST /api/items/:id/copy — the backend returns 204; the caller invalidates ["supplies"].
 export const copySupply = createServerFn({ method: 'POST' })
   .validator(copySupplySchema)
   .handler(async ({ data }): Promise<void> => {

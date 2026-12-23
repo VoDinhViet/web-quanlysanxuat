@@ -24,14 +24,11 @@ type PurchaseRequestItemsSectionProps = {
   canUpdate: boolean;
 };
 
-// Section header + table, same "tiêu đề dải" idiom as InfoSection in ProductionJobInfoTab.tsx —
-// a single-section screen doesn't earn a Tabs strip (rule "no abstraction until the 3rd use").
 export function PurchaseRequestItemsSection({
   purchaseRequest,
   canUpdate,
 }: PurchaseRequestItemsSectionProps) {
   const { items: rows, status } = purchaseRequest;
-  // Sửa/xoá/thêm dòng cùng cửa ở backend: Nháp hoặc Bị từ chối (Bị từ chối tự về Nháp).
   const editable =
     canUpdate &&
     (status === PurchaseRequestStatus.DRAFT ||
@@ -110,8 +107,6 @@ export function PurchaseRequestItemsSection({
         </Table>
       )}
 
-      {/* Chú thích ngắn dưới bảng — 2 dòng thường thay cho 2 thẻ màu: cách đọc số liệu, và điều
-          kiện chỉnh sửa (chỉ hiện khi người xem thật sự sửa được). */}
       <div className="mx-4 mb-4 flex flex-col gap-1.5 rounded-md bg-muted/40 px-3.5 py-3 text-xs text-muted-foreground sm:mx-5">
         <p className="flex items-start gap-2">
           <Info className="mt-0.5 size-3.5 shrink-0" />

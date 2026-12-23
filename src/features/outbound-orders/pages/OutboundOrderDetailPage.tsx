@@ -30,7 +30,6 @@ export function OutboundOrderDetailPage() {
     outboundOrderItemsQueryOptions(outboundOrderId),
   );
 
-  // `?mode=edit` rơi về xem nếu phiếu không còn DRAFT (đã gửi duyệt/hủy/xóa ở tab khác) — BUG-090.
   const isEditing = mode === 'edit' && canUpdateOutboundOrder(order.status);
 
   return (
@@ -52,7 +51,6 @@ export function OutboundOrderDetailPage() {
         <OutboundOrderRejectionNotice order={order} />
 
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
-          {/* Main content */}
           <Surface>
             <OutboundOrderDetailHeader order={order} isEditing={isEditing} />
             {isEditing ? (
@@ -62,7 +60,6 @@ export function OutboundOrderDetailPage() {
             )}
           </Surface>
 
-          {/* Sidebar */}
           <div className="flex flex-col gap-4">
             <OutboundOrderInfoCard order={order} />
             <OutboundOrderInvoiceCard order={order} />

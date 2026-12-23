@@ -19,8 +19,6 @@ import { withForm } from '@/hooks/use-app-form';
 import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 
-// Step ③: the QC choice for the whole receipt, then the received quantity and note of each line
-// seeded in step ②.
 export const CreateInventoryReceiptPurchaseItemsSection = withForm({
   defaultValues: createInventoryReceiptPurchaseFormDefaultValues,
   props: { disabled: false, isPoFetching: false },
@@ -50,7 +48,6 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
         buildCreateInventoryReceiptPurchaseItemColumns({
           itemsField,
           disabled,
-          // A single PO is already named in "PO / Lý do".
           showPurchaseOrder: purchaseOrderCount > 1,
         }),
       [itemsField, disabled, purchaseOrderCount],

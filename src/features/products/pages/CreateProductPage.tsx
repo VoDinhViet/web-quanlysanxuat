@@ -8,9 +8,6 @@ const lockedTabsHint =
 export function CreateProductPage() {
   return (
     <div className="flex w-full flex-col gap-4 p-4 sm:p-5 lg:p-6">
-      {/* Same tab strip as the detail screen, with steps 2-3 locked: the user
-          sees the whole route up front, and the two pages read as one flow
-          instead of the save jumping to a screen that looks unrelated. */}
       <Tabs value="info" className="gap-0">
         <ProductDetailTabs
           lockedTabs={['boms', 'supplies', 'used-in']}

@@ -5,12 +5,6 @@ import {
   toIsoDate,
 } from '@/lib/zod-transforms';
 
-// Mirrors CreateOutsourcingOrderReqDto — chained onto the form's own schema (not a hand-written
-// parallel one) so `data` inside `.handler()` is already wire-ready, same pattern as
-// create-purchase-quotation.api.ts. Item's `job`/`bomItem`/`operation`/`unit` are display-nested
-// refs the picker copied in as-is from the popup (see CreateOutsourcingOrderPickerSection.tsx) —
-// this is the one place they flatten back into OutsourcingOrderItemReqDto's flat wire fields,
-// straight passthrough (server does not resolve or re-validate any of it).
 export const outsourcingOrderPayloadSchema =
   createOutsourcingOrderSchema.transform(
     ({ items, sendDate, expectedReturnDate, note, ...rest }) => ({

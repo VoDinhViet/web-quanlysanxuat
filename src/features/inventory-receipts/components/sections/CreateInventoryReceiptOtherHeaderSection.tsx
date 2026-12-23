@@ -5,9 +5,6 @@ import { getReceiptDateRange } from '@/features/inventory-receipts/constants/rec
 import { createInventoryReceiptOtherFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-other.schema';
 import { withForm } from '@/hooks/use-app-form';
 
-// Phần ① của làn "Nhập từ khác" — nhập kho không có PO/NCC/khách/Job: thu hồi, nhập hàng khác. Khác
-// CreateInventoryReceiptReturnHeaderSection.tsx ở ô "PO / Lý do" bắt buộc thay cho combobox khách
-// hàng. Kiểm kê thừa không nhập ở đây mà ở phiếu Điều chỉnh tồn.
 export const CreateInventoryReceiptOtherHeaderSection = withForm({
   defaultValues: createInventoryReceiptOtherFormDefaultValues,
   props: { disabled: false },
@@ -49,7 +46,6 @@ export const CreateInventoryReceiptOtherHeaderSection = withForm({
             )}
           </form.AppField>
 
-          {/* `requiresIqc` stays a boolean, see CreateInventoryReceiptReturnHeaderSection.tsx. */}
           <form.Field name="requiresIqc">
             {(field) => (
               <div className="flex flex-col gap-3 sm:col-span-2 lg:col-span-4">

@@ -4,9 +4,6 @@ import { toast } from 'sonner';
 
 import { updateJobOperationDueDate } from '@/features/production-jobs/api/server-functions/update-job-operation-due-date.api';
 
-// Invalidate cả 2 feature: "production-execution" (màn "Thực hiện sản xuất") và "production-jobs"
-// (tab "Công đoạn sản xuất") đọc cùng production_job_operations — số liệu phải khớp nhau ở cả 2
-// màn sau khi đặt/sửa hạn, cùng khuôn useCreateJobOperationReport.
 export function useUpdateJobOperationDueDate() {
   const queryClient = useQueryClient();
   const updateDueDateFn = useServerFn(updateJobOperationDueDate);

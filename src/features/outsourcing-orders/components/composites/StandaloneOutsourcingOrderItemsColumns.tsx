@@ -21,8 +21,6 @@ const standaloneOutsourcingOrderItemColumnHelper = createColumnHelper<
 >();
 
 type BuildStandaloneOutsourcingOrderItemColumnsArgs = {
-  // FormApi giữ nguyên qua mọi render. Không nhận `useField` vì nó đổi object mỗi lần dòng đổi, làm
-  // `columns` dựng lại: flexRender coi `cell` là component nên mọi ô remount, ô đang gõ mất focus.
   form: AnyFormApi;
   onRemoveItem: (itemIndex: number) => void;
   unitOptions: SelectOption[];
@@ -43,9 +41,6 @@ function RequiredHeader({ label }: RequiredHeaderProps) {
   );
 }
 
-// Mỗi ô chỉ ghi đúng field của nó (`items[i].x`), không ghi đè cả dòng bằng `row.original`: ô chữ
-// commit khi blur nên bản dòng cũ trong closure có thể đè mất giá trị vừa nhập ở ô bên cạnh.
-// Ô bắt buộc trống thì bước ③ còn khoá; trùng mã hàng hiện lỗi dưới bảng khi lưu.
 export function buildStandaloneOutsourcingOrderItemColumns({
   form,
   onRemoveItem,
@@ -217,7 +212,6 @@ export function buildStandaloneOutsourcingOrderItemColumns({
           size="icon-sm"
           aria-label={`Bỏ dòng ${row.index + 1}`}
           className="text-muted-foreground hover:text-destructive"
-          // Phiếu cần ít nhất một dòng.
           disabled={disabled || table.getRowModel().rows.length === 1}
           onClick={() => onRemoveItem(row.index)}
         >

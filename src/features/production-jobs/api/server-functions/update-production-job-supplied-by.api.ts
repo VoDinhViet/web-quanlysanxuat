@@ -28,7 +28,6 @@ function resolveUpdateProductionJobSuppliedByErrorMessage(
   }
 }
 
-// Switch a supply between bought and customer-supplied — only while the Job is PENDING.
 export const updateProductionJobSuppliedBy = createServerFn({ method: 'POST' })
   .validator(updateProductionJobSuppliedBySchema)
   .handler(async ({ data }): Promise<void> => {

@@ -10,14 +10,6 @@ import {
   toIsoDate,
 } from '@/lib/zod-transforms';
 
-// Wire contract for POST /api/orders — also the client-side onSubmit validator for
-// CreateOrderForm. Every optional field transforms "" straight to undefined here, so the
-// parsed value is already wire-ready — no separate mapping step. Deliberately shares no
-// field definitions with update-order.schema.ts: on a PATCH, an omitted key means "leave
-// unchanged" rather than "not provided", so the two flows need different empty-string
-// transforms (undefined here vs. null there) and must evolve independently. No contact
-// snapshot fields — the backend dropped `contactName`/`contactPhone`/`contactEmail`; contact
-// details are read through the `partner` relation instead (see order.type.ts's `OrderBusinessPartnerRef`).
 export const createOrderSchema = z.object({
   partnerId: z.string().trim().min(1, 'Vui lòng chọn khách hàng'),
   partnerPersonId: z.string().trim().transform(emptyToUndefined),
@@ -26,8 +18,6 @@ export const createOrderSchema = z.object({
     .string()
     .min(1, 'Vui lòng chọn ngày đặt hàng')
     .transform(toIsoDate),
-  // Required even though the DB column is nullable — CreateOrderReqDto declares
-  // it non-optional (see be-quanlysanxuat create-order.req.dto.ts).
   dueDate: z
     .string()
     .min(1, 'Vui lòng chọn ngày giao hàng yêu cầu')

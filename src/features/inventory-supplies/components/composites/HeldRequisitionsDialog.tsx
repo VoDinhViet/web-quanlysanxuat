@@ -35,8 +35,6 @@ type HeldRequisitionsDialogProps = {
   onClose: () => void;
 };
 
-// "Chi tiết số lượng đã giữ" của một vật tư, mở từ dòng của Tồn kho vật tư. `item` là dòng của
-// danh sách nên số Tồn/Đã giữ luôn khớp danh sách và tự cập nhật khi danh sách được đọc lại.
 export function HeldRequisitionsDialog({
   item,
   onClose,
@@ -68,7 +66,6 @@ type HeldRequisitionsDialogBodyProps = {
   onClose: () => void;
 };
 
-// Tách khỏi dialog để `key={item.id}` đặt lại bộ lọc và trang khi mở vật tư khác.
 function HeldRequisitionsDialogBody({
   item,
   onClose,
@@ -81,11 +78,9 @@ function HeldRequisitionsDialogBody({
     placeholderData: keepPreviousData,
   });
 
-  // Đổi bộ lọc thì quay về trang 1.
   const handleSearchChange = (patch: Partial<HeldRequisitionsSearch>) =>
     setSearch((prev) => ({ ...prev, ...patch, page: 1 }));
 
-  // Cùng gốc khoá với danh sách tồn: đọc lại cả số Tồn/Đã giữ lẫn bảng này.
   const handleRefresh = () => {
     setSearch(INITIAL_SEARCH);
     void queryClient.invalidateQueries({ queryKey: ['inventory-supplies'] });

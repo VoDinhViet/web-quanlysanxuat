@@ -15,9 +15,6 @@ function resolveExportProductionOrdersErrorMessage(error: unknown): string {
   }
 }
 
-// `dueDateFrom`/`dueDateTo` rename to `startDate`/`endDate` — same rename as
-// `get-production-orders.api.ts`, ExportProductionOrdersReqDto uses the backend's shared
-// `startDate`/`endDate` filter naming, not the URL's own param names.
 const exportProductionOrdersParamsSchema = productionOrdersSearchSchema
   .pick({ q: true, status: true, dueDateFrom: true, dueDateTo: true })
   .transform(({ dueDateFrom, dueDateTo, ...rest }) => ({

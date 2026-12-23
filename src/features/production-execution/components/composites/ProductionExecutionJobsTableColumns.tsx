@@ -15,8 +15,6 @@ import { formatNcrJobMarker } from '@/lib/types/ncr.type';
 import type { ProductionJobByOperation } from '@/lib/types/production-job.type';
 import { PRODUCTION_OPERATION_DUE_SOON_DAYS } from '@/lib/types/production-job.type';
 
-// Trả ngày hết hạn (dd/MM) khi công đoạn sắp hết hạn, ngược lại null. Công đoạn `DONE` hoặc
-// `OVERDUE` có trạng thái riêng nên không báo "sắp hết hạn".
 function resolveDueSoonDate(job: ProductionJobByOperation): string | null {
   if (job.operationDueDate === null) return null;
   if (
@@ -38,9 +36,6 @@ const columnHelper = createColumnHelper<
   ProductionJobByOperation
 >();
 
-// Bảng "DANH SÁCH CÔNG VIỆC" — một dòng / (Job × công đoạn đang chọn). "Hạn hoàn thành"/"Đánh giá"/
-// "Trạng thái" là của ĐÚNG công đoạn đang chọn (BE gộp qua mọi part), khác "Ngày giao" là hạn giao
-// của cả đơn hàng.
 export const productionExecutionJobColumns = columnHelper.columns([
   columnHelper.display({
     id: 'index',
@@ -86,7 +81,6 @@ export const productionExecutionJobColumns = columnHelper.columns([
       </div>
     ),
   }),
-  // Chỉ hiện khi xem "Tất cả công đoạn" (ProductionExecutionJobsTable ẩn/hiện qua columnVisibility).
   columnHelper.accessor('operationName', {
     id: 'operation',
     header: 'Công đoạn',

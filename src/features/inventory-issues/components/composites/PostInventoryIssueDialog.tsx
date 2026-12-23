@@ -28,8 +28,6 @@ type PostInventoryIssueDialogProps = {
   isFromOutboundOrder: boolean;
 };
 
-// "Xuất kho" with optional proof the receiver got the goods: a note plus photos (camera on a phone)
-// or scanned slips. Neither is required, so a quick issue still posts in one click.
 export function PostInventoryIssueDialog({
   inventoryIssue,
   isFromRequisition,
@@ -48,8 +46,6 @@ export function PostInventoryIssueDialog({
     onSuccess: async () => {
       setOpen(false);
       toast.success('Đã xuất kho');
-      // Posting moves stock, closes the requisition the issue was raised from and delivers the
-      // delivery order (and its sales order once fully delivered).
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['inventory-issues'] }),
         queryClient.invalidateQueries({ queryKey: ['inventory-requisitions'] }),
@@ -74,7 +70,6 @@ export function PostInventoryIssueDialog({
   const isBusy = postMutation.isPending || isUploading;
 
   const handleOpenChange = (next: boolean) => {
-    // Closing mid-upload would drop the photo into a form that was already reset.
     if (!next && hasPendingUploads()) return;
     setOpen(next);
     if (!next) {

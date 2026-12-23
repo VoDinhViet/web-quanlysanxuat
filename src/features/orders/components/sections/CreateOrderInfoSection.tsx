@@ -78,17 +78,10 @@ function OrderFormSection({
   );
 }
 
-// Bước ① của wizard "Tạo đơn hàng". Giao diện được cấu trúc theo 4 phân vùng trực quan rõ ràng:
-// 1. Khách hàng & Phụ trách kinh doanh
-// 2. Kế hoạch & Địa chỉ giao hàng
-// 3. Điều khoản thanh toán & Tiền tệ
-// 4. Ghi chú & Lưu ý
 export const CreateOrderInfoSection = withForm({
   defaultValues: createOrderFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    // Auto-fills a starting rate on a non-VND currency pick (GET open.er-api.com via
-    // get-exchange-rate.api.ts), but the field stays editable — this only seeds it.
     const currency = useField({ form, name: 'currency' }).state.value;
     const consigneeAddressField = useField({ form, name: 'consigneeAddress' });
     const partnerPersonField = useField({ form, name: 'partnerPersonId' });
@@ -144,7 +137,6 @@ export const CreateOrderInfoSection = withForm({
 
     return (
       <div>
-        {/* Header thông tin đơn hàng */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-2.5">
             <FileSpreadsheet className="size-5 text-primary" />
@@ -165,9 +157,7 @@ export const CreateOrderInfoSection = withForm({
           </div>
         </div>
 
-        {/* Thân form chia thành 4 phân vùng bằng đường kẻ border rõ ràng */}
         <div className="divide-y divide-border/70">
-          {/* VÙNG 1: KHÁCH HÀNG & PHỤ TRÁCH */}
           <OrderFormSection
             icon={Building2}
             title="1. Thông tin khách hàng & Phụ trách"
@@ -297,7 +287,6 @@ export const CreateOrderInfoSection = withForm({
             </div>
           </OrderFormSection>
 
-          {/* VÙNG 2: KẾ HOẠCH & ĐỊA CHỈ GIAO HÀNG */}
           <OrderFormSection
             icon={CalendarDays}
             title="2. Kế hoạch & Địa chỉ giao hàng"
@@ -381,7 +370,6 @@ export const CreateOrderInfoSection = withForm({
             </div>
           </OrderFormSection>
 
-          {/* VÙNG 3: THANH TOÁN & TIỀN TỆ */}
           <OrderFormSection
             icon={CreditCard}
             title="3. Điều khoản thanh toán & Tiền tệ"
@@ -428,7 +416,6 @@ export const CreateOrderInfoSection = withForm({
             </div>
           </OrderFormSection>
 
-          {/* VÙNG 4: GHI CHÚ & LƯU Ý */}
           <OrderFormSection
             icon={FileText}
             title="4. Ghi chú & Lưu ý"

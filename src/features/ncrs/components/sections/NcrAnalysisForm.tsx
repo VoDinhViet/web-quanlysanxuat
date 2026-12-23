@@ -31,9 +31,6 @@ type NcrAnalysisFormProps = {
   ncr: NcrDetail;
 };
 
-// Analysis (nguyên nhân, biện pháp), department and the repair / remake split. Editable only
-// while the NCR is OPEN / REJECTED; the rest of the NG quantity is "chỉ ghi nhận". `ngQty` is
-// editable for manual NCRs only (an OQC-born NCR keeps the screened NG quantity).
 export function NcrAnalysisForm({ ncr }: NcrAnalysisFormProps) {
   const queryClient = useQueryClient();
   const updateNcrFn = useServerFn(updateNcr);

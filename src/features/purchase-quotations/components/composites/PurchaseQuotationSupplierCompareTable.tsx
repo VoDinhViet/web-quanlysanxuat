@@ -32,10 +32,8 @@ export function PurchaseQuotationSupplierCompareTable({
   onSelectSupplier,
   isApproved,
 }: PurchaseQuotationSupplierCompareTableProps) {
-  // Null only when no supplier quotes in USD, so the fallback is never applied to a price.
   const vndPerUsd = exchangeRate ?? 1;
 
-  // Tìm đơn giá thấp nhất và thời gian giao ngắn nhất để gắn nhãn gợi ý
   const { minPrice, minLeadTime } = useMemo(() => {
     const validPrices = item.suppliers.flatMap(({ unitPrice, currency }) => {
       if (unitPrice === null) return [];

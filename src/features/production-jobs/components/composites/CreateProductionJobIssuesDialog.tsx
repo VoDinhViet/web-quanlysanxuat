@@ -32,9 +32,6 @@ type CreateProductionJobIssuesDialogProps = {
   trigger: ReactElement;
 };
 
-// Adds one or many items to this Job only (PENDING), same 2-step flow as the product BOM's
-// "Thêm vật tư": ① pick from a searchable table, ② enter quantities. A item already on the
-// Job is rejected by the backend; use "Sửa" on its row instead.
 export function CreateProductionJobIssuesDialog({
   productionJobId,
   trigger,
@@ -66,7 +63,6 @@ export function CreateProductionJobIssuesDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="max-h-[88vh] overflow-y-auto shadow-lg ring-0 sm:max-w-4xl">
-        {/* `key` remounts on every open — resets the step and any half-done selection. */}
         <CreateProductionJobIssuesWizard
           key={open ? 'open' : 'closed'}
           onSubmit={createLines}
@@ -90,7 +86,6 @@ function CreateProductionJobIssuesWizard({
   isSaving,
 }: CreateProductionJobIssuesWizardProps) {
   const [step, setStep] = useState<CreateProductionJobIssuesStep>('select');
-  // Single source for both the selection (step 1) and the quantities (step 2), keyed by itemId.
   const [picked, setPicked] = useState<Map<string, ProductionJobIssueDraft>>(
     new Map(),
   );
@@ -182,7 +177,6 @@ function CreateProductionJobIssuesWizard({
           pickedCount={picked.size}
         />
 
-        {/* keepMounted: the picker keeps its own page/search state across step 2 round trips. */}
         <TabsContent
           value="select"
           keepMounted

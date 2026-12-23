@@ -29,8 +29,6 @@ import type { FileRouteTypes } from '@/routeTree.gen';
 
 export type PageTitleBreadcrumb = {
   label: string;
-  // Typed against the generated route tree — see AppSidebar.tsx's MenuItem.href for why. A
-  // href-less, non-last crumb renders as plain text (a group label, not a link) below.
   href?: FileRouteTypes['to'];
   params?: Record<string, string>;
 };
@@ -82,7 +80,6 @@ type UserMenuProps = {
 };
 
 export function UserMenu({ isLoggingOut, onLogout }: UserMenuProps) {
-  // Reads the profile the `(authed)` beforeLoad already cached — no extra fetch.
   const profileQuery = useQuery(currentUserQueryOptions);
 
   if (profileQuery.isPending) {

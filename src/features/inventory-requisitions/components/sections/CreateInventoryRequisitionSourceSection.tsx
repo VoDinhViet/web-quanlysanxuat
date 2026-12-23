@@ -43,12 +43,6 @@ type SourceOption = {
   description: string;
 };
 
-// 2 lựa chọn nguồn lãnh, mỗi lựa chọn dẫn tới cách khoanh vùng vật tư khác nhau ở bước ② — đáng
-// một thẻ chọn lớn có mô tả thay vì pill nhỏ như RadioPillField (dùng cho toggle 2 giá trị đơn
-// giản, không có hệ quả gì cần giải thích, ví dụ requiresIqc). Vẫn dựng trên đúng RadioGroup của
-// RadioPillField, nhưng dùng thẳng `Radio` (react-aria-components) thay vì `RadioGroupItem` — cả
-// thẻ là 1 Radio, chấm tròn cuối thẻ chỉ là span trang trí đọc `isChecked` từ field.state.value
-// (không thể lồng RadioGroupItem — cũng tự render `<label>` riêng — vào trong 1 Radio khác).
 const sourceOptions: SourceOption[] = [
   {
     value: InventoryRequisitionType.PRODUCTION,
@@ -75,8 +69,6 @@ export const CreateInventoryRequisitionSourceSection = withForm({
     const productionJobId = useField({ form, name: 'productionJobId' }).state
       .value;
 
-    // Steps of the chosen job, labelled with the product they belong to: the same step name can
-    // run on several products of one job.
     const jobOperationsQuery = useQuery({
       ...productionJobOperationsQueryOptions(productionJobId),
       enabled: isJobFlow && Boolean(productionJobId),
@@ -91,8 +83,6 @@ export const CreateInventoryRequisitionSourceSection = withForm({
       ],
     });
 
-    // Chọn Job bằng React Table đồng bộ với toàn hệ thống: backend lọc IN_PROGRESS trực tiếp qua statuses
-    // — Job PENDING chưa có snapshot vật tư nào để lãnh (be-quanlysanxuat/docs/decisions/job-snapshot-at-start.md).
     const [jobQ, setJobQ] = useState('');
     const [debouncedJobQ] = useDebounceValue(jobQ, 300);
     const jobsQuery = useQuery({
@@ -131,8 +121,6 @@ export const CreateInventoryRequisitionSourceSection = withForm({
           <form.Field name="type">
             {(field) => (
               <RadioGroup
-                // Radix widens onChange to `string`; the cast narrows back to the field's
-                // real literal union, same idiom RadioPillField uses.
                 value={field.state.value}
                 onValueChange={(value) =>
                   field.handleChange(value as SourceOptionValue)

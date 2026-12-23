@@ -5,7 +5,6 @@ import { InventoryReceiptStatus } from '@/lib/types/inventory-receipt.type';
 
 type FlowStep = {
   status: InventoryReceiptStatus;
-  // Who moves the receipt into this status, shown on the arrow before it.
   by?: string;
   caption?: string;
 };
@@ -32,8 +31,6 @@ type InventoryReceiptStatusFlowProps = {
   note?: string;
 };
 
-// Shows where the receipt goes after "Xác nhận" on the confirm step of every create wizard; it
-// follows the QC choice live.
 export function InventoryReceiptStatusFlow({
   requiresIqc,
   note,

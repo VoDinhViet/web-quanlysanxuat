@@ -12,8 +12,6 @@ type QuotationAdjustmentReasonRowProps = {
   onChange: (reason: string) => void;
 };
 
-// Child row under a vật tư whose SL báo giá differs from the request (single-allocation only —
-// a merged vật tư edits its reasons in QuotationAllocationsDialog). Required when over.
 export function QuotationAdjustmentReasonRow({
   itemIndex,
   reason,

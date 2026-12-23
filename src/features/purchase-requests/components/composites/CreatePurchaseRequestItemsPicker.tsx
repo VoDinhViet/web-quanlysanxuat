@@ -29,8 +29,6 @@ type CreatePurchaseRequestItemsPickerProps = {
   onToggleRow: (supply: Supply) => void;
 };
 
-// Vật tư chọn thêm: tìm theo mã/tên, chỉ vật tư đang sử dụng; vật tư đã có trong phiếu bị khoá
-// (muốn đổi số lượng thì sửa dòng hiện có).
 export function CreatePurchaseRequestItemsPicker({
   pickedIds,
   existingItemIds,

@@ -30,9 +30,6 @@ type CreateOperationNcrDialogProps = {
   jobStatus: ProductionJobStatus;
 };
 
-// Raises an NCR from one Job operation. The backend derives Job, order and product from the
-// operation and suspends the Job until the NCR is decided. Needs ncr:create. Same data layer
-// split as JobOperationReportDialog: the mutation lives in `ncrs`.
 export function CreateOperationNcrDialog({
   row,
   productionJobId,
@@ -40,7 +37,6 @@ export function CreateOperationNcrDialog({
 }: CreateOperationNcrDialogProps) {
   const [open, setOpen] = useState(false);
 
-  // The backend only takes an NCR on a Job being produced, for a node that is a product.
   const { itemId } = row.bomItem;
   const isRaisable =
     jobStatus === ProductionJobStatus.IN_PROGRESS ||
@@ -70,7 +66,6 @@ export function CreateOperationNcrDialog({
           <TooltipContent>Tạo NCR cho công đoạn</TooltipContent>
         </Tooltip>
         <DialogContent className="sm:max-w-md">
-          {/* The dialog unmounts content while closed, so the form re-mounts fresh each time. */}
           <CreateOperationNcrForm
             row={row}
             itemId={itemId}

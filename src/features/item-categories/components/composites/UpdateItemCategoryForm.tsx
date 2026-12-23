@@ -48,7 +48,6 @@ export function UpdateItemCategoryForm({
       updateItemCategoryFn({ data: value }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ['item-categories'] });
-      // Supplies lists show the category name, so a rename must refresh them too.
       await queryClient.invalidateQueries({ queryKey: ['supplies'] });
       onSuccess();
     },

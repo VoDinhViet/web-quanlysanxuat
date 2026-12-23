@@ -20,7 +20,6 @@ type InventoryRequisitionSourceCellProps = {
   reason: string | null;
 };
 
-// Ưu tiên hiện số PO của khách (productionOrder.order.buyerPoNo) → lý do tự do → "—".
 export function InventoryRequisitionSourceCell({
   productionOrder,
   reason,
@@ -44,8 +43,6 @@ type InventoryRequisitionActionsCellProps = {
   requisition: InventoryRequisition;
 };
 
-// Nút Xem chi tiết chuyển đến trang chi tiết phiếu.
-// Xoá phiếu chỉ khả dụng khi phiếu ở trạng thái Nháp (DRAFT).
 export function InventoryRequisitionActionsCell({
   requisition,
 }: InventoryRequisitionActionsCellProps) {

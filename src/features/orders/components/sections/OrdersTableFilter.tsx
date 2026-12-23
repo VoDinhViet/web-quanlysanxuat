@@ -35,8 +35,6 @@ import type { OrdersSearchSchema } from '@/features/orders/schemas/orders-search
 import { orderStatusLabels } from '@/lib/types/order.type';
 import { buildOptionsFromLabels } from '@/lib/utils';
 
-// No "Trễ hạn" entry — the backend's GetOrdersReqDto has no `overdue` filter, only the
-// `expired` flag on each row (see OrderStatusBadge for where that still shows up).
 const statusFilterOptions = [
   { value: 'all', label: 'Tất cả' },
   ...buildOptionsFromLabels(orderStatusLabels),
@@ -63,9 +61,6 @@ export function OrdersTableFilter({
   const navigate = useNavigate({ from: '/manage/orders/' });
   const [q, setQ] = useState(search.q ?? '');
 
-  // Filters as the user types, 300ms after the last keystroke — the same delay the
-  // combobox option hooks use. An empty term becomes `undefined` so the search
-  // schema's `.optional()` drops `q` from the URL entirely.
   const handleSearch = useDebounceCallback((term: string) => {
     const trimmed = term.trim();
     void navigate({
@@ -105,8 +100,6 @@ export function OrdersTableFilter({
   };
 
   const resetFilters = () => {
-    // Cancel first: a debounced call still in flight would re-apply the term the
-    // user just cleared, ~300ms after the box goes blank.
     handleSearch.cancel();
     setQ('');
     onClearSelection?.();

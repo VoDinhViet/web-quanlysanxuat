@@ -26,8 +26,6 @@ function resolveCancelInventoryReceiptErrorMessage(error: unknown): string {
   }
 }
 
-// Chỉ hủy được phiếu chưa ghi sổ; kéo theo hủy các phiếu IQC của phiếu. Xem
-// InventoryReceiptDetailActions.tsx.
 export const cancelInventoryReceipt = createServerFn({ method: 'POST' })
   .validator(
     z.object({

@@ -39,10 +39,6 @@ function buildPickedReturnItem(
   };
 }
 
-// Bước ② của wizard "Khách hàng" — checkbox picker rập khuôn
-// PurchaseRequestCreateSupplyPickerSection.tsx/CreateInventoryRequisitionPickerSection.tsx. Lọc
-// sẵn theo `partnerId` đã chọn ở bước ① (vật tư master data đã gắn `partner` — không cần combobox
-// khách hàng riêng như bản purchase-requests, vốn chưa biết trước khách hàng nào).
 export const CreateInventoryReceiptReturnPickerSection = withForm({
   defaultValues: createInventoryReceiptReturnFormDefaultValues,
   props: { disabled: false },

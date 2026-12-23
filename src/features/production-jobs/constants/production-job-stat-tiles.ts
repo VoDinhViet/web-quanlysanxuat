@@ -17,14 +17,12 @@ import {
 
 type ProductionJobStatTile = {
   label: string;
-  // undefined → the "Tổng Job" tile, which clears the status filter.
   status: ProductionJobStatus | undefined;
   icon: ComponentType<IconProps>;
   iconClassName: string;
   statKey: keyof ProductionJobStats;
 };
 
-// Tones follow ProductionJobStatusBadge so a tile and the rows it filters read as one status.
 export const productionJobStatTiles: ProductionJobStatTile[] = [
   {
     label: 'Tổng Job',

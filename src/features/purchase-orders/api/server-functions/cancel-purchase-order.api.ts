@@ -28,7 +28,6 @@ function resolveCancelPurchaseOrderErrorMessage(error: unknown): string {
   }
 }
 
-// DRAFT/ORDERED → CANCELLED — see PurchaseOrderCancelDialog.tsx.
 export const cancelPurchaseOrder = createServerFn({ method: 'POST' })
   .validator(cancelPurchaseOrderSchema)
   .handler(async ({ data }): Promise<void> => {

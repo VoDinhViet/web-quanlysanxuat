@@ -34,13 +34,10 @@ export function SupplierReturnsTableFilter() {
   const search = useSearch({ from: '/(authed)/manage_/supplier-returns/' });
   const navigate = useNavigate({ from: '/manage/supplier-returns/' });
 
-  // The route loader already prefetches this — resolves synchronously off cache.
   const { data: supplierOptions } = useSuspenseQuery(
     supplierOptionsQueryOptions(),
   );
 
-  // Fields tucked behind the "Bộ lọc" popover — count so the trigger can hint they're active
-  // even while the popover is closed.
   const activeFilterCount = [
     search.supplierId,
     search.status,
@@ -54,9 +51,6 @@ export function SupplierReturnsTableFilter() {
   const [poCode, setPoCode] = useState(search.poCode ?? '');
   const [iqcCode, setIqcCode] = useState(search.iqcCode ?? '');
 
-  // Filters as the user types, 300ms after the last keystroke — same idiom as
-  // IqcTableFilter.tsx. `replace: true` keeps rapid keystrokes from flooding history; discrete
-  // Select changes below push instead so Back undoes them one at a time.
   const handleSupplyKeywordChange = useDebounceCallback((term: string) => {
     const trimmed = term.trim();
     void navigate({
@@ -105,8 +99,6 @@ export function SupplierReturnsTableFilter() {
   };
 
   const resetFilters = () => {
-    // Cancel every debounce first — a call still in flight would re-apply the term the user just
-    // cleared, ~300ms after the box goes blank.
     handleSupplyKeywordChange.cancel();
     handlePoCodeChange.cancel();
     handleIqcCodeChange.cancel();
@@ -130,7 +122,6 @@ export function SupplierReturnsTableFilter() {
 
   return (
     <div className="flex flex-col gap-3 bg-card px-4 py-3.5 lg:flex-row lg:items-center lg:px-5">
-      {/* Tìm kiếm vật tư — ô search chính, luôn hiện; các field còn lại nằm trong popover "Bộ lọc" */}
       <div className="relative flex-1 lg:max-w-sm">
         <Input
           id="supplier-returns-supply-keyword"
@@ -164,7 +155,6 @@ export function SupplierReturnsTableFilter() {
             <p className="text-xs font-medium text-foreground">Bộ lọc</p>
 
             <div className="grid grid-cols-2 gap-3">
-              {/* Nhà cung cấp */}
               <div className="flex flex-col gap-1.5">
                 <Label
                   htmlFor="supplier-returns-supplier"
@@ -202,7 +192,6 @@ export function SupplierReturnsTableFilter() {
                 </Select>
               </div>
 
-              {/* Trạng thái */}
               <div className="flex flex-col gap-1.5">
                 <Label
                   htmlFor="supplier-returns-status"
@@ -233,7 +222,6 @@ export function SupplierReturnsTableFilter() {
                 </Select>
               </div>
 
-              {/* PO */}
               <div className="space-y-1.5">
                 <Label
                   htmlFor="supplier-returns-po-code"
@@ -253,7 +241,6 @@ export function SupplierReturnsTableFilter() {
                 />
               </div>
 
-              {/* Mã IQC */}
               <div className="space-y-1.5">
                 <Label
                   htmlFor="supplier-returns-iqc-code"

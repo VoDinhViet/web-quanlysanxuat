@@ -29,9 +29,6 @@ import { ItemStatus } from '@/lib/types/item.type';
 import type { Supply } from '@/lib/types/supply.type';
 import { cn } from '@/lib/utils';
 
-// Only ACTIVE supplies are pickable — an inactive vật tư can't be proposed for purchase. Not
-// user-facing: unlike SuppliesTableFilter's status dropdown, this picker fixes the filter
-// itself rather than offering a choice.
 function buildPickedPurchaseRequestItem(
   supply: Supply,
 ): PurchaseRequestItemFormValue {
@@ -57,10 +54,6 @@ export const PurchaseRequestCreateSupplyPickerSection = withForm({
     const [debouncedQ] = useDebounceValue(q, 300);
     const [partnerId, setPartnerId] = useState<string | undefined>();
 
-    // `useField`, not `form.Field`'s render-prop — useReactTable/useMemo below are real hooks
-    // and can only be called at the component's top level, not inside a nested render-prop
-    // callback. Same field API either way, mirrors
-    // CreateQuotationItemsPickerSection.tsx (the repo's other checkbox-picker wizard step).
     const itemsField = useField({ form, name: 'items' });
     const items = itemsField.state.value;
 
@@ -101,11 +94,6 @@ export const PurchaseRequestCreateSupplyPickerSection = withForm({
     const allChecked =
       rows.length > 0 && rows.every((row) => pickedIds.has(row.id));
 
-    // Single `setValue` commit instead of one pushValue/removeValue per row: each array-field
-    // mutation is its own form-store write + validation pass, so toggling a full page of 50 was
-    // ~50 store writes. It also sidesteps a real bug the per-row loop had — the uncheck branch ran
-    // `items.findIndex` against the closed-over `items` snapshot while `removeValue` shifted the
-    // live array's indices out from under it mid-loop, deleting the wrong rows after the first.
     const toggleAll = useCallback(
       (checked: boolean) => {
         const pageIds = new Set(rows.map((row) => row.id));

@@ -5,13 +5,9 @@ import { iqcStatsQueryOptions } from '@/features/iqc/api/options';
 import { buildIqcStatTiles } from '@/features/iqc/constants/iqc-stat-tiles';
 import { cn } from '@/lib/utils';
 
-// Seven across only from 2xl up — a narrower card cannot hold the icon tile + 2-line label/value
-// stack side by side.
 const gridClassName =
   'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-7';
 
-// Route loader only prefetches this (see manage_/iqc.tsx) — it doesn't block the route, so this
-// component reads it itself via a plain useQuery instead of useSuspenseQuery.
 export function IqcStatCards() {
   const statsQuery = useQuery(iqcStatsQueryOptions());
 
@@ -34,8 +30,6 @@ export function IqcStatCards() {
     );
   }
 
-  // Stats are a secondary block on this page — a failed fetch hides the row rather than
-  // replacing the whole page with an error screen.
   if (statsQuery.isError) {
     return null;
   }

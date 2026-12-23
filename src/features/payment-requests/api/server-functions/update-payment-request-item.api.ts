@@ -3,7 +3,6 @@ import { z } from 'zod';
 import { resolvePaymentRequestItemsErrorMessage } from '@/features/payment-requests/api/server-functions/resolve-payment-request-items-error';
 import { http, logHttpError } from '@/lib/http';
 
-// Changes the quantity billed by one receipt line.
 export const updatePaymentRequestItem = createServerFn({ method: 'POST' })
   .validator(
     z.object({

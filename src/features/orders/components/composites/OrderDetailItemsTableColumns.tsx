@@ -25,10 +25,6 @@ export const buildOrderDetailItemColumns = (currency: Currency) =>
       cell: ({ row }) => row.index + 1,
     }),
 
-    // Thumbnail + name-over-code — same combined identity cell as
-    // ProductsTableColumns, so a product reads the same way whether staff are
-    // browsing the catalog or an order's line items. `image` is the line's own
-    // snapshot (OrderItem.image), not the live product's current image.
     col.display({
       id: 'product',
       header: 'Sản phẩm',
@@ -79,9 +75,6 @@ export const buildOrderDetailItemColumns = (currency: Currency) =>
       header: 'ĐVT',
     }),
 
-    // Hiện thêm SL đã chốt ở LSX khi khác SL đặt gốc — remainingQty/tự đóng đơn tính theo số LSX, nên
-    // cần lộ ra lý do lệch thay vì chỉ hiện SL đặt gốc như trước
-    // (docs/decisions/order-target-quantity-follows-lsx.md, be-quanlysanxuat).
     col.display({
       id: 'quantity',
       header: 'Số lượng',
@@ -125,9 +118,6 @@ export const buildOrderDetailItemColumns = (currency: Currency) =>
       cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
 
-    // Chỉ thêm hiển thị — không đổi lineTotal gốc (vẫn là số tiền đã chốt trên đơn với SL đặt gốc).
-    // Ghi chú dưới là thành tiền ước theo SL LSX, tính lại ở FE bằng đúng công thức server dùng
-    // (quantity * unitPrice * (1 - discountPercent/100)) — cùng cách xử lý cột Số lượng ở trên.
     col.display({
       id: 'lineTotal',
       header: 'Thành tiền',
@@ -174,8 +164,6 @@ export const buildOrderDetailItemColumns = (currency: Currency) =>
       cell: ({ getValue }) => decimalFormatter.format(getValue()),
     }),
 
-    // Can go negative if the line was issued past its ordered quantity — flagged destructive
-    // instead of the usual muted tone so an over-issue doesn't read as a normal balance.
     col.accessor('remainingQty', {
       header: 'Còn lại',
       meta: { headerClassName: 'text-right', cellClassName: 'text-right' },

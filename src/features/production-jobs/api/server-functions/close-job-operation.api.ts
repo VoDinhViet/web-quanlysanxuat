@@ -27,8 +27,6 @@ function resolveCloseJobOperationErrorMessage(error: unknown): string {
   }
 }
 
-// Closes an operation by hand. A legacy Job closes below plan with a required reason that goes into
-// the Job's log; an NG-threshold Job closes once the required quantity is reached, no reason. POST /production-execution/operations/:jobOperationId/close → 204.
 export const closeJobOperation = createServerFn({ method: 'POST' })
   .validator(closeJobOperationSchema)
   .handler(async ({ data }): Promise<void> => {

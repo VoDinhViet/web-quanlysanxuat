@@ -13,8 +13,6 @@ type WizardTab = {
   icon: ComponentType<LucideProps>;
 };
 
-// Nguồn duy nhất cho thứ tự + nhãn của 3 tab — CreateOutsourcingReceiptForm.tsx suy tab
-// trước/sau theo vị trí trong mảng này, cùng idiom CreateOutsourcingOrderTabs.tsx.
 export const wizardTabs: WizardTab[] = [
   { value: 'picker', label: '1. Chọn hàng cần nhận', icon: Box },
   { value: 'items', label: '2. Số lượng nhận thực tế', icon: ListChecks },
@@ -26,10 +24,6 @@ type CreateOutsourcingReceiptTabsProps = {
   canGoToConfirm: boolean;
 };
 
-// Chỉ vẽ dải trigger — Tabs root (selectedKey/onSelectionChange) + TabsContent panel sống ở
-// CreateOutsourcingReceiptForm.tsx, cùng cách tách ProductDetailTabs.tsx ("Only the triggers —
-// the panels live in the page"). Tab ②/③ khoá tới khi có điều kiện tương ứng (xem
-// CreateOutsourcingReceiptForm.tsx's canGoToX). Tab ① luôn mở được để quay lại đổi lựa chọn.
 export function CreateOutsourcingReceiptTabs({
   canGoToItems,
   canGoToConfirm,

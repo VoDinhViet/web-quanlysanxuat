@@ -20,8 +20,6 @@ export function UpdateDepartmentDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-lg">
-        {/* The dialog unmounts content while closed, so the form re-mounts and re-seeds
-            from `department` fresh on every open. */}
         <UpdateDepartmentForm
           department={department}
           onSuccess={() => setOpen(false)}

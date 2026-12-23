@@ -27,8 +27,6 @@ type DeletePurchaseRequestItemDialogProps = {
   trigger: ReactElement;
 };
 
-// `purchaseRequestId` is a route param, read directly via `useParams` rather than threaded down
-// through Section → columns factory → this cell, same as PurchaseRequestItemNoteDialog.
 export function DeletePurchaseRequestItemDialog({
   purchaseRequestItemId,
   itemName,

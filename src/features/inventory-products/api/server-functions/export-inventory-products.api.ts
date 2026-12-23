@@ -28,7 +28,6 @@ function resolveExportInventoryProductsErrorMessage(error: unknown): string {
   }
 }
 
-// `asOfDate` is sent as the end of the Vietnam day, like `getProductInventory`.
 const exportInventoryProductsParamsSchema = inventoryProductsSearchSchema
   .pick({ q: true, asOfDate: true })
   .transform(({ asOfDate, ...rest }) => ({

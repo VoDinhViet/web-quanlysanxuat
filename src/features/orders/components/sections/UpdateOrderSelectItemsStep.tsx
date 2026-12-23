@@ -29,12 +29,6 @@ import { appTableFeatures } from '@/lib/table-features';
 import type { ProductInventoryItem } from '@/lib/types/inventory-product.type';
 import { OrderItemStatus } from '@/lib/types/order.type';
 
-// Bước ② của wizard: danh mục sản phẩm có ảnh/tồn kho, tìm kiếm + phân trang, tick chọn nhiều —
-// tick là ghi thẳng vào `items` field-array của form (pushValue/removeValue qua useField), cùng
-// khuôn CreateOrderSelectItemsStep.tsx (TanStack Form). Một dòng đang CANCELLED vẫn hiện tick
-// (vẫn "thuộc" đơn hàng) — bỏ tick 1 dòng bất kỳ, kể cả đã huỷ, là xoá hẳn dòng đó khỏi đơn
-// (replace-all khi lưu). Huỷ 1 dòng (khác xoá) là việc của cột Trạng thái ở bước ③
-// (UpdateOrderQuantitiesStep.tsx), đừng nhầm 2 thao tác.
 export const UpdateOrderSelectItemsStep = withForm({
   defaultValues: updateOrderFormDefaultValues,
   props: {},

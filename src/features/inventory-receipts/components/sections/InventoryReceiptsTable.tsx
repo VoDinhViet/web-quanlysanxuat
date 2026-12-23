@@ -21,12 +21,9 @@ type InventoryReceiptsTableProps = {
   rows: InventoryReceipt[];
   pagination: PaginationMeta;
   isPending: boolean;
-  // Only material receipts are paid through payment requests.
   showBillingStatus?: boolean;
 };
 
-// Bảng danh sách phiếu nhập kho — tự dựng useReactTable/flexRender thay vì qua một khung DataTable
-// dùng chung, để mỗi trang danh sách tự do tiến hoá riêng.
 export function InventoryReceiptsTable({
   rows,
   pagination,

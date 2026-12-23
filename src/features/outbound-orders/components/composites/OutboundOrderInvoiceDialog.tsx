@@ -25,8 +25,6 @@ type OutboundOrderInvoiceDialogProps = {
   trigger: ReactElement;
 };
 
-// Lưu là DO tự thành "Đã xuất"; mở lại để sửa số/ngày hóa đơn. Dùng Dialog (không phải AlertDialog)
-// vì có ô nhập.
 export function OutboundOrderInvoiceDialog({
   order,
   trigger,
@@ -37,7 +35,6 @@ export function OutboundOrderInvoiceDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-md">
-        {/* Dialog gỡ nội dung khi đóng, nên form (và trạng thái mutation) dựng mới mỗi lần mở. */}
         <OutboundOrderInvoiceForm
           order={order}
           onClose={() => setOpen(false)}

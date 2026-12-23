@@ -19,9 +19,6 @@ type OutsourcingOrderDetailActionsProps = {
   order: OutsourcingOrderDetail;
 };
 
-// Nháp/Bị từ chối → Sửa, Gửi duyệt; Chờ duyệt → Duyệt, Từ chối; Đã duyệt → Xác nhận xuất gia công
-// (hàng rời xưởng, từ đây mới nhập về được). Hủy phiếu dùng được ở mọi trạng thái chưa hủy, trừ khi
-// còn OS-IN chưa hủy (`hasActiveReceipts`): BE chặn nên ẩn nút.
 export function OutsourcingOrderDetailActions({
   order,
 }: OutsourcingOrderDetailActionsProps) {

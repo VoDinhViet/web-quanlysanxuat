@@ -75,10 +75,6 @@ type InventoryReceiptSourceCellProps = {
   productionOrder: InventoryReceiptProductionOrderRef | null;
 };
 
-// Ưu tiên hiển thị PO → NCC → Khách hàng → PR → "—". `supplier`/`partner` loại trừ lẫn nhau
-// (E253) nên không bao giờ cùng có giá trị. `productionOrder` không tham gia hiển thị (phiếu từ
-// LSX hiếm khi cũng gắn NCC/PO) nhưng vẫn nhận qua props để chữ ký khớp đủ 5 nguồn gốc có thể có
-// trên một phiếu — tránh gọi nhầm thiếu tham số khi thêm cột khác sau này.
 export function InventoryReceiptSourceCell({
   purchaseOrders,
   supplier,
@@ -228,7 +224,6 @@ export function InventoryReceiptActionsCell({
         )}
       </div>
 
-      {/* Delete Confirm Dialog */}
       <Dialog
         open={deleteOpen}
         onOpenChange={(next) => {

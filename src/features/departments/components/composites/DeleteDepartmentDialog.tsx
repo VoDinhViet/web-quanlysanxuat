@@ -23,8 +23,6 @@ import type { Department } from '@/lib/types/department.type';
 type DeleteDepartmentDialogProps = {
   department: Department;
   trigger: ReactElement;
-  // The detail page navigates back to the list once its own department is gone; the list row's
-  // own delete action has nowhere to navigate, so it omits this.
   onSuccess?: () => void;
 };
 

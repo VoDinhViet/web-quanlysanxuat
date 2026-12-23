@@ -30,7 +30,6 @@ import { useAppForm } from '@/hooks/use-app-form';
 import { useAutoFocusFirstField } from '@/hooks/use-autofocus-first-field';
 import { getStepNav } from '@/lib/wizard-steps';
 
-// Field của bước ①: lỗi ở các field này thì quay về bước ①, còn lại là lỗi dòng hàng ở bước ②.
 const infoFieldNames = [
   'supplierId',
   'operationId',
@@ -39,8 +38,6 @@ const infoFieldNames = [
   'note',
 ] as const;
 
-// Bước ② cần đủ thông tin phiếu, bước ③ cần thêm mọi dòng hợp lệ. Trùng mã hàng, ngày nhận trước
-// ngày gửi thì để lúc lưu bắt.
 function canEnterStep(
   step: StandaloneOutsourcingOrderWizardStep,
   values: StandaloneOutsourcingOrderSchema,
@@ -59,7 +56,6 @@ function canEnterStep(
 }
 
 type StandaloneOutsourcingOrderFormProps = {
-  // Có `editing` thì lưu bằng PATCH và quay về chi tiết phiếu, không thì tạo nháp mới.
   editing?: {
     outsourcingOrderId: string;
     defaultValues: StandaloneOutsourcingOrderSchema;
@@ -68,8 +64,6 @@ type StandaloneOutsourcingOrderFormProps = {
   };
 };
 
-// Phiếu thủ công theo 3 bước: thông tin phiếu → hàng gửi → xác nhận. Lưu luôn ở trạng thái Nháp,
-// gửi duyệt ở trang chi tiết.
 export function StandaloneOutsourcingOrderForm({
   editing,
 }: StandaloneOutsourcingOrderFormProps) {
@@ -122,8 +116,6 @@ export function StandaloneOutsourcingOrderForm({
     validationLogic: revalidateLogic(),
     validators: { onDynamic: standaloneOutsourcingOrderSchema },
     onSubmit: ({ value }) => save(value).catch(() => undefined),
-    // Lỗi chỉ bắt lúc lưu (ngày nhận trước ngày gửi, trùng mã hàng) nằm ở bước khác: đưa người dùng
-    // về đúng bước đó thay vì để lỗi khuất sau tab.
     onSubmitInvalid: ({ formApi }) => {
       const hasInfoError = infoFieldNames.some(
         (fieldName) =>
@@ -142,8 +134,6 @@ export function StandaloneOutsourcingOrderForm({
     if (targetStep) setStep(targetStep.value);
   }
 
-  // Ô trong bảng chỉ ghi vào form khi blur, nên kiểm trên giá trị mới nhất lúc bấm thay vì khoá
-  // nút theo giá trị đã render (bấm thẳng từ ô đang gõ sẽ bị nuốt mất lần đầu).
   function goToNextStep(targetStep: StandaloneOutsourcingOrderWizardStep) {
     if (!canEnterStep(targetStep, form.state.values)) {
       toast.error(
@@ -163,7 +153,6 @@ export function StandaloneOutsourcingOrderForm({
 
   return (
     <form
-      // Chỉ tự focus ô đầu ở màn tạo mới, màn sửa giữ nguyên như cũ.
       ref={editing ? undefined : formRef}
       onSubmit={(event) => {
         event.preventDefault();
@@ -174,8 +163,6 @@ export function StandaloneOutsourcingOrderForm({
       noValidate
       className="overflow-hidden rounded-lg bg-card shadow-card"
     >
-      {/* Giữ cả 3 panel trong DOM: unmount làm ô NCC/công đoạn mất nhãn đã chọn, và field không được
-          mount lúc bấm lưu thì không được đánh dấu touched nên lỗi của nó không hiện. */}
       <Tabs value={step} onValueChange={handleStepChange} className="gap-0">
         <StandaloneOutsourcingOrderStepsTabs
           canGoToItems={canEnterStep('items', values)}
@@ -235,7 +222,6 @@ export function StandaloneOutsourcingOrderForm({
             <ArrowRight className="size-4" />
           </Button>
         ) : (
-          // Không khoá theo `canSubmit`: bấm lại khi còn lỗi để `onSubmitInvalid` đưa về đúng bước.
           <form.Subscribe selector={(state) => state.isSubmitting}>
             {(isSubmitting) => (
               <Button type="submit" disabled={isSubmitting || isPending}>

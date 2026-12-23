@@ -14,11 +14,6 @@ type PurchaseQuotationApprovalBarProps = {
   totalItems: number;
 };
 
-// Sticky decision bar shown only while selecting suppliers (PENDING_APPROVAL +
-// purchasing:approve — see PurchaseQuotationDetailQuotesSection's `selectable`). Từ chối is
-// always available; Duyệt is gated on having picked exactly one NCC per vật tư, mirroring the
-// backend's all-or-nothing `supplier_not_selected` rule client-side for a smoother flow (the
-// backend still re-validates).
 export function PurchaseQuotationApprovalBar({
   purchaseQuotation,
   selectedSuppliers,

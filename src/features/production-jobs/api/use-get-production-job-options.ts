@@ -5,11 +5,6 @@ import { productionJobOptionsQueryOptions } from '@/features/production-jobs/api
 import type { ProductionJobStatus as ProductionJobStatusType } from '@/lib/types/production-job.type';
 import { ProductionJobStatus } from '@/lib/types/production-job.type';
 
-// Server-searched options for a Job filter dropdown: debounces the typed term and reads
-// productionJobOptionsQueryOptions (GET /api/production-jobs?status=...&...) from the shared query
-// cache. `select` maps each job to the {value, label} pair the filter expects; a Job's display
-// text is its `code`, not a `name`. Defaults `status` to IN_PROGRESS (outsourcing/requisition
-// pickers keep that filter); pass `null` to fetch every status (inventory-receipts pickers).
 export function useGetProductionJobOptions(
   status: ProductionJobStatusType | null = ProductionJobStatus.IN_PROGRESS,
 ) {

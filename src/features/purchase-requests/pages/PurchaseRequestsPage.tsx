@@ -10,11 +10,6 @@ import { PurchaseRequestsTable } from '@/features/purchase-requests/components/s
 import { PurchaseRequestsTableFilter } from '@/features/purchase-requests/components/sections/PurchaseRequestsTableFilter';
 
 export function PurchaseRequestsPage() {
-  // useSearch keys off the file-based route id. The loader prefetched the
-  // list, which resolves via a plain useQuery so filter/pagination changes
-  // only update the table, not the whole route. The filter reads/writes this
-  // same route search itself (its own useSearch/useNavigate) and fetches its
-  // own reference options, rather than through props.
   const search = useSearch({ from: '/(authed)/manage_/purchase-requests/' });
 
   const purchaseRequestsQuery = useQuery({

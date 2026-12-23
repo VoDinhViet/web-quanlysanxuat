@@ -30,10 +30,6 @@ import { withForm } from '@/hooks/use-app-form';
 import { appTableFeatures } from '@/lib/table-features';
 import { cn } from '@/lib/utils';
 
-// Bước ① của wizard — tick chọn một hay nhiều PO cùng NCC, đã ORDERED và còn hàng chưa nhận đủ
-// (`hasRemainingReceipt: true`, xem purchase-orders-search.schema.ts). Hỗ trợ tìm theo mã PO
-// hoặc theo tên/mã vật tư trong PO (`supplyKeyword`). Sau khi chọn PO đầu tiên, PO của NCC khác bị
-// khóa; `lockedSupplierId` lấy từ PO đã fetch ở form cha vì PO đã chọn có thể nằm ở trang khác.
 export const CreateInventoryReceiptPurchasePickerSection = withForm({
   defaultValues: createInventoryReceiptPurchaseFormDefaultValues,
   props: { disabled: false, lockedSupplierId: '' },
@@ -44,7 +40,6 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
     const [debouncedQ] = useDebounceValue(q, 300);
     const [supplyKeyword, setSupplyKeyword] = useState('');
     const [debouncedSupplyKeyword] = useDebounceValue(supplyKeyword, 300);
-    // PO đang mở dialog "xem nhanh" — một id thay vì boolean mỗi hàng, để chỉ mở được 1 lúc.
     const [peekPurchaseOrderId, setPeekPurchaseOrderId] = useState<
       string | null
     >(null);
@@ -87,8 +82,6 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
       placeholderData: keepPreviousData,
     });
 
-    // Trim giống hệt query bên trên: gõ toàn khoảng trắng không lọc gì, nên cũng không hiện
-    // nút "Xóa tìm kiếm" lẫn empty state "không tìm thấy".
     const hasFilter = Boolean(q.trim() || supplyKeyword.trim());
 
     const handleResetSearch = () => {
@@ -236,8 +229,6 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
                       <TableCell
                         key={cell.id}
                         className={cell.column.columnDef.meta?.cellClassName}
-                        // Ô checkbox là nút chọn PO, không phải vùng mở xem nhanh — chặn bubble
-                        // để click checkbox không bật dialog cùng lúc.
                         onClick={
                           cell.column.id === 'select'
                             ? (event) => event.stopPropagation()

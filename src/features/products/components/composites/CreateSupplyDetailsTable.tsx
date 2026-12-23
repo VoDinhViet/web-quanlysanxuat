@@ -32,9 +32,6 @@ type CreateSupplyDetailsTableProps = {
   onRemove: (itemId: string) => void;
 };
 
-// Bước 2 (nhập số lượng & ghi chú) — danh sách phẳng đúng các dòng đã chọn ở bước 1, không phân
-// trang/tìm kiếm (đã là tập con nhỏ). Cho bỏ chọn ngay tại đây (nút xoá cuối dòng) thay vì bắt
-// quay lại bước 1 mới đổi được lựa chọn.
 export function CreateSupplyDetailsTable({
   items,
   disabled,

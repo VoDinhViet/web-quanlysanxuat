@@ -8,11 +8,6 @@ type PaymentRequestSupplierCardProps = {
   paymentRequest: PaymentRequestDetail;
 };
 
-// Sidebar card — "Nhà cung cấp". Dời ra khỏi PaymentRequestDetailHeader.tsx's meta grid (đã chật
-// 9 ô) và bổ sung mã NCC + email vốn có trên wire nhưng trước đây không hiện ở đâu. Cùng
-// section/border idiom as PaymentRequestInfoCard.tsx. Link sang chi tiết NCC là cross-feature
-// link đầu tiên tới route đó, nên bọc RoutePermissionGate — không giả định người xem YCTT cũng có
-// quyền "suppliers:read".
 export function PaymentRequestSupplierCard({
   paymentRequest,
 }: PaymentRequestSupplierCardProps) {

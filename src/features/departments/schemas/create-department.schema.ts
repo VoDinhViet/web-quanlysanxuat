@@ -1,8 +1,5 @@
 import { z } from 'zod';
 
-// Wire contract for POST /api/departments — also the client-side onSubmit validator for
-// CreateDepartmentForm. Deliberately shares no field definitions with
-// update-department.schema.ts: the two flows evolve independently.
 export const createDepartmentSchema = z.object({
   code: z
     .string()

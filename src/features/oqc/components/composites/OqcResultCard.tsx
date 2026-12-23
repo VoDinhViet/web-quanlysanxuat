@@ -32,9 +32,6 @@ const resultOptions: RadioCardOption<IqcResult>[] = [
   },
 ];
 
-// KẾT QUẢ — QC tự chọn PASS/FAIL hoàn toàn + ghi chú kết quả. Nhánh disposition
-// (ACCEPT/REWORK/SCRAP) hiện ở OqcDispositionCard riêng, do OqcDetailForm.tsx render khi `result`
-// (live) = FAIL — cùng mirror IqcResultCard.tsx/IqcDispositionCard.tsx.
 export const OqcResultCard = withForm({
   defaultValues: confirmOqcFormDefaultValues,
   validators: { onDynamic: confirmOqcSchema },

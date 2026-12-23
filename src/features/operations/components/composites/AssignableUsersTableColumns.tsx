@@ -16,8 +16,6 @@ type AssignableColumnsOptions = {
   onTogglePage: (checked: boolean) => void;
 };
 
-// A factory: the checkboxes read the dialog's selection, which lives across pages. The caller
-// memoizes the result.
 export const buildAssignableUserColumns = ({
   selectedIds,
   pageUsers,

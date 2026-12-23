@@ -42,7 +42,6 @@ const acceptOption: RadioCardOption<OqcDisposition> = {
   badgeClassName: 'bg-primary text-primary-foreground',
 };
 
-// REWORK/SCRAP only exist for lots confirmed before the SORT flow — new lots pick ACCEPT or SORT.
 const legacyOptions: RadioCardOption<OqcDisposition>[] = [
   {
     value: OqcDisposition.REWORK,
@@ -71,7 +70,6 @@ type OkNgSplitProps = {
   disposition: OqcDisposition;
 };
 
-// NG hợp lệ khi nằm trong [0, SL lô]; ngoài khoảng đó (hoặc chưa nhập) thì không có phần OK để hiển thị.
 function resolveOkNgSplit({ quantity, ngQty }: OkNgSplitProps) {
   if (ngQty === undefined || ngQty < 0 || ngQty > quantity) {
     return null;
@@ -80,7 +78,6 @@ function resolveOkNgSplit({ quantity, ngQty }: OkNgSplitProps) {
   return { okQty, ngQty };
 }
 
-// Where the NG part goes: SORT -> an internal NCR; ACCEPT -> the NG stock compartment (shippable).
 function describeNgOutcome(disposition: OqcDisposition, ngQty: number) {
   if (disposition === OqcDisposition.ACCEPT) {
     return 'nhập tồn NG';
@@ -91,8 +88,6 @@ function describeNgOutcome(disposition: OqcDisposition, ngQty: number) {
   return 'không sinh NCR';
 }
 
-// Hint under the NG field: an OK chip (derived, goes to stock) and an NG chip. Rendered inside
-// FieldDescription (already a <p>), so it returns inline elements only.
 function OkNgSplitPreview(props: OkNgSplitProps) {
   const split = resolveOkNgSplit(props);
   const { quantity, unitName, disposition } = props;
@@ -138,9 +133,6 @@ function OkNgSplitPreview(props: OkNgSplitProps) {
   );
 }
 
-// QUYẾT ĐỊNH XỬ LÝ — chỉ được render khi `result` (live) = FAIL, OqcDetailForm.tsx quyết định
-// việc đó. Không chọn phương án nào vẫn lưu được (→ PENDING). Lô mới chọn ACCEPT hoặc SORT
-// (cả hai tách OK/NG: QC nhập SL NG, SL OK tự tính); REWORK/SCRAP chỉ hiện lại cho lô cũ.
 export const OqcDispositionCard = withForm({
   defaultValues: confirmOqcFormDefaultValues,
   validators: { onDynamic: confirmOqcSchema },

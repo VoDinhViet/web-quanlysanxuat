@@ -28,7 +28,6 @@ type CreatePaymentRequestItemsSectionProps = {
   onBack: () => void;
 };
 
-// Every line of the first currency starts ticked with its whole unbilled quantity.
 function tickAllLines(lines: BillableLine[]): BilledQuantityByReceiptItemId {
   const payableLines = lines.filter((line) => !isCreditLine(line));
 
@@ -45,7 +44,6 @@ export function CreatePaymentRequestItemsSection({
   billableItems,
   onBack,
 }: CreatePaymentRequestItemsSectionProps) {
-  // Credits of the supplier are shown whatever the receipt: the backend always takes them in.
   const lines = billableItems.lines.filter(
     (line) =>
       receiptIds.includes(line.inventoryReceiptId) || isCreditLine(line),
@@ -183,7 +181,6 @@ function PreviewAmounts({
   symbol,
   selectedCount,
 }: PreviewAmountsProps) {
-  // Zero lines are left out: most suppliers have no return, other cost or advance.
   const adjustments = [
     { label: 'Trừ hàng trả NCC', amount: preview.creditAmount },
     { label: 'Chi phí khác', amount: preview.otherCost },

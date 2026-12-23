@@ -21,10 +21,6 @@ function RecapField({ label, value }: RecapFieldProps) {
   );
 }
 
-// Bước ④ của wizard: nhắc lại vài mốc chính đã chọn ở ①/②/③ (không lặp lại toàn bộ form —
-// người dùng chỉ 1 cú bấm tab để quay lại sửa), tài liệu đính kèm, rồi tới phần chiết khấu/VAT/
-// phí VC + tổng tiền (UpdateOrderTotalsSummary.tsx). Cùng khuôn CreateOrderConfirmSection.tsx
-// (TanStack Form).
 export const UpdateOrderConfirmSection = withForm({
   defaultValues: updateOrderFormDefaultValues,
   props: { disabled: false },

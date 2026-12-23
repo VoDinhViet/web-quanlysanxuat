@@ -24,13 +24,6 @@ type OutboundOrderDetailActionsProps = {
   order: OutboundOrderDetail;
 };
 
-// BE outbound-orders có 3 route chuyển trạng thái: POST :id/send (DRAFT/REJECTED →
-// PENDING_APPROVAL, gate OQC E205), POST :id/approve (PENDING_APPROVAL → PENDING_DELIVERY, cũng
-// gate E205, sinh phiếu xuất kho SALES nháp) và POST :id/reject (PENDING_APPROVAL → REJECTED, lý
-// do bắt buộc). Giao xong DO do thủ kho ghi sổ phiếu xuất kho, không còn nút ở đây. send gated
-// bằng outbound:update (người lập), approve/reject bằng outbound:approve (Giám đốc).
-// "Sửa"/"Hủy đơn DO" (BUG-090) cũng gated outbound:update — chỉ render khi component này render
-// (xem OutboundOrderDetailHeader.tsx, ẩn hẳn khi đang Sửa).
 export function OutboundOrderDetailActions({
   order,
 }: OutboundOrderDetailActionsProps) {

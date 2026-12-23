@@ -5,10 +5,6 @@ import {
   RECEIPT_DATE_OUT_OF_RANGE_MESSAGE,
 } from '@/features/inventory-receipts/constants/receipt-date';
 
-// Step ③ of the purchase wizard: one entry per PO line picked in step ②. purchaseOrderCode, itemCode,
-// itemName, itemUnit, itemImage, itemOnHand, requestedQuantity and remainingQuantity are UI-only, so the
-// screen needs no second fetch. There is no `unitPrice`: submit takes it from the PO line (see
-// buildCreateInventoryReceiptPayload in CreateInventoryReceiptPurchaseForm.tsx).
 const inventoryReceiptPurchaseItemFields = {
   purchaseOrderItemId: z.string().trim().min(1),
   purchaseOrderCode: z.string(),
@@ -25,11 +21,8 @@ const inventoryReceiptPurchaseItemFields = {
     .positive('Số lượng nhận phải lớn hơn 0')
     .optional()
     .pipe(z.number('Số lượng nhận phải lớn hơn 0')),
-  // ĐVBG của dòng PO (null nếu báo theo đơn vị chính)
   quotationUnit: z.string().nullable().optional(),
-  // Tổng SL theo ĐVBG ghi trên PO
   orderedQuotationQuantity: z.number().nullable().optional(),
-  // SL thực tế theo ĐVBG do kho nhập lại lần này
   quotationQuantity: z
     .number('Số lượng báo giá phải lớn hơn 0')
     .positive('Số lượng báo giá phải lớn hơn 0')
@@ -37,9 +30,6 @@ const inventoryReceiptPurchaseItemFields = {
   note: z.string().trim().max(500, 'Ghi chú tối đa 500 ký tự'),
 };
 
-// SL nhận lần này không được vượt SL còn lại — cùng ràng buộc backend tự kiểm lại ở confirm
-// (`ensureReceiptQuantitiesWithinOrdered`), chặn ngay ở form thay vì để round-trip lên server
-// rồi báo lỗi.
 export const inventoryReceiptPurchaseItemSchema = z
   .object(inventoryReceiptPurchaseItemFields)
   .refine(
@@ -59,11 +49,6 @@ export type InventoryReceiptPurchaseItemValue = z.input<
   typeof inventoryReceiptPurchaseItemSchema
 >;
 
-// Toàn bộ form 3 bước — `purchaseOrderIds` (bước ①, các PO cùng một NCC), `receiptDate` và
-// `requiresIqc` (bước ③, dạng "no"/"yes" để khớp RadioPillField<TValue extends string>, đổi sang
-// boolean thật khi build payload), `items` (bước ③). Cố ý không có supplierId/receiptType — wizard
-// tự suy ra từ các PO đã chọn lúc submit (NCC chung của các PO, loại phiếu luôn PURCHASE). Ngày
-// mặc định hôm nay do form đặt lúc dựng, không ghi ở đây vì module sống lâu hơn một ngày.
 export const createInventoryReceiptPurchaseFormSchema = z.object({
   receiptDate: z
     .string()

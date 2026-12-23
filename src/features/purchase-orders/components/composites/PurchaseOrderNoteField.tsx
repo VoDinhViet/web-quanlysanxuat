@@ -12,11 +12,6 @@ type PurchaseOrderNoteFieldProps = {
   editable: boolean;
 };
 
-// Mirror TableTextCellInput.tsx's local-state-until-blur + render-phase resync (see that file's
-// comment for why the resync shadow state matters: without it, a value corrected server-side —
-// or another header field's invalidate-triggered refetch — wouldn't propagate back into this
-// input). Commit on blur, not per keystroke, same reasoning as every other text input in this
-// codebase.
 export function PurchaseOrderNoteField({
   purchaseOrderId,
   note,

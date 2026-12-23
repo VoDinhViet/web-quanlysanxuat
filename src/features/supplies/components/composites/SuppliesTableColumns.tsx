@@ -33,8 +33,6 @@ export const supplyColumns = supplyColumnHelper.columns([
       cellClassName: 'text-center text-muted-foreground',
     },
   }),
-  // Combined identity cell — thumbnail + name over code reads far faster than
-  // three separate image / code / name columns.
   supplyColumnHelper.display({
     id: 'supply',
     header: 'Vật tư',

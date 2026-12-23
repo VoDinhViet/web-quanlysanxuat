@@ -10,10 +10,6 @@ type InventoryProductDetailHeaderProps = {
   item: Item;
 };
 
-// Back link + thumbnail + title/code row — page-level chrome, same shape as
-// ProductDetailHeader.tsx's own top row. The facts grid (Mã/ĐVT/Khách hàng/Ghi chú) lives in its
-// own card, InventoryProductInfoCard.tsx, so it can sit beside the stock-overview card as two
-// matched panels instead of one tall column beside a short one.
 export function InventoryProductDetailHeader({
   item,
 }: InventoryProductDetailHeaderProps) {
@@ -57,9 +53,6 @@ type ItemHeaderThumbnailProps = {
   name: string;
 };
 
-// Same broken-image-fallback idiom as ProductDetailHeader.tsx's own ProductHeaderThumbnail —
-// resets in-render on image change instead of an effect (React Compiler blocks a synchronous
-// setState inside an effect).
 function ItemHeaderThumbnail({ image, name }: ItemHeaderThumbnailProps) {
   const [isBroken, setIsBroken] = useState(false);
   const [prevImageId, setPrevImageId] = useState(image?.id);

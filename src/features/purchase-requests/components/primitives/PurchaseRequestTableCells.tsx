@@ -15,8 +15,6 @@ import type {
 } from '@/lib/types/purchase-request.type';
 import { PurchaseRequestStatus } from '@/lib/types/purchase-request.type';
 
-// "PO liên quan / Lý do": ưu tiên giá trị người dùng nhập/sửa (note); chưa có note thì hiện số PO
-// khách hàng (buyerPoNo, qua LSX gắn với đề xuất); không có cả hai thì "—". Không bao giờ hiện cả hai.
 export function PurchaseRequestSourceCell({
   productionOrder,
   note,
@@ -45,10 +43,6 @@ type PurchaseRequestActionsCellProps = {
   purchaseRequest: PurchaseRequest;
 };
 
-// "Xem chi tiết" links to the real detail route; Gửi duyệt/Duyệt/Từ chối follow the same
-// status/permission rules as PurchaseRequestApprovalActions.tsx.
-// No "Chỉnh sửa" — the backend has no generic header-update endpoint (no PATCH
-// /purchase-requests/:id) to power an edit screen.
 export function PurchaseRequestActionsCell({
   purchaseRequest,
 }: PurchaseRequestActionsCellProps) {

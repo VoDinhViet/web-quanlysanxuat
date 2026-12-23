@@ -17,8 +17,6 @@ function resolveGetProductionJobNotesErrorMessage(error: unknown): string {
   }
 }
 
-// The backend's GetProductionJobNotesReqDto accepts `q` but the service never filters on it —
-// only page/limit are sent here.
 export const getProductionJobNotes = createServerFn({ method: 'GET' })
   .validator(
     z.object({

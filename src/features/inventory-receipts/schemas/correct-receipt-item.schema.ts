@@ -1,7 +1,5 @@
 import { z } from 'zod';
 
-// Wire contract for POST /api/inventory-receipts/:receiptId/items/:itemId/corrections.
-// `quotationQuantity` is required by the backend only when the PO line has a quoted unit.
 export const correctReceiptItemSchema = z.object({
   receiptId: z.uuid(),
   itemId: z.uuid(),

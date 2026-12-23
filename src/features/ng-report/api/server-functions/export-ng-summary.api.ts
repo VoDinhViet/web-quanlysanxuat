@@ -19,9 +19,6 @@ function resolveExportNgSummaryErrorMessage(error: unknown): string {
 
 export type ExportNgSummaryResult = { base64: string; filename: string };
 
-// `responseType: "arraybuffer"`: the server function runs on Node, so the bytes travel to the client
-// as base64 and `downloadBase64File` rebuilds the Blob there. The filename comes from the backend's
-// `Content-Disposition`.
 export const exportNgSummary = createServerFn({ method: 'GET' })
   .validator(ngReportSearchSchema)
   .handler(async ({ data }): Promise<ExportNgSummaryResult> => {

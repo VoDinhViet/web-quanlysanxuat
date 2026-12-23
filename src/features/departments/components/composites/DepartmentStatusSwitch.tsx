@@ -49,8 +49,6 @@ export function DepartmentStatusSwitch({
         render={
           <div className="inline-flex">
             <Switch
-              // While the request and the list refetch run, show the value just chosen so the
-              // switch does not snap back to the stale `department.isActive`.
               checked={isPending ? nextActive : department.isActive}
               onCheckedChange={(checked) => updateStatus(checked)}
               disabled={!canUpdate || isPending}

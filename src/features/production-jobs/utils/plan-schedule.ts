@@ -2,9 +2,6 @@ import { addDays, format, getISODay, parseISO, startOfDay } from 'date-fns';
 
 import { vnZone } from '@/lib/time';
 
-/**
- * Thêm số ngày làm việc vào chuỗi ngày yyyy-MM-dd (bỏ qua Chủ nhật).
- */
 export function addWorkDays(startDateStr: string, days: number): string {
   let currentDay = startOfDay(parseISO(startDateStr, { in: vnZone }));
   let added = 0;
@@ -16,9 +13,6 @@ export function addWorkDays(startDateStr: string, days: number): string {
   return format(currentDay, 'yyyy-MM-dd');
 }
 
-/**
- * Đếm số ngày làm việc giữa 2 chuỗi ngày yyyy-MM-dd (bỏ qua Chủ nhật).
- */
 export function countWorkDays(
   startDateStr: string,
   endDateStr: string,
@@ -41,9 +35,6 @@ export type PlanScheduleItem = {
   dueDate: string;
 };
 
-/**
- * Tính lại hạn hoàn thành nối tiếp theo Leadtime từ một vị trí bắt đầu.
- */
 export function recalculateSchedule<T extends PlanScheduleItem>(
   items: T[],
   startDateStr: string,
@@ -70,10 +61,6 @@ export type OperationSequenceItem = {
   sortOrder: number;
 };
 
-/**
- * Vị trí các dòng đang đứng trước một dòng thuộc cấp BOM sâu hơn — công đoạn thành phẩm không thể
- * xong trước công đoạn của chi tiết cấu thành nó.
- */
 export function findSequenceConflicts<
   T extends Pick<OperationSequenceItem, 'level'>,
 >(items: T[]): Set<number> {
@@ -86,10 +73,6 @@ export function findSequenceConflicts<
   return conflicts;
 }
 
-/**
- * Dựng leadtime/hạn nối tiếp từ hạn đã lưu (`dueDate` ISO hoặc null): có hạn thì leadtime là số
- * ngày làm việc từ hạn trước, chưa có thì mặc định 1 ngày.
- */
 export function buildOperationSchedule<T extends { dueDate: string | null }>(
   items: T[],
   startDateStr: string,

@@ -24,8 +24,6 @@ type ReloadProductionJobSnapshotDialogProps = {
   trigger: ReactElement;
 };
 
-// Chỉ Job PENDING. Invalidates the whole "production-jobs" root: the BOM/operations tabs and the
-// detail header all read what the snapshot rewrites.
 export function ReloadProductionJobSnapshotDialog({
   job,
   trigger,

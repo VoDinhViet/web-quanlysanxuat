@@ -15,11 +15,6 @@ type OrderDetailInfoCardProps = {
   order: OrderDetail;
 };
 
-// A dense 2-column record of order facts, matching the reference layout —
-// "Điều khoản giao hàng" has no backing field on `OrderDetail` yet, so it
-// falls back to "--" like every other field the API hasn't populated.
-// "Địa chỉ"/"Mã số thuế"/"Email" read off `order.partner`; "Người liên hệ" (and its phone, falling
-// back to the partner's) is the person picked on the order (`order.partnerPerson`).
 export function OrderDetailInfoCard({ order }: OrderDetailInfoCardProps) {
   return (
     <OrderDetailSectionCard icon={InfoCircle} title="Thông tin đơn hàng">

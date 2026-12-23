@@ -3,8 +3,6 @@ import { useDebounceValue } from 'usehooks-ts';
 
 import { itemOptionsQueryOptions } from '@/features/products/api/options';
 
-// Server-searched FG options for "Thêm sản phẩm", without the product itself. A product that
-// already contains this one still shows up: the backend rejects that cycle (E371).
 export function useBomProductOptions(productId: string) {
   const [q, setQ] = useDebounceValue('', 300);
 

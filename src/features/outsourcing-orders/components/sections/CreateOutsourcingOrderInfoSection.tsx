@@ -4,12 +4,10 @@ import { createOutsourcingOrderFormDefaultValues } from '@/features/outsourcing-
 import { useGetSupplierOptions } from '@/features/suppliers/api';
 import { withForm } from '@/hooks/use-app-form';
 
-// Nửa đầu bước ② — thông tin phiếu (NCC/ngày gửi/ngày cần/ghi chú).
 export const CreateOutsourcingOrderInfoSection = withForm({
   defaultValues: createOutsourcingOrderFormDefaultValues,
   props: {
     disabled: false,
-    // Nhà cung cấp đã chọn khi sửa phiếu — để ô hiện tên trước khi danh sách NCC tải xong.
     initialSupplierOption: undefined as ComboboxOption | undefined,
   },
   render: function Render({ form, disabled, initialSupplierOption }) {

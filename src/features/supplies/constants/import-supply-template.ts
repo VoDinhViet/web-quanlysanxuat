@@ -1,8 +1,6 @@
 import type { SupplyImportKey } from '@/lib/types/supply.type';
 import { supplyImportFields } from '@/lib/types/supply.type';
 
-// Header cells are the backend's column identity (ITEM_IMPORT_FIELDS) — they must match the
-// Excel template exactly. Order mirrors `supplyImportFields`.
 const headerByKey: Record<SupplyImportKey, string> = {
   code: 'Mã vật tư',
   revision: 'Phiên bản',

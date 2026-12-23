@@ -14,11 +14,6 @@ function resolveGetProductionJobOperationsErrorMessage(error: unknown): string {
   }
 }
 
-// "Công đoạn sản xuất" tab's source — GET /production-jobs/:jobId/operations returns every BOM
-// item with at least one as-used operation, plain array (not paginated), server-grouped — each
-// BOM item carries its own `operations[]`. See ProductionJobBomItem's doc comment. Optional
-// `operationId` filters server-side to just the BOM items containing that one công đoạn — used by
-// "Thực hiện sản xuất" (ProductionExecutionJobPage.tsx), which only ever needs a single operation.
 export const getProductionJobOperations = createServerFn({ method: 'GET' })
   .validator(
     z.object({ productionJobId: z.uuid(), operationId: z.uuid().optional() }),

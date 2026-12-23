@@ -31,8 +31,6 @@ function resolveExportOrdersSummaryPdfErrorMessage(error: unknown): string {
   }
 }
 
-// `orderIds` exports the ticked orders; without it the backend exports every order matching the
-// list filters.
 const exportOrdersSummaryPdfParamsSchema = z.object({
   orderIds: z.array(z.uuid()).min(1).optional(),
   q: z.string().trim().min(1).optional(),

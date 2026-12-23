@@ -36,10 +36,6 @@ type PaymentRequestDetailActionsProps = {
 const UNSAVED_EXTRA_COST_HINT =
   'Vui lòng lưu chi phí phát sinh trước khi đề nghị thanh toán';
 
-// PH-134 flow: DRAFT / REJECTED → người mua lưu phát sinh rồi "Đề nghị thanh toán" (hoặc "Đề nghị
-// lại"); PENDING → kế toán "Từ chối" (dialog lý do) hoặc "Xác nhận thanh toán"; PAID và CANCELLED
-// không còn thao tác. "Hủy yêu cầu" luôn là dialog riêng có lý do bắt buộc — see
-// PaymentRequestCancelDialog.tsx.
 export function PaymentRequestDetailActions({
   paymentRequest,
   hasUnsavedChanges = false,
@@ -55,16 +51,12 @@ export function PaymentRequestDetailActions({
       markPaymentRequestPaidFn({
         data: { paymentRequestId: paymentRequest.id },
       }),
-    // No body on success (204) — invalidate list + paymentRequest so both refetch the new status;
-    // `reports` refreshes the sidebar's "yêu cầu chờ thanh toán" count.
     onSuccess: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
         queryClient.invalidateQueries({ queryKey: ['reports'] }),
-        // The payment status of a receipt follows its requests.
         queryClient.invalidateQueries({ queryKey: ['inventory-receipts'] }),
       ]),
-    // Stale-status guard: a failed transition means the status changed under us, so refetch.
     onError: () =>
       queryClient.invalidateQueries({ queryKey: ['payment-requests'] }),
   });

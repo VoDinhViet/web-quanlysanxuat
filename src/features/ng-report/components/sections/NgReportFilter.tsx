@@ -50,11 +50,9 @@ export function NgReportFilter() {
       select: (response) =>
         response.data.map((productionOrder) => ({
           value: productionOrder.id,
-          // Only an unapproved order can lack a code.
           label: productionOrder.code ?? productionOrder.order.code,
         })),
     });
-  // Every status: NG is reported on Jobs that have already finished too.
   const jobSearch = useGetProductionJobOptions(null);
 
   const exportNgSummaryFn = useServerFn(exportNgSummary);

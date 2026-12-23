@@ -6,8 +6,6 @@ type InventorySupplyStockBoxProps = {
   item: SupplyInventoryItem;
 };
 
-// Tổng quan tồn: ba dòng "nhãn — số", đứng sau đường kẻ dọc ngăn với vùng thông tin vật tư. Có thể xuất = Tồn thực tế − Đã giữ, đúng công thức cột
-// "Có thể xuất" của danh sách; nhu cầu BOM không trừ vào đây vì hộp thoại chỉ giải thích số Đã giữ.
 export function InventorySupplyStockBox({
   item,
 }: InventorySupplyStockBoxProps) {

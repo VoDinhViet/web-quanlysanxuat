@@ -23,7 +23,6 @@ export type InventoryImportTemplateResult = {
   filename: string;
 };
 
-// GET /api/inventory-supplies/import-template — backend sinh file điền sẵn vật tư và tồn hiện tại.
 export const downloadInventoryImportTemplate = createServerFn({
   method: 'GET',
 }).handler(async (): Promise<InventoryImportTemplateResult> => {

@@ -13,10 +13,6 @@ import type { appTableFeatures } from '@/lib/table-features';
 import type { InventoryRequisitionLine } from '@/lib/types/inventory-requisition.type';
 import { cn } from '@/lib/utils';
 
-// "6 số"/SL gợi ý là công thức riêng của domain (docs/domains/inventory.md, mục "Phiếu lãnh vật
-// tư") — không tự giải thích được từ mỗi tên cột viết tắt, nên mỗi cột số ở đây (và ở
-// CreateInventoryRequisitionItemsColumns.tsx bước ③, dùng chung header này) có icon (i) giải
-// thích khi hover thay vì rải chú thích thành văn bản choán chỗ trong bảng.
 export function ColumnHeaderWithHint({
   label,
   hint,
@@ -49,16 +45,11 @@ type BuildCreateInventoryRequisitionPickerColumnsArgs = {
   disabled: boolean;
   allChecked: boolean;
   hasPickableRows?: boolean;
-  // A step is chosen: show how much of each supply that step needs.
   showOperationQuantity?: boolean;
   onToggleRow: (row: InventoryRequisitionLine) => void;
   onToggleAll: (checked: boolean) => void;
 };
 
-// Own useReactTable columns, cùng khuôn PurchaseRequestCreateSupplyPickerColumns.tsx (picker
-// checkbox khác của repo) — "6 số" + SL gợi ý cho bảng chọn vật tư ở bước ②. bomQuantity/
-// issuedQuantity/suggestedQuantity hiện "—" khi null (luồng "Lãnh thủ công", không có Job).
-// availableQuantity có thể âm (backend ghi rõ "chỉ tham khảo") — tô đỏ khi < 0.
 export function buildCreateInventoryRequisitionPickerColumns({
   pickedIds,
   disabled,

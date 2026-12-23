@@ -17,11 +17,6 @@ export type ComboboxOption = {
   label: string;
 };
 
-// Presentational, controlled, domain-agnostic searchable combobox. It does NOT
-// fetch: the caller supplies `options` and `onSearchChange` reports what the
-// user typed so the caller can query the API. The optional form chrome (label,
-// errors, isInvalid) mirrors DatePickerField so it drops into a TanStack Form
-// field via `form.Field`, while still working standalone (e.g. table filters).
 type ComboboxFieldProps = Pick<
   ComponentProps<'input'>,
   'id' | 'placeholder' | 'disabled' | 'className'
@@ -31,8 +26,6 @@ type ComboboxFieldProps = Pick<
   options: ComboboxOption[];
   onSearchChange: (query: string) => void;
   isPending?: boolean;
-  // Seed the label for an already-selected `value` (update form / filter URL) so
-  // the trigger shows a name before any option has been fetched.
   initialOption?: ComboboxOption;
   emptyMessage?: string;
   label?: string;
@@ -60,19 +53,10 @@ export function ComboboxField({
   disabled,
   className,
 }: ComboboxFieldProps) {
-  // Local label cache for the current selection — seeded from `initialOption`
-  // and updated on pick, so the selected option renders even when it's outside
-  // the current result page.
   const [selectedOption, setSelectedOption] = useState<ComboboxOption | null>(
     initialOption ?? null,
   );
 
-  // Reconcile with an externally-changed `value` (e.g. the filter "Làm mới" button
-  // clearing it) or a late-resolving `initialOption` (its query loads after this
-  // value is already set) — computed during render, not an effect, per React's
-  // "adjust state when a prop changes" pattern (avoids the extra synchronous
-  // re-render an effect-based setState would cause). Picking from the list already
-  // updates both together, so this only fires on outside changes.
   const [prevValue, setPrevValue] = useState(value);
   const [prevInitialOption, setPrevInitialOption] = useState(initialOption);
   if (value !== prevValue || initialOption !== prevInitialOption) {

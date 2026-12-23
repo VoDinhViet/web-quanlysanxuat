@@ -15,7 +15,6 @@ type NcrReworkOperationsPickerProps = {
   onChange: (operationIds: string[]) => void;
 };
 
-// Routing operations a REWORK production order can be restricted to, listed in routing order.
 export function NcrReworkOperationsPicker({
   ncrId,
   selectedIds,

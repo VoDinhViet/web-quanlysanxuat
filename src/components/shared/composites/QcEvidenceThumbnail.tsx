@@ -35,8 +35,6 @@ export function resolveDropRejectionMessage(
   }
 }
 
-// Tinted file-type tile for non-image evidence (ACCEPTED_EVIDENCE_TYPES mixes images with
-// PDF/Word/Excel).
 function DocTile({ mimetype }: { mimetype: string }) {
   let Icon = DocumentText;
   let tint = 'bg-muted text-muted-foreground';
@@ -77,15 +75,10 @@ export function resolveExtension(fileName: string): string {
 
 type QcEvidenceThumbnailProps = {
   file: FileFieldValue;
-  // Omit for a read-only row: the remove button is not rendered.
   onRemove?: (id: string) => void;
   disabled?: boolean;
 };
 
-// One flat row per file (separated by a bottom border): thumbnail (or a file icon), name, "PNG · 38.1 kB", and a remove button. The
-// whole row opens the file — an image in the lightbox (zoom/rotate), anything else in a new tab.
-// `isBroken` — the <img> error event catches a file already deleted from storage and falls back
-// to the icon instead of a broken image.
 export function QcEvidenceThumbnail({
   file,
   onRemove,

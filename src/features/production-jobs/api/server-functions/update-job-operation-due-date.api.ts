@@ -26,10 +26,6 @@ const updateJobOperationDueDateParamsSchema = z.object({
   dueDate: z.string().min(1).transform(toIsoDate),
 });
 
-// Đặt/sửa hạn cần hoàn thành của một công đoạn — PATCH
-// /production-jobs/:productionJobId/operations/:jobOperationId/due-date. Ghi đè thẳng (không cộng
-// dồn như báo cáo tiến độ), cho phép cả công đoạn OUTSOURCE (khác createJobOperationReport chặn
-// E260) — hạn là kế hoạch điều độ, không phải số liệu OS-IN tự ghi.
 export const updateJobOperationDueDate = createServerFn({ method: 'POST' })
   .validator(updateJobOperationDueDateParamsSchema)
   .handler(async ({ data }): Promise<void> => {

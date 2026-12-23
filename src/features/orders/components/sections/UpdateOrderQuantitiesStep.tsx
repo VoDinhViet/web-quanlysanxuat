@@ -16,10 +16,6 @@ import { updateOrderFormDefaultValues } from '@/features/orders/schemas/update-o
 import { withForm } from '@/hooks/use-app-form';
 import { appTableFeatures } from '@/lib/table-features';
 
-// Bước ③ của wizard: đúng những sản phẩm đã tick ở bước ② (UpdateOrderSelectItemsStep.tsx), mọi
-// field nhập tay đều inline ngay trong bảng — cùng khuôn CreateOrderQuantitiesStep.tsx, CỘNG
-// THÊM cột "Trạng thái" mà form Tạo không có (UpdateOrderQuantitiesColumns.tsx). Không còn dialog
-// sửa dòng riêng.
 export const UpdateOrderQuantitiesStep = withForm({
   defaultValues: updateOrderFormDefaultValues,
   props: { disabled: false },

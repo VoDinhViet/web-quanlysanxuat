@@ -18,9 +18,6 @@ type IqcDetailActionsProps = {
   isPending: boolean;
 };
 
-// "Khác" (link sang PNK/PO/phiếu trả NCC liên quan, chỉ hiện mục nào thật sự có) +
-// "Lưu" (`type="submit"`, nằm trong <form> bọc cả trang ở IqcDetailForm.tsx). Ẩn hẳn nút Lưu khi
-// `isLocked` (status = WAITING_RETURN, đã chốt đường trả NCC — E159 nếu vẫn cố lưu).
 export function IqcDetailActions({
   form,
   iqc,

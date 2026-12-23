@@ -2,11 +2,6 @@ import type { PaymentRequestDetail } from '@/lib/types/payment-request.type';
 import { PaymentRequestStatus } from '@/lib/types/payment-request.type';
 import type { TimelineStep } from '@/lib/types/timeline.type';
 
-// Every step's state derives from `status`, never from a timestamp's mere presence — same
-// reasoning as purchase-order-timeline.ts (YCTT cũ ở PENDING từ trước PH-134 không có `sentAt`).
-// Luồng: DRAFT → PENDING (đã đề nghị) → PAID; PENDING → REJECTED → PENDING; hủy được trước khi chi.
-// `detail` stays null on every step — PaymentRequestStatusHistoryCard's "dot" variant never
-// renders a note row.
 const SENT_STATUSES: PaymentRequestStatus[] = [
   PaymentRequestStatus.PENDING,
   PaymentRequestStatus.REJECTED,
@@ -75,8 +70,6 @@ export function buildPaymentRequestTimeline(
     detail: null,
   };
 
-  // Hiện bước "Đề nghị" khi trạng thái đã qua bước gửi, hoặc khi còn dấu vết gửi (YCTT đã hủy sau
-  // khi gửi). YCTT cũ từ trước PH-134 không có `sentAt` nên vẫn dựa vào trạng thái.
   const hasBeenSent =
     SENT_STATUSES.includes(paymentRequest.status) ||
     paymentRequest.sentAt !== null;

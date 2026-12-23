@@ -39,7 +39,6 @@ export function DepartmentsTableFilter() {
 
   const [q, setQ] = useState(search.q ?? '');
 
-  // `replace` so every debounced keystroke doesn't bury the pre-search page under history entries.
   const handleSearch = useDebounceCallback((term: string) => {
     const trimmed = term.trim();
     void navigate({

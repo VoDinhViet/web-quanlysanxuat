@@ -12,21 +12,13 @@ import {
   removeDraftFiles,
 } from '@/lib/draft-files';
 
-// Must match the backend's `UPLOAD_DRAFT_TTL` (30 days): a draft and its uploaded files expire
-// together.
 export const FORM_DRAFT_TTL_DAYS = 30;
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
-// A fixed toast id makes React StrictMode's double effect (dev only) show one toast, not two.
 const DRAFT_TOAST_ID = 'form-draft-notice';
 
 type DraftStoreState<T> = {
   draft: T | null;
-  /**
-   * ISO time after which the draft, and its files on the server, are dropped. `null` means the
-   * draft was saved before expiry tracking existed, or the last file hold failed: it is checked
-   * against the server the next time the form opens.
-   */
   expiresAt: string | null;
   saveDraft: (value: T, expiresAt: string | null) => void;
   clearDraft: () => void;
@@ -42,10 +34,6 @@ function createDraftStore<T>(storageKey: string) {
           set({ draft: value, expiresAt }),
         clearDraft: () => set({ draft: null, expiresAt: null }),
       }),
-      // skipHydration: read from localStorage only after mount (see the
-      // `rehydrate()` call below), not synchronously at store-creation time —
-      // server and first client render both see `draft: null`, avoiding an
-      // SSR hydration mismatch.
       { name: storageKey, skipHydration: true },
     ),
   );
@@ -75,16 +63,6 @@ function applyHold<T>(store: DraftStore<T>, held: HoldDraftFilesResult): void {
   );
 }
 
-/**
- * Runs once after the draft is read from localStorage, before any form restores it.
- *
- * Rules:
- * - Past `expiresAt`: the whole draft is dropped. Its files are past their own deadline on the
- *   server, so there is nothing to release.
- * - No `expiresAt` and no files: starts the 30 days now.
- * - No `expiresAt` and files (a draft saved before expiry tracking): holds the files and drops the
- *   ones the server already swept, so the form is never restored with a dead file id.
- */
 async function validateStoredDraft<T>(store: DraftStore<T>): Promise<void> {
   const { draft, expiresAt, clearDraft } = store.getState();
 
@@ -130,7 +108,6 @@ async function syncDraftFiles<T>(
   );
 
   if (droppedFileIds.length > 0) {
-    // A missed release is harmless: those files just live until their own 30-day deadline.
     void releaseDraftFiles({ data: { fileIds: droppedFileIds } }).catch(
       () => undefined,
     );
@@ -143,7 +120,6 @@ async function syncDraftFiles<T>(
   try {
     applyHold(store, await holdDraftFiles({ data: { fileIds } }));
   } catch {
-    // `expiresAt` is still null (see `saveDraft`), so the next open holds the files again.
     toast.warning(
       'Đã lưu nháp trên máy này nhưng chưa giữ được tệp đính kèm. Hãy lưu nháp lại.',
       { id: DRAFT_TOAST_ID },
@@ -151,19 +127,6 @@ async function syncDraftFiles<T>(
   }
 }
 
-/**
- * Persist a create-form's values to localStorage on demand (manual "Lưu nháp")
- * so the form auto-restores on reopen. SSR-safe: the store skips hydration
- * until after mount, so server and first client render both see `null`, then
- * `rehydrate()` reads the real value.
- *
- * The files uploaded into a draft are held on the server for as long as the draft lives (30 days
- * from the last save) instead of the 24 hours an unlinked upload normally gets. `draft` stays
- * `null` until the stored draft has been checked, so a form never restores a draft that is
- * expired or points at files the server already deleted.
- *
- * Never store secrets (tokens, passwords) here — strip them before `saveDraft`.
- */
 export function useFormDraft<T>(storageKey: string) {
   const [store] = useState(() => createDraftStore<T>(storageKey));
   const [isChecked, setIsChecked] = useState(false);
@@ -172,11 +135,8 @@ export function useFormDraft<T>(storageKey: string) {
   useEffect(() => {
     let isCancelled = false;
 
-    // The ref outlives StrictMode's second effect run, so the draft is checked (and its files held)
-    // once, not twice.
     validationRef.current ??= Promise.resolve(store.persist.rehydrate())
       .then(() => validateStoredDraft(store))
-      // An unreadable draft must not keep the form waiting: it just opens without one.
       .catch(() => undefined);
     const validation = validationRef.current;
 
@@ -199,8 +159,6 @@ export function useFormDraft<T>(storageKey: string) {
       const previousFileIds = collectDraftFileIds(store.getState().draft);
       const fileIds = collectDraftFileIds(value);
 
-      // With files the deadline comes from the server (`applyHold`). If the tab closes before the
-      // hold lands, the `null` sends the next open back through `validateStoredDraft` to repair it.
       store
         .getState()
         .saveDraft(value, fileIds.length > 0 ? null : newDraftExpiresAt());
@@ -218,7 +176,6 @@ export function useFormDraft<T>(storageKey: string) {
     store.getState().clearDraft();
 
     if (fileIds.length > 0) {
-      // A missed release is harmless: the files just live until the draft's 30-day deadline.
       void releaseDraftFiles({ data: { fileIds } }).catch(() => undefined);
     }
   }, [store]);
@@ -226,11 +183,6 @@ export function useFormDraft<T>(storageKey: string) {
   return { draft, saveDraft, clearDraft };
 }
 
-/**
- * Write each of `values` into the form. `form.reset(values)` updates form state
- * but does NOT refresh already-mounted field inputs in this TanStack Form
- * version, whereas `setFieldValue` does — so restore/reset go through here.
- */
 export function restoreFormDraft<T extends object>(
   form: AnyFormApi,
   values: T,

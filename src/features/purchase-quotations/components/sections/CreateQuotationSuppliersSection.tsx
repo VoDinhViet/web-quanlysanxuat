@@ -27,7 +27,6 @@ import { Currency } from '@/lib/types/order.type';
 import type { PurchaseQuotationLastPurchase } from '@/lib/types/purchase-quotation.type';
 import { cn } from '@/lib/utils';
 
-// Tra cứu lần mua gần nhất của vật tư: ưu tiên lần mua với chính NCC đó, nếu chưa có thì lấy lần mua gần nhất chung.
 function findLastPurchase(
   lastPurchases: PurchaseQuotationLastPurchase[],
   itemId: string,
@@ -46,20 +45,17 @@ export const CreateQuotationSuppliersSection = withForm({
     const itemsField = useField({ form, name: 'items' });
     const items = itemsField.state.value;
 
-    // Lịch sử giá mua gần nhất của các vật tư trong phiếu báo giá
     const { data: lastPurchases = [] } = useQuery(
       purchaseQuotationLastPurchasesQueryOptions(
         items.map((item) => item.itemId),
       ),
     );
 
-    // Trạng thái modal chi tiết báo giá NCC đang được chỉnh sửa
     const [editingQuoteTarget, setEditingQuoteTarget] = useState<{
       itemIndex: number;
       supplierIndex: number;
     } | null>(null);
 
-    // Quản lý đóng / mở cây vật tư (mặc định mở tất cả)
     const [collapsedItemIds, setCollapsedItemIds] = useState<
       ReadonlySet<string>
     >(() => new Set());
@@ -72,7 +68,6 @@ export const CreateQuotationSuppliersSection = withForm({
       });
     }, []);
 
-    // Các nghiệp vụ quản lý báo giá NCC (Business Operations)
     const updateSupplierQuote = (
       itemIndex: number,
       supplierIndex: number,
@@ -107,7 +102,6 @@ export const CreateQuotationSuppliersSection = withForm({
         ...targetItem,
         suppliers: updatedSuppliers,
       });
-      // Tự động mở Dialog nhập chi tiết cho NCC vừa thêm
       setEditingQuoteTarget({
         itemIndex,
         supplierIndex: updatedSuppliers.length - 1,
@@ -149,7 +143,6 @@ export const CreateQuotationSuppliersSection = withForm({
       item.suppliers.some((supplier) => supplier.currency === Currency.USD),
     );
 
-    // Báo giá NCC đang chỉnh sửa trong Dialog
     const editingItem = editingQuoteTarget
       ? items[editingQuoteTarget.itemIndex]
       : null;
@@ -224,7 +217,6 @@ export const CreateQuotationSuppliersSection = withForm({
                       <TableRow className="h-14 bg-card hover:bg-card">
                         {row.getVisibleCells().map((cell) => {
                           const columnId = cell.column.id;
-                          // Tóm tắt tiến độ NCC trải rộng qua 4 cột (unitPrice, totalAmount, leadTime, note)
                           if (
                             columnId === 'totalAmount' ||
                             columnId === 'leadTime' ||
@@ -342,7 +334,6 @@ export const CreateQuotationSuppliersSection = withForm({
           )}
         </form.AppField>
 
-        {/* Modal chi tiết báo giá NCC */}
         {editingItem && editingSupplier && editingQuoteTarget && (
           <QuotationSupplierQuoteDialog
             open

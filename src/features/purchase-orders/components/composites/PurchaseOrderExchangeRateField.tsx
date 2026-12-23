@@ -18,8 +18,6 @@ type PurchaseOrderExchangeRateFieldProps = {
   editable: boolean;
 };
 
-// The rate converts a USD order to VND in reports. When the order currency differs from the quoted
-// one, a new rate also recomputes the unit prices.
 export function PurchaseOrderExchangeRateField({
   purchaseOrder,
   editable,

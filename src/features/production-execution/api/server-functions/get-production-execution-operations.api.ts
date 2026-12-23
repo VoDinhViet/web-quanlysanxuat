@@ -6,10 +6,6 @@ import type { ApiErrorResponse } from '@/lib/http';
 import { http, logHttpError } from '@/lib/http';
 import type { ProductionExecutionOperation } from '@/lib/types/production-job.type';
 
-// Same filter set as get-production-jobs-by-operation.api.ts minus pagination, operationId and
-// operationStatus — "CHỌN CÔNG ĐOẠN" tile row shows the status breakdown per operation over the
-// same search/partner/date set the job table below it reads. `dueDateFrom`/`dueDateTo` rename to
-// `startDate`/`endDate` on the wire, same as get-production-jobs.api.ts.
 const getProductionExecutionOperationsParamsSchema =
   productionExecutionSearchSchema
     .pick({
@@ -43,9 +39,6 @@ function resolveGetProductionExecutionOperationsErrorMessage(
   }
 }
 
-// "CHỌN CÔNG ĐOẠN" tile row — GET /production-execution/operations. Mảng thường, không phân
-// trang: một phần tử / công đoạn thật (`operations`, không gộp theo `type`) có ít nhất 1 Job khớp
-// filter.
 export const getProductionExecutionOperations = createServerFn({
   method: 'GET',
 })

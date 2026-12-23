@@ -26,7 +26,6 @@ import { roundDecimal } from '@/lib/utils';
 type PurchaseOrderCostsSectionProps = {
   purchaseOrder: PurchaseOrderDetail;
   editable: boolean;
-  // Tạm ứng NCC sửa được rộng hơn chi phí khác: cả khi PO đã đặt, tới khi YCTT đã chi.
   advancePaymentEditable: boolean;
 };
 
@@ -34,9 +33,6 @@ type CostFieldsPayload = Partial<
   Pick<PurchaseOrderDetail, 'otherCost' | 'otherCostNote'>
 >;
 
-// Payment block: cost note plus the exchange rate (USD) or the amount in words (VND) on the left,
-// money lines and the total on the right. Editable only while the order is pending; each input saves
-// on blur, and the backend computes VAT and totals, so a refetch shows the new numbers.
 export function PurchaseOrderCostsSection({
   purchaseOrder,
   editable,
@@ -50,7 +46,6 @@ export function PurchaseOrderCostsSection({
   const [otherCostNote, setOtherCostNote] = useState(
     purchaseOrder.otherCostNote ?? '',
   );
-  // Ẩn hẳn khối tạm ứng khi không sửa được và chưa có tạm ứng — giữ giao diện cũ cho PO không dùng.
   const showAdvancePayment =
     advancePaymentEditable || purchaseOrder.advancePaymentAmount > 0;
   const unitLabel = currencyUnitLabels[purchaseOrder.currency];

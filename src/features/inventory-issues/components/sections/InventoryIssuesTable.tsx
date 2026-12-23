@@ -23,8 +23,6 @@ type InventoryIssuesTableProps = {
   isPending: boolean;
 };
 
-// Bảng danh sách phiếu xuất kho — tự dựng useReactTable/flexRender thay vì qua một khung
-// DataTable dùng chung, cùng idiom với InventoryReceiptsTable.
 export function InventoryIssuesTable({
   rows,
   pagination,

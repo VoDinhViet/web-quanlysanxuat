@@ -61,10 +61,6 @@ function LightboxDivider() {
   return <span aria-hidden className="mx-1 h-4 w-px bg-white/20" />;
 }
 
-// Zoom/rotation/pan state lives here, not in ImageLightbox itself — the dialog unmounts its
-// children whenever it closes, so this component remounts fresh on every open and the state
-// resets for free. The image floats straight on the dark backdrop (no card): wheel or +/- zooms,
-// dragging pans, double-click toggles 100%/200%, and a floating pill holds the tools.
 function LightboxViewer({ src, alt, onClose }: LightboxViewerProps) {
   const [scale, setScale] = useState(1);
   const [rotation, setRotation] = useState(0);
@@ -123,7 +119,6 @@ function LightboxViewer({ src, alt, onClose }: LightboxViewerProps) {
         className="relative flex h-full w-full items-center justify-center overflow-hidden"
         onWheel={handleWheel}
       >
-        {/* Click outside the image to close; keyboard users have Escape and the close button. */}
         <button
           type="button"
           tabIndex={-1}
@@ -212,13 +207,6 @@ type ImageLightboxProps = {
   onOpenChange: (open: boolean) => void;
 };
 
-// Full-screen preview for a single image (zoom/rotate/pan, no card chrome) — pure display, no upload/business logic,
-// so it lives here (like Dialog/Button) rather than duplicated per feature. Deliberately not
-// built on ui/dialog: a lightbox wants a near-opaque dark backdrop (not the standard dialog's
-// light bg-black/10 overlay meant for form dialogs) and no card chrome around the viewer, so it
-// portals and manages its own open/close instead of overriding Dialog's overlay styling. Escape
-// and backdrop-click close, and body scroll is locked while open — the baseline a11y a real
-// Dialog would otherwise give for free.
 export function ImageLightbox({
   src,
   alt,
@@ -255,7 +243,6 @@ export function ImageLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={alt}
-      // Portal events bubble up the React tree, so they would reach a clickable row behind.
       onClick={(event) => event.stopPropagation()}
       onKeyDown={(event) => event.stopPropagation()}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm"

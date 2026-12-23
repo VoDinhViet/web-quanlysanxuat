@@ -9,11 +9,6 @@ type SupplierReturnSupplierInfoCardProps = {
   supplierId: string;
 };
 
-// Name/address/contact/phone all come from GET /api/suppliers/:id — the phiếu trả response
-// only carries a {id, code, name} ref, not the full supplier the mockup shows. The route loader
-// already prefetched this, so it resolves synchronously off cache (see
-// $supplierReturnId.tsx's sequential-await loader). 2-column label/value grid instead of a
-// vertical icon-row stack — fills the card's half-width slot instead of leaving it half-empty.
 export function SupplierReturnSupplierInfoCard({
   supplierId,
 }: SupplierReturnSupplierInfoCardProps) {

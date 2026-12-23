@@ -38,8 +38,6 @@ function buildPickedFinishedGoodsItem(
   };
 }
 
-// Phần ② của form nhập kho thành phẩm — checkbox picker rập khuôn CreateInventoryReceiptOtherPickerSection.tsx,
-// nhưng lấy danh sách thành phẩm kèm tồn thực tế (inventory-products) thay vì vật tư.
 export const CreateFinishedGoodsReceiptPickerSection = withForm({
   defaultValues: createFinishedGoodsReceiptFormDefaultValues,
   props: { disabled: false },

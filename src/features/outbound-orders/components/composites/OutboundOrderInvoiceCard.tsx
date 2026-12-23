@@ -14,7 +14,6 @@ type OutboundOrderInvoiceCardProps = {
   order: OutboundOrderDetail;
 };
 
-// Chỉ DO đã giao mới có hóa đơn (backend chặn ở lỗi E320), nên card ẩn với các trạng thái còn lại.
 export function OutboundOrderInvoiceCard({
   order,
 }: OutboundOrderInvoiceCardProps) {

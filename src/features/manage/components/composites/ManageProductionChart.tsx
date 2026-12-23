@@ -21,8 +21,6 @@ type ManageDonutChartProps = {
   totalLabel: string;
 };
 
-/** Shared donut-with-legend rendering — used by both the production-progress
- *  and NCR-by-type charts, which are visually identical aside from data. */
 export function ManageDonutChart({
   slices,
   total,

@@ -10,8 +10,6 @@ const analysisText = (maxLength: number) =>
     .max(maxLength, `Tối đa ${maxLength} ký tự`)
     .transform(emptyToUndefined);
 
-// Wire contract for PATCH /api/ncrs/:ncrId — the "Lưu" button of the NCR analysis form. Only
-// valid while the NCR is OPEN/REJECTED. SL còn lại (ngQty − sửa − làm mới) chỉ ghi nhận.
 export const updateNcrSchema = z
   .object({
     ncrId: z.uuid(),
@@ -41,8 +39,6 @@ export const updateNcrSchema = z
 
 export type UpdateNcrSchema = z.input<typeof updateNcrSchema>;
 
-// The form's value type is hand-written: the number fields are typed `number | undefined` by
-// the NumberField kit, so the form seeds them with the saved numbers and the schema re-checks.
 export type UpdateNcrFormValue = {
   ncrId: string;
   defectDescription: string;
@@ -73,7 +69,6 @@ export function getNcrDefaultValues(ncr: NcrDetail): UpdateNcrFormValue {
   };
 }
 
-// Empty shape handed to `withForm` so sub-forms can type against the form's values.
 export const updateNcrFormDefaultValues: UpdateNcrFormValue = {
   ncrId: '',
   defectDescription: '',

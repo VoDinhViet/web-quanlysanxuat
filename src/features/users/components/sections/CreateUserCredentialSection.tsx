@@ -12,9 +12,6 @@ export const CreateUserCredentialSection = withForm({
     disabled: false,
   },
   render: function Render({ form, disabled }) {
-    // `GET /roles` đòi `roles:read`, còn trang này chỉ đòi `users:create` — không thể prefetch
-    // ở loader (thiếu quyền sẽ làm sập cả trang qua errorComponent chung). `useQuery` để thiếu
-    // quyền chỉ làm rỗng combobox Vai trò, vốn đã optional.
     const rolesQuery = useQuery(rolesQueryOptions());
     const roles = rolesQuery.data ?? [];
     const roleOptions = roles.map((role) => ({
@@ -22,9 +19,6 @@ export const CreateUserCredentialSection = withForm({
       label: role.name,
     }));
 
-    // Fields stay on screen when the toggle is off so the section keeps its shape — they're
-    // just inert. `credential` is undefined then, so an untoggled account still submits as "no
-    // account".
     const credentialEnabled =
       useField({ form, name: 'credential' }).state.value != null;
     const fieldsDisabled = disabled || !credentialEnabled;

@@ -17,7 +17,6 @@ function resolveMarkPaymentRequestPaidErrorMessage(error: unknown): string {
   }
 }
 
-// PENDING → PAID — see PaymentRequestDetailActions.tsx.
 export const markPaymentRequestPaid = createServerFn({ method: 'POST' })
   .validator(z.object({ paymentRequestId: z.uuid() }))
   .handler(async ({ data }): Promise<void> => {

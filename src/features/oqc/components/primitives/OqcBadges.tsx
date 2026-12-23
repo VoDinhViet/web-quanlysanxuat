@@ -29,7 +29,6 @@ type OqcResultBadgeProps = {
   className?: string;
 };
 
-// `result` is null for a NOT_INSPECTED row — chưa xác nhận kết quả.
 export function OqcResultBadge({ result, className }: OqcResultBadgeProps) {
   if (!result) {
     return <span className="text-xs text-muted-foreground">—</span>;
@@ -54,8 +53,6 @@ export const oqcStatusStyles: Record<OqcStatus, BadgeStyle> = {
     badge: 'bg-warning-soft text-warning-ink',
     dot: 'bg-warning',
   },
-  // Cùng tông xanh dương với IqcStatus.IN_PROGRESS — cả 2 đều là "FAIL, đã chọn hướng xử lý,
-  // đang ở vòng lặp tiếp theo", phân biệt được với PENDING (FAIL, chưa chọn gì).
   [OqcStatus.IN_PROGRESS]: {
     badge: 'bg-info-soft text-info-ink',
     dot: 'bg-info',
@@ -106,8 +103,6 @@ type OqcDispositionBadgeProps = {
   className?: string;
 };
 
-// Takes a non-null disposition only — PASS rows have none at all (DB check constraint
-// `chk_oqc_inspections_disposition_requires_fail`).
 export function OqcDispositionBadge({
   disposition,
   className,

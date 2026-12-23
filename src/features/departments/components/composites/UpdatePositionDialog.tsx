@@ -20,8 +20,6 @@ export function UpdatePositionDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-lg">
-        {/* The dialog unmounts content while closed, so the form re-mounts and re-seeds
-            from `position` fresh on every open. */}
         <UpdatePositionForm
           position={position}
           onSuccess={() => setOpen(false)}

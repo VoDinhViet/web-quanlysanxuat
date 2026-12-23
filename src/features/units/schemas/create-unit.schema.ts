@@ -2,9 +2,6 @@ import { z } from 'zod';
 
 import { UnitStatus, UnitType } from '@/lib/types/unit.type';
 
-// Wire contract for POST /api/units — also the client-side onSubmit validator for
-// CreateUnitForm. `code` is user-entered (the backend 409s on a duplicate). Deliberately
-// shares no field definitions with update-unit.schema.ts: the two flows evolve independently.
 export const createUnitSchema = z.object({
   code: z
     .string()

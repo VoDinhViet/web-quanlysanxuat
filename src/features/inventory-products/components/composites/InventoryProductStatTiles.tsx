@@ -27,11 +27,6 @@ type InventoryProductStatTilesProps = {
   query: Pick<UseQueryResult, 'dataUpdatedAt' | 'refetch' | 'isFetching'>;
 };
 
-// "TỔNG QUAN TỒN KHO" — 4 flat tinted tiles, same StatTile/grid shape as
-// OrderDetailStatTiles.tsx, populated from the 4 real fields ProductInventoryItem already
-// carries. The mockup's 4th tile read "Tổng nhu cầu PO"; relabeled here to "Nhu cầu PO chưa giữ"
-// to state what `bomDemand` actually means ("nhu cầu đơn hàng mở chưa có DO nào giữ") — the
-// mockup's number didn't correspond to any one real field.
 export function InventoryProductStatTiles({
   inventory,
   query,

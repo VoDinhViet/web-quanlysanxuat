@@ -33,7 +33,6 @@ type CorrectReceiptItemDialogProps = {
   item: InventoryReceiptItemDetail;
 };
 
-// Fixes a quantity typed wrong on a posted purchase receipt, with a mandatory reason.
 export function CorrectReceiptItemDialog({
   receiptId,
   item,
@@ -87,7 +86,6 @@ function CorrectReceiptItemForm({
       correctReceiptItemFn({
         data: { receiptId, itemId: item.id, ...value },
       }),
-    // A correction moves stock, the PO progress and the payment requests holding the line.
     onSuccess: async () => {
       onClose();
       await Promise.all([
@@ -151,7 +149,6 @@ function CorrectReceiptItemForm({
           )}
         </form.AppField>
 
-        {/* Tells the user the accepted range and which way the stock will move. */}
         <form.Subscribe selector={(state) => state.values.quantity}>
           {(quantity) => {
             const delta = roundDecimal(

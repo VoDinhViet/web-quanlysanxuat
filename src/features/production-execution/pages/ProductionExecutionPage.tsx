@@ -30,9 +30,6 @@ export function ProductionExecutionPage() {
     operationSort,
   } = search;
 
-  // Chỉ để tự chọn công đoạn đầu tiên bên dưới — lưới thẻ thật nằm trong
-  // ProductionExecutionOperationPicker.tsx, tự gọi lại đúng query key này (React Query dùng chung
-  // cache, không gọi API 2 lần).
   const operationsQuery = useQuery(
     productionExecutionOperationsQueryOptions({
       q,
@@ -43,13 +40,8 @@ export function ProductionExecutionPage() {
     }),
   );
 
-  // Chưa chọn công đoạn nào (lần vào đầu, hoặc bộ lọc vừa đổi khiến công đoạn cũ biến mất) → tự
-  // chọn công đoạn ngay khi danh sách về. `replace` để không tạo thêm 1 bước back vô nghĩa.
-  // Lần vào đầu (URL chưa có `operationId`): ưu tiên công đoạn có nhiều chi tiết sẵn sàng nhất và
-  // bật bộ lọc "Sẵn sàng"; không có chi tiết nào sẵn sàng thì chọn công đoạn đầu tiên như cũ.
   useEffect(() => {
     if (operationsQuery.data === undefined) return;
-    // "Tất cả công đoạn" là lựa chọn hợp lệ dù không nằm trong danh sách thẻ công đoạn.
     const isListed =
       operationId === ALL_OPERATIONS ||
       operationsQuery.data.some(

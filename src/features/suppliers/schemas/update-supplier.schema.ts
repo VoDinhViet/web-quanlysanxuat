@@ -16,16 +16,6 @@ import {
   toIsoDate,
 } from '@/lib/zod-transforms';
 
-// Wire contract for PATCH /api/suppliers/:id — also the client-side onSubmit validator for
-// UpdateSupplierForm. `supplierId` lives directly in the form's own state (the update flow's
-// sections are its own components, not shared with CreateSupplierForm, so there's no
-// withForm-invariance conflict), so mutationFn receives the form value as-is — no manual id
-// merge at the call site. Deliberately shares no field definitions with
-// create-supplier.schema.ts: on a PATCH an omitted key means "leave unchanged", not "not
-// provided", so every optional field here transforms ""→null (an explicit clear) instead of
-// ""→undefined — see UpdateSupplierReqDto's `nullable: true` fields on the backend.
-// `supplierGroupId`/`taxCode`/`phoneNumber` are optional on both flows; on PATCH an emptied box
-// sends an explicit null to clear it. `address` stays required.
 export const updateSupplierSchema = z.object({
   supplierId: z.uuid(),
   code: z
@@ -54,12 +44,7 @@ export const updateSupplierSchema = z.object({
     )
     .max(30, 'Số điện thoại tối đa 30 ký tự')
     .transform(emptyToNull),
-  // optionalEmail() transforms ""→undefined; a PATCH needs an explicit null to actually clear
-  // the field (an omitted key means "leave unchanged"), so re-map the last step.
   email: optionalEmail().transform((value) => value ?? null),
-  // Not part of UpdateSupplierReqDto directly — the server function's own
-  // buildRepresentativesPayload folds these into `representatives[]`, which is already
-  // replace-all regardless of undefined vs null.
   representativeName: z.string().trim().transform(emptyToUndefined),
   representativePhone: z
     .string()
@@ -110,8 +95,6 @@ export const updateSupplierSchema = z.object({
 
 export type UpdateSupplierSchema = z.input<typeof updateSupplierSchema>;
 
-// Only used for withForm's type inference in the update flow's own sections — the real values
-// always come from UpdateSupplierForm's own `defaultValues`, so placeholders here are harmless.
 export const updateSupplierFormDefaultValues: UpdateSupplierSchema = {
   supplierId: '',
   code: '',

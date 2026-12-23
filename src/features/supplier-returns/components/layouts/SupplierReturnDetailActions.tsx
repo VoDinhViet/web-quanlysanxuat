@@ -27,11 +27,6 @@ type SupplierReturnDetailActionsProps = {
   supplierReturn: SupplierReturnDetail;
 };
 
-// Header-level actions, same idiom as PurchaseOrderDetailActions.tsx — lives in
-// SupplierReturnDetailHeader's action slot rather than a separate sticky footer. "Xác nhận
-// xuất" is real (POST /supplier-returns/:id/post — see docs/workflows/supplier-return.md), dialog
-// now carries an optional ghi chú/đính kèm form (same idiom as JobOperationReportForm.tsx, just
-// without the SL fields). Phiếu trả NCC không có chức năng hủy/chỉnh sửa để bảo toàn tính toàn vẹn tồn kho và IQC.
 export function SupplierReturnDetailActions({
   supplierReturn,
 }: SupplierReturnDetailActionsProps) {
@@ -57,7 +52,6 @@ export function SupplierReturnDetailActions({
   const isBusy = postMutation.isPending || isUploading;
 
   const closeConfirm = (open: boolean) => {
-    // Closing mid-upload would drop the file into a form that was already reset.
     if (!open && hasPendingUploads()) return;
     setConfirmOpen(open);
     if (!open) {

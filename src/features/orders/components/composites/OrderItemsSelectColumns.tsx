@@ -13,9 +13,6 @@ import { decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import type { ProductInventoryItem } from '@/lib/types/inventory-product.type';
 
-// Header có icon (i) giải thích khi hover thay vì rải chú thích thành văn bản choán chỗ trong
-// bảng — cùng khuôn ColumnHeaderWithHint của CreateInventoryRequisitionPickerColumns.tsx, viết
-// lại cục bộ (không import cross-feature) vì chỉ dùng trong orders.
 function ColumnHeaderWithHint({
   label,
   hint,
@@ -38,17 +35,10 @@ function ColumnHeaderWithHint({
   );
 }
 
-// Mỗi dòng bảng mang sẵn cờ isSelected đã tính (không tra cứu qua closure trong cell) — TanStack
-// Table's row model chỉ chắc rebuild lại CELL khi `data` đổi tham chiếu, không phải khi riêng
-// `columns` đổi. Gắn cờ này thẳng vào từng phần tử `data` (xem CreateOrderSelectItemsStep.tsx)
-// buộc `data` đổi tham chiếu mỗi khi chọn/bỏ chọn, nên cell luôn build lại đúng — cùng bài học từ
-// bug checkbox desync đã sửa ở phiên bản popup dialog trước đây (đã xoá).
 export type SelectableProduct = ProductInventoryItem & {
   isSelected: boolean;
 };
 
-// Ảnh sản phẩm: `ZoomableImage` (`<img>` thường + lightbox) thay vì unpic `Image layout="fullWidth"`
-// (srcset/CDN transform làm ảnh vỡ ở bước chọn sản phẩm); ảnh 404 rơi về icon thay vì ô vỡ.
 function ProductThumbnail({ product }: { product: ProductInventoryItem }) {
   if (!product.image) {
     return <Gallery className="size-5 text-muted-foreground/50" />;
@@ -67,12 +57,6 @@ type BuildOrderItemsSelectColumnsArgs = {
   onToggleAll: (checked: boolean) => void;
 };
 
-// Bảng danh mục sản phẩm dùng chung cho bước "Chọn sản phẩm" của cả 2 wizard Tạo/Sửa đơn hàng —
-// tick chọn ĐÃ LÀ thêm thẳng vào `items` field-array của form (không còn khái niệm "đã có sẵn,
-// khoá lại" như bản popup cũ: bỏ tick 1 dòng đang có trong đơn cũng chính là xoá dòng đó, không
-// cần cơ chế chống trùng riêng nữa vì trạng thái tick phản ánh đúng 1-1 với field-array). Tick
-// chọn tự quản lý qua isSelected/onToggleRow/onToggleAll, không qua cơ chế selection nào của
-// bảng.
 export function buildOrderItemsSelectColumns({
   allChecked,
   onToggleRow,

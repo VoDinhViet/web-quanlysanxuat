@@ -3,11 +3,6 @@ import type { Currency } from '@/lib/types/order.type';
 import type { SupplierRef } from '@/lib/types/supplier.type';
 import type { UnitRef } from '@/lib/types/unit.type';
 
-/** Mirrors the backend's `PurchaseQuotationStatus` (`be-quanlysanxuat/src/database/schemas/
- *  purchasing/purchase-quotations.ts`) exactly — an approval lifecycle, same shape as
- *  `PurchaseRequestStatus`: `DRAFT → (send) → PENDING_APPROVAL → (approve) → APPROVED`, or
- *  `PENDING_APPROVAL → (reject) → REJECTED`. An `APPROVED` quotation can also be `CANCELLED` directly
- *  (`cancel`), or reopened to `DRAFT` when its purchase order is cancelled with `reopenQuotation`. */
 export const PurchaseQuotationStatus = {
   DRAFT: 'DRAFT',
   PENDING_APPROVAL: 'PENDING_APPROVAL',
@@ -44,34 +39,24 @@ export const purchaseQuotationStatusDescriptions: Record<
   [PurchaseQuotationStatus.CANCELLED]: 'Báo giá đã duyệt nhưng bị hủy',
 };
 
-/** Mirrors the backend's `UserRefRes` nested on `creatorBy`/`approverBy`, same shape as
- *  `PurchaseRequestUserRef`. */
 export type PurchaseQuotationUserRef = {
   id: string;
   code: string;
   fullName: string;
 };
 
-/** Mirrors the backend's `QuotationItemSupplierLastPurchaseRes` — giá + ngày lần đặt mua
- *  gần nhất của đúng vật tư này với đúng NCC này (không phải giá gần nhất nói chung). */
 export type PurchaseQuotationItemSupplierLastPurchase = {
   unitPrice: number;
   currency: Currency;
   orderDate: string;
 };
 
-/** Mirrors the backend's `QuotationLastPurchaseRes` (`GET /purchase-quotations/last-purchases`) —
- *  lần đặt mua gần nhất của một vật tư với một NCC đã từng bán nó. */
 export type PurchaseQuotationLastPurchase =
   PurchaseQuotationItemSupplierLastPurchase & {
     itemId: string;
     supplier: SupplierRef;
   };
 
-/** Mirrors the backend's `QuotationItemSupplierRes` (`be-quanlysanxuat/src/api/
- *  purchase-quotations/schemas/quotation-item-supplier.res.schema.ts`). `selectedAt !== null` nghĩa
- *  là NCC này thắng thầu cho vật tư này — không có cột boolean riêng, suy trực tiếp từ field
- *  này (unique index phía backend đảm bảo tối đa 1 dòng thắng thầu/vật tư). */
 export type PurchaseQuotationItemSupplierDetail = {
   id: string;
   supplier: SupplierRef;
@@ -87,8 +72,6 @@ export type PurchaseQuotationItemSupplierDetail = {
   files?: FileResource[];
 };
 
-/** Mirrors the backend's `QuotationItemAllocationRes` — một dòng ĐXMH nguồn đã gộp vào dòng
- *  vật tư này, kèm SL phân bổ riêng của nó. SL báo giá của cả vật tư là tổng các phân bổ. */
 export type PurchaseQuotationItemAllocationDetail = {
   id: string;
   quantity: number;
@@ -101,8 +84,6 @@ export type PurchaseQuotationItemAllocationDetail = {
   };
 };
 
-/** Mirrors the backend's `QuotationItemRes`. `quantity` là giá trị tính (tổng
- *  `allocations[].quantity`), backend gắn vào lúc đọc — không phải cột DB. */
 export type PurchaseQuotationItemDetail = {
   id: string;
   item: {
@@ -118,21 +99,13 @@ export type PurchaseQuotationItemDetail = {
   suppliers: PurchaseQuotationItemSupplierDetail[];
 };
 
-/** Lựa chọn NCC đang chờ duyệt trên trang chi tiết: `quotationItemId` → `quotationItemSupplierId`,
- *  một entry mỗi vật tư. Chỉ là state phía UI cho tới khi bấm Duyệt — backend chốt lại bằng
- *  `selectedAt`/`selectorBy` trên từng dòng NCC (`PurchaseQuotationItemSupplierDetail` ở trên). */
 export type PurchaseQuotationSupplierSelection = Record<string, string>;
 
-/** Mirrors the backend's `QuotationRes` (`GET /purchase-quotations/:id`) exactly,
- *  field-for-field. `approvedAt`/`approverBy` KHÔNG bị xóa khi một RFQ `APPROVED` được mở lại
- *  về `DRAFT` (huỷ đơn mua kèm `reopenQuotation`) — backend cố tình giữ lại làm dấu vết lịch sử — nên đừng suy
- *  "đang duyệt" từ `approvedAt != null`, luôn kiểm tra `status`. */
 export type PurchaseQuotationDetail = {
   id: string;
   code: string;
   status: PurchaseQuotationStatus;
   note: string | null;
-  // VND per 1 USD; null when no supplier quotes in USD.
   exchangeRate: number | null;
   items?: PurchaseQuotationItemDetail[];
   senderBy: PurchaseQuotationUserRef | null;
@@ -147,11 +120,6 @@ export type PurchaseQuotationDetail = {
   updatedAt: string;
 };
 
-/** Mirrors `PageQuotationRes` (`be-quanlysanxuat/src/api/purchase-quotations/dto/
- *  page-quotation.res.schema.ts`) exactly, field-for-field — the list response. There is
- *  deliberately no `supplier` here: a quotation's suppliers now live per vật tư
- *  (`purchase_quotation_item_suppliers`), not one per header, so the list has nothing
- *  RFQ-wide to show in a single "NCC" column. */
 export type PurchaseQuotationRow = {
   id: string;
   code: string;

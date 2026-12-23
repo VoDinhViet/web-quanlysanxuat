@@ -57,8 +57,6 @@ function toDrafts(ncr: NcrDetail): NcrCostLineDraft[] {
   }));
 }
 
-// Estimated cost lines (dự toán chi phí): the server recomputes `amount = quantity × unitPrice`
-// on save, so the figures shown here are only a live preview.
 export function NcrCostLinesCard({ ncr }: NcrCostLinesCardProps) {
   const queryClient = useQueryClient();
   const saveCostLinesFn = useServerFn(saveNcrCostLines);

@@ -18,8 +18,6 @@ function resolveCompleteOrderErrorMessage(error: unknown): string {
   }
 }
 
-// IN_PROGRESS → COMPLETED by hand, reason required (orders:update). The order also completes by
-// itself once every line is delivered in full.
 export const completeOrder = createServerFn({ method: 'POST' })
   .validator(completeOrderSchema)
   .handler(async ({ data }): Promise<void> => {

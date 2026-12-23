@@ -23,8 +23,6 @@ function resolveUpdateAdvancePaymentErrorMessage(error: unknown): string {
   }
 }
 
-// Tiền tạm ứng/thanh toán trước cho NCC (PH-128): sửa được tới khi YCTT của PO đã chi hoặc đã gửi kế
-// toán. BE tự cập nhật số đề nghị chi của YCTT nháp/bị từ chối nên FE chỉ cần tải lại PO và YCTT.
 export const updatePurchaseOrderAdvancePayment = createServerFn({
   method: 'POST',
 })

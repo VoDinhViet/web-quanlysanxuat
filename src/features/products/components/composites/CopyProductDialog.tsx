@@ -27,8 +27,6 @@ type CopyProductDialogProps = {
   trigger: ReactElement;
 };
 
-// A copy keeps the source's `code` — only the `revision` differs, so the dialog needs an
-// input (AlertDialog can't hold a form field, hence a plain Dialog here).
 export function CopyProductDialog({
   product,
   trigger,
@@ -39,17 +37,12 @@ export function CopyProductDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-md">
-        {/* The dialog unmounts content while closed, so the form (and its mutation state)
-            re-mounts fresh — the suggested revision is recomputed each time it opens. */}
         <CopyProductForm product={product} onClose={() => setOpen(false)} />
       </DialogContent>
     </Dialog>
   );
 }
 
-// Bumps a trailing number so the dialog can prefill something more useful than an empty
-// box — "R01" → "R02", "v1.9" → "v1.10". Falls back to "" (no default) when the revision
-// carries no trailing digits to bump, e.g. "A"; the user just types the next one themselves.
 function suggestNextRevision(revision: string): string {
   const match = /^(.*?)(\d+)$/.exec(revision);
 
@@ -74,8 +67,6 @@ function CopyProductForm({ product, onClose }: CopyProductFormProps) {
   const mutation = useMutation({
     mutationFn: (revision: string) =>
       copyItemFn({ data: { itemId: product.id, revision } }),
-    // `revision` here is the variable passed to `mutate`, not a re-read of form
-    // state — the dialog is about to unmount, so the toast can't rely on it.
     onSuccess: async (_data, revision) => {
       onClose();
       toast.success(`Đã nhân bản thành ${product.code} · ${revision}`);

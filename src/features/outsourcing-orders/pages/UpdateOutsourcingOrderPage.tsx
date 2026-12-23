@@ -22,9 +22,6 @@ function toDateInputValue(isoDate: string): string {
   return format(parseISO(isoDate, { in: vnZone }), 'yyyy-MM-dd');
 }
 
-// Dựng lại giá trị form từ phiếu đã lưu. Dòng không gắn Job (không có công đoạn Job) không dựng
-// được vào wizard nên bị bỏ qua; `sentQuantity` ở đây là SL đã gửi ở các phiếu khác, nên "còn được
-// gửi" = định mức − đã gửi ở phiếu khác, không trừ lặp chính phiếu đang sửa.
 function toFormValues(
   order: OutsourcingOrderDetail,
   orderItems: OutsourcingOrderItem[],
@@ -75,7 +72,6 @@ function toFormValues(
   };
 }
 
-// Phiếu thủ công: công đoạn là của cả phiếu nên lấy từ dòng đầu, mỗi dòng giữ nguyên mã/tên/SL đã nhập.
 function toStandaloneFormValues(
   order: OutsourcingOrderDetail,
   orderItems: OutsourcingOrderItem[],
@@ -116,7 +112,6 @@ export function UpdateOutsourcingOrderPage() {
     value: order.supplier.id,
     label: order.supplier.name,
   };
-  // Công đoạn chung của phiếu thủ công, lấy từ dòng đầu.
   const firstOrderItem = orderItems.at(0);
   const operationOption = {
     value: firstOrderItem?.operationId ?? '',

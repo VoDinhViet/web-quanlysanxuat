@@ -53,10 +53,6 @@ function formatAmountStripSubtitle(
   return parts.join(' · ');
 }
 
-// The one place on the page allowed to be loud — the amount this document exists to get
-// approved, at a size that appears nowhere else on the page, next to a due-date countdown coded
-// with the same status palette the rest of the page already uses. See "Chỗ duy nhất được phép
-// 'to tiếng'" in the design plan this mirrors.
 export function PaymentRequestAmountStrip({
   paymentRequest,
 }: PaymentRequestAmountStripProps) {

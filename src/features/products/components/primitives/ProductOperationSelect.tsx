@@ -10,7 +10,6 @@ import { cn } from '@/lib/utils';
 
 type ProductOperationSelectProps = {
   productOperations: ProductOperation[];
-  // '' means no step picked yet (a legacy unassigned line, or a new line).
   value: string;
   onValueChange: (productOperationId: string) => void;
   disabled?: boolean;
@@ -20,7 +19,6 @@ type ProductOperationSelectProps = {
   'aria-invalid'?: boolean;
 };
 
-// Picks the product's own step where a BOM line is used, numbered in run order.
 export function ProductOperationSelect({
   productOperations,
   value,

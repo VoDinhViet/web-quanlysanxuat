@@ -18,7 +18,6 @@ function resolveRejectPaymentRequestErrorMessage(error: unknown): string {
   }
 }
 
-// PENDING → REJECTED, reason required — see PaymentRequestRejectDialog.tsx.
 export const rejectPaymentRequest = createServerFn({ method: 'POST' })
   .validator(rejectPaymentRequestSchema)
   .handler(async ({ data }): Promise<void> => {

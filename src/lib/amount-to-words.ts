@@ -15,8 +15,6 @@ const digitWords = [
   'chín',
 ];
 
-// Group names repeat in a cycle of 3: "", "nghìn", "triệu", then "tỷ" is appended for every 3
-// further groups ("tỷ", "nghìn tỷ", "triệu tỷ", "tỷ tỷ", ...).
 const groupScaleWords = ['', 'nghìn', 'triệu'];
 
 const currencyUnitWords: Record<Currency, string> = {
@@ -24,8 +22,6 @@ const currencyUnitWords: Record<Currency, string> = {
   [Currency.USD]: 'đô la Mỹ',
 };
 
-// Reads one group of 3 digits (0-999). The highest non-zero group (`isLeadingGroup`) is read short,
-// 5 reads "năm"; every later group is read in full, 5 reads "không trăm linh năm".
 function readDigitGroup(value: number, isLeadingGroup: boolean): string {
   const hundreds = Math.floor(value / 100);
   const tens = Math.floor((value % 100) / 10);
@@ -65,7 +61,6 @@ function readGroupScale(groupIndex: number): string {
     .join(' ');
 }
 
-// Reads a non-negative integer from the highest group down; 0 reads "không".
 function readInteger(value: number): string {
   if (value === 0) return digitWords[0];
 
@@ -93,8 +88,6 @@ function readInteger(value: number): string {
   return words.filter(Boolean).join(' ');
 }
 
-// The part after "phẩy": every leading zero reads "không", the rest reads as one integer
-// ("05" reads "không năm", "5678" reads "năm nghìn sáu trăm bảy mươi tám").
 function readFraction(fractionDigits: string): string {
   const leadingZeros =
     fractionDigits.length - fractionDigits.replace(/^0+/, '').length;
@@ -103,12 +96,8 @@ function readFraction(fractionDigits: string): string {
   return [...leadingZeroWords, readInteger(Number(fractionDigits))].join(' ');
 }
 
-// Reads a money amount for an "in words" line: rounded to the currency's decimals (VND 2, USD 4),
-// a whole amount ends with "chẵn.", a fractional one reads the decimals after "phẩy". The backend
-// uses the same rules (`amount-to-words.ts`) so the screen and the printed voucher read alike.
 export function amountToWords(amount: number, currency: Currency): string {
   const decimals = moneyDecimals(currency);
-  // Round like the backend first: `toFixed` alone gives (1.005).toFixed(2) === "1.00".
   const absolute = roundDecimal(Math.abs(amount), decimals).toFixed(decimals);
   const [integerDigits, fractionDigits = ''] = absolute.split('.');
   const significantFraction = fractionDigits.replace(/0+$/, '');

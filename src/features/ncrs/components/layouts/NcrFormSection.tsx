@@ -12,7 +12,6 @@ type NcrFormSectionProps = {
   children: ReactNode;
 };
 
-// One titled block inside a section card's form — consecutive blocks are split by a hairline.
 export function NcrFormSection({
   icon,
   tone,

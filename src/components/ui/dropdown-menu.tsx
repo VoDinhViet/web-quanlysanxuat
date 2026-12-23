@@ -97,8 +97,6 @@ function DropdownMenuItem({
   );
 }
 
-// Router-compatible dropdown menu item link, same TanStack Router pattern as LinkButton in
-// button.tsx (https://tanstack.com/router/latest/docs/how-to/integrate-shadcn-ui).
 const DropdownMenuLinkItem = createLink(DropdownMenuItem);
 
 function DropdownMenuSub({ ...props }: MenuPrimitive.SubmenuRoot.Props) {

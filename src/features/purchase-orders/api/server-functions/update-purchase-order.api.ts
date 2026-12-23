@@ -25,10 +25,6 @@ function resolveUpdatePurchaseOrderErrorMessage(error: unknown): string {
   }
 }
 
-// Header fields editable on the PO, all only while DRAFT — see PurchaseOrderDetailHeader.tsx's
-// field components. `expectedDate` can't be cleared back to `null` (backend keeps it
-// non-nullable-optional); the other 2 accept explicit `null` to clear (backend's
-// `if (value)` guard skips validation on falsy, including `null`, and clears the column).
 export const updatePurchaseOrder = createServerFn({ method: 'POST' })
   .validator(
     z.object({

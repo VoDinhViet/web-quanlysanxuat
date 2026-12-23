@@ -24,8 +24,6 @@ type ProductIssuesTableProps = {
   isPending: boolean;
 };
 
-// Supplies the product consumes through its structure. Builds its own useTable/flexRender
-// instead of a shared DataTable, so each table can evolve on its own.
 export function ProductIssuesTable({
   rows,
   hasFilters,

@@ -23,9 +23,6 @@ const quantityColumnMeta = {
   cellClassName: 'text-right',
 };
 
-// No "Số PO" sortable column — dropped from the mockup: zero sortable-column precedent exists
-// anywhere in this codebase (every table is getCoreRowModel() only); "Diễn giải" already surfaces
-// Job/Đơn/DO liên quan (xem InventoryProductLedgerDescriptionCell).
 export const inventoryProductLedgerColumns = productLedgerColumnHelper.columns([
   productLedgerColumnHelper.display({
     id: 'index',

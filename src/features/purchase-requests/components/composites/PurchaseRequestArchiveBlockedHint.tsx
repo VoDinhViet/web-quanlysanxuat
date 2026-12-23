@@ -5,8 +5,6 @@ type PurchaseRequestArchiveBlockedHintProps = {
   purchaseRequest: PurchaseRequestDetail;
 };
 
-// Replaces the hidden "Lưu trữ" button with the reason it is not offered: the quotations and
-// purchase orders still holding lines of this approved request.
 export function PurchaseRequestArchiveBlockedHint({
   purchaseRequest,
 }: PurchaseRequestArchiveBlockedHintProps) {

@@ -10,9 +10,6 @@ type BadgeStyle = {
   dot: string;
 };
 
-// {badge, dot} local map, same idiom as OqcBadges.tsx/OutboundOrderBadges.tsx — green for nhập
-// (tăng tồn), amber for xuất (giảm tồn), neutral for điều chỉnh, a distinct slate for đảo bút toán
-// (huỷ phiếu) so it doesn't read as a real ADJUSTMENT document.
 const productLedgerMovementTypeStyles: Record<
   ProductLedgerMovementType,
   BadgeStyle

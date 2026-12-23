@@ -1,14 +1,3 @@
-// Production server for the built TanStack Start app.
-//
-// `vite build` emits dist/client (static assets) and dist/server/server.js — the
-// latter default-exports a web-standard `{ fetch(request) => Response }` handler
-// that does SSR and serves the server-function RPC endpoints, but does NOT bind a
-// port or serve the client assets. This tiny Node server does both: it serves
-// files under dist/client directly and forwards everything else to that handler.
-//
-// Deliberately NOT `vite preview`: preview re-runs the build plugins at startup
-// (needs src/, regenerates routeTree.gen.ts) and enforces a Host allowlist that
-// breaks behind a reverse proxy. A plain fetch adapter has none of those needs.
 
 import { createServer } from "node:http"
 import { createReadStream } from "node:fs"
@@ -47,7 +36,6 @@ const MIME_TYPES = {
   ".txt": "text/plain; charset=utf-8",
 }
 
-// Map a URL path to a real file under dist/client, rejecting path traversal.
 async function resolveStaticFile(pathname) {
   const relativePath = normalize(decodeURIComponent(pathname)).replace(
     /^(\.\.(?:[/\\]|$))+/,
@@ -87,7 +75,6 @@ function sendWebResponse(res, webResponse) {
   for (const [key, value] of webResponse.headers) {
     if (key.toLowerCase() !== "set-cookie") res.setHeader(key, value)
   }
-  // Set-Cookie must stay as separate headers, not a comma-joined string.
   const setCookies = webResponse.headers.getSetCookie?.() ?? []
   if (setCookies.length > 0) res.setHeader("set-cookie", setCookies)
 
@@ -112,7 +99,6 @@ const server = createServer(async (req, res) => {
         const contentType =
           MIME_TYPES[extname(filePath).toLowerCase()] ??
           "application/octet-stream"
-        // Hashed assets are immutable; everything else gets a short cache.
         const cacheControl = url.pathname.startsWith("/assets/")
           ? "public, max-age=31536000, immutable"
           : "public, max-age=3600"

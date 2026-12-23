@@ -5,17 +5,6 @@ import { resolveApiFileIds } from '@/lib/file-field.schema';
 import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import { OrderStatus } from '@/lib/types/order.type';
 
-// Every field is already wire-ready by the time this runs — string->number mapping happens
-// field-by-field on updateOrderSchema, and the two UI-only item fields are already dropped
-// by orderItemFormSchema's own transform (order-item-form.schema.ts). All that's left is
-// collapsing files into fileIds — kept here, not on the schema, matching
-// every other feature's file-field handling (see "Server functions" in architecture.md).
-// `status` is dropped entirely when it's AWAITING_PRODUCTION or REJECTED: both are only
-// reachable through POST .../approve / .../reject — sending either here hits
-// order.error.status_not_settable_directly. A PATCH treats a missing key as "leave
-// unchanged", which is exactly right since the form can only ever be *displaying* those
-// statuses here, never setting them (UpdateOrderForm already seeds DRAFT instead of REJECTED,
-// so this is a safety net, not the normal path).
 const updateOrderPayloadSchema = updateOrderSchema.transform(
   ({ files, status, ...rest }) => ({
     ...rest,

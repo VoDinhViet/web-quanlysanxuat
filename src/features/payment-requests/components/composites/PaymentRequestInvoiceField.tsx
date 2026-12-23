@@ -13,8 +13,6 @@ type PaymentRequestInvoiceFieldProps = {
   editable: boolean;
 };
 
-// Cùng khuôn PurchaseOrderNoteField: giữ state cục bộ tới khi blur, resync trong render khi
-// server trả giá trị khác (lỗi hoặc refetch).
 export function PaymentRequestInvoiceField({
   paymentRequestId,
   supplierInvoiceNo,

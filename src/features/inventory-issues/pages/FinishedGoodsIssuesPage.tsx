@@ -11,8 +11,6 @@ import { InventoryIssuesTable } from '@/features/inventory-issues/components/sec
 import { InventoryIssuesTableFilter } from '@/features/inventory-issues/components/sections/InventoryIssuesTableFilter';
 import { InventoryIssueType } from '@/lib/types/inventory-issue.type';
 
-// Same list as the issues page, pinned to SALES issues: the ones created when a delivery order
-// is approved and posted by the warehouse.
 export function FinishedGoodsIssuesPage() {
   const search = useSearch({
     from: '/(authed)/manage_/finished-goods-issues/',

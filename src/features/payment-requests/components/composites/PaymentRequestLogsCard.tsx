@@ -25,11 +25,6 @@ type PaymentRequestLogsCardProps = {
 
 const logColumnCount = 4;
 
-// Sidebar card — "Lịch sử thay đổi". Tự sở hữu query + phân trang cục bộ (useState, không qua
-// route search param — route này chưa dùng page/limit cho gì khác), cùng khuôn
-// ProductionOrderLogsCard.tsx nhưng tự gọi query bên trong thay vì nhận qua props (chỉ 1 nơi
-// dùng component này). `content` đã là câu tiếng Việt dựng sẵn ở backend — không tự suy diễn ở
-// đây.
 export function PaymentRequestLogsCard({
   paymentRequestId,
 }: PaymentRequestLogsCardProps) {

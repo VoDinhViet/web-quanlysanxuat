@@ -19,7 +19,6 @@ function resolveDeleteProductionJobIssueErrorMessage(error: unknown): string {
   }
 }
 
-// Xoá một vật tư khỏi Job — chỉ Job PENDING.
 export const deleteProductionJobIssue = createServerFn({ method: 'POST' })
   .validator(z.object({ productionJobId: z.uuid(), issueId: z.uuid() }))
   .handler(async ({ data }): Promise<void> => {

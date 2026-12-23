@@ -32,7 +32,6 @@ export function BusinessPartnerPickerOption({
           'border-l-2 border-l-primary bg-primary/5 pl-3.5 hover:bg-muted',
       )}
     >
-      {/* Thông tin chính */}
       <div className="min-w-0 flex-1 space-y-1">
         <div className="flex items-center gap-2">
           <span
@@ -48,7 +47,6 @@ export function BusinessPartnerPickerOption({
           </span>
         </div>
 
-        {/* Dòng phụ tinh gọn, dùng dấu chấm ngăn cách thay vì icon dày đặc */}
         <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
           {primaryPartnerPerson?.name && (
             <span>{primaryPartnerPerson.name}</span>
@@ -68,7 +66,6 @@ export function BusinessPartnerPickerOption({
         </div>
       </div>
 
-      {/* Trạng thái & Dấu check khi được chọn */}
       <div className="flex shrink-0 items-center gap-3">
         <BusinessPartnerPickerStatusBadge status={partner.status} />
 

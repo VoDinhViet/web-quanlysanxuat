@@ -27,8 +27,6 @@ type RequestNcrOqcDialogProps = {
   trigger: ReactElement;
 };
 
-// Creates a DRAFT OQC sheet on the source Job for the repaired / remade quantity — QC confirms
-// it on the normal OQC screen, and a PASS closes the NCR.
 export function RequestNcrOqcDialog({
   ncr,
   trigger,

@@ -20,7 +20,6 @@ type SuppliedBySelectProps = {
   'aria-label'?: string;
 };
 
-// Picks who provides a supply line: bought by the company or supplied by the customer.
 export function SuppliedBySelect({
   value,
   onValueChange,

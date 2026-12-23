@@ -9,9 +9,6 @@ import {
   ReceiptStockKind,
 } from '@/lib/types/inventory-receipt.type';
 
-// Dấu gạch dưới cuối `$inventoryReceiptId_` đưa route này ra khỏi việc lồng dưới
-// `inventory-receipts_/$inventoryReceiptId.tsx` (trang chi tiết, không render <Outlet/>) —
-// cùng cách orders_/$orderId_.update.tsx làm, xem comment ở đó.
 export const Route = createFileRoute(
   '/(authed)/manage_/inventory-receipts_/$inventoryReceiptId_/update',
 )({

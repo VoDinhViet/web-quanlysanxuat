@@ -13,9 +13,6 @@ function resolveGetOrderStatsErrorMessage(error: unknown): string {
   }
 }
 
-// A real aggregate endpoint, like /api/suppliers/stats. The "N parallel limit=1
-// count queries" trick other slices used cannot work here: three of the six
-// tiles are sums of money, and `pagination.totalRecords` is a COUNT.
 export const getOrderStats = createServerFn({ method: 'GET' }).handler(
   async (): Promise<OrderStats> => {
     try {

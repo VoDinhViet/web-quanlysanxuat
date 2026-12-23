@@ -15,7 +15,6 @@ type SortOrderChange = {
 };
 
 export interface UseProductOperationsResult {
-  // onCreated runs only after the step is saved.
   create: (
     operationId: string,
     note: string | undefined,
@@ -26,7 +25,6 @@ export interface UseProductOperationsResult {
   remove: (productOperationId: string) => void;
 }
 
-/** Writes a product's operations (add, reorder, delete); every write invalidates `["items"]`. */
 export function useProductOperations(
   productId: string,
   productOperations: ProductOperation[],
@@ -86,8 +84,6 @@ export function useProductOperations(
     );
   }
 
-  // Renumbers the whole list after the swap, since converted data can share one sort order and a
-  // plain swap of equal values would change nothing. Only steps whose order changed are sent.
   function move(index: number, direction: MoveDirection) {
     const neighbourIndex = direction === 'up' ? index - 1 : index + 1;
     if (neighbourIndex < 0 || neighbourIndex >= productOperations.length) {

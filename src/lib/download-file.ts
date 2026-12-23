@@ -3,9 +3,6 @@ export const XLSX_MIME_TYPE =
 
 export const PDF_MIME_TYPE = 'application/pdf';
 
-// Server function là trust boundary duy nhất (architecture.md) nên byte nhị phân từ backend phải
-// về client dưới dạng base64 qua RPC — hàm này decode lại thành Blob rồi kích hoạt tải, thay cho
-// mở thẳng URL backend (sẽ thiếu Bearer).
 export function downloadBase64File(
   base64: string,
   filename: string,

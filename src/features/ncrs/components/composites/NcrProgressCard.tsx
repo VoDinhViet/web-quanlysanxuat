@@ -45,8 +45,6 @@ const currentStepByStatus: Record<NcrStatus, number> = {
   [NcrStatus.CLOSED]: 4,
 };
 
-// Vertical stepper for the right-hand column: each step is an icon on a connector line with its
-// label and hint beside it.
 export function NcrProgressCard({ status }: NcrProgressCardProps) {
   const currentStep = currentStepByStatus[status];
   const isRejected = status === NcrStatus.REJECTED;

@@ -18,7 +18,6 @@ function resolveCloseErrorMessage(error: unknown): string {
   }
 }
 
-// Early close right after a receipt is posted — see ClosePurchaseOrdersField.tsx.
 export const closeReceivedPurchaseOrder = createServerFn({ method: 'POST' })
   .validator(
     z.object({

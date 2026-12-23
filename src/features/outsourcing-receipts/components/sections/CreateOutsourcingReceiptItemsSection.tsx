@@ -20,15 +20,10 @@ import { withForm } from '@/hooks/use-app-form';
 import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 
-// Bước ② — bảng nhập SL nhận/trọng lượng/diện tích/ghi chú cho từng dòng đã chọn ở bước ①, cộng
-// ngày nhận + yêu cầu QC cho cả phiếu ở cuối bước (khớp layout ảnh mẫu — bước nhập SL gộp chung 2
-// nhóm này thay vì tách tab info riêng như CreateOutsourcingOrderInfoSection.tsx).
 export const CreateOutsourcingReceiptItemsSection = withForm({
   defaultValues: createOutsourcingReceiptFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
-    // `useField`, không phải `form.Field`'s render-prop — useReactTable/useMemo bên dưới là hook
-    // thật, cùng lý do CreateOutsourcingReceiptPickerSection.tsx.
     const itemsField = useField({ form, name: 'items' });
     const items = itemsField.state.value;
 

@@ -63,7 +63,6 @@ export function QuotationSupplierQuoteDialog({
     return null;
   }
 
-  // SL cần mua gốc tính từ tổng phân bổ các dòng ĐXMH
   const baseQuantity = item.allocations.reduce(
     (sum, a) => sum + (a.quantity ?? a.requestedQuantity),
     0,
@@ -82,7 +81,6 @@ export function QuotationSupplierQuoteDialog({
   const lastPurchaseDate =
     lastPurchase && parseISO(lastPurchase.orderDate, { in: vnZone });
 
-  // Closing unmounts the attachment field, and a late upload would then overwrite the list.
   const handleOpenChange = (next: boolean) => {
     if (next || !hasPendingUploads()) onOpenChange(next);
   };
@@ -90,7 +88,6 @@ export function QuotationSupplierQuoteDialog({
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="gap-5 sm:max-w-2xl">
-        {/* Header: Đệm pr-8 để không va chạm nút Close X */}
         <DialogHeader className="gap-2 pr-8">
           <div className="flex flex-wrap items-center gap-2">
             <DialogTitle className="text-base font-semibold text-foreground">
@@ -138,9 +135,7 @@ export function QuotationSupplierQuoteDialog({
           </DialogDescription>
         </DialogHeader>
 
-        {/* Form Controls: Bố trí 2 cột cân đối, phẳng, không bọc card */}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {/* 1. Đơn giá báo */}
           <div className="space-y-1.5">
             <Label
               htmlFor="supplier-unit-price"
@@ -186,7 +181,6 @@ export function QuotationSupplierQuoteDialog({
             </div>
           </div>
 
-          {/* 2. Thành tiền (tính tự động) */}
           <div className="space-y-1.5">
             <Label className="text-xs font-medium text-muted-foreground">
               Thành tiền tạm tính
@@ -203,7 +197,6 @@ export function QuotationSupplierQuoteDialog({
             </div>
           </div>
 
-          {/* 3. Lead time */}
           <div className="space-y-1.5">
             <Label className="text-xs font-medium">
               Thời gian giao hàng (Lead time)
@@ -223,7 +216,6 @@ export function QuotationSupplierQuoteDialog({
             </div>
           </div>
 
-          {/* 4. Quy cách & SL báo giá riêng (nếu khác ĐVT gốc) */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <Label className="text-xs font-medium">
@@ -274,7 +266,6 @@ export function QuotationSupplierQuoteDialog({
             </div>
           </div>
 
-          {/* 5. Ghi chú của NCC */}
           <div className="space-y-1.5">
             <Label className="text-xs font-medium">
               Ghi chú báo giá của NCC
@@ -288,7 +279,6 @@ export function QuotationSupplierQuoteDialog({
             />
           </div>
 
-          {/* 6. Tệp đính kèm trực tiếp (Không dùng dialog phụ) */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <Label className="text-xs font-medium">
@@ -308,7 +298,6 @@ export function QuotationSupplierQuoteDialog({
           </div>
         </div>
 
-        {/* Footer */}
         <DialogFooter className="gap-2 border-t border-border/50 pt-3 sm:justify-between">
           <div>
             {onRemove && (
@@ -319,7 +308,6 @@ export function QuotationSupplierQuoteDialog({
                 disabled={disabled}
                 className="gap-1.5 text-xs text-destructive hover:bg-destructive/10 hover:text-destructive"
                 onClick={() => {
-                  // The finishing upload would write the removed supplier back.
                   if (hasPendingUploads()) return;
                   onRemove();
                   onOpenChange(false);

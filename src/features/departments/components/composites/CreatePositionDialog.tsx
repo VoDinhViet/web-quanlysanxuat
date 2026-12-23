@@ -19,7 +19,6 @@ export function CreatePositionDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-lg">
-        {/* The dialog unmounts content while closed, so the form re-mounts fresh on every open. */}
         <CreatePositionForm
           departmentId={departmentId}
           onSuccess={() => setOpen(false)}

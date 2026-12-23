@@ -17,9 +17,6 @@ type NcrDetailActionsProps = {
   ncr: NcrDetail;
 };
 
-// Header actions by status. `Gửi duyệt` uses the saved analysis (the form's own "Lưu" runs first);
-// after approval an NCR with no repair/remake quantity can only be closed, otherwise the user
-// picks LSX sửa chữa / LSX làm mới / không tạo LSX, then QC re-checks via OQC.
 export function NcrDetailActions({ ncr }: NcrDetailActionsProps) {
   const submitNcrFn = useServerFn(submitNcr);
   const approveNcrFn = useServerFn(approveNcr);

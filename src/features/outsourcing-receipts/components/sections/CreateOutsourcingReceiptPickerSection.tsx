@@ -36,11 +36,6 @@ import { appTableFeatures } from '@/lib/table-features';
 import type { PendingOrderItem } from '@/lib/types/outsourcing-receipt.type';
 import { cn } from '@/lib/utils';
 
-// SL nhận mặc định bằng SL còn lại (SL đã gửi trừ SL đã nhận qua các OS-IN POSTED trước), không
-// phải toàn bộ SL đã gửi — dòng nhận một phần rồi thì phần còn lại mới là gợi ý đúng, người dùng
-// tự sửa nếu cần; trọng lượng/diện tích mặc định lấy theo dữ liệu OS-OUT của dòng đó — ghi chú để
-// trống, BE không có field gợi ý ghi chú per-dòng. Cùng idiom buildPickedOutsourcingOrderItem
-// trong CreateOutsourcingOrderPickerSection.tsx.
 function buildPickedOutsourcingReceiptItem(
   row: PendingOrderItem,
 ): CreateOutsourcingReceiptItemValue {
@@ -70,12 +65,6 @@ function buildPickedOutsourcingReceiptItem(
   };
 }
 
-// Bước ① của wizard "Nhập hàng gia công về" (OS-IN) — tích các dòng OS-OUT cần nhận (GET
-// /outsourcing-receipts/pending-order-items, hiện đủ mọi NCC ngay từ đầu — NCC không phải chọn
-// trước). NCC của cả phiếu tự suy ra theo dòng đầu tiên được tích — BE bắt buộc
-// mọi dòng cùng 1 NCC (E187), nên từ dòng thứ 2 trở đi chỉ được tích dòng cùng NCC với dòng đã
-// chọn (xem `toggleRow`/`toggleAll`, và cột "NCC" để phân biệt các dòng). Cùng cấu trúc
-// checkbox-nhiều-dòng như CreateOutsourcingOrderPickerSection.tsx.
 export const CreateOutsourcingReceiptPickerSection = withForm({
   defaultValues: createOutsourcingReceiptFormDefaultValues,
   props: { disabled: false },
@@ -87,8 +76,6 @@ export const CreateOutsourcingReceiptPickerSection = withForm({
     const [operationId, setOperationId] = useState<string | undefined>();
 
     const supplierIdField = useField({ form, name: 'supplierId' });
-    // `useField`, không phải `form.Field`'s render-prop — useReactTable/useMemo bên dưới là hook
-    // thật, cùng lý do CreateOutsourcingOrderPickerSection.tsx.
     const itemsField = useField({ form, name: 'items' });
     const items = itemsField.state.value;
     const lockedSupplierId = items.length > 0 ? items[0].supplierId : undefined;
@@ -111,8 +98,6 @@ export const CreateOutsourcingReceiptPickerSection = withForm({
       () => new Set(items.map((item) => item.outsourcingOrderItemId)),
       [items],
     );
-    // Dòng đã nhận đủ (SL đã gửi − SL đã nhận <= 0) không tính vào "chọn tất cả trang này" —
-    // checkbox của chính dòng đó cũng bị khoá ở cột select (PickerColumns.tsx).
     const pickableRows = useMemo(
       () => rows.filter((row) => row.quantity - row.receivedQuantity > 0),
       [rows],

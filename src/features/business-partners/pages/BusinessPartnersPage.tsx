@@ -9,11 +9,6 @@ import { BusinessPartnersTable } from '@/features/business-partners/components/s
 import { BusinessPartnersTableFilter } from '@/features/business-partners/components/sections/BusinessPartnersTableFilter';
 
 export function BusinessPartnersPage() {
-  // useSearch keys off the file-based route id. The loader prefetched this
-  // query; it's a plain useQuery (not useSuspenseQuery) so filter/pagination
-  // changes only update the table, not the whole route. The filter reads/
-  // writes this same route search itself (its own useSearch/useNavigate)
-  // rather than through props.
   const search = useSearch({ from: '/(authed)/manage_/business-partners/' });
 
   const businessPartnersQuery = useQuery({

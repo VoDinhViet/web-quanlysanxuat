@@ -8,9 +8,6 @@ import { confirmInventoryReceipt } from '@/features/inventory-receipts/api/serve
 import { createFinishedGoodsReceipt } from '@/features/inventory-receipts/api/server-functions/create-finished-goods-receipt.api';
 import type { CreateFinishedGoodsReceiptSchema } from '@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema';
 
-// Cùng khuôn useCreateInventoryReceipt: tạo DRAFT rồi tuỳ nút bấm gọi tiếp confirm (`shouldConfirmRef`).
-// Phiếu thành phẩm không qua IQC nên xác nhận xong dừng ở "Chờ nhập kho"; kho bấm "Xác nhận nhập kho"
-// ở trang chi tiết mới cộng tồn.
 export function useCreateFinishedGoodsReceipt() {
   const navigate = useNavigate({
     from: '/manage/finished-goods-receipts/create-receipt',
@@ -20,8 +17,6 @@ export function useCreateFinishedGoodsReceipt() {
   const confirmReceiptFn = useServerFn(confirmInventoryReceipt);
 
   const shouldConfirmRef = useRef(false);
-  // Đọc lại ở `onError` để phân biệt "create thất bại" với "create xong nhưng confirm thất bại"
-  // (phiếu đã tồn tại ở trạng thái dở, cần báo người dùng mở phiếu để hoàn tất).
   const createdReceiptIdRef = useRef<string | null>(null);
 
   const invalidateAndGoToList = async () => {

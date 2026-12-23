@@ -23,10 +23,6 @@ type IqcGeneralInfoCardProps = {
   disabled?: boolean;
 };
 
-// THÔNG TIN CHUNG — dải vật tư (xem IqcSupplyStrip.tsx) + tham chiếu (NCC, PO/lý do, người
-// tạo, ngày tạo, gộp từ IqcDetailReferenceCard cũ đã xoá) + field user sửa được ở card này: Ngày
-// kiểm tra (gộp từ IqcAqlInputCard cũ đã xoá cùng đợt bỏ AQL). Tham chiếu render dạng ô
-// label/icon/value xếp chồng, mỗi ô có icon riêng cho dễ quét mắt, thay vì hàng dt/dd dẹt.
 export function IqcGeneralInfoCard({
   form,
   iqc,

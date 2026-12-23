@@ -7,9 +7,6 @@ import {
   toIsoDate,
 } from '@/lib/zod-transforms';
 
-// Wire contract for the `credential` field of POST /api/users — creating an employee
-// always provisions a brand-new account, so the password is required. Not .trim(): leading/
-// trailing whitespace could be intentional, unlike the other optional fields below.
 export const createCredentialSchema = z.object({
   username: z
     .string()
@@ -18,16 +15,9 @@ export const createCredentialSchema = z.object({
     .max(100, 'Tên đăng nhập tối đa 100 ký tự'),
   email: z.email('Vui lòng nhập email đăng nhập hợp lệ'),
   password: z.string().min(6, 'Mật khẩu tối thiểu 6 ký tự'),
-  // BE để `roleId` optional — không gán vai trò vẫn tạo được tài khoản, và bắt buộc ở đây sẽ
-  // chặn người chỉ có `users:create` mà không có `roles:update` (BE ném `auth.error.forbidden`
-  // ngay khi có `roleId`, bất kể giá trị).
   roleId: z.string().trim().transform(emptyToUndefined),
 });
 
-// Wire contract for POST /api/users — also the client-side onSubmit validator for
-// CreateUserForm. Every optional field transforms "" straight to undefined here, so the
-// parsed value is already wire-ready — no separate mapping step. Deliberately shares no
-// field definitions with update-user.schema.ts: the two flows evolve independently.
 export const createUserSchema = z.object({
   fullName: z
     .string()

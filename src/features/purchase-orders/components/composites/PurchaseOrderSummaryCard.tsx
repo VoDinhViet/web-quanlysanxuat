@@ -15,8 +15,6 @@ function SummaryRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-// Tiền hàng/VAT/tổng tiền do BE tính (cùng công thức với số yêu cầu thanh toán chốt); dòng chưa có
-// unitPrice tính 0 nên vẫn báo số dòng thiếu để không đánh lừa người dùng là tổng đã đầy đủ.
 export function PurchaseOrderSummaryCard({
   purchaseOrder,
 }: PurchaseOrderSummaryCardProps) {

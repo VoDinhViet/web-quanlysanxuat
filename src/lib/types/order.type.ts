@@ -7,11 +7,6 @@ import type { ItemFile, ItemRef } from '@/lib/types/item.type';
 import type { PaymentTerm } from '@/lib/types/payment-term.type';
 import type { UnitRef } from '@/lib/types/unit.type';
 
-// Mirrors the backend's OrderStatus exactly. DRAFT → PENDING_CONFIRMATION (submit) →
-// AWAITING_PRODUCTION (director approve only, never a plain PATCH) → IN_PROGRESS →
-// COMPLETED/CANCELLED. A reject sends PENDING_CONFIRMATION to REJECTED; editing a REJECTED
-// order without changing `status` reverts it to DRAFT, or it can be resubmitted straight to
-// PENDING_CONFIRMATION without editing anything.
 export const OrderStatus = {
   DRAFT: 'DRAFT',
   PENDING_CONFIRMATION: 'PENDING_CONFIRMATION',
@@ -44,13 +39,6 @@ export const orderStatusDescriptions: Record<OrderStatus, string> = {
   [OrderStatus.CANCELLED]: 'Đơn hàng đã bị hủy',
 };
 
-// Statuses where the order can no longer be edited: PENDING_CONFIRMATION (already sent for
-// director approval — editing now would change the ground under the approver), everything from
-// AWAITING_PRODUCTION onward (once approved, the order is locked for good — there is no editable
-// status past this point), plus the two terminal statuses. REJECTED stays editable on purpose —
-// editing it (without changing `status`) is exactly how it reverts to DRAFT. Shared by both
-// "Chỉnh sửa" buttons and the update route's loader guard so all three stay in sync by
-// construction instead of by duplicated status literals.
 const notUpdatableStatuses: ReadonlySet<OrderStatus> = new Set([
   OrderStatus.PENDING_CONFIRMATION,
   OrderStatus.AWAITING_PRODUCTION,
@@ -63,9 +51,6 @@ export function canUpdateOrder(status: OrderStatus): boolean {
   return !notUpdatableStatuses.has(status);
 }
 
-// The one field editable after approval: PATCH /orders/:orderId/buyer-po writes only the PO
-// number. DRAFT/REJECTED use the full edit form; PENDING_CONFIRMATION, COMPLETED and CANCELLED
-// stay locked.
 export function canUpdateOrderBuyerPo(status: OrderStatus): boolean {
   return (
     status === OrderStatus.AWAITING_PRODUCTION ||
@@ -73,8 +58,6 @@ export function canUpdateOrderBuyerPo(status: OrderStatus): boolean {
   );
 }
 
-// Only meaningful when canUpdateOrder(status) is false — callers only read this inside that
-// branch (see OrderDetailActions.tsx / OrderTableCells.tsx).
 export function resolveOrderUpdateDisabledHint(status: OrderStatus): string {
   if (status === OrderStatus.PENDING_CONFIRMATION) {
     return 'Đơn hàng đã gửi duyệt, đang chờ xác nhận nên không thể chỉnh sửa';
@@ -88,11 +71,6 @@ export function resolveOrderUpdateDisabledHint(status: OrderStatus): string {
   return 'Đơn hàng đã hoàn thành hoặc đã hủy nên không thể chỉnh sửa';
 }
 
-// Derived pseudo-status. `expired` is a backend-computed flag on every row, not an
-// OrderStatus member — an overdue order keeps its real status, so a row can read "Đang thực
-// hiện" next to a red delivery date. The backend has no `overdue` list filter (only
-// `expired` on each row), so this is display-only now — the status legend and the badge's
-// tone map, not a selectable filter option.
 export const overdueTone = 'OVERDUE';
 export const overdueLabel = 'Trễ hạn';
 export const overdueDescription = 'Đơn hàng đã quá ngày giao';
@@ -104,8 +82,6 @@ export const Currency = {
 
 export type Currency = (typeof Currency)[keyof typeof Currency];
 
-// "Chiết khấu đơn" applies to either the whole order (PERCENT of subtotal, or a flat
-// AMOUNT) — see OrdersService.recalculateTotals.
 export const OrderDiscountType = {
   PERCENT: 'PERCENT',
   AMOUNT: 'AMOUNT',
@@ -119,8 +95,6 @@ export const orderDiscountTypeLabels: Record<OrderDiscountType, string> = {
   [OrderDiscountType.AMOUNT]: 'Số tiền',
 };
 
-// "Bình thường" / "Đã hủy" on a single order line — a cancelled line is excluded
-// from `subtotal` server-side.
 export const OrderItemStatus = {
   NORMAL: 'NORMAL',
   CANCELLED: 'CANCELLED',
@@ -134,9 +108,6 @@ export const orderItemStatusLabels: Record<OrderItemStatus, string> = {
   [OrderItemStatus.CANCELLED]: 'Đã hủy',
 };
 
-// Mirrors the backend's BusinessPartnerBaseRes (a subset — orders only ever nest this much of a
-// partner). taxCode/phoneNumber/email/address are what the order detail page now reads for
-// "contact" info, since the order itself no longer snapshots a contact (see `Order` below).
 export type OrderBusinessPartnerRef = {
   id: string;
   code: string;
@@ -147,17 +118,12 @@ export type OrderBusinessPartnerRef = {
   address: string | null;
 };
 
-/** Mirrors the backend's UserRefRes — shared by every order-level user relation
- *  (assignedUser, creatorBy, approverBy, rejecterBy). */
 export type OrderUserRef = {
   id: string;
   code: string;
   fullName: string;
 };
 
-/** Lightweight order reference nested inside another module's response DTO (e.g.
- *  `ProductionOrderDetail.order`, `ProductionJobDetail.order`) — a subset of the backend's
- *  `OrderBaseRes`. */
 export type OrderRef = {
   id: string;
   code: string;
@@ -168,25 +134,15 @@ export type OrderRef = {
   note: string | null;
 };
 
-// Mirrors the backend's OrderRes. There is no per-order delivered/remaining
-// amount on the wire yet (only the dashboard stats have a "Đã giao" proxy) —
-// don't add those fields back until the backend actually computes them.
-// No `contactName`/`contactPhone` snapshot anymore — the backend dropped it, contact info
-// now reads through `partner` instead (see OrderBusinessPartnerRef).
 export type Order = {
   id: string;
   code: string;
-  // Số PO của khách hàng (Buyer PO No) — user tự nhập, khác `code` (mã nội bộ hệ thống sinh).
   buyerPoNo: string | null;
-  // `partnerId` is temporarily optional on create (docs/domains/orders.md), so a real order
-  // can have no partner — every consumer must guard this, not just chain `.partner.*`.
   partner: OrderBusinessPartnerRef | null;
   orderDate: string;
   dueDate: string | null;
   totalVnd: number;
   status: OrderStatus;
-  // Backend-computed: dueDate has passed and the order is not finished.
-  // Kept off OrderStatus so a row can be both IN_PROGRESS and overdue.
   expired: boolean;
   paymentTerm: PaymentTerm | null;
   assignedUser: OrderUserRef | null;
@@ -195,11 +151,6 @@ export type Order = {
   updatedAt: string;
 };
 
-/** Mirrors the backend's OrderItemRefRes — a different, older nested-item shape than the
- *  order-item endpoint below uses now. Kept only because `ProductionOrderDetailItem`
- *  (production-order.type.ts) still nests `unit`/`image` inside `item` for its own resource
- *  (ProductionOrderItemRes) — not used by `OrderItem` itself anymore, see its own doc comment.
- */
 export type OrderItemRef = {
   id: string;
   code: string;
@@ -210,26 +161,14 @@ export type OrderItemRef = {
   files?: ItemFile[];
 };
 
-/** Mirrors the backend's OrderItemRes — one line of an order's item list (GET
- *  /api/orders/:orderId/items, a separate endpoint from the order detail — see `OrderDetail`
- *  below). `unit`/`image` are top-level siblings of `item`, not nested inside it — `item` itself
- *  is just the lightweight {id, code, name} `ItemRef`. */
 export type OrderItem = {
   id: string;
   quantity: number;
-  // Server-computed from inventory_transactions.orderItemId — the line's real issued/delivered
-  // quantity so far.
   issuedQty: number;
-  // production_order_items.quantity — the LSX-decided quantity (initial snapshot, or edited while
-  // PENDING), null until the order is approved/has an LSX. See docs/decisions/
-  // order-target-quantity-follows-lsx.md (be-quanlysanxuat) — this, not `quantity`, is now the
-  // fulfillment target once it's non-null.
   productionQuantity: number | null;
-  // Server-computed: (productionQuantity ?? quantity) - issuedQty. Can go negative if over-issued.
   remainingQty: number;
   unitPrice: number;
   discountPercent: number;
-  // Server-computed: quantity * unitPrice * (1 - discountPercent / 100).
   lineTotal: number;
   note: string | null;
   status: OrderItemStatus;
@@ -239,65 +178,46 @@ export type OrderItem = {
   image: FileResource | null;
 };
 
-/** Mirrors the backend's OrderFileRes — a join row carrying the registry file it points at. */
 export type OrderFile = {
   id: string;
   file: FileResource;
 };
 
-// Mirrors the backend's OrderRes in full — GET /api/orders/:id only. The list
-// endpoint (GET /api/orders, `Order` above) intentionally skips items/files
-// for query performance (see OrdersService.getOrders vs. getOrderDetail), so this
-// extends `Order` rather than folding everything onto one shared type. Items are their own
-// endpoint too — GET /api/orders/:id/items, `OrderItem` above — no longer embedded here.
 export type OrderDetail = Order & {
   consigneeAddress: string | null;
-  // Người liên hệ của khách hàng được chọn cho đơn (null = chưa chọn / đơn cũ).
   partnerPerson: PartnerPerson | null;
   currency: Currency;
   exchangeRate: number;
-  // Tổng tiền hàng — server-computed sum of non-cancelled line totals.
   subtotal: number;
   discountType: OrderDiscountType;
   discountValue: number;
-  // Chiết khấu đơn quy đổi ra tiền — server-computed.
   discountAmount: number;
   vatPercent: number;
-  // Tiền thuế VAT — server-computed.
   vatAmount: number;
   shippingFee: number;
-  // TỔNG THANH TOÁN — server-computed: subtotal - discountAmount + vatAmount + shippingFee.
   total: number;
   note: string | null;
   internalNote: string | null;
   files: OrderFile[];
-  // Approval flow (see OrderStatus doc comment) — only the most recent approve/reject is
-  // kept, no history table.
   approverBy: OrderUserRef | null;
   approvedAt: string | null;
   rejecterBy: OrderUserRef | null;
   rejectedAt: string | null;
   rejectionReason: string | null;
-  // Set when the order turns COMPLETED (fully delivered, or closed by hand); completionReason
-  // only for a hand-closed order.
   completedAt: string | null;
   completionReason: string | null;
 };
 
-// Mirrors the backend's OrderStatsRes exactly (the 6 dashboard cards). Trend/ratio
-// math is fully backend-computed — the FE only formats and colors what it's given.
 export type OrderStats = {
   totalOrders: number;
   totalOrdersTrendPercent: number | null;
   totalValue: number;
   totalValueTrendPercent: number | null;
-  // "Đã giao" — proxy until real delivery/DO tracking exists: sum(total) of COMPLETED orders.
   completedValue: number;
   completedValuePercentOfTotal: number;
   inProgress: number;
   inProgressPercentOfTotal: number;
   expired: number;
-  // expired now minus expired 7 days ago (approximated against today's status).
   expiredTrendCount: number;
   completed: number;
   completedPercentOfTotal: number;
@@ -305,13 +225,8 @@ export type OrderStats = {
 
 export type DeliveryTone = 'overdue' | 'near-due' | 'normal';
 
-// Days before dueDate at which the date turns orange. Presentation-only.
 const nearDueDays = 3;
 
-// `overdue` comes straight off the row because deriving it here would run once
-// on the server and again in the browser, possibly in different timezones — a
-// hydration mismatch on a red class. Only the softer "near-due" tone is derived,
-// where a one-render disagreement is cosmetically harmless.
 export function resolveDeliveryTone(order: Order): DeliveryTone {
   if (order.expired) {
     return 'overdue';

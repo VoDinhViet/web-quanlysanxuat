@@ -83,7 +83,6 @@ function ImportSuppliesRowForm({
     }));
     const { unitCode } = row.values;
 
-    // A unit code from the file that the system doesn't know stays visible so the user can replace it.
     if (unitCode && !units.some((unit) => unit.code === unitCode)) {
       options.unshift({
         value: unitCode,
@@ -97,7 +96,6 @@ function ImportSuppliesRowForm({
   const { data: itemCategories = [], isPending: isItemCategoriesPending } =
     useQuery(itemCategoryOptionsQueryOptions());
   const itemCategoryOptions = useMemo(() => {
-    // The empty value lets the user clear the optional group again.
     const options = [
       { value: '', label: 'Không có nhóm' },
       ...itemCategories.map((itemCategory) => ({

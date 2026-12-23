@@ -8,10 +8,6 @@ import {
 } from '@/components/ui/tooltip';
 import type { SupplierReturn } from '@/lib/types/supplier-return.type';
 
-// Mã IQC / Mã NK / PO all render the same way: a reference code in the shared linked-code style
-// when the backend returns one, or a yellow "--" when the row has no linked PO/phiếu nhập/IQC
-// (as opposed to a genuinely empty field, which would use a plain em dash — see
-// MissingFieldValue's own doc comment).
 type SupplierReturnCodeCellProps = {
   code: string | null;
 };
@@ -26,7 +22,6 @@ export function SupplierReturnCodeCell({ code }: SupplierReturnCodeCellProps) {
   );
 }
 
-// "Xem chi tiết" dẫn tới route thực tế (GET /api/supplier-returns/:id).
 type SupplierReturnActionsCellProps = {
   supplierReturn: SupplierReturn;
 };

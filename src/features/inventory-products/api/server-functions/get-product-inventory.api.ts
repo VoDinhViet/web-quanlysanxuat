@@ -25,8 +25,6 @@ export const getProductInventory = createServerFn({ method: 'GET' })
   .handler(
     async ({ data }): Promise<PaginatedResponse<ProductInventoryItem>> => {
       try {
-        // `/api/inventory-products` chỉ trả FG (be-quanlysanxuat's InventoryProductsService) —
-        // không còn cần tự gửi `itemType` như route `/api/inventory` cũ.
         const response = await http.get<
           PaginatedResponse<ProductInventoryItem>
         >('/api/inventory-products', { params: data });

@@ -1,13 +1,10 @@
 type TreeGuideType = 'vertical' | 'tee' | 'corner' | 'blank';
 
 type BomTreeGuidesProps = {
-  // One flag per ancestor branch: true while that ancestor still has siblings below.
   ancestorGuides: boolean[];
   isLast: boolean;
 };
 
-// Branch lines of the BOM tree; each SVG is 56px tall to match the h-14 rows, so the lines join
-// up across rows.
 export function BomTreeGuides({ ancestorGuides, isLast }: BomTreeGuidesProps) {
   const guides: TreeGuideType[] = [
     ...ancestorGuides.map(

@@ -12,7 +12,6 @@ import {
 } from '@/lib/types/purchase-ledger.type';
 import { cn } from '@/lib/utils';
 
-// Only 2 warnings — refined capsule styling with rich semantic colors
 export const purchaseLedgerWarningStyles: Record<
   PurchaseLedgerWarning,
   { badge: string; dot: string }

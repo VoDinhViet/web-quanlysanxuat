@@ -26,8 +26,6 @@ export type BuildCreateInventoryReceiptPurchaseItemColumnsArgs = {
   showPurchaseOrder: boolean;
 };
 
-// The table shows the searched `filteredItems`, so `row.index` is not the index in `itemsField`:
-// every write looks it up by `purchaseOrderItemId`. `row.index` is for display only.
 function findItemIndex(
   itemsField: AnyFieldApi,
   purchaseOrderItemId: string,
@@ -38,9 +36,6 @@ function findItemIndex(
   );
 }
 
-// Step ③ columns; each cell writes into `itemsField` (same idiom as
-// PurchaseRequestCreateQuantityColumns.tsx). An over-remaining quantity can be typed but the schema's
-// `.refine` blocks submit; the warning under the input is only a hint.
 export function buildCreateInventoryReceiptPurchaseItemColumns({
   itemsField,
   disabled,

@@ -6,8 +6,6 @@ type PaymentRequestFormSectionProps = {
   children: ReactNode;
 };
 
-// Mục nhập liệu trong chi tiết YCTT: tiêu đề + mô tả ngắn, các mục cách nhau bằng đường kẻ
-// (không dùng khung viền để tránh card lồng card).
 export function PaymentRequestFormSection({
   title,
   description,

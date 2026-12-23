@@ -54,8 +54,6 @@ const confirmCopy: Record<
   },
 };
 
-// Hộp xác nhận cho 4 bước đổi trạng thái không cần nhập thêm gì; "Từ chối" cần lý do nên có dialog
-// riêng (RejectOutsourcingOrderDialog). Mount khi có `action`, đóng bằng `onClose`.
 export function OutsourcingOrderActionConfirmDialog({
   order,
   action,
@@ -81,8 +79,6 @@ export function OutsourcingOrderActionConfirmDialog({
       });
     },
     onSuccess: async () => {
-      // Badge menu đếm theo trạng thái phiếu; OS-IN chỉ nhận phiếu đã xuất nên picker nhập về cũng
-      // đổi khi xác nhận xuất hoặc hủy.
       void queryClient.invalidateQueries({ queryKey: ['reports'] });
       void queryClient.invalidateQueries({
         queryKey: ['outsourcing-receipts'],
@@ -90,8 +86,6 @@ export function OutsourcingOrderActionConfirmDialog({
       await queryClient.invalidateQueries({ queryKey: ['outsourcing-orders'] });
       onClose();
     },
-    // Chuyển trạng thái xung đột thì trang đang giữ trạng thái cũ: tải lại để nút khớp trạng thái
-    // thật, lỗi vẫn hiện trong dialog.
     onError: () =>
       queryClient.invalidateQueries({ queryKey: ['outsourcing-orders'] }),
   });

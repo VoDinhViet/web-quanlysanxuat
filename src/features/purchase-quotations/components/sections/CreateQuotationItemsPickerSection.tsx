@@ -54,8 +54,6 @@ function buildAllocation(row: PurchaseLedgerRow): QuotationItemAllocationValue {
   };
 }
 
-// Starts with an empty NCC list — suppliers are added per item, in
-// CreateQuotationSuppliersSection, not seeded here.
 function buildPickedQuotationItem(
   row: PurchaseLedgerRow,
 ): PickedQuotationItemValue {
@@ -81,14 +79,9 @@ export const CreateQuotationItemsPickerSection = withForm({
       useState<QuotationPickerStatusFilter>('ALL');
     const [debouncedQ] = useDebounceValue(q, 300);
 
-    // `useField`, not `form.Field`'s render-prop — useReactTable/useMemo below are real hooks
-    // and can only be called at the component's top level, not inside a nested render-prop
-    // callback. Same field API either way (CreateOrderItemsSection.tsx uses `useField` for its
-    // sibling currency/exchangeRate fields, just not for its own items array).
     const itemsField = useField({ form, name: 'items' });
     const items = itemsField.state.value;
 
-    // Shows WAITING_TO_PURCHASE and QUOTING rows that still have remaining quantity to buy.
     const ledgerQuery = useQuery({
       ...purchaseLedgerQueryOptions({
         page,
@@ -100,10 +93,6 @@ export const CreateQuotationItemsPickerSection = withForm({
       placeholderData: keepPreviousData,
     });
 
-    // Picking a dòng ĐXMH whose itemId matches an already-picked vật tư appends a new allocation
-    // to that item instead of a second item — the merge this whole feature exists for. The DB's
-    // new unique (quotationId, itemId) constraint makes two items sharing an itemId unrepresentable
-    // server-side, so it has to be prevented here at pick time, not left to submit-time dedup.
     const toggleRow = useCallback(
       (row: PurchaseLedgerRow) => {
         const itemIndex = items.findIndex((item) =>

@@ -15,10 +15,6 @@ function resolveGetUnfulfilledOrderItemsErrorMessage(error: unknown): string {
   }
 }
 
-// Khớp GetUnfulfilledOrderItemsReqDto: page/limit + bộ lọc khung "Chọn PO/Job cần giao" (khách hàng,
-// số PO/mã SO, mã Job, mã/tên thành phẩm, chỉ dòng còn có thể giao). `partnerId`/
-// `excludeOutboundOrderId` (BUG-090) dùng khi mở popup "Thêm từ PO/Job" từ trang Sửa — xem
-// OutboundOrderAddItemsDialog.tsx.
 const getUnfulfilledOrderItemsSchema = z.object({
   page: z.number().int().min(1).optional(),
   limit: z.number().int().min(1).optional(),

@@ -4,14 +4,6 @@ import { partnerPeopleSchema } from '@/features/business-partners/schemas/partne
 import { PartnerStatus } from '@/lib/types/business-partner.type';
 import { emptyToNull, optionalEmail } from '@/lib/zod-transforms';
 
-// Wire contract for PATCH /api/business-partners/:id — also the client-side onSubmit validator for
-// UpdateBusinessPartnerForm. `partnerId` lives directly in the form's own state (the update flow's
-// sections are its own components, not shared with CreateBusinessPartnerForm, so there's no
-// withForm-invariance conflict), so mutationFn receives the form value as-is — no manual id
-// merge at the call site. Deliberately shares no field definitions with create-business-partner.schema.ts:
-// on a PATCH an omitted key means "leave unchanged", not "not provided", so every optional field
-// here transforms ""→null (an explicit clear) instead of ""→undefined — see UpdateBusinessPartnerReqDto's
-// `nullable: true` fields on the backend.
 export const updateBusinessPartnerSchema = z.object({
   partnerId: z.uuid(),
   code: z
@@ -39,8 +31,6 @@ export const updateBusinessPartnerSchema = z.object({
     )
     .max(30, 'Số điện thoại tối đa 30 ký tự')
     .transform(emptyToNull),
-  // optionalEmail() transforms ""→undefined; a PATCH needs an explicit null to actually clear
-  // the field (an omitted key means "leave unchanged"), so re-map the last step.
   email: optionalEmail().transform((value) => value ?? null),
   address: z
     .string()
@@ -60,8 +50,6 @@ export type UpdateBusinessPartnerSchema = z.input<
   typeof updateBusinessPartnerSchema
 >;
 
-// Only used for withForm's type inference in the update flow's own sections — the real values
-// always come from UpdateBusinessPartnerForm's own `defaultValues`, so placeholders here are harmless.
 export const updateBusinessPartnerFormDefaultValues: UpdateBusinessPartnerSchema =
   {
     partnerId: '',

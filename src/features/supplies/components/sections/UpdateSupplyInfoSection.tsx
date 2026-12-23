@@ -20,7 +20,6 @@ export const UpdateSupplyInfoSection = withForm({
   },
   render: function Render({ form, disabled, selectedPartner }) {
     const partner = useGetBusinessPartnerOptions();
-    // The route loader already prefetches this — resolves synchronously off cache.
     const { data: unitSelectOptions } = useSuspenseQuery({
       ...unitOptionsQueryOptions(),
       select: (unitOptions) =>
@@ -30,7 +29,6 @@ export const UpdateSupplyInfoSection = withForm({
     const { data: itemCategoryOptions } = useSuspenseQuery(
       itemCategoryOptionsQueryOptions(),
     );
-    // The empty value lets the user clear the optional group again.
     const itemCategorySelectOptions = [
       { value: '', label: 'Không có nhóm' },
       ...itemCategoryOptions.map((category) => ({

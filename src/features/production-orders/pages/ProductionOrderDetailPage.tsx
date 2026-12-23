@@ -53,9 +53,6 @@ export function ProductionOrderDetailPage() {
     productionOrderQueryOptions(productionOrderId),
   );
 
-  // Client-driven, not loader-prefetched beyond page 1 — this is a secondary section on a page
-  // that otherwise has no pagination state, so switching pages doesn't touch the URL.
-  // `keepPreviousData` avoids a loading flash when flipping pages.
   const [logsPage, setLogsPage] = useState(1);
   const logsQuery = useQuery({
     ...productionOrderLogsQueryOptions(productionOrderId, logsPage),
@@ -79,8 +76,6 @@ export function ProductionOrderDetailPage() {
     defaultValues: getProductionOrderDefaultValues(production),
     validationLogic: revalidateLogic(),
     validators: { onDynamic: updateProductionOrderSchema },
-    // Chỉ gửi dòng đã đổi — PATCH của backend là partial, dòng không gửi giữ nguyên giá trị đã
-    // lưu.
     onSubmit: ({ value }) =>
       update({
         ...value,

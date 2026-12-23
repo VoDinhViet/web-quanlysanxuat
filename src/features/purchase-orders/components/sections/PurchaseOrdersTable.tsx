@@ -23,8 +23,6 @@ type PurchaseOrdersTableProps = {
   isPending: boolean;
 };
 
-// Bảng danh sách đơn mua hàng — tự dựng useReactTable/flexRender thay vì qua một khung DataTable
-// dùng chung, để mỗi trang danh sách tự do tiến hoá riêng.
 export function PurchaseOrdersTable({
   rows,
   pagination,

@@ -6,7 +6,6 @@ type ProductionJobSuspendedNoticeProps = {
   productionJobId: string;
 };
 
-// Job SUSPENDED: an operation NCR is undecided, or NG went over the allowance with no NCR yet.
 export function ProductionJobSuspendedNotice({
   productionJobId,
 }: ProductionJobSuspendedNoticeProps) {

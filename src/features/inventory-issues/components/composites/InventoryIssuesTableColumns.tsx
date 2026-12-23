@@ -92,8 +92,6 @@ export const inventoryIssuesColumns = col.columns([
       headerClassName: 'min-w-28 text-center',
       cellClassName: 'text-center',
     },
-    // `issueDate` là cột `date` thuần (không có giờ) — đọc theo zone "utc" để tránh lùi/lên
-    // một ngày do offset múi giờ cục bộ, cùng cách InventoryReceiptsTableColumns đọc receiptDate.
     cell: ({ getValue }) =>
       format(parseISO(getValue(), { in: vnZone }), 'dd/MM/yyyy'),
   }),

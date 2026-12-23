@@ -41,7 +41,6 @@ type StandaloneOutsourcingOrderStepsTabsProps = {
   canGoToConfirm: boolean;
 };
 
-// Chỉ vẽ dải trigger — Tabs root + TabsContent sống ở StandaloneOutsourcingOrderForm.tsx.
 export function StandaloneOutsourcingOrderStepsTabs({
   canGoToItems,
   canGoToConfirm,

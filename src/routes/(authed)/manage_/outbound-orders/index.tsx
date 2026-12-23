@@ -15,9 +15,5 @@ export const Route = createFileRoute('/(authed)/manage_/outbound-orders/')({
       staleTime: 'static',
     }),
   component: OutboundOrdersPage,
-  // The parent route.tsx already renders the real PageTitleBar and never
-  // pends, so this only needs to blank the content area — not
-  // LayoutPagePending's full-page header placeholder, which would stack
-  // under the real one.
   pendingComponent: PagePending,
 });

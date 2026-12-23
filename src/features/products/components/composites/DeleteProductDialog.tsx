@@ -27,7 +27,6 @@ type DeleteProductDialogProps = {
   trigger: ReactElement;
 };
 
-// Reads what still uses the item on open, so a blocked delete is explained before the click.
 export function DeleteProductDialog({
   product,
   trigger,
@@ -45,7 +44,6 @@ export function DeleteProductDialog({
     mutationFn: () => deleteItemFn({ data: { itemId: product.id } }),
     onSuccess: async () => {
       setOpen(false);
-      // The item is gone: drop its detail queries so the invalidation below does not refetch them.
       queryClient.removeQueries({ queryKey: ['items', 'detail', product.id] });
       await queryClient.invalidateQueries({ queryKey: ['items'] });
       await navigate({
@@ -53,7 +51,6 @@ export function DeleteProductDialog({
         search: { page: 1, limit: 10 },
       });
     },
-    // Something started using the item after the dialog opened: show it.
     onError: () => blockersQuery.refetch(),
   });
 
@@ -111,7 +108,6 @@ export function DeleteProductDialog({
           <AlertDialogAction
             variant="destructive"
             disabled={
-              // A failed check still lets the user try: the delete is checked again server-side.
               blockersQuery.isPending ||
               blockersQuery.isFetching ||
               isBlocked ||

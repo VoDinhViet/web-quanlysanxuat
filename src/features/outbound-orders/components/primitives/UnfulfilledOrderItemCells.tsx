@@ -25,8 +25,6 @@ export function UnfulfilledItemImageCell({
   );
 }
 
-// "Có thể giao" = Tồn TP − Đã giữ, không chặn về 0: > 0 xanh, = 0 cam (hết tồn hoặc đã bị DO khác
-// giữ hết), < 0 đỏ (lỗi — DO đang giữ nhiều hơn tồn).
 export function AvailableQuantityCell({ value }: { value: number }) {
   return (
     <span

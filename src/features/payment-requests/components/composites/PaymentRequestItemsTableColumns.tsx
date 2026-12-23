@@ -13,8 +13,6 @@ import { PaymentRequestItemType } from '@/lib/types/payment-request.type';
 
 const col = createColumnHelper<typeof appTableFeatures, PaymentRequestItem>();
 
-// Number columns share the tight padding of the purchase order items table so the row fits the
-// page's main column.
 const amountColumnMeta = {
   headerClassName: 'px-2 text-right text-xs',
   cellClassName: 'px-2 py-2.5 text-right text-xs tabular-nums',

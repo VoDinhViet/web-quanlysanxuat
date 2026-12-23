@@ -44,9 +44,6 @@ import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 import { roundDecimal } from '@/lib/utils';
 import { getStepNav } from '@/lib/wizard-steps';
 
-// Ghép giá trị wizard-local (UI-only field) + các PO đã fetch thành đúng payload
-// CreateInventoryReceiptSchema mà createInventoryReceipt server function cần — không có ô nhập
-// tay nào cho supplierId/unitPrice trong 3 bước, tất cả tự suy ra từ các PO.
 function buildCreateInventoryReceiptPayload(
   value: CreateInventoryReceiptPurchaseFormSchema,
   purchaseOrders: PurchaseOrderDetail[],
@@ -115,11 +112,6 @@ function combinePurchaseOrderQueries(
   };
 }
 
-// Vỏ wizard "Nhập kho từ PO" — rập khuôn CreateQuotationForm.tsx, 3 bước thay vì 2. Khác với RFQ:
-// "Lưu nháp" và "Xác nhận" ở đây đều là hành động server thật (backend luôn tạo DRAFT ở POST
-// /inventory-receipts, "Xác nhận" gọi thêm confirm để chuyển DRAFT → PENDING_RECEIPT/PENDING_IQC)
-// — không phải lưu cục bộ như RFQ. `useFormDraft` (localStorage) tách riêng, chỉ để khôi phục nếu
-// người dùng refresh giữa chừng, tự lưu mỗi lần đổi bước qua `handleStepChange`.
 export function CreateInventoryReceiptPurchaseForm() {
   const navigate = useNavigate({
     from: '/manage/inventory-receipts/create-receipt',
@@ -133,10 +125,6 @@ export function CreateInventoryReceiptPurchaseForm() {
       'qlsx:draft:create-inventory-receipt-from-po-v5',
     );
   const draftRestoredRef = useRef(false);
-  // "Lưu nháp" và "Xác nhận" đều đi qua form.handleSubmit() (cùng cần validate) — ref giữ hành
-  // động nào vừa được bấm, đọc lại trong mutationFn/onSuccess. Dùng ref thay vì useState vì
-  // mutationFn được đóng gói lúc useMutation dựng lên, đọc state ở đó sẽ bị stale closure; ref thì
-  // luôn đọc giá trị mới nhất tại thời điểm gọi.
   const shouldConfirmRef = useRef(false);
 
   const { mutateAsync: createReceipt, isPending } = useMutation({
@@ -168,7 +156,6 @@ export function CreateInventoryReceiptPurchaseForm() {
         queryClient.invalidateQueries({ queryKey: ['inventory-receipts'] }),
         queryClient.invalidateQueries({ queryKey: ['purchase-orders'] }),
         queryClient.invalidateQueries({ queryKey: ['purchase-ledger'] }),
-        // Xác nhận phiếu sinh phiếu IQC và đổi số "chờ xử lý" ở menu.
         queryClient.invalidateQueries({ queryKey: ['iqc'] }),
         queryClient.invalidateQueries({ queryKey: ['reports'] }),
       ]);
@@ -224,10 +211,6 @@ export function CreateInventoryReceiptPurchaseForm() {
     purchaseOrders.length > 0 &&
     purchaseOrders.length === purchaseOrderIds.length;
 
-  // Tự động seed items ở cấp form ngay khi các PO được fetch, không phụ thuộc vào việc tab nào đang mount.
-  // Tránh race condition khi người dùng chuyển bước nhanh dẫn đến items bị rỗng ("không có vật tư").
-  // Đổi tập PO chỉ thêm dòng của PO mới tick và bỏ dòng của PO vừa bỏ tick; dòng của PO đã seed giữ
-  // nguyên số lượng/ghi chú người dùng đã nhập (kể cả dòng đã xóa) — chỉ đối chiếu lại số còn lại.
   const seededPurchaseOrderIdsRef = useRef<Set<string>>(new Set());
   useEffect(() => {
     if (!hasAllPurchaseOrders) return;
@@ -257,9 +240,6 @@ export function CreateInventoryReceiptPurchaseForm() {
       ]),
     );
 
-    // Một nháp khôi phục (hoặc dòng đã seed) có thể lỗi thời nếu một phiếu nhập khác lỡ được xác
-    // nhận cho cùng PO sau đó — luôn đối chiếu lại remainingQuantity với PO mới nhất, nếu không
-    // bước 3 hiện "còn lại" sai (số cũ, lớn hơn thực tế).
     const keptItems = form.state.values.items.flatMap((item) => {
       const purchaseOrderLine = purchaseOrderLineById.get(
         item.purchaseOrderItemId,
@@ -292,7 +272,6 @@ export function CreateInventoryReceiptPurchaseForm() {
       ];
     });
 
-    // Nháp vừa khôi phục đã mang sẵn dòng của các PO đã chọn — không seed lại chúng.
     const isRestoredDraft =
       draftRestoredRef.current &&
       seededPurchaseOrderIds.size === 0 &&
@@ -343,8 +322,6 @@ export function CreateInventoryReceiptPurchaseForm() {
     saveDraft(form.state.values);
   }
 
-  // `find` narrows the tab value back to a step without a cast; an unrecognised value simply doesn't switch steps. Delegates to the
-  // typed `handleStepChange` above so the draft-on-step-change behavior stays in one place.
   function handleStepValueChange(value: unknown) {
     const nextStep = stepItems.find((item) => item.value === value);
 

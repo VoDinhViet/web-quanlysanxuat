@@ -31,10 +31,6 @@ function resolveCreateOutboundOrderErrorMessage(error: unknown): string {
   }
 }
 
-// Ghép sang payload wire CreateOutboundOrderReqDto — items khớp 1:1
-// createOutboundOrderItemSchema (đã đúng 4 field OutboundOrderItemReqDto cần, xem
-// create-outbound-order.schema.ts), chỉ còn ép kiểu quantity/note ở đây. productionJobId là
-// snapshot từ dòng đã chọn ở picker, gửi thẳng không resolve lại.
 const createOutboundOrderPayloadSchema = createOutboundOrderSchema.transform(
   ({
     items,
@@ -63,8 +59,6 @@ const createOutboundOrderPayloadSchema = createOutboundOrderSchema.transform(
   }),
 );
 
-// POST /outbound-orders — luôn tạo DRAFT, trả về void (không có mã phiếu để hiện lại). Xem
-// CreateOutboundOrderForm.tsx.
 export const createOutboundOrder = createServerFn({ method: 'POST' })
   .validator(createOutboundOrderPayloadSchema)
   .handler(async ({ data }): Promise<void> => {

@@ -65,7 +65,6 @@ type SelectFilterFieldProps = {
   id: string;
   label: string;
   options: { value: string; label: string }[];
-  // `undefined` = "Tất cả" (không lọc) — ô tự thêm lựa chọn này nên cha không phải giữ chuỗi "all".
   value: string | undefined;
   onValueChange: (value: string | undefined) => void;
 };

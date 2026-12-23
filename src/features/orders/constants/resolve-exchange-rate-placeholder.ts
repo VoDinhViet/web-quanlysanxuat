@@ -1,5 +1,3 @@
-// Fetch-state → placeholder text for the "Tỷ giá quy đổi" input — shared by
-// CreateOrderInfoSection and UpdateOrderInfoSection's ExchangeRateField.
 export function resolveExchangeRatePlaceholder(
   isFetching: boolean,
   rate: number | null | undefined,

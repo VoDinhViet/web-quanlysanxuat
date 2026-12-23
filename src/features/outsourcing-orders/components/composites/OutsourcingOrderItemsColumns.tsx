@@ -9,9 +9,6 @@ const itemColumnHelper = createColumnHelper<
   OutsourcingOrderItem
 >();
 
-// Bảng chi tiết chỉ đọc của trang chi tiết OS-OUT — không có ở OS-IN (mỗi phiếu OS-IN chỉ 1 dòng
-// vật tư), cùng idiom createOutsourcingOrderConfirmColumns.tsx (hằng module scope, không phải
-// hàm build...).
 export const outsourcingOrderItemsColumns = itemColumnHelper.columns([
   itemColumnHelper.display({
     id: 'index',

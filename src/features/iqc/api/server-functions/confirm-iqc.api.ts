@@ -5,12 +5,6 @@ import { resolveApiFileIds } from '@/lib/file-field.schema';
 import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import { IqcResult } from '@/lib/types/iqc.type';
 
-// `totalQuantity` is FE-only (see confirm-iqc.schema.ts) — dropped here, never sent.
-// `qcEvidence`/`dispositionEvidence` collapse to `*FileIds`, same idiom as every other
-// file field (see createOrderPayloadSchema). PASS force-drops the whole disposition
-// group regardless of whatever the (hidden) form fields still hold — IqcDispositionCard stops
-// rendering once `result` flips back to PASS, but its fields keep their last value in form
-// state until submit, so this is the one place that actually enforces "PASS has no disposition".
 const confirmIqcPayloadSchema = confirmIqcSchema.transform(
   ({ totalQuantity, qcEvidence, dispositionEvidence, ...rest }) => {
     const isPass = rest.result === IqcResult.PASS;
@@ -62,9 +56,6 @@ function resolveConfirmIqcErrorMessage(error: unknown): string {
   }
 }
 
-// Nút "Lưu" duy nhất của trang chi tiết IQC — gọi lại được nhiều lần (không dùng-một-lần), trừ
-// khi dòng đã WAITING_RETURN (khoá, xem IqcDetailForm.tsx). Khi status tính ra WAITING_RETURN,
-// backend tự sinh phiếu trả NCC (DRAFT) trong cùng transaction — xem docs/workflows/supplier-return.md.
 export const confirmIqc = createServerFn({ method: 'POST' })
   .validator(confirmIqcPayloadSchema)
   .handler(async ({ data }): Promise<void> => {

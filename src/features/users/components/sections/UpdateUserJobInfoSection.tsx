@@ -25,18 +25,11 @@ export const UpdateUserJobInfoSection = withForm({
     disabled: false,
   },
   render: function Render({ form, disabled }) {
-    // The route loader already prefetches this, so `isPending` resolves to `false` on the very
-    // first render off cache — kept as a plain `useQuery` (not `useSuspenseQuery`) so the field
-    // degrades gracefully with its own "Đang tải..." state instead of suspending the whole page
-    // if that ever weren't true.
     const departmentsQuery = useQuery(departmentOptionsQueryOptions());
     const departments = departmentsQuery.data ?? [];
 
     const departmentId = useField({ form, name: 'departmentId' }).state.value;
     const positionId = useField({ form, name: 'positionId' }).state.value;
-    // Chức vụ phụ thuộc phòng ban (BE `ensurePositionInDepartment` bắt buộc cặp khớp nhau). Route
-    // loader đã prefetch đúng cặp ban đầu (`positionOptionsQueryOptions(user.department.id)`),
-    // nên lần render đầu resolve ngay từ cache — chỉ đổi phòng ban mới thực sự phải tải lại.
     const positionsQuery = useQuery({
       ...positionOptionsQueryOptions(departmentId),
       enabled: !!departmentId,
@@ -50,9 +43,6 @@ export const UpdateUserJobInfoSection = withForm({
       label: position.name,
     }));
 
-    // Đổi phòng ban thì chức vụ đang chọn không còn hợp lệ — xoá để không gửi lên cặp lệch
-    // (BE ném `position.error.department_mismatch`). Vô hại ở lần render đầu vì `positions`
-    // đã chứa đúng `positionId` ban đầu (prefetch theo cùng phòng ban).
     useEffect(() => {
       if (
         positionId &&
@@ -152,12 +142,6 @@ export const UpdateUserJobInfoSection = withForm({
                       Chức vụ <span className="text-destructive">*</span>
                     </FieldLabel>
                     <Select
-                      // While positions for the current department are still loading, the
-                      // field's stored value can be a stale id from the previous department
-                      // (the mismatch effect below only clears it once the new list has
-                      // loaded) — masking it to "" here forces the placeholder to render
-                      // "Đang tải..." instead of Radix showing a blank trigger for a value
-                      // that matches no item yet.
                       items={positionOptions}
                       value={positionsQuery.isPending ? '' : field.state.value}
                       onValueChange={(value) => field.handleChange(value ?? '')}
@@ -173,9 +157,6 @@ export const UpdateUserJobInfoSection = withForm({
                       >
                         <SelectValue
                           placeholder={
-                            // `useQuery({enabled: false})` reports `isPending: true` even when
-                            // idle (no department chosen yet) — gate on `departmentId` too so
-                            // "Chọn phòng ban trước" doesn't get overridden by "Đang tải...".
                             !departmentId
                               ? 'Chọn phòng ban trước'
                               : positionsQuery.isPending

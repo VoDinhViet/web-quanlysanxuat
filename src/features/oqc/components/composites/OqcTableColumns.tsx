@@ -16,13 +16,6 @@ import type { Oqc } from '@/lib/types/oqc.type';
 
 const oqcColumnHelper = createColumnHelper<typeof appTableFeatures, Oqc>();
 
-// Trimmed from the mockup's 14 columns to what's needed to scan the list at a glance — same
-// idiom as iqcColumns (IqcTableColumns.tsx): mã/tên thành phẩm collapse into one "Thành phẩm"
-// column, Job/PO collapse into one, Lot size/Đvt collapse into one, "Ghi chú" dropped (still
-// readable on the detail screen's OqcLotSummaryCard). "Công đoạn" stays as its own column — OQC
-// is per-operation (1 thành phẩm có thể nhiều công đoạn), dropping it would make two rows for the
-// same thành phẩm but different công đoạn look identical. "Mã thành phẩm"/"Tên thành phẩm" đọc từ
-// `bomItem` (snapshot BOM của Job) chứ không phải `item` (không có trên response danh sách).
 export const oqcColumns = oqcColumnHelper.columns([
   oqcColumnHelper.accessor('code', {
     header: 'Mã OQC',

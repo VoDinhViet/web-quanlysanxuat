@@ -22,14 +22,10 @@ import {
 } from '@/features/users/schemas/update-user.schema';
 import { useAppForm } from '@/hooks/use-app-form';
 
-// Only ever rendered on the update route, so reading `userId` off the route params here
-// (rather than the caller passing `user` down as a prop) is safe — unlike CreateUserForm, this
-// component isn't reused on a route without that param.
 export function UpdateUserForm() {
   const { userId } = useParams({
     from: '/(authed)/manage_/users_/$userId/update',
   });
-  // The route loader already prefetches this — resolves synchronously off cache.
   const { data: user } = useSuspenseQuery(userQueryOptions(userId));
   const navigate = useNavigate({ from: '/manage/users/$userId/update' });
   const queryClient = useQueryClient();
@@ -38,9 +34,6 @@ export function UpdateUserForm() {
 
   const { mutateAsync: update, isPending } = useMutation({
     mutationFn: (value: UpdateUserSchema) => updateUserFn({ data: value }),
-    // Stay on the page: editing an employee is often several passes over the
-    // same record, so a save is no reason to bounce back to the list. The
-    // "Quay lại" button above the form is the way out.
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ['users'] });
       toast.success('Đã cập nhật nhân sự');

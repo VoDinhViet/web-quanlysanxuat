@@ -13,13 +13,6 @@ const donutColorVars = [
   'var(--color-chart-6)',
 ];
 
-// Donut "Tiến độ sản xuất" — BE trả sẵn breakdown theo đúng thứ tự ProductionJobStatus (luôn đủ một
-// phần tử cho mỗi trạng thái, kể cả count = 0), thay cho cách cũ gộp 5 request song song (1/status, đọc
-// pagination.totalRecords mỗi cái). startDate/endDate đọc từ search param của chính route
-// /manage (ManageProductionChart tự bind DateRangePicker vào cùng search này) — loader
-// (routes/(authed)/manage.tsx) prefetch đúng query key này qua parse location.search, nên không
-// lệch nhau. `placeholderData: keepPreviousData` để đổi khoảng ngày không làm donut nháy về
-// skeleton — giữ số cũ, chỉ mờ đi trong lúc chờ (xem ManageProductionChart).
 export function useProductionProgress() {
   const { startDate, endDate } = useSearch({ from: '/(authed)/manage' });
   const query = useQuery({

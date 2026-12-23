@@ -15,9 +15,6 @@ type ProductionJobNotesProps = {
   onPageChange: (page: number) => void;
 };
 
-// Feed + pager half of ProductionJobNotesSection, split out to keep that file under the ~150-line
-// guideline — the form/mutation stays in the parent since it owns the mutation. The pager only
-// shows once there is more than one page; otherwise "0 đến 0 trong tổng số 0" is just noise.
 export function ProductionJobNotes({
   notes,
   pagination,

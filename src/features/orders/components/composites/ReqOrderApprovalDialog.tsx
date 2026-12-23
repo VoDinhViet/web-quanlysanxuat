@@ -24,7 +24,6 @@ type ReqOrderApprovalDialogProps = {
   trigger: ReactElement;
 };
 
-// DRAFT/REJECTED → PENDING_CONFIRMATION — hands the order to a director for approval.
 export function ReqOrderApprovalDialog({
   order,
   trigger,

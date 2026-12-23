@@ -9,14 +9,12 @@ import type { CreateBomLineSchema } from '@/features/products/schemas/create-bom
 import type { UpdateBomLineSchema } from '@/features/products/schemas/update-bom-line.schema';
 
 export interface UseProductBomResult {
-  // `onSuccess` closes the caller's own UI; invalidation and the toast always run first.
   createLines: (values: CreateBomLineSchema[], onSuccess?: () => void) => void;
   updateLine: (value: UpdateBomLineSchema, onSuccess?: () => void) => void;
   deleteLine: (bomLineId: string, onSuccess?: () => void) => void;
   isSaving: boolean;
 }
 
-/** Writes a product's BOM lines; every write invalidates `["items"]`. */
 export function useProductBom(productId: string): UseProductBomResult {
   const queryClient = useQueryClient();
   const createFn = useServerFn(createBomLine);
@@ -25,8 +23,6 @@ export function useProductBom(productId: string): UseProductBomResult {
   const invalidateItems = () =>
     queryClient.invalidateQueries({ queryKey: ['items'] });
 
-  // The backend adds one line per call: one mutation keeps a single toast for the batch, and
-  // `onSettled` refreshes the lines already added when a later one fails.
   const createMutation = useMutation({
     mutationFn: (values: CreateBomLineSchema[]) =>
       Promise.all(

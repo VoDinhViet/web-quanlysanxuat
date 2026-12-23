@@ -1,9 +1,3 @@
-/**
- * Mirror of the backend permission catalogue
- * (`be-quanlysanxuat/src/constants/permission.constant.ts`). Permissions are
- * `resource:action` strings granted to a role; `system:manage` is superadmin
- * god-mode and bypasses every check. Keep this list in sync with the backend.
- */
 export const PERMISSION_CODES = [
   'system:manage',
 
@@ -126,5 +120,4 @@ export const PERMISSION_CODES = [
 
 export type PermissionCode = (typeof PERMISSION_CODES)[number];
 
-/** Any role holding this passes every authorization check (superadmin). */
 export const SUPER_PERMISSION: PermissionCode = 'system:manage';

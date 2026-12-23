@@ -41,27 +41,18 @@ export function PurchaseRequestCreateForm() {
   const queryClient = useQueryClient();
   const createPurchaseRequestFn = useServerFn(createPurchaseRequest);
 
-  // Phòng ban mặc định = phòng ban của người đang đăng nhập (hồ sơ đã được nạp sẵn ở layout
-  // `(authed)`), vẫn đổi được ở ô Phòng ban.
   const { data: currentUser } = useQuery(currentUserQueryOptions);
   const defaultValues = {
     ...createPurchaseRequestFormDefaultValues,
     departmentId: currentUser?.departmentId ?? '',
   };
 
-  // -v2: the item shape changed (itemLabel → itemCode/itemName/itemUnit/minStock, for the
-  // picker-table redesign) — a v1 key would let restoreFormDraft() write a stale-shaped draft
-  // into the form (it doesn't validate against the current schema on restore), showing "—" for
-  // every supply's name. Renaming the key lets old drafts harmlessly expire, same idiom as
-  // create-purchase-quotation-v2.
   const { draft, saveDraft, clearDraft } =
     useFormDraft<CreatePurchaseRequestSchema>(
       'qlsx:draft:create-purchase-request-v3',
     );
   const draftRestoredRef = useRef(false);
 
-  // Trả về void (giống createOrder/createInventoryReceipt) — backend không trả id nên điều hướng
-  // về danh sách, không vào thẳng trang chi tiết vừa tạo.
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreatePurchaseRequestSchema) =>
       createPurchaseRequestFn({ data: value }),
@@ -93,8 +84,6 @@ export function PurchaseRequestCreateForm() {
   const canGoToQuantities =
     useField({ form, name: 'items' }).state.value.length > 0;
 
-  // RAC's onSelectionChange returns a `Key` (string | number); `find` narrows it back
-  // without a cast, and an unrecognised value simply doesn't switch steps.
   function handleStepChange(key: Key) {
     const nextStep = purchaseRequestCreateStepItems.find(
       (item) => item.value === String(key),
@@ -105,14 +94,9 @@ export function PurchaseRequestCreateForm() {
     }
   }
 
-  // Auto-restore a saved draft into the form once, after localStorage hydrates. Always resumes
-  // on step 1 (even if the draft already had vật tư picked) — the picker re-shows them
-  // pre-checked, so resuming still asks the user to confirm the selection before step 2, same
-  // gate a fresh form goes through.
   useEffect(() => {
     if (!draftRestoredRef.current && draft) {
       draftRestoredRef.current = true;
-      // Bản nháp cũ có thể chưa chọn phòng ban — giữ phòng ban mặc định của người dùng.
       restoreFormDraft(form, {
         ...draft,
         departmentId: draft.departmentId || defaultValues.departmentId,

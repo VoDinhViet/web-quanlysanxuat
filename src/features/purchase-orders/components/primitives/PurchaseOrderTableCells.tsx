@@ -4,9 +4,6 @@ import { LinkButton } from '@/components/ui/button';
 import { currencySymbols, decimalFormatter } from '@/lib/currency';
 import type { Currency } from '@/lib/types/order.type';
 
-// Renders the first source code + a "+N" suffix for the rest — a PO can gather lines from
-// several PRs at once (see PurchaseOrderSourceRef in purchase-order.type.ts), so a single-code
-// cell would silently drop data.
 type PurchaseOrderSourceCellProps = {
   codes: string[];
 };
@@ -50,7 +47,6 @@ type PurchaseOrderActionsCellProps = {
   purchaseOrderId: string;
 };
 
-// "Xem chi tiết" now has a real route — see PurchaseOrderDetailPage.
 export function PurchaseOrderActionsCell({
   purchaseOrderId,
 }: PurchaseOrderActionsCellProps) {

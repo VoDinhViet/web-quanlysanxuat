@@ -6,9 +6,6 @@ import { reportStatsQueryOptions } from '@/features/reports/api';
 import { vnZone } from '@/lib/time';
 
 export function ManageFooter() {
-  // Mượn mốc thời gian fetch xong của reportStats (query đầu tiên/chính của trang, cũng là query
-  // mọi component khác dùng chung React Query cache) làm "cập nhật lần cuối" — không cần endpoint
-  // riêng.
   const statsQuery = useQuery(reportStatsQueryOptions());
 
   return (

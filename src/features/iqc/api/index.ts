@@ -1,6 +1,1 @@
-// Public surface for other features: the only thing another feature may
-// import from `iqc` (see .claude/rules/architecture.md's cross-feature
-// import rule) — never reach into `api/server-functions/` or
-// `api/options/` directly. `iqcStatsQueryOptions` is this feature's own
-// page-specific read, not exported here.
 export { iqcQueryOptions, iqcsQueryOptions } from '@/features/iqc/api/options';

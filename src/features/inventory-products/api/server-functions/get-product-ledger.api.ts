@@ -7,9 +7,6 @@ import { optional } from '@/lib/zod-transforms';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
-// `endDate` means "đến hết ngày này" — the backend's GetProductLedgerReqDto already gives it an
-// exclusive-next-day boundary server-side, so a bare "yyyy-MM-dd" is sent as-is, same idiom as
-// get-inventory-transactions.api.ts (be-quanlysanxuat's GetInventoryTransactionsReqDto) used.
 const getProductLedgerSchema = z.object({
   itemId: z.uuid(),
   page: z.number().int().min(1).optional(),

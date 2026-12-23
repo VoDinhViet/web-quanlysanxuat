@@ -4,8 +4,6 @@ import { updateSupplySchema } from '@/features/supplies/schemas/update-supply.sc
 import { resolveApiFileId } from '@/lib/file-field.schema';
 import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
-// `image` carries a display URL the backend has no field for — only the file id goes on the
-// wire. No `type` on the wire — this feature never changes an item's type away from SUPPLY.
 const updateSupplyPayloadSchema = updateSupplySchema.transform(
   ({ image, ...rest }) => ({
     ...rest,

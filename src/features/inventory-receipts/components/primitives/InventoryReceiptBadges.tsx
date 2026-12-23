@@ -75,8 +75,6 @@ type ItemTypeBadgeStyle = {
   icon: ComponentType<IconProps>;
 };
 
-// Màu/icon copy nguyên từ ProductBadges.tsx (SUPPLY/FG type badges) để đồng nhất toàn app cho cùng 1
-// khái niệm.
 export const inventoryReceiptItemTypeStyles: Record<
   InventoryReceiptItemType,
   ItemTypeBadgeStyle
@@ -90,8 +88,6 @@ type InventoryReceiptItemTypeBadgeProps = {
   className?: string;
 };
 
-// What kind of goods a receipt holds (supplies or finished goods), by `stockKind`. Who supplies
-// them is a separate axis: `suppliedBy`, shown by PartnerSuppliedBadge.
 export function InventoryReceiptItemTypeBadge({
   stockKind,
   className,

@@ -24,9 +24,6 @@ import {
 import { useAppForm } from '@/hooks/use-app-form';
 import { getStepNav } from '@/lib/wizard-steps';
 
-// Vỏ wizard nhập kho thành phẩm thủ công — 3 bước: Thông tin chung (ngày, lý do) → Chọn thành phẩm → Nhập số lượng &
-// Xác nhận, cùng khuôn CreateInventoryReceiptOtherForm.tsx nhưng độc lập với các làn nhập vật tư. Bước ② mở khoá khi đã có
-// ngày nhập + lý do.
 export function CreateFinishedGoodsReceiptForm() {
   const navigate = useNavigate({
     from: '/manage/finished-goods-receipts/create-receipt',
@@ -79,7 +76,6 @@ export function CreateFinishedGoodsReceiptForm() {
         event.preventDefault();
         event.stopPropagation();
         if (form.state.isSubmitting) return;
-        // Enter trong ô nhập chỉ lưu nháp, không xác nhận phiếu.
         shouldConfirmRef.current = false;
         form.handleSubmit();
       }}
@@ -174,7 +170,6 @@ export function CreateFinishedGoodsReceiptForm() {
                 Lưu nháp (Draft)
               </Button>
 
-              {/* Xác nhận phiếu cần quyền cập nhật; chỉ có quyền tạo thì dừng ở Lưu nháp. */}
               <PermissionGate permission="finished-goods-receipts:update">
                 <form.Subscribe
                   selector={(state) => ({

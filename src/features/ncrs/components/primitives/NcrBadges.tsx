@@ -101,7 +101,6 @@ type NcrOqcRefBadgeProps = {
   className?: string;
 };
 
-/** Kết quả của phiếu OQC tham chiếu trong thẻ truy vết; chưa có kết quả thì hiện trạng thái phiếu. */
 export function NcrOqcRefBadge({ oqc, className }: NcrOqcRefBadgeProps) {
   const { badge, dot } = oqc.result
     ? oqcRefResultStyles[oqc.result]

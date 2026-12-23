@@ -27,8 +27,6 @@ function resolvePostSupplierReturnErrorMessage(error: unknown): string {
   }
 }
 
-// `note`/`files` tuỳ chọn — bằng chứng xuất trả, cùng khuôn
-// create-job-operation-report.api.ts (`files` → `fileIds` qua resolveApiFileIds).
 const postSupplierReturnParamsSchema = z
   .object({
     supplierReturnId: z.uuid(),
@@ -40,9 +38,6 @@ const postSupplierReturnParamsSchema = z
     fileIds: resolveApiFileIds(files),
   }));
 
-// DRAFT → POSTED — trừ tồn (nếu phiếu nhập gốc liên kết đã POSTED, xem
-// docs/workflows/supplier-return.md) và tự chuyển IQC liên kết sang Hoàn thành. Xem
-// SupplierReturnDetailActions.tsx.
 export const postSupplierReturn = createServerFn({ method: 'POST' })
   .validator(postSupplierReturnParamsSchema)
   .handler(async ({ data }): Promise<void> => {

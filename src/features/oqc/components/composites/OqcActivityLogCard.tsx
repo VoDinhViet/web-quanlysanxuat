@@ -16,10 +16,6 @@ type LogEntry = {
   at: string | null;
 };
 
-// NHẬT KÝ — 3 mốc audit trail của phiếu (tạo → xác nhận → xử lý). oqc.type.ts đã trả về đủ
-// creatorBy/createdAt, confirmerBy/confirmedAt, resolverBy/resolvedAt từ trước nhưng chưa nơi
-// nào render. Mốc chưa xảy ra (`at` null) hiện "Chưa thực hiện" ở tông muted thay vì ẩn hẳn
-// dòng, để một phiếu NOT_INSPECTED vẫn thấy đủ cả 3 bước sắp tới.
 export function OqcActivityLogCard({ oqc }: OqcActivityLogCardProps) {
   const entries: LogEntry[] = [
     {

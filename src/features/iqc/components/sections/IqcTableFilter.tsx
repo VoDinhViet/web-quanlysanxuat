@@ -25,7 +25,6 @@ export function IqcTableFilter() {
   const search = useSearch({ from: '/(authed)/manage_/iqc/' });
   const navigate = useNavigate({ from: '/manage/iqc/' });
 
-  // The route loader already prefetches this — resolves synchronously off cache.
   const { data: supplierOptions } = useSuspenseQuery(
     supplierOptionsQueryOptions(),
   );
@@ -130,7 +129,6 @@ export function IqcTableFilter() {
     <div className="flex flex-col gap-4 bg-card px-4 py-4 lg:px-5">
       <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-end lg:justify-between">
         <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-3 xl:grid-cols-[minmax(14rem,1.4fr)_minmax(11rem,1fr)_minmax(11rem,1fr)]">
-          {/* Nhà cung cấp */}
           <div className="flex flex-col gap-1.5">
             <Label
               htmlFor="iqc-supplier"
@@ -156,7 +154,6 @@ export function IqcTableFilter() {
             </Select>
           </div>
 
-          {/* Kết quả QC */}
           <div className="flex flex-col gap-1.5">
             <Label
               htmlFor="iqc-result"
@@ -182,7 +179,6 @@ export function IqcTableFilter() {
             </Select>
           </div>
 
-          {/* Trạng thái */}
           <div className="flex flex-col gap-1.5">
             <Label
               htmlFor="iqc-status"

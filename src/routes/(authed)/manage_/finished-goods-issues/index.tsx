@@ -10,7 +10,6 @@ export const Route = createFileRoute(
   '/(authed)/manage_/finished-goods-issues/',
 )({
   validateSearch: finishedGoodsIssuesSearchSchema,
-  // No loaderDeps, same reasoning as the inventory-issues list route.
   loader: ({ context, location }) =>
     context.queryClient.query({
       ...inventoryIssuesQueryOptions({

@@ -4,9 +4,6 @@ import { InventoryReceiptType } from '@/lib/types/inventory-receipt.type';
 import type { StockQualityStatus } from '@/lib/types/stock-quality.type';
 import type { UserRef } from '@/lib/types/user.type';
 
-// Local twins — id+code (plus the couple of extra fields the backend's XRefRes actually
-// returns), not the full XRef types other features use. Kept local rather than importing across
-// features, same convention as InventorySupplyTableCells.tsx's "Local twin" comment.
 export type ProductLedgerReceiptRef = {
   id: string;
   code: string;
@@ -36,20 +33,11 @@ export type ProductLedgerOutboundOrderRef = {
   code: string;
 };
 
-/**
- * Mirrors the backend's ProductLedgerEntryRes (GET /api/inventory-products/:itemId/ledger) —
- * one row of a finished good's stock ledger ("thẻ kho"), tồn luỹ kế (`balanceAfter`) sau giao
- * dịch này. Exactly one of `inventoryReceipt`/`inventoryIssue` is non-null per row. The backend
- * deliberately doesn't classify a "loại giao dịch" — this screen derives that itself, see
- * `resolveProductLedgerMovementType` below.
- */
 export type ProductLedgerEntry = {
   id: string;
   transactionDate: string;
   createdAt: string;
-  /** Có dấu — dương là nhập, âm là xuất. */
   quantity: number;
-  /** Compartment of this entry (OK / NG); `balanceAfter` stays the total of both. */
   qualityStatus: StockQualityStatus;
   balanceAfter: number;
   inventoryReceipt: ProductLedgerReceiptRef | null;
@@ -61,8 +49,6 @@ export type ProductLedgerEntry = {
   creatorBy: UserRef | null;
 };
 
-// Phân loại "Loại giao dịch" cho cột badge của bảng thẻ kho — thuần FE, backend chỉ trả nguyên
-// liệu (quantity, inventoryReceipt.receiptType/inventoryIssue.issueType).
 export const ProductLedgerMovementType = {
   PRODUCTION_RECEIPT: 'PRODUCTION_RECEIPT',
   PARTNER_RETURN: 'PARTNER_RETURN',
@@ -91,10 +77,6 @@ export const productLedgerMovementTypeLabels: Record<
   [ProductLedgerMovementType.REVERSAL]: 'Đảo bút toán (huỷ phiếu)',
 };
 
-// `REVERSAL` xét trước mọi giá trị khác — bút toán đảo lúc huỷ phiếu dùng lại đúng
-// receiptType/issueType của chứng từ gốc, chỉ dấu `quantity` trái ngược bản chất chứng từ (phiếu
-// nhập ra số âm, phiếu xuất ra số dương) mới phân biệt được. Mirrors be-quanlysanxuat's đã-gỡ
-// `resolveProductStockMovementType` (chuyển hẳn xuống FE theo yêu cầu, không còn ở backend).
 export function resolveProductLedgerMovementType(
   ledger: Pick<
     ProductLedgerEntry,

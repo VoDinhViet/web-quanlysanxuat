@@ -22,26 +22,15 @@ import { buildSupplyPickerColumns } from '@/features/products/components/composi
 import { suppliesQueryOptions } from '@/features/supplies/api';
 import { appTableFeatures } from '@/lib/table-features';
 
-// Chỉ 6 dòng/trang — đây là bảng trong dialog, không phải trang riêng, giữ dialog gọn theo
-// chiều cao thay vì cuộn dài; không có selector đổi cỡ trang (Pagination ẩn selector khi bỏ qua
-// `onPageSizeChange`) vì 6 là cố định cho ngữ cảnh này.
 const PAGE_SIZE = 6;
 
 type SuppliesPickerTableProps = {
   disabled: boolean;
   pickedIds: Set<string>;
   onToggleRow: (row: SupplyPickerRow) => void;
-  // Chọn/bỏ chọn cả trang hiện tại cùng lúc — bảng tự biết `rows` của trang đang xem, cha chỉ cần
-  // áp `checked` cho đúng các dòng đó vào state `picked` của mình.
   onToggleAllRows: (rows: SupplyPickerRow[], checked: boolean) => void;
 };
 
-// Bước 1 (chọn vật tư) — bảng tìm-kiếm-được, phân trang, chọn nhiều (checkbox). Số lượng/Ghi chú
-// chuyển sang bước 2 (CreateSupplyDetailsTable) từ khi dialog "Thêm vật tư" tách 2 bước. Lựa
-// chọn (`pickedIds`) được điều khiển từ CreateSupplyDialog.tsx (không tự giữ state) — bước 2
-// cũng sửa được cùng state đó (bỏ chọn tại dòng), 2 bước phải cùng nhìn vào một nguồn. Số lượng đã
-// chọn hiện ở badge trên tab "② Số lượng & ghi chú" (CreateSupplyStepsTabs.tsx), không lặp lại
-// ở đây nữa.
 export function SuppliesPickerTable({
   disabled,
   pickedIds,
@@ -96,7 +85,6 @@ export function SuppliesPickerTable({
           />
           <Magnifier className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
         </div>
-        {/* Mở tab mới để không mất lựa chọn đang dở trong dialog. */}
         <RoutePermissionGate route="/manage/supplies/create">
           <a
             href="/manage/supplies/create"

@@ -15,8 +15,6 @@ type ProductionOrderDetailSummaryCardProps = {
   onSave: () => void;
 };
 
-// Identity + action buttons + a meta fact grid — same shell idiom as
-// OrderDetailSummaryCard (a plain <section>, not the shadcn Card component).
 export function ProductionOrderDetailSummaryCard({
   production,
   hasUnsavedChanges,

@@ -27,7 +27,6 @@ function resolvePostInventoryIssueErrorMessage(error: unknown): string {
   }
 }
 
-// `note`/`files` are optional posting evidence; `files` goes over the wire as `fileIds`.
 const postInventoryIssueParamsSchema = z
   .object({
     issueId: z.uuid(),

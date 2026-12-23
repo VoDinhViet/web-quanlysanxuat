@@ -25,11 +25,6 @@ type ActivityCardShellProps = {
   lines: { label: string; value: string }[];
 };
 
-// Shared chrome for the 4 "latest related document" mini-cards — a colored icon (no chip
-// background) so each card reads at a glance, reusing the app's existing semantic tones rather
-// than introducing new colors. Pending skeleton, empty state ("Chưa có" + muted icon, not blank
-// space, per the design brief's "tránh trống trải" ask), and the populated code+lines layout.
-// Each card below only supplies its own query + content.
 function ActivityCardShell({
   icon: Icon,
   iconClassName,
@@ -79,13 +74,6 @@ function ActivityCardShell({
 }
 
 type CardProps = { itemId: string };
-
-// Backend prerequisite on every card below: none of the 4 list endpoints (GET /api/oqc,
-// /api/outbound-orders, /api/production-jobs, /api/orders) accept an `itemId` filter yet — see
-// each schema's own doc comment (oqc-search.schema.ts etc.) for the exact ask. `page: 1`, plus
-// each list's own default (assumed newest-first) ordering, stands in for a dedicated "latest"
-// endpoint — only the first row is read (`limit: 10` is each schema's smallest allowed value,
-// not a real page size; a 1-row lookup isn't worth widening every list's own `limit` union for).
 
 function QcPassActivityCard({ itemId }: CardProps) {
   const query = useQuery(

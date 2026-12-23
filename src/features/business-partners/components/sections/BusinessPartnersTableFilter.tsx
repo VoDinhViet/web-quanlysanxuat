@@ -28,9 +28,6 @@ export function BusinessPartnersTableFilter() {
   const partnerGroupOptionsQuery = useQuery(partnerGroupOptionsQueryOptions());
   const [q, setQ] = useState(search.q ?? '');
 
-  // `replace` is for the search box: it commits on every debounced keystroke, and
-  // pushing each one would bury the pre-search page under a dozen history entries.
-  // Discrete filters (the selects) stay on push so Back undoes them one by one.
   const handleSearch = useDebounceCallback((term: string) => {
     const trimmed = term.trim();
     void navigate({

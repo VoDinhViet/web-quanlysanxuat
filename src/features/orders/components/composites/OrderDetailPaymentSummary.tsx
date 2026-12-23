@@ -17,7 +17,6 @@ export function OrderDetailPaymentSummary({
   return (
     <div className="pt-2">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-10">
-        {/* Cột trái: Ghi chú & Điều khoản đơn hàng */}
         <div className="flex flex-col justify-between space-y-4">
           <div className="space-y-1.5">
             <div className="flex items-center gap-2 text-muted-foreground">
@@ -67,7 +66,6 @@ export function OrderDetailPaymentSummary({
           </div>
         </div>
 
-        {/* Cột phải: Bảng chi tiết chi phí & Tổng thanh toán */}
         <div className="flex flex-col justify-between space-y-4 lg:border-l lg:border-border/60 lg:pl-10">
           <dl className="space-y-2.5 text-xs text-muted-foreground">
             <div className="flex items-center justify-between">

@@ -29,13 +29,6 @@ function parseRange(
   };
 }
 
-// Single popover, one range Calendar — picks "from" and "to" in one view instead of two separate
-// pickers side by side. `from`/`to` are ISO "yyyy-MM-dd" strings (URL search param shape) — the
-// trigger label reads them directly, so it always shows the applied filter regardless of
-// whatever the calendar is mid-picking. `range` is just the calendar's own working state: it
-// starts fresh from `from`/`to` every time the popover opens and, via `resetOnSelect`, click 1
-// sets only `from` (popover stays open, nothing applied yet) while click 2 completes the range
-// (or restarts it, if a range was already complete) — `onChange` fires, and the popover closes.
 export function DateRangePicker({
   id,
   from,
@@ -49,7 +42,7 @@ export function DateRangePicker({
     const nextRange = next ?? { from: undefined, to: undefined };
     setRange(nextRange);
 
-    if (nextRange.from && !nextRange.to) return; // first click of a new range – keep picking
+    if (nextRange.from && !nextRange.to) return;
 
     onChange(
       nextRange.from ? format(nextRange.from, 'yyyy-MM-dd') : undefined,
@@ -63,7 +56,7 @@ export function DateRangePicker({
       open={open}
       onOpenChange={(nextOpen) => {
         setOpen(nextOpen);
-        if (nextOpen) setRange(parseRange(from, to)); // start each open from the applied filter
+        if (nextOpen) setRange(parseRange(from, to));
       }}
     >
       <PopoverTrigger

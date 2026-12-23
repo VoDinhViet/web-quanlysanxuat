@@ -12,7 +12,6 @@ import { CreatePaymentRequestItemsSection } from '@/features/payment-requests/co
 import { CreatePaymentRequestReceiptsSection } from '@/features/payment-requests/components/sections/CreatePaymentRequestReceiptsSection';
 import type { BillableReceipt } from '@/lib/types/payment-request.type';
 
-// Two steps: tick the receipts of one supplier, then the goods and quantities to pay now.
 export function CreatePaymentRequestForm() {
   const search = useSearch({
     from: '/(authed)/manage_/payment-requests_/create',
@@ -81,7 +80,6 @@ export function CreatePaymentRequestForm() {
         </div>
       </TabsContent>
 
-      {/* Stays mounted so going back keeps the typed quantities; other receipts start over. */}
       <TabsContent value="items" keepMounted className="m-0 outline-none">
         {canGoToItems && billableItems.isLoading && (
           <TableQueryLoading rows={5} />

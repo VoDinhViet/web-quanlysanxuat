@@ -12,9 +12,6 @@ type PurchaseQuotationDetailActionsProps = {
   purchaseQuotation: PurchaseQuotationDetail;
 };
 
-// Header-level status actions. Duyệt/Từ chối are deliberately NOT here — PENDING_APPROVAL
-// selects a winning NCC per vật tư inline in the compare table, so those two actions live in
-// PurchaseQuotationApprovalBar's sticky bar instead, to avoid two places doing the same job.
 export function PurchaseQuotationDetailActions({
   purchaseQuotation,
 }: PurchaseQuotationDetailActionsProps) {

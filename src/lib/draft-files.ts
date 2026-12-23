@@ -6,7 +6,6 @@ import { http, logHttpError } from '@/lib/http';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
-// Mirrors the backend's `DraftFilesReqDto` cap.
 const MAX_DRAFT_FILES = 500;
 
 const draftFilesSchema = z.object({
@@ -14,16 +13,10 @@ const draftFilesSchema = z.object({
 });
 
 export type HoldDraftFilesResult = {
-  /** When the held files (and the draft that owns them) expire, from this save. */
   expiresAt: string;
-  /** Files the server no longer has (already swept); the form must drop them. */
   missingFileIds: string[];
 };
 
-/**
- * Keeps the uploaded files of a saved form draft from the backend's orphan sweep, which deletes a
- * file nobody has linked after 24 hours. Both endpoints only touch the caller's own uploads.
- */
 export const holdDraftFiles = createServerFn({ method: 'POST' })
   .validator(draftFilesSchema)
   .handler(async ({ data }): Promise<HoldDraftFilesResult> => {
@@ -41,7 +34,6 @@ export const holdDraftFiles = createServerFn({ method: 'POST' })
     }
   });
 
-/** Lets the sweep delete the files of a draft that was cleared, or files removed from a draft. */
 export const releaseDraftFiles = createServerFn({ method: 'POST' })
   .validator(draftFilesSchema)
   .handler(async ({ data }): Promise<void> => {
@@ -83,7 +75,6 @@ function visitFiles(
   }
 }
 
-/** Ids of every uploaded file anywhere in a form's values, without repeats. */
 export function collectDraftFileIds(values: unknown): string[] {
   const fileIds = new Set<string>();
 
@@ -115,7 +106,6 @@ function stripFiles(
       Object.entries(node).map(([fieldName, fieldValue]) => {
         const stripped = stripFiles(fieldValue, removedFileIds);
 
-        // A single-file field (image, logo, avatar) is nullable; an array just loses the item.
         return [fieldName, stripped === REMOVED ? null : stripped];
       }),
     );
@@ -124,11 +114,9 @@ function stripFiles(
   return node;
 }
 
-/** Copy of the form values without the given files: out of arrays, `null` in single-file fields. */
 export function removeDraftFiles<TValues>(
   values: TValues,
   fileIds: readonly string[],
 ): TValues {
-  // The tree is only rebuilt, never reshaped, so it still matches TValues.
   return stripFiles(values, new Set(fileIds)) as TValues;
 }

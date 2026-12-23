@@ -3,8 +3,6 @@ import { z } from 'zod';
 import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import type { ReportStats } from '@/lib/types/report.type';
 
-// Independent of any one consumer's search schema — `/manage`'s date range is the only caller
-// today, but this validator only knows about the wire shape GetReportStatsReqDto expects.
 const getReportStatsParamsSchema = z.object({
   startDate: z.string().optional(),
   endDate: z.string().optional(),

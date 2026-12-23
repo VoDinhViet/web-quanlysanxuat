@@ -5,8 +5,6 @@ type PurchaseRequestArchiveNoticeProps = {
   purchaseRequest: PurchaseRequestDetail;
 };
 
-// Neutral tone: archiving is bookkeeping, not a failure like a rejection. Stays through every
-// status because archiving never changes `status`.
 export function PurchaseRequestArchiveNotice({
   purchaseRequest,
 }: PurchaseRequestArchiveNoticeProps) {

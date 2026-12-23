@@ -4,9 +4,6 @@ import { getPurchaseLedger } from '@/features/purchase-ledger/api/server-functio
 import { resolvePurchaseLedgerWarnings } from '@/features/purchase-ledger/constants/resolve-purchase-ledger-warnings';
 import type { PurchaseLedgerSearchSchema } from '@/features/purchase-ledger/schemas/purchase-ledger-search.schema';
 
-// `warnings` isn't on the wire (see purchase-ledger.type.ts) — attached here, right after
-// fetching, so every other layer (columns, cells, badges) just reads `row.warnings` like any
-// other field.
 export const purchaseLedgerQueryOptions = (
   search: PurchaseLedgerSearchSchema,
 ) =>

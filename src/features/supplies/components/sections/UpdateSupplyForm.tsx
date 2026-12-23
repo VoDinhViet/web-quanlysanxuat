@@ -14,8 +14,6 @@ import { updateSupplySchema } from '@/features/supplies/schemas/update-supply.sc
 import { useAppForm } from '@/hooks/use-app-form';
 import type { Supply } from '@/lib/types/supply.type';
 
-// Supply → raw form values: nullable fields become "", specificWeight stays
-// number | undefined for the NumberField (null → undefined).
 function getSupplyDefaultValues(supply: Supply): UpdateSupplySchema {
   return {
     supplyId: supply.id,

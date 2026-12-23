@@ -25,8 +25,6 @@ type BusinessPartnersTableProps = {
   isPending: boolean;
 };
 
-// Bảng danh sách khách hàng — tự dựng useReactTable/flexRender thay vì qua một khung DataTable
-// dùng chung, để mỗi trang danh sách tự do tiến hoá riêng.
 export function BusinessPartnersTable({
   businessPartners,
   pagination,

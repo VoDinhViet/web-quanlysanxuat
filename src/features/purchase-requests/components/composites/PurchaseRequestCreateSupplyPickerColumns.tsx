@@ -19,11 +19,6 @@ type BuildPurchaseRequestSupplyPickerColumnsArgs = {
   onToggleAll: (checked: boolean) => void;
 };
 
-// Own useReactTable columns, independent of the shared DataTable
-// (src/components/shared/DataTable.tsx) — DataTable has no notion of row selection, same
-// reasoning as purchase-quotations' CreateQuotationItemsPickerColumns.tsx (the repo's other
-// checkbox-column picker). No shared "select column" helper exists either — every one of these
-// tables closes over its own checked/disabled state.
 export function buildPurchaseRequestSupplyPickerColumns({
   pickedIds,
   disabled,

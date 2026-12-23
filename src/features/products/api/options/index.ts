@@ -1,8 +1,3 @@
-// Every read in this feature — one queryOptions factory per file. Query key convention
-// (see .claude/rules/architecture.md): `["items"]` is the feature root, so
-// `invalidateQueries({ queryKey: ["items"] })` after a write refreshes list + detail + the
-// options dropdown in one call.
-
 export { bomLinesQueryOptions } from '@/features/products/api/options/bom-lines.options';
 export { itemQueryOptions } from '@/features/products/api/options/item.options';
 export { itemDeleteBlockersQueryOptions } from '@/features/products/api/options/item-delete-blockers.options';

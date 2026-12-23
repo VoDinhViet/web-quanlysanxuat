@@ -21,7 +21,6 @@ const inventoryColumnHelper = createColumnHelper<
   SupplyInventoryItem
 >();
 
-// "Đã giữ X" mở hộp thoại các phiếu lĩnh đang giữ; X = 0 thì không có gì để xem nên chỉ là chữ.
 function HeldQuantityButton({
   item,
   onViewHeld,
@@ -46,7 +45,6 @@ function HeldQuantityButton({
   );
 }
 
-// Tiêu đề cột số căn phải, kèm dòng công thức in sẵn bên dưới.
 function QuantityColumnHeader({
   label,
   formula,
@@ -64,7 +62,6 @@ function QuantityColumnHeader({
   );
 }
 
-// `onViewHeld` mở hộp thoại các phiếu lĩnh đang giữ của một vật tư.
 export function buildInventorySupplyColumns(
   onViewHeld: (item: SupplyInventoryItem) => void,
 ) {
@@ -125,8 +122,6 @@ export function buildInventorySupplyColumns(
       ),
     }),
 
-    // `issuable` — không phải field API, tự tính onHand - reserved (đúng công thức đã ghi ở dòng
-    // phụ header, cùng công thức inventory-products đang dùng cho cột này).
     inventoryColumnHelper.display({
       id: 'issuable',
       header: () => (
@@ -144,9 +139,6 @@ export function buildInventorySupplyColumns(
       ),
     }),
 
-    // "Đã giữ"/"Tổng nhu cầu BOM" giờ là số thật (be-quanlysanxuat BUG-031/032, xem
-    // inventory-supply.type.ts) — vẫn gộp thành dòng phụ nhỏ dưới số Tồn khả dụng thay vì tách
-    // cột riêng, giữ nguyên layout cũ.
     inventoryColumnHelper.accessor('available', {
       header: () => (
         <QuantityColumnHeader

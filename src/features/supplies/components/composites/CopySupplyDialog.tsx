@@ -26,8 +26,6 @@ type CopySupplyDialogProps = {
   trigger: ReactElement;
 };
 
-// A supply copy needs a new `code` (codes are user-entered and unique), so the dialog carries
-// a form — unlike the product copy, which keeps the code and only bumps the revision.
 export function CopySupplyDialog({ supply, trigger }: CopySupplyDialogProps) {
   const [open, setOpen] = useState(false);
 

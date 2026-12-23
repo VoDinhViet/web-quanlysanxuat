@@ -58,7 +58,6 @@ export function QuotationItemSupplierRow({
   const quotedUnit = supplier.quotationUnit || item.unit;
   const { unitPrice, currency = Currency.VND } = supplier;
   const symbol = currencySymbols[currency];
-  // No price yet stays `undefined` (shown as "—"); a price of 0 stays 0.
   const effectiveTotal =
     unitPrice &&
     roundDecimal(unitPrice * effectiveQuantity, moneyDecimals(currency));
@@ -79,7 +78,6 @@ export function QuotationItemSupplierRow({
   return (
     <TableRow className="h-14 border-b border-border/50 bg-card/60 transition-colors hover:bg-muted/15">
       <QuotationTreeGuide />
-      {/* Cột 1 & 2: Mã VT / NCC + Tên VT */}
       <TableCell colSpan={2}>
         <div className="min-w-0">
           <p className="truncate text-sm font-medium text-foreground">
@@ -107,12 +105,10 @@ export function QuotationItemSupplierRow({
         </div>
       </TableCell>
 
-      {/* Cột 4: Cần mua gốc (không áp dụng cho dòng NCC) */}
       <TableCell className="text-center text-xs text-muted-foreground tabular-nums">
         —
       </TableCell>
 
-      {/* Cột 5: SL & ĐV báo giá — chỉ hiện khi NCC báo khác đơn vị gốc, kèm SL gốc để đối chiếu */}
       <TableCell className="py-2 text-center tabular-nums">
         {hasCustomSpec ? (
           <>
@@ -128,7 +124,6 @@ export function QuotationItemSupplierRow({
         )}
       </TableCell>
 
-      {/* Column 6: unit price and currency, typed here or in the dialog */}
       <TableCell className="py-2">
         <div className="flex items-center justify-end gap-1">
           <NumericCellInput
@@ -175,7 +170,6 @@ export function QuotationItemSupplierRow({
         )}
       </TableCell>
 
-      {/* Column 7: line total; a quote in another unit also shows the price per base unit */}
       <TableCell className="py-2 text-right text-foreground tabular-nums">
         <p className="font-semibold">
           {effectiveTotal === undefined
@@ -196,7 +190,6 @@ export function QuotationItemSupplierRow({
         )}
       </TableCell>
 
-      {/* Cột 8: Leadtime (ngày) */}
       <TableCell className="text-center text-xs text-foreground tabular-nums">
         {supplier.leadTimeDays !== undefined ? (
           <span>{supplier.leadTimeDays} ngày</span>
@@ -205,7 +198,6 @@ export function QuotationItemSupplierRow({
         )}
       </TableCell>
 
-      {/* Cột 9: Ghi chú & Tệp đính kèm tóm tắt */}
       <TableCell>
         <div className="flex items-center gap-2 text-xs">
           {fileCount > 0 && (
@@ -229,7 +221,6 @@ export function QuotationItemSupplierRow({
         </div>
       </TableCell>
 
-      {/* Cột 10: Thao tác (Chi tiết Dialog + Xóa NCC) */}
       <TableCell className="text-center">
         <div className="flex items-center justify-center gap-1">
           <Button

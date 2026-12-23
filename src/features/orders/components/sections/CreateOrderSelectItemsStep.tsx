@@ -29,17 +29,10 @@ import { appTableFeatures } from '@/lib/table-features';
 import type { ProductInventoryItem } from '@/lib/types/inventory-product.type';
 import { OrderItemStatus } from '@/lib/types/order.type';
 
-// Bước ② của wizard: danh mục sản phẩm có ảnh/tồn kho, tìm kiếm + phân trang, tick chọn nhiều —
-// tick là ghi thẳng vào `items` field-array của form (pushValue/removeValue qua useField), không
-// còn state "đang chọn tạm" riêng như bản popup cũ (OrderItemsPickerDialog.tsx, xem lịch sử). Bỏ
-// tick 1 dòng đang có trong đơn tương đương xoá dòng đó khỏi đơn.
 export const CreateOrderSelectItemsStep = withForm({
   defaultValues: createOrderFormDefaultValues,
   props: {},
   render: function Render({ form }) {
-    // `useField`, không phải `form.Field`'s render-prop — useTable/useMemo dưới là hook thật,
-    // chỉ gọi được ở top level component, không phải trong callback render-prop lồng nhau. Cùng
-    // idiom PurchaseRequestCreateSupplyPickerSection.tsx.
     const itemsField = useField({ form, name: 'items' });
     const items = itemsField.state.value;
     const selectedItemIds = useMemo(

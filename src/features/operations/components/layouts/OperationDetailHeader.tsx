@@ -30,8 +30,6 @@ type OperationDetailHeaderProps = {
   onSave: () => void;
 };
 
-// Identity + save on the first line, the read-only facts as one quiet line under it — a single
-// compact block instead of separate bands.
 export function OperationDetailHeader({
   operation,
   isSaving,
@@ -39,8 +37,6 @@ export function OperationDetailHeader({
 }: OperationDetailHeaderProps) {
   const isActive = operation.status === OperationStatus.ACTIVE;
 
-  // Reads the unpaginated id list, so the count is the true total, not one page. A failed read (no
-  // operations:read) just shows a dash instead of a number.
   const { data: assignmentIds } = useQuery(
     operationAssignmentIdsQueryOptions(operation.id),
   );

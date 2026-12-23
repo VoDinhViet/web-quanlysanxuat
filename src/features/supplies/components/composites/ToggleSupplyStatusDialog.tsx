@@ -25,9 +25,6 @@ type ToggleSupplyStatusDialogProps = {
   trigger: ReactElement;
 };
 
-// One dialog for both directions of the ACTIVE/INACTIVE toggle — the two
-// confirmations only differ in copy, not behavior, so a status-derived branch
-// here beats near-duplicate "deactivate"/"activate" dialog components.
 function getStatusConfig(supply: Supply) {
   if (supply.status === ItemStatus.ACTIVE) {
     return {
@@ -76,7 +73,6 @@ export function ToggleSupplyStatusDialog({
       open={open}
       onOpenChange={(next) => {
         setOpen(next);
-        // A previous failure shouldn't greet the user on reopen.
         if (next) mutation.reset();
       }}
     >

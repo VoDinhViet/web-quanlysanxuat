@@ -18,7 +18,6 @@ const purchaseLedgerColumnHelper = createColumnHelper<
   PurchaseLedgerRow
 >();
 
-// Shared by the 3 quantity columns — same idiom as OrdersTableColumns' moneyColumnMeta.
 const quantityColumnMeta = {
   headerClassName: 'min-w-28 text-right',
   cellClassName: 'text-right',

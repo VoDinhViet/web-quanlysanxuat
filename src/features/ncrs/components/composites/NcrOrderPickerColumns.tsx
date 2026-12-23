@@ -13,7 +13,6 @@ const orderPickerColumnHelper = createColumnHelper<
   Order
 >();
 
-// Single-pick order table for the create-NCR page — scoped to the chosen product by the caller.
 export function buildNcrOrderPickerColumns() {
   return orderPickerColumnHelper.columns([
     orderPickerColumnHelper.display({

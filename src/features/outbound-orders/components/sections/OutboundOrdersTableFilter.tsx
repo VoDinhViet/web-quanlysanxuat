@@ -28,7 +28,6 @@ const fulfillmentTypeFilterOptions = buildOptionsFromLabels(
   fulfillmentTypeLabels,
 );
 
-// Giá trị các ô lọc trên form: ô chữ giữ chuỗi (rỗng = chưa nhập), ô chọn giữ `undefined` = "Tất cả".
 type OutboundOrdersFilters = {
   q: string;
   partnerId?: string;
@@ -59,7 +58,6 @@ const getFiltersFromSearch = (
 
 const emptyFilters = getFiltersFromSearch({});
 
-// Sửa các ô xong bấm "Tìm kiếm" (hoặc Enter) mới đẩy lên URL và tải lại danh sách.
 export function OutboundOrdersTableFilter() {
   const search = useSearch({ from: '/(authed)/manage_/outbound-orders/' });
   const navigate = useNavigate({ from: '/manage/outbound-orders/' });
@@ -69,8 +67,6 @@ export function OutboundOrdersTableFilter() {
   const patchFilters = (patch: Partial<OutboundOrdersFilters>) =>
     setFilters((prev) => ({ ...prev, ...patch }));
 
-  // Đi qua chính schema search của route: chuỗi rỗng/giá trị lạ tự thành `undefined` (`.catch`), nên
-  // không cần ép kiểu enum hay tự trim từng ô.
   const applyFilters = (values: OutboundOrdersFilters) => {
     const parsed = outboundOrdersSearchSchema.parse(values);
     void navigate({
@@ -79,8 +75,6 @@ export function OutboundOrdersTableFilter() {
         q: parsed.q,
         partnerId: parsed.partnerId,
         poNo: parsed.poNo,
-        // Chỉ DO đã giao mới có hóa đơn: chọn lọc hóa đơn mà bỏ trống trạng thái thì ngầm lọc "Đã giao",
-        // để danh sách khớp con số ở thẻ "DO chưa xuất hóa đơn".
         status:
           parsed.status ??
           (parsed.invoiceStatus ? OutboundOrderStatus.DELIVERED : undefined),

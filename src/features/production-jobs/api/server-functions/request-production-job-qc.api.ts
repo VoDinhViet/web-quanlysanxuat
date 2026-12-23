@@ -25,9 +25,6 @@ function resolveRequestProductionJobQcErrorMessage(error: unknown): string {
   }
 }
 
-// Yêu cầu OQC thành phẩm theo lô — server tự resolve công đoạn lắp ráp thành phẩm (xem production-job.type.ts).
-// `quantity` bỏ trống = toàn bộ SL đã hoàn thành chưa kiểm. Không có đường hoàn tác — SL vượt phần
-// chưa kiểm sẽ bị BE chặn (oqc_inspection.error.operation_completed_quantity_insufficient).
 export const requestProductionJobQc = createServerFn({ method: 'POST' })
   .validator(
     z.object({

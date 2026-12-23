@@ -7,13 +7,9 @@ import {
   purchaseRequestArchiveStateLabels,
 } from '@/lib/types/purchase-request.type';
 
-// Same line-tab look as ProductDetailTabs.tsx (see it for why each override repeats the
-// primitive's own variant chain).
 const triggerClassName =
   'h-12 flex-none gap-2 rounded-none px-5 text-sm font-medium text-foreground/60 transition-colors hover:bg-muted/60 hover:text-foreground data-selected:bg-card data-selected:font-semibold data-selected:text-primary group-data-[variant=line]/tabs-list:data-selected:bg-card data-selected:hover:bg-card after:bg-primary group-data-horizontal/tabs:after:-bottom-px group-data-horizontal/tabs:after:h-[3px] [&_svg:not([class*=size-])]:size-4';
 
-// Splits the list into the working list and the archive. "Đủ điều kiện lưu trữ" is a subset of
-// the working list, so it stays a filter inside the "Đang dùng" tab (see the filter bar).
 export function PurchaseRequestArchiveTabs() {
   const search = useSearch({ from: '/(authed)/manage_/purchase-requests/' });
   const navigate = useNavigate({ from: '/manage/purchase-requests/' });

@@ -23,8 +23,6 @@ function resolveUpdateProductionOrderErrorMessage(error: unknown): string {
   }
 }
 
-// Partial update — the backend only touches lines present in `items`, any line not sent keeps
-// its saved value. Only valid while the header is PENDING.
 export const updateProductionOrder = createServerFn({ method: 'POST' })
   .validator(updateProductionOrderSchema)
   .handler(async ({ data }): Promise<ProductionOrderDetail> => {

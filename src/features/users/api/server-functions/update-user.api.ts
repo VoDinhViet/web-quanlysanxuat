@@ -4,9 +4,6 @@ import { updateUserSchema } from '@/features/users/schemas/update-user.schema';
 import { resolveApiFileId } from '@/lib/file-field.schema';
 import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 
-// `avatar` carries a display URL the backend has no field for — only the file id
-// goes on the wire. PATCH treats a missing key as "no change", so an explicitly
-// cleared avatar is sent as null.
 const updateUserPayloadSchema = updateUserSchema.transform(
   ({ avatar, ...rest }) => ({
     ...rest,
@@ -47,7 +44,6 @@ function resolveUpdateUserErrorMessage(error: unknown): string {
   }
 }
 
-// BE trả 204 No Content.
 export const updateUser = createServerFn({ method: 'POST' })
   .validator(updateUserPayloadSchema)
   .handler(async ({ data }): Promise<void> => {

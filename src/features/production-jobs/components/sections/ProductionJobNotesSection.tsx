@@ -23,13 +23,6 @@ type ProductionJobNotesSectionProps = {
   productionJobId: string;
 };
 
-// Sub-section of "Thông tin chung" (ProductionJobInfoTab.tsx's InfoSection) — a free-form
-// conversation feed (GET/POST /production-jobs/:jobId/notes), sorted asc(createdAt) by the
-// backend. `page` is local component state rather than a route search param: `page`/`limit` on
-// this route already back the "supplies" tab's list (production-job-detail-search.schema.ts), and this
-// is a secondary section on a page with no pagination state of its own — same idiom as
-// productionOrderLogsQueryOptions/ProductionOrderLogsCard. Feed rendering lives in the sibling
-// ProductionJobNotes to keep this file focused on the mutation/form it owns.
 export function ProductionJobNotesSection({
   productionJobId,
 }: ProductionJobNotesSectionProps) {
@@ -46,8 +39,6 @@ export function ProductionJobNotesSection({
     mutationFn: (content: string) =>
       createProductionJobNoteFn({ data: { productionJobId, content } }),
     onSuccess: async () => {
-      // The feed reads oldest-first, so a new note lands on the last page — jump there so the
-      // poster actually sees it land.
       const totalRecords = (notesQuery.data?.pagination.totalRecords ?? 0) + 1;
       setPage(Math.ceil(totalRecords / productionJobNotesPageLimit));
       await queryClient.invalidateQueries({ queryKey: ['production-jobs'] });

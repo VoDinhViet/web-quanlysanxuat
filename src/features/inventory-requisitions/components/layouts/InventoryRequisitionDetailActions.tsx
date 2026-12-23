@@ -23,12 +23,6 @@ type InventoryRequisitionDetailActionsProps = {
   detail: InventoryRequisitionDetail;
 };
 
-// Thao tác chuẩn theo luồng phê duyệt:
-// - DRAFT: Xoá phiếu (xác nhận) / Gửi duyệt
-// - REJECTED: Gửi duyệt lại (gửi thẳng, không bắt sửa dòng trước); không xoá, không huỷ
-// - PENDING_APPROVAL: Từ chối / Duyệt (người duyệt)
-// - APPROVED: Xem phiếu xuất kho (nếu đã có PXK tự sinh)
-// - In phiếu
 export function InventoryRequisitionDetailActions({
   detail,
 }: InventoryRequisitionDetailActionsProps) {

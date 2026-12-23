@@ -23,12 +23,6 @@ function resolveGetPurchaseOrdersByQuotationErrorMessage(
   }
 }
 
-// Narrow read for the RFQ detail page's "Đơn đặt hàng NCC đã sinh" card — a quotation generates at most
-// a few POs (one per distinct winning supplier), so this drops `pagination` and just returns
-// `data`. Separate from this feature's own `purchaseOrdersQueryOptions` (page-search-driven) only
-// because this read has no pagination UI of its own, not because the underlying API differs —
-// both hit the same GET /purchase-orders, just with a different filter (`quotationId` vs the
-// list page's full search schema).
 export const getPurchaseOrdersByQuotation = createServerFn({ method: 'GET' })
   .validator(z.object({ quotationId: z.uuid() }))
   .handler(async ({ data }): Promise<PurchaseOrder[]> => {

@@ -17,7 +17,6 @@ function resolveGetProductionOrderLogsErrorMessage(error: unknown): string {
   }
 }
 
-// No filters beyond pagination — GetProductionOrderLogsReqDto is bare PageOptionsDto.
 export const getProductionOrderLogs = createServerFn({ method: 'GET' })
   .validator(
     z.object({

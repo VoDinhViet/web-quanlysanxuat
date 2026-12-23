@@ -6,15 +6,12 @@ import type {
 } from '@/lib/types/payment-request.type';
 import { roundDecimal } from '@/lib/utils';
 
-// Ticked receipt lines with the quantity to bill now; an unticked line has no key.
 export type BilledQuantityByReceiptItemId = Partial<Record<string, number>>;
 
-// A negative line is a supplier return credit: the backend always puts it into the request.
 export function isCreditLine(line: BillableLine) {
   return line.unbilledQuantity < 0;
 }
 
-// Lines may shrink or vanish after a refetch: keep only what can still be billed.
 export function limitToUnbilled(
   lines: BillableLine[],
   chosenQuantities: BilledQuantityByReceiptItemId,
@@ -31,7 +28,6 @@ export function limitToUnbilled(
   return limited;
 }
 
-// Tax included; the last portion of a line takes the rounding remainder, as the backend does.
 export function previewLineAmount(line: BillableLine, quantity: number) {
   if (quantity === line.unbilledQuantity) return line.amount;
 
@@ -41,7 +37,6 @@ export function previewLineAmount(line: BillableLine, quantity: number) {
   return roundDecimal(subtotal + vatAmount, decimals);
 }
 
-// Mirrors how the backend totals a new request; the saved figures remain the source of truth.
 export function previewPaymentRequest(
   billableItems: BillableItems,
   quantityByReceiptItemId: BilledQuantityByReceiptItemId,

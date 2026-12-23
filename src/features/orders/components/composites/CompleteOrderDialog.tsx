@@ -24,8 +24,6 @@ type CompleteOrderDialogProps = {
   trigger: ReactElement;
 };
 
-// IN_PROGRESS → COMPLETED by hand, reason required (orders:update). A Dialog (not AlertDialog)
-// because it needs the reason field, same split as RejectOrderDialog.tsx.
 export function CompleteOrderDialog({
   order,
   trigger,

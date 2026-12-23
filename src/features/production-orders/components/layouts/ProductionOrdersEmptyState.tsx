@@ -23,8 +23,6 @@ const emptyStateCopy: Record<
   },
 };
 
-// No filter selected ("Tất cả") gets its own generic copy rather than indexing
-// emptyStateCopy, since there's no single status to describe.
 const allEmptyStateCopy = {
   title: 'Chưa có lệnh sản xuất nào',
   description: 'Lệnh sản xuất được tạo tự động khi Giám đốc duyệt đơn hàng.',

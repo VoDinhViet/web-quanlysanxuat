@@ -9,8 +9,6 @@ import { buildOptionsFromLabels } from '@/lib/utils';
 const statusOptions = buildOptionsFromLabels(operationStatusLabels);
 const typeOptions = buildOptionsFromLabels(operationTypeLabels);
 
-// The form instance is owned by OperationDetailPage, because the header's "Lưu" button sits
-// outside this panel and submits the same form.
 export const OperationInfoSection = withForm({
   defaultValues: updateOperationFormDefaultValues,
   props: {

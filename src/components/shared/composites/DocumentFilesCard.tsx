@@ -11,23 +11,17 @@ import type { FileResource, UploadType } from '@/lib/types/file.type';
 import type { PermissionCode } from '@/lib/types/permission.type';
 import { cn } from '@/lib/utils';
 
-// Same cap as the backend's UpdateDocumentFilesReqDto.
 const MAX_DOCUMENT_FILES = 20;
 
 type DocumentFilesCardProps = {
   files: FileResource[];
-  // Must map to FileKind.EVIDENCE on the backend (images + documents).
   uploadType: UploadType;
   permission: PermissionCode;
-  // A locked document (cancelled, closed) stays readable but no longer changes.
   isLocked: boolean;
-  // Sends the whole list; resolves once the detail query has been refetched.
   onSave: (fileIds: string[]) => Promise<void>;
   className?: string;
 };
 
-// Attachments of a document, saved as soon as a file is uploaded or removed. Removing only unlinks
-// the file from the document, the stored file stays.
 export function DocumentFilesCard({
   files,
   uploadType,
@@ -42,13 +36,10 @@ export function DocumentFilesCard({
 
   const mutation = useMutation({
     mutationFn: onSave,
-    // One save at a time, in order: each one sends the whole list.
     scope: { id: useId() },
     onError: (error) => toast.error(error.message),
   });
 
-  // The list as last sent. Retried uploads settle one by one, each possibly before the
-  // previous save is refetched, so appending to `files` would drop the earlier one.
   const sentFilesRef = useRef<FileFieldValue[]>(files);
   useEffect(() => {
     if (!mutation.isPending) sentFilesRef.current = files;
@@ -91,7 +82,6 @@ export function DocumentFilesCard({
             value={files}
             onChange={handleChange}
             uploadType={uploadType}
-            // Blocks a removal mid-upload: the upload's save would bring the removed file back.
             disabled={isUploading || mutation.isPending}
             onUploadingChange={setIsUploading}
           />

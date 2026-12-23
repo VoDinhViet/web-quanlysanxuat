@@ -1,8 +1,5 @@
 import { z } from 'zod';
 
-// Wire contract for POST /api/item-categories — also the client-side onSubmit validator for
-// CreateItemCategoryForm. Deliberately shares no field definitions with
-// update-item-category.schema.ts: the two flows evolve independently.
 export const createItemCategorySchema = z.object({
   code: z
     .string()

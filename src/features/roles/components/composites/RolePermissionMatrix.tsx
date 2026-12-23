@@ -27,15 +27,9 @@ type RolePermissionMatrixProps = {
   value: PermissionCode[];
   onChange: (value: PermissionCode[]) => void;
   disabled?: boolean;
-  /** When set, the whole matrix renders locked with this reason shown as a banner — for a
-   *  role the backend always rejects updates to (e.g. a system role). */
   readOnlyReason?: string;
 };
 
-/** The role editor's permission matrix: one row per phân hệ (feature), grouped into sticky
- *  business-block sections, with 5 CRUD columns plus inline chips for anything else. Owns the
- *  catalogue fetch, the search filter, and the bulk-grant handlers; the table/toolbar
- *  underneath are presentational. */
 export function RolePermissionMatrix({
   value,
   onChange,

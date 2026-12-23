@@ -23,15 +23,9 @@ import type { Oqc } from '@/lib/types/oqc.type';
 type DeleteOqcDialogProps = {
   oqc: Pick<Oqc, 'id' | 'code'>;
   trigger: ReactElement;
-  // Detail page navigates back to the list after deleting its own record; the list row (already
-  // on the list) has nothing extra to do beyond invalidating + closing.
   onDeleted?: () => void;
 };
 
-// Dùng chung ở cả OqcTableCells.tsx (nút Xoá trên danh sách) và OqcDetailActions.tsx (nút "Xoá
-// phiếu" trên trang chi tiết) — mirror DeleteBusinessPartnerDialog.tsx (AlertDialog, không phải Dialog
-// trần). Chỉ nên render khi `oqc.status === DRAFT` — caller tự kiểm điều kiện đó trước khi render
-// trigger (BE cũng chặn lại bằng E178 nếu không).
 export function DeleteOqcDialog({
   oqc,
   trigger,

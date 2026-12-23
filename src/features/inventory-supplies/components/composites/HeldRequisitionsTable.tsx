@@ -26,8 +26,6 @@ type HeldRequisitionsTableProps = {
   onPageChange: (page: number) => void;
 };
 
-// Bảng "Chi tiết số lượng đã giữ". Dòng TỔNG CỘNG lấy `totalQuantity` của backend (toàn bộ kết
-// quả lọc, mọi trang), không cộng các dòng đang hiển thị.
 export function HeldRequisitionsTable({
   heldRequisitions,
   unit,

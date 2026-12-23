@@ -4,7 +4,6 @@ import { productionJobStatsSearchSchema } from '@/features/production-jobs/schem
 import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import type { ProductionJobStats } from '@/lib/types/production-job.type';
 
-// Same rename as getProductionJobs: GetProductionJobStatsReqDto takes `startDate`/`endDate`.
 const getProductionJobStatsParamsSchema =
   productionJobStatsSearchSchema.transform(
     ({ dueDateFrom, dueDateTo, ...rest }) => ({

@@ -23,8 +23,6 @@ type IqcTableProps = {
   isPending: boolean;
 };
 
-// Bảng danh sách IQC — tự dựng useReactTable/flexRender thay vì qua một khung DataTable dùng
-// chung, để mỗi trang danh sách tự do tiến hoá riêng.
 export function IqcTable({ rows, pagination, isPending }: IqcTableProps) {
   const table = useTable({
     data: rows,

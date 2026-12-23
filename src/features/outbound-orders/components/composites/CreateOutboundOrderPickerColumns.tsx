@@ -23,13 +23,6 @@ type BuildCreateOutboundOrderPickerColumnsArgs = {
   onToggleAll: (checked: boolean) => void;
 };
 
-// Own useReactTable columns cho bước ① — cùng idiom
-// CreateOutsourcingReceiptPickerColumns.tsx (bảng checkbox nhiều dòng, một phiếu DO ở màn hình
-// này có thể gộp nhiều dòng PO khác nhau, miễn cùng khách hàng). Khách hàng không chọn tay trước —
-// `lockedPartnerId` là khách hàng của dòng đầu tiên đã chọn (undefined nếu chưa chọn dòng nào);
-// dòng khác khách hàng bị khoá không cho tích, tránh vi phạm ràng buộc BE (E192). Bộ lọc nằm ở
-// CreateOutboundOrderPickerFilter.tsx. Cột PO là số PO của khách (`order.buyerPoNo`), không phải
-// mã SO.
 export function buildCreateOutboundOrderPickerColumns({
   pickedIds,
   disabled,

@@ -5,12 +5,10 @@ import { standaloneOutsourcingOrderFormDefaultValues } from '@/features/outsourc
 import { useGetSupplierOptions } from '@/features/suppliers/api';
 import { withForm } from '@/hooks/use-app-form';
 
-// Thông tin phiếu thủ công: NCC, công đoạn gia công (áp cho cả phiếu), ngày gửi/nhận và ghi chú.
 export const StandaloneOutsourcingOrderInfoSection = withForm({
   defaultValues: standaloneOutsourcingOrderFormDefaultValues,
   props: {
     disabled: false,
-    // Nhà cung cấp đã chọn khi sửa phiếu — để ô hiện tên trước khi danh sách NCC tải xong.
     initialSupplierOption: undefined as ComboboxOption | undefined,
     initialOperationOption: undefined as ComboboxOption | undefined,
   },
@@ -21,7 +19,6 @@ export const StandaloneOutsourcingOrderInfoSection = withForm({
     initialOperationOption,
   }) {
     const supplierPicker = useGetSupplierOptions();
-    // Phiếu thủ công không gắn Job nên chọn được mọi công đoạn đang hoạt động.
     const operationPicker = useGetOperationOptions();
 
     return (

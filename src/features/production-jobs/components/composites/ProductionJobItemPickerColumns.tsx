@@ -6,7 +6,6 @@ import type { appTableFeatures } from '@/lib/table-features';
 import type { FileResource } from '@/lib/types/file.type';
 import type { UnitRef } from '@/lib/types/unit.type';
 
-// Shape a SUPPLY `Supply` row satisfies — the picker for items added to a Job.
 export type ProductionJobItemPickerRow = {
   id: string;
   code: string;
@@ -29,8 +28,6 @@ type BuildProductionJobItemPickerColumnsArgs = {
   onToggleAll: (checked: boolean) => void;
 };
 
-// Step 1 (pick items): checkbox + item info only; the quantity is entered in step 2
-// (CreateProductionJobIssuesDetailsTable.tsx).
 export function buildProductionJobItemPickerColumns({
   pickedIds,
   disabled,
@@ -93,7 +90,6 @@ type ItemCellProps = {
   item: ProductionJobItemPickerRow;
 };
 
-// Thumbnail + code/name, shared by both steps' tables.
 export function ItemCell({ item }: ItemCellProps) {
   return (
     <div className="flex items-center gap-2">

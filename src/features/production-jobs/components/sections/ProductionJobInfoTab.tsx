@@ -13,10 +13,6 @@ type ProductionJobInfoTabProps = {
   productionJob: ProductionJobDetail;
 };
 
-// "Thông tin chung" tab — main column of flat sections split by rules (no card-in-card: the page
-// already sits in one `Surface`, see ProductionJobDetailPage.tsx), notes aside on the right.
-// Header (ProductionJobDetailHeader.tsx) already shows the product, partner, quantity, dates and
-// source documents, so this tab only adds what it doesn't: order notes, contact, change history.
 export function ProductionJobInfoTab({
   productionJob,
 }: ProductionJobInfoTabProps) {

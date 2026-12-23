@@ -2,8 +2,6 @@ import { z } from 'zod';
 
 import { NcrStatus, NcrType } from '@/lib/types/ncr.type';
 
-// Mirrors the backend's GetNcrsReqDto (GET /api/ncrs); every optional field carries
-// `.catch(undefined)` so a hand-mangled URL degrades gracefully. `q` searches the NCR code.
 export const ncrsSearchSchema = z.object({
   page: z.number().int().min(1).catch(1),
   limit: z.union([z.literal(10), z.literal(20), z.literal(50)]).catch(10),

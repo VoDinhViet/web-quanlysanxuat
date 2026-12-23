@@ -19,8 +19,6 @@ function resolveCancelOutsourcingOrderErrorMessage(error: unknown): string {
   }
 }
 
-// DRAFT|POSTED → CANCELLED — đảo bút toán nếu đã POSTED, chặn nếu còn OS-IN chưa hủy. Xem
-// OutsourcingOrderDetailActions.tsx.
 export const cancelOutsourcingOrder = createServerFn({ method: 'POST' })
   .validator(z.object({ outsourcingOrderId: z.uuid() }))
   .handler(async ({ data }): Promise<void> => {

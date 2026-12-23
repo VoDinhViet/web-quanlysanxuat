@@ -39,10 +39,6 @@ function PreviewField({ label, value, className }: PreviewFieldProps) {
   );
 }
 
-// Bước ③ — xem lại toàn bộ phiếu trước khi tạo, cùng aesthetic "phiếu kho" của
-// CreateOutsourcingReceiptConfirmSection.tsx. Khách hàng tra qua `lookupUnfulfilledOrderItem` từ
-// dòng đầu tiên đã chọn (item value chỉ giữ 5 field gửi BE, không có partnerName) — mọi dòng luôn
-// cùng 1 khách hàng vì đã chọn cố định từ đầu bước ① (BE chặn khác khách hàng — E192).
 export const CreateOutboundOrderConfirmSection = withForm({
   defaultValues: createOutboundOrderFormDefaultValues,
   props: {},

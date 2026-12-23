@@ -47,12 +47,6 @@ type OutboundOrderAddItemsDialogProps = {
   onAdd: (row: UnfulfilledOrderItem) => void;
 };
 
-// Popup "Thêm từ PO/Job" (BUG-090) — mở lại từ trang Sửa, khác bước ① wizard Tạo
-// (CreateOutboundOrderPickerSection.tsx) ở 2 điểm: đã biết sẵn `partnerId` (lọc thẳng ở BE, không
-// khoá partner theo dòng đầu tiên chọn) và truyền `excludeOutboundOrderId` để "Đã giữ"/"Có thể
-// giao" không tự trừ chính phiếu đang sửa (BE đã làm ở outbound-orders.query.ts). Click một dòng
-// là thêm ngay (không cần chọn nhiều rồi bấm xác nhận) — dòng đã có trong phiếu disable lại, popup
-// không tự đóng để thêm liên tiếp nhiều dòng.
 export function OutboundOrderAddItemsDialog({
   partnerId,
   outboundOrderId,

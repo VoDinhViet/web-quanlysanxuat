@@ -17,9 +17,6 @@ type PurchaseRequestDetailActionsProps = {
   noteDraft: UsePurchaseRequestNoteResult;
 };
 
-// Gửi duyệt/Duyệt/Từ chối are real now — PurchaseRequestApprovalActions switches on
-// purchaseRequest.status + permission. Lưu nháp/Sửa were dropped (backend has no header PATCH to power
-// either — no draft-save route, no edit screen).
 export function PurchaseRequestDetailActions({
   purchaseRequest,
   noteDraft,

@@ -13,9 +13,6 @@ type CreateInventoryRequisitionStepItem =
     icon: ComponentType<LucideProps>;
   };
 
-// 3 bước cố định cho cả 2 nguồn lãnh (LSX/thủ công) — nguồn chọn bằng radio ngay trong bước ①
-// (CreateInventoryRequisitionSourceSection.tsx), không còn tách route/số bước theo luồng. Export
-// để CreateInventoryRequisitionForm.tsx's handleStepChange tra cứu lại giá trị step từ Radix.
 export const createInventoryRequisitionStepItems: CreateInventoryRequisitionStepItem[] =
   [
     {
@@ -44,8 +41,6 @@ type CreateInventoryRequisitionStepsTabsProps = {
   canGoToInfo: boolean;
 };
 
-// Chỉ vẽ dải trigger — Tabs root (value/onValueChange) + TabsContent panel sống ở
-// CreateInventoryRequisitionForm.tsx, cùng cách PurchaseRequestCreateStepsTabs.tsx tách.
 export function CreateInventoryRequisitionStepsTabs({
   canGoToItems,
   canGoToInfo,

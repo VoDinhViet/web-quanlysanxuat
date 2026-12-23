@@ -8,8 +8,6 @@ type PaymentRequestInfoCardProps = {
   paymentRequest: PaymentRequestDetail;
 };
 
-// Sidebar card — "Thông tin chứng từ".
-// Same section/border idiom as PurchaseOrderSummaryCard.tsx.
 export function PaymentRequestInfoCard({
   paymentRequest,
 }: PaymentRequestInfoCardProps) {

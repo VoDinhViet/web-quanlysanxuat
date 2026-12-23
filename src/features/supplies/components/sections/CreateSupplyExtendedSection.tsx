@@ -9,7 +9,6 @@ export const CreateSupplyExtendedSection = withForm({
     disabled: false,
   },
   render: function Render({ form, disabled }) {
-    // The route loader already prefetches this — resolves synchronously off cache.
     const { data: supplierSelectOptions } = useSuspenseQuery({
       ...supplierOptionsQueryOptions(),
       select: (supplierOptions) =>

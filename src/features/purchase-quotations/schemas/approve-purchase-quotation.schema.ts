@@ -1,8 +1,5 @@
 import { z } from 'zod';
 
-// Wire contract for POST /api/purchase-quotations/:quotationId/approve — one selected NCC per
-// item, all items required in a single request (the backend rejects a partial selection with
-// purchase_quotation.error.supplier_not_selected).
 export const approvePurchaseQuotationSchema = z.object({
   purchaseQuotationId: z.uuid(),
   selectedSuppliers: z

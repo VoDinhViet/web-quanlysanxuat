@@ -22,8 +22,6 @@ type ReopenJobOperationDialogProps = {
   trigger: ReactElement;
 };
 
-// Needs production-execution:close. The backend refuses when a later operation has reported since
-// the close, and the error shows as a toast from the hook.
 export function ReopenJobOperationDialog({
   operation,
   trigger,

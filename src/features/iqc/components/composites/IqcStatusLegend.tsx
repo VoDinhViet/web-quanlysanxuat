@@ -18,10 +18,6 @@ type IqcStatusLegendProps = {
   supplierReturn: IqcDetail['supplierReturn'];
 };
 
-// Modeled on PurchaseOrderStatusLegend.tsx — lists all 4 IqcStatus values, highlighting the row
-// matching this record's own status. PENDING now has a real inline action (IqcDispositionCard on
-// this same page), so no hint needed there anymore. The row links to the real auto-generated
-// phiếu trả NCC once one exists.
 export function IqcStatusLegend({
   current,
   supplierReturn,

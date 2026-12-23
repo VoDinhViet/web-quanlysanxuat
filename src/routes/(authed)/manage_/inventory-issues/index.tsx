@@ -8,9 +8,6 @@ import { InventoryIssueType } from '@/lib/types/inventory-issue.type';
 
 export const Route = createFileRoute('/(authed)/manage_/inventory-issues/')({
   validateSearch: inventoryIssuesSearchSchema,
-  // No loaderDeps: a filter/pagination navigation must not create a new route match
-  // (that would re-trigger this loader and blank the outlet). The list itself is read
-  // client-side in InventoryIssuesPage via useQuery instead.
   loader: ({ context, location }) =>
     context.queryClient.query({
       ...inventoryIssuesQueryOptions({
@@ -20,9 +17,5 @@ export const Route = createFileRoute('/(authed)/manage_/inventory-issues/')({
       staleTime: 'static',
     }),
   component: InventoryIssuesPage,
-  // The parent route.tsx already renders the real PageTitleBar and never
-  // pends, so this only needs to blank the content area — not
-  // LayoutPagePending's full-page header placeholder, which would stack
-  // under the real one.
   pendingComponent: PagePending,
 });

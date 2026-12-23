@@ -16,7 +16,6 @@ type PurchaseOrderItemVatPercentCellProps = {
   editable: boolean;
 };
 
-// Saves on blur; a cleared input means 0%.
 export function PurchaseOrderItemVatPercentCell({
   purchaseOrderItemId,
   itemName,

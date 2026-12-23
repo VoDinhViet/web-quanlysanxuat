@@ -25,9 +25,6 @@ type RejectPurchaseRequestDialogProps = {
   trigger: ReactElement;
 };
 
-// PENDING_APPROVAL → REJECTED, reason required — director-level (purchase-requests:approve). A
-// Dialog (not AlertDialog) because it needs an input field, not just a confirm/cancel choice —
-// same split as RejectOrderDialog.tsx.
 export function RejectPurchaseRequestDialog({
   purchaseRequest,
   trigger,
@@ -38,8 +35,6 @@ export function RejectPurchaseRequestDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-md">
-        {/* The dialog unmounts content while closed, so the form (and its mutation state)
-            re-mounts fresh each time the dialog opens. */}
         <RejectPurchaseRequestForm
           purchaseRequest={purchaseRequest}
           onClose={() => setOpen(false)}

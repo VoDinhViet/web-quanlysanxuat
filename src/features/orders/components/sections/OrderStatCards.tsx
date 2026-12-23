@@ -13,14 +13,9 @@ const trendToneClassName: Record<OrderStatTrendTone, string> = {
   neutral: 'text-muted-foreground',
 };
 
-// Six across only from 2xl up — a 200px card cannot hold a value like
-// "125.000.000.000 VND".
 const gridClassName =
   'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6';
 
-// Route loader only prefetches this (see manage_/orders.tsx) — it doesn't
-// block the route, so this component reads it itself via a plain useQuery
-// instead of useSuspenseQuery.
 export function OrderStatCards() {
   const statsQuery = useQuery(orderStatsQueryOptions());
 
@@ -44,8 +39,6 @@ export function OrderStatCards() {
     );
   }
 
-  // Stats are a secondary block on this page — a failed fetch hides the row
-  // rather than replacing the whole page with an error screen.
   if (statsQuery.isError) {
     return null;
   }
@@ -86,8 +79,6 @@ export function OrderStatCards() {
               </span>
             </p>
 
-            {/* No fallback text: a missing comparison renders nothing rather
-                than an em-dash pretending to be data. */}
             {tile.trend ? (
               <p
                 className={cn(

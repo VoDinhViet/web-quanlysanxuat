@@ -22,12 +22,9 @@ const assignmentColumnHelper = createColumnHelper<
 
 type AssignmentColumnsOptions = {
   operationId: string;
-  // Rows already paged past, so the "#" column keeps counting across pages.
   offset: number;
 };
 
-// A factory, not a module constant: the "#" column and the remove action depend on the page and
-// on which operation this table belongs to. The caller memoizes the result.
 export const buildOperationAssignmentColumns = ({
   operationId,
   offset,

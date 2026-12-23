@@ -5,7 +5,6 @@ import { resolveStandaloneOutsourcingOrderErrorMessage } from '@/features/outsou
 import { standaloneOutsourcingOrderPayloadSchema } from '@/features/outsourcing-orders/schemas/standalone-outsourcing-order.schema';
 import { http, logHttpError } from '@/lib/http';
 
-// DRAFT|REJECTED only — thay toàn bộ header và dòng của phiếu thủ công.
 export const updateStandaloneOutsourcingOrder = createServerFn({
   method: 'POST',
 })

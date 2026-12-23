@@ -6,8 +6,6 @@ type PurchaseOrderCancellationNoticeProps = {
   purchaseOrder: PurchaseOrderDetail;
 };
 
-// Mirrors PurchaseQuotationRejectionNotice.tsx. CANCELLED is terminal here too — no route
-// accepts it back — so this only ever needs to gate on `status === CANCELLED`.
 export function PurchaseOrderCancellationNotice({
   purchaseOrder,
 }: PurchaseOrderCancellationNoticeProps) {

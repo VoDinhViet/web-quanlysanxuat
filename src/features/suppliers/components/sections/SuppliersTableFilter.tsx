@@ -30,7 +30,6 @@ export function SuppliersTableFilter() {
   const search = useSearch({ from: '/(authed)/manage_/suppliers/' });
   const navigate = useNavigate({ from: '/manage/suppliers/' });
 
-  // The route loader already prefetches this — resolves synchronously off cache.
   const { data: supplierGroupOptions } = useSuspenseQuery(
     supplierGroupOptionsQueryOptions(),
   );
@@ -39,9 +38,6 @@ export function SuppliersTableFilter() {
   );
   const [q, setQ] = useState(search.q ?? '');
 
-  // Filters as the user types, 300ms after the last keystroke — the same delay the
-  // combobox option hooks use. An empty term becomes `undefined` so the search
-  // schema's `.optional()` drops `q` from the URL entirely.
   const handleSearch = useDebounceCallback((term: string) => {
     const trimmed = term.trim();
     void navigate({
@@ -92,8 +88,6 @@ export function SuppliersTableFilter() {
   };
 
   const resetFilters = () => {
-    // Cancel first: a debounced call still in flight would re-apply the term the
-    // user just cleared, ~300ms after the box goes blank.
     handleSearch.cancel();
     setQ('');
     void navigate({

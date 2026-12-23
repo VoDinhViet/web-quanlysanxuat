@@ -25,8 +25,6 @@ type RejectOutsourcingOrderDialogProps = {
   trigger: ReactElement;
 };
 
-// PENDING_APPROVAL → REJECTED, reason required — người lập sửa rồi gửi duyệt lại, khác Hủy (kết thúc
-// hẳn). A Dialog (not AlertDialog) because it needs a text field.
 export function RejectOutsourcingOrderDialog({
   order,
   trigger,
@@ -37,8 +35,6 @@ export function RejectOutsourcingOrderDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-md">
-        {/* The dialog unmounts content while closed, so the form (and its mutation state)
-            re-mounts fresh each time the dialog opens. */}
         <RejectOutsourcingOrderForm
           order={order}
           onClose={() => setOpen(false)}
@@ -72,8 +68,6 @@ function RejectOutsourcingOrderForm({
         queryClient.invalidateQueries({ queryKey: ['reports'] }),
       ]);
     },
-    // A conflicting transition (someone else already approved / rejected it) leaves the page on a
-    // stale status — refetch so the buttons match the real one while the error stays visible.
     onError: () =>
       queryClient.invalidateQueries({ queryKey: ['outsourcing-orders'] }),
   });

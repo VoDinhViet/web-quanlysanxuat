@@ -38,32 +38,16 @@ function PreviewField({ label, value, className }: PreviewFieldProps) {
   );
 }
 
-// Bước ③ — xem lại toàn bộ phiếu trước khi tạo, trình bày như một chứng từ hoàn chỉnh (header
-// phiếu → lưới thông tin → dải số liệu → bảng chi tiết có dòng tổng), khớp aesthetic "phiếu kho"
-// của các trang confirm khác (CreateInventoryReceiptPurchaseConfirmSection.tsx). `sendDate`/
-// `expectedReturnDate` là chuỗi yyyy-MM-dd từ date picker, parse và hiển thị theo giờ VN. Không dùng
-// `OutsourcingOrderStatusBadge` cho badge "Nháp": enum FE (`OutsourcingOrderStatus`) suy từ mock
-// của trang list, chưa có state DRAFT — badge tĩnh ở đây tránh phải sửa enum đó ngoài phạm vi.
-// Bảng chi tiết dùng column defs riêng (CreateOutsourcingOrderConfirmColumns.tsx), tự dựng bằng
-// useReactTable như mọi bảng khác trong repo (không có khung bảng dùng chung) — và cần
-// `<TableFooter>` cho dòng "Tổng", nên không thể tái dùng nguyên si component table của bước khác.
 export const CreateOutsourcingOrderConfirmSection = withForm({
   defaultValues: createOutsourcingOrderFormDefaultValues,
   props: {},
   render: function Render({ form }) {
     const supplier = useGetSupplierOptions();
 
-    // Cả 5 field chỉ dùng để hiển thị lại trên lưới thông tin phiếu bên dưới — gộp 1 lệnh
-    // `useSelector` thay vì 5 lần `useField` riêng, cùng khuyến nghị "several field values at
-    // once" ở forms-and-ui.md. Selector để thẳng inline — `useSelector` không tự suy được kiểu
-    // `state` từ `form.store` (TSource resolve thất bại qua generic), nên vẫn cần khai tay
-    // `typeof form.state` ngay tại param thay vì để trống.
     const { supplierId, sendDate, expectedReturnDate, note } = useSelector(
       form.store,
       (state) => state.values,
     );
-    // `items` tách riêng (useField), vì nó còn cấp data cho useReactTable ngay dưới đây — xem lý
-    // do ở CreateOutsourcingOrderPickerSection.tsx.
     const items = useField({ form, name: 'items' }).state.value;
 
     const selectedSupplier = supplier.suppliers.find(

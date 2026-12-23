@@ -14,10 +14,6 @@ type PurchaseOrderExpectedDateFieldProps = {
   editable: boolean;
 };
 
-// Only field editable on the PO header — mirror PurchaseRequestItemQuantityCell.tsx's shape
-// (own mutation, purchaseOrderId read via prop since the header already has it, no need for
-// useParams here). Commits onChange (a date picker has no per-keystroke focus-loss risk the way
-// a text/number input does, so there's no reason to wait for a blur).
 export function PurchaseOrderExpectedDateField({
   purchaseOrderId,
   expectedDate,

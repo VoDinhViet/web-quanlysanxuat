@@ -9,9 +9,6 @@ const getUserOptionsSchema = z.object({
   q: optional(z.string().trim()),
 });
 
-// Dedicated dropdown endpoint (đang làm việc only, capped at 100, search theo code/tên) — not
-// paginated. No `users:*` permission required, unlike GET /users. Mirror get-business-partner-options.api.ts:
-// a failed fetch degrades to an empty option list instead of taking down the whole page.
 export const getUserOptions = createServerFn({ method: 'GET' })
   .validator(getUserOptionsSchema)
   .handler(async ({ data }): Promise<UserRef[]> => {

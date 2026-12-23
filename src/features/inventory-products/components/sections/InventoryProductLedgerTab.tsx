@@ -10,9 +10,6 @@ type InventoryProductLedgerTabProps = {
   itemId: string;
 };
 
-// "Thẻ kho thành phẩm" — this item's own transaction history, client-driven (page/limit/date
-// range live in the route's own search params). The date filter itself renders in the page's
-// section header row, not here — see InventoryProductLedgerDateFilter.tsx.
 export function InventoryProductLedgerTab({
   itemId,
 }: InventoryProductLedgerTabProps) {

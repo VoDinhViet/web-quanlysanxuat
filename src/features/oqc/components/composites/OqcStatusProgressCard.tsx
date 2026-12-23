@@ -15,9 +15,6 @@ type OqcStatusProgressCardProps = {
   current: OqcStatus;
 };
 
-// TIẾN TRÌNH — liệt kê cả 4 OqcStatus, tô đậm dòng đang là trạng thái hiện tại. Mirror
-// IqcStatusLegend.tsx, bỏ nhánh supplierReturn (OQC không có tham chiếu trả NCC). Dùng lại
-// oqcStatusDescriptions — có sẵn trong oqc.type.ts nhưng trước giờ chưa nơi nào đọc tới.
 export function OqcStatusProgressCard({ current }: OqcStatusProgressCardProps) {
   return (
     <OqcDetailSectionCard

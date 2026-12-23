@@ -22,9 +22,6 @@ function resolveCreatePurchaseRequestErrorMessage(error: unknown): string {
   }
 }
 
-// Luôn tạo ở DRAFT. POST /api/purchase-requests trả 204 No Content (void) — không có {id} như
-// createOrder/createInventoryReceipt cũng trả void, nên PurchaseRequestCreateForm điều hướng về
-// danh sách sau khi tạo, không có id để vào thẳng trang chi tiết.
 export const createPurchaseRequest = createServerFn({ method: 'POST' })
   .validator(createPurchaseRequestSchema)
   .handler(async ({ data }): Promise<void> => {

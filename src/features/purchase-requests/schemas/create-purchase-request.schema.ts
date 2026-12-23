@@ -3,8 +3,6 @@ import { z } from 'zod';
 import { purchaseRequestItemFormSchema } from '@/features/purchase-requests/schemas/purchase-request-item-form.schema';
 import { toIsoDate } from '@/lib/zod-transforms';
 
-// Wire contract for POST /api/purchase-requests — also the client-side onSubmit validator
-// for PurchaseRequestCreateForm.
 export const createPurchaseRequestSchema = z.object({
   departmentId: z.string().trim().min(1, 'Vui lòng chọn phòng ban'),
   neededDate: z

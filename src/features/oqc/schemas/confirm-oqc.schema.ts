@@ -9,13 +9,9 @@ import { OqcDisposition, splitDispositions } from '@/lib/types/oqc.type';
 import { roundDecimal } from '@/lib/utils';
 import { emptyToUndefined, optionalEnum } from '@/lib/zod-transforms';
 
-// Wire contract for POST /api/oqc/:oqcId/confirm — the single "Lưu" button of the whole detail
-// page. `totalQuantity` is FE-only (seeded from the lot's `quantity`, dropped by
-// confirm-oqc.api.ts) — carried so the OK/NG split check below can compare against it.
 export const confirmOqcSchema = z
   .object({
     oqcId: z.uuid(),
-    // `<input type="datetime-local">` value — a Vietnam wall-clock time, sent as a UTC instant.
     inspectionDate: z
       .string()
       .trim()
@@ -79,7 +75,6 @@ export const confirmOqcSchema = z
       return;
     }
 
-    // okQty is derived (= totalQuantity − ngQty) by OqcDispositionCard on every NG change.
     if (
       value.okQty === undefined ||
       roundDecimal(value.okQty + value.ngQty) !==
@@ -93,13 +88,8 @@ export const confirmOqcSchema = z
     }
   });
 
-// The wire payload `confirmOqcSchema` accepts — what the mutation sends to `confirmOqc`.
 export type ConfirmOqcSchema = z.input<typeof confirmOqcSchema>;
 
-// The form's own value type, hand-written rather than derived via `z.input` — `result` and
-// `disposition` both start blank (no sensible default to preselect), which `z.enum(...)`'s input
-// type can't represent. `onDynamic` narrows the blank cases out before calling the mutation (see
-// OqcDetailForm.tsx's useOqcDetailForm).
 export type ConfirmOqcFormValue = {
   oqcId: string;
   inspectionDate: string;
@@ -114,9 +104,6 @@ export type ConfirmOqcFormValue = {
   totalQuantity: number;
 };
 
-// Blank shape for `withForm`'s templating only (OqcResultCard/OqcDispositionCard) — the real
-// values always come from `getOqcDefaultValues(oqc)` below, via `useAppForm` in
-// OqcDetailForm.tsx's useOqcDetailForm.
 export const confirmOqcFormDefaultValues: ConfirmOqcFormValue = {
   oqcId: '',
   inspectionDate: '',
@@ -129,9 +116,6 @@ export const confirmOqcFormDefaultValues: ConfirmOqcFormValue = {
   totalQuantity: 0,
 };
 
-// The page is now a form that's always editable, seeded from the saved record (not a blank
-// create form) — every field prefills from `oqc`, including a row still NOT_INSPECTED (all null
-// on the backend, so every field below falls back to its own blank default).
 export function getOqcDefaultValues(oqc: OqcDetail): ConfirmOqcFormValue {
   return {
     oqcId: oqc.id,

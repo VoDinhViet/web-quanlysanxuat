@@ -10,10 +10,6 @@ type SupplierRepresentativePayload = {
   isPrimary: boolean;
 };
 
-// The form only exposes one flat representative (name + phone) — mapped here to the backend's
-// `representatives[]` shape. An empty name means "no representative", mapped to `[]` rather than
-// omitted: the backend replaces the full representatives list, so an empty array is itself a
-// meaningful "no representatives" payload, not a no-op.
 function buildRepresentativesPayload(
   name?: string,
   phoneNumber?: string,
@@ -21,10 +17,6 @@ function buildRepresentativesPayload(
   return name ? [{ name, phoneNumber, isPrimary: true }] : [];
 }
 
-// `logo`/`files` carry display URLs the backend has no field for — only the file ids go
-// on the wire. `updateSupplierSchema` already leaves every other field wire-ready
-// (emptyToNull-transformed), so this only maps file ids and folds the flat representative
-// fields into `representatives[]`.
 const updateSupplierPayloadSchema = updateSupplierSchema.transform(
   ({ logo, files, representativeName, representativePhone, ...rest }) => ({
     ...rest,

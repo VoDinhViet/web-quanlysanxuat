@@ -1,8 +1,5 @@
 import { z } from 'zod';
 
-// Wire contract for POST /api/production-jobs/:jobId/notes — shared by ProductionJobNotesSection's
-// form and the server function's validator (the backend requires 1-1000 chars, see
-// CreateProductionJobNoteReqDto).
 export const createProductionJobNoteSchema = z.object({
   productionJobId: z.uuid(),
   content: z

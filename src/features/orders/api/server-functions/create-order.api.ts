@@ -5,12 +5,6 @@ import { resolveApiFileIds } from '@/lib/file-field.schema';
 import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import type { OrderDetail } from '@/lib/types/order.type';
 
-// Every field is already wire-ready by the time this runs — string->number
-// mapping happens field-by-field on createOrderSchema/orderItemFormFields, and
-// the two UI-only item fields are already dropped by orderItemFormSchema's own
-// transform (order-item-form.schema.ts). All that's left is collapsing files
-// into fileIds — kept here, not on the schema, matching every other
-// feature's file-field handling (see "Server functions" in architecture.md).
 const createOrderPayloadSchema = createOrderSchema.transform(
   ({ files, ...rest }) => ({
     ...rest,

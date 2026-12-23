@@ -13,9 +13,6 @@ type SupplierReturnDetailSectionCardProps = {
   children: ReactNode;
 };
 
-// Shared shell for every content card on this detail page — icon chip + title (+ optional
-// subtitle/action), same idiom as IqcDetailSectionCard.tsx, but feature-local (this feature's
-// own icons come from lucide-react, not @solar-icons/react).
 export function SupplierReturnDetailSectionCard({
   icon: Icon,
   title,

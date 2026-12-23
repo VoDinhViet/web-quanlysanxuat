@@ -22,7 +22,6 @@ function resolveClosePurchaseOrderErrorMessage(error: unknown): string {
   }
 }
 
-// ORDERED (partially received) → closed early — see PurchaseOrderCloseDialog.tsx.
 export const closePurchaseOrder = createServerFn({ method: 'POST' })
   .validator(closePurchaseOrderSchema)
   .handler(async ({ data }): Promise<void> => {

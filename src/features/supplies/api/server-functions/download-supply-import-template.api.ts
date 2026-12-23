@@ -20,7 +20,6 @@ function resolveDownloadTemplateErrorMessage(error: unknown): string {
 
 export type SupplyImportTemplateResult = { base64: string; filename: string };
 
-// GET /api/items/import-template — file mẫu lưu sẵn ở backend; filename lấy từ `Content-Disposition`.
 export const downloadSupplyImportTemplate = createServerFn({
   method: 'GET',
 }).handler(async (): Promise<SupplyImportTemplateResult> => {

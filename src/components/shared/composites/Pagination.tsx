@@ -29,17 +29,11 @@ type PaginationProps = {
   pageSize: number;
   total: number;
   onPageChange: (page: number) => void;
-  // Omit entirely to render without a page-size selector (a fixed-page-size feed/dialog) —
-  // not a separate boolean flag.
   onPageSizeChange?: (pageSize: PageSize) => void;
   disabled?: boolean;
   className?: string;
 };
 
-// The one pagination control every table/list/feed in the app renders — page-number buttons +
-// prev/next, an optional page-size selector, route-agnostic (the caller supplies
-// onPageChange/onPageSizeChange, whether that means patching a route search param via
-// useRoutePagination or updating local state).
 export function Pagination({
   page,
   pageSize,

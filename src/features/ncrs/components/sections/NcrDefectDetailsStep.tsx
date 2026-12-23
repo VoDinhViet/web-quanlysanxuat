@@ -19,7 +19,6 @@ const defaultProps: NcrDefectDetailsStepProps = {
   unitName: undefined,
 };
 
-// Step 4: department, NG quantity and description. The department is required only for NCR-KH.
 export const NcrDefectDetailsStep = withForm({
   defaultValues: createNcrFormDefaultValues,
   props: defaultProps,

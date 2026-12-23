@@ -17,7 +17,6 @@ function resolveSendPaymentRequestErrorMessage(error: unknown): string {
   }
 }
 
-// DRAFT / REJECTED → PENDING — see SendPaymentRequestDialog.tsx.
 export const sendPaymentRequest = createServerFn({ method: 'POST' })
   .validator(z.object({ paymentRequestId: z.uuid() }))
   .handler(async ({ data }): Promise<void> => {

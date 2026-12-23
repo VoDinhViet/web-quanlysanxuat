@@ -1,7 +1,5 @@
 import { z } from 'zod';
 
-// Mirrors the backend's GetDepartmentsReqDto (page, limit, q inherited from PageOptionsDto;
-// isActive is department-specific).
 export const departmentsSearchSchema = z.object({
   page: z.number().int().min(1).catch(1),
   limit: z.union([z.literal(10), z.literal(20), z.literal(50)]).catch(10),

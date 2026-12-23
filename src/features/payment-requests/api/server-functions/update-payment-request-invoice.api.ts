@@ -25,7 +25,6 @@ function resolveUpdatePaymentRequestInvoiceErrorMessage(
   }
 }
 
-// Số hóa đơn NCC do người dùng tự nhập (PH-130); sửa được ở mọi trạng thái trừ đã huỷ.
 export const updatePaymentRequestInvoice = createServerFn({ method: 'POST' })
   .validator(
     z.object({

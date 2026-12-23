@@ -20,8 +20,6 @@ function resolveGetProductionExecutionJobErrorMessage(error: unknown): string {
   }
 }
 
-// Header của Job cho màn "Thực hiện sản xuất" — BE kiểm công đoạn `operationId` có nằm trong phạm
-// vi được phân công không (`GET /production-execution/jobs/:id`, cần `production-execution:read`).
 export const getProductionExecutionJob = createServerFn({ method: 'GET' })
   .validator(z.object({ productionJobId: z.uuid(), operationId: z.uuid() }))
   .handler(async ({ data }): Promise<ProductionExecutionJobDetail> => {

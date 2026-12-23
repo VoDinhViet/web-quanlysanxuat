@@ -29,12 +29,9 @@ type BomTreeTableProps = {
   product: Item;
   bomLines: BomLine[];
   productOperations: ProductOperation[];
-  // null when the viewer cannot manage the BOM. The step actions are added here.
   editing: Omit<BomTreeEditing, 'onMoveOperation' | 'onRemoveOperation'> | null;
 };
 
-/** The product's BOM tree: node 0 is the product, its steps branch below it and each step holds
- *  the products and supplies used there. */
 export function BomTreeTable({
   product,
   bomLines,
@@ -51,7 +48,6 @@ export function BomTreeTable({
     onRemoveOperation: remove,
   };
   const firstOperation = productOperations[0];
-  // An editor sees the add-step row instead, so the empty notice is for viewers only.
   const isEmpty =
     !editing && bomLines.length === 0 && productOperations.length === 0;
 
@@ -97,7 +93,6 @@ export function BomTreeTable({
                 : 'Chưa có công đoạn'}
             </TableCell>
             <TableCell className="text-right">
-              {/* Lines sit in a step, so a product with no step offers only "Thêm công đoạn". */}
               {editing && firstOperation ? (
                 <AddLineMenu
                   variant="default"

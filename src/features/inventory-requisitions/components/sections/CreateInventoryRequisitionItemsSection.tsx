@@ -20,9 +20,6 @@ import { withForm } from '@/hooks/use-app-form';
 import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 
-// Bảng nhập SL lãnh + ghi chú cho các dòng đã chọn ở bước ②, cùng khuôn
-// CreateInventoryReceiptPurchaseItemsSection.tsx. useField, không phải form.Field's render-prop —
-// useReactTable/useMemo bên dưới là hook thật.
 export const CreateInventoryRequisitionItemsSection = withForm({
   defaultValues: createInventoryRequisitionFormDefaultValues,
   props: { disabled: false },

@@ -10,9 +10,6 @@ import { PurchaseOrdersTable } from '@/features/purchase-orders/components/secti
 import { PurchaseOrdersTableFilter } from '@/features/purchase-orders/components/sections/PurchaseOrdersTableFilter';
 
 export function PurchaseOrdersPage() {
-  // useSearch keys off the file-based route id. The loader prefetched the list, which resolves
-  // via a plain useQuery so filter/pagination changes only update the table, not the whole route.
-  // The filter reads/writes this same route search itself.
   const search = useSearch({ from: '/(authed)/manage_/purchase-orders/' });
 
   const purchaseOrdersQuery = useQuery({

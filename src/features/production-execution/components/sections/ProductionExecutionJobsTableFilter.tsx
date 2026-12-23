@@ -27,8 +27,6 @@ const statusFilterOptions = [
   ...buildOptionsFromLabels(productionOperationProgressStatusLabels),
 ];
 
-// Cùng khuôn ProductionJobsTableFilter.tsx — reset chỉ xoá filter, giữ nguyên `operationId` (thẻ
-// công đoạn đang chọn ở OperationPicker không phải một filter tuỳ chọn, đổi nó là đổi màn).
 export function ProductionExecutionJobsTableFilter() {
   const search = useSearch({
     from: '/(authed)/manage_/production-execution/',
@@ -36,7 +34,6 @@ export function ProductionExecutionJobsTableFilter() {
   const navigate = useNavigate({ from: '/manage/production-execution/' });
   const [q, setQ] = useState(search.q ?? '');
 
-  // Cùng query key với thẻ công đoạn nên React Query dùng chung cache, không gọi API thêm.
   const { data: operations = [] } = useQuery(
     productionExecutionOperationsQueryOptions({
       q: search.q,

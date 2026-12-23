@@ -13,13 +13,9 @@ type SupplierReturnDetailHeaderProps = {
   supplierReturn: SupplierReturnDetail;
 };
 
-// Identity row + at-a-glance meta grid + header-level actions (SupplierReturnDetailActions) —
-// same shell as PurchaseOrderDetailHeader.tsx, which embeds PurchaseOrderDetailActions the same
-// way instead of a separate sticky footer.
 export function SupplierReturnDetailHeader({
   supplierReturn,
 }: SupplierReturnDetailHeaderProps) {
-  // `item` null khi trả node COMPONENT nhận về từ OS-IN (không có đvt) — bỏ hẳn hậu tố đơn vị.
   const unitSuffix = supplierReturn.item
     ? ` ${supplierReturn.item.unit.name}`
     : '';

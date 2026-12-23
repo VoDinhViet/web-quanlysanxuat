@@ -4,10 +4,6 @@ import { decimalFormatter } from '@/lib/currency';
 import type { SupplyInventoryItem } from '@/lib/types/inventory-supply.type';
 import { cn } from '@/lib/utils';
 
-// Local twin of inventory-products' ProductImageCell (features don't import each other's
-// components) — but with the real signed-URL path (`resolveFileUrl` + `@unpic/react`'s `Image`),
-// not that one's mock raw `<img>`. Standalone "Ảnh" column now — used to be fused into the "Vật
-// tư" cell alongside code/name.
 export function SupplyImageCell({ item }: { item: SupplyInventoryItem }) {
   return (
     <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/60 bg-muted/40">
@@ -22,9 +18,6 @@ export function SupplyImageCell({ item }: { item: SupplyInventoryItem }) {
 
 type SupplyQuantityCellVariant = 'blue' | 'orange' | 'green' | 'available';
 
-// Local twin of inventory-products' QuantityCell — same 4 variants (`available` turns rose/bold
-// when negative; the others are a flat color per column). Kept local rather than imported for the
-// same cross-feature-isolation reason as SupplyImageCell above.
 export function SupplyQuantityCell({
   value,
   variant,

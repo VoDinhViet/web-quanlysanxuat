@@ -12,8 +12,6 @@ type OutsourcingOrderActionsCellProps = {
   outsourcingOrder: OutsourcingOrder;
 };
 
-// "Xem chi tiết" dẫn tới trang chi tiết thật (post/cancel/xoá nằm ở đó, không phải hành động ở
-// dòng danh sách — cùng idiom OutsourcingReceiptActionsCell.tsx).
 export function OutsourcingOrderActionsCell({
   outsourcingOrder,
 }: OutsourcingOrderActionsCellProps) {

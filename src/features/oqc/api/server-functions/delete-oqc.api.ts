@@ -17,7 +17,6 @@ function resolveDeleteOqcErrorMessage(error: unknown): string {
   }
 }
 
-// Xoá cứng — chỉ khi còn NOT_INSPECTED. Xem OqcDetailActions.tsx.
 export const deleteOqc = createServerFn({ method: 'POST' })
   .validator(z.object({ oqcId: z.uuid() }))
   .handler(async ({ data }): Promise<void> => {

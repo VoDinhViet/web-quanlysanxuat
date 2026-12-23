@@ -52,7 +52,6 @@ export function CreateSupplyForm() {
     onSubmit: ({ value }) => create(value).catch(() => undefined),
   });
 
-  // Auto-restore a saved draft into the form once, after localStorage hydrates.
   useEffect(() => {
     if (!draftRestoredRef.current && draft) {
       draftRestoredRef.current = true;
@@ -117,7 +116,6 @@ export function CreateSupplyForm() {
               variant="outline"
               disabled={isPending}
               onClick={() => {
-                // A file still uploading would be missing from the draft.
                 if (hasPendingUploads()) return;
                 saveDraft(form.state.values);
                 toast.success('Đã lưu nháp');

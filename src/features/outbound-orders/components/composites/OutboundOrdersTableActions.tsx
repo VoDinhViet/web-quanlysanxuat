@@ -9,7 +9,6 @@ import type { OutboundOrdersSearchSchema } from '@/features/outbound-orders/sche
 import { downloadBase64File, XLSX_MIME_TYPE } from '@/lib/download-file';
 
 type OutboundOrdersTableActionsProps = {
-  // Bộ lọc đang áp dụng (từ URL) — Excel xuất đúng danh sách đang xem, không phải các ô vừa sửa mà chưa bấm Tìm kiếm.
   search: OutboundOrdersSearchSchema;
 };
 

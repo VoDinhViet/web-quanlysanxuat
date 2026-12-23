@@ -40,12 +40,6 @@ type QuotationAllocationsDialogProps = {
   onSave: (allocations: QuotationItemAllocationValue[]) => void;
 };
 
-// Replaces the old AdjustmentReasonDialog.tsx (one reason field at vật tư level) now that SL/lý
-// do điều chỉnh live per dòng ĐXMH (allocation), not per vật tư — a vật tư merging several dòng
-// ĐXMH needs one row per allocation here. Same "Dialog unmounts while closed" seed-fresh idiom as
-// that file. A plain <table>, not useReactTable: the row set is fixed for the dialog's lifetime
-// (no add/remove here — that only happens back in the picker), so column-def machinery buys
-// nothing over mapping directly.
 export function QuotationAllocationsDialog({
   itemName,
   allocations,
@@ -199,7 +193,6 @@ function QuotationAllocationsDialogForm({
                           isAllowed={(values) => {
                             const { floatValue } = values;
                             if (floatValue === undefined) return true;
-                            // Chỉ chặn nhập < 1 — không giới hạn trên so với SL đề xuất
                             return floatValue >= 1;
                           }}
                           placeholder="Nhập SL"

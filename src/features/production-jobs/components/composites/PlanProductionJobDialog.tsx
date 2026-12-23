@@ -47,7 +47,6 @@ export function PlanProductionJobDialog({
 }: PlanProductionJobDialogProps) {
   const [open, setOpen] = useState(false);
 
-  // Lấy danh sách nhóm công đoạn từ API (mỗi công đoạn trong Job hiển thị 1 lần)
   const planQuery = useQuery({
     ...productionJobPlanGroupOperationsQueryOptions(job.id),
     enabled: open,
@@ -56,7 +55,6 @@ export function PlanProductionJobDialog({
   const { mutate: savePlan, isPending: isSaving } =
     useUpdateProductionJobPlan();
 
-  // Ngày bắt đầu: ngày đặt hàng -> ngày bắt đầu job -> hôm nay (định dạng yyyy-MM-dd)
   const startDateStr = useMemo(() => {
     const raw = job.order.orderDate || job.startedAt;
     return raw
@@ -113,14 +111,12 @@ export function PlanProductionJobDialog({
         </DialogHeader>
 
         <div className="space-y-3.5">
-          {/* 4 Thẻ chỉ số tiến độ trực quan */}
           <PlanJobProgressHeader
             job={job}
             startDateStr={startDateStr}
             schedule={schedule}
           />
 
-          {/* Tiêu đề bảng công đoạn */}
           <div className="flex flex-col gap-1 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
             <span className="font-medium text-foreground">
               Tiến độ từng công đoạn ({schedule.length})
@@ -177,7 +173,6 @@ export function PlanProductionJobDialog({
   );
 }
 
-/** 4 Thẻ chỉ số tiến độ trực quan: Bắt đầu, Dự kiến xong, Hạn giao, Đánh giá */
 function PlanJobProgressHeader({
   job,
   startDateStr,
@@ -207,7 +202,6 @@ function PlanJobProgressHeader({
 
   return (
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
-      {/* 1. Bắt đầu SX */}
       <div className="flex flex-col justify-between rounded-lg border border-border/80 bg-card p-2.5 shadow-xs sm:p-3">
         <div className="flex items-center gap-1.5 text-xs font-medium tracking-wide text-muted-foreground uppercase sm:text-xs">
           <Calendar className="size-3.5 shrink-0 text-primary" />
@@ -223,7 +217,6 @@ function PlanJobProgressHeader({
         </div>
       </div>
 
-      {/* 2. Dự kiến hoàn thành */}
       <div className="flex flex-col justify-between rounded-lg border border-border/80 bg-card p-2.5 shadow-xs sm:p-3">
         <div className="flex items-center gap-1.5 text-xs font-medium tracking-wide text-muted-foreground uppercase sm:text-xs">
           <Clock className="size-3.5 shrink-0 text-primary" />
@@ -241,7 +234,6 @@ function PlanJobProgressHeader({
         </div>
       </div>
 
-      {/* 3. Hạn giao hàng */}
       <div className="flex flex-col justify-between rounded-lg border border-border/80 bg-card p-2.5 shadow-xs sm:p-3">
         <div className="flex items-center gap-1.5 text-xs font-medium tracking-wide text-muted-foreground uppercase sm:text-xs">
           <Truck className="size-3.5 shrink-0 text-primary" />
@@ -257,7 +249,6 @@ function PlanJobProgressHeader({
         </div>
       </div>
 
-      {/* 4. Đánh giá tiến độ */}
       <div
         className={cn(
           'flex flex-col justify-between rounded-lg border p-2.5 shadow-xs transition-colors sm:p-3',

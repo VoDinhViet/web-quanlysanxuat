@@ -18,7 +18,6 @@ import { buildOptionsFromLabels } from '@/lib/utils';
 
 const receiptTypeOptions = buildOptionsFromLabels(inventoryReceiptTypeLabels);
 
-// Không có `code` — bất biến sau khi tạo phiếu, hiển thị read-only qua prop thay vì field.
 export const UpdateInventoryReceiptHeaderSection = withForm({
   defaultValues: updateInventoryReceiptFormDefaultValues,
   props: {
@@ -41,7 +40,6 @@ export const UpdateInventoryReceiptHeaderSection = withForm({
     const { min, max } = getReceiptDateRange();
     const supplier = useGetSupplierOptions();
     const partner = useGetBusinessPartnerOptions();
-    // `null` — mọi trạng thái Job: sửa phiếu nháp cũ vẫn cần thấy Job dù đã COMPLETED.
     const productionJob = useGetProductionJobOptions(null);
     const receiptType = useField({ form, name: 'receiptType' }).state.value;
     const isOther = receiptType === InventoryReceiptType.OTHER;

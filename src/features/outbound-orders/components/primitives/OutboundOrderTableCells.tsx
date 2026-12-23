@@ -11,9 +11,6 @@ import { DeleteOutboundOrderDialog } from '@/features/outbound-orders/components
 import type { OutboundOrder } from '@/lib/types/outbound-order.type';
 import { OutboundOrderStatus } from '@/lib/types/outbound-order.type';
 
-// "Sửa"/"Xóa" chỉ hoạt động khi order.status === DRAFT (BE gate E259/E258, BUG-090) — không có
-// route /update riêng, "Sửa" là Link sang chính trang chi tiết với ?mode=edit (edit-inline). Dòng
-// khác DRAFT giữ DisabledAction.
 export function OutboundOrderActionsCell({ order }: { order: OutboundOrder }) {
   const isDraft = order.status === OutboundOrderStatus.DRAFT;
 

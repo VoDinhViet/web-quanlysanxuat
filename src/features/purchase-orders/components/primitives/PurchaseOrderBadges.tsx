@@ -12,11 +12,6 @@ type BadgeStyle = {
   dot: string;
 };
 
-// Raw wire status (3 values, from the real API) — used by the PO detail page. Distinct from
-// `purchaseOrderProgressStyles` below (5 values, synthetic, list page mock only): a PO can never
-// actually be RECEIVING/COMPLETED on the wire, so this map only ever needs DRAFT/ORDERED/
-// CANCELLED. Same DRAFT-dashed/ORDERED-blue tones as the progress map below, for visual
-// continuity within this feature; CANCELLED reuses the same destructive tone as everywhere else.
 export const purchaseOrderStatusStyles: Record<
   PurchaseOrderStatus,
   BadgeStyle
@@ -54,9 +49,6 @@ export function PurchaseOrderStatusBadge({
   );
 }
 
-// Same palette idiom as PurchaseLedgerBadges — 5 progress values need more distinct tones than
-// the 3 semantic ones (success/warning/destructive) can tell apart. PurchaseOrderLegend also
-// reads this map, to render the dot on its own without a badge.
 export const purchaseOrderProgressStyles: Record<
   PurchaseOrderProgress,
   BadgeStyle

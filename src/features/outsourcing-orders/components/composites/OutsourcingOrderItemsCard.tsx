@@ -21,10 +21,6 @@ type OutsourcingOrderItemsCardProps = {
   items: OutsourcingOrderItem[];
 };
 
-// Bảng chi tiết từng dòng — không có ở OutsourcingReceiptDetailPage.tsx (OS-IN chỉ 1 dòng vật tư
-// mỗi phiếu), cùng khuôn bảng bước ③ của wizard (CreateOutsourcingOrderConfirmSection.tsx). Nhận
-// `items` riêng (không phải cả `detail`) — GET /outsourcing-orders/:id/items là endpoint tách
-// biệt, xem outsourcing-order-items.options.ts.
 export function OutsourcingOrderItemsCard({
   items,
 }: OutsourcingOrderItemsCardProps) {
@@ -34,8 +30,6 @@ export function OutsourcingOrderItemsCard({
     features: appTableFeatures,
   });
 
-  // totalQuantity tự tính từ items (không lấy detail.totalQuantity — endpoint chi tiết hiện
-  // không trả field này) để tổng ở footer luôn khớp đúng các dòng đang hiển thị.
   const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0);
   const totalReceivedQuantity = items.reduce(
     (sum, item) => sum + item.receivedQuantity,

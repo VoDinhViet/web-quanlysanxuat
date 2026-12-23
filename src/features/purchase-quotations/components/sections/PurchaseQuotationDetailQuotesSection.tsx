@@ -94,7 +94,6 @@ export function PurchaseQuotationDetailQuotesSection({
             <TableBody>
               {table.getRowModel().rows.map((row) => (
                 <Fragment key={row.original.id}>
-                  {/* Dòng tóm tắt vật tư */}
                   <TableRow className="h-14 bg-card hover:bg-muted/25">
                     {row.getVisibleCells().map((cell) => (
                       <TableCell
@@ -109,7 +108,6 @@ export function PurchaseQuotationDetailQuotesSection({
                     ))}
                   </TableRow>
 
-                  {/* Dòng chi tiết: Nguồn ĐXMH ở trên, Báo giá NCC ở dưới (đúng vị trí cũ, phẳng và đồng bộ) */}
                   <TableRow
                     id={`${row.original.id}-detail`}
                     className="bg-card hover:bg-card"
@@ -118,13 +116,11 @@ export function PurchaseQuotationDetailQuotesSection({
                       colSpan={row.getVisibleCells().length}
                       className="space-y-2 p-0 pb-4 shadow-[inset_3px_0_0_0_var(--color-primary)]"
                     >
-                      {/* 1. Nguồn ĐXMH (vị trí cũ) */}
                       <p className="px-4 pt-3 text-xs font-medium tracking-wide text-muted-foreground uppercase">
                         Nguồn ĐXMH
                       </p>
                       <PurchaseQuotationAllocationsTable item={row.original} />
 
-                      {/* 2. Báo giá NCC (vị trí cũ, 5 cột 2 tầng thông tin không tràn ngang) */}
                       <p className="px-4 pt-3 text-xs font-medium tracking-wide text-muted-foreground uppercase">
                         Báo giá NCC
                       </p>

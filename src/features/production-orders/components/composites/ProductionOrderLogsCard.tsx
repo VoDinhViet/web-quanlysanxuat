@@ -25,13 +25,6 @@ type ProductionOrderLogsCardProps = {
   isFetching: boolean;
 };
 
-// Real audit log (`production_order_logs`, đọc qua `GET /production-orders/:id/logs`) — mỗi
-// hành động ghi (tạo LSX lúc duyệt PO, sửa số lượng sản xuất, duyệt LSX) tự ghi một dòng trong
-// cùng transaction với hành động đó. `content` đã là câu tiếng Việt sẵn sàng hiển thị do backend
-// dựng lúc ghi — không tự suy diễn/dựng câu ở đây. Phân trang cục bộ (state của trang, không phải
-// search param của route) vì đây là phần phụ trên trang chi tiết vốn không có state phân trang
-// riêng — không dùng chung route search param, `Pagination` chỉ nhận page/pageSize/total qua prop
-// thuần, không tự patch route.
 export function ProductionOrderLogsCard({
   logs,
   pagination,

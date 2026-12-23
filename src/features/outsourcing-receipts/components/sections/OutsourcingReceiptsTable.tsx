@@ -23,8 +23,6 @@ type OutsourcingReceiptsTableProps = {
   isPending: boolean;
 };
 
-// Bảng danh sách phiếu nhận gia công ngoài (OS-IN) — tự dựng useReactTable/flexRender thay vì qua
-// một khung DataTable dùng chung, để mỗi trang danh sách tự do tiến hoá riêng.
 export function OutsourcingReceiptsTable({
   rows,
   pagination,

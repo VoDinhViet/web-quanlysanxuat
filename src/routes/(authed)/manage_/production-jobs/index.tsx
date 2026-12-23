@@ -13,13 +13,8 @@ import { productionJobsSearchSchema } from '@/features/production-jobs/schemas/p
 
 export const Route = createFileRoute('/(authed)/manage_/production-jobs/')({
   validateSearch: productionJobsSearchSchema,
-  // No loaderDeps: see supplies.tsx for why — a filter/pagination navigation must
-  // not create a new route match, which would re-trigger this loader and blank
-  // the outlet. The list itself is read client-side in
-  // ProductionJobsPage via useQuery instead.
   loader: ({ context, location }) => {
     const search = productionJobsSearchSchema.parse(location.search);
-    // Not awaited: the stat tiles are secondary and render their own skeleton.
     void context.queryClient
       .query(
         productionJobStatsQueryOptions(
@@ -40,9 +35,5 @@ export const Route = createFileRoute('/(authed)/manage_/production-jobs/')({
     ]);
   },
   component: ProductionJobsPage,
-  // The parent route.tsx already renders the real PageTitleBar and never
-  // pends, so this only needs to blank the content area — not
-  // LayoutPagePending's full-page header placeholder, which would stack
-  // under the real one.
   pendingComponent: PagePending,
 });

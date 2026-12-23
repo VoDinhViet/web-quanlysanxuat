@@ -1,7 +1,5 @@
 import { z } from 'zod';
 
-// Wire contract for POST /api/orders/:orderId/reject — shared by RejectOrderDialog's form
-// and the server function's validator (the backend requires a non-empty reason).
 export const rejectOrderSchema = z.object({
   orderId: z.uuid(),
   reason: z

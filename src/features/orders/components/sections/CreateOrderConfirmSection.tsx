@@ -21,9 +21,6 @@ function RecapField({ label, value }: RecapFieldProps) {
   );
 }
 
-// Nửa sau bước ③ đã gộp (CreateOrderStepsTabs.tsx): nhắc lại vài mốc chính đã chọn ở ①/② (không
-// lặp lại toàn bộ form — người dùng chỉ 1 cú bấm tab để quay lại sửa), tài liệu đính kèm, rồi tới
-// phần chiết khấu/VAT/phí VC + tổng tiền (CreateOrderTotalsSummary.tsx).
 export const CreateOrderConfirmSection = withForm({
   defaultValues: createOrderFormDefaultValues,
   props: { disabled: false },

@@ -14,7 +14,6 @@ type PurchaseQuotationDetailHeaderProps = {
   purchaseQuotation: PurchaseQuotationDetail;
 };
 
-// Identity + info row, same single-block idiom as PurchaseRequestDetailHeader.tsx.
 export function PurchaseQuotationDetailHeader({
   purchaseQuotation,
 }: PurchaseQuotationDetailHeaderProps) {

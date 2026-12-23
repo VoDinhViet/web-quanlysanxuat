@@ -16,9 +16,6 @@ type UpdateOrderStepItem = WizardStepNavItem<UpdateOrderWizardStep> & {
   icon: ComponentType<LucideProps>;
 };
 
-// 4 bước cố định, cùng id/nhãn/icon với CreateOrderStepsTabs.tsx. Export để UpdateOrderForm.tsx's
-// handleStepChange tra cứu lại giá trị step từ RAC, và để stepFields (cùng file) tra field nào
-// thuộc bước nào khi validate/nhảy bước.
 export const updateOrderStepItems: UpdateOrderStepItem[] = [
   {
     value: 'info',
@@ -48,9 +45,6 @@ export const updateOrderStepItems: UpdateOrderStepItem[] = [
   },
 ];
 
-// Khác CreateOrderStepsTabs.tsx: không nhận prop `reachedStep` — đơn đang sửa đã tồn tại thật và
-// hợp lệ sẵn trên server (không như 1 form Tạo rỗng phải đi tuần tự), nên không có khái niệm
-// "bước chưa tới" để khoá. Mọi tab mở sẵn ngay từ khi mở trang.
 export function UpdateOrderStepsTabs() {
   return (
     <WizardStepsTabs

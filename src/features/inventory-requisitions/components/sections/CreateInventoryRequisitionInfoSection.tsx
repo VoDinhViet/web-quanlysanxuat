@@ -6,10 +6,6 @@ import { createInventoryRequisitionFormDefaultValues } from '@/features/inventor
 import { withForm } from '@/hooks/use-app-form';
 import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
 
-// Cụm field header của bước ③ — tách khỏi CreateInventoryRequisitionForm.tsx khi file đó vượt
-// ~150 dòng, cùng cách PurchaseRequestCreateHeaderSection.tsx tách khỏi
-// PurchaseRequestCreateForm.tsx. "Lý do" chỉ hiện khi type=OTHER (backend: reason chỉ dùng cho
-// luồng này).
 export const CreateInventoryRequisitionInfoSection = withForm({
   defaultValues: createInventoryRequisitionFormDefaultValues,
   props: { disabled: false },

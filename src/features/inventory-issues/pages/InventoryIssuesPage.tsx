@@ -11,7 +11,6 @@ import { InventoryIssuesTable } from '@/features/inventory-issues/components/sec
 import { InventoryIssuesTableFilter } from '@/features/inventory-issues/components/sections/InventoryIssuesTableFilter';
 import { InventoryIssueType } from '@/lib/types/inventory-issue.type';
 
-// Material issues only: SALES issues (delivery orders) live on the finished-goods issues page.
 export function InventoryIssuesPage() {
   const search = useSearch({ from: '/(authed)/manage_/inventory-issues/' });
   const navigate = useNavigate({ from: '/manage/inventory-issues/' });

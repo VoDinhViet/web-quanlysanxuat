@@ -16,17 +16,12 @@ type BomLineSummaryProps = {
   revision: string;
   name: string;
   image: FileResource | null;
-  // Kind badge ("Sản phẩm" / "Vật tư"); the root product has none.
   type?: BomLineType;
-  // A customer-supplied line shows "Khách cấp" in place of the kind badge.
   suppliedBy?: SuppliedByParty | null;
-  // Tree guides and the expand toggle sit ahead of the image.
   leading?: ReactNode;
-  // A sub-product's name links to its own BOM.
   productId?: string;
 };
 
-/** Image, code · revision, kind and name of a node in the BOM tree. */
 export function BomLineSummary({
   code,
   revision,
@@ -85,7 +80,6 @@ export function BomLineSummary({
 
 type ExpandToggleProps = {
   isExpanded: boolean;
-  // false keeps the slot so codes stay aligned with lines that do expand.
   canExpand: boolean;
   onToggle: () => void;
 };
@@ -117,7 +111,6 @@ export function ExpandToggle({
   );
 }
 
-// Level 0 is the product itself, 1 its own lines, 2+ lines of nested products.
 const levelTones = ['bg-success', 'bg-info', 'bg-warning'];
 
 export function BomLevelBadge({ level }: { level: number }) {

@@ -7,7 +7,6 @@ import type { appTableFeatures } from '@/lib/table-features';
 import type { FileResource } from '@/lib/types/file.type';
 import type { Supply } from '@/lib/types/supply.type';
 
-// Dòng của bảng chọn: vật tư (`Supply`) hoặc thành phẩm (`ProductInventoryItem`) đều đủ các field này.
 export type InventoryReceiptPickerItem = Pick<
   Supply,
   'id' | 'code' | 'name' | 'unit' | 'onHand'
@@ -27,9 +26,6 @@ export type BuildCreateInventoryReceiptReturnPickerColumnsArgs = {
   onToggleAll: (checked: boolean) => void;
 };
 
-// Own useReactTable columns, cùng khuôn PurchaseRequestCreateSupplyPickerColumns.tsx — không có
-// cột "Định mức tồn"/"Khách hàng" như bản đó vì bảng này đã lọc sẵn theo đúng 1 khách hàng
-// (partnerId chọn ở bước ①), lặp lại cột đó là thừa.
 export function buildCreateInventoryReceiptReturnPickerColumns({
   pickedIds,
   disabled,

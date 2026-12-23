@@ -20,7 +20,6 @@ function PreviewField({ label, value }: PreviewFieldProps) {
   );
 }
 
-// Phần dưới của bước ③ — xem lại thông tin phiếu sẽ tạo trước khi Lưu nháp/Xác nhận.
 export const CreateFinishedGoodsReceiptConfirmSection = withForm({
   defaultValues: createFinishedGoodsReceiptFormDefaultValues,
   props: { disabled: false },

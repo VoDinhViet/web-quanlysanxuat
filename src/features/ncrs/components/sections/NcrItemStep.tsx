@@ -42,8 +42,6 @@ const defaultProps: NcrItemStepProps = {
   onItemChange: () => undefined,
 };
 
-// Step 2: searchable single-pick table of active FG products. `onItemChange` hands the full
-// Item up so the order step, unit label and summary can read it.
 export const NcrItemStep = withForm({
   defaultValues: createNcrFormDefaultValues,
   props: defaultProps,
@@ -72,7 +70,6 @@ export const NcrItemStep = withForm({
     });
 
     function handleSelect(itemId: string) {
-      // Re-clicking the picked product must not reset the order chosen under it.
       if (disabled || itemId === selectedItem?.id) return;
       const item = items.find((candidate) => candidate.id === itemId);
       itemIdField.handleChange(itemId);
@@ -94,7 +91,6 @@ export const NcrItemStep = withForm({
               aria-label="Tìm sản phẩm"
               value={q}
               disabled={disabled}
-              // Enter would otherwise submit the whole create form.
               onKeyDown={(event) => {
                 if (event.key === 'Enter') event.preventDefault();
               }}

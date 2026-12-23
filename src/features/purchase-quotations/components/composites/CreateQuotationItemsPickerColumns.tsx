@@ -21,11 +21,6 @@ type BuildQuotationItemsPickerColumnsArgs = {
   onToggleRow: (row: PurchaseLedgerRow) => void;
 };
 
-// Own useReactTable columns, independent of the shared DataTable
-// (src/components/shared/DataTable.tsx) — DataTable has no notion of row selection, and every
-// column here needs to read/write the same `pickedIds`/`onToggleRow` closures the row-click
-// handler in CreateQuotationItemsPickerSection also uses, so it's built as its own factory
-// instead of trying to bolt selection state onto DataTable's generic column shape.
 export function buildQuotationItemsPickerColumns({
   pickedIds,
   disabled,

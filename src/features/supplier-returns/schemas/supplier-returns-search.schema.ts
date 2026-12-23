@@ -2,15 +2,6 @@ import { z } from 'zod';
 
 import { InventoryDocumentStatus } from '@/lib/types/supplier-return.type';
 
-// Mirrors the backend's GetSupplierReturnsReqDto (GET /api/supplier-returns). Every optional
-// field carries `.catch(undefined)` so a hand-mangled URL degrades gracefully instead of taking
-// the route down. Three DTO fields are deliberately not here:
-// - `q` — the service only runs it against `supplierReturns.code` (unaccentILike), and the
-//   mockup's "Tìm kiếm vật tư" box searches supply name/code instead, which is `supplyKeyword`.
-// - `order` — PageOptionsDto accepts it but the service hardcodes
-//   `orderBy: desc(supplierReturns.createdAt)`, same as inventory-supplies-search.schema.ts.
-// - `nkCode` — no "Mã NK" column exists on this list anymore (moved to the detail page, see
-//   SupplierReturnsTableColumns.tsx), so filtering by it would match rows with no visible reason.
 export const supplierReturnsSearchSchema = z.object({
   page: z.number().int().min(1).catch(1),
   limit: z.union([z.literal(10), z.literal(20), z.literal(50)]).catch(10),

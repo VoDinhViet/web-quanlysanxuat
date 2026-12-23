@@ -49,9 +49,6 @@ type UpdateInventoryReceiptFormProps = {
   inventoryReceipt: InventoryReceiptDetail;
 };
 
-// updateInventoryReceipt trả void — không có gì mới để hiển thị ngoài chính state đã sửa, nên
-// onSuccess ở lại trang này (invalidate + toast) thay vì điều hướng, cùng cách UpdateOrderForm.tsx
-// làm ("sửa phiếu thường qua nhiều lượt", nút "Quay lại" phía trên form mới là lối ra).
 export function UpdateInventoryReceiptForm({
   inventoryReceipt,
 }: UpdateInventoryReceiptFormProps) {

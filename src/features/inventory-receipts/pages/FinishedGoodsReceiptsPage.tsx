@@ -12,7 +12,6 @@ import { InventoryReceiptsTable } from '@/features/inventory-receipts/components
 import { InventoryReceiptsTableFilter } from '@/features/inventory-receipts/components/sections/InventoryReceiptsTableFilter';
 import { ReceiptStockKind } from '@/lib/types/inventory-receipt.type';
 
-// Same list as the receipts page, pinned to finished-goods receipts (from OQC or manual receipts).
 export function FinishedGoodsReceiptsPage() {
   const search = useSearch({
     from: '/(authed)/manage_/finished-goods-receipts/',

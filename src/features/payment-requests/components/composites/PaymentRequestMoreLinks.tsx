@@ -12,7 +12,6 @@ type PaymentRequestMoreLinksProps = {
   links: ReactNode[];
 };
 
-// The first links stay inline; the rest sit behind a "+N mã" popover.
 export function PaymentRequestMoreLinks({
   links,
 }: PaymentRequestMoreLinksProps) {

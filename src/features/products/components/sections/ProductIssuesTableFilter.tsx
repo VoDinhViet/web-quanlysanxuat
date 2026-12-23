@@ -18,8 +18,6 @@ export function ProductIssuesTableFilter({
 }: ProductIssuesTableFilterProps) {
   const [value, setValue] = useState(q ?? '');
 
-  // Filters as the user types, 300ms after the last keystroke — same delay as
-  // the other list filters in this app.
   const handleSearch = useDebounceCallback((term: string) => {
     const trimmed = term.trim();
     onSearchChange(trimmed.length > 0 ? trimmed : undefined);

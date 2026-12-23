@@ -50,10 +50,6 @@ type IqcResultCardProps = {
   disabled?: boolean;
 };
 
-// Radio cards viết riêng cho thẻ này (không qua RadioCardField dùng chung với
-// OqcResultCard/IqcDispositionCard/OqcDispositionCard) — cùng thị giác (icon chip + label +
-// description + badge check góc trên-phải, Base UI Radio.Root thô), nhưng độc lập để đổi sau
-// không ảnh hưởng 3 nơi còn lại.
 function IqcResultRadioCards({
   field,
   disabled,
@@ -117,10 +113,6 @@ function IqcResultRadioCards({
   );
 }
 
-// KẾT QUẢ KIỂM TRA — QC tự chọn PASS/FAIL hoàn toàn + ghi chú kết quả. Chọn PASS ở đây quyết định
-// luôn liệu QUYẾT ĐỊNH XỬ LÝ có hiện hay không (IqcDetailForm đọc `result` live để ẩn/hiện — xem
-// file đó). Đây là điểm quyết định chính của cả trang nên có băng xác nhận sống (live) ngay dưới
-// 2 thẻ, phản hồi ngay khi QC chọn.
 export function IqcResultCard({ form, disabled }: IqcResultCardProps) {
   return (
     <IqcDetailSectionCard

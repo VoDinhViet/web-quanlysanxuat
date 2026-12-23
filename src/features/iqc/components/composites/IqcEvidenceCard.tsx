@@ -21,9 +21,6 @@ import { cn } from '@/lib/utils';
 
 type IqcEvidenceCardProps = {
   form: IqcDetailFormApi;
-  // Cả 2 field bằng chứng IQC cùng shape FileFieldValue[], nên dùng chung 1 component tham số
-  // hoá theo name/title/description/icon/hint/uploadType — vẫn trong feature iqc, không phải
-  // chia sẻ chéo feature.
   name: 'qcEvidence' | 'dispositionEvidence';
   title: string;
   description: string;
@@ -33,9 +30,6 @@ type IqcEvidenceCardProps = {
   disabled?: boolean;
 };
 
-// Bằng chứng kiểm tra/quyết định xử lý IQC — component riêng của feature iqc, không dùng chung
-// với orders/suppliers/oqc (mỗi feature một cách upload/hiển thị riêng, tránh đụng logic nhau
-// khi một bên đổi).
 export function IqcEvidenceCard({
   form,
   name,

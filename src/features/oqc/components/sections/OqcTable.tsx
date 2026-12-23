@@ -23,8 +23,6 @@ type OqcTableProps = {
   isPending: boolean;
 };
 
-// Bảng danh sách OQC — tự dựng useReactTable/flexRender thay vì qua một khung DataTable dùng
-// chung, để mỗi trang danh sách tự do tiến hoá riêng.
 export function OqcTable({ rows, pagination, isPending }: OqcTableProps) {
   const table = useTable({
     data: rows,

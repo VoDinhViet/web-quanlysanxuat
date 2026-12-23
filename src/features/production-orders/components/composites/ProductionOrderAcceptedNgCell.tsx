@@ -30,7 +30,6 @@ export function ProductionOrderAcceptedNgText({
   );
 }
 
-// The quantity a percent stands for, so the user sees the concrete count next to the percent.
 function formatAcceptedNgQuantity(
   quantity: number,
   ngPercent: number,
@@ -39,8 +38,6 @@ function formatAcceptedNgQuantity(
   return `${decimalFormatter.format((quantity * ngPercent) / 100)} ${unitName}`;
 }
 
-// The accepted NG is entered as a percent or as a fixed quantity; the select switches the mode and
-// the form keeps only the active field set.
 export const ProductionOrderAcceptedNgCell = withForm({
   defaultValues: updateProductionOrderFormDefaultValues,
   props: {

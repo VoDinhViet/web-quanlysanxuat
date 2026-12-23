@@ -50,11 +50,6 @@ type OrderDetailSummaryCardProps = {
   items: OrderItem[];
 };
 
-// Identity + action buttons + a 2x3 meta grid beside the 4 stat tiles — the
-// block a reader scans first. A plain <section> (same shell as
-// ProductDetailPage's own top section) rather than the shadcn Card
-// component — its padding lives on this inner wrapper instead of Card's
-// own --card-spacing, same idiom as the old OrderDetailHeader.
 export function OrderDetailSummaryCard({
   order,
   items,

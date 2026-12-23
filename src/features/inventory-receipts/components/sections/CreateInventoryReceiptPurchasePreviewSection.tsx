@@ -14,8 +14,6 @@ import { decimalFormatter } from '@/lib/currency';
 import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 import { cn } from '@/lib/utils';
 
-// Bước ② — xem trước đọc-only các dòng của các PO đã chọn ở bước ① (việc seed `items` cho bước ③
-// được thực hiện ở cấp form cha trong CreateInventoryReceiptPurchaseForm.tsx, nơi cũng fetch các PO).
 export const CreateInventoryReceiptPurchasePreviewSection = withForm({
   defaultValues: createInventoryReceiptPurchaseFormDefaultValues,
   props: {

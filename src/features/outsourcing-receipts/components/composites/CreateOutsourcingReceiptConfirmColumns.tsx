@@ -11,8 +11,6 @@ const confirmColumnHelper = createColumnHelper<
   CreateOutsourcingReceiptItemValue
 >();
 
-// Bảng chi tiết chỉ đọc của bước ③ — không có tham số như 2 file *Columns.tsx còn lại trong wizard
-// (item/picker), nên là một hằng module scope, cùng idiom CreateOutsourcingOrderConfirmColumns.tsx.
 export const createOutsourcingReceiptConfirmColumns =
   confirmColumnHelper.columns([
     confirmColumnHelper.display({

@@ -15,8 +15,6 @@ type LaneItem = {
   icon: ComponentType<IconProps>;
 };
 
-// Tab labels are the backend's receipt-type names (`inventoryReceiptTypeLabels`), so a lane reads the
-// same here as on the receipt list/detail.
 const laneItems: LaneItem[] = [
   { value: 'po', receiptType: InventoryReceiptType.PURCHASE, icon: Box },
   {
@@ -27,8 +25,6 @@ const laneItems: LaneItem[] = [
   { value: 'other', receiptType: InventoryReceiptType.OTHER, icon: Inbox },
 ];
 
-// Only the lane switch; the Tabs root and the panels live in CreateInventoryReceiptPage.tsx. A
-// segmented control, not a line tab strip, so it does not read as a second row of wizard steps.
 export function CreateInventoryReceiptLaneTabs() {
   return (
     <div className="flex flex-wrap items-center gap-3 border-b border-border px-4 py-3 sm:px-5">

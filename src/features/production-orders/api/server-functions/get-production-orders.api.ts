@@ -5,9 +5,6 @@ import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import type { PaginatedResponse } from '@/lib/types/pagination.type';
 import type { ProductionOrder } from '@/lib/types/production-order.type';
 
-// `dueDateFrom`/`dueDateTo` rename to `startDate`/`endDate` here — GetProductionOrdersReqDto's
-// field names (the URL param names stay as-is so existing links keep working; only the wire
-// shape changes).
 const getProductionOrdersParamsSchema = productionOrdersSearchSchema.transform(
   ({ dueDateFrom, dueDateTo, ...rest }) => ({
     ...rest,

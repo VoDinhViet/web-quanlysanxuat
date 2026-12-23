@@ -31,10 +31,6 @@ function resolveUpdateOutboundOrderErrorMessage(error: unknown): string {
   }
 }
 
-// Ghép sang payload wire UpdateOutboundOrderReqDto — cùng cách createOutboundOrderPayloadSchema
-// làm (transform ngay ở tầng server function, không bake vào schema chung với client validator),
-// chỉ khác PATCH dùng emptyToNull thay emptyToUndefined (thiếu key = không đổi). outboundOrderId
-// giữ nguyên trong `rest` để build URL, không đi vào body.
 const updateOutboundOrderPayloadSchema = updateOutboundOrderSchema.transform(
   ({
     fulfillmentDate,
@@ -63,8 +59,6 @@ const updateOutboundOrderPayloadSchema = updateOutboundOrderSchema.transform(
   }),
 );
 
-// Chỉ hợp lệ khi phiếu còn DRAFT — xem UpdateOutboundOrderForm.tsx. Trả về void, nơi gọi tự
-// invalidate rồi đọc lại qua query cache (cùng khuôn updateInventoryReceipt).
 export const updateOutboundOrder = createServerFn({ method: 'POST' })
   .validator(updateOutboundOrderPayloadSchema)
   .handler(async ({ data }): Promise<void> => {

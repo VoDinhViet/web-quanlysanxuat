@@ -32,9 +32,6 @@ function resolvePostInventoryReceiptErrorMessage(error: unknown): string {
   }
 }
 
-// PENDING_RECEIPT/PENDING_IQC → POSTED — sinh bút toán + cập nhật tồn, sau đó phiếu bất biến.
-// PENDING_IQC chỉ post được khi mọi phiếu IQC đã COMPLETED (E153 nếu chưa). Xem
-// InventoryReceiptDetailActions.tsx.
 export const postInventoryReceipt = createServerFn({ method: 'POST' })
   .validator(
     z.object({

@@ -10,9 +10,6 @@ type ToneBadgeStyle = {
   dot: string;
 };
 
-// Single badge for `production_orders.status` — used both by the list queue (GET
-// /production-orders) and the detail screen (GET /production-orders/:productionOrderId), since
-// both read the same column.
 const toneStyles: Record<ProductionOrderStatus, ToneBadgeStyle> = {
   [ProductionOrderStatus.PENDING]: {
     badge: 'bg-warning-soft text-warning-ink',

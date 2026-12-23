@@ -25,9 +25,6 @@ type BuildCreateOutsourcingReceiptItemColumnsArgs = {
   disabled?: boolean;
 };
 
-// Own useReactTable columns cho bước ② — mỗi ô ghi trực tiếp vào `itemsField` qua row.index, cùng
-// idiom CreateOutsourcingOrderItemsColumns.tsx. SL nhận vượt "SL còn lại" vẫn gõ được (không khoá
-// phím) nhưng bị chặn ở submit qua schema's `.refine` — dòng cảnh báo dưới ô chỉ là gợi ý tức thời.
 export function buildCreateOutsourcingReceiptItemColumns({
   itemsField,
   disabled,

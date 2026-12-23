@@ -13,8 +13,6 @@ type InventoryIssueDetailInfoCardProps = {
   inventoryIssue: InventoryIssueDetail;
 };
 
-// Cùng khuôn InventoryReceiptDetailInfoCard/InventoryRequisitionInfoCard — gộp mốc thời gian thật
-// đang có (không dựng timeline giả nhiều bước), xem docs/domains/inventory.md.
 export function InventoryIssueDetailInfoCard({
   inventoryIssue,
 }: InventoryIssueDetailInfoCardProps) {
@@ -97,7 +95,6 @@ type EvidenceGalleryProps = {
   files: FileResource[];
 };
 
-// Images zoom in place (a phone photo is the usual proof); scanned slips open in a new tab.
 function EvidenceGallery({ files }: EvidenceGalleryProps) {
   return (
     <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">

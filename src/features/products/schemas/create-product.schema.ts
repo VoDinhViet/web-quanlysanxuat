@@ -4,13 +4,6 @@ import { fileFieldSchema, imageFieldSchema } from '@/lib/file-field.schema';
 import { ItemStatus } from '@/lib/types/item.type';
 import { emptyToUndefined } from '@/lib/zod-transforms';
 
-// Wire contract for POST /api/items — also the client-side onSubmit validator for
-// CreateProductForm. `code` is editable (backend allows it, re-checks uniqueness) — leave it
-// blank to let the backend generate SPxxxx. Every optional field transforms "" straight to
-// undefined here, so the parsed value is already wire-ready — no separate mapping step.
-// Deliberately shares no field definitions with update-product.schema.ts: the two flows evolve
-// independently. Không còn field `type` — trang này chỉ tạo FG, server-function
-// (create-item.api.ts) tự gửi cứng `type: "FG"`.
 export const createProductSchema = z.object({
   code: z
     .string()

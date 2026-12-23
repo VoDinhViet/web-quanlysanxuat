@@ -14,13 +14,6 @@ type IqcSupplyStripProps = {
   iqc: IqcDetail;
 };
 
-// Dải vật tư nổi bật ở đầu THÔNG TIN CHUNG — icon/ảnh + lưới nhãn/giá trị phẳng (không khung/nền
-// riêng), cùng khuôn "MetaField" đã dùng ở IqcDetailHeader.tsx/PurchaseOrderDetailHeader.tsx: mã
-// và số lượng tô `text-primary` (quy ước có sẵn của repo cho giá trị định danh, xem
-// PurchaseRequestCreateQuantityColumns.tsx), các field còn lại giữ tông trung tính. `iqc.item`
-// null khi lô kiểm là node COMPONENT nhận về từ OS-IN (không phải một item, docs/decisions/wip-removal.md)
-// — dispatch sang dải rút gọn chỉ đọc `itemCode`/`itemName` snapshot, không ảnh/ghi chú/link (không
-// có `items` row nào để fetch).
 export function IqcSupplyStrip({ iqc }: IqcSupplyStripProps) {
   return iqc.item ? (
     <IqcItemSupplyStrip iqc={iqc} itemRef={iqc.item} />
@@ -34,9 +27,6 @@ type IqcItemSupplyStripProps = {
   itemRef: NonNullable<IqcDetail['item']>;
 };
 
-// Tên/mã/đvt/SL đọc thẳng từ `iqc.item`/`iqc.quantity` (đã có sẵn trong response IQC); ảnh + ghi
-// chú vật tư cần `GET /api/items/:id` (itemQueryOptions, prefetch phụ thuộc ở route loader — xem
-// $iqcId.tsx).
 function IqcItemSupplyStrip({ iqc, itemRef }: IqcItemSupplyStripProps) {
   const { data: item } = useSuspenseQuery(itemQueryOptions(itemRef.id));
 

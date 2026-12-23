@@ -41,10 +41,6 @@ type BuildUpdateOrderQuantitiesColumnsArgs = {
   currency: Currency;
 };
 
-// Own useReactTable columns cho bước ③ (UpdateOrderQuantitiesStep.tsx) — cùng khuôn
-// CreateOrderQuantitiesColumns.tsx, CỘNG THÊM cột "Trạng thái" mà form Tạo không có (mọi dòng
-// Tạo luôn NORMAL; huỷ 1 dòng chỉ có ý nghĩa thật trên đơn đã tồn tại). Mỗi cell mutate
-// `itemsField` trực tiếp qua `row.index`.
 export function buildUpdateOrderQuantitiesColumns({
   itemsField,
   disabled,
@@ -165,9 +161,6 @@ export function buildUpdateOrderQuantitiesColumns({
       id: 'status',
       header: 'Trạng thái',
       meta: { headerClassName: 'w-36' },
-      // Commit bằng replaceValue(index, {...item, status}) — cùng lý do mọi cell khác của
-      // bảng này đều đi qua itemsField trực tiếp, không qua Controller/setValue riêng: giữ
-      // đúng 1 nguồn ghi cho `items`, tránh 1 lượt commit đè lên lượt vừa rồi từ ô lân cận.
       cell: ({ row }) => {
         const item = row.original;
         const isCancelled = item.status === OrderItemStatus.CANCELLED;

@@ -45,12 +45,10 @@ type CountedLine = {
   note: string;
 };
 
-// Dòng kho đã sửa: nhớ SL trên phiếu để chấm lỗi được cả khi dòng đang nằm ở trang khác.
 type EditedLine = CountedLine & { orderedQuantity: number };
 
 const LINES_PER_PAGE = 10;
 
-// Rounded to the quantity column's scale so the subtraction carries no float noise.
 function getShortageQuantity(
   orderedQuantity: number,
   actualQuantity: number | undefined,
@@ -60,7 +58,6 @@ function getShortageQuantity(
   return roundDecimal(orderedQuantity - actualQuantity);
 }
 
-// Dòng nào sai thì trả câu báo lỗi ngắn, dòng hợp lệ trả null.
 function resolveCountedLineError(
   orderedQuantity: number,
   countedLine: CountedLine,
@@ -87,7 +84,6 @@ type ReceivedQuantityRowProps = {
   onChange: (patch: Partial<CountedLine>) => void;
 };
 
-// Một dòng thành phẩm: SL trên phiếu cạnh ô thực đếm; ô lý do chỉ mở khi đếm thiếu.
 function ReceivedQuantityRow({
   receiptItem,
   countedLine,
@@ -177,9 +173,6 @@ function ReceivedQuantityRow({
   );
 }
 
-// Hộp thoại "Xác nhận nhập kho" của phiếu thành phẩm từ OQC: kho nhập SL thực đếm từng dòng (mặc
-// định bằng SL trên phiếu). Các dòng tải theo trang từ API; chỉ dòng kho sửa mới được gửi lên. Thiếu
-// thì bắt buộc ghi lý do và BE tự lập NCR cho phần thiếu.
 export function PostFinishedGoodsReceiptDialog({
   inventoryReceipt,
   onClose,

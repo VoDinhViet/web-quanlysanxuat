@@ -28,7 +28,6 @@ type OrderDetailActionsProps = {
 export function OrderDetailActions({ order }: OrderDetailActionsProps) {
   const navigate = useNavigate();
   const isEditable = canUpdateOrder(order.status);
-  // Same rule as the backend's ensureOrderDeletable: only orders never approved can be deleted.
   const canDelete =
     order.status === OrderStatus.DRAFT || order.status === OrderStatus.REJECTED;
 

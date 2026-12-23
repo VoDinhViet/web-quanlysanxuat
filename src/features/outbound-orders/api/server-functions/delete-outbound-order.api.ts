@@ -17,7 +17,6 @@ function resolveDeleteOutboundOrderErrorMessage(error: unknown): string {
   }
 }
 
-// Xóa hẳn — chỉ khi DRAFT (BUG-090). Dòng phiếu xóa theo qua cascade ở BE.
 export const deleteOutboundOrder = createServerFn({ method: 'POST' })
   .validator(z.object({ outboundOrderId: z.uuid() }))
   .handler(async ({ data }): Promise<void> => {

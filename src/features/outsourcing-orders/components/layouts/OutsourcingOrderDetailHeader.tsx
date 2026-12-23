@@ -12,9 +12,6 @@ type OutsourcingOrderDetailHeaderProps = {
   order: OutsourcingOrderDetail;
 };
 
-// Identity row + at-a-glance meta grid + header-level actions — same shell as
-// OutsourcingReceiptDetailHeader.tsx. Badge dùng `status` (đã gộp tiến độ nhận hàng), cùng badge
-// cột Trạng thái của bảng danh sách.
 export function OutsourcingOrderDetailHeader({
   order,
 }: OutsourcingOrderDetailHeaderProps) {

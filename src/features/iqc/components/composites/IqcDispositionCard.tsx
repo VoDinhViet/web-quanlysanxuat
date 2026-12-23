@@ -52,13 +52,6 @@ type IqcDispositionCardProps = {
   disabled?: boolean;
 };
 
-// QUYẾT ĐỊNH XỬ LÝ — chỉ được render khi `result` (live) = FAIL, IqcDetailForm quyết định việc
-// đó (1 useField duy nhất dùng chung với cả bằng chứng quyết định, tránh 2 subscription trùng
-// nhau). Không chọn phương án nào vẫn lưu được (→ Chờ xử lý) — SL OK/NG chỉ hiện khi SORT. Đây
-// là điểm quyết định thứ hai của trang (sau KẾT QUẢ) nên dùng cùng khuôn thẻ radio lớn.
-// Hàng sinh từ phiếu RETURN gắn khách hàng (không có `supplier`) không có phương án trả-lại-khách
-// — server chặn cứng (E254, `resolveConfirmIqcErrorMessage`), ẩn luôn SORT/RETURN khỏi UI thay vì
-// để chọn rồi báo lỗi sau khi lưu.
 export function IqcDispositionCard({
   form,
   iqc,

@@ -27,20 +27,12 @@ type Icon = ComponentType<IconProps>;
 type GridActionDef = {
   key: string;
   label: string;
-  // Icon + màu cùng tone với viền header — nhận diện cột bằng hình trước khi đọc chữ.
   icon: Icon;
   iconClassName: string;
-  // Dòng phụ dưới nhãn cột.
   hint: string;
-  // Viền dưới cùng tone — kẻ ranh giới cột ngay dưới header (Xem xanh dương thông tin, Tạo xanh
-  // lá tạo mới, Sửa hổ phách chỉnh sửa, Duyệt tím xét duyệt, Xoá đỏ cùng tone với nút xoá còn lại
-  // trong app), giúp quét nhanh theo cột dễ hơn.
   headerAccentClassName: string;
 };
 
-/** The 5 CRUD-shaped actions the matrix renders as columns. Any permission whose action
- *  isn't one of these (items:copy, items:bom-manage, …) becomes a chip on its feature row
- *  instead — see `PermissionFeature.extras`. */
 export const gridActions = [
   {
     key: 'read',
@@ -90,9 +82,6 @@ function isGridAction(action: string): action is GridAction {
   return gridActions.some((gridAction) => gridAction.key === action);
 }
 
-/** Icon per business block — presentation only; the block grouping itself (which feature
- *  belongs to which block, and in what order) comes from the backend catalogue's own
- *  `block`/`blockLabel` fields, not a parallel map kept here. */
 const blockIcons: Record<string, Icon> = {
   system: ShieldCheck,
   catalog: Box,
@@ -142,9 +131,6 @@ function buildPermissionFeature(
   };
 }
 
-/** Buckets the catalogue's flat, already block-ordered feature list into sticky sections —
- *  consecutive features sharing the same `block` become one `PermissionBlock`, in arrival
- *  order, so a new backend block needs no matching change here. */
 export function buildPermissionBlocks(
   catalogue: PermissionCatalogueResource[],
 ): PermissionBlock[] {
@@ -169,9 +155,6 @@ export function buildPermissionBlocks(
   return blocks;
 }
 
-/** Every permission of a feature — CRUD columns plus extras. `Object.values` on a
- *  `Partial<Record<...>>` types as fully-present (a stdlib quirk), so this indexes
- *  `byAction` via `gridActions` directly instead, which keeps the real `| undefined`. */
 function featurePermissions(
   feature: PermissionFeature,
 ): PermissionCatalogueAction[] {
@@ -196,9 +179,6 @@ function featureMatches(feature: PermissionFeature, query: string): boolean {
   ].some((text) => text.toLowerCase().includes(query));
 }
 
-/** Filters at feature granularity — a query matching one permission still shows its whole
- *  feature row (the row is the unit of action, not the individual cell), and drops any
- *  block left with no matching features. */
 export function filterPermissionBlocks(
   blocks: PermissionBlock[],
   query: string,
@@ -216,9 +196,6 @@ export function filterPermissionBlocks(
     .filter((block) => block.features.length > 0);
 }
 
-/** Every code across a list of feature rows — the whole set, or just one action's. Scoped to
- *  whatever `features` list is passed in (e.g. the currently visible/filtered set) — used
- *  for the block-level select-all, the per-feature count and the toolbar's bulk-grant presets. */
 export function permissionCodes(
   features: PermissionFeature[],
   action?: GridAction,

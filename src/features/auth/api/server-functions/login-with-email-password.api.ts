@@ -15,7 +15,6 @@ function resolveLoginErrorMessage(error: unknown): string {
     return GENERIC_ERROR_MESSAGE;
   }
 
-  // BE giới hạn số lần đăng nhập sai theo từng tài khoản (429, không có errorCode riêng).
   if (error.response?.status === 429) {
     return 'Đăng nhập sai quá nhiều lần. Vui lòng thử lại sau ít phút.';
   }
@@ -23,8 +22,6 @@ function resolveLoginErrorMessage(error: unknown): string {
   switch (error.response?.data.errorCode) {
     case 'credential.error.invalid_credentials':
       return 'Tài khoản hoặc mật khẩu không đúng.';
-    // BE dùng chung mã lỗi này cho tài khoản đã bị khóa (credentialEnabled=false)
-    // và nhân sự đã nghỉ việc — cả hai đều "không còn được phép đăng nhập".
     case 'user.error.resigned':
       return 'Tài khoản đã bị khóa hoặc ngừng hoạt động. Vui lòng liên hệ quản trị viên.';
     default:

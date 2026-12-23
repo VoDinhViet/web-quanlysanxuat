@@ -53,7 +53,6 @@ export function CreateBusinessPartnerForm() {
     onSubmit: ({ value }) => create(value).catch(() => undefined),
   });
 
-  // Auto-restore a saved draft into the form once, after localStorage hydrates.
   useEffect(() => {
     if (!draftRestoredRef.current && draft) {
       draftRestoredRef.current = true;

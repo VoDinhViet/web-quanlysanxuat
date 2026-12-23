@@ -23,9 +23,5 @@ export const Route = createFileRoute('/(authed)/manage_/supplies_/create/')({
       }),
     ]),
   component: CreateSupplyPage,
-  // The parent route.tsx already renders the real PageTitleBar and never
-  // pends, so this only needs to blank the content area — not
-  // LayoutPagePending's full-page header placeholder, which would stack
-  // under the real one.
   pendingComponent: PagePending,
 });

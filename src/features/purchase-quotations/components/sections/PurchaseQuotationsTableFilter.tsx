@@ -29,8 +29,6 @@ export function PurchaseQuotationsTableFilter() {
   const navigate = useNavigate({ from: '/manage/purchase-quotations/' });
   const [q, setQ] = useState(search.q ?? '');
 
-  // Filters as the user types, 300ms after the last keystroke — same idiom as
-  // PurchaseOrdersTableFilter.tsx.
   const handleSearch = useDebounceCallback((term: string) => {
     const trimmed = term.trim();
     void navigate({
@@ -64,8 +62,6 @@ export function PurchaseQuotationsTableFilter() {
   };
 
   const resetFilters = () => {
-    // Cancel first: a debounced call still in flight would re-apply the term the user just
-    // cleared, ~300ms after the box goes blank.
     handleSearch.cancel();
     setQ('');
     void navigate({

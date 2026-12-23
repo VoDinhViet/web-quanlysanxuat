@@ -9,7 +9,6 @@ export const heldRequisitionsQueryOptions = (
 ) =>
   queryOptions({
     queryKey: ['inventory-supplies', 'held-requisitions', itemId, search],
-    // Duyệt hoặc xuất kho một phiếu làm đổi danh sách giữ: luôn revalidate khi mở lại.
     staleTime: 0,
     queryFn: () => getHeldRequisitions({ data: { itemId, ...search } }),
   });

@@ -29,9 +29,6 @@ function resolveCreateOutsourcingReceiptErrorMessage(error: unknown): string {
   }
 }
 
-// Ghép sang payload wire CreateOutsourcingReceiptReqDto — items chỉ gửi 4 field BE cần
-// (outsourcingOrderItemId/quantity/weight?/area?/note?), bỏ mọi field UI-only (outsourcingOrderCode,
-// itemName...) khỏi payload.
 const createOutsourcingReceiptPayloadSchema =
   createOutsourcingReceiptSchema.transform(
     ({ items, receiptDate, ...rest }) => ({
@@ -47,8 +44,6 @@ const createOutsourcingReceiptPayloadSchema =
     }),
   );
 
-// POST /outsourcing-receipts — luôn tạo DRAFT, trả về void (không có code để hiện lại). Xem
-// CreateOutsourcingReceiptForm.tsx.
 export const createOutsourcingReceipt = createServerFn({ method: 'POST' })
   .validator(createOutsourcingReceiptPayloadSchema)
   .handler(async ({ data }): Promise<void> => {

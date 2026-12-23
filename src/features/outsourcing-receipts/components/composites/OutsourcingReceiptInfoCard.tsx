@@ -19,9 +19,6 @@ type OutsourcingReceiptInfoCardProps = {
   receipt: OutsourcingReceiptDetail;
 };
 
-// Gộp toàn bộ tham chiếu vào 1 card (khuôn InfoTile của IqcGeneralInfoCard.tsx). Không có tile
-// "Mã phiếu gửi (OS-OUT)" — mỗi dòng của phiếu giờ có thể trỏ tới một OS-OUT khác nhau (không còn
-// 1-1 ở cấp phiếu), xem OutsourcingReceiptItemsCard.tsx cho mã OS-OUT theo từng dòng.
 export function OutsourcingReceiptInfoCard({
   receipt,
 }: OutsourcingReceiptInfoCardProps) {

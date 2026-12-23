@@ -24,7 +24,6 @@ export function DepartmentDetailPage() {
   });
   const navigate = useNavigate({ from: '/manage/departments/$departmentId' });
 
-  // The route loader prefetches this with staleTime: "static", so it resolves synchronously.
   const { data: department } = useSuspenseQuery(
     departmentQueryOptions(departmentId),
   );

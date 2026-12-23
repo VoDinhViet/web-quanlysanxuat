@@ -8,9 +8,6 @@ type PaymentRequestStatusHistoryCardProps = {
   paymentRequest: PaymentRequestDetail;
 };
 
-// Vertical timeline sidebar card, driven by buildPaymentRequestTimeline(). Uses the "dot"
-// variant — smaller nodes, denser spacing, no note row — same idiom as the "circle" variant
-// used by PurchaseOrderDetailTimelineCard.tsx and friends.
 export function PaymentRequestStatusHistoryCard({
   paymentRequest,
 }: PaymentRequestStatusHistoryCardProps) {

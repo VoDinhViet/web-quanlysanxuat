@@ -2,8 +2,6 @@ import { getReceiptDateRange } from '@/features/inventory-receipts/constants/rec
 import { createFinishedGoodsReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema';
 import { withForm } from '@/hooks/use-app-form';
 
-// Phần ① của form nhập kho thành phẩm — phiếu không có PO/NCC/khách/Job và không qua IQC, nên chỉ
-// cần ngày nhập, lý do và ghi chú.
 export const CreateFinishedGoodsReceiptHeaderSection = withForm({
   defaultValues: createFinishedGoodsReceiptFormDefaultValues,
   props: { disabled: false },

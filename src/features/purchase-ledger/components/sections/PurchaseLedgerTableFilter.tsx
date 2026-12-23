@@ -55,8 +55,6 @@ export function PurchaseLedgerTableFilter() {
     );
   };
 
-  // Filters as the user types, 300ms after the last keystroke — same idiom as
-  // PurchaseRequestsTableFilter.tsx.
   const handleSearch = useDebounceCallback((term: string) => {
     const trimmed = term.trim();
     void navigate({
@@ -108,8 +106,6 @@ export function PurchaseLedgerTableFilter() {
   };
 
   const resetFilters = () => {
-    // Cancel first: a debounced call still in flight would re-apply the term the user just
-    // cleared, ~300ms after the box goes blank.
     handleSearch.cancel();
     setQ('');
     void navigate({

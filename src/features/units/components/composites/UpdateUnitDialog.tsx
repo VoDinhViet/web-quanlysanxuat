@@ -17,8 +17,6 @@ export function UpdateUnitDialog({ unit, trigger }: UpdateUnitDialogProps) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent className="sm:max-w-lg">
-        {/* The dialog unmounts content while closed, so the form re-mounts and re-seeds
-            from `unit` fresh on every open. */}
         <UpdateUnitForm
           unit={unit}
           onSuccess={() => setOpen(false)}

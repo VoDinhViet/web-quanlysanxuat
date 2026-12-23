@@ -1,9 +1,5 @@
 import { z } from 'zod';
 
-// Wire contract for PATCH /api/item-categories/:itemCategoryId — also the client-side onSubmit
-// validator for UpdateItemCategoryForm. `itemCategoryId` lives in the form's own state, so
-// mutationFn receives the form value as-is. Deliberately shares no field definitions with
-// create-item-category.schema.ts: the two flows evolve independently.
 export const updateItemCategorySchema = z.object({
   itemCategoryId: z.uuid(),
   code: z

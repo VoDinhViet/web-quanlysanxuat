@@ -10,9 +10,6 @@ type PermissionGrantCheckboxProps = {
   className?: string;
 };
 
-/** Tri-state checkbox used at every level a role's permissions are granted in bulk (one
- *  action column, a whole business block, one feature row), so the gesture is the same
- *  everywhere in the matrix. */
 export function PermissionGrantCheckbox({
   checked,
   indeterminate = false,

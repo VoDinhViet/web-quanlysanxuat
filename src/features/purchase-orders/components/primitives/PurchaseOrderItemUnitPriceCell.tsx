@@ -16,9 +16,6 @@ type PurchaseOrderItemUnitPriceCellProps = {
   editable: boolean;
 };
 
-// Mirror PurchaseOrderItemQuantityCell.tsx — same commit-on-blur real PATCH, `unitPrice` is
-// nullable on the wire (a line generated without a winning NCC price), so local state stays
-// `number | null` and an empty/blank input is a valid (if incomplete) rendering, not an error.
 export function PurchaseOrderItemUnitPriceCell({
   purchaseOrderItemId,
   itemName,

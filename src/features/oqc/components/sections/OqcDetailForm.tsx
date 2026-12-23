@@ -29,13 +29,6 @@ type OqcDetailFormProps = {
   oqc: OqcDetail;
 };
 
-// Owns the single form + mutation backing the whole detail page's one "Lưu" button — inlined
-// here (not a separate hooks/use-oqc-detail-form.ts) since OqcDetailForm is its only caller.
-// Still a real hook (calls useMutation/useAppForm) so it must run unconditionally like any other
-// hook — kept as its own function (not flattened into OqcDetailForm's body) so `OqcDetailFormApi`
-// below can stay `ReturnType<typeof useOqcDetailForm>["form"]` instead of hand-writing
-// useAppForm's generic params (see IqcDetailFormApi in use-iqc-detail-form.ts for the same
-// trick).
 function useOqcDetailForm(oqc: OqcDetail) {
   const queryClient = useQueryClient();
   const confirmOqcFn = useServerFn(confirmOqc);
@@ -67,9 +60,6 @@ function useOqcDetailForm(oqc: OqcDetail) {
       mutation
         .mutateAsync({
           ...value,
-          // `validators.onDynamic` (confirmOqcSchema) has already guaranteed a non-blank `result`
-          // by the time this runs — TS just can't narrow it from the form's own (deliberately
-          // looser, blank-until-picked) value type.
           result: value.result as IqcResult,
         })
         .catch(() => undefined),
@@ -78,16 +68,8 @@ function useOqcDetailForm(oqc: OqcDetail) {
   return { form, mutation };
 }
 
-// The concrete AppField-extended form type this file's one real useAppForm call produces —
-// every section-card component below imports this instead of accepting `form: AnyFormApi`.
 export type OqcDetailFormApi = ReturnType<typeof useOqcDetailForm>['form'];
 
-// One <form> for the whole detail page — "Lưu" (OqcDetailActions, inside OqcLotSummaryCard header) is a
-// plain `type="submit"` button. Locked (`isLocked`) once `status` reaches COMPLETED — mirrors
-// IqcDetailForm.tsx, but the lock here is permanent (no un-complete route on the backend, unlike
-// IQC's WAITING_RETURN → COMPLETED path). Body is a 2-column grid: left column is the QC input
-// flow (lô → kết quả → xử lý), right column is read-only context (tiến trình + nhật ký) —
-// same `xl:grid-cols-[minmax(0,1fr)_340px]` shell as IqcDetailForm.tsx.
 export function OqcDetailForm({ oqc }: OqcDetailFormProps) {
   const { form, mutation } = useOqcDetailForm(oqc);
   const isLocked = oqc.status === OqcStatus.COMPLETED;

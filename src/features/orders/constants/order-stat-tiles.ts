@@ -11,8 +11,6 @@ import type { ComponentType } from 'react';
 import { decimalFormatter } from '@/lib/currency';
 import type { OrderStats } from '@/lib/types/order.type';
 
-// Backend values are already ×100 (e.g. 36.5 means "36.5%") — plain number format + "%",
-// not Intl's `style: "percent"` (which expects a 0–1 fraction and would show 3650%).
 const percentFormatter = new Intl.NumberFormat('vi-VN', {
   maximumFractionDigits: 1,
 });
@@ -35,8 +33,6 @@ type TrendResult = {
   direction: OrderStatTrendDirection | null;
 };
 
-// diff = 0 → "Không đổi"; khác 0 → dấu (lên/xuống) + độ lớn đã format. `diff: null` (chỉ
-// xảy ra ở 2 field *TrendPercent — không có kỳ trước để so sánh) → ẩn hẳn dòng trend.
 function formatSignedTrend(
   diff: number | null,
   period: string,
@@ -56,7 +52,6 @@ function formatSignedTrend(
   };
 }
 
-// Plain share-of-total, pre-computed by the backend — no better/worse direction.
 function formatShareOfTotal(percent: number, suffix: string): TrendResult {
   return { text: `${formatPercentValue(percent)} ${suffix}`, direction: null };
 }
@@ -77,8 +72,6 @@ type OrderStatTileDef = {
   iconClassName: string;
   valueSizeClassName: string;
   unit: string;
-  // Which trend direction counts as good news for this tile — `null` when the
-  // trend is a plain share-of-total ratio with no "better" direction.
   positiveDirection: OrderStatTrendDirection | null;
   selectValue: (stats: OrderStats) => string;
   selectTrend: (stats: OrderStats) => TrendResult | null;
@@ -157,8 +150,6 @@ const orderStatTileDefs: OrderStatTileDef[] = [
     iconClassName: 'bg-destructive/15 text-destructive',
     valueSizeClassName: 'text-xl',
     unit: 'đơn',
-    // A drop in overdue orders is good news — tone follows meaning, not the
-    // raw arrow direction.
     positiveDirection: 'down',
     selectValue: (stats) => decimalFormatter.format(stats.expired),
     selectTrend: (stats) =>

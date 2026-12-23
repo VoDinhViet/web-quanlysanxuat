@@ -9,8 +9,6 @@ export function getFilenameFromContentDisposition(
   return /filename="?([^"]+)"?/.exec(disposition ?? '')?.[1] ?? fallback;
 }
 
-// An error response to a `responseType: "arraybuffer"` request is binary too, so its JSON body has
-// to be decoded before `errorCode` can be read.
 export function getErrorCodeFromArrayBuffer(
   error: AxiosError,
 ): string | undefined {

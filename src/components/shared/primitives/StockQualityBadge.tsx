@@ -14,7 +14,6 @@ const stockQualityBadgeVariants = {
   [StockQualityStatus.NG]: 'destructive',
 } as const;
 
-// Compartment of a finished-goods line or ledger entry: OK (green) or NG (red).
 export function StockQualityBadge({
   status,
   className,

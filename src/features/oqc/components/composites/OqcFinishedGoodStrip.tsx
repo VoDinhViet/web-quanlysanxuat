@@ -13,10 +13,6 @@ type OqcFinishedGoodStripProps = {
   oqc: OqcDetail;
 };
 
-// Dải thành phẩm nổi bật đầu §1 Lô kiểm tra — cùng khuôn IqcSupplyStrip.tsx. Nhãn/mã đọc từ
-// `oqc.bomItem` (snapshot BOM của Job, cùng nguồn cột bảng danh sách OQC) chứ không phải `item`
-// sống, để chi tiết và danh sách không bao giờ lệch tên; ảnh vẫn cần gọi `GET /api/items/:id`
-// (itemQueryOptions, prefetch phụ thuộc ở route loader — xem $oqcId.tsx).
 export function OqcFinishedGoodStrip({ oqc }: OqcFinishedGoodStripProps) {
   const { data: item } = useSuspenseQuery(itemQueryOptions(oqc.item.id));
 

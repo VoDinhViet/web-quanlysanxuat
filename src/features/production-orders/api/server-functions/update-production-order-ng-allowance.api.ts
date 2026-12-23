@@ -20,8 +20,6 @@ function resolveUpdateNgAllowanceErrorMessage(error: unknown): string {
   }
 }
 
-// Wire mapping lives in the validator: the form edits (mode, value), the backend takes
-// (percent, quantity) with null meaning "not set".
 export const updateProductionOrderNgAllowance = createServerFn({
   method: 'POST',
 })

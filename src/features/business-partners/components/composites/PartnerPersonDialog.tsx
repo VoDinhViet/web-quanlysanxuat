@@ -25,7 +25,6 @@ export const emptyPartnerPerson: PartnerPersonInput = {
 type PartnerPersonDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  // `null` = add mode; a person value = edit mode.
   initialValue: PartnerPersonInput | null;
   onSubmit: (value: PartnerPersonInput) => void;
 };
@@ -39,8 +38,6 @@ export function PartnerPersonDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="shadow-lg ring-0 sm:max-w-lg">
-        {/* The dialog unmounts content while closed, so this form re-mounts on each
-            open and its state seeds fresh from `initialValue`. */}
         <PartnerPersonDialogForm
           initialValue={initialValue}
           onSubmit={onSubmit}

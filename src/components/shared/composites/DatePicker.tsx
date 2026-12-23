@@ -11,17 +11,11 @@ import {
 } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
 
-// Bare Popover+Calendar+Button date widget — no Field/label/error wrapper, that stays at each
-// call site. Used as a plain controlled input (table filters/cells, no validation), wrapped by
-// the shared `DateField` (`AppFormFields.tsx`) for most TanStack Form fields. Parse/format is date-fns (Calendar wraps
-// react-day-picker, which works in plain `Date`) — value stays an ISO
-// `yyyy-MM-dd` string at the public boundary so call sites don't move.
 type DatePickerProps = {
   value: string;
   onChange: (value: string) => void;
   onBlur?: () => void;
   disabled?: boolean;
-  // `yyyy-MM-dd`; ngày ngoài khoảng bị khóa trong lịch.
   minDate?: string;
   maxDate?: string;
 };

@@ -2,8 +2,6 @@ import { createFileRoute, Outlet } from '@tanstack/react-router';
 
 import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
 
-// Layout route for /manage/supplies/import — renders the real header immediately and an Outlet
-// for the wizard page; mirrors supplies_/create/route.tsx.
 export const Route = createFileRoute('/(authed)/manage_/supplies_/import')({
   component: ImportSuppliesLayout,
 });

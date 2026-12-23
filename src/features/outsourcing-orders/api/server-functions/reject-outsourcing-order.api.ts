@@ -18,7 +18,6 @@ function resolveRejectOutsourcingOrderErrorMessage(error: unknown): string {
   }
 }
 
-// PENDING_APPROVAL → REJECTED, reason required — see RejectOutsourcingOrderDialog.tsx.
 export const rejectOutsourcingOrder = createServerFn({ method: 'POST' })
   .validator(rejectOutsourcingOrderSchema)
   .handler(async ({ data }): Promise<void> => {

@@ -119,7 +119,7 @@ export function ProductionOrderSignedFileCard({
     maxSize: MAX_DOCUMENT_SIZE_BYTES,
     multiple: false,
     disabled: isBusy,
-    noClick: Boolean(production.signedFile), // If file exists, click on dropzone doesn't trigger; user uses buttons
+    noClick: Boolean(production.signedFile),
     onDropAccepted: (files) => upload(files),
     onDropRejected: (rejections) => {
       toast.error(resolveDropRejectionMessage(rejections));

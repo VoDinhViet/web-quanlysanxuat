@@ -28,10 +28,6 @@ function FlowNode({ label, note, dot, indent = 0 }: FlowNodeProps) {
   );
 }
 
-// LUỒNG XỬ LÝ — sơ đồ tĩnh của state machine thật (resolveIqcStatus ở backend), không đọc dữ
-// liệu gì. Xếp dọc một cột (không chia 2 cột PASS/FAIL cạnh nhau) vì cột sidebar chỉ rộng
-// ~300px — chia đôi sẽ làm nhãn/ghi chú bị bẻ dòng chật chội. Khối "LOGIC NGHIỆP VỤ IQC" 5 thẻ
-// màu ở cuối ảnh mẫu bị bỏ (theo câu trả lời của user).
 export function IqcProcessFlowCard() {
   return (
     <IqcDetailSectionCard

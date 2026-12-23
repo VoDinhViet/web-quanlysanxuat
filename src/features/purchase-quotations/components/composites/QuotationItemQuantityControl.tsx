@@ -19,9 +19,6 @@ type QuotationItemQuantityControlProps = {
   disabled?: boolean;
 };
 
-// "SL báo giá" of one vật tư. A vật tư merging ≥2 dòng ĐXMH has ≥2 numbers to edit (one SL per
-// allocation) — inline editing only fits a single number, so that case opens
-// QuotationAllocationsDialog to edit the breakdown. The common case (1 dòng ĐXMH) edits directly.
 export function QuotationItemQuantityControl({
   item,
   itemIndex,

@@ -27,7 +27,6 @@ export function InventoryReceiptDetailHeader({
   return (
     <div className="flex flex-wrap items-start justify-between gap-4 px-4 py-4 sm:px-5">
       <div className="flex min-w-0 flex-col gap-4">
-        {/* Back + Code + Badges */}
         <div className="flex flex-wrap items-center gap-3">
           <LinkButton
             to={
@@ -53,7 +52,6 @@ export function InventoryReceiptDetailHeader({
           <InventoryReceiptStatusBadge status={inventoryReceipt.status} />
         </div>
 
-        {/* 3-column MetaFields Grid */}
         <div className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-3">
           <div className="flex flex-col gap-4">
             <MetaField

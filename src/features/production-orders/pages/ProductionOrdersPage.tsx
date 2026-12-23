@@ -9,9 +9,6 @@ import { ProductionOrdersTable } from '@/features/production-orders/components/s
 import { ProductionOrdersTableFilter } from '@/features/production-orders/components/sections/ProductionOrdersTableFilter';
 
 export function ProductionOrdersPage() {
-  // useSearch keys off the file-based route id. The filter reads/writes this
-  // same route search itself (its own useSearch/useNavigate) rather than
-  // through props, same as OrdersTableFilter.
   const search = useSearch({ from: '/(authed)/manage_/production-orders/' });
 
   const productionOrdersQuery = useQuery({

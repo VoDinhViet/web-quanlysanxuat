@@ -19,9 +19,6 @@ type JobOperationManualCloseActionProps = {
   jobStatus: ProductionJobStatus;
 };
 
-// "Đóng" while the operation is still open; reopening a hand-closed one is in the note. Shown
-// only on an in-progress Job and for production-execution:close. On an NG-threshold Job the
-// button stays disabled until the good quantity reaches the required quantity.
 export function JobOperationManualCloseAction({
   row,
   jobStatus,
@@ -60,8 +57,6 @@ export function JobOperationManualCloseAction({
   );
 }
 
-// Short marker for an operation closed by hand, for tables without a status column; the full story
-// is JobOperationManualCloseNote.
 export function JobOperationManualCloseBadge({
   operation,
 }: {
@@ -77,9 +72,6 @@ export function JobOperationManualCloseBadge({
   );
 }
 
-// Banner for an operation closed by hand: lock, reason, who and when, with "Mở lại" on the right
-// because it undoes exactly this closing. Callers put it in a full-width row right below the
-// operation, so the table's columns stay untouched.
 export function JobOperationManualCloseNote({
   operation,
   jobStatus,
@@ -131,7 +123,6 @@ export function JobOperationManualCloseNote({
   );
 }
 
-// NG went past the production order's allowance — a warning only.
 export function JobOperationRejectedOverBadge({
   operation,
 }: {

@@ -10,7 +10,6 @@ type InventorySupplyInfoCardProps = {
   item: SupplyInventoryItem;
 };
 
-// Ảnh và các dòng "nhãn : giá trị" của vật tư đang xem chi tiết số lượng giữ.
 export function InventorySupplyInfoCard({
   item,
 }: InventorySupplyInfoCardProps) {
@@ -53,8 +52,6 @@ type ItemThumbnailProps = {
   name: string;
 };
 
-// Ảnh lỗi thì rơi về icon. Trạng thái `isBroken` đặt lại ngay lúc render khi đổi ảnh thay vì
-// trong effect (React Compiler chặn setState đồng bộ trong effect).
 function ItemThumbnail({ image, name }: ItemThumbnailProps) {
   const [isBroken, setIsBroken] = useState(false);
   const [prevImageUrl, setPrevImageUrl] = useState(image?.url);
