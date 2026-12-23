@@ -7,9 +7,9 @@ import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import type { Key } from 'react-aria-components';
 import { toast } from 'sonner';
-
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { invalidateOutsourcingReceiptQueries } from '@/features/outsourcing-receipts/api/invalidate-outsourcing-receipt-queries';
 import { createOutsourcingReceipt } from '@/features/outsourcing-receipts/api/server-functions/create-outsourcing-receipt.api';
 import { CreateOutsourcingReceiptConfirmSection } from '@/features/outsourcing-receipts/components/sections/CreateOutsourcingReceiptConfirmSection';
 import { CreateOutsourcingReceiptItemsSection } from '@/features/outsourcing-receipts/components/sections/CreateOutsourcingReceiptItemsSection';
@@ -36,9 +36,7 @@ export function CreateOutsourcingReceiptForm() {
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: createOutsourcingReceiptFn,
     onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ['outsourcing-receipts'],
-      });
+      await invalidateOutsourcingReceiptQueries(queryClient);
       toast.success('Đã tạo phiếu nhập gia công ngoài (OS-IN)');
       await navigate({
         to: '/manage/outsourcing-receipts',

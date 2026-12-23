@@ -13,6 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { invalidateOutsourcingReceiptQueries } from '@/features/outsourcing-receipts/api/invalidate-outsourcing-receipt-queries';
 import { cancelOutsourcingReceipt } from '@/features/outsourcing-receipts/api/server-functions/cancel-outsourcing-receipt.api';
 import { exportOutsourcingReceiptPdf } from '@/features/outsourcing-receipts/api/server-functions/export-outsourcing-receipt-pdf.api';
 import type { OutsourcingReceiptDetail } from '@/lib/types/outsourcing-receipt.type';
@@ -34,16 +35,13 @@ export function OutsourcingReceiptDetailActions({
   const queryClient = useQueryClient();
   const cancelOutsourcingReceiptFn = useServerFn(cancelOutsourcingReceipt);
 
-  const invalidate = () =>
-    queryClient.invalidateQueries({ queryKey: ['outsourcing-receipts'] });
-
   const cancelMutation = useMutation({
     mutationFn: () =>
       cancelOutsourcingReceiptFn({
         data: { outsourcingReceiptId: receipt.id },
       }),
     onSuccess: async () => {
-      await invalidate();
+      await invalidateOutsourcingReceiptQueries(queryClient);
       setConfirmAction(null);
     },
   });

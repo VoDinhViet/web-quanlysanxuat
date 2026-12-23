@@ -27,6 +27,8 @@ export function useIqcDetailForm(iqc: IqcDetail) {
         queryClient.invalidateQueries({ queryKey: ['supplier-returns'] }),
         queryClient.invalidateQueries({ queryKey: ['reports'] }),
         queryClient.invalidateQueries({ queryKey: ['production-jobs'] }),
+        queryClient.invalidateQueries({ queryKey: ['outsourcing-orders'] }),
+        queryClient.invalidateQueries({ queryKey: ['outsourcing-receipts'] }),
       ]);
       toast.success('Đã lưu kết quả QC');
     },

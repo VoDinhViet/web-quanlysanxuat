@@ -43,6 +43,8 @@ function resolveConfirmIqcErrorMessage(error: unknown): string {
       return 'Chỉ nhập SL OK/SL NG khi chọn phương án Phân loại.';
     case 'iqc_inspection.error.sort_quantity_required':
       return 'Vui lòng nhập đủ SL OK và SL NG cho phương án Phân loại.';
+    case 'iqc_inspection.error.sort_requires_ng':
+      return 'SL NG phải lớn hơn 0. Không có hàng NG thì chọn Đạt.';
     case 'iqc_inspection.error.disposition_requires_supplier':
       return 'Hàng khách trả không có phương án Phân loại/Trả hàng — chỉ chọn được Chấp nhận có điều kiện.';
     case 'department.error.not_found':

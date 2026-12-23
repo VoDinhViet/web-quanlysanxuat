@@ -53,6 +53,9 @@ export function PostInventoryIssueDialog({
         queryClient.invalidateQueries({ queryKey: ['orders'] }),
         queryClient.invalidateQueries({ queryKey: ['inventory-products'] }),
         queryClient.invalidateQueries({ queryKey: ['reports'] }),
+        queryClient.invalidateQueries({ queryKey: ['inventory-supplies'] }),
+        queryClient.invalidateQueries({ queryKey: ['production-jobs'] }),
+        queryClient.invalidateQueries({ queryKey: ['production-execution'] }),
       ]);
     },
   });

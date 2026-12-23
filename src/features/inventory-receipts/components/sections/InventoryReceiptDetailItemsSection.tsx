@@ -21,6 +21,7 @@ import {
 import { CorrectReceiptItemDialog } from '@/features/inventory-receipts/components/composites/CorrectReceiptItemDialog';
 import { ReceiptItemCorrectionHistory } from '@/features/inventory-receipts/components/composites/ReceiptItemCorrectionHistory';
 import { PurchaseOrderLinks } from '@/features/inventory-receipts/components/primitives/InventoryReceiptTableCells';
+import { getProportionalQuotationQuantity } from '@/features/inventory-receipts/constants/quotation-quantity';
 import {
   currencySymbols,
   decimalFormatter,
@@ -51,11 +52,7 @@ function calculateLineAmount(item: InventoryReceiptItemDetail) {
     item.actualQuantity ??
     Math.max(item.quantity - (item.returnedQuantity ?? 0), 0);
   const billedQuantity =
-    item.quotationUnit &&
-    item.quotationQuantity !== null &&
-    item.quotationQuantity !== undefined
-      ? item.quotationQuantity
-      : actual;
+    getProportionalQuotationQuantity(item, actual) ?? actual;
 
   return roundDecimal(
     billedQuantity * item.unitPrice,

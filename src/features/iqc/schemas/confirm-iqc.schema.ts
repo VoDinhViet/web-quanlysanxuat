@@ -64,6 +64,15 @@ export const confirmIqcSchema = z
       return;
     }
 
+    if (roundDecimal(value.ngQty) <= 0) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['ngQty'],
+        message: 'SL NG phải lớn hơn 0. Không có hàng NG thì chọn Đạt',
+      });
+      return;
+    }
+
     if (value.ngQty > value.totalQuantity) {
       ctx.addIssue({
         code: 'custom',

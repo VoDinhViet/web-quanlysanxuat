@@ -3,7 +3,7 @@ import { Link, useParams } from '@tanstack/react-router';
 import { format, parseISO } from 'date-fns';
 import { LockKeyhole, Package } from 'lucide-react';
 import type { MouseEvent } from 'react';
-import { Fragment, useMemo, useState } from 'react';
+import { Fragment, useState } from 'react';
 import { JobOperationActionsMenu } from '@/components/shared/composites/JobOperationActionsMenu';
 import {
   formatJobOperationDueDate,
@@ -323,7 +323,6 @@ type OperationRowProps = {
   jobStatus: ProductionJobStatus;
   ncrAction: NcrProductionAction | null;
   canRequestSupplies: boolean;
-  isAssemblyBlocked: boolean;
   outsourceableByOperationId: Map<string, OutsourceableOperation>;
   isOutsourceableLoading: boolean;
 };
@@ -336,7 +335,6 @@ function OperationRow({
   jobStatus,
   ncrAction,
   canRequestSupplies,
-  isAssemblyBlocked,
   outsourceableByOperationId,
   isOutsourceableLoading,
 }: OperationRowProps) {
@@ -447,7 +445,6 @@ function OperationRow({
               operation={operation}
               productionJobId={productionJobId}
               jobStatus={jobStatus}
-              isAssemblyBlocked={isAssemblyBlocked}
             />
             <OperationSendActionCell
               operation={operation}
@@ -492,7 +489,7 @@ function OperationRow({
 
 type OperationReportButtonProps = Pick<
   OperationRowProps,
-  'bomItem' | 'operation' | 'jobStatus' | 'isAssemblyBlocked'
+  'bomItem' | 'operation' | 'jobStatus'
 > & {
   productionJobId: string;
 };
@@ -502,14 +499,12 @@ function OperationReportButton({
   operation,
   productionJobId,
   jobStatus,
-  isAssemblyBlocked,
 }: OperationReportButtonProps) {
   if (operation.type === OperationType.OUTSOURCE) return null;
 
   const disabledReason = resolveJobOperationReportDisabledReason(
     jobStatus,
     operation,
-    isAssemblyBlocked,
   );
 
   return (
@@ -545,16 +540,6 @@ export function ProductionJobOperationsTable({
   outsourceableByOperationId,
   isOutsourceableLoading,
 }: ProductionJobOperationsTableProps) {
-  const hasPendingNonFgOperations = useMemo(
-    () =>
-      groups.some(
-        (item) =>
-          item.itemType !== 'FG' &&
-          item.operations.some((op) => op.completedDate === null),
-      ),
-    [groups],
-  );
-
   return (
     <div className="p-4 sm:p-5">
       <div className="overflow-x-auto rounded-md border border-border/50">
@@ -641,11 +626,6 @@ export function ProductionJobOperationsTable({
                       jobStatus={jobStatus}
                       ncrAction={ncrAction}
                       canRequestSupplies={canRequestSupplies}
-                      isAssemblyBlocked={
-                        bomItem.itemType === 'FG' &&
-                        operation.inputQuantity === null &&
-                        hasPendingNonFgOperations
-                      }
                       outsourceableByOperationId={outsourceableByOperationId}
                       isOutsourceableLoading={isOutsourceableLoading}
                     />

@@ -40,17 +40,10 @@ export const inventoryRequisitionItemFormSchema = z
     path: ['quantity'],
   })
   .refine(
-    (item) =>
-      item.line.bomQuantity === null ||
-      item.quantity <=
-        Math.max(
-          0,
-          roundDecimal(
-            item.line.bomQuantity -
-              (item.line.issuedQuantity ?? 0) -
-              (item.line.awaitingIssueQuantity ?? 0),
-          ),
-        ),
+    (item) => {
+      const remainingBom = resolveRemainingBomQuantity(item.line);
+      return remainingBom === null || item.quantity <= remainingBom;
+    },
     { message: 'SL lãnh vượt SL BOM còn lại', path: ['quantity'] },
   );
 
@@ -125,32 +118,40 @@ export type RequisitionLineLike = {
   suggestedQuantity?: number | null;
 };
 
+export function resolveRemainingBomQuantity(
+  line: Pick<
+    RequisitionLineLike,
+    'bomQuantity' | 'issuedQuantity' | 'awaitingIssueQuantity'
+  >,
+): number | null {
+  if (line.bomQuantity === null) {
+    return null;
+  }
+
+  const remaining = roundDecimal(
+    line.bomQuantity -
+      (line.issuedQuantity ?? 0) -
+      (line.awaitingIssueQuantity ?? 0),
+  );
+  return Math.max(remaining, 0);
+}
+
+export function resolveMaxRequisitionQuantity(
+  line: RequisitionLineLike,
+): number {
+  const remainingBom = resolveRemainingBomQuantity(line);
+  if (remainingBom === null) {
+    return line.issuableQuantity;
+  }
+  return Math.min(remainingBom, line.issuableQuantity);
+}
+
 export function resolveDefaultRequisitionQuantity(
   line: RequisitionLineLike,
 ): number | undefined {
-  const bomRemaining =
-    line.bomQuantity !== null
-      ? Math.max(
-          0,
-          roundDecimal(
-            line.bomQuantity -
-              (line.issuedQuantity ?? 0) -
-              (line.awaitingIssueQuantity ?? 0),
-          ),
-        )
-      : null;
-
-  const maxIssuable =
-    bomRemaining !== null
-      ? Math.min(bomRemaining, line.issuableQuantity)
-      : line.issuableQuantity;
-
+  const suggested = line.suggestedQuantity ?? 0;
   const candidate =
-    line.suggestedQuantity !== undefined &&
-    line.suggestedQuantity !== null &&
-    line.suggestedQuantity > 0
-      ? line.suggestedQuantity
-      : maxIssuable;
+    suggested > 0 ? suggested : resolveMaxRequisitionQuantity(line);
 
   return candidate > 0 ? candidate : undefined;
 }

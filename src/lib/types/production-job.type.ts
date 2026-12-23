@@ -106,6 +106,7 @@ export type ProductionJobOperation = {
   note: string | null;
   nextOperationName: string | null;
   isReady: boolean;
+  isAssemblyBlocked: boolean;
   plannedQuantity: number;
   inputQuantity: number | null;
   completedQuantity: number;

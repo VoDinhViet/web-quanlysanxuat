@@ -49,7 +49,6 @@ export function JobOperationReportDialog({
 export function resolveJobOperationReportDisabledReason(
   jobStatus: ProductionJobStatus,
   operation: ProductionJobOperation,
-  isAssemblyBlocked: boolean,
 ): string | null {
   if (jobStatus === ProductionJobStatus.PENDING) {
     return 'Job chưa bắt đầu sản xuất — bấm "Xác nhận" ở trang Quản lý sản xuất trước.';
@@ -72,7 +71,7 @@ export function resolveJobOperationReportDisabledReason(
   if (operation.type === OperationType.OUTSOURCE) {
     return 'Công đoạn gia công ngoài tự cập nhật khi nhận hàng (OS-IN), không nhập tay.';
   }
-  if (isAssemblyBlocked) {
+  if (operation.isAssemblyBlocked) {
     return 'Chưa thể báo cáo Lắp ráp vì vẫn còn chi tiết khác trong Job chưa hoàn thành.';
   }
   if (operation.inputQuantity === null) return null;

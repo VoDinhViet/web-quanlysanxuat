@@ -21,6 +21,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { updateInventoryRequisition } from '@/features/inventory-requisitions/api/server-functions/update-inventory-requisition.api';
+import { resolveMaxRequisitionQuantity } from '@/features/inventory-requisitions/schemas/create-inventory-requisition.schema';
 import { useHasPermission } from '@/hooks/use-permissions';
 import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
@@ -316,12 +317,13 @@ function IssuableQuantityCell({
   const queryClient = useQueryClient();
   const updateRequisitionFn = useServerFn(updateInventoryRequisition);
   const issuable = item.issuableQuantity;
+  const maxQuantity = resolveMaxRequisitionQuantity(item);
 
   const { mutate: quickFill, isPending } = useMutation({
     mutationFn: () => {
       const nextItems = detail.items.map((row) => ({
         itemId: row.item.id,
-        quantity: row.id === item.id ? issuable : row.quantity,
+        quantity: row.id === item.id ? maxQuantity : row.quantity,
         note: row.note,
       }));
       return updateRequisitionFn({
@@ -336,13 +338,13 @@ function IssuableQuantityCell({
         queryKey: ['inventory-requisitions'],
       });
       toast.success(
-        `Đã cập nhật SL lãnh của ${item.item.code}: ${decimalFormatter.format(issuable)}`,
+        `Đã cập nhật SL lãnh của ${item.item.code}: ${decimalFormatter.format(maxQuantity)}`,
       );
     },
     onError: (error) => toast.error(error.message),
   });
 
-  if (!editable || issuable <= 0 || issuable === item.quantity) {
+  if (!editable || maxQuantity <= 0 || maxQuantity === item.quantity) {
     return <span>{decimalFormatter.format(issuable)}</span>;
   }
 
@@ -352,7 +354,7 @@ function IssuableQuantityCell({
       disabled={isPending}
       onClick={() => quickFill()}
       className="inline-flex items-center gap-1 font-medium text-foreground underline decoration-dotted underline-offset-2 hover:text-primary disabled:opacity-50"
-      title="Bấm để điền nhanh toàn bộ số lượng có thể lãnh"
+      title={`Bấm để điền nhanh số lượng lãnh tối đa: ${decimalFormatter.format(maxQuantity)}`}
     >
       {decimalFormatter.format(issuable)}
     </button>
@@ -420,9 +422,10 @@ function InventoryRequisitionQuantityCell({
       return;
     }
 
-    if (value > item.issuableQuantity) {
+    const maxQuantity = resolveMaxRequisitionQuantity(item);
+    if (value > maxQuantity) {
       toast.error(
-        `Số lượng lãnh không được vượt quá số lượng có thể lãnh (${decimalFormatter.format(item.issuableQuantity)}).`,
+        `Số lượng lãnh không được vượt quá số lượng được lãnh tối đa (${decimalFormatter.format(maxQuantity)}).`,
       );
       setDraftQuantity(null);
       return;

@@ -62,11 +62,6 @@ export function ProductionExecutionPartsTable({
   isOutsourceableLoading,
   hasSearchTerm,
 }: ProductionExecutionPartsTableProps) {
-  const hasPendingNonFgOperations = rows.some(
-    ({ bomItem, operation }) =>
-      bomItem.itemType !== 'FG' && operation.completedDate === null,
-  );
-
   return (
     <div className="@container overflow-x-auto rounded-md border border-border/50 bg-card">
       <Table aria-label="Danh sách chi tiết sản phẩm trong Job">
@@ -131,11 +126,6 @@ export function ProductionExecutionPartsTable({
                 index={index}
                 jobStatus={jobStatus}
                 ncrAction={ncrAction}
-                isAssemblyBlocked={
-                  row.bomItem.itemType === 'FG' &&
-                  row.operation.inputQuantity === null &&
-                  hasPendingNonFgOperations
-                }
                 outsourceableByOperationId={outsourceableByOperationId}
                 isOutsourceableLoading={isOutsourceableLoading}
               />
@@ -153,7 +143,6 @@ type PartTableRowProps = {
   index: number;
   jobStatus: ProductionJobStatus;
   ncrAction: NcrProductionAction | null;
-  isAssemblyBlocked: boolean;
   outsourceableByOperationId: Map<string, OutsourceableOperation>;
   isOutsourceableLoading: boolean;
 };
@@ -164,7 +153,6 @@ function PartTableRow({
   index,
   jobStatus,
   ncrAction,
-  isAssemblyBlocked,
   outsourceableByOperationId,
   isOutsourceableLoading,
 }: PartTableRowProps) {
@@ -264,7 +252,6 @@ function PartTableRow({
             row={row}
             jobStatus={jobStatus}
             ncrAction={ncrAction}
-            isAssemblyBlocked={isAssemblyBlocked}
             outsourceable={outsourceable}
             isOutsourceableLoading={isOutsourceableLoading}
           />
@@ -298,7 +285,6 @@ type PartActionCellProps = {
   row: PartRow;
   jobStatus: ProductionJobStatus;
   ncrAction: NcrProductionAction | null;
-  isAssemblyBlocked: boolean;
   outsourceable: OutsourceableOperation | undefined;
   isOutsourceableLoading: boolean;
 };
@@ -308,7 +294,6 @@ function PartActionCell({
   row,
   jobStatus,
   ncrAction,
-  isAssemblyBlocked,
   outsourceable,
   isOutsourceableLoading,
 }: PartActionCellProps) {
@@ -332,7 +317,6 @@ function PartActionCell({
           productionJobId={productionJobId}
           row={row}
           jobStatus={jobStatus}
-          isAssemblyBlocked={isAssemblyBlocked}
         />
       )}
       <JobOperationManualCloseAction row={row} jobStatus={jobStatus} />
@@ -350,20 +334,17 @@ type PartReportButtonProps = {
   productionJobId: string;
   row: PartRow;
   jobStatus: ProductionJobStatus;
-  isAssemblyBlocked: boolean;
 };
 
 function PartReportButton({
   productionJobId,
   row,
   jobStatus,
-  isAssemblyBlocked,
 }: PartReportButtonProps) {
   const { operation } = row;
   const disabledReason = resolveJobOperationReportDisabledReason(
     jobStatus,
     operation,
-    isAssemblyBlocked,
   );
 
   return (
