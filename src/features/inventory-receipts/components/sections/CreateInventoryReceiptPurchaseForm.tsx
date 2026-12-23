@@ -350,6 +350,7 @@ export function CreateInventoryReceiptPurchaseForm() {
             form={form}
             disabled={isPending}
             lockedSupplierId={supplierId}
+            selectedPurchaseOrders={purchaseOrders}
           />
         </TabsContent>
         <TabsContent value="preview" keepMounted className="m-0 outline-none">

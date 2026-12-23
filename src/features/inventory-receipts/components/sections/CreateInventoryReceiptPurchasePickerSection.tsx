@@ -2,7 +2,7 @@ import { Magnifer } from '@solar-icons/react';
 import { useField } from '@tanstack/react-form';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { flexRender, useTable } from '@tanstack/react-table';
-import { RotateCw } from 'lucide-react';
+import { RotateCw, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useDebounceValue } from 'usehooks-ts';
 import type { PageSize } from '@/components/shared/composites/Pagination';
@@ -28,12 +28,22 @@ import { createInventoryReceiptPurchaseFormDefaultValues } from '@/features/inve
 import { purchaseOrdersQueryOptions } from '@/features/purchase-orders/api';
 import { withForm } from '@/hooks/use-app-form';
 import { appTableFeatures } from '@/lib/table-features';
+import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 import { cn } from '@/lib/utils';
 
 export const CreateInventoryReceiptPurchasePickerSection = withForm({
   defaultValues: createInventoryReceiptPurchaseFormDefaultValues,
-  props: { disabled: false, lockedSupplierId: '' },
-  render: function Render({ form, disabled, lockedSupplierId }) {
+  props: {
+    disabled: false,
+    lockedSupplierId: '',
+    selectedPurchaseOrders: [] as PurchaseOrderDetail[],
+  },
+  render: function Render({
+    form,
+    disabled,
+    lockedSupplierId,
+    selectedPurchaseOrders,
+  }) {
     const [page, setPage] = useState(1);
     const [pageSize, setPageSize] = useState<PageSize>(10);
     const [q, setQ] = useState('');
@@ -172,6 +182,50 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
             </Button>
           )}
         </div>
+
+        {selectedPurchaseOrderIds.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 rounded-md bg-primary/5 py-1.5 pr-1.5 pl-3 text-xs">
+            <span className="text-muted-foreground">
+              Đang chọn{' '}
+              <strong className="font-medium text-foreground">
+                {selectedPurchaseOrderIds.length} PO
+              </strong>
+              {selectedPurchaseOrders.length > 0 &&
+                ` của ${selectedPurchaseOrders[0].supplier.name}`}
+            </span>
+            {selectedPurchaseOrders.map((purchaseOrder) => (
+              <Button
+                key={purchaseOrder.id}
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-7 gap-1 px-2 font-mono text-xs"
+                disabled={disabled}
+                aria-label={`Bỏ chọn PO ${purchaseOrder.code}`}
+                onClick={() =>
+                  setPurchaseOrderIds(
+                    selectedPurchaseOrderIds.filter(
+                      (selectedId) => selectedId !== purchaseOrder.id,
+                    ),
+                  )
+                }
+              >
+                {purchaseOrder.code}
+                <X className="size-3" />
+              </Button>
+            ))}
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="ml-auto h-7 px-2 text-xs"
+              disabled={disabled}
+              onClick={() => setPurchaseOrderIds([])}
+            >
+              Bỏ chọn tất cả
+            </Button>
+          </div>
+        )}
 
         <div className="mt-4 overflow-hidden rounded-md border border-dashed border-border/50 bg-card">
           <Table aria-label="Danh sách PO cần nhập">
