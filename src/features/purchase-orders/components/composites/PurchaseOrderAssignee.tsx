@@ -39,6 +39,7 @@ export function PurchaseOrderAssignee({
   const {
     options: userOptions,
     isFetching,
+    emptyMessage,
     onSearchChange,
   } = useGetUserOptions();
 
@@ -128,7 +129,7 @@ export function PurchaseOrderAssignee({
         />
         <ComboboxContent>
           <ComboboxEmpty>
-            {isFetching ? 'Đang tìm...' : 'Không tìm thấy nhân viên'}
+            {isFetching ? 'Đang tìm...' : emptyMessage}
           </ComboboxEmpty>
           <ComboboxList>
             {items.map((option) => (

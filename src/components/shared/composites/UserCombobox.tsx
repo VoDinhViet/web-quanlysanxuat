@@ -24,7 +24,8 @@ export function UserCombobox({
   onSelectUser,
   disabled,
 }: UserComboboxProps) {
-  const { users, isFetching, onSearchChange } = useGetUserOptions();
+  const { users, isFetching, emptyMessage, onSearchChange } =
+    useGetUserOptions();
   const [selected, setSelected] = useState<UserRef | null>(null);
 
   const selectedUser = selectedUserId
@@ -54,7 +55,7 @@ export function UserCombobox({
 
         <ComboboxContent>
           <ComboboxEmpty>
-            {isFetching ? 'Đang tìm...' : 'Không tìm thấy nhân viên'}
+            {isFetching ? 'Đang tìm...' : emptyMessage}
           </ComboboxEmpty>
 
           <ComboboxList>

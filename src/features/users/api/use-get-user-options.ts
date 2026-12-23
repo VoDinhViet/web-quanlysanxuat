@@ -6,7 +6,11 @@ import { userOptionsQueryOptions } from '@/features/users/api/options';
 export function useGetUserOptions() {
   const [q, setQ] = useDebounceValue('', 300);
 
-  const { data: users = [], isFetching } = useQuery({
+  const {
+    data: users = [],
+    isFetching,
+    error,
+  } = useQuery({
     ...userOptionsQueryOptions(q),
     placeholderData: keepPreviousData,
   });
@@ -16,5 +20,14 @@ export function useGetUserOptions() {
     label: user.fullName,
   }));
 
-  return { users, options, isFetching, onSearchChange: setQ };
+  const emptyMessage = error?.message ?? 'Không tìm thấy nhân viên';
+
+  return {
+    users,
+    options,
+    isFetching,
+    error,
+    emptyMessage,
+    onSearchChange: setQ,
+  };
 }

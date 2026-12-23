@@ -260,7 +260,7 @@ export const UpdateOrderInfoSection = withForm({
                     onSearchChange={user.onSearchChange}
                     isPending={user.isFetching}
                     initialOption={initialAssigneeOption}
-                    emptyMessage="Không tìm thấy nhân viên"
+                    emptyMessage={user.emptyMessage}
                     disabled={disabled}
                   />
                 )}

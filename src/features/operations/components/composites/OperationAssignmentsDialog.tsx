@@ -74,7 +74,12 @@ function OperationAssignmentsEditor({
   const setOperationAssignmentsFn = useServerFn(setOperationAssignments);
 
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
-  const { users, isFetching, onSearchChange } = useGetUserOptions();
+  const {
+    users,
+    isFetching,
+    error: usersError,
+    onSearchChange,
+  } = useGetUserOptions();
   const assignedIdsQuery = useQuery(
     operationAssignmentIdsQueryOptions(operationId),
   );
@@ -199,7 +204,10 @@ function OperationAssignmentsEditor({
                     <TableEmpty
                       icon={UsersGroupRounded}
                       colSpan={columns.length}
-                      {...resolveEmptyState(isLoading, assignedIdsQuery.error)}
+                      {...resolveEmptyState(
+                        isLoading,
+                        assignedIdsQuery.error ?? usersError,
+                      )}
                     />
                   </TableCell>
                 </TableRow>

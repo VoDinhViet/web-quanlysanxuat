@@ -5,6 +5,8 @@ import { http, logHttpError } from '@/lib/http';
 import type { UserRef } from '@/lib/types/user.type';
 import { optional } from '@/lib/zod-transforms';
 
+const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
+
 const getUserOptionsSchema = z.object({
   q: optional(z.string().trim()),
 });
@@ -21,6 +23,6 @@ export const getUserOptions = createServerFn({ method: 'GET' })
     } catch (error) {
       logHttpError(error, 'getUserOptions');
 
-      return [];
+      throw new Error(GENERIC_ERROR_MESSAGE);
     }
   });
