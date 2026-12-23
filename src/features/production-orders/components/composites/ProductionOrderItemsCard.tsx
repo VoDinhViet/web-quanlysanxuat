@@ -257,8 +257,9 @@ export const ProductionOrderItemsCard = withForm({
                 thời điểm đơn hàng được duyệt, và có thể chỉnh lại khi LSX còn
                 chờ duyệt. Lấy từ tồn = SL theo đơn hàng − Số lượng sản xuất
                 (không âm), được tính lại sau mỗi lần lưu. NG chấp nhận (theo %
-                hoặc theo số lượng) được cộng vào số lượng vật tư mua của Job,
-                vật tư khách cấp giữ đúng số lượng; khoá sau khi duyệt LSX.
+                hoặc theo số lượng) là phần được phép hụt: công đoạn đạt đủ SL
+                kế hoạch trừ NG chấp nhận thì tự hoàn thành; khoá sau khi duyệt
+                LSX.
               </p>
 
               <form.Subscribe

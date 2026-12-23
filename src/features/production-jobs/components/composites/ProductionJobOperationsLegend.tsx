@@ -36,7 +36,7 @@ const actions: ActionRow[] = [
     icon: LockKeyhole,
     label: 'Đóng / Mở lại',
     description:
-      'Công đoạn không thể làm đủ SL kế hoạch: bấm "Đóng" và nhập lý do để công đoạn được tính hoàn thành, "Mở lại" để nhập báo cáo tiếp.',
+      'Công đoạn không thể đạt mức yêu cầu (SL kế hoạch trừ NG cho phép): bấm "Đóng" và nhập lý do để công đoạn được tính hoàn thành, "Mở lại" để nhập báo cáo tiếp.',
   },
   {
     icon: Logs,

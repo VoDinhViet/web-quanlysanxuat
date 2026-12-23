@@ -42,7 +42,7 @@ export function ProductionJobOperationsTab({
       productionJobId,
       limit: outsourceableOperationsLimit,
     }),
-    enabled: isInProgress,
+    enabled: isInProgress || status === ProductionJobStatus.WAITING_QC,
   });
   const outsourceableByOperationId = useMemo(
     () =>

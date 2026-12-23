@@ -90,7 +90,9 @@ function ProductionExecutionJobContent({
       limit: 200,
     }),
     enabled:
-      job.status === ProductionJobStatus.IN_PROGRESS && canReadOutsourcing,
+      canReadOutsourcing &&
+      (job.status === ProductionJobStatus.IN_PROGRESS ||
+        job.status === ProductionJobStatus.WAITING_QC),
   });
 
   const outsourceableByOperationId = useMemo(

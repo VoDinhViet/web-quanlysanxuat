@@ -2,6 +2,7 @@ import type { ClassValue } from 'clsx';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 
+import { OperationType } from '@/lib/types/operation.type';
 import type { ProductionJobOperation } from '@/lib/types/production-job.type';
 
 export function cn(...inputs: ClassValue[]) {
@@ -58,17 +59,34 @@ export function getRequiredQuantity(
 ): number | null {
   if (operation.inputQuantity === null) return null;
 
-  return Math.min(operation.plannedQuantity, operation.inputQuantity);
+  return roundDecimal(
+    operation.plannedQuantity - (operation.allowedRejectedQuantity ?? 0),
+  );
 }
 
-export function hasReachedRequiredQuantity(
+export function canCloseWithoutReason(
   operation: ProductionJobOperation,
 ): boolean {
   const requiredQuantity = getRequiredQuantity(operation);
+  if (requiredQuantity === null || operation.inputQuantity === null) {
+    return false;
+  }
 
   return (
-    requiredQuantity === null ||
-    (operation.completedQuantity > 0 &&
-      operation.completedQuantity >= requiredQuantity)
+    operation.completedQuantity > 0 &&
+    operation.completedQuantity >=
+      Math.min(requiredQuantity, operation.inputQuantity)
+  );
+}
+
+export function canStopWaitingForGoods(
+  operation: ProductionJobOperation,
+): boolean {
+  return (
+    operation.type === OperationType.OUTSOURCE &&
+    operation.inputQuantity !== null &&
+    operation.completedDate !== null &&
+    operation.manualClosedAt === null &&
+    operation.completedQuantity < operation.plannedQuantity
   );
 }

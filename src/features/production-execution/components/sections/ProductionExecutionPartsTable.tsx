@@ -341,9 +341,8 @@ function PartReportButton({
   const { operation } = row;
   const disabledReason = resolveJobOperationReportDisabledReason(
     jobStatus,
-    operation.type,
+    operation,
     isAssemblyBlocked,
-    operation.manualClosedAt !== null,
   );
 
   return (

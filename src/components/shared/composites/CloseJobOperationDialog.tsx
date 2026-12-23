@@ -19,9 +19,10 @@ import { closeJobOperationSchema } from '@/lib/close-job-operation.schema';
 import { decimalFormatter } from '@/lib/currency';
 import type { JobOperationReportRow } from '@/lib/types/production-job.type';
 import {
+  canCloseWithoutReason,
+  canStopWaitingForGoods,
   cn,
   getRequiredQuantity,
-  hasReachedRequiredQuantity,
   roundDecimal,
 } from '@/lib/utils';
 
@@ -58,15 +59,24 @@ function CloseJobOperationForm({ row, onClose }: CloseJobOperationFormProps) {
     isPending,
     error,
   } = useCloseJobOperation();
-  const requiredQuantity = getRequiredQuantity(operation);
-  const isReached =
-    requiredQuantity !== null && hasReachedRequiredQuantity(operation);
+  const isStoppingLateGoods = canStopWaitingForGoods(operation);
+  const isReasonRequired =
+    isStoppingLateGoods || !canCloseWithoutReason(operation);
+  let closeNotice =
+    'Đã làm hết SL công đoạn trước chuyển sang. Đóng công đoạn thì không nhập báo cáo thêm được cho tới khi mở lại.';
+  if (isStoppingLateGoods) {
+    closeNotice =
+      'Công đoạn đã đạt mức yêu cầu. Đóng để Job không chờ phần hàng còn ở nhà gia công nữa.';
+  } else if (isReasonRequired) {
+    closeNotice =
+      'Công đoạn sẽ được tính là hoàn thành dù chưa đủ SL đạt, và không nhập báo cáo thêm được cho tới khi mở lại.';
+  }
   const form = useAppForm({
     defaultValues: { jobOperationId: operation.id, reason: '' },
     validationLogic: revalidateLogic(),
     validators: {
       onDynamic: closeJobOperationSchema.refine(
-        (value) => isReached || Boolean(value.reason),
+        (value) => !isReasonRequired || Boolean(value.reason),
         {
           error: 'Vui lòng nhập lý do đóng công đoạn',
           path: ['reason'],
@@ -101,12 +111,10 @@ function CloseJobOperationForm({ row, onClose }: CloseJobOperationFormProps) {
       <QuantityProgress operation={operation} />
 
       <p className="text-xs leading-normal text-muted-foreground">
-        {isReached
-          ? 'SL đạt đã chạm mức yêu cầu. Đóng công đoạn thì không nhập báo cáo thêm được cho tới khi mở lại.'
-          : 'Công đoạn sẽ được tính là hoàn thành dù chưa đủ SL đạt, và không nhập báo cáo thêm được cho tới khi mở lại.'}
+        {closeNotice}
       </p>
 
-      {!isReached && (
+      {isReasonRequired && (
         <form.AppField name="reason">
           {(field) => (
             <field.TextareaField
@@ -178,7 +186,7 @@ function QuantityProgress({
         / {decimalFormatter.format(requiredQuantity)}
         {requiredQuantity === plannedQuantity && ' theo kế hoạch'}
         {requiredQuantity !== plannedQuantity &&
-          ` công đoạn trước chuyển sang (kế hoạch ${decimalFormatter.format(plannedQuantity)})`}
+          ` (kế hoạch ${decimalFormatter.format(plannedQuantity)}, cho phép NG ${decimalFormatter.format(plannedQuantity - requiredQuantity)})`}
       </p>
       <div className="flex h-2 overflow-hidden rounded-full bg-muted">
         <div className="bg-success" style={{ width: `${completedPercent}%` }} />

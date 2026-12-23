@@ -12,6 +12,7 @@ import type {
   ProductionJobOperation,
 } from '@/lib/types/production-job.type';
 import { ProductionJobStatus } from '@/lib/types/production-job.type';
+import { canStopWaitingForGoods } from '@/lib/utils';
 
 type JobOperationManualCloseActionProps = {
   row: JobOperationReportRow;
@@ -24,9 +25,12 @@ export function JobOperationManualCloseAction({
 }: JobOperationManualCloseActionProps) {
   const { operation } = row;
 
-  if (jobStatus !== ProductionJobStatus.IN_PROGRESS) return null;
-
-  if (operation.manualClosedAt !== null || operation.completedDate !== null) {
+  const isWaitingQc = jobStatus === ProductionJobStatus.WAITING_QC;
+  if (jobStatus !== ProductionJobStatus.IN_PROGRESS && !isWaitingQc) {
+    return null;
+  }
+  if (operation.manualClosedAt !== null) return null;
+  if (operation.completedDate !== null && !canStopWaitingForGoods(operation)) {
     return null;
   }
 

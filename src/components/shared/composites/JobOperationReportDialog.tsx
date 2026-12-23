@@ -3,7 +3,10 @@ import { useState } from 'react';
 import { JobOperationReportForm } from '@/components/shared/composites/JobOperationReportForm';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { OperationType } from '@/lib/types/operation.type';
-import type { JobOperationReportRow } from '@/lib/types/production-job.type';
+import type {
+  JobOperationReportRow,
+  ProductionJobOperation,
+} from '@/lib/types/production-job.type';
 import { ProductionJobStatus } from '@/lib/types/production-job.type';
 
 type JobOperationReportDialogProps = {
@@ -38,9 +41,8 @@ export function JobOperationReportDialog({
 
 export function resolveJobOperationReportDisabledReason(
   jobStatus: ProductionJobStatus,
-  operationType: OperationType,
-  isAssemblyBlocked?: boolean,
-  isManuallyClosed?: boolean,
+  operation: ProductionJobOperation,
+  isAssemblyBlocked: boolean,
 ): string | null {
   if (jobStatus === ProductionJobStatus.PENDING) {
     return 'Job chưa bắt đầu sản xuất — bấm "Xác nhận" ở trang Quản lý sản xuất trước.';
@@ -48,13 +50,19 @@ export function resolveJobOperationReportDisabledReason(
   if (jobStatus === ProductionJobStatus.SUSPENDED) {
     return 'Job đang treo vì NCR công đoạn — quyết định NCR trước khi báo cáo tiếp.';
   }
-  if (jobStatus !== ProductionJobStatus.IN_PROGRESS) {
+  const canReportWhileWaitingQc =
+    operation.inputQuantity !== null &&
+    jobStatus === ProductionJobStatus.WAITING_QC;
+  if (
+    jobStatus !== ProductionJobStatus.IN_PROGRESS &&
+    !canReportWhileWaitingQc
+  ) {
     return 'Job đã hoàn thành mọi công đoạn — không thể báo cáo thêm.';
   }
-  if (isManuallyClosed) {
+  if (operation.manualClosedAt !== null) {
     return 'Công đoạn đã đóng tay — mở lại công đoạn để nhập báo cáo.';
   }
-  if (operationType === OperationType.OUTSOURCE) {
+  if (operation.type === OperationType.OUTSOURCE) {
     return 'Công đoạn gia công ngoài tự cập nhật khi nhận hàng (OS-IN), không nhập tay.';
   }
   if (isAssemblyBlocked) {

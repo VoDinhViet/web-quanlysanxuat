@@ -26,8 +26,8 @@ import { decimalFormatter } from '@/lib/currency';
 import type { FileFieldValue } from '@/lib/file-field.schema';
 import type { JobOperationReportRow } from '@/lib/types/production-job.type';
 import {
+  canCloseWithoutReason,
   getRequiredQuantity,
-  hasReachedRequiredQuantity,
   roundDecimal,
 } from '@/lib/utils';
 
@@ -126,7 +126,8 @@ export function JobOperationReportForm({
 
             if (
               requiredQuantity !== null &&
-              hasReachedRequiredQuantity({ ...operation, completedQuantity }) &&
+              completedQuantity < requiredQuantity &&
+              canCloseWithoutReason({ ...operation, completedQuantity }) &&
               canClose
             ) {
               setClosePrompt({
@@ -174,7 +175,7 @@ export function JobOperationReportForm({
               </span>
               <div className="min-w-0 space-y-0.5">
                 <p className="font-medium text-foreground text-sm">
-                  Đã lưu báo cáo, công đoạn đạt mức yêu cầu
+                  Đã lưu báo cáo, công đoạn làm hết SL nhận được
                 </p>
                 <p className="text-muted-foreground text-xs leading-normal">
                   Đóng công đoạn để chuyển sang bước tiếp theo. Sau khi đóng

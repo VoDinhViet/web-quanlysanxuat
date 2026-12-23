@@ -90,8 +90,9 @@ export const operationProgressStatusDescriptions: Record<
   string
 > = {
   NOT_STARTED: 'SL hoàn thành = 0',
-  IN_PROGRESS: 'SL hoàn thành lớn hơn 0 và nhỏ hơn SL kế hoạch',
-  COMPLETED: 'SL hoàn thành đạt đủ SL kế hoạch',
+  IN_PROGRESS: 'SL hoàn thành lớn hơn 0 và chưa đạt mức yêu cầu',
+  COMPLETED:
+    'SL hoàn thành đạt SL kế hoạch trừ mức NG cho phép, hoặc đã đóng tay',
 };
 
 function resolveOperationProgressStatus(
@@ -500,9 +501,8 @@ function OperationReportButton({
 
   const disabledReason = resolveJobOperationReportDisabledReason(
     jobStatus,
-    operation.type,
+    operation,
     isAssemblyBlocked,
-    operation.manualClosedAt !== null,
   );
 
   return (

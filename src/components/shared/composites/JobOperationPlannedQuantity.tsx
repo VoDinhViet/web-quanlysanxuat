@@ -1,6 +1,6 @@
 import { decimalFormatter } from '@/lib/currency';
 import type { ProductionJobOperation } from '@/lib/types/production-job.type';
-import { cn } from '@/lib/utils';
+import { cn, getRequiredQuantity } from '@/lib/utils';
 
 type JobOperationPlannedQuantityProps = {
   operation: ProductionJobOperation;
@@ -24,7 +24,10 @@ export function JobOperationPlannedQuantity({
       <span
         className={cn(
           'font-semibold',
-          resolveInputClassName(inputQuantity, plannedQuantity),
+          resolveInputClassName(
+            inputQuantity,
+            getRequiredQuantity(operation) ?? plannedQuantity,
+          ),
         )}
       >
         {inputText}
@@ -34,8 +37,11 @@ export function JobOperationPlannedQuantity({
   );
 }
 
-function resolveInputClassName(inputQuantity: number, plannedQuantity: number) {
-  if (inputQuantity >= plannedQuantity) return 'text-success-ink';
+function resolveInputClassName(
+  inputQuantity: number,
+  requiredQuantity: number,
+) {
+  if (inputQuantity >= requiredQuantity) return 'text-success-ink';
   if (inputQuantity > 0) return 'text-warning-ink';
   return 'text-muted-foreground';
 }
