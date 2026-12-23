@@ -23,6 +23,7 @@ import type { InventoryRequisitionItemFormValue } from '@/features/inventory-req
 import {
   createInventoryRequisitionFormDefaultValues,
   resolveDefaultRequisitionQuantity,
+  toRequisitionLineSnapshot,
 } from '@/features/inventory-requisitions/schemas/create-inventory-requisition.schema';
 import { withForm } from '@/hooks/use-app-form';
 import { appTableFeatures } from '@/lib/table-features';
@@ -37,19 +38,7 @@ function buildPickedRequisitionItem(
     itemId: line.item.id,
     quantity: resolveDefaultRequisitionQuantity(line),
     note: '',
-    line: {
-      itemCode: line.item.code,
-      itemName: line.item.name,
-      unitName: line.unit.name,
-      itemImage: line.image,
-      bomQuantity: line.bomQuantity,
-      issuedQuantity: line.issuedQuantity,
-      awaitingIssueQuantity: line.awaitingIssueQuantity,
-      onHand: line.onHand,
-      reservedQuantity: line.reservedQuantity,
-      issuableQuantity: line.issuableQuantity,
-      availableQuantity: line.availableQuantity,
-    },
+    line: toRequisitionLineSnapshot(line),
   };
 }
 

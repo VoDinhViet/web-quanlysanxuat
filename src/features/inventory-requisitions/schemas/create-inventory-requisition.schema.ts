@@ -2,6 +2,7 @@ import { isValid, parseISO } from 'date-fns';
 import { z } from 'zod';
 
 import { vnZone } from '@/lib/time';
+import type { InventoryRequisitionLine } from '@/lib/types/inventory-requisition.type';
 import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
 import { roundDecimal } from '@/lib/utils';
 import { emptyToNull, emptyToUndefined } from '@/lib/zod-transforms';
@@ -144,6 +145,24 @@ export function resolveMaxRequisitionQuantity(
     return line.issuableQuantity;
   }
   return Math.min(remainingBom, line.issuableQuantity);
+}
+
+export function toRequisitionLineSnapshot(
+  line: InventoryRequisitionLine,
+): InventoryRequisitionItemFormValue['line'] {
+  return {
+    itemCode: line.item.code,
+    itemName: line.item.name,
+    unitName: line.unit.name,
+    itemImage: line.image,
+    bomQuantity: line.bomQuantity,
+    issuedQuantity: line.issuedQuantity,
+    awaitingIssueQuantity: line.awaitingIssueQuantity,
+    onHand: line.onHand,
+    reservedQuantity: line.reservedQuantity,
+    issuableQuantity: line.issuableQuantity,
+    availableQuantity: line.availableQuantity,
+  };
 }
 
 export function resolveDefaultRequisitionQuantity(

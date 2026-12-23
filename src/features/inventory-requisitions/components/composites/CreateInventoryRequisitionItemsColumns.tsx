@@ -24,6 +24,30 @@ const createInventoryRequisitionItemColumnHelper = createColumnHelper<
   InventoryRequisitionItemFormValue
 >();
 
+function resolveQuantityError(
+  item: InventoryRequisitionItemFormValue,
+): string | null {
+  if (item.quantity === undefined) {
+    return 'Vui lòng nhập SL lãnh';
+  }
+
+  if (item.quantity <= 0) {
+    return 'SL lãnh phải lớn hơn 0';
+  }
+
+  const { issuableQuantity } = item.line;
+  if (item.quantity > issuableQuantity) {
+    return `Vượt SL có thể lãnh (${decimalFormatter.format(issuableQuantity)})`;
+  }
+
+  const bomRemaining = resolveRemainingBomQuantity(item.line);
+  if (bomRemaining !== null && item.quantity > bomRemaining) {
+    return `Vượt SL BOM còn lại (${decimalFormatter.format(bomRemaining)})`;
+  }
+
+  return null;
+}
+
 type BuildCreateInventoryRequisitionItemColumnsArgs = {
   itemsField: AnyFieldApi;
   disabled?: boolean;
@@ -141,11 +165,7 @@ export function buildCreateInventoryRequisitionItemColumns({
       meta: { headerClassName: 'w-36 text-right' },
       cell: ({ row }) => {
         const item = row.original;
-        const { issuableQuantity } = item.line;
-        const quantity = item.quantity ?? 0;
-        const exceedsIssuable = quantity > issuableQuantity;
-        const bomRemaining = resolveRemainingBomQuantity(item.line);
-        const exceedsBom = bomRemaining !== null && quantity > bomRemaining;
+        const quantityError = resolveQuantityError(item);
 
         return (
           <div>
@@ -157,15 +177,9 @@ export function buildCreateInventoryRequisitionItemColumns({
                 itemsField.replaceValue(row.index, { ...item, quantity: value })
               }
             />
-            {exceedsIssuable && (
+            {quantityError && (
               <p className="mt-1 text-right text-xs text-destructive">
-                Vượt SL có thể lãnh ({decimalFormatter.format(issuableQuantity)}
-                )
-              </p>
-            )}
-            {!exceedsIssuable && exceedsBom && (
-              <p className="mt-1 text-right text-xs text-destructive">
-                Vượt SL BOM còn lại ({decimalFormatter.format(bomRemaining)})
+                {quantityError}
               </p>
             )}
           </div>

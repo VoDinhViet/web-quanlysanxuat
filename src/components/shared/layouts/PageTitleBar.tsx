@@ -50,7 +50,7 @@ function PageBreadcrumbs({ breadcrumbs }: PageBreadcrumbsProps) {
           const isLast = index === breadcrumbs.length - 1;
 
           return (
-            <Fragment key={breadcrumb.href ?? breadcrumb.label}>
+            <Fragment key={breadcrumb.label}>
               <BreadcrumbItem>
                 {isLast ? (
                   <BreadcrumbPage>{breadcrumb.label}</BreadcrumbPage>

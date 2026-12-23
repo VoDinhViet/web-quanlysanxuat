@@ -11,6 +11,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { currentUserQueryOptions } from '@/features/auth/api';
+import { requisitionLinesQueryOptions } from '@/features/inventory-requisitions/api/options';
 import { createInventoryRequisition } from '@/features/inventory-requisitions/api/server-functions/create-inventory-requisition.api';
 import { CreateInventoryRequisitionInfoSection } from '@/features/inventory-requisitions/components/sections/CreateInventoryRequisitionInfoSection';
 import { CreateInventoryRequisitionItemsSection } from '@/features/inventory-requisitions/components/sections/CreateInventoryRequisitionItemsSection';
@@ -25,6 +26,7 @@ import type { CreateInventoryRequisitionSchema } from '@/features/inventory-requ
 import {
   createInventoryRequisitionFormDefaultValues,
   createInventoryRequisitionSchema,
+  toRequisitionLineSnapshot,
 } from '@/features/inventory-requisitions/schemas/create-inventory-requisition.schema';
 import { productionJobQueryOptions } from '@/features/production-jobs/api';
 import { useAppForm } from '@/hooks/use-app-form';
@@ -51,6 +53,38 @@ export function CreateInventoryRequisitionForm() {
 
   const { data: currentUser } = useQuery(currentUserQueryOptions);
 
+  async function refreshPickedLines() {
+    const { type, productionJobId, productionJobOperationId, items } =
+      form.state.values;
+    const isFromJob = type === InventoryRequisitionType.PRODUCTION;
+
+    const refreshedItems = await Promise.all(
+      items.map(async (item) => {
+        const lines = await queryClient.fetchQuery({
+          ...requisitionLinesQueryOptions({
+            productionJobId: isFromJob ? productionJobId : undefined,
+            productionJobOperationId:
+              isFromJob && productionJobOperationId
+                ? productionJobOperationId
+                : undefined,
+            page: 1,
+            limit: 100,
+            q: item.line.itemCode,
+          }),
+          staleTime: 0,
+        });
+        const line = lines.data.find((found) => found.item.id === item.itemId);
+        if (!line) return item;
+        return { ...item, line: toRequisitionLineSnapshot(line) };
+      }),
+    );
+
+    form.setFieldValue('items', refreshedItems);
+    await queryClient.invalidateQueries({
+      queryKey: ['inventory-requisitions', 'lines'],
+    });
+  }
+
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: (value: CreateInventoryRequisitionSchema) =>
       createInventoryRequisitionFn({ data: value }),
@@ -64,7 +98,10 @@ export function CreateInventoryRequisitionForm() {
         search: { page: 1, limit: 10 },
       });
     },
-    onError: (error) => toast.error(error.message),
+    onError: async (error) => {
+      toast.error(error.message);
+      await refreshPickedLines();
+    },
   });
 
   const form = useAppForm({
