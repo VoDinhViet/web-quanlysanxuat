@@ -27,7 +27,7 @@ const postFinishedGoodsReceiptSchema = z.object({
   lines: z.array(
     z.object({
       receiptItemId: z.uuid(),
-      actualQuantity: z.number().positive('Số lượng thực đếm phải lớn hơn 0'),
+      actualQuantity: z.number().nonnegative('Số lượng thực đếm không được âm'),
       note: z
         .string()
         .trim()

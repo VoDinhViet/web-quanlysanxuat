@@ -63,8 +63,8 @@ function resolveCountedLineError(
   countedLine: CountedLine,
 ): string | null {
   const { actualQuantity, note } = countedLine;
-  if (actualQuantity === undefined || actualQuantity <= 0) {
-    return 'Nhập số lượng thực đếm lớn hơn 0 (không nhận được gì thì hủy phiếu).';
+  if (actualQuantity === undefined) {
+    return 'Nhập số lượng thực đếm (không nhận được gì thì nhập 0).';
   }
   if (actualQuantity > orderedQuantity) {
     return 'Không được lớn hơn số lượng trên phiếu.';

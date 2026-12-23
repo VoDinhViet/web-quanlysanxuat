@@ -20,6 +20,8 @@ function resolveCloseJobOperationErrorMessage(error: unknown): string {
       return 'SL đạt chưa chạm mức yêu cầu của công đoạn, hãy nhập lý do để đóng thiếu.';
     case 'production_execution.error.operation_ncr_pending':
       return 'Công đoạn còn NCR chưa đóng. Hoàn thành LSX làm mới hoặc bấm Không tạo LSX trước.';
+    case 'production_execution.error.outsourced_goods_pending':
+      return 'Hàng còn ở nhà cung cấp và chưa nhận được cái nào. Nhận hàng về hoặc huỷ phiếu gửi gia công trước.';
     case 'production_execution.error.operation_not_assigned':
       return 'Bạn không được phân công công đoạn này.';
     case 'auth.error.forbidden':
