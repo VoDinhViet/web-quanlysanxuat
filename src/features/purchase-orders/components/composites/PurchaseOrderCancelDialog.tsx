@@ -1,18 +1,10 @@
-import type { IconProps } from '@solar-icons/react';
-import {
-  ArrowRight,
-  CheckCircle,
-  CloseCircle,
-  DocumentText,
-  Lock,
-  PenNewSquare,
-} from '@solar-icons/react';
+import { CloseCircle } from '@solar-icons/react';
 import { revalidateLogic } from '@tanstack/react-form';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
 import { cn } from 'cn';
-import type { ComponentType, ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import { useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
@@ -149,47 +141,14 @@ function PurchaseOrderCancelForm({
               value="reopen"
               checked={reopenQuotation}
               disabled={!purchaseOrder.canReopenQuotation}
-              icon={PenNewSquare}
-              tone="info"
               title="Mở lại báo giá để sửa giá và đặt lại"
-              description="Các đơn chờ xác nhận khác của báo giá này sẽ bị xoá và tự tạo lại khi duyệt lại."
-              flow={[
-                {
-                  label: 'Đơn đặt hàng NCC: Đã hủy',
-                  tone: 'destructive',
-                  icon: CloseCircle,
-                },
-                {
-                  label: `${quotation.code}: ${purchaseQuotationStatusLabels[PurchaseQuotationStatus.DRAFT]}`,
-                  tone: 'warning',
-                  icon: DocumentText,
-                },
-                {
-                  label: 'Sửa giá → duyệt lại → đặt lại',
-                  tone: 'success',
-                  icon: CheckCircle,
-                },
-              ]}
+              description={`${quotation.code} về ${purchaseQuotationStatusLabels[PurchaseQuotationStatus.DRAFT]}. Sửa giá, duyệt lại rồi đặt lại; các đơn chờ xác nhận khác của báo giá này bị xoá và tự tạo lại.`}
             />
             <QuotationChoice
               value="keep"
               checked={!reopenQuotation}
-              icon={Lock}
-              tone="warning"
               title="Không mua nữa"
               description="Nếu đây là đơn cuối cùng của báo giá, báo giá cũng được huỷ để dòng đề xuất quay về Chờ mua."
-              flow={[
-                {
-                  label: 'Đơn đặt hàng NCC: Đã hủy',
-                  tone: 'destructive',
-                  icon: CloseCircle,
-                },
-                {
-                  label: `${quotation.code}: ${purchaseQuotationStatusLabels[PurchaseQuotationStatus.CANCELLED]} (nếu hết đơn)`,
-                  tone: 'destructive',
-                  icon: CloseCircle,
-                },
-              ]}
             />
           </RadioGroup>
           {purchaseOrder.reopenBlockedBy.length > 0 ? (
@@ -234,7 +193,7 @@ function PurchaseOrderCancelForm({
           onClick={onClose}
           disabled={mutation.isPending}
         >
-          Hủy
+          Đóng
         </Button>
         <Button
           type="submit"
@@ -248,41 +207,20 @@ function PurchaseOrderCancelForm({
   );
 }
 
-type ChoiceTone = 'info' | 'warning' | 'success' | 'destructive';
-
-type FlowStep = {
-  label: string;
-  tone: ChoiceTone;
-  icon: ComponentType<IconProps>;
-};
-
 type QuotationChoiceProps = {
   value: string;
   checked: boolean;
   disabled?: boolean;
-  icon: ComponentType<IconProps>;
-  tone: ChoiceTone;
   title: string;
   description: string;
-  flow: FlowStep[];
-};
-
-const toneStyles: Record<ChoiceTone, string> = {
-  info: 'bg-info/10 text-info',
-  warning: 'bg-warning/15 text-warning',
-  success: 'bg-success/10 text-success',
-  destructive: 'bg-destructive/10 text-destructive',
 };
 
 function QuotationChoice({
   value,
   checked,
   disabled,
-  icon: Icon,
-  tone,
   title,
   description,
-  flow,
 }: QuotationChoiceProps) {
   const radioId = useId();
 
@@ -295,44 +233,18 @@ function QuotationChoice({
         disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
       )}
     >
-      <span
-        className={cn(
-          'flex size-9 shrink-0 items-center justify-center rounded-md',
-          toneStyles[tone],
-        )}
-      >
-        <Icon weight="Bold" className="size-5" />
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <span className="text-sm font-medium uppercase">{title}</span>
-        <span className="text-xs leading-normal text-muted-foreground">
-          {description}
-        </span>
-        <span className="flex flex-wrap items-center gap-1.5">
-          {flow.map((step, index) => (
-            <span key={step.label} className="flex items-center gap-1.5">
-              {index > 0 && (
-                <ArrowRight className="size-3 text-muted-foreground" />
-              )}
-              <span
-                className={cn(
-                  'flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium',
-                  toneStyles[step.tone],
-                )}
-              >
-                <step.icon weight="Bold" className="size-3" />
-                {step.label}
-              </span>
-            </span>
-          ))}
-        </span>
-      </span>
       <RadioGroupItem
         id={radioId}
         value={value}
         disabled={disabled}
         className="mt-0.5"
       />
+      <span className="flex min-w-0 flex-col gap-1">
+        <span className="text-sm font-medium">{title}</span>
+        <span className="text-xs leading-normal text-muted-foreground">
+          {description}
+        </span>
+      </span>
     </label>
   );
 }

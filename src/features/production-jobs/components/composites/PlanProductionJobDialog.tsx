@@ -5,18 +5,12 @@ import {
   parseISO,
   startOfDay,
 } from 'date-fns';
-import {
-  AlertTriangle,
-  Calendar,
-  CheckCircle2,
-  Clock,
-  Info,
-  Truck,
-} from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Info } from 'lucide-react';
 import type { ReactElement } from 'react';
 import { useMemo, useState } from 'react';
 import { TableQueryError } from '@/components/shared/primitives/TableQueryError';
 import { TableQueryLoading } from '@/components/shared/primitives/TableQueryLoading';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -34,7 +28,6 @@ import { useOperationSchedule } from '@/features/production-jobs/hooks/use-opera
 import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import type { ProductionJobDetail } from '@/lib/types/production-job.type';
-import { cn } from '@/lib/utils';
 
 type PlanProductionJobDialogProps = {
   job: ProductionJobDetail;
@@ -200,80 +193,43 @@ function PlanJobProgressHeader({
 
   const totalLeadtime = schedule.reduce((sum, r) => sum + r.leadtime, 0);
 
+  let plannedEndLabel = '—';
+  if (finalPlannedDueDate) {
+    plannedEndLabel = `${format(finalPlannedDueDate, 'dd/MM/yyyy')} (${totalLeadtime} ngày làm việc)`;
+  }
+
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
-      <div className="flex flex-col justify-between rounded-lg border border-border/80 bg-card p-2.5 shadow-xs sm:p-3">
-        <div className="flex items-center gap-1.5 text-xs font-medium tracking-wide text-muted-foreground uppercase sm:text-xs">
-          <Calendar className="size-3.5 shrink-0 text-primary" />
-          <span className="truncate">Bắt đầu</span>
-        </div>
-        <div className="mt-1.5 sm:mt-2">
-          <div className="text-xs font-medium text-foreground sm:text-sm">
-            {format(parseISO(startDateStr, { in: vnZone }), 'dd/MM/yyyy')}
-          </div>
-          <div className="mt-0.5 truncate text-xs text-muted-foreground">
-            PO: {job.order.buyerPoNo ?? job.order.code}
-          </div>
-        </div>
-      </div>
+    <dl className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border border-border/60 px-3 py-2.5 text-sm">
+      <PlanFact
+        label="Bắt đầu"
+        value={format(parseISO(startDateStr, { in: vnZone }), 'dd/MM/yyyy')}
+      />
+      <PlanFact label="Dự kiến xong" value={plannedEndLabel} />
+      <PlanFact
+        label="Hạn giao"
+        value={orderDueDate ? format(orderDueDate, 'dd/MM/yyyy') : '—'}
+      />
+      <PlanFact label="PO" value={job.order.buyerPoNo ?? job.order.code} />
+      {isLate ? (
+        <Badge variant="destructive" className="ml-auto">
+          <AlertTriangle className="size-3" />
+          Trễ {daysDiff} ngày
+        </Badge>
+      ) : (
+        <Badge variant="success" className="ml-auto">
+          <CheckCircle2 className="size-3" />
+          Kịp hạn giao
+        </Badge>
+      )}
+    </dl>
+  );
+}
 
-      <div className="flex flex-col justify-between rounded-lg border border-border/80 bg-card p-2.5 shadow-xs sm:p-3">
-        <div className="flex items-center gap-1.5 text-xs font-medium tracking-wide text-muted-foreground uppercase sm:text-xs">
-          <Clock className="size-3.5 shrink-0 text-primary" />
-          <span className="truncate">Dự kiến xong</span>
-        </div>
-        <div className="mt-1.5 sm:mt-2">
-          <div className="text-xs font-medium text-foreground sm:text-sm">
-            {finalPlannedDueDate
-              ? format(finalPlannedDueDate, 'dd/MM/yyyy')
-              : '—'}
-          </div>
-          <div className="mt-0.5 text-xs text-muted-foreground">
-            {totalLeadtime} ngày làm việc
-          </div>
-        </div>
-      </div>
-
-      <div className="flex flex-col justify-between rounded-lg border border-border/80 bg-card p-2.5 shadow-xs sm:p-3">
-        <div className="flex items-center gap-1.5 text-xs font-medium tracking-wide text-muted-foreground uppercase sm:text-xs">
-          <Truck className="size-3.5 shrink-0 text-primary" />
-          <span className="truncate">Hạn giao</span>
-        </div>
-        <div className="mt-1.5 sm:mt-2">
-          <div className="text-xs font-medium text-foreground sm:text-sm">
-            {orderDueDate ? format(orderDueDate, 'dd/MM/yyyy') : '—'}
-          </div>
-          <div className="mt-0.5 text-xs text-muted-foreground">
-            Theo đơn hàng
-          </div>
-        </div>
-      </div>
-
-      <div
-        className={cn(
-          'flex flex-col justify-between rounded-lg border p-2.5 shadow-xs transition-colors sm:p-3',
-          isLate
-            ? 'border-destructive/30 bg-destructive/10 text-destructive dark:bg-destructive/15'
-            : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
-        )}
-      >
-        <div className="flex items-center gap-1.5 text-xs font-medium tracking-wide uppercase sm:text-xs">
-          {isLate ? (
-            <AlertTriangle className="size-3.5 shrink-0" />
-          ) : (
-            <CheckCircle2 className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-          )}
-          <span className="truncate">Tiến độ</span>
-        </div>
-        <div className="mt-1.5 sm:mt-2">
-          <div className="text-xs font-semibold sm:text-sm">
-            {isLate ? `Trễ ${daysDiff} ngày` : 'Kịp hạn giao'}
-          </div>
-          <div className="mt-0.5 text-xs opacity-85">
-            {isLate ? 'Vượt ngày giao' : 'Đạt cam kết'}
-          </div>
-        </div>
-      </div>
+function PlanFact({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex gap-1.5">
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="font-medium text-foreground tabular-nums">{value}</dd>
     </div>
   );
 }

@@ -117,19 +117,15 @@ function PurchaseOrderCloseForm({
       noValidate
       className="flex min-w-0 flex-col gap-5"
     >
-      <DialogHeader className="flex-row items-start gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-destructive">
-          <LockKeyhole weight="Bold" className="size-5" />
-        </span>
-        <div className="flex flex-col gap-1">
-          <DialogTitle className="text-base font-medium">
-            Đóng sớm đơn đặt hàng NCC {purchaseOrder.code}
-          </DialogTitle>
-          <DialogDescription className="text-xs leading-normal">
-            Chỉ ghi nhận phần hàng đã nhập. Phần chưa về sẽ bị bỏ khỏi đơn và
-            không thể hoàn tác.
-          </DialogDescription>
-        </div>
+      <DialogHeader className="gap-1">
+        <DialogTitle className="flex items-center gap-2 text-base font-medium">
+          <LockKeyhole className="size-4 text-destructive" />
+          Đóng sớm đơn đặt hàng NCC {purchaseOrder.code}
+        </DialogTitle>
+        <DialogDescription className="text-xs leading-normal">
+          Chỉ ghi nhận phần hàng đã nhập. Phần chưa về sẽ bị bỏ khỏi đơn và
+          không thể hoàn tác.
+        </DialogDescription>
       </DialogHeader>
 
       <PurchaseOrderCloseSummary
@@ -151,11 +147,7 @@ function PurchaseOrderCloseForm({
         )}
       </form.AppField>
 
-      <PurchaseOrderCloseOutcomes
-        closedAmount={closedAmount}
-        currency={purchaseOrder.currency}
-        shortCount={shortCount}
-      />
+      <PurchaseOrderCloseOutcomes shortCount={shortCount} />
 
       {mutation.error ? (
         <p className="text-sm text-destructive">{mutation.error.message}</p>

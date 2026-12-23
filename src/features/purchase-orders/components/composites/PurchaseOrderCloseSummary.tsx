@@ -1,17 +1,5 @@
-import type { IconProps } from '@solar-icons/react';
-import { Bill, DangerTriangle, WalletMoney } from '@solar-icons/react';
-import type { ComponentType } from 'react';
 import { currencyUnitLabels, decimalFormatter } from '@/lib/currency';
 import type { Currency } from '@/lib/types/order.type';
-import { cn } from '@/lib/utils';
-
-type SummaryTone = 'info' | 'success' | 'warning';
-
-const toneStyles: Record<SummaryTone, string> = {
-  info: 'bg-info/10 text-info',
-  success: 'bg-success/10 text-success',
-  warning: 'bg-warning/15 text-warning',
-};
 
 type PurchaseOrderCloseSummaryProps = {
   originalAmount: number;
@@ -27,53 +15,26 @@ export function PurchaseOrderCloseSummary({
   shortCount,
 }: PurchaseOrderCloseSummaryProps) {
   return (
-    <div className="grid gap-2 sm:grid-cols-3">
-      <SummaryTile
-        icon={Bill}
-        tone="info"
-        label="Đặt ban đầu"
-        value={`${decimalFormatter.format(originalAmount)} ${currencyUnitLabels[currency]}`}
-      />
-      <SummaryTile
-        icon={WalletMoney}
-        tone="success"
-        label="Chốt theo đã nhập"
-        value={`${decimalFormatter.format(closedAmount)} ${currencyUnitLabels[currency]}`}
-      />
-      <SummaryTile
-        icon={DangerTriangle}
-        tone="warning"
-        label="Phần thiếu"
-        value={`${shortCount} dòng`}
-      />
-    </div>
-  );
-}
-
-type SummaryTileProps = {
-  icon: ComponentType<IconProps>;
-  tone: SummaryTone;
-  label: string;
-  value: string;
-};
-
-function SummaryTile({ icon: Icon, tone, label, value }: SummaryTileProps) {
-  return (
-    <div className="flex items-center gap-3 rounded-lg border p-3">
-      <span
-        className={cn(
-          'flex size-9 shrink-0 items-center justify-center rounded-md',
-          toneStyles[tone],
-        )}
-      >
-        <Icon weight="Bold" className="size-5" />
-      </span>
-      <span className="flex min-w-0 flex-col">
-        <span className="text-xs text-muted-foreground">{label}</span>
-        <span className="truncate text-sm font-medium tabular-nums">
-          {value}
-        </span>
-      </span>
-    </div>
+    <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+      <div className="flex gap-1.5">
+        <dt className="text-muted-foreground">Đặt ban đầu</dt>
+        <dd className="font-medium tabular-nums">
+          {decimalFormatter.format(originalAmount)}{' '}
+          {currencyUnitLabels[currency]}
+        </dd>
+      </div>
+      <div className="flex gap-1.5">
+        <dt className="text-muted-foreground">Chốt theo đã nhập</dt>
+        <dd className="font-medium tabular-nums">
+          {decimalFormatter.format(closedAmount)} {currencyUnitLabels[currency]}
+        </dd>
+      </div>
+      <div className="flex gap-1.5">
+        <dt className="text-muted-foreground">Phần thiếu</dt>
+        <dd className="font-medium text-destructive tabular-nums">
+          {shortCount} dòng
+        </dd>
+      </div>
+    </dl>
   );
 }
