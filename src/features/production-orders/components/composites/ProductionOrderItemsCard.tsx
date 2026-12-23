@@ -86,7 +86,7 @@ export const ProductionOrderItemsCard = withForm({
               >
                 <form.Field name={`items[${index}].quantity`}>
                   {(field) => (
-                    <div className="ml-auto flex w-24 flex-col items-end gap-1">
+                    <div className="ml-auto flex w-28 flex-col items-end gap-1">
                       <NumericCellInput
                         min={0}
                         value={field.state.value}

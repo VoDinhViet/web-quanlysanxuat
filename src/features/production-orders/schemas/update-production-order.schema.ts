@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { decimalFormatter } from '@/lib/currency';
+
 export const updateProductionOrderItemSchema = z
   .object({
     orderItemId: z.uuid(),
@@ -27,7 +29,7 @@ export const updateProductionOrderItemSchema = z
     if (item.ngQuantity !== undefined && item.ngQuantity > item.quantity) {
       context.addIssue({
         code: 'custom',
-        message: 'NG không vượt số lượng sản xuất',
+        message: `Tối đa ${decimalFormatter.format(item.quantity)}`,
         path: ['ngQuantity'],
       });
     }

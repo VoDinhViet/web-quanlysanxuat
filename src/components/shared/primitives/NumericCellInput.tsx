@@ -1,3 +1,4 @@
+import type { FocusEventHandler } from 'react';
 import { useState } from 'react';
 import { NumericFormat } from 'react-number-format';
 
@@ -14,6 +15,8 @@ type NumericCellInputProps = {
   decimalScale?: number;
   className?: string;
   'aria-label'?: string;
+  'aria-invalid'?: boolean;
+  onFocus?: FocusEventHandler<HTMLInputElement>;
 };
 
 export function NumericCellInput({
@@ -26,6 +29,8 @@ export function NumericCellInput({
   decimalScale = 4,
   className,
   'aria-label': ariaLabel,
+  'aria-invalid': ariaInvalid,
+  onFocus,
 }: NumericCellInputProps) {
   const [localValue, setLocalValue] = useState(value);
   const [syncedValue, setSyncedValue] = useState(value);
@@ -63,8 +68,10 @@ export function NumericCellInput({
       }}
       placeholder={placeholder}
       aria-label={ariaLabel}
+      aria-invalid={ariaInvalid}
       onValueChange={(values) => setLocalValue(values.floatValue)}
       onBlur={commit}
+      onFocus={onFocus}
       disabled={disabled}
     />
   );

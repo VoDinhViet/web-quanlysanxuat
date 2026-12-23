@@ -1,16 +1,15 @@
 import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
 import { FieldError } from '@/components/ui/field';
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+} from '@/components/ui/input-group';
 import { updateProductionOrderFormDefaultValues } from '@/features/production-orders/schemas/update-production-order.schema';
 import { withForm } from '@/hooks/use-app-form';
 import { decimalFormatter } from '@/lib/currency';
 import type { ProductionOrderDetailItem } from '@/lib/types/production-order.type';
+import { cn } from '@/lib/utils';
 
 type ProductionOrderAcceptedNgTextProps = {
   item: ProductionOrderDetailItem;
@@ -38,6 +37,25 @@ function formatAcceptedNgQuantity(
   return `${decimalFormatter.format((quantity * ngPercent) / 100)} ${unitName}`;
 }
 
+function getAcceptedNgMode(index: number, isQuantity: boolean) {
+  if (isQuantity) {
+    return {
+      unit: 'QUANTITY',
+      name: `items[${index}].ngQuantity` as const,
+      max: undefined,
+      decimalScale: 4,
+      inputLabel: 'NG chấp nhận theo số lượng',
+    };
+  }
+  return {
+    unit: 'PERCENT',
+    name: `items[${index}].ngPercent` as const,
+    max: 100,
+    decimalScale: 2,
+    inputLabel: 'NG chấp nhận theo %',
+  };
+}
+
 export const ProductionOrderAcceptedNgCell = withForm({
   defaultValues: updateProductionOrderFormDefaultValues,
   props: {
@@ -51,6 +69,18 @@ export const ProductionOrderAcceptedNgCell = withForm({
       { value: 'QUANTITY', label: unitName },
     ];
 
+    const selectUnit = (selectedUnit: string) => {
+      const isQuantity = selectedUnit === 'QUANTITY';
+      form.setFieldValue(
+        `items[${index}].ngPercent`,
+        isQuantity ? undefined : 0,
+      );
+      form.setFieldValue(
+        `items[${index}].ngQuantity`,
+        isQuantity ? 0 : undefined,
+      );
+    };
+
     return (
       <form.Subscribe
         selector={(state) => ({
@@ -59,89 +89,76 @@ export const ProductionOrderAcceptedNgCell = withForm({
           ngPercent: state.values.items[index]?.ngPercent ?? 0,
         })}
       >
-        {({ isQuantity, quantity, ngPercent }) => (
-          <div className="ml-auto flex w-40 flex-col items-end gap-1">
-            <div className="flex items-start justify-end gap-1">
-              {isQuantity ? (
-                <form.Field name={`items[${index}].ngQuantity`}>
-                  {(field) => (
-                    <div className="flex w-16 flex-col items-end gap-1">
+        {({ isQuantity, quantity, ngPercent }) => {
+          const mode = getAcceptedNgMode(index, isQuantity);
+
+          return (
+            <form.Field key={mode.unit} name={mode.name}>
+              {(field) => {
+                const isInvalid = field.state.meta.errors.length > 0;
+
+                return (
+                  <div className="flex items-center justify-end gap-2">
+                    {isInvalid && (
+                      <FieldError
+                        errors={field.state.meta.errors}
+                        className="text-xs whitespace-nowrap"
+                      />
+                    )}
+                    {!isInvalid && !isQuantity && (
+                      <span className="text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+                        ={' '}
+                        {formatAcceptedNgQuantity(
+                          quantity,
+                          ngPercent,
+                          unitName,
+                        )}
+                      </span>
+                    )}
+                    <InputGroup className="h-8 w-44 bg-card focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/35">
                       <NumericCellInput
+                        onFocus={(event) => {
+                          const input = event.target;
+                          requestAnimationFrame(() => input.select());
+                        }}
                         min={0}
+                        max={mode.max}
+                        decimalScale={mode.decimalScale}
                         value={field.state.value}
                         onValueChange={field.handleChange}
                         disabled={isSaving}
-                        aria-label="NG chấp nhận theo số lượng"
+                        className="h-full border-0 bg-transparent text-right shadow-none focus-visible:ring-0 aria-invalid:ring-0"
+                        aria-invalid={isInvalid}
+                        aria-label={mode.inputLabel}
                       />
-                      <FieldError
-                        errors={field.state.meta.errors}
-                        className="text-right text-xs"
-                      />
-                    </div>
-                  )}
-                </form.Field>
-              ) : (
-                <form.Field name={`items[${index}].ngPercent`}>
-                  {(field) => (
-                    <div className="flex w-16 flex-col items-end gap-1">
-                      <NumericCellInput
-                        min={0}
-                        max={100}
-                        decimalScale={2}
-                        value={field.state.value}
-                        onValueChange={field.handleChange}
-                        disabled={isSaving}
-                        aria-label="NG chấp nhận theo %"
-                      />
-                      <FieldError
-                        errors={field.state.meta.errors}
-                        className="text-right text-xs"
-                      />
-                    </div>
-                  )}
-                </form.Field>
-              )}
-              <Select
-                items={unitOptions}
-                value={isQuantity ? 'QUANTITY' : 'PERCENT'}
-                onValueChange={(mode) => {
-                  form.setFieldValue(
-                    `items[${index}].ngPercent`,
-                    mode === 'PERCENT' ? 0 : undefined,
-                  );
-                  form.setFieldValue(
-                    `items[${index}].ngQuantity`,
-                    mode === 'QUANTITY' ? 0 : undefined,
-                  );
-                }}
-                disabled={isSaving}
-              >
-                <SelectTrigger
-                  aria-label="Đơn vị NG chấp nhận"
-                  className="h-8 w-20 text-xs"
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {unitOptions.map((option) => (
-                    <SelectItem
-                      key={option.value}
-                      value={option.value}
-                      className="text-xs"
-                    >
-                      {option.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            {isQuantity ? null : (
-              <span className="text-xs text-muted-foreground tabular-nums">
-                = {formatAcceptedNgQuantity(quantity, ngPercent, unitName)}
-              </span>
-            )}
-          </div>
-        )}
+                      <InputGroupAddon align="inline-end" className="gap-0.5">
+                        {unitOptions.map((option) => (
+                          <InputGroupButton
+                            key={option.value}
+                            aria-pressed={option.value === mode.unit}
+                            className={cn(
+                              'min-w-7',
+                              option.value === mode.unit &&
+                                'bg-foreground/8 font-semibold text-foreground',
+                            )}
+                            disabled={isSaving}
+                            onClick={() => {
+                              if (option.value !== mode.unit) {
+                                selectUnit(option.value);
+                              }
+                            }}
+                          >
+                            {option.label}
+                          </InputGroupButton>
+                        ))}
+                      </InputGroupAddon>
+                    </InputGroup>
+                  </div>
+                );
+              }}
+            </form.Field>
+          );
+        }}
       </form.Subscribe>
     );
   },
