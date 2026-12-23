@@ -1,18 +1,11 @@
 import { Diskette, Magnifier, UsersGroupRounded } from '@solar-icons/react';
-import {
-  keepPreviousData,
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { flexRender, useTable } from '@tanstack/react-table';
 import { Loader2 } from 'lucide-react';
 import type { ReactElement } from 'react';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
-import { useDebounceValue } from 'usehooks-ts';
-import { Pagination } from '@/components/shared/composites/Pagination';
 import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
 import { Button } from '@/components/ui/button';
 import {
@@ -36,10 +29,8 @@ import {
 import { operationAssignmentIdsQueryOptions } from '@/features/operations/api/options';
 import { setOperationAssignments } from '@/features/operations/api/server-functions/set-operation-assignments.api';
 import { buildAssignableUserColumns } from '@/features/operations/components/composites/AssignableUsersTableColumns';
-import { usersQueryOptions } from '@/features/users/api';
+import { useGetUserOptions } from '@/features/users/api';
 import { appTableFeatures } from '@/lib/table-features';
-
-const PAGE_SIZE = 10;
 
 type OperationAssignmentsDialogProps = {
   operationId: string;
@@ -83,25 +74,20 @@ function OperationAssignmentsEditor({
   const setOperationAssignmentsFn = useServerFn(setOperationAssignments);
 
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
-  const [page, setPage] = useState(1);
-  const [q, setQ] = useState('');
-  const [debouncedQ] = useDebounceValue(q, 300);
-
-  const usersQuery = useQuery({
-    ...usersQueryOptions({
-      page,
-      limit: PAGE_SIZE,
-      q: debouncedQ.trim() || undefined,
-      status: 'WORKING',
-      excludeOperationId: operationId,
-    }),
-    placeholderData: keepPreviousData,
-  });
-  const pageUsers = useMemo(
-    () => usersQuery.data?.data ?? [],
-    [usersQuery.data],
+  const { users, isFetching, onSearchChange } = useGetUserOptions();
+  const assignedIdsQuery = useQuery(
+    operationAssignmentIdsQueryOptions(operationId),
   );
-  const pagination = usersQuery.data?.pagination;
+  const { data: assignedIds } = assignedIdsQuery;
+  const assignableUsers = useMemo(() => {
+    if (!assignedIds) {
+      return [];
+    }
+
+    return users.filter((user) => !assignedIds.includes(user.id));
+  }, [users, assignedIds]);
+  const isLoading =
+    assignedIdsQuery.isPending || (isFetching && users.length === 0);
 
   const { mutate: save, isPending } = useMutation({
     mutationFn: async () => {
@@ -130,7 +116,7 @@ function OperationAssignmentsEditor({
     () =>
       buildAssignableUserColumns({
         selectedIds,
-        pageUsers,
+        assignableUsers,
         onToggle: (userId) =>
           setSelectedIds((prev) => {
             const next = new Set(prev);
@@ -141,10 +127,10 @@ function OperationAssignmentsEditor({
             }
             return next;
           }),
-        onTogglePage: (checked) =>
+        onToggleAll: (checked) =>
           setSelectedIds((prev) => {
             const next = new Set(prev);
-            for (const user of pageUsers) {
+            for (const user of assignableUsers) {
               if (checked) {
                 next.add(user.id);
               } else {
@@ -154,11 +140,11 @@ function OperationAssignmentsEditor({
             return next;
           }),
       }),
-    [selectedIds, pageUsers],
+    [selectedIds, assignableUsers],
   );
 
   const table = useTable({
-    data: pageUsers,
+    data: assignableUsers,
     columns,
     features: appTableFeatures,
   });
@@ -171,7 +157,8 @@ function OperationAssignmentsEditor({
         </DialogTitle>
         <DialogDescription className="text-xs leading-normal">
           Chỉ hiện nhân sự chưa thuộc công đoạn này. Tick chọn nhiều người cùng
-          lúc; lựa chọn được giữ khi chuyển trang.
+          lúc; lựa chọn được giữ khi đổi từ khoá. Mỗi lần tìm hiện tối đa 100
+          người.
         </DialogDescription>
       </DialogHeader>
 
@@ -181,17 +168,13 @@ function OperationAssignmentsEditor({
             aria-label="Tìm nhân sự"
             className="pr-9 text-xs placeholder:text-muted-foreground/75"
             placeholder="Tìm theo mã hoặc tên..."
-            value={q}
             disabled={isPending}
-            onChange={(event) => {
-              setQ(event.target.value);
-              setPage(1);
-            }}
+            onChange={(event) => onSearchChange(event.target.value)}
           />
           <Magnifier className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
         </div>
 
-        <div className="overflow-x-auto rounded-md border border-border/50 bg-card">
+        <div className="max-h-[50vh] overflow-auto rounded-md border border-border/50 bg-card">
           <Table aria-label="Danh sách nhân sự để phân công">
             <TableHeader className="[&>tr]:h-12 [&>tr]:hover:bg-muted/45">
               <TableRow>
@@ -216,18 +199,7 @@ function OperationAssignmentsEditor({
                     <TableEmpty
                       icon={UsersGroupRounded}
                       colSpan={columns.length}
-                      title={
-                        usersQuery.isPending
-                          ? 'Đang tải...'
-                          : usersQuery.isError
-                            ? usersQuery.error.message
-                            : 'Không tìm thấy kết quả'
-                      }
-                      description={
-                        usersQuery.isPending || usersQuery.isError
-                          ? undefined
-                          : 'Thử một từ khoá khác hoặc kiểm tra lại chính tả.'
-                      }
+                      {...resolveEmptyState(isLoading, assignedIdsQuery.error)}
                     />
                   </TableCell>
                 </TableRow>
@@ -254,16 +226,6 @@ function OperationAssignmentsEditor({
             </TableBody>
           </Table>
         </div>
-
-        {pagination && (
-          <Pagination
-            page={pagination.currentPage}
-            pageSize={pagination.limit}
-            total={pagination.totalRecords}
-            onPageChange={setPage}
-            disabled={isPending}
-          />
-        )}
 
         <div className="flex items-center justify-between gap-3 text-xs">
           <span className="font-medium text-foreground">
@@ -313,4 +275,18 @@ function OperationAssignmentsEditor({
       </DialogFooter>
     </>
   );
+}
+
+function resolveEmptyState(isLoading: boolean, error: Error | null) {
+  if (isLoading) {
+    return { title: 'Đang tải...' };
+  }
+  if (error) {
+    return { title: error.message };
+  }
+
+  return {
+    title: 'Không tìm thấy kết quả',
+    description: 'Thử một từ khoá khác hoặc kiểm tra lại chính tả.',
+  };
 }

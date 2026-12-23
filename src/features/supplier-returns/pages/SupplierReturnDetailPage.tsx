@@ -38,9 +38,7 @@ export function SupplierReturnDetailPage() {
         <SupplierReturnItemInfoSection supplierReturn={supplierReturn} />
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <SupplierReturnSupplierInfoCard
-            supplierId={supplierReturn.supplier.id}
-          />
+          <SupplierReturnSupplierInfoCard supplier={supplierReturn.supplier} />
           <SupplierReturnWarehouseSection supplierReturn={supplierReturn} />
         </div>
       </div>

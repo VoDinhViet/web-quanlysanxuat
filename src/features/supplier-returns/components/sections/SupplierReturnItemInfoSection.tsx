@@ -1,5 +1,5 @@
 import { Gallery } from '@solar-icons/react';
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { Package } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { itemQueryOptions } from '@/features/products/api';
@@ -111,9 +111,13 @@ function SupplierReturnItemImage({
   itemId,
   name,
 }: SupplierReturnItemImageProps) {
-  const { data: item } = useSuspenseQuery(itemQueryOptions(itemId));
+  const canReadItem = useHasPermission('items:read');
+  const { data: item } = useQuery({
+    ...itemQueryOptions(itemId),
+    enabled: canReadItem,
+  });
 
-  return <ItemImagePreview image={item.image} name={name} />;
+  return <ItemImagePreview image={item?.image ?? null} name={name} />;
 }
 
 type InfoFieldProps = {

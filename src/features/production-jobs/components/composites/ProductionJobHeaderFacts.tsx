@@ -8,6 +8,7 @@ import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
 import { productionJobOperationsQueryOptions } from '@/features/production-jobs/api/options/production-job-operations.options';
 import { productionOrderQueryOptions } from '@/features/production-orders/api';
 import { itemQueryOptions } from '@/features/products/api';
+import { useHasPermission } from '@/hooks/use-permissions';
 import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import { formatNcrJobMarker } from '@/lib/types/ncr.type';
@@ -31,7 +32,11 @@ type ProductionJobHeaderFactsProps = {
 export function ProductionJobHeaderFacts({
   job,
 }: ProductionJobHeaderFactsProps) {
-  const { data: item } = useQuery(itemQueryOptions(job.itemId));
+  const canReadItem = useHasPermission('items:read');
+  const { data: item } = useQuery({
+    ...itemQueryOptions(job.itemId),
+    enabled: canReadItem,
+  });
   const { data: productionOrder, isPending: isProductionOrderPending } =
     useQuery(productionOrderQueryOptions(job.productionOrderId));
   const { data: bomItems } = useQuery(

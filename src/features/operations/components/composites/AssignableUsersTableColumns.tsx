@@ -1,41 +1,43 @@
 import { createColumnHelper } from '@tanstack/react-table';
 import { Checkbox } from '@/components/ui/checkbox';
-import { OperationUserCell } from '@/features/operations/components/primitives/OperationUserCell';
 import type { appTableFeatures } from '@/lib/table-features';
-import type { UserListItem } from '@/lib/types/user.type';
+import type { UserRef } from '@/lib/types/user.type';
 
 const assignableColumnHelper = createColumnHelper<
   typeof appTableFeatures,
-  UserListItem
+  UserRef
 >();
 
 type AssignableColumnsOptions = {
   selectedIds: ReadonlySet<string>;
-  pageUsers: UserListItem[];
+  assignableUsers: UserRef[];
   onToggle: (userId: string) => void;
-  onTogglePage: (checked: boolean) => void;
+  onToggleAll: (checked: boolean) => void;
 };
 
 export const buildAssignableUserColumns = ({
   selectedIds,
-  pageUsers,
+  assignableUsers,
   onToggle,
-  onTogglePage,
+  onToggleAll,
 }: AssignableColumnsOptions) => {
-  const selectedOnPage = pageUsers.filter((user) => selectedIds.has(user.id));
+  const selectedUsers = assignableUsers.filter((user) =>
+    selectedIds.has(user.id),
+  );
   const isAllSelected =
-    pageUsers.length > 0 && selectedOnPage.length === pageUsers.length;
-  const isSomeSelected = selectedOnPage.length > 0 && !isAllSelected;
+    assignableUsers.length > 0 &&
+    selectedUsers.length === assignableUsers.length;
+  const isSomeSelected = selectedUsers.length > 0 && !isAllSelected;
 
   return assignableColumnHelper.columns([
     assignableColumnHelper.display({
       id: 'select',
       header: () => (
         <Checkbox
-          aria-label="Chọn tất cả nhân sự trong trang"
+          aria-label="Chọn tất cả nhân sự đang hiện"
           checked={isAllSelected}
           indeterminate={isSomeSelected}
-          onCheckedChange={(checked) => onTogglePage(checked)}
+          onCheckedChange={(checked) => onToggleAll(checked)}
         />
       ),
       cell: ({ row }) => (
@@ -63,24 +65,10 @@ export const buildAssignableUserColumns = ({
     }),
     assignableColumnHelper.accessor('fullName', {
       header: 'Họ và tên',
-      meta: { headerClassName: 'min-w-44', cellClassName: 'font-normal' },
-      cell: ({ row }) => <OperationUserCell user={row.original} />,
-    }),
-    assignableColumnHelper.accessor((user) => user.department.name, {
-      id: 'department',
-      header: 'Phòng ban',
-      meta: { headerClassName: 'min-w-32' },
-      cell: ({ getValue }) => (
-        <span className="text-muted-foreground">{getValue()}</span>
-      ),
-    }),
-    assignableColumnHelper.accessor((user) => user.position.name, {
-      id: 'position',
-      header: 'Chức vụ',
-      meta: { headerClassName: 'min-w-32' },
-      cell: ({ getValue }) => (
-        <span className="text-muted-foreground">{getValue()}</span>
-      ),
+      meta: {
+        headerClassName: 'min-w-44',
+        cellClassName: 'text-xs font-medium',
+      },
     }),
   ]);
 };

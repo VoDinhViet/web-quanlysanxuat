@@ -8,7 +8,6 @@ export const usersSearchSchema = z.object({
   order: z.enum(['ASC', 'DESC']).optional().catch(undefined),
   departmentId: z.uuid().optional().catch(undefined),
   positionId: z.uuid().optional().catch(undefined),
-  excludeOperationId: z.uuid().optional().catch(undefined),
 });
 
 export type UsersSearchSchema = z.infer<typeof usersSearchSchema>;

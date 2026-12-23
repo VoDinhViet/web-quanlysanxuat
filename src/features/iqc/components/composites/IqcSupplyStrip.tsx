@@ -1,10 +1,11 @@
 import { Gallery } from '@solar-icons/react';
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { ExternalLink } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { LinkButton } from '@/components/ui/button';
 import { itemQueryOptions } from '@/features/products/api';
+import { useHasPermission } from '@/hooks/use-permissions';
 import { decimalFormatter } from '@/lib/currency';
 import { resolveFileUrl, resolveThumbnailUrl } from '@/lib/file-url';
 import type { FileResource } from '@/lib/types/file.type';
@@ -28,11 +29,15 @@ type IqcItemSupplyStripProps = {
 };
 
 function IqcItemSupplyStrip({ iqc, itemRef }: IqcItemSupplyStripProps) {
-  const { data: item } = useSuspenseQuery(itemQueryOptions(itemRef.id));
+  const canReadItem = useHasPermission('items:read');
+  const { data: item } = useQuery({
+    ...itemQueryOptions(itemRef.id),
+    enabled: canReadItem,
+  });
 
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-      <ItemImagePreview image={item.image} name={itemRef.name} />
+      <ItemImagePreview image={item?.image ?? null} name={itemRef.name} />
 
       <dl className="grid flex-1 grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
         <InfoField
@@ -51,7 +56,7 @@ function IqcItemSupplyStrip({ iqc, itemRef }: IqcItemSupplyStripProps) {
         />
         <InfoField
           label="Ghi chú"
-          value={item.note ?? '—'}
+          value={item?.note ?? '—'}
           className="col-span-2 sm:col-span-4"
         />
       </dl>

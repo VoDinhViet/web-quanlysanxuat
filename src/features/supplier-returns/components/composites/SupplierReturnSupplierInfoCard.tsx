@@ -1,22 +1,28 @@
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { Building2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { SupplierReturnDetailSectionCard } from '@/features/supplier-returns/components/layouts/SupplierReturnDetailSectionCard';
 import { supplierQueryOptions } from '@/features/suppliers/api';
+import { useHasPermission } from '@/hooks/use-permissions';
+import type { SupplierRef } from '@/lib/types/supplier.type';
 
 type SupplierReturnSupplierInfoCardProps = {
-  supplierId: string;
+  supplier: SupplierRef;
 };
 
 export function SupplierReturnSupplierInfoCard({
-  supplierId,
+  supplier,
 }: SupplierReturnSupplierInfoCardProps) {
-  const { data: supplier } = useSuspenseQuery(supplierQueryOptions(supplierId));
+  const canReadSupplier = useHasPermission('suppliers:read');
+  const { data: supplierDetail } = useQuery({
+    ...supplierQueryOptions(supplier.id),
+    enabled: canReadSupplier,
+  });
 
   const primaryRepresentative =
-    supplier.representatives.find((rep) => rep.isPrimary) ??
-    supplier.representatives.at(0);
+    supplierDetail?.representatives.find((rep) => rep.isPrimary) ??
+    supplierDetail?.representatives.at(0);
 
   return (
     <SupplierReturnDetailSectionCard
@@ -30,8 +36,11 @@ export function SupplierReturnSupplierInfoCard({
           label="Người liên hệ"
           value={primaryRepresentative?.name ?? '—'}
         />
-        <InfoField label="Địa chỉ" value={supplier.address} />
-        <InfoField label="Điện thoại" value={supplier.phoneNumber} />
+        <InfoField label="Địa chỉ" value={supplierDetail?.address ?? '—'} />
+        <InfoField
+          label="Điện thoại"
+          value={supplierDetail?.phoneNumber ?? '—'}
+        />
       </dl>
     </SupplierReturnDetailSectionCard>
   );

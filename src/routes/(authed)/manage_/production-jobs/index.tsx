@@ -2,7 +2,6 @@ import { noop } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 
 import { PagePending } from '@/components/shared/layouts/PagePending';
-import { businessPartnersQueryOptions } from '@/features/business-partners/api';
 import {
   productionJobStatsQueryOptions,
   productionJobsQueryOptions,
@@ -23,16 +22,10 @@ export const Route = createFileRoute('/(authed)/manage_/production-jobs/')({
       )
       .catch(noop);
 
-    return Promise.all([
-      context.queryClient.query({
-        ...productionJobsQueryOptions(search),
-        staleTime: 'static',
-      }),
-      context.queryClient.query({
-        ...businessPartnersQueryOptions({ page: 1, limit: 20 }),
-        staleTime: 'static',
-      }),
-    ]);
+    return context.queryClient.query({
+      ...productionJobsQueryOptions(search),
+      staleTime: 'static',
+    });
   },
   component: ProductionJobsPage,
   pendingComponent: PagePending,

@@ -1,9 +1,10 @@
 import { Eye, Gallery } from '@solar-icons/react';
-import { useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
 import { LinkButton } from '@/components/ui/button';
 import { itemQueryOptions } from '@/features/products/api';
+import { useHasPermission } from '@/hooks/use-permissions';
 import { decimalFormatter } from '@/lib/currency';
 import { resolveFileUrl, resolveThumbnailUrl } from '@/lib/file-url';
 import type { FileResource } from '@/lib/types/file.type';
@@ -14,11 +15,15 @@ type OqcFinishedGoodStripProps = {
 };
 
 export function OqcFinishedGoodStrip({ oqc }: OqcFinishedGoodStripProps) {
-  const { data: item } = useSuspenseQuery(itemQueryOptions(oqc.item.id));
+  const canReadItem = useHasPermission('items:read');
+  const { data: item } = useQuery({
+    ...itemQueryOptions(oqc.item.id),
+    enabled: canReadItem,
+  });
 
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-      <ItemImagePreview image={item.image} name={oqc.bomItem.name} />
+      <ItemImagePreview image={item?.image ?? null} name={oqc.bomItem.name} />
 
       <dl className="grid flex-1 grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-5">
         <InfoField
@@ -30,7 +35,9 @@ export function OqcFinishedGoodStrip({ oqc }: OqcFinishedGoodStripProps) {
         <InfoField
           label="Phiên bản (Rev)"
           value={
-            <span className="font-mono text-primary">{item.revision}</span>
+            <span className="font-mono text-primary">
+              {item?.revision ?? '—'}
+            </span>
           }
         />
         <InfoField label="Tên thành phẩm" value={oqc.bomItem.name} />

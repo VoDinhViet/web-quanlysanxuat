@@ -140,18 +140,20 @@ export function ProductionJobsTableFilter({
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <Label
-              htmlFor="business-partner-combobox"
-              className="text-xs font-medium text-muted-foreground"
-            >
-              Khách hàng
-            </Label>
-            <BusinessPartnerCombobox
-              selectedPartnerId={search.partnerId}
-              onSelectPartner={handlePartnerChange}
-            />
-          </div>
+          <PermissionGate permission="business-partners:read">
+            <div className="space-y-1.5">
+              <Label
+                htmlFor="business-partner-combobox"
+                className="text-xs font-medium text-muted-foreground"
+              >
+                Khách hàng
+              </Label>
+              <BusinessPartnerCombobox
+                selectedPartnerId={search.partnerId}
+                onSelectPartner={handlePartnerChange}
+              />
+            </div>
+          </PermissionGate>
 
           <div className="space-y-1.5 sm:col-span-2 xl:col-span-1">
             <Label

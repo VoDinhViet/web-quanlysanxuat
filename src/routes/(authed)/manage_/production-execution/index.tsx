@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 
 import { PagePending } from '@/components/shared/layouts/PagePending';
-import { businessPartnersQueryOptions } from '@/features/business-partners/api';
 import {
   productionExecutionOperationsQueryOptions,
   productionJobsByOperationQueryOptions,
@@ -31,10 +30,6 @@ export const Route = createFileRoute('/(authed)/manage_/production-execution/')(
               staleTime: 'static',
             })
           : Promise.resolve(),
-        context.queryClient.query({
-          ...businessPartnersQueryOptions({ page: 1, limit: 20 }),
-          staleTime: 'static',
-        }),
       ]);
     },
     component: ProductionExecutionPage,

@@ -1,15 +1,8 @@
-import {
-  keepPreviousData,
-  useMutation,
-  useQuery,
-  useQueryClient,
-} from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
-import { useDebounceValue } from 'usehooks-ts';
 
-import { Button } from '@/components/ui/button';
 import {
   Combobox,
   ComboboxContent,
@@ -20,7 +13,7 @@ import {
 } from '@/components/ui/combobox';
 import { currentUserQueryOptions } from '@/features/auth/api';
 import { updatePurchaseOrder } from '@/features/purchase-orders/api/server-functions/update-purchase-order.api';
-import { usersQueryOptions } from '@/features/users/api';
+import { useGetUserOptions } from '@/features/users/api';
 import type { PurchaseOrderUserRef } from '@/lib/types/purchase-order.type';
 
 type UserOption = {
@@ -43,29 +36,11 @@ export function PurchaseOrderAssignee({
   const updatePurchaseOrderFn = useServerFn(updatePurchaseOrder);
   const { data: profile } = useQuery(currentUserQueryOptions);
 
-  const [page, setPage] = useState(1);
-  const [q, setQ] = useState('');
-  const [debouncedQ] = useDebounceValue(q, 300);
-
-  const { data: usersData, isFetching } = useQuery({
-    ...usersQueryOptions({
-      page,
-      limit: 20,
-      q: debouncedQ.trim() || undefined,
-      status: 'WORKING',
-    }),
-    placeholderData: keepPreviousData,
-  });
-
-  const pagination = usersData?.pagination;
-  const userOptions = useMemo<UserOption[]>(
-    () =>
-      (usersData?.data ?? []).map((u) => ({
-        value: u.id,
-        label: u.fullName,
-      })),
-    [usersData?.data],
-  );
+  const {
+    options: userOptions,
+    isFetching,
+    onSearchChange,
+  } = useGetUserOptions();
 
   const defaultOption: UserOption | null = useMemo(() => {
     if (assignedUser) {
@@ -144,10 +119,7 @@ export function PurchaseOrderAssignee({
         isItemEqualToValue={(itemValue, current) =>
           itemValue.value === current.value
         }
-        onInputValueChange={(query) => {
-          setQ(query);
-          setPage(1);
-        }}
+        onInputValueChange={onSearchChange}
       >
         <ComboboxInput
           id="purchase-order-assignee"
@@ -165,37 +137,6 @@ export function PurchaseOrderAssignee({
               </ComboboxItem>
             ))}
           </ComboboxList>
-          {pagination && pagination.totalPages > 1 ? (
-            <div className="flex items-center justify-between border-t border-border/60 px-2 py-1.5 text-xs text-muted-foreground">
-              <Button
-                type="button"
-                variant="ghost"
-                size="xs"
-                disabled={page <= 1 || isFetching}
-                onClick={(e) => {
-                  e.preventDefault();
-                  setPage((p) => Math.max(1, p - 1));
-                }}
-              >
-                Trước
-              </Button>
-              <span className="text-xs">
-                {pagination.currentPage} / {pagination.totalPages}
-              </span>
-              <Button
-                type="button"
-                variant="ghost"
-                size="xs"
-                disabled={page >= pagination.totalPages || isFetching}
-                onClick={(e) => {
-                  e.preventDefault();
-                  setPage((p) => p + 1);
-                }}
-              >
-                Sau
-              </Button>
-            </div>
-          ) : null}
         </ComboboxContent>
       </Combobox>
     </div>

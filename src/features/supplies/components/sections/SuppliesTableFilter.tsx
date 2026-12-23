@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { useDebounceCallback } from 'usehooks-ts';
 import { BusinessPartnerCombobox } from '@/components/shared/composites/BusinessPartnerCombobox';
+import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -136,18 +137,20 @@ export function SuppliesTableFilter() {
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <Label
-              htmlFor="business-partner-combobox"
-              className="text-xs font-medium text-muted-foreground"
-            >
-              Khách hàng
-            </Label>
-            <BusinessPartnerCombobox
-              selectedPartnerId={search.partnerId}
-              onSelectPartner={handlePartnerChange}
-            />
-          </div>
+          <PermissionGate permission="business-partners:read">
+            <div className="space-y-1.5">
+              <Label
+                htmlFor="business-partner-combobox"
+                className="text-xs font-medium text-muted-foreground"
+              >
+                Khách hàng
+              </Label>
+              <BusinessPartnerCombobox
+                selectedPartnerId={search.partnerId}
+                onSelectPartner={handlePartnerChange}
+              />
+            </div>
+          </PermissionGate>
 
           <div className="flex flex-col gap-1.5">
             <Label
