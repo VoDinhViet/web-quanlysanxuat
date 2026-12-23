@@ -31,6 +31,13 @@ export function PurchaseOrderDetailActions({
     (item) => item.receivedQuantity > 0,
   );
 
+  const receiptsBlockingCancel = purchaseOrder.cancelBlockedBy
+    .map((receipt) => receipt.code)
+    .join(', ');
+  const cancelBlockedReason = receiptsBlockingCancel
+    ? `Còn phiếu nhập đã xác nhận nhưng chưa ghi sổ: ${receiptsBlockingCancel}`
+    : undefined;
+
   return (
     <div className="flex shrink-0 flex-col items-end gap-1.5">
       <div className="flex items-center gap-2">
@@ -96,6 +103,8 @@ export function PurchaseOrderDetailActions({
                     type="button"
                     variant="outline"
                     className="border-destructive/40 text-destructive"
+                    disabled={cancelBlockedReason !== undefined}
+                    title={cancelBlockedReason}
                   >
                     <CloseCircle className="size-4" />
                     Huỷ PO

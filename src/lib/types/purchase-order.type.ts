@@ -175,6 +175,7 @@ export type PurchaseOrderDetail = {
   canClose: boolean;
   earlyCloseTotalAmount: number | null;
   closeBlockedBy: { id: string; code: string }[];
+  cancelBlockedBy: { id: string; code: string }[];
   creatorBy: PurchaseOrderUserRef | null;
   createdAt: string;
   updatedAt: string;

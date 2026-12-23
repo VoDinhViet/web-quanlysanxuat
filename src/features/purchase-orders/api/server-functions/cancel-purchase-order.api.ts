@@ -13,6 +13,8 @@ function resolveCancelPurchaseOrderErrorMessage(error: unknown): string {
       return 'Đơn đặt hàng NCC đã bị huỷ.';
     case 'purchase_order.error.has_posted_receipts':
       return 'Đã có phiếu nhập kho ghi nhận cho đơn này, không thể huỷ.';
+    case 'purchase_order.error.has_unposted_receipts':
+      return 'Đơn này còn phiếu nhập kho đã xác nhận nhưng chưa ghi sổ. Hãy huỷ hoặc ghi sổ phiếu đó trước.';
     case 'purchase_quotation.error.order_already_placed':
       return 'Báo giá còn đơn đặt hàng khác đã đặt. Hãy huỷ các đơn đó trước khi mở lại báo giá.';
     case 'payment_request.error.already_paid':
