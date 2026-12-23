@@ -8,7 +8,10 @@ import {
 } from '@/features/oqc/schemas/confirm-oqc.schema';
 import { withForm } from '@/hooks/use-app-form';
 import { IqcResult, iqcResultLabels } from '@/lib/types/iqc.type';
-import { oqcResultDescriptions } from '@/lib/types/oqc.type';
+import {
+  oqcDispositionDescriptions,
+  oqcResultDescriptions,
+} from '@/lib/types/oqc.type';
 import { cn } from '@/lib/utils';
 
 const resultOptions: RadioCardOption<IqcResult>[] = [
@@ -54,8 +57,13 @@ export const OqcResultCard = withForm({
             )}
           </form.Field>
 
-          <form.Subscribe selector={(state) => state.values.result}>
-            {(result) => {
+          <form.Subscribe
+            selector={(state) => ({
+              result: state.values.result,
+              disposition: state.values.disposition,
+            })}
+          >
+            {({ result, disposition }) => {
               if (!result) {
                 return (
                   <p className="rounded-lg border border-dashed border-border bg-muted/30 px-3 py-2.5 text-xs text-muted-foreground">
@@ -65,6 +73,11 @@ export const OqcResultCard = withForm({
               }
 
               const isPass = result === IqcResult.PASS;
+              let failMessage =
+                'chọn hướng xử lý bên dưới, chưa chọn thì phiếu chờ kiểm lại.';
+              if (disposition) {
+                failMessage = oqcDispositionDescriptions[disposition];
+              }
 
               return (
                 <p
@@ -77,7 +90,7 @@ export const OqcResultCard = withForm({
                 >
                   {isPass
                     ? '✓ Đạt yêu cầu — lô hàng được phép nhập kho thành phẩm sau khi lưu.'
-                    : '✗ Không đạt — lấy mẫu lại và xác nhận lại trên cùng phiếu này.'}
+                    : `✗ Không đạt — ${failMessage}`}
                 </p>
               );
             }}
