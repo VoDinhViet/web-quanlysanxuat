@@ -80,21 +80,17 @@ export function JobOperationManualCloseNote({
   );
 
   return (
-    <div className="flex items-center justify-between gap-4 border-warning border-l-4 pl-3">
-      <div className="flex min-w-0 items-start gap-3">
-        <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-warning-soft text-warning-ink">
-          <LockKeyhole className="size-4" />
-        </span>
-        <div className="min-w-0 whitespace-normal">
-          <p className="text-sm text-foreground">
-            <span className="font-semibold">Đóng tay vì:</span>{' '}
-            {operation.manualCloseReason ?? 'đạt mức yêu cầu'}
-          </p>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            {operation.manualClosedBy?.fullName ?? 'Không rõ người đóng'} đóng
-            lúc {closedAt}
-          </p>
-        </div>
+    <div className="flex items-center justify-between gap-4">
+      <div className="flex min-w-0 items-center gap-2 whitespace-normal">
+        <LockKeyhole className="size-3.5 shrink-0 text-warning-ink" />
+        <p className="min-w-0 text-sm text-foreground">
+          <span className="font-medium">Đóng tay vì:</span>{' '}
+          {operation.manualCloseReason ?? 'đạt mức yêu cầu'}
+          <span className="ml-2 text-xs text-muted-foreground">
+            {operation.manualClosedBy?.fullName ?? 'Không rõ người đóng'} ·{' '}
+            {closedAt}
+          </span>
+        </p>
       </div>
       {jobStatus === ProductionJobStatus.IN_PROGRESS && (
         <PermissionGate permission="production-execution:close">
@@ -103,9 +99,11 @@ export function JobOperationManualCloseNote({
             trigger={
               <Button
                 type="button"
-                className="shrink-0 border-transparent bg-warning font-semibold text-white hover:bg-warning/85"
+                size="sm"
+                variant="outline"
+                className="shrink-0 border-warning/60 text-warning-ink hover:bg-warning-soft hover:text-warning-ink"
               >
-                <LockKeyholeOpen className="size-4" />
+                <LockKeyholeOpen className="size-3.5" />
                 Mở lại
               </Button>
             }

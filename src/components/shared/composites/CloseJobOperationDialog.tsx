@@ -19,6 +19,7 @@ import { closeJobOperationSchema } from '@/lib/close-job-operation.schema';
 import { decimalFormatter } from '@/lib/currency';
 import type { JobOperationReportRow } from '@/lib/types/production-job.type';
 import {
+  cn,
   getRequiredQuantity,
   hasReachedRequiredQuantity,
   roundDecimal,
@@ -60,14 +61,6 @@ function CloseJobOperationForm({ row, onClose }: CloseJobOperationFormProps) {
   const requiredQuantity = getRequiredQuantity(operation);
   const isReached =
     requiredQuantity !== null && hasReachedRequiredQuantity(operation);
-  const shortfall = roundDecimal(
-    Math.max(
-      (requiredQuantity ?? operation.plannedQuantity) -
-        operation.completedQuantity,
-      0,
-    ),
-  );
-
   const form = useAppForm({
     defaultValues: { jobOperationId: operation.id, reason: '' },
     validationLogic: revalidateLogic(),
@@ -101,23 +94,17 @@ function CloseJobOperationForm({ row, onClose }: CloseJobOperationFormProps) {
           Đóng công đoạn {operation.name}
         </DialogTitle>
         <DialogDescription className="text-xs leading-normal">
-          <span className="font-mono">{bomItem.code}</span> · {bomItem.name}.{' '}
-          {isReached
-            ? 'SL đạt đã chạm mức yêu cầu. Đóng để công đoạn được tính là hoàn thành, không nhập báo cáo thêm được cho tới khi mở lại.'
-            : 'Công đoạn được tính là hoàn thành dù chưa đủ SL đạt, không nhập báo cáo thêm được cho tới khi mở lại.'}
+          <span className="font-mono">{bomItem.code}</span> · {bomItem.name}
         </DialogDescription>
       </DialogHeader>
 
-      <dl className="grid grid-cols-4 gap-2 rounded-md border border-border/60 bg-muted/20 p-3 text-center text-xs">
-        <QuantityStat label="Kế hoạch" value={operation.plannedQuantity} />
-        <QuantityStat label="Đạt" value={operation.completedQuantity} />
-        <QuantityStat label="NG" value={operation.rejectedQuantity} />
-        {isReached && operation.inputQuantity !== null ? (
-          <QuantityStat label="Đầu vào" value={operation.inputQuantity} />
-        ) : (
-          <QuantityStat label="Thiếu" value={shortfall} isEmphasized />
-        )}
-      </dl>
+      <QuantityProgress operation={operation} />
+
+      <p className="text-xs leading-normal text-muted-foreground">
+        {isReached
+          ? 'SL đạt đã chạm mức yêu cầu. Đóng công đoạn thì không nhập báo cáo thêm được cho tới khi mở lại.'
+          : 'Công đoạn sẽ được tính là hoàn thành dù chưa đủ SL đạt, và không nhập báo cáo thêm được cho tới khi mở lại.'}
+      </p>
 
       {!isReached && (
         <form.AppField name="reason">
@@ -152,25 +139,84 @@ function CloseJobOperationForm({ row, onClose }: CloseJobOperationFormProps) {
   );
 }
 
-function QuantityStat({
+function QuantityProgress({
+  operation,
+}: {
+  operation: JobOperationReportRow['operation'];
+}) {
+  const { plannedQuantity, completedQuantity, rejectedQuantity } = operation;
+  const requiredQuantity =
+    getRequiredQuantity(operation) ?? operation.plannedQuantity;
+  const shortfall = roundDecimal(
+    Math.max(requiredQuantity - completedQuantity, 0),
+  );
+  let completedPercent = 0;
+  let rejectedPercent = 0;
+  if (requiredQuantity > 0) {
+    completedPercent = Math.min(
+      (completedQuantity / requiredQuantity) * 100,
+      100,
+    );
+    rejectedPercent = Math.min(
+      (rejectedQuantity / requiredQuantity) * 100,
+      100 - completedPercent,
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      <p className="text-sm text-foreground">
+        Còn thiếu{' '}
+        <span
+          className={cn(
+            'font-semibold tabular-nums',
+            shortfall > 0 && 'text-destructive',
+          )}
+        >
+          {decimalFormatter.format(shortfall)}
+        </span>{' '}
+        / {decimalFormatter.format(requiredQuantity)}
+        {requiredQuantity === plannedQuantity && ' theo kế hoạch'}
+        {requiredQuantity !== plannedQuantity &&
+          ` công đoạn trước chuyển sang (kế hoạch ${decimalFormatter.format(plannedQuantity)})`}
+      </p>
+      <div className="flex h-2 overflow-hidden rounded-full bg-muted">
+        <div className="bg-success" style={{ width: `${completedPercent}%` }} />
+        <div
+          className="bg-destructive"
+          style={{ width: `${rejectedPercent}%` }}
+        />
+      </div>
+      <dl className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+        <QuantityLegend
+          label="Đạt"
+          value={completedQuantity}
+          dotClassName="bg-success"
+        />
+        <QuantityLegend
+          label="NG"
+          value={rejectedQuantity}
+          dotClassName="bg-destructive"
+        />
+      </dl>
+    </div>
+  );
+}
+
+function QuantityLegend({
   label,
   value,
-  isEmphasized = false,
+  dotClassName,
 }: {
   label: string;
   value: number;
-  isEmphasized?: boolean;
+  dotClassName: string;
 }) {
   return (
-    <div>
+    <div className="flex items-center gap-1.5">
+      <span className={cn('size-2 rounded-full', dotClassName)} />
       <dt className="text-muted-foreground">{label}</dt>
-      <dd
-        className={
-          isEmphasized
-            ? 'font-semibold text-destructive tabular-nums'
-            : 'font-medium text-foreground tabular-nums'
-        }
-      >
+      <dd className="font-medium text-foreground tabular-nums">
         {decimalFormatter.format(value)}
       </dd>
     </div>

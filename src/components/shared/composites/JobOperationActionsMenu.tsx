@@ -1,0 +1,96 @@
+import { DangerTriangle, MenuDots } from '@solar-icons/react';
+import { useQuery } from '@tanstack/react-query';
+import { ClipboardMinus } from 'lucide-react';
+import { useState } from 'react';
+
+import { CreateOperationNcrDialog } from '@/components/shared/composites/CreateOperationNcrDialog';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLinkItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { currentPermissionsQueryOptions } from '@/features/auth/api';
+import { useHasPermission } from '@/hooks/use-permissions';
+import { canAccessRoute } from '@/lib/route-permissions';
+import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
+import type { JobOperationReportRow } from '@/lib/types/production-job.type';
+import { ProductionJobStatus } from '@/lib/types/production-job.type';
+
+type JobOperationActionsMenuProps = {
+  row: JobOperationReportRow;
+  productionJobId: string;
+  jobStatus: ProductionJobStatus;
+  canRequestSupplies?: boolean;
+};
+
+export function JobOperationActionsMenu({
+  row,
+  productionJobId,
+  jobStatus,
+  canRequestSupplies = false,
+}: JobOperationActionsMenuProps) {
+  const [isNcrOpen, setIsNcrOpen] = useState(false);
+  const { data: permissions } = useQuery(currentPermissionsQueryOptions);
+  const hasNcrPermission = useHasPermission('ncr:create');
+
+  const isRaisable =
+    jobStatus === ProductionJobStatus.IN_PROGRESS ||
+    jobStatus === ProductionJobStatus.SUSPENDED;
+  const canRaiseNcr =
+    hasNcrPermission && isRaisable && row.bomItem.itemId !== null;
+  const canRequisition =
+    canRequestSupplies &&
+    canAccessRoute('/manage/inventory-requisitions/create', permissions ?? []);
+
+  if (!canRaiseNcr && !canRequisition) return null;
+
+  return (
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          render={
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Thao tác khác"
+            >
+              <MenuDots className="size-4" />
+            </Button>
+          }
+        />
+        <DropdownMenuContent align="end" className="w-44">
+          {canRequisition && (
+            <DropdownMenuLinkItem
+              to="/manage/inventory-requisitions/create"
+              search={{
+                type: InventoryRequisitionType.PRODUCTION,
+                productionJobId,
+                productionJobOperationId: row.operation.id,
+              }}
+            >
+              <ClipboardMinus className="size-4" />
+              Lãnh vật tư
+            </DropdownMenuLinkItem>
+          )}
+          {canRaiseNcr && (
+            <DropdownMenuItem onClick={() => setIsNcrOpen(true)}>
+              <DangerTriangle className="size-4" />
+              Tạo NCR
+            </DropdownMenuItem>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <CreateOperationNcrDialog
+        row={row}
+        productionJobId={productionJobId}
+        open={isNcrOpen}
+        onOpenChange={setIsNcrOpen}
+      />
+    </>
+  );
+}

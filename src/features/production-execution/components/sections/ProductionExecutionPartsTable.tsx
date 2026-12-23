@@ -1,7 +1,7 @@
 import { ClipboardCheck, SendSquare } from '@solar-icons/react';
 import { ClipboardList } from 'lucide-react';
 import { type MouseEvent, useState } from 'react';
-import { CreateOperationNcrDialog } from '@/components/shared/composites/CreateOperationNcrDialog';
+import { JobOperationActionsMenu } from '@/components/shared/composites/JobOperationActionsMenu';
 import { formatJobOperationDueDate } from '@/components/shared/composites/JobOperationDueDateCell';
 import {
   JobOperationManualCloseAction,
@@ -258,8 +258,8 @@ function PartTableRow({
         </TableCell>
       </TableRow>
       {operation.manualClosedAt !== null ? (
-        <TableRow className="bg-warning-soft hover:bg-warning-soft">
-          <TableCell colSpan={columnCount} className="py-3">
+        <TableRow className="bg-card hover:bg-card">
+          <TableCell colSpan={columnCount} className="py-2">
             <div className="sticky left-0 w-[calc(100cqw-1rem)]">
               <JobOperationManualCloseNote
                 operation={operation}
@@ -314,12 +314,12 @@ function PartActionCell({
           isAssemblyBlocked={isAssemblyBlocked}
         />
       )}
-      <CreateOperationNcrDialog
+      <JobOperationManualCloseAction row={row} jobStatus={jobStatus} />
+      <JobOperationActionsMenu
         row={row}
         productionJobId={productionJobId}
         jobStatus={jobStatus}
       />
-      <JobOperationManualCloseAction row={row} jobStatus={jobStatus} />
     </div>
   );
 }

@@ -1,9 +1,9 @@
 import { ClipboardCheck, SendSquare } from '@solar-icons/react';
 import { Link, useParams } from '@tanstack/react-router';
 import { format, parseISO } from 'date-fns';
-import { ClipboardMinus, LockKeyhole, Package } from 'lucide-react';
+import { LockKeyhole, Package } from 'lucide-react';
 import { Fragment, useMemo } from 'react';
-import { CreateOperationNcrDialog } from '@/components/shared/composites/CreateOperationNcrDialog';
+import { JobOperationActionsMenu } from '@/components/shared/composites/JobOperationActionsMenu';
 import {
   formatJobOperationDueDate,
   JobOperationDueDateCell,
@@ -40,7 +40,6 @@ import {
 } from '@/components/ui/tooltip';
 import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
-import { InventoryRequisitionType } from '@/lib/types/inventory-requisition.type';
 import { OperationType, operationTypeLabels } from '@/lib/types/operation.type';
 import type { OutsourceableOperation } from '@/lib/types/outsourcing-order.type';
 import type {
@@ -439,48 +438,26 @@ function OperationRow({
                 </Tooltip>
               </PermissionGate>
             ) : null}
-            {canRequestSupplies ? (
-              <RoutePermissionGate route="/manage/inventory-requisitions/create">
-                <Tooltip>
-                  <TooltipTrigger
-                    render={
-                      <LinkButton
-                        to="/manage/inventory-requisitions/create"
-                        search={{
-                          type: InventoryRequisitionType.PRODUCTION,
-                          productionJobId,
-                          productionJobOperationId: operation.id,
-                        }}
-                        variant="outline"
-                        aria-label="Lãnh vật tư"
-                      >
-                        <ClipboardMinus className="size-4" />
-                      </LinkButton>
-                    }
-                  />
-                  <TooltipContent>Lãnh vật tư cho công đoạn</TooltipContent>
-                </Tooltip>
-              </RoutePermissionGate>
-            ) : null}
-            <CreateOperationNcrDialog
-              row={{ bomItem, operation }}
-              productionJobId={productionJobId}
-              jobStatus={jobStatus}
+            <OperationSendActionCell
+              operation={operation}
+              outsourceableByOperationId={outsourceableByOperationId}
             />
             <JobOperationManualCloseAction
               row={{ bomItem, operation }}
               jobStatus={jobStatus}
             />
-            <OperationSendActionCell
-              operation={operation}
-              outsourceableByOperationId={outsourceableByOperationId}
+            <JobOperationActionsMenu
+              row={{ bomItem, operation }}
+              productionJobId={productionJobId}
+              jobStatus={jobStatus}
+              canRequestSupplies={canRequestSupplies}
             />
           </div>
         </TableCell>
       </TableRow>
       {operation.manualClosedAt !== null ? (
-        <TableRow className="bg-warning-soft hover:bg-warning-soft">
-          <TableCell colSpan={columnCount} className="py-3">
+        <TableRow className="bg-card hover:bg-card">
+          <TableCell colSpan={columnCount} className="py-2">
             <JobOperationManualCloseNote
               operation={operation}
               jobStatus={jobStatus}

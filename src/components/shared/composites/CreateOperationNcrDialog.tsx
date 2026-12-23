@@ -1,8 +1,5 @@
-import { DangerTriangle } from '@solar-icons/react';
 import { useNavigate } from '@tanstack/react-router';
-import { useState } from 'react';
 
-import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -11,70 +8,40 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from '@/components/ui/dialog';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
 import { useCreateNcr } from '@/features/ncrs/api';
 import { useAppForm } from '@/hooks/use-app-form';
 import { decimalFormatter } from '@/lib/currency';
 import type { JobOperationReportRow } from '@/lib/types/production-job.type';
-import { ProductionJobStatus } from '@/lib/types/production-job.type';
 
 type CreateOperationNcrDialogProps = {
   row: JobOperationReportRow;
   productionJobId: string;
-  jobStatus: ProductionJobStatus;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
 };
 
 export function CreateOperationNcrDialog({
   row,
   productionJobId,
-  jobStatus,
+  open,
+  onOpenChange,
 }: CreateOperationNcrDialogProps) {
-  const [open, setOpen] = useState(false);
-
   const { itemId } = row.bomItem;
-  const isRaisable =
-    jobStatus === ProductionJobStatus.IN_PROGRESS ||
-    jobStatus === ProductionJobStatus.SUSPENDED;
 
-  if (!isRaisable || itemId === null) return null;
+  if (itemId === null) return null;
 
   return (
-    <PermissionGate permission="ncr:create">
-      <Dialog open={open} onOpenChange={setOpen}>
-        <Tooltip>
-          <TooltipTrigger
-            render={
-              <DialogTrigger
-                render={
-                  <Button
-                    type="button"
-                    variant="outline"
-                    aria-label="Tạo NCR công đoạn"
-                  >
-                    <DangerTriangle className="size-4" />
-                  </Button>
-                }
-              />
-            }
-          />
-          <TooltipContent>Tạo NCR cho công đoạn</TooltipContent>
-        </Tooltip>
-        <DialogContent className="sm:max-w-md">
-          <CreateOperationNcrForm
-            row={row}
-            itemId={itemId}
-            productionJobId={productionJobId}
-            onClose={() => setOpen(false)}
-          />
-        </DialogContent>
-      </Dialog>
-    </PermissionGate>
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-md">
+        <CreateOperationNcrForm
+          row={row}
+          itemId={itemId}
+          productionJobId={productionJobId}
+          onClose={() => onOpenChange(false)}
+        />
+      </DialogContent>
+    </Dialog>
   );
 }
 
