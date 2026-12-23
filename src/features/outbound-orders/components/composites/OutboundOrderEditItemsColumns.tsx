@@ -1,4 +1,4 @@
-import type { AnyFieldApi } from '@tanstack/react-form';
+import type { AnyFormApi } from '@tanstack/react-form';
 import { Link } from '@tanstack/react-router';
 import { createColumnHelper } from '@tanstack/react-table';
 import { Trash2, TriangleAlert } from 'lucide-react';
@@ -43,13 +43,15 @@ const editItemColumnHelper = createColumnHelper<
 >();
 
 type BuildOutboundOrderEditItemColumnsArgs = {
-  itemsField: AnyFieldApi;
+  form: AnyFormApi;
+  onRemoveItem: (itemIndex: number) => void;
   disabled?: boolean;
   displayByOrderItemId: Map<string, OutboundOrderItemDisplay>;
 };
 
 export function buildOutboundOrderEditItemColumns({
-  itemsField,
+  form,
+  onRemoveItem,
   disabled,
   displayByOrderItemId,
 }: BuildOutboundOrderEditItemColumnsArgs) {
@@ -173,7 +175,10 @@ export function buildOutboundOrderEditItemColumns({
               warning && fulfillmentWarningInputClassNames[warning.tone]
             }
             onValueChange={(value) =>
-              itemsField.replaceValue(row.index, { ...item, quantity: value })
+              form.setFieldValue(`items[${row.index}]`, {
+                ...item,
+                quantity: value,
+              })
             }
           />
         );
@@ -196,7 +201,7 @@ export function buildOutboundOrderEditItemColumns({
               warning && fulfillmentWarningInputClassNames[warning.tone]
             }
             onValueChange={(value) =>
-              itemsField.replaceValue(row.index, {
+              form.setFieldValue(`items[${row.index}]`, {
                 ...item,
                 ngQuantity: value ?? 0,
               })
@@ -305,7 +310,10 @@ export function buildOutboundOrderEditItemColumns({
             placeholder="Ghi chú (nếu có)"
             disabled={disabled}
             onValueChange={(value) =>
-              itemsField.replaceValue(row.index, { ...item, note: value })
+              form.setFieldValue(`items[${row.index}]`, {
+                ...item,
+                note: value,
+              })
             }
           />
         );
@@ -329,7 +337,7 @@ export function buildOutboundOrderEditItemColumns({
                 aria-label={`Bỏ dòng ${row.index + 1}`}
                 className="text-muted-foreground hover:border-destructive/30 hover:text-destructive"
                 disabled={disabled}
-                onClick={() => itemsField.removeValue(row.index)}
+                onClick={() => onRemoveItem(row.index)}
               >
                 <Trash2 className="size-3.5" />
               </Button>

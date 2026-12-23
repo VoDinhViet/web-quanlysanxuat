@@ -1,4 +1,4 @@
-import type { AnyFieldApi } from '@tanstack/react-form';
+import type { AnyFormApi } from '@tanstack/react-form';
 import { createColumnHelper } from '@tanstack/react-table';
 import { Trash2 } from 'lucide-react';
 import { ItemImageCell } from '@/components/shared/primitives/ItemImageCell';
@@ -20,12 +20,14 @@ const createOutsourcingOrderItemColumnHelper = createColumnHelper<
 >();
 
 type BuildCreateOutsourcingOrderItemColumnsArgs = {
-  itemsField: AnyFieldApi;
+  form: AnyFormApi;
+  onRemoveItem: (itemIndex: number) => void;
   disabled?: boolean;
 };
 
 export function buildCreateOutsourcingOrderItemColumns({
-  itemsField,
+  form,
+  onRemoveItem,
   disabled,
 }: BuildCreateOutsourcingOrderItemColumnsArgs) {
   return createOutsourcingOrderItemColumnHelper.columns([
@@ -133,7 +135,10 @@ export function buildCreateOutsourcingOrderItemColumns({
               min={1}
               disabled={disabled}
               onValueChange={(value) =>
-                itemsField.replaceValue(row.index, { ...item, quantity: value })
+                form.setFieldValue(`items[${row.index}]`, {
+                  ...item,
+                  quantity: value,
+                })
               }
             />
             {exceedsRemaining && (
@@ -158,7 +163,10 @@ export function buildCreateOutsourcingOrderItemColumns({
             placeholder="—"
             disabled={disabled}
             onValueChange={(value) =>
-              itemsField.replaceValue(row.index, { ...item, weight: value })
+              form.setFieldValue(`items[${row.index}]`, {
+                ...item,
+                weight: value,
+              })
             }
           />
         );
@@ -176,7 +184,10 @@ export function buildCreateOutsourcingOrderItemColumns({
             placeholder="—"
             disabled={disabled}
             onValueChange={(value) =>
-              itemsField.replaceValue(row.index, { ...item, area: value })
+              form.setFieldValue(`items[${row.index}]`, {
+                ...item,
+                area: value,
+              })
             }
           />
         );
@@ -200,7 +211,10 @@ export function buildCreateOutsourcingOrderItemColumns({
               placeholder="Ghi chú (nếu có)"
               disabled={disabled}
               onValueChange={(value) =>
-                itemsField.replaceValue(row.index, { ...item, note: value })
+                form.setFieldValue(`items[${row.index}]`, {
+                  ...item,
+                  note: value,
+                })
               }
             />
           </>
@@ -225,7 +239,7 @@ export function buildCreateOutsourcingOrderItemColumns({
                 aria-label={`Bỏ dòng ${row.index + 1}`}
                 className="text-muted-foreground hover:border-destructive/30 hover:text-destructive"
                 disabled={disabled}
-                onClick={() => itemsField.removeValue(row.index)}
+                onClick={() => onRemoveItem(row.index)}
               >
                 <Trash2 className="size-3.5" />
               </Button>

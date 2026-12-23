@@ -28,8 +28,14 @@ export const CreateOutsourcingReceiptItemsSection = withForm({
     const items = itemsField.state.value;
 
     const columns = useMemo(
-      () => buildCreateOutsourcingReceiptItemColumns({ itemsField, disabled }),
-      [itemsField, disabled],
+      () =>
+        buildCreateOutsourcingReceiptItemColumns({
+          form,
+          onRemoveItem: (itemIndex) =>
+            void form.removeFieldValue('items', itemIndex),
+          disabled,
+        }),
+      [form, disabled],
     );
 
     const table = useTable({

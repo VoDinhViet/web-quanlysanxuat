@@ -1,5 +1,5 @@
 import { DangerTriangle } from '@solar-icons/react';
-import type { AnyFieldApi } from '@tanstack/react-form';
+import type { AnyFormApi } from '@tanstack/react-form';
 import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
 import { Button } from '@/components/ui/button';
 import {
@@ -15,14 +15,14 @@ import { cn } from '@/lib/utils';
 type QuotationItemQuantityControlProps = {
   item: PickedQuotationItemValue;
   itemIndex: number;
-  itemsField: AnyFieldApi;
+  form: AnyFormApi;
   disabled?: boolean;
 };
 
 export function QuotationItemQuantityControl({
   item,
   itemIndex,
-  itemsField,
+  form,
   disabled,
 }: QuotationItemQuantityControlProps) {
   if (item.allocations.length > 1) {
@@ -42,7 +42,7 @@ export function QuotationItemQuantityControl({
           itemName={item.itemName}
           allocations={item.allocations}
           onSave={(allocations) =>
-            itemsField.replaceValue(itemIndex, { ...item, allocations })
+            form.setFieldValue(`items[${itemIndex}]`, { ...item, allocations })
           }
           trigger={
             <TooltipTrigger
@@ -100,7 +100,7 @@ export function QuotationItemQuantityControl({
             'border-warning/70 pr-7 text-warning hover:border-warning focus-visible:ring-warning/30',
         )}
         onValueChange={(value) =>
-          itemsField.replaceValue(itemIndex, {
+          form.setFieldValue(`items[${itemIndex}]`, {
             ...item,
             allocations: [{ ...allocation, quantity: value }],
           })

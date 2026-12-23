@@ -26,8 +26,16 @@ export const UpdateOrderQuantitiesStep = withForm({
 
     const columns = useMemo(
       () =>
-        buildUpdateOrderQuantitiesColumns({ itemsField, disabled, currency }),
-      [itemsField, disabled, currency],
+        buildUpdateOrderQuantitiesColumns({
+          form,
+          onRemoveItem: (itemIndex) =>
+            void form.removeFieldValue('items', itemIndex),
+          onMoveItem: (fromIndex, toIndex) =>
+            void form.moveFieldValues('items', fromIndex, toIndex),
+          disabled,
+          currency,
+        }),
+      [form, disabled, currency],
     );
 
     const table = useTable({

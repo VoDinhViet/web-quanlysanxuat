@@ -35,11 +35,13 @@ export const CreateOutboundOrderItemsSection = withForm({
     const columns = useMemo(
       () =>
         buildCreateOutboundOrderItemColumns({
-          itemsField,
+          form,
+          onRemoveItem: (itemIndex) =>
+            void form.removeFieldValue('items', itemIndex),
           disabled,
           lookupUnfulfilledOrderItem,
         }),
-      [itemsField, disabled, lookupUnfulfilledOrderItem],
+      [form, disabled, lookupUnfulfilledOrderItem],
     );
 
     const table = useTable({

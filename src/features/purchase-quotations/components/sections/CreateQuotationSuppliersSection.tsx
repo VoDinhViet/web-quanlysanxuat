@@ -121,12 +121,14 @@ export const CreateQuotationSuppliersSection = withForm({
     const columns = useMemo(
       () =>
         buildQuotationItemsColumns({
-          itemsField,
+          form,
+          onRemoveItem: (itemIndex) =>
+            void form.removeFieldValue('items', itemIndex),
           disabled,
           collapsedIds: collapsedItemIds,
           onToggleItem: handleToggleItem,
         }),
-      [itemsField, disabled, collapsedItemIds, handleToggleItem],
+      [form, disabled, collapsedItemIds, handleToggleItem],
     );
 
     const table = useTable({

@@ -29,8 +29,13 @@ export const CreateInventoryRequisitionItemsSection = withForm({
 
     const columns = useMemo(
       () =>
-        buildCreateInventoryRequisitionItemColumns({ itemsField, disabled }),
-      [itemsField, disabled],
+        buildCreateInventoryRequisitionItemColumns({
+          form,
+          onRemoveItem: (itemIndex) =>
+            void form.removeFieldValue('items', itemIndex),
+          disabled,
+        }),
+      [form, disabled],
     );
 
     const table = useTable({

@@ -27,11 +27,13 @@ export const CreateFinishedGoodsReceiptItemsSection = withForm({
     const columns = useMemo(
       () =>
         buildCreateInventoryReceiptReturnItemColumns({
-          itemsField,
+          form,
+          onRemoveItem: (itemIndex) =>
+            void form.removeFieldValue('items', itemIndex),
           disabled,
           itemHeader: 'Thành phẩm',
         }),
-      [itemsField, disabled],
+      [form, disabled],
     );
 
     const table = useTable({

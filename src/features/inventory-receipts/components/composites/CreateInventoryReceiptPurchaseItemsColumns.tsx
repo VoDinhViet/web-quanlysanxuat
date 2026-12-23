@@ -1,5 +1,5 @@
 import { TrashBinTrash } from '@solar-icons/react';
-import type { AnyFieldApi } from '@tanstack/react-form';
+import type { AnyFormApi } from '@tanstack/react-form';
 import { createColumnHelper } from '@tanstack/react-table';
 import { ItemImageCell } from '@/components/shared/primitives/ItemImageCell';
 import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
@@ -21,23 +21,23 @@ const inventoryReceiptPurchaseItemColumnHelper = createColumnHelper<
 >();
 
 export type BuildCreateInventoryReceiptPurchaseItemColumnsArgs = {
-  itemsField: AnyFieldApi;
+  form: AnyFormApi;
+  onRemoveItem: (itemIndex: number) => void;
   disabled?: boolean;
   showPurchaseOrder: boolean;
 };
 
-function findItemIndex(
-  itemsField: AnyFieldApi,
-  purchaseOrderItemId: string,
-): number {
-  const items: InventoryReceiptPurchaseItemValue[] = itemsField.state.value;
+function findItemIndex(form: AnyFormApi, purchaseOrderItemId: string): number {
+  const items: InventoryReceiptPurchaseItemValue[] =
+    form.getFieldValue('items');
   return items.findIndex(
     (item) => item.purchaseOrderItemId === purchaseOrderItemId,
   );
 }
 
 export function buildCreateInventoryReceiptPurchaseItemColumns({
-  itemsField,
+  form,
+  onRemoveItem,
   disabled,
   showPurchaseOrder,
 }: BuildCreateInventoryReceiptPurchaseItemColumnsArgs) {
@@ -137,10 +137,7 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
               min={0.0001}
               disabled={disabled}
               onValueChange={(value) => {
-                const index = findItemIndex(
-                  itemsField,
-                  item.purchaseOrderItemId,
-                );
+                const index = findItemIndex(form, item.purchaseOrderItemId);
                 if (index >= 0) {
                   const orderedQuantity = item.quotationUnit?.trim()
                     ? item.orderedQuotationQuantity
@@ -154,7 +151,7 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
                         )
                       : item.quotationQuantity;
 
-                  itemsField.replaceValue(index, {
+                  form.setFieldValue(`items[${index}]`, {
                     ...item,
                     quantity: value,
                     quotationQuantity: autoQuotationQty,
@@ -216,12 +213,9 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
                     'border-blue-500/80 text-blue-600 focus-visible:ring-blue-500/40 dark:text-blue-400',
                 )}
                 onValueChange={(value) => {
-                  const index = findItemIndex(
-                    itemsField,
-                    item.purchaseOrderItemId,
-                  );
+                  const index = findItemIndex(form, item.purchaseOrderItemId);
                   if (index >= 0) {
-                    itemsField.replaceValue(index, {
+                    form.setFieldValue(`items[${index}]`, {
                       ...item,
                       quotationQuantity: value,
                     });
@@ -267,12 +261,12 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
               className="min-w-32"
               disabled={disabled}
               onValueChange={(value) => {
-                const index = findItemIndex(
-                  itemsField,
-                  item.purchaseOrderItemId,
-                );
+                const index = findItemIndex(form, item.purchaseOrderItemId);
                 if (index >= 0) {
-                  itemsField.replaceValue(index, { ...item, note: value });
+                  form.setFieldValue(`items[${index}]`, {
+                    ...item,
+                    note: value,
+                  });
                 }
               }}
             />
@@ -300,11 +294,11 @@ export function buildCreateInventoryReceiptPurchaseItemColumns({
                 disabled={disabled}
                 onClick={() => {
                   const index = findItemIndex(
-                    itemsField,
+                    form,
                     row.original.purchaseOrderItemId,
                   );
                   if (index >= 0) {
-                    itemsField.removeValue(index);
+                    onRemoveItem(index);
                   }
                 }}
               >

@@ -104,11 +104,13 @@ export const OutboundOrderEditItemsSection = withForm({
     const columns = useMemo(
       () =>
         buildOutboundOrderEditItemColumns({
-          itemsField,
+          form,
+          onRemoveItem: (itemIndex) =>
+            void form.removeFieldValue('items', itemIndex),
           disabled,
           displayByOrderItemId,
         }),
-      [itemsField, disabled, displayByOrderItemId],
+      [form, disabled, displayByOrderItemId],
     );
 
     const table = useTable({

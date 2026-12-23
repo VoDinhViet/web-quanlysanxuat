@@ -1,4 +1,4 @@
-import type { AnyFieldApi } from '@tanstack/react-form';
+import type { AnyFormApi } from '@tanstack/react-form';
 import { createColumnHelper } from '@tanstack/react-table';
 import { Trash2 } from 'lucide-react';
 import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
@@ -18,13 +18,15 @@ const inventoryReceiptReturnItemColumnHelper = createColumnHelper<
 >();
 
 export type BuildCreateInventoryReceiptReturnItemColumnsArgs = {
-  itemsField: AnyFieldApi;
+  form: AnyFormApi;
+  onRemoveItem: (itemIndex: number) => void;
   disabled?: boolean;
   itemHeader?: string;
 };
 
 export function buildCreateInventoryReceiptReturnItemColumns({
-  itemsField,
+  form,
+  onRemoveItem,
   disabled,
   itemHeader = 'Vật tư',
 }: BuildCreateInventoryReceiptReturnItemColumnsArgs) {
@@ -60,7 +62,10 @@ export function buildCreateInventoryReceiptReturnItemColumns({
             min={0}
             disabled={disabled}
             onValueChange={(value) =>
-              itemsField.replaceValue(row.index, { ...item, quantity: value })
+              form.setFieldValue(`items[${row.index}]`, {
+                ...item,
+                quantity: value,
+              })
             }
           />
         );
@@ -84,7 +89,10 @@ export function buildCreateInventoryReceiptReturnItemColumns({
               placeholder="Ghi chú (nếu có)"
               disabled={disabled}
               onValueChange={(value) =>
-                itemsField.replaceValue(row.index, { ...item, note: value })
+                form.setFieldValue(`items[${row.index}]`, {
+                  ...item,
+                  note: value,
+                })
               }
             />
           </>
@@ -109,7 +117,7 @@ export function buildCreateInventoryReceiptReturnItemColumns({
                 aria-label={`Bỏ dòng ${row.index + 1}`}
                 className="text-muted-foreground hover:border-destructive/30 hover:text-destructive"
                 disabled={disabled}
-                onClick={() => itemsField.removeValue(row.index)}
+                onClick={() => onRemoveItem(row.index)}
               >
                 <Trash2 className="size-3.5" />
               </Button>

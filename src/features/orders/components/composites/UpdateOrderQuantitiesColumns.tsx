@@ -1,4 +1,4 @@
-import type { AnyFieldApi } from '@tanstack/react-form';
+import type { AnyFormApi } from '@tanstack/react-form';
 import { createColumnHelper } from '@tanstack/react-table';
 import { ArrowDown, ArrowUp, Trash2 } from 'lucide-react';
 import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
@@ -36,13 +36,17 @@ const updateOrderQuantitiesColumnHelper = createColumnHelper<
 >();
 
 type BuildUpdateOrderQuantitiesColumnsArgs = {
-  itemsField: AnyFieldApi;
+  form: AnyFormApi;
+  onMoveItem: (fromIndex: number, toIndex: number) => void;
+  onRemoveItem: (itemIndex: number) => void;
   disabled: boolean;
   currency: Currency;
 };
 
 export function buildUpdateOrderQuantitiesColumns({
-  itemsField,
+  form,
+  onMoveItem,
+  onRemoveItem,
   disabled,
   currency,
 }: BuildUpdateOrderQuantitiesColumnsArgs) {
@@ -88,7 +92,10 @@ export function buildUpdateOrderQuantitiesColumns({
             placeholder="0"
             disabled={disabled}
             onValueChange={(value) =>
-              itemsField.replaceValue(row.index, { ...item, quantity: value })
+              form.setFieldValue(`items[${row.index}]`, {
+                ...item,
+                quantity: value,
+              })
             }
           />
         );
@@ -108,7 +115,7 @@ export function buildUpdateOrderQuantitiesColumns({
             placeholder="0"
             disabled={disabled}
             onValueChange={(value) =>
-              itemsField.replaceValue(row.index, {
+              form.setFieldValue(`items[${row.index}]`, {
                 ...item,
                 unitPrice: value,
               })
@@ -130,7 +137,7 @@ export function buildUpdateOrderQuantitiesColumns({
             placeholder="0"
             disabled={disabled}
             onValueChange={(value) =>
-              itemsField.replaceValue(row.index, {
+              form.setFieldValue(`items[${row.index}]`, {
                 ...item,
                 discountPercent: value,
               })
@@ -151,7 +158,10 @@ export function buildUpdateOrderQuantitiesColumns({
             placeholder="Ghi chú (nếu có)"
             disabled={disabled}
             onValueChange={(value) =>
-              itemsField.replaceValue(row.index, { ...item, note: value })
+              form.setFieldValue(`items[${row.index}]`, {
+                ...item,
+                note: value,
+              })
             }
           />
         );
@@ -172,7 +182,10 @@ export function buildUpdateOrderQuantitiesColumns({
             value={item.status}
             onValueChange={(value) =>
               value !== null &&
-              itemsField.replaceValue(row.index, { ...item, status: value })
+              form.setFieldValue(`items[${row.index}]`, {
+                ...item,
+                status: value,
+              })
             }
             disabled={disabled}
           >
@@ -226,28 +239,28 @@ export function buildUpdateOrderQuantitiesColumns({
         cellClassName: 'text-right',
       },
       cell: ({ row }) => {
-        const rowCount = itemsField.state.value.length;
+        const rowCount = form.getFieldValue('items').length;
         const actions = [
           {
             icon: ArrowUp,
             label: `Di chuyển lên dòng ${row.index + 1}`,
             tone: 'default' as const,
             disabled: disabled || row.index === 0,
-            onClick: () => itemsField.moveValue(row.index, row.index - 1),
+            onClick: () => onMoveItem(row.index, row.index - 1),
           },
           {
             icon: ArrowDown,
             label: `Di chuyển xuống dòng ${row.index + 1}`,
             tone: 'default' as const,
             disabled: disabled || row.index === rowCount - 1,
-            onClick: () => itemsField.moveValue(row.index, row.index + 1),
+            onClick: () => onMoveItem(row.index, row.index + 1),
           },
           {
             icon: Trash2,
             label: `Xóa dòng ${row.index + 1}`,
             tone: 'destructive' as const,
             disabled: disabled,
-            onClick: () => itemsField.removeValue(row.index),
+            onClick: () => onRemoveItem(row.index),
           },
         ];
 

@@ -46,11 +46,13 @@ export const CreateInventoryReceiptPurchaseItemsSection = withForm({
     const columns = useMemo(
       () =>
         buildCreateInventoryReceiptPurchaseItemColumns({
-          itemsField,
+          form,
+          onRemoveItem: (itemIndex) =>
+            void form.removeFieldValue('items', itemIndex),
           disabled,
           showPurchaseOrder: purchaseOrderCount > 1,
         }),
-      [itemsField, disabled, purchaseOrderCount],
+      [form, disabled, purchaseOrderCount],
     );
 
     const table = useTable({

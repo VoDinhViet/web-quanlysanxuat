@@ -1,4 +1,4 @@
-import type { AnyFieldApi } from '@tanstack/react-form';
+import type { AnyFormApi } from '@tanstack/react-form';
 import { createColumnHelper } from '@tanstack/react-table';
 import { Trash2 } from 'lucide-react';
 import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
@@ -19,12 +19,14 @@ const purchaseRequestQuantityColumnHelper = createColumnHelper<
 >();
 
 type BuildPurchaseRequestQuantityColumnsArgs = {
-  itemsField: AnyFieldApi;
+  form: AnyFormApi;
+  onRemoveItem: (itemIndex: number) => void;
   disabled: boolean;
 };
 
 export function buildPurchaseRequestQuantityColumns({
-  itemsField,
+  form,
+  onRemoveItem,
   disabled,
 }: BuildPurchaseRequestQuantityColumnsArgs) {
   return purchaseRequestQuantityColumnHelper.columns([
@@ -93,7 +95,10 @@ export function buildPurchaseRequestQuantityColumns({
               min={1}
               disabled={disabled}
               onValueChange={(value) =>
-                itemsField.replaceValue(row.index, { ...item, quantity: value })
+                form.setFieldValue(`items[${row.index}]`, {
+                  ...item,
+                  quantity: value,
+                })
               }
             />
             {isBelowMinStock && (
@@ -123,7 +128,7 @@ export function buildPurchaseRequestQuantityColumns({
                 aria-label={`Bỏ chọn dòng ${row.index + 1}`}
                 className="text-muted-foreground hover:border-destructive/30 hover:text-destructive"
                 disabled={disabled}
-                onClick={() => itemsField.removeValue(row.index)}
+                onClick={() => onRemoveItem(row.index)}
               >
                 <Trash2 className="size-3.5" />
               </Button>

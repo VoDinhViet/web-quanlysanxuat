@@ -1,4 +1,4 @@
-import type { AnyFieldApi } from '@tanstack/react-form';
+import type { AnyFormApi } from '@tanstack/react-form';
 import { createColumnHelper } from '@tanstack/react-table';
 import { Trash2 } from 'lucide-react';
 import { ItemImageCell } from '@/components/shared/primitives/ItemImageCell';
@@ -49,12 +49,14 @@ function resolveQuantityError(
 }
 
 type BuildCreateInventoryRequisitionItemColumnsArgs = {
-  itemsField: AnyFieldApi;
+  form: AnyFormApi;
+  onRemoveItem: (itemIndex: number) => void;
   disabled?: boolean;
 };
 
 export function buildCreateInventoryRequisitionItemColumns({
-  itemsField,
+  form,
+  onRemoveItem,
   disabled,
 }: BuildCreateInventoryRequisitionItemColumnsArgs) {
   return createInventoryRequisitionItemColumnHelper.columns([
@@ -130,7 +132,7 @@ export function buildCreateInventoryRequisitionItemColumns({
             onClick={() => {
               if (disabled || !defaultQty) return;
               const item = row.original;
-              itemsField.replaceValue(row.index, {
+              form.setFieldValue(`items[${row.index}]`, {
                 ...item,
                 quantity: defaultQty,
               });
@@ -174,7 +176,10 @@ export function buildCreateInventoryRequisitionItemColumns({
               min={0}
               disabled={disabled}
               onValueChange={(value) =>
-                itemsField.replaceValue(row.index, { ...item, quantity: value })
+                form.setFieldValue(`items[${row.index}]`, {
+                  ...item,
+                  quantity: value,
+                })
               }
             />
             {quantityError && (
@@ -204,7 +209,10 @@ export function buildCreateInventoryRequisitionItemColumns({
               placeholder="Ghi chú (nếu có)"
               disabled={disabled}
               onValueChange={(value) =>
-                itemsField.replaceValue(row.index, { ...item, note: value })
+                form.setFieldValue(`items[${row.index}]`, {
+                  ...item,
+                  note: value,
+                })
               }
             />
           </>
@@ -229,7 +237,7 @@ export function buildCreateInventoryRequisitionItemColumns({
                 aria-label={`Bỏ dòng ${row.index + 1}`}
                 className="text-muted-foreground hover:border-destructive/30 hover:text-destructive"
                 disabled={disabled}
-                onClick={() => itemsField.removeValue(row.index)}
+                onClick={() => onRemoveItem(row.index)}
               >
                 <Trash2 className="size-3.5" />
               </Button>

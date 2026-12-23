@@ -24,8 +24,14 @@ export const PurchaseRequestCreateQuantitySection = withForm({
     const items = itemsField.state.value;
 
     const columns = useMemo(
-      () => buildPurchaseRequestQuantityColumns({ itemsField, disabled }),
-      [itemsField, disabled],
+      () =>
+        buildPurchaseRequestQuantityColumns({
+          form,
+          onRemoveItem: (itemIndex) =>
+            void form.removeFieldValue('items', itemIndex),
+          disabled,
+        }),
+      [form, disabled],
     );
 
     const table = useTable({

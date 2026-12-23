@@ -1,5 +1,5 @@
 import { AltArrowDown, AltArrowRight, TrashBinTrash } from '@solar-icons/react';
-import type { AnyFieldApi } from '@tanstack/react-form';
+import type { AnyFormApi } from '@tanstack/react-form';
 import { createColumnHelper } from '@tanstack/react-table';
 import { Button } from '@/components/ui/button';
 import { QuotationItemQuantityControl } from '@/features/purchase-quotations/components/composites/QuotationItemQuantityControl';
@@ -14,14 +14,16 @@ const quotationItemColumnHelper = createColumnHelper<
 >();
 
 type BuildQuotationItemsColumnsArgs = {
-  itemsField: AnyFieldApi;
+  form: AnyFormApi;
+  onRemoveItem: (itemIndex: number) => void;
   disabled?: boolean;
   collapsedIds: ReadonlySet<string>;
   onToggleItem: (itemId: string) => void;
 };
 
 export function buildQuotationItemsColumns({
-  itemsField,
+  form,
+  onRemoveItem,
   disabled = false,
   collapsedIds,
   onToggleItem,
@@ -75,7 +77,7 @@ export function buildQuotationItemsColumns({
             <QuotationItemQuantityControl
               item={row.original}
               itemIndex={row.index}
-              itemsField={itemsField}
+              form={form}
               disabled={disabled}
             />
           </div>
@@ -159,7 +161,7 @@ export function buildQuotationItemsColumns({
           title="Bỏ chọn vật tư"
           className="size-7 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
           disabled={disabled}
-          onClick={() => itemsField.removeValue(row.index)}
+          onClick={() => onRemoveItem(row.index)}
         >
           <TrashBinTrash className="size-4" />
         </Button>
