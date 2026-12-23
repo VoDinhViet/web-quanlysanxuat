@@ -47,6 +47,7 @@ export function JobOperationActionsMenu({
     ncrAction === null &&
     isRaisable &&
     row.bomItem.itemId !== null;
+  const hasRejectedQuantity = row.operation.rejectedQuantity > 0;
   const canRequisition =
     canRequestSupplies &&
     canAccessRoute('/manage/inventory-requisitions/create', permissions ?? []);
@@ -68,7 +69,7 @@ export function JobOperationActionsMenu({
             </Button>
           }
         />
-        <DropdownMenuContent align="end" className="w-44">
+        <DropdownMenuContent align="end" className="w-56">
           {canRequisition && (
             <DropdownMenuLinkItem
               to="/manage/inventory-requisitions/create"
@@ -83,9 +84,12 @@ export function JobOperationActionsMenu({
             </DropdownMenuLinkItem>
           )}
           {canRaiseNcr && (
-            <DropdownMenuItem onClick={() => setIsNcrOpen(true)}>
+            <DropdownMenuItem
+              disabled={!hasRejectedQuantity}
+              onClick={() => setIsNcrOpen(true)}
+            >
               <DangerTriangle className="size-4" />
-              Tạo NCR
+              {hasRejectedQuantity ? 'Tạo NCR' : 'Tạo NCR (chưa có SL NG)'}
             </DropdownMenuItem>
           )}
         </DropdownMenuContent>
