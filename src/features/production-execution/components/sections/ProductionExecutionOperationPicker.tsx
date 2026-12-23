@@ -3,9 +3,10 @@ import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { CircleAlert, Inbox } from 'lucide-react';
 import type { ComponentType } from 'react';
+import { useState } from 'react';
 import { Surface } from '@/components/shared/layouts/Surface';
 import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
-import { LinkButton } from '@/components/ui/button';
+import { Button, LinkButton } from '@/components/ui/button';
 import { RadioGroup } from '@/components/ui/radio-group';
 import {
   Select,
@@ -38,6 +39,7 @@ export function ProductionExecutionOperationPicker() {
   const navigate = useNavigate({ from: '/manage/production-execution/' });
 
   const operationSort: OperationSort = search.operationSort ?? 'default';
+  const [isIdleShown, setIsIdleShown] = useState(false);
 
   const {
     data: operations = [],
@@ -51,6 +53,20 @@ export function ProductionExecutionOperationPicker() {
       dueDateTo: search.dueDateTo,
       operationSort: search.operationSort,
     }),
+  );
+
+  const idleOperationCount = operations.filter(
+    (operation) =>
+      operation.remainingJobCount === 0 &&
+      operation.operationId !== search.operationId,
+  ).length;
+  let idleToggleLabel = `+ ${idleOperationCount} công đoạn không có job`;
+  if (isIdleShown) idleToggleLabel = 'Ẩn công đoạn không có job';
+  const shownOperations = operations.filter(
+    (operation) =>
+      isIdleShown ||
+      operation.remainingJobCount > 0 ||
+      operation.operationId === search.operationId,
   );
 
   const handleChange = (operationId: string) => {
@@ -72,19 +88,15 @@ export function ProductionExecutionOperationPicker() {
     <Surface>
       <div className="flex flex-col gap-3 p-4 lg:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="flex size-9 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-              <Layers className="size-4" />
-            </span>
-            <h2 className="text-sm font-medium text-foreground">
-              Công đoạn sản xuất
-            </h2>
+          <h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
+            <Layers className="size-4 text-muted-foreground" />
+            Công đoạn sản xuất
             {!isPending && !isError && (
-              <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground tabular-nums">
-                {operations.length}
+              <span className="text-muted-foreground tabular-nums">
+                ({operations.length})
               </span>
             )}
-          </div>
+          </h2>
 
           <div className="flex items-center gap-2">
             <Select
@@ -122,9 +134,9 @@ export function ProductionExecutionOperationPicker() {
         </div>
 
         {isPending ? (
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+          <div className="flex flex-wrap gap-2">
             {skeletonKeys.map((key) => (
-              <Skeleton key={key} className="h-[58px] w-full rounded-md" />
+              <Skeleton key={key} className="h-8 w-32 rounded-full" />
             ))}
           </div>
         ) : isError ? (
@@ -142,20 +154,31 @@ export function ProductionExecutionOperationPicker() {
             aria-label="Chọn công đoạn sản xuất"
             value={search.operationId ?? ''}
             onValueChange={handleChange}
-            className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
+            className="flex flex-wrap gap-2"
           >
             <AllOperationsCard
               value={ALL_OPERATIONS}
               operations={operations}
               isChecked={search.operationId === ALL_OPERATIONS}
             />
-            {operations.map((operation) => (
+            {shownOperations.map((operation) => (
               <OperationCard
                 key={operation.operationId}
                 operation={operation}
                 isChecked={operation.operationId === search.operationId}
               />
             ))}
+            {idleOperationCount > 0 && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="h-8 text-xs text-muted-foreground"
+                onClick={() => setIsIdleShown(!isIdleShown)}
+              >
+                {idleToggleLabel}
+              </Button>
+            )}
           </RadioGroup>
         )}
       </div>

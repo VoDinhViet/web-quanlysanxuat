@@ -1,5 +1,5 @@
 import { Radio } from '@base-ui/react/radio';
-import { CheckCircle, Layers } from '@solar-icons/react';
+import { Layers } from '@solar-icons/react';
 import { sumBy } from 'lodash-es';
 import type { ReactNode } from 'react';
 import type { ProductionExecutionOperation } from '@/lib/types/production-job.type';
@@ -29,52 +29,43 @@ function OperationCardShell({
   return (
     <Radio.Root
       value={value}
+      title={`${title}: ${remainingJobCount} job, ${notDoneJobCount} đang thực hiện, ${waitingPartCount} chi tiết chờ làm, ${overdueJobCount} quá hạn`}
       className={cn(
-        'flex min-h-[58px] w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-md border border-border bg-card px-3 py-2 text-left transition-colors outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50',
+        'flex h-8 cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-3 text-xs transition-colors outline-none hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50',
         isChecked &&
-          'border-primary bg-primary/5 ring-1 ring-primary hover:bg-muted',
+          'border-primary bg-primary text-primary-foreground hover:bg-primary/90',
       )}
     >
-      {leading && (
-        <span
-          className={cn(
-            'flex min-w-5 shrink-0 items-center justify-center text-xs font-medium text-muted-foreground',
-            isChecked && 'text-primary',
-          )}
-        >
-          {leading}
-        </span>
-      )}
-      <span className="flex min-w-0 flex-1 flex-col justify-center">
-        <span
-          className="truncate text-sm font-medium text-foreground"
-          title={title}
-        >
-          {title}
-        </span>
-        <span className="truncate text-xs text-muted-foreground tabular-nums">
-          {remainingJobCount} job
-          {notDoneJobCount > 0 && ` · ${notDoneJobCount} đang thực hiện`}
-          {waitingPartCount > 0 && (
-            <span className="font-medium text-primary">
-              {` · ${waitingPartCount} chi tiết chờ làm`}
-            </span>
-          )}
-          {overdueJobCount > 0 && (
-            <span className="font-medium text-destructive">
-              {` · ${overdueJobCount} quá hạn`}
-            </span>
-          )}
-        </span>
-      </span>
+      {leading}
+      <span className="font-medium">{title}</span>
       <span
         className={cn(
-          'flex size-4 shrink-0 items-center justify-center',
-          isChecked ? 'text-primary' : 'invisible',
+          'text-muted-foreground tabular-nums',
+          isChecked && 'text-primary-foreground/80',
         )}
       >
-        <CheckCircle weight="Bold" className="size-4" />
+        {remainingJobCount}
       </span>
+      {waitingPartCount > 0 && (
+        <span
+          className={cn(
+            'font-medium text-primary tabular-nums',
+            isChecked && 'text-primary-foreground',
+          )}
+        >
+          {waitingPartCount} chờ làm
+        </span>
+      )}
+      {overdueJobCount > 0 && (
+        <span
+          className={cn(
+            'rounded-full bg-destructive/10 px-1.5 font-medium text-destructive tabular-nums',
+            isChecked && 'bg-card',
+          )}
+        >
+          {overdueJobCount} quá hạn
+        </span>
+      )}
     </Radio.Root>
   );
 }
@@ -113,7 +104,7 @@ export function AllOperationsCard({
     <OperationCardShell
       value={value}
       isChecked={isChecked}
-      leading={<Layers className="size-4" />}
+      leading={<Layers className="size-3.5" />}
       title="Tất cả công đoạn"
       remainingJobCount={sumBy(operations, 'remainingJobCount')}
       notDoneJobCount={sumBy(operations, 'notDoneJobCount')}
