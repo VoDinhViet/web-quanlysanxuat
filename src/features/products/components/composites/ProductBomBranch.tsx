@@ -1,22 +1,12 @@
-import {
-  AddSquare,
-  AltArrowDown,
-  Box,
-  Layers,
-  Settings,
-} from '@solar-icons/react';
+import { Settings } from '@solar-icons/react';
 import { useQuery } from '@tanstack/react-query';
+import { Plus } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { use, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { Spinner } from '@/components/ui/spinner';
-import { TableCell, TableRow } from '@/components/ui/table';
+import { TableRow } from '@/components/ui/table';
 import {
   bomLinesQueryOptions,
   productOperationsQueryOptions,
@@ -30,16 +20,17 @@ import {
   OperationTypeBadge,
   ProductOperationMenu,
 } from '@/features/products/components/composites/ProductOperationActions';
-import { BomTreeGuides } from '@/features/products/components/primitives/BomTreeGuides';
+import { ExpandToggle } from '@/features/products/components/primitives/BomLineSummary';
+import { BomTreeCell } from '@/features/products/components/primitives/BomTreeCell';
+import { BomTreeExpansionContext } from '@/features/products/hooks/bom-tree-expansion';
 import type { UseProductOperationsResult } from '@/features/products/hooks/use-product-operations';
 import type { BomLine } from '@/lib/types/bom-line.type';
 import type { ProductOperation } from '@/lib/types/operation.type';
 
-const MAX_NESTED_LEVEL = 10;
+const MAX_NESTED_DEPTH = 20;
 
 export type BomTreeEditing = BomLineEditing & {
-  onAddSupply: (productOperationId: string) => void;
-  onAddProduct: (productOperationId: string) => void;
+  onAdd: (productOperationId: string) => void;
   onMoveOperation: UseProductOperationsResult['move'];
   onRemoveOperation: UseProductOperationsResult['remove'];
 };
@@ -68,58 +59,44 @@ function groupByOperation(
     stepNumber: index + 1,
   }));
 
-  return unassignedLines.length > 0
-    ? [
-        ...stepBranches,
-        { productOperation: null, bomLines: unassignedLines, stepNumber: 0 },
-      ]
-    : stepBranches;
+  if (unassignedLines.length === 0) return stepBranches;
+
+  return [
+    ...stepBranches,
+    { productOperation: null, bomLines: unassignedLines, stepNumber: 0 },
+  ];
 }
 
 type ProductBomBranchProps = {
   bomLines: BomLine[];
   productOperations: ProductOperation[];
-  path: string;
-  level: number;
-  ancestorGuides: boolean[];
+  trail: boolean[];
   editing: BomTreeEditing | null;
 };
 
 export function ProductBomBranch({
   bomLines,
   productOperations,
-  path,
-  level,
-  ancestorGuides,
+  trail,
   editing,
 }: ProductBomBranchProps) {
   if (productOperations.length === 0 && !editing) {
     return (
-      <BranchLines
-        bomLines={bomLines}
-        path={path}
-        level={level}
-        ancestorGuides={ancestorGuides}
-        editing={editing}
-      />
+      <BranchLines bomLines={bomLines} parentTrail={trail} editing={editing} />
     );
   }
 
   const groups = groupByOperation(bomLines, productOperations);
 
   return groups.map((group, groupIndex) => {
-    const isLastGroup = groupIndex === groups.length - 1 && !editing;
     const { productOperation } = group;
-    const groupPath = path
-      ? `${path}.${group.stepNumber}`
-      : `${group.stepNumber}`;
+    const groupTrail = [...trail, groupIndex < groups.length - 1];
 
     return (
       <OperationBranch
         key={productOperation?.id ?? 'unassigned'}
         group={group}
-        ancestorGuides={ancestorGuides}
-        isLast={isLastGroup}
+        trail={groupTrail}
         editing={editing}
         operationMenu={
           editing && productOperation ? (
@@ -136,9 +113,7 @@ export function ProductBomBranch({
       >
         <BranchLines
           bomLines={group.bomLines}
-          path={groupPath}
-          level={level}
-          ancestorGuides={[...ancestorGuides, !isLastGroup]}
+          parentTrail={groupTrail}
           editing={editing}
         />
       </OperationBranch>
@@ -148,8 +123,7 @@ export function ProductBomBranch({
 
 type OperationBranchProps = {
   group: OperationGroup;
-  ancestorGuides: boolean[];
-  isLast: boolean;
+  trail: boolean[];
   editing: BomTreeEditing | null;
   operationMenu: ReactNode;
   children: ReactNode;
@@ -157,104 +131,108 @@ type OperationBranchProps = {
 
 function OperationBranch({
   group,
-  ancestorGuides,
-  isLast,
+  trail,
   editing,
   operationMenu,
   children,
 }: OperationBranchProps) {
+  const expansion = use(BomTreeExpansionContext);
+  const [isExpanded, setIsExpanded] = useState(expansion !== 'collapsed');
   const { productOperation } = group;
+  const hasChildren = group.bomLines.length > 0;
+  const operationName =
+    productOperation?.operation.name ?? 'Chưa gán công đoạn';
 
   return (
     <>
-      <TableRow className="h-14 border-t border-border">
-        <TableCell className="shadow-[inset_3px_0_0_0_var(--color-primary)]" />
-        <TableCell>
-          <div className="flex min-w-0 items-center gap-2">
-            <BomTreeGuides ancestorGuides={ancestorGuides} isLast={isLast} />
-            {productOperation ? (
-              <>
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
-                  <Settings className="size-4" />
-                </span>
-                <span className="shrink-0 font-mono text-xs font-medium text-primary">
-                  CĐ{group.stepNumber}
-                </span>
-                <span className="truncate font-medium text-foreground">
-                  {productOperation.operation.name}
-                </span>
-                <OperationTypeBadge type={productOperation.type} />
-              </>
-            ) : (
-              <span className="font-medium text-muted-foreground">
-                Chưa gán công đoạn
-              </span>
-            )}
-            <span className="shrink-0 text-xs text-muted-foreground">
-              {group.bomLines.length > 0
-                ? `${group.bomLines.length} dòng`
-                : 'Chưa có dòng nào'}
-            </span>
-          </div>
-        </TableCell>
-        <TableCell colSpan={4} className="max-w-48">
-          <span className="block truncate text-xs text-muted-foreground">
-            {productOperation?.note ?? ''}
-          </span>
-        </TableCell>
-        <TableCell className="text-right">
-          {editing && productOperation ? (
-            <div className="flex justify-end gap-1">
-              <AddLineMenu
-                onAddProduct={() => editing.onAddProduct(productOperation.id)}
-                onAddSupply={() => editing.onAddSupply(productOperation.id)}
+      <TableRow className="h-12 border-t border-border bg-card has-aria-expanded:bg-card">
+        <BomTreeCell
+          trail={trail}
+          colSpan={bomTreeColumnCount}
+          isOpen={hasChildren && isExpanded}
+          toggle={
+            hasChildren ? (
+              <ExpandToggle
+                label={`công đoạn ${operationName}`}
+                isExpanded={isExpanded}
+                onToggle={() => setIsExpanded((value) => !value)}
               />
+            ) : undefined
+          }
+        >
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
+            <Settings className="size-3.5" />
+          </span>
+          {productOperation ? (
+            <>
+              <span className="shrink-0 font-mono text-xs font-medium text-primary">
+                CĐ{group.stepNumber}
+              </span>
+              <span className="shrink-0 font-medium text-foreground">
+                {operationName}
+              </span>
+              <OperationTypeBadge type={productOperation.type} />
+            </>
+          ) : (
+            <span className="font-medium text-muted-foreground">
+              {operationName}
+            </span>
+          )}
+          <span className="shrink-0 text-xs text-muted-foreground">
+            {group.bomLines.length > 0
+              ? `${group.bomLines.length} dòng`
+              : 'Chưa có dòng nào'}
+          </span>
+          {productOperation?.note ? (
+            <span
+              className="max-w-md truncate text-xs text-muted-foreground italic"
+              title={productOperation.note}
+            >
+              {productOperation.note}
+            </span>
+          ) : null}
+          {editing && productOperation ? (
+            <div className="ml-auto flex shrink-0 items-center gap-1 pl-3">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="gap-1.5 bg-card"
+                aria-label={`Thêm vào công đoạn ${operationName}`}
+                onClick={() => editing.onAdd(productOperation.id)}
+              >
+                <Plus className="size-3.5" />
+                Thêm
+              </Button>
               {operationMenu}
             </div>
           ) : null}
-        </TableCell>
+        </BomTreeCell>
       </TableRow>
-      {children}
+      {isExpanded ? children : null}
     </>
   );
 }
 
 type BranchLinesProps = {
   bomLines: BomLine[];
-  path: string;
-  level: number;
-  ancestorGuides: boolean[];
+  parentTrail: boolean[];
   editing: BomTreeEditing | null;
 };
 
-function BranchLines({
-  bomLines,
-  path,
-  level,
-  ancestorGuides,
-  editing,
-}: BranchLinesProps) {
+function BranchLines({ bomLines, parentTrail, editing }: BranchLinesProps) {
   return bomLines.map((bomLine, index) => {
-    const linePath = path ? `${path}.${index + 1}` : `${index + 1}`;
-    const isLast = index === bomLines.length - 1;
+    const trail = [...parentTrail, index < bomLines.length - 1];
 
     return (
       <EditableBomLine
         key={bomLine.id}
         bomLine={bomLine}
-        path={linePath}
-        level={level}
-        ancestorGuides={ancestorGuides}
-        isLast={isLast}
+        trail={trail}
         editing={editing}
         renderExpanded={() =>
-          level < MAX_NESTED_LEVEL ? (
-            <NestedProductBranch
-              productId={bomLine.itemId}
-              path={linePath}
-              level={level + 1}
-              ancestorGuides={[...ancestorGuides, !isLast]}
-            />
+          trail.length < MAX_NESTED_DEPTH ? (
+            <NestedProductBranch productId={bomLine.itemId} trail={trail} />
           ) : null
         }
       />
@@ -264,17 +242,10 @@ function BranchLines({
 
 type NestedProductBranchProps = {
   productId: string;
-  path: string;
-  level: number;
-  ancestorGuides: boolean[];
+  trail: boolean[];
 };
 
-function NestedProductBranch({
-  productId,
-  path,
-  level,
-  ancestorGuides,
-}: NestedProductBranchProps) {
+function NestedProductBranch({ productId, trail }: NestedProductBranchProps) {
   const bomLinesQuery = useQuery(bomLinesQueryOptions(productId));
   const productOperationsQuery = useQuery(
     productOperationsQueryOptions(productId),
@@ -282,14 +253,10 @@ function NestedProductBranch({
 
   if (bomLinesQuery.isPending || productOperationsQuery.isPending) {
     return (
-      <TableRow className="h-14 hover:bg-transparent">
-        <TableCell />
-        <TableCell colSpan={bomTreeColumnCount - 1}>
-          <div className="flex items-center gap-2">
-            <BomTreeGuides ancestorGuides={ancestorGuides} isLast />
-            <Spinner className="size-4" />
-          </div>
-        </TableCell>
+      <TableRow className="h-12 hover:bg-transparent">
+        <BomTreeCell trail={[...trail, false]} colSpan={bomTreeColumnCount}>
+          <Spinner className="size-4" />
+        </BomTreeCell>
       </TableRow>
     );
   }
@@ -298,14 +265,12 @@ function NestedProductBranch({
     const queryError = bomLinesQuery.error ?? productOperationsQuery.error;
 
     return (
-      <TableRow className="hover:bg-transparent">
-        <TableCell />
-        <TableCell
-          colSpan={bomTreeColumnCount - 1}
-          className="text-xs text-destructive"
-        >
-          {queryError?.message}
-        </TableCell>
+      <TableRow className="h-12 hover:bg-transparent">
+        <BomTreeCell trail={[...trail, false]} colSpan={bomTreeColumnCount}>
+          <span className="text-xs text-destructive">
+            {queryError?.message}
+          </span>
+        </BomTreeCell>
       </TableRow>
     );
   }
@@ -314,46 +279,8 @@ function NestedProductBranch({
     <ProductBomBranch
       bomLines={bomLinesQuery.data}
       productOperations={productOperationsQuery.data}
-      path={path}
-      level={level}
-      ancestorGuides={ancestorGuides}
+      trail={trail}
       editing={null}
     />
-  );
-}
-
-type AddLineMenuProps = {
-  onAddProduct: () => void;
-  onAddSupply: () => void;
-  variant?: 'default' | 'outline';
-};
-
-export function AddLineMenu({
-  onAddProduct,
-  onAddSupply,
-  variant = 'outline',
-}: AddLineMenuProps) {
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button type="button" variant={variant} size="sm" className="gap-1">
-            <AddSquare className="size-3.5" />
-            Thêm
-            <AltArrowDown className="size-3 opacity-70" />
-          </Button>
-        }
-      />
-      <DropdownMenuContent align="end" className="w-44">
-        <DropdownMenuItem onClick={onAddProduct}>
-          <Layers className="size-4 text-primary" />
-          Thêm sản phẩm
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={onAddSupply}>
-          <Box className="size-4 text-primary" />
-          Thêm vật tư
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
   );
 }

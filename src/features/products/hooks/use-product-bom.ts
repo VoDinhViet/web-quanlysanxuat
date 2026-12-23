@@ -10,9 +10,10 @@ import type { UpdateBomLineSchema } from '@/features/products/schemas/update-bom
 
 export interface UseProductBomResult {
   createLines: (values: CreateBomLineSchema[], onSuccess?: () => void) => void;
-  updateLine: (value: UpdateBomLineSchema, onSuccess?: () => void) => void;
+  updateLine: (value: UpdateBomLineSchema) => void;
   deleteLine: (bomLineId: string, onSuccess?: () => void) => void;
   isSaving: boolean;
+  savingLineId: string | null;
 }
 
 export function useProductBom(productId: string): UseProductBomResult {
@@ -24,10 +25,13 @@ export function useProductBom(productId: string): UseProductBomResult {
     queryClient.invalidateQueries({ queryKey: ['items'] });
 
   const createMutation = useMutation({
-    mutationFn: (values: CreateBomLineSchema[]) =>
-      Promise.all(
+    mutationFn: async (values: CreateBomLineSchema[]) => {
+      const outcomes = await Promise.allSettled(
         values.map((value) => createFn({ data: { ...value, productId } })),
-      ),
+      );
+      const failure = outcomes.find((outcome) => outcome.status === 'rejected');
+      if (failure) throw failure.reason;
+    },
     onSuccess: (_, values) =>
       toast.success(
         values.length > 1
@@ -41,10 +45,7 @@ export function useProductBom(productId: string): UseProductBomResult {
   const updateMutation = useMutation({
     mutationFn: (value: UpdateBomLineSchema) =>
       updateFn({ data: { ...value, productId } }),
-    onSuccess: async () => {
-      await invalidateItems();
-      toast.success('Đã cập nhật dòng BOM');
-    },
+    onSuccess: invalidateItems,
     onError: (error) => toast.error(error.message),
   });
 
@@ -61,10 +62,12 @@ export function useProductBom(productId: string): UseProductBomResult {
   return {
     createLines: (values, onSuccess) =>
       createMutation.mutate(values, { onSuccess }),
-    updateLine: (value, onSuccess) =>
-      updateMutation.mutate(value, { onSuccess }),
+    updateLine: (value) => updateMutation.mutate(value),
     deleteLine: (bomLineId, onSuccess) =>
       deleteMutation.mutate(bomLineId, { onSuccess }),
-    isSaving: createMutation.isPending || updateMutation.isPending,
+    isSaving: createMutation.isPending,
+    savingLineId: updateMutation.isPending
+      ? updateMutation.variables.bomLineId
+      : null,
   };
 }

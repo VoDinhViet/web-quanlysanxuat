@@ -1,24 +1,21 @@
-import { AltArrowDown, AltArrowRight, Gallery } from '@solar-icons/react';
+import { AltArrowDown, AltArrowRight } from '@solar-icons/react';
 import { Link } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 
 import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
-import { PartnerSuppliedBadge } from '@/components/shared/primitives/PartnerSuppliedBadge';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import type { BomLineType, SuppliedByParty } from '@/lib/types/bom-line.type';
-import { bomLineTypeLabels } from '@/lib/types/bom-line.type';
+import { BomImagePlaceholder } from '@/features/products/components/primitives/BomImagePlaceholder';
+import type { BomNodeKind } from '@/features/products/components/primitives/bom-node-kinds';
+import { bomNodeKinds } from '@/features/products/components/primitives/bom-node-kinds';
 import type { FileResource } from '@/lib/types/file.type';
-import { cn } from '@/lib/utils';
 
 type BomLineSummaryProps = {
   code: string;
   revision: string;
   name: string;
   image: FileResource | null;
-  type?: BomLineType;
-  suppliedBy?: SuppliedByParty | null;
-  leading?: ReactNode;
+  kind: BomNodeKind;
+  footer?: ReactNode;
   productId?: string;
 };
 
@@ -27,19 +24,27 @@ export function BomLineSummary({
   revision,
   name,
   image,
-  type,
-  suppliedBy,
-  leading,
+  kind,
+  footer,
   productId,
 }: BomLineSummaryProps) {
+  const placeholder = <BomImagePlaceholder kind={kind} />;
+
   return (
     <div className="flex min-w-0 items-center gap-1.5">
-      {leading}
-      <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/60 bg-muted/40">
+      <div
+        className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md"
+        title={bomNodeKinds[kind].label}
+      >
         {image ? (
-          <ZoomableImage image={image} alt={name} />
+          <ZoomableImage
+            image={image}
+            alt={name}
+            fit="contain"
+            fallback={placeholder}
+          />
         ) : (
-          <Gallery className="size-3.5 text-muted-foreground/50" />
+          placeholder
         )}
       </div>
       <div className="min-w-0">
@@ -47,16 +52,6 @@ export function BomLineSummary({
           <span className="truncate font-mono font-semibold text-foreground">
             {code} · {revision}
           </span>
-          {suppliedBy === 'PARTNER' ? (
-            <PartnerSuppliedBadge />
-          ) : type ? (
-            <Badge
-              variant={type === 'FG' ? 'info' : 'neutral'}
-              className="shrink-0"
-            >
-              {bomLineTypeLabels[type]}
-            </Badge>
-          ) : null}
         </div>
         {productId ? (
           <Link
@@ -73,32 +68,29 @@ export function BomLineSummary({
             {name}
           </p>
         )}
+        {footer}
       </div>
     </div>
   );
 }
 
 type ExpandToggleProps = {
+  label: string;
   isExpanded: boolean;
-  canExpand: boolean;
   onToggle: () => void;
 };
 
 export function ExpandToggle({
+  label,
   isExpanded,
-  canExpand,
   onToggle,
 }: ExpandToggleProps) {
-  if (!canExpand) {
-    return <div className="w-6 shrink-0" aria-hidden="true" />;
-  }
-
   return (
     <Button
       type="button"
       variant="ghost"
       size="icon-xs"
-      aria-label={isExpanded ? 'Thu gọn BOM sản phẩm' : 'Xem BOM sản phẩm'}
+      aria-label={`${isExpanded ? 'Thu gọn' : 'Mở'} ${label}`}
       aria-expanded={isExpanded}
       onClick={onToggle}
     >
@@ -108,21 +100,5 @@ export function ExpandToggle({
         <AltArrowRight className="size-3.5" />
       )}
     </Button>
-  );
-}
-
-const levelTones = ['bg-success', 'bg-info', 'bg-warning'];
-
-export function BomLevelBadge({ level }: { level: number }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 font-medium text-foreground tabular-nums">
-      <span
-        className={cn(
-          'size-2 rounded-full',
-          levelTones[Math.min(level, levelTones.length - 1)],
-        )}
-      />
-      {level}
-    </span>
   );
 }

@@ -1,43 +1,24 @@
-import {
-  CheckCircle,
-  CloseCircle,
-  Pen,
-  TrashBinTrash,
-} from '@solar-icons/react';
 import type { ReactNode } from 'react';
-import { useState } from 'react';
+import { use, useState } from 'react';
 
 import { NumericCellInput } from '@/components/shared/primitives/NumericCellInput';
-import { SuppliedBySelect } from '@/components/shared/primitives/SuppliedBySelect';
 import { TableTextCellInput } from '@/components/shared/primitives/TableTextCellInput';
-import { Button } from '@/components/ui/button';
+import { Spinner } from '@/components/ui/spinner';
 import { TableCell, TableRow } from '@/components/ui/table';
+import { BomLineMenu } from '@/features/products/components/composites/BomLineMenu';
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
-import {
-  BomLevelBadge,
   BomLineSummary,
   ExpandToggle,
 } from '@/features/products/components/primitives/BomLineSummary';
-import { BomTreeGuides } from '@/features/products/components/primitives/BomTreeGuides';
-import { ProductOperationSelect } from '@/features/products/components/primitives/ProductOperationSelect';
+import { BomTreeCell } from '@/features/products/components/primitives/BomTreeCell';
+import { InlineEditor } from '@/features/products/components/primitives/InlineEditor';
+import { BomTreeExpansionContext } from '@/features/products/hooks/bom-tree-expansion';
 import type { UseProductBomResult } from '@/features/products/hooks/use-product-bom';
 import { factorFormatter } from '@/lib/currency';
-import type { BomLine, SuppliedByParty } from '@/lib/types/bom-line.type';
+import type { BomLine } from '@/lib/types/bom-line.type';
 import type { ProductOperation } from '@/lib/types/operation.type';
-import { cn } from '@/lib/utils';
 
-export const bomTreeColumnCount = 7;
-
-type BomLineDraft = {
-  quantity: number | undefined;
-  productOperationId: string;
-  suppliedBy: SuppliedByParty | null;
-  note: string;
-};
+export const bomTreeColumnCount = 3;
 
 export type BomLineEditing = {
   bom: UseProductBomResult;
@@ -47,253 +28,211 @@ export type BomLineEditing = {
 
 type EditableBomLineProps = {
   bomLine: BomLine;
-  path: string;
-  level: number;
-  ancestorGuides: boolean[];
-  isLast: boolean;
+  trail: boolean[];
   editing: BomLineEditing | null;
   renderExpanded: () => ReactNode;
 };
 
 export function EditableBomLine({
   bomLine,
-  path,
-  level,
-  ancestorGuides,
-  isLast,
+  trail,
   editing,
   renderExpanded,
 }: EditableBomLineProps) {
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [draft, setDraft] = useState<BomLineDraft | null>(null);
+  const expansion = use(BomTreeExpansionContext);
   const isProduct = bomLine.type === 'FG';
+  const canExpand = isProduct && bomLine.hasBom;
+  const [isExpanded, setIsExpanded] = useState(
+    canExpand && expansion === 'expanded',
+  );
+  const [isEditingNote, setIsEditingNote] = useState(false);
+  const lineEditing = bomLine.productOperationId === null ? null : editing;
 
   return (
     <>
-      <TableRow className={cn('h-14', draft && 'bg-primary/5')}>
-        <TableCell className="font-mono text-xs font-medium text-muted-foreground">
-          {path}
-        </TableCell>
-        <TableCell>
+      <TableRow className="h-14 has-aria-expanded:bg-card">
+        <BomTreeCell
+          trail={trail}
+          isOpen={isExpanded}
+          toggle={
+            canExpand ? (
+              <ExpandToggle
+                label="BOM sản phẩm"
+                isExpanded={isExpanded}
+                onToggle={() => setIsExpanded((value) => !value)}
+              />
+            ) : undefined
+          }
+        >
           <BomLineSummary
             code={bomLine.code}
             revision={bomLine.revision}
             name={bomLine.name}
             image={bomLine.image}
-            type={bomLine.type}
-            suppliedBy={bomLine.suppliedBy}
+            kind={isProduct ? 'product' : 'supply'}
             productId={isProduct ? bomLine.itemId : undefined}
-            leading={
-              <>
-                <BomTreeGuides
-                  ancestorGuides={ancestorGuides}
-                  isLast={isLast}
-                />
-                <ExpandToggle
-                  canExpand={isProduct && bomLine.hasBom}
-                  isExpanded={isExpanded}
-                  onToggle={() => setIsExpanded((value) => !value)}
-                />
-              </>
+            footer={
+              <BomLineNote
+                bomLine={bomLine}
+                editing={lineEditing}
+                isEditing={isEditingNote}
+                onEditingChange={setIsEditingNote}
+              />
             }
           />
-        </TableCell>
-        <TableCell>
-          <BomLevelBadge level={level} />
-        </TableCell>
-        <TableCell className="text-center font-medium text-foreground tabular-nums">
-          {factorFormatter.format(bomLine.quantity)}
-        </TableCell>
-        <TableCell className="font-medium text-muted-foreground">
-          {bomLine.unit.name}
-        </TableCell>
-        <TableCell className="max-w-48">
-          <span className="block truncate text-xs text-muted-foreground">
-            {bomLine.note || '—'}
-          </span>
+        </BomTreeCell>
+        <TableCell className="text-right">
+          <BomLineQuantity bomLine={bomLine} editing={lineEditing} />
         </TableCell>
         <TableCell className="text-right">
           {editing ? (
-            <div className="flex justify-end gap-1">
-              <IconAction
-                label="Sửa dòng"
-                disabled={draft !== null}
-                onClick={() =>
-                  setDraft({
-                    quantity: bomLine.quantity,
-                    productOperationId: bomLine.productOperationId ?? '',
-                    suppliedBy: isProduct
-                      ? null
-                      : (bomLine.suppliedBy ?? 'PURCHASED'),
-                    note: bomLine.note ?? '',
-                  })
-                }
-              >
-                <Pen className="size-3.5" />
-              </IconAction>
-              <IconAction
-                label="Xoá khỏi BOM"
-                className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                onClick={() => editing.onDelete(bomLine)}
-              >
-                <TrashBinTrash className="size-3.5" />
-              </IconAction>
-            </div>
+            <BomLineMenu
+              bomLine={bomLine}
+              productOperations={editing.productOperations}
+              onMove={(productOperationId) =>
+                editing.bom.updateLine({
+                  bomLineId: bomLine.id,
+                  productOperationId,
+                })
+              }
+              onEditNote={() => setIsEditingNote(true)}
+              onDelete={() => editing.onDelete(bomLine)}
+            />
           ) : null}
         </TableCell>
       </TableRow>
-
-      {editing && draft ? (
-        <BomLineEditor
-          bomLine={bomLine}
-          draft={draft}
-          editing={editing}
-          onDraftChange={setDraft}
-        />
-      ) : null}
 
       {isExpanded ? renderExpanded() : null}
     </>
   );
 }
 
-type BomLineEditorProps = {
+type BomLineQuantityProps = {
   bomLine: BomLine;
-  draft: BomLineDraft;
-  editing: BomLineEditing;
-  onDraftChange: (draft: BomLineDraft | null) => void;
+  editing: BomLineEditing | null;
 };
 
-function BomLineEditor({
-  bomLine,
-  draft,
-  editing,
-  onDraftChange,
-}: BomLineEditorProps) {
-  const { bom } = editing;
-  const canSave =
-    draft.productOperationId !== '' &&
-    draft.quantity !== undefined &&
-    draft.quantity > 0;
+function BomLineQuantity({ bomLine, editing }: BomLineQuantityProps) {
+  const [isEditing, setIsEditing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const content = (
+    <>
+      <span className="font-medium text-foreground tabular-nums">
+        {factorFormatter.format(bomLine.quantity)}
+      </span>{' '}
+      <span className="text-muted-foreground">{bomLine.unit.name}</span>
+    </>
+  );
 
-  function save() {
-    if (draft.quantity === undefined) return;
+  if (!editing) {
+    return content;
+  }
 
-    bom.updateLine(
-      {
-        bomLineId: bomLine.id,
-        quantity: draft.quantity,
-        productOperationId: draft.productOperationId,
-        ...(draft.suppliedBy && { suppliedBy: draft.suppliedBy }),
-        note: draft.note,
-      },
-      () => onDraftChange(null),
+  function save(quantity: number | undefined) {
+    setIsEditing(false);
+    if (quantity === undefined || quantity <= 0) {
+      setError('Số lượng phải lớn hơn 0');
+      return;
+    }
+    if (quantity === bomLine.quantity) return;
+
+    editing?.bom.updateLine({ bomLineId: bomLine.id, quantity });
+  }
+
+  if (isEditing) {
+    return (
+      <InlineEditor onCancel={() => setIsEditing(false)}>
+        <NumericCellInput
+          aria-label={`Số lượng ${bomLine.name}`}
+          value={bomLine.quantity}
+          decimalScale={bomLine.type === 'FG' ? 0 : 6}
+          onValueChange={save}
+          className="ml-auto w-24 text-right"
+        />
+      </InlineEditor>
     );
   }
 
   return (
-    <TableRow className="bg-primary/5 hover:bg-primary/5">
-      <TableCell colSpan={bomTreeColumnCount} className="pt-0 pb-3">
-        <div className="flex flex-wrap items-center justify-end gap-2">
-          <ProductOperationSelect
-            aria-label="Công đoạn"
-            productOperations={editing.productOperations}
-            value={draft.productOperationId}
-            onValueChange={(productOperationId) =>
-              onDraftChange({ ...draft, productOperationId })
-            }
-            disabled={bom.isSaving}
-            aria-invalid={draft.productOperationId === ''}
-            className="w-56"
-          />
-          {draft.suppliedBy ? (
-            <SuppliedBySelect
-              aria-label="Nguồn vật tư"
-              value={draft.suppliedBy}
-              onValueChange={(suppliedBy) =>
-                onDraftChange({ ...draft, suppliedBy })
-              }
-              disabled={bom.isSaving}
-              className="w-32"
-            />
-          ) : null}
-          <NumericCellInput
-            aria-label="Số lượng"
-            value={draft.quantity}
-            decimalScale={bomLine.type === 'FG' ? 0 : 6}
-            onValueChange={(quantity) => onDraftChange({ ...draft, quantity })}
-            disabled={bom.isSaving}
-            className="h-9 w-28"
-          />
-          <TableTextCellInput
-            aria-label="Ghi chú"
-            value={draft.note}
-            onValueChange={(note) => onDraftChange({ ...draft, note })}
-            placeholder="Ghi chú (nếu có)..."
-            maxLength={1000}
-            disabled={bom.isSaving}
-            className="h-9 w-72"
-          />
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            className="gap-1 text-muted-foreground"
-            disabled={bom.isSaving}
-            onClick={() => onDraftChange(null)}
-          >
-            <CloseCircle className="size-3.5" />
-            Hủy
-          </Button>
-          <Button
-            type="button"
-            size="sm"
-            className="gap-1"
-            disabled={bom.isSaving || !canSave}
-            onClick={save}
-          >
-            <CheckCircle className="size-3.5" />
-            Lưu
-          </Button>
-        </div>
-      </TableCell>
-    </TableRow>
+    <>
+      <div className="flex items-center justify-end gap-1.5">
+        {editing.bom.savingLineId === bomLine.id ? (
+          <Spinner className="size-3.5" />
+        ) : null}
+        <button
+          type="button"
+          className="cursor-text rounded-md border border-transparent px-2 py-1 hover:border-border hover:bg-card"
+          title="Bấm để sửa số lượng"
+          onClick={() => {
+            setError(null);
+            setIsEditing(true);
+          }}
+        >
+          {content}
+        </button>
+      </div>
+      {error ? <p className="text-xs text-destructive">{error}</p> : null}
+    </>
   );
 }
 
-type IconActionProps = {
-  label: string;
-  onClick: () => void;
-  disabled?: boolean;
-  className?: string;
-  children: ReactNode;
+type BomLineNoteProps = {
+  bomLine: BomLine;
+  editing: BomLineEditing | null;
+  isEditing: boolean;
+  onEditingChange: (isEditing: boolean) => void;
 };
 
-function IconAction({
-  label,
-  onClick,
-  disabled,
-  className,
-  children,
-}: IconActionProps) {
+function BomLineNote({
+  bomLine,
+  editing,
+  isEditing,
+  onEditingChange,
+}: BomLineNoteProps) {
+  const note = bomLine.note ?? '';
+
+  function save(nextNote: string) {
+    onEditingChange(false);
+    if (nextNote.trim() === note) return;
+
+    editing?.bom.updateLine({ bomLineId: bomLine.id, note: nextNote });
+  }
+
+  if (editing && isEditing) {
+    return (
+      <InlineEditor onCancel={() => onEditingChange(false)}>
+        <TableTextCellInput
+          aria-label={`Ghi chú ${bomLine.name}`}
+          value={note}
+          onValueChange={save}
+          placeholder="Ghi chú (nếu có)..."
+          maxLength={1000}
+          className="h-7 w-72 max-w-full"
+        />
+      </InlineEditor>
+    );
+  }
+
+  if (!note) {
+    return null;
+  }
+
+  if (!editing) {
+    return (
+      <p className="truncate text-xs text-muted-foreground italic" title={note}>
+        {note}
+      </p>
+    );
+  }
+
   return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <Button
-            type="button"
-            variant="outline"
-            size="icon-sm"
-            aria-label={label}
-            disabled={disabled}
-            onClick={onClick}
-            className={cn('border-border/60', className)}
-          >
-            {children}
-          </Button>
-        }
-      />
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
+    <button
+      type="button"
+      className="block max-w-full cursor-text truncate text-left text-xs text-muted-foreground italic hover:text-foreground"
+      title={note}
+      onClick={() => onEditingChange(true)}
+    >
+      {note}
+    </button>
   );
 }

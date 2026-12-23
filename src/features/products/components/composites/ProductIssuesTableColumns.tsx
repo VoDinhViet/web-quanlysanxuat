@@ -52,38 +52,8 @@ export const itemIssueColumns = col.columns([
     header: 'ĐVT',
     meta: { headerClassName: 'min-w-16 whitespace-nowrap' },
   }),
-  col.accessor('purchasedQty', {
-    header: 'Mua',
-    meta: {
-      headerClassName: 'min-w-20 text-right',
-      cellClassName: 'text-right tabular-nums',
-    },
-    cell: ({ getValue }) => {
-      const quantity = getValue();
-      return quantity > 0 ? (
-        factorFormatter.format(quantity)
-      ) : (
-        <span className="text-muted-foreground/60">—</span>
-      );
-    },
-  }),
-  col.accessor('partnerSuppliedQty', {
-    header: 'Khách cấp',
-    meta: {
-      headerClassName: 'min-w-20 whitespace-nowrap text-right',
-      cellClassName: 'text-right tabular-nums',
-    },
-    cell: ({ getValue }) => {
-      const quantity = getValue();
-      return quantity > 0 ? (
-        factorFormatter.format(quantity)
-      ) : (
-        <span className="text-muted-foreground/60">—</span>
-      );
-    },
-  }),
   col.accessor('requiredQty', {
-    header: 'Tổng',
+    header: 'Định mức',
     meta: {
       headerClassName: 'min-w-20 text-right',
       cellClassName: 'text-right font-semibold tabular-nums text-foreground',

@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { SuppliedByParty } from '@/lib/types/bom-line.type';
 
 import { emptyToUndefined } from '@/lib/zod-transforms';
 
@@ -11,7 +10,6 @@ export const createBomLineSchema = z.object({
     .optional()
     .pipe(z.number('Số lượng phải lớn hơn 0')),
   productOperationId: z.uuid('Vui lòng chọn công đoạn'),
-  suppliedBy: z.enum(SuppliedByParty).optional(),
   note: z
     .string()
     .trim()

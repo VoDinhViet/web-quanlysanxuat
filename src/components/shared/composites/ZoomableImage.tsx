@@ -1,4 +1,5 @@
 import { Gallery } from '@solar-icons/react';
+import type { ReactNode } from 'react';
 import { useState } from 'react';
 
 import { ImageLightbox } from '@/components/ui/image-lightbox';
@@ -11,6 +12,7 @@ type ZoomableImageProps = {
   alt: string;
   fit?: 'cover' | 'contain';
   className?: string;
+  fallback?: ReactNode;
 };
 
 export function ZoomableImage({
@@ -18,13 +20,14 @@ export function ZoomableImage({
   alt,
   fit = 'cover',
   className,
+  fallback = <Gallery className="size-4 text-muted-foreground/50" />,
 }: ZoomableImageProps) {
   const src = resolveFileUrl(image.url);
   const [open, setOpen] = useState(false);
   const [brokenSrc, setBrokenSrc] = useState<string | null>(null);
 
   if (brokenSrc === src) {
-    return <Gallery className="size-4 text-muted-foreground/50" />;
+    return fallback;
   }
 
   return (

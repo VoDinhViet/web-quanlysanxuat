@@ -1,4 +1,3 @@
-import { InfoCircle } from '@solar-icons/react';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
@@ -8,9 +7,8 @@ import {
   bomLinesQueryOptions,
   productOperationsQueryOptions,
 } from '@/features/products/api/options';
-import { AddProductLineDialog } from '@/features/products/components/composites/AddProductLineDialog';
+import { AddBomLinesDialog } from '@/features/products/components/composites/AddBomLinesDialog';
 import { BomTreeTable } from '@/features/products/components/composites/BomTreeTable';
-import { CreateSupplyDialog } from '@/features/products/components/composites/CreateSupplyDialog';
 import { DeleteBomLineDialog } from '@/features/products/components/composites/DeleteBomLineDialog';
 import { useProductBom } from '@/features/products/hooks/use-product-bom';
 import { useHasPermission } from '@/hooks/use-permissions';
@@ -23,12 +21,7 @@ type ProductBomTabProps = {
 
 export function ProductBomTab({ product }: ProductBomTabProps) {
   const canEdit = useHasPermission('items:bom-manage');
-  const [supplyOperationId, setSupplyOperationId] = useState<string | null>(
-    null,
-  );
-  const [productOperationId, setProductOperationId] = useState<string | null>(
-    null,
-  );
+  const [addOperationId, setAddOperationId] = useState<string | null>(null);
   const [deletingBomLine, setDeletingBomLine] = useState<BomLine | null>(null);
 
   const bomLinesQuery = useQuery(bomLinesQueryOptions(product.id));
@@ -66,20 +59,12 @@ export function ProductBomTab({ product }: ProductBomTabProps) {
         bom,
         productOperations,
         onDelete: setDeletingBomLine,
-        onAddSupply: setSupplyOperationId,
-        onAddProduct: setProductOperationId,
+        onAdd: setAddOperationId,
       }
     : null;
 
   return (
     <div className="space-y-3 px-4 py-5 sm:px-5">
-      <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-        <InfoCircle className="size-3.5 shrink-0 text-info" />
-        Mỗi công đoạn là một nhánh của sản phẩm; nhấn "Thêm" ở dòng công đoạn để
-        thêm sản phẩm hoặc vật tư dùng ở bước đó, mũi tên để xem BOM của một sản
-        phẩm bên trong.
-      </p>
-
       <BomTreeTable
         product={product}
         bomLines={bomLinesQuery.data}
@@ -87,30 +72,13 @@ export function ProductBomTab({ product }: ProductBomTabProps) {
         editing={editing}
       />
 
-      <CreateSupplyDialog
-        open={supplyOperationId !== null}
-        onOpenChange={(open) => {
-          if (!open) setSupplyOperationId(null);
-        }}
-        productOperations={productOperations}
-        defaultProductOperationId={supplyOperationId ?? ''}
-        onSubmit={(values) =>
-          bom.createLines(values, () => setSupplyOperationId(null))
-        }
-        isSaving={bom.isSaving}
-      />
-
-      <AddProductLineDialog
-        open={productOperationId !== null}
-        onOpenChange={(open) => {
-          if (!open) setProductOperationId(null);
-        }}
+      <AddBomLinesDialog
+        targetOperationId={addOperationId}
+        onClose={() => setAddOperationId(null)}
         productId={product.id}
         productOperations={productOperations}
-        defaultProductOperationId={productOperationId ?? ''}
-        onSubmit={(value) =>
-          bom.createLines([value], () => setProductOperationId(null))
-        }
+        bomLines={bomLinesQuery.data}
+        onSubmit={bom.createLines}
         isSaving={bom.isSaving}
       />
 

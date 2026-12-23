@@ -33,7 +33,6 @@ export type BomLine = {
   image: FileResource | null;
   quantity: number;
   productOperationId: string | null;
-  suppliedBy: SuppliedByParty | null;
   note: string | null;
   hasBom: boolean;
 };

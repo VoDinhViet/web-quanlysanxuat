@@ -220,16 +220,17 @@ export function ImageLightbox({
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.stopPropagation();
         onOpenChange(false);
       }
     };
 
-    document.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', handleKeyDown, true);
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('keydown', handleKeyDown, true);
       document.body.style.overflow = previousOverflow;
     };
   }, [open, onOpenChange]);
@@ -241,6 +242,7 @@ export function ImageLightbox({
   return createPortal(
     <div
       role="dialog"
+      data-image-lightbox
       aria-modal="true"
       aria-label={alt}
       onClick={(event) => event.stopPropagation()}

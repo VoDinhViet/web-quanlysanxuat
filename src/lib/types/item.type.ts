@@ -75,7 +75,5 @@ export type ItemIssue = {
   name: string;
   unit: UnitRef;
   image: FileResource | string | null;
-  purchasedQty: number;
-  partnerSuppliedQty: number;
   requiredQty: number;
 };

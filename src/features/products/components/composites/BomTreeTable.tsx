@@ -1,6 +1,9 @@
+import { MaximizeSquare, MinimizeSquare } from '@solar-icons/react';
 import { ClipboardList } from 'lucide-react';
+import { useState } from 'react';
 
 import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { Button } from '@/components/ui/button';
 import {
   Table,
   TableBody,
@@ -11,15 +14,15 @@ import {
 } from '@/components/ui/table';
 import { bomTreeColumnCount } from '@/features/products/components/composites/EditableBomLine';
 import type { BomTreeEditing } from '@/features/products/components/composites/ProductBomBranch';
-import {
-  AddLineMenu,
-  ProductBomBranch,
-} from '@/features/products/components/composites/ProductBomBranch';
+import { ProductBomBranch } from '@/features/products/components/composites/ProductBomBranch';
 import { AddProductOperationRow } from '@/features/products/components/composites/ProductOperationActions';
 import {
-  BomLevelBadge,
   BomLineSummary,
+  ExpandToggle,
 } from '@/features/products/components/primitives/BomLineSummary';
+import { BomTreeCell } from '@/features/products/components/primitives/BomTreeCell';
+import type { BomTreeExpansion } from '@/features/products/hooks/bom-tree-expansion';
+import { BomTreeExpansionContext } from '@/features/products/hooks/bom-tree-expansion';
 import { useProductOperations } from '@/features/products/hooks/use-product-operations';
 import type { BomLine } from '@/lib/types/bom-line.type';
 import type { Item } from '@/lib/types/item.type';
@@ -42,65 +45,96 @@ export function BomTreeTable({
     product.id,
     productOperations,
   );
+  const [command, setCommand] = useState<{
+    expansion: BomTreeExpansion;
+    version: number;
+  }>({ expansion: 'default', version: 0 });
+  const [isRootOpen, setIsRootOpen] = useState(true);
+  const applyExpansion = (expansion: BomTreeExpansion) => {
+    setIsRootOpen(true);
+    setCommand(({ version }) => ({ expansion, version: version + 1 }));
+  };
   const branchEditing = editing && {
     ...editing,
     onMoveOperation: move,
     onRemoveOperation: remove,
   };
-  const firstOperation = productOperations[0];
-  const isEmpty =
-    !editing && bomLines.length === 0 && productOperations.length === 0;
+  const isEmpty = bomLines.length === 0 && productOperations.length === 0;
 
   return (
     <div className="overflow-x-auto rounded-md border border-border/50 bg-card">
       <Table aria-label="Cây BOM của sản phẩm">
-        <TableHeader className="[&>tr]:h-12 [&>tr]:hover:bg-muted/45">
+        <TableHeader className="bg-card [&>tr]:h-12 [&>tr]:hover:bg-card">
           <TableRow>
-            <TableHead className="w-16">STT</TableHead>
-            <TableHead className="min-w-64">MÃ BẢN VẼ</TableHead>
-            <TableHead className="w-16">CẤP</TableHead>
-            <TableHead className="w-20 text-center">SỐ LƯỢNG</TableHead>
-            <TableHead className="w-16">ĐVT</TableHead>
-            <TableHead className="min-w-24">GHI CHÚ</TableHead>
-            <TableHead className="w-36 text-right">THAO TÁC</TableHead>
+            <TableHead>
+              <div className="flex items-center justify-between gap-3">
+                THÀNH PHẦN
+                {isEmpty ? null : (
+                  <div className="flex gap-1">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      className="gap-1 text-xs text-muted-foreground"
+                      onClick={() => applyExpansion('expanded')}
+                    >
+                      <MaximizeSquare className="size-3.5" />
+                      Mở tất cả
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      className="gap-1 text-xs text-muted-foreground"
+                      onClick={() => applyExpansion('collapsed')}
+                    >
+                      <MinimizeSquare className="size-3.5" />
+                      Thu gọn tất cả
+                    </Button>
+                  </div>
+                )}
+              </div>
+            </TableHead>
+            <TableHead className="w-40 text-right">SỐ LƯỢNG</TableHead>
+            <TableHead className="w-14">
+              <span className="sr-only">Thao tác</span>
+            </TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          <TableRow className="h-14">
-            <TableCell className="font-mono text-sm font-semibold text-foreground">
-              0
-            </TableCell>
-            <TableCell>
+          <TableRow className="h-14 has-aria-expanded:bg-card">
+            <BomTreeCell
+              trail={[]}
+              isOpen={!isEmpty && isRootOpen}
+              toggle={
+                isEmpty ? undefined : (
+                  <ExpandToggle
+                    label="thành phẩm"
+                    isExpanded={isRootOpen}
+                    onToggle={() => setIsRootOpen((value) => !value)}
+                  />
+                )
+              }
+            >
               <BomLineSummary
                 code={product.code}
                 revision={product.revision}
                 name={product.name}
                 image={product.image}
+                kind="finished"
               />
-            </TableCell>
-            <TableCell>
-              <BomLevelBadge level={0} />
-            </TableCell>
-            <TableCell className="text-center font-medium text-foreground tabular-nums">
-              1
-            </TableCell>
-            <TableCell className="font-medium text-muted-foreground">
-              {product.unit.name}
-            </TableCell>
-            <TableCell className="text-xs text-muted-foreground">
-              {productOperations.length > 0
-                ? `${productOperations.length} công đoạn`
-                : 'Chưa có công đoạn'}
-            </TableCell>
+            </BomTreeCell>
             <TableCell className="text-right">
-              {editing && firstOperation ? (
-                <AddLineMenu
-                  variant="default"
-                  onAddProduct={() => editing.onAddProduct(firstOperation.id)}
-                  onAddSupply={() => editing.onAddSupply(firstOperation.id)}
-                />
-              ) : null}
+              <span className="inline-block border border-transparent px-2">
+                <span className="font-medium text-foreground tabular-nums">
+                  1
+                </span>{' '}
+                <span className="text-muted-foreground">
+                  {product.unit.name}
+                </span>
+              </span>
             </TableCell>
+            <TableCell />
           </TableRow>
 
           {isEmpty ? (
@@ -113,16 +147,18 @@ export function BomTreeTable({
                 />
               </TableCell>
             </TableRow>
-          ) : (
-            <ProductBomBranch
-              bomLines={bomLines}
-              productOperations={productOperations}
-              path=""
-              level={1}
-              ancestorGuides={[]}
-              editing={branchEditing}
-            />
-          )}
+          ) : null}
+          {!isEmpty && isRootOpen ? (
+            <BomTreeExpansionContext value={command.expansion}>
+              <ProductBomBranch
+                key={command.version}
+                bomLines={bomLines}
+                productOperations={productOperations}
+                trail={[]}
+                editing={branchEditing}
+              />
+            </BomTreeExpansionContext>
+          ) : null}
 
           {editing ? (
             <AddProductOperationRow onAdd={create} isPending={isCreating} />

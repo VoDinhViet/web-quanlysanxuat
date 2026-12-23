@@ -14,9 +14,7 @@ type ProductOperationSelectProps = {
   onValueChange: (productOperationId: string) => void;
   disabled?: boolean;
   className?: string;
-  id?: string;
   'aria-label'?: string;
-  'aria-invalid'?: boolean;
 };
 
 export function ProductOperationSelect({
@@ -25,9 +23,7 @@ export function ProductOperationSelect({
   onValueChange,
   disabled,
   className,
-  id,
   'aria-label': ariaLabel,
-  'aria-invalid': ariaInvalid,
 }: ProductOperationSelectProps) {
   const options = productOperations.map((productOperation, index) => ({
     value: productOperation.id,
@@ -44,9 +40,7 @@ export function ProductOperationSelect({
       disabled={disabled}
     >
       <SelectTrigger
-        id={id}
         aria-label={ariaLabel}
-        aria-invalid={ariaInvalid}
         className={cn('h-9 w-full bg-card text-xs', className)}
       >
         <SelectValue placeholder="Chọn công đoạn" />

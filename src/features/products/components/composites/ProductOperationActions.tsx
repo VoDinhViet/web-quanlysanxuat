@@ -37,7 +37,6 @@ import { Input } from '@/components/ui/input';
 import { TableCell, TableRow } from '@/components/ui/table';
 import { useGetOperationOptions } from '@/features/operations/api';
 import { bomTreeColumnCount } from '@/features/products/components/composites/EditableBomLine';
-import { BomTreeGuides } from '@/features/products/components/primitives/BomTreeGuides';
 import type { UseProductOperationsResult } from '@/features/products/hooks/use-product-operations';
 import type { BomLine } from '@/lib/types/bom-line.type';
 import { OperationType, operationTypeLabels } from '@/lib/types/operation.type';
@@ -193,22 +192,17 @@ export function AddProductOperationRow({
   }
 
   return (
-    <TableRow className="h-14 hover:bg-transparent">
-      <TableCell />
-      <TableCell colSpan={bomTreeColumnCount - 1}>
-        <div className="flex items-center gap-2">
-          <BomTreeGuides ancestorGuides={[]} isLast />
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            className="gap-1 text-primary hover:text-primary"
-            onClick={() => setIsOpen(true)}
-          >
-            <AddSquare className="size-3.5" />
-            Thêm công đoạn
-          </Button>
-        </div>
+    <TableRow className="h-12 hover:bg-transparent">
+      <TableCell colSpan={bomTreeColumnCount}>
+        <Button
+          type="button"
+          size="sm"
+          className="gap-1"
+          onClick={() => setIsOpen(true)}
+        >
+          <AddSquare className="size-3.5" />
+          Thêm công đoạn
+        </Button>
       </TableCell>
     </TableRow>
   );
@@ -242,10 +236,8 @@ function AddProductOperationForm({
         if (event.key === 'Escape') onClose();
       }}
     >
-      <TableCell />
-      <TableCell>
-        <div className="flex items-center gap-2">
-          <BomTreeGuides ancestorGuides={[]} isLast />
+      <TableCell colSpan={bomTreeColumnCount}>
+        <div className="flex flex-wrap items-center gap-2">
           <ComboboxField
             value={operationId}
             onValueChange={setOperationId}
@@ -254,21 +246,15 @@ function AddProductOperationForm({
             isPending={operationPicker.isFetching}
             emptyMessage="Không tìm thấy công đoạn"
             placeholder="Chọn công đoạn..."
-            className="min-w-56 flex-1"
+            className="w-64"
           />
           {operationType ? <OperationTypeBadge type={operationType} /> : null}
-        </div>
-      </TableCell>
-      <TableCell colSpan={4}>
-        <Input
-          value={note}
-          onChange={(event) => setNote(event.target.value)}
-          placeholder="Ghi chú (tuỳ chọn)"
-          className="h-9 text-xs"
-        />
-      </TableCell>
-      <TableCell className="text-right">
-        <div className="flex justify-end gap-1">
+          <Input
+            value={note}
+            onChange={(event) => setNote(event.target.value)}
+            placeholder="Ghi chú (tuỳ chọn)"
+            className="h-9 min-w-48 flex-1 text-xs"
+          />
           <Button type="button" variant="ghost" size="sm" onClick={onClose}>
             Hủy
           </Button>
