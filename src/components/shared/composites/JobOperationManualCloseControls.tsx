@@ -12,7 +12,6 @@ import type {
   ProductionJobOperation,
 } from '@/lib/types/production-job.type';
 import { ProductionJobStatus } from '@/lib/types/production-job.type';
-import { hasReachedRequiredQuantity } from '@/lib/utils';
 
 type JobOperationManualCloseActionProps = {
   row: JobOperationReportRow;
@@ -40,12 +39,6 @@ export function JobOperationManualCloseAction({
             type="button"
             size="sm"
             variant="outline"
-            disabled={!hasReachedRequiredQuantity(operation)}
-            title={
-              hasReachedRequiredQuantity(operation)
-                ? undefined
-                : 'SL đạt chưa chạm mức yêu cầu của công đoạn'
-            }
             className="border-warning/60 text-warning-ink hover:bg-warning-soft hover:text-warning-ink"
           >
             <LockKeyhole className="size-3.5" />

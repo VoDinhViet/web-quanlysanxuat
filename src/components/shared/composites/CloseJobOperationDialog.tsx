@@ -18,7 +18,11 @@ import { useAppForm } from '@/hooks/use-app-form';
 import { closeJobOperationSchema } from '@/lib/close-job-operation.schema';
 import { decimalFormatter } from '@/lib/currency';
 import type { JobOperationReportRow } from '@/lib/types/production-job.type';
-import { getRequiredQuantity, roundDecimal } from '@/lib/utils';
+import {
+  getRequiredQuantity,
+  hasReachedRequiredQuantity,
+  roundDecimal,
+} from '@/lib/utils';
 
 type CloseJobOperationDialogProps = {
   row: JobOperationReportRow;
@@ -53,9 +57,15 @@ function CloseJobOperationForm({ row, onClose }: CloseJobOperationFormProps) {
     isPending,
     error,
   } = useCloseJobOperation();
-  const isThresholdRule = getRequiredQuantity(operation) !== null;
+  const requiredQuantity = getRequiredQuantity(operation);
+  const isReached =
+    requiredQuantity !== null && hasReachedRequiredQuantity(operation);
   const shortfall = roundDecimal(
-    Math.max(operation.plannedQuantity - operation.completedQuantity, 0),
+    Math.max(
+      (requiredQuantity ?? operation.plannedQuantity) -
+        operation.completedQuantity,
+      0,
+    ),
   );
 
   const form = useAppForm({
@@ -63,7 +73,7 @@ function CloseJobOperationForm({ row, onClose }: CloseJobOperationFormProps) {
     validationLogic: revalidateLogic(),
     validators: {
       onDynamic: closeJobOperationSchema.refine(
-        (value) => isThresholdRule || Boolean(value.reason),
+        (value) => isReached || Boolean(value.reason),
         {
           error: 'Vui lòng nhập lý do đóng công đoạn',
           path: ['reason'],
@@ -91,8 +101,8 @@ function CloseJobOperationForm({ row, onClose }: CloseJobOperationFormProps) {
           Đóng công đoạn {operation.name}
         </DialogTitle>
         <DialogDescription className="text-xs leading-normal">
-          <span className="font-mono">{bomItem.code}</span> · {bomItem.name}.
-          {isThresholdRule
+          <span className="font-mono">{bomItem.code}</span> · {bomItem.name}.{' '}
+          {isReached
             ? 'SL đạt đã chạm mức yêu cầu. Đóng để công đoạn được tính là hoàn thành, không nhập báo cáo thêm được cho tới khi mở lại.'
             : 'Công đoạn được tính là hoàn thành dù chưa đủ SL đạt, không nhập báo cáo thêm được cho tới khi mở lại.'}
         </DialogDescription>
@@ -102,14 +112,14 @@ function CloseJobOperationForm({ row, onClose }: CloseJobOperationFormProps) {
         <QuantityStat label="Kế hoạch" value={operation.plannedQuantity} />
         <QuantityStat label="Đạt" value={operation.completedQuantity} />
         <QuantityStat label="NG" value={operation.rejectedQuantity} />
-        {operation.inputQuantity === null ? (
-          <QuantityStat label="Thiếu" value={shortfall} isEmphasized />
-        ) : (
+        {isReached && operation.inputQuantity !== null ? (
           <QuantityStat label="Đầu vào" value={operation.inputQuantity} />
+        ) : (
+          <QuantityStat label="Thiếu" value={shortfall} isEmphasized />
         )}
       </dl>
 
-      {!isThresholdRule && (
+      {!isReached && (
         <form.AppField name="reason">
           {(field) => (
             <field.TextareaField

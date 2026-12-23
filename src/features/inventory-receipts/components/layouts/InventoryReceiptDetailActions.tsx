@@ -178,6 +178,10 @@ export function InventoryReceiptDetailActions({
   const isPosted = inventoryReceipt.status === InventoryReceiptStatus.POSTED;
   const isCancelled =
     inventoryReceipt.status === InventoryReceiptStatus.CANCELLED;
+  const isFromOqc =
+    inventoryReceipt.receiptType === InventoryReceiptType.PRODUCTION &&
+    !isDraft;
+  const isCancellable = !isCancelled && !isPosted && !isFromOqc;
   const canPost =
     inventoryReceipt.status === InventoryReceiptStatus.PENDING_RECEIPT ||
     inventoryReceipt.status === InventoryReceiptStatus.IQC_COMPLETED ||
@@ -292,7 +296,7 @@ export function InventoryReceiptDetailActions({
           </PermissionGate>
         )}
 
-        {!isCancelled && !isPosted && (
+        {isCancellable && (
           <PermissionGate permission={updatePermission}>
             <Button
               type="button"

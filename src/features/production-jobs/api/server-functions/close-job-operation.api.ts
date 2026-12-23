@@ -17,7 +17,9 @@ function resolveCloseJobOperationErrorMessage(error: unknown): string {
     case 'production_job_operation.error.assembly_not_ready':
       return 'Chưa thể đóng công đoạn vì bước đứng trước hoặc chi tiết khác trong Job chưa hoàn thành.';
     case 'production_execution.error.manual_close_not_allowed':
-      return 'SL đạt chưa chạm mức yêu cầu của công đoạn nên chưa đóng được.';
+      return 'SL đạt chưa chạm mức yêu cầu của công đoạn, hãy nhập lý do để đóng thiếu.';
+    case 'production_execution.error.operation_ncr_pending':
+      return 'Công đoạn còn NCR chưa đóng. Hoàn thành LSX làm mới hoặc bấm Không tạo LSX trước.';
     case 'production_execution.error.operation_not_assigned':
       return 'Bạn không được phân công công đoạn này.';
     case 'auth.error.forbidden':

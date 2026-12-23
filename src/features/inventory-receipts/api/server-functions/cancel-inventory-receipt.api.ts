@@ -17,6 +17,8 @@ function resolveCancelInventoryReceiptErrorMessage(error: unknown): string {
       return 'Không thể huỷ — vật tư đã nhập có phần đã bị tiêu đi, huỷ sẽ làm tồn xuống âm.';
     case 'inventory_receipt.error.posted_not_cancellable':
       return 'Phiếu đã nhập kho nên không thể hủy. Muốn đảo hàng đã nhập, hãy dùng phiếu trả NCC.';
+    case 'inventory_receipt.error.production_receipt_not_cancellable':
+      return 'Phiếu nhập thành phẩm sinh từ OQC không huỷ được. Đếm thiếu thì nhập số thực đếm khi xác nhận nhập kho.';
     case 'inventory_receipt.error.has_posted_supplier_returns':
       return 'Phiếu đã có phiếu trả NCC được ghi sổ nên không thể hủy.';
     case 'auth.error.forbidden':
