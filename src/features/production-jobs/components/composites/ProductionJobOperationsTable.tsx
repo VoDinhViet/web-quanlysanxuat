@@ -2,7 +2,8 @@ import { ClipboardCheck, SendSquare } from '@solar-icons/react';
 import { Link, useParams } from '@tanstack/react-router';
 import { format, parseISO } from 'date-fns';
 import { LockKeyhole, Package } from 'lucide-react';
-import { Fragment, useMemo } from 'react';
+import type { MouseEvent } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { JobOperationActionsMenu } from '@/components/shared/composites/JobOperationActionsMenu';
 import {
   formatJobOperationDueDate,
@@ -19,6 +20,7 @@ import {
   JobOperationReportDialog,
   resolveJobOperationReportDisabledReason,
 } from '@/components/shared/composites/JobOperationReportDialog';
+import { JobOperationReportHistoryDialog } from '@/components/shared/composites/JobOperationReportHistoryDialog';
 import { ZoomableImage } from '@/components/shared/composites/ZoomableImage';
 import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
@@ -38,6 +40,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { useHasPermission } from '@/hooks/use-permissions';
 import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import { OperationType, operationTypeLabels } from '@/lib/types/operation.type';
@@ -319,7 +322,7 @@ type OperationRowProps = {
   operationIndex: number;
   jobStatus: ProductionJobStatus;
   canRequestSupplies: boolean;
-  isAssemblyBlocked?: boolean;
+  isAssemblyBlocked: boolean;
   outsourceableByOperationId: Map<string, OutsourceableOperation>;
 };
 
@@ -336,18 +339,31 @@ function OperationRow({
   const { productionJobId } = useParams({
     from: '/(authed)/manage_/production-jobs_/$productionJobId',
   });
-  const reportDisabledReason = resolveJobOperationReportDisabledReason(
-    jobStatus,
-    operation.type,
-    isAssemblyBlocked,
-    operation.manualClosedAt !== null,
-  );
   const dueDateDisabledReason =
     resolveJobOperationDueDateDisabledReason(jobStatus);
+  const canViewReports = useHasPermission('production-execution:read');
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+
+  function openHistory(event: MouseEvent<HTMLTableRowElement>) {
+    if (!canViewReports) return;
+
+    const { target, currentTarget } = event;
+    if (!(target instanceof Element) || !currentTarget.contains(target)) return;
+    if (target.closest('button, a, input')) return;
+
+    setIsHistoryOpen(true);
+  }
 
   return (
     <>
-      <TableRow id={operation.id} className="h-16 bg-card hover:bg-muted/20">
+      <TableRow
+        id={operation.id}
+        className={cn(
+          'h-16 bg-card hover:bg-muted/20',
+          canViewReports && 'cursor-pointer',
+        )}
+        onClick={openHistory}
+      >
         <TableCell className="py-3">
           <div className="flex items-start gap-2.5">
             <span className="mt-0.5 shrink-0 font-mono text-xs text-muted-foreground tabular-nums">
@@ -355,9 +371,15 @@ function OperationRow({
             </span>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="font-medium text-foreground">
+                <button
+                  type="button"
+                  title="Xem lịch sử báo cáo"
+                  disabled={!canViewReports}
+                  className="text-left font-medium text-foreground enabled:cursor-pointer enabled:hover:underline"
+                  onClick={() => setIsHistoryOpen(true)}
+                >
                   {operation.name}
-                </span>
+                </button>
                 <span className="font-mono text-xs text-muted-foreground">
                   ({operation.code})
                 </span>
@@ -415,29 +437,13 @@ function OperationRow({
         </TableCell>
         <TableCell className="text-center">
           <div className="flex items-center justify-center gap-2">
-            {operation.type !== OperationType.OUTSOURCE ? (
-              <PermissionGate permission="production:update">
-                <Tooltip>
-                  <TooltipTrigger
-                    render={
-                      <JobOperationReportDialog
-                        productionJobId={productionJobId}
-                        row={{ bomItem, operation }}
-                        disabledReason={reportDisabledReason}
-                        trigger={
-                          <Button type="button" aria-label="Nhập báo cáo">
-                            <ClipboardCheck className="size-4" />
-                          </Button>
-                        }
-                      />
-                    }
-                  />
-                  <TooltipContent>
-                    {reportDisabledReason ?? 'Nhập báo cáo hoàn thành'}
-                  </TooltipContent>
-                </Tooltip>
-              </PermissionGate>
-            ) : null}
+            <OperationReportButton
+              bomItem={bomItem}
+              operation={operation}
+              productionJobId={productionJobId}
+              jobStatus={jobStatus}
+              isAssemblyBlocked={isAssemblyBlocked}
+            />
             <OperationSendActionCell
               operation={operation}
               outsourceableByOperationId={outsourceableByOperationId}
@@ -465,7 +471,62 @@ function OperationRow({
           </TableCell>
         </TableRow>
       ) : null}
+      <JobOperationReportHistoryDialog
+        productionJobId={productionJobId}
+        bomItem={bomItem}
+        operation={operation}
+        open={isHistoryOpen}
+        onOpenChange={setIsHistoryOpen}
+      />
     </>
+  );
+}
+
+type OperationReportButtonProps = Pick<
+  OperationRowProps,
+  'bomItem' | 'operation' | 'jobStatus' | 'isAssemblyBlocked'
+> & {
+  productionJobId: string;
+};
+
+function OperationReportButton({
+  bomItem,
+  operation,
+  productionJobId,
+  jobStatus,
+  isAssemblyBlocked,
+}: OperationReportButtonProps) {
+  if (operation.type === OperationType.OUTSOURCE) return null;
+
+  const disabledReason = resolveJobOperationReportDisabledReason(
+    jobStatus,
+    operation.type,
+    isAssemblyBlocked,
+    operation.manualClosedAt !== null,
+  );
+
+  return (
+    <PermissionGate permission="production:update">
+      <Tooltip>
+        <TooltipTrigger
+          render={
+            <JobOperationReportDialog
+              productionJobId={productionJobId}
+              row={{ bomItem, operation }}
+              disabledReason={disabledReason}
+              trigger={
+                <Button type="button" aria-label="Nhập báo cáo">
+                  <ClipboardCheck className="size-4" />
+                </Button>
+              }
+            />
+          }
+        />
+        <TooltipContent>
+          {disabledReason ?? 'Nhập báo cáo hoàn thành'}
+        </TooltipContent>
+      </Tooltip>
+    </PermissionGate>
   );
 }
 

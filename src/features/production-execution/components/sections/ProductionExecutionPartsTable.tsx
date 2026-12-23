@@ -14,6 +14,7 @@ import {
   JobOperationReportDialog,
   resolveJobOperationReportDisabledReason,
 } from '@/components/shared/composites/JobOperationReportDialog';
+import { JobOperationReportHistoryDialog } from '@/components/shared/composites/JobOperationReportHistoryDialog';
 import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 import { RoutePermissionGate } from '@/components/shared/primitives/RoutePermissionGate';
 import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
@@ -32,7 +33,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import { JobOperationReportHistoryDialog } from '@/features/production-execution/components/composites/JobOperationReportHistoryDialog';
 import { ProductionExecutionImageCell } from '@/features/production-execution/components/primitives/ProductionExecutionJobTableCells';
 import type { PartRow } from '@/features/production-execution/constants/production-execution-parts';
 import { decimalFormatter } from '@/lib/currency';
@@ -271,7 +271,8 @@ function PartTableRow({
       ) : null}
       <JobOperationReportHistoryDialog
         productionJobId={productionJobId}
-        row={row}
+        bomItem={row.bomItem}
+        operation={row.operation}
         open={isHistoryOpen}
         onOpenChange={setIsHistoryOpen}
       />

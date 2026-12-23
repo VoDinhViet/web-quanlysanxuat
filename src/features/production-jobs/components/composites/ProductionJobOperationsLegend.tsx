@@ -40,9 +40,9 @@ const actions: ActionRow[] = [
   },
   {
     icon: Logs,
-    label: 'Xem lịch sử cập nhật',
+    label: 'Xem lịch sử báo cáo',
     description:
-      'Xem lại các lần sửa SL hoàn thành trước đó. Chưa được xây dựng.',
+      'Bấm vào dòng công đoạn để xem từng lần báo cáo: thời gian, người báo cáo, SL, ghi chú và ảnh.',
   },
   {
     icon: Send,

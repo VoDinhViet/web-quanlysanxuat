@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import type { PageSize } from '@/components/shared/composites/Pagination';
+import { ProductionExecutionReportHistoryTable } from '@/components/shared/composites/ProductionExecutionReportHistoryTable';
 import {
   Dialog,
   DialogContent,
@@ -9,27 +10,29 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { jobOperationReportsQueryOptions } from '@/features/production-execution/api/options';
-import { ProductionExecutionReportHistoryTable } from '@/features/production-execution/components/sections/ProductionExecutionReportHistoryTable';
-import type { PartRow } from '@/features/production-execution/constants/production-execution-parts';
+import { jobOperationReportsQueryOptions } from '@/features/production-execution/api';
 import { decimalFormatter } from '@/lib/currency';
+import type {
+  ProductionJobBomItem,
+  ProductionJobOperation,
+} from '@/lib/types/production-job.type';
 import { formatCodeRevision } from '@/lib/utils';
 
 type JobOperationReportHistoryDialogProps = {
   productionJobId: string;
-  row: PartRow;
+  bomItem: ProductionJobBomItem;
+  operation: ProductionJobOperation;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 };
 
 export function JobOperationReportHistoryDialog({
   productionJobId,
-  row,
+  bomItem,
+  operation,
   open,
   onOpenChange,
 }: JobOperationReportHistoryDialogProps) {
-  const { bomItem, operation } = row;
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-4xl">
@@ -44,7 +47,7 @@ export function JobOperationReportHistoryDialog({
         </DialogHeader>
         <JobOperationReportHistory
           productionJobId={productionJobId}
-          row={row}
+          operation={operation}
         />
       </DialogContent>
     </Dialog>
@@ -53,12 +56,11 @@ export function JobOperationReportHistoryDialog({
 
 function JobOperationReportHistory({
   productionJobId,
-  row,
+  operation,
 }: {
   productionJobId: string;
-  row: PartRow;
+  operation: ProductionJobOperation;
 }) {
-  const { operation } = row;
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState<PageSize>(10);
   const { data, isPending, isError, error, refetch } = useQuery(
