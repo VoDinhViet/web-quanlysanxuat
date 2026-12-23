@@ -1,10 +1,9 @@
-import { CheckCircle, DangerTriangle, InfoCircle } from '@solar-icons/react';
+import { InfoCircle } from '@solar-icons/react';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 
 import { TableQueryError } from '@/components/shared/primitives/TableQueryError';
 import { TableQueryLoading } from '@/components/shared/primitives/TableQueryLoading';
-import { Button } from '@/components/ui/button';
 import {
   bomLinesQueryOptions,
   productOperationsQueryOptions,
@@ -76,29 +75,6 @@ export function ProductBomTab({ product }: ProductBomTabProps) {
 
   return (
     <div className="space-y-3 px-4 py-5 sm:px-5">
-      {product.isBomConfirmed ? null : (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-warning-soft px-3 py-2.5 text-xs text-warning-ink">
-          <p className="flex items-center gap-1.5">
-            <DangerTriangle className="size-4 shrink-0" />
-            Vật tư của BOM này đang tạm ở công đoạn 1. Rà lại công đoạn từng
-            dòng rồi bấm "Xác nhận BOM"; trước đó chưa duyệt được LSX của sản
-            phẩm này.
-          </p>
-          {canEdit ? (
-            <Button
-              type="button"
-              size="sm"
-              className="gap-1"
-              disabled={bom.isConfirming}
-              onClick={bom.confirmBom}
-            >
-              <CheckCircle className="size-3.5" />
-              Xác nhận BOM
-            </Button>
-          ) : null}
-        </div>
-      )}
-
       <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
         <InfoCircle className="size-3.5 shrink-0 text-info" />
         Mỗi công đoạn là một nhánh của sản phẩm; nhấn "Thêm" ở dòng công đoạn để

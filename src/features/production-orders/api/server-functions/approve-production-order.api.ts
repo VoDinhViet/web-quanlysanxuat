@@ -21,11 +21,6 @@ function resolveApproveProductionOrderErrorMessage(error: unknown): string {
       return 'Lệnh sản xuất không còn ở trạng thái Chờ duyệt. Vui lòng tải lại trang.';
     case 'production_order.error.order_not_approved':
       return 'Đơn hàng không còn ở trạng thái Chờ sản xuất. Vui lòng tải lại trang.';
-    case 'production_order.error.bom_not_confirmed': {
-      // `details[0].message` lists the unconfirmed products as "CODE REV, ...".
-      const products = error.response.data.details?.[0]?.message;
-      return `Chưa duyệt được: BOM của ${products ?? 'sản phẩm'} chưa được xác nhận. Mở sản phẩm, rà công đoạn từng dòng rồi bấm "Xác nhận BOM".`;
-    }
     case 'auth.error.forbidden':
       return 'Bạn không có quyền duyệt lệnh sản xuất.';
     default:

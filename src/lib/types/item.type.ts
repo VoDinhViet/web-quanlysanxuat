@@ -88,8 +88,6 @@ export type Item = {
   clonedFrom: ItemRef | null;
   creator: ItemCreator | null;
   files: ItemFile[];
-  // false: the BOM was converted from Parts and is not reviewed yet; its orders cannot be approved.
-  isBomConfirmed: boolean;
   createdAt: string;
   updatedAt: string;
 };
