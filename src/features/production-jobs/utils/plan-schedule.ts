@@ -1,33 +1,40 @@
-import { addDays, format, getISODay, parseISO, startOfDay } from 'date-fns';
+import {
+  addDays,
+  eachDayOfInterval,
+  format,
+  isSunday,
+  parseISO,
+} from 'date-fns';
 
 import { vnZone } from '@/lib/time';
 
 export function addWorkDays(startDateStr: string, days: number): string {
-  let currentDay = startOfDay(parseISO(startDateStr, { in: vnZone }));
-  let added = 0;
-  const target = Math.max(1, days);
-  while (added < target) {
-    currentDay = addDays(currentDay, 1);
-    if (getISODay(currentDay) !== 7) added++;
+  let day = parseISO(startDateStr, { in: vnZone });
+  let remaining = Math.max(1, days);
+  while (remaining > 0) {
+    day = addDays(day, 1);
+    if (!isSunday(day)) remaining--;
   }
-  return format(currentDay, 'yyyy-MM-dd');
+  return format(day, 'yyyy-MM-dd');
 }
 
 export function countWorkDays(
   startDateStr: string,
   endDateStr: string,
 ): number {
-  const start = startOfDay(parseISO(startDateStr, { in: vnZone }));
-  const end = startOfDay(parseISO(endDateStr, { in: vnZone }));
-  if (end <= start) return 1;
+  if (endDateStr <= startDateStr) return 1;
 
-  let current = start;
-  let count = 0;
-  while (current < end) {
-    current = addDays(current, 1);
-    if (getISODay(current) !== 7) count++;
-  }
-  return Math.max(1, count);
+  const [, ...daysAfterStart] = eachDayOfInterval({
+    start: parseISO(startDateStr, { in: vnZone }),
+    end: parseISO(endDateStr, { in: vnZone }),
+  });
+  const workDays = daysAfterStart.filter((day) => !isSunday(day));
+  return Math.max(1, workDays.length);
+}
+
+export function laterDate(firstDate: string, secondDate: string): string {
+  if (firstDate > secondDate) return firstDate;
+  return secondDate;
 }
 
 export type PlanScheduleItem = {
@@ -40,20 +47,15 @@ export function recalculateSchedule<T extends PlanScheduleItem>(
   startDateStr: string,
   startIndex = 0,
 ): T[] {
-  let prevDate =
-    startIndex === 0 ? startDateStr : items[startIndex - 1].dueDate;
+  const schedule = items.slice(0, startIndex);
 
-  const result = [...items];
-  for (let i = startIndex; i < result.length; i++) {
-    const computedDueDate = addWorkDays(prevDate, result[i].leadtime);
-    result[i] = {
-      ...result[i],
-      dueDate: computedDueDate,
-    };
-    prevDate = computedDueDate;
+  for (const item of items.slice(startIndex)) {
+    const previousDate = schedule.at(-1)?.dueDate ?? startDateStr;
+    const fromDate = laterDate(previousDate, startDateStr);
+    schedule.push({ ...item, dueDate: addWorkDays(fromDate, item.leadtime) });
   }
 
-  return result;
+  return schedule;
 }
 
 export type OperationSequenceItem = {
@@ -78,16 +80,20 @@ export function buildOperationSchedule<T extends { dueDate: string | null }>(
   startDateStr: string,
 ): (Omit<T, 'dueDate'> & PlanScheduleItem)[] {
   const schedule: (Omit<T, 'dueDate'> & PlanScheduleItem)[] = [];
-  let prevDate = startDateStr;
 
-  for (const { dueDate: savedDueDate, ...rest } of items) {
-    const dueDate = savedDueDate
-      ? format(parseISO(savedDueDate, { in: vnZone }), 'yyyy-MM-dd')
-      : addWorkDays(prevDate, 1);
-    const leadtime = savedDueDate ? countWorkDays(prevDate, dueDate) : 1;
+  for (const item of items) {
+    const previousDate = schedule.at(-1)?.dueDate ?? startDateStr;
 
-    schedule.push({ ...rest, leadtime, dueDate });
-    prevDate = dueDate;
+    if (item.dueDate) {
+      const savedDate = parseISO(item.dueDate, { in: vnZone });
+      const dueDate = format(savedDate, 'yyyy-MM-dd');
+      const leadtime = countWorkDays(previousDate, dueDate);
+      schedule.push({ ...item, leadtime, dueDate });
+      continue;
+    }
+
+    const fromDate = laterDate(previousDate, startDateStr);
+    schedule.push({ ...item, leadtime: 1, dueDate: addWorkDays(fromDate, 1) });
   }
 
   return schedule;

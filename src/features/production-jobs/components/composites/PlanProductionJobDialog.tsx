@@ -5,12 +5,11 @@ import {
   parseISO,
   startOfDay,
 } from 'date-fns';
-import { AlertTriangle, CheckCircle2, Info } from 'lucide-react';
-import type { ReactElement } from 'react';
+import { Info } from 'lucide-react';
+import type { ReactElement, ReactNode } from 'react';
 import { useMemo, useState } from 'react';
 import { TableQueryError } from '@/components/shared/primitives/TableQueryError';
 import { TableQueryLoading } from '@/components/shared/primitives/TableQueryLoading';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -25,6 +24,7 @@ import { productionJobPlanGroupOperationsQueryOptions } from '@/features/product
 import { OperationScheduleTable } from '@/features/production-jobs/components/composites/OperationScheduleTable';
 import type { OperationScheduleRow } from '@/features/production-jobs/hooks/use-operation-schedule';
 import { useOperationSchedule } from '@/features/production-jobs/hooks/use-operation-schedule';
+import { laterDate } from '@/features/production-jobs/utils/plan-schedule';
 import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import type { ProductionJobDetail } from '@/lib/types/production-job.type';
@@ -49,10 +49,12 @@ export function PlanProductionJobDialog({
     useUpdateProductionJobPlan();
 
   const startDateStr = useMemo(() => {
+    const today = format(new Date(), 'yyyy-MM-dd', { in: vnZone });
     const raw = job.order.orderDate || job.startedAt;
-    return raw
-      ? format(parseISO(raw, { in: vnZone }), 'yyyy-MM-dd')
-      : format(new Date(), 'yyyy-MM-dd', { in: vnZone });
+    if (!raw) return today;
+
+    const orderStart = format(parseISO(raw, { in: vnZone }), 'yyyy-MM-dd');
+    return laterDate(orderStart, today);
   }, [job.order.orderDate, job.startedAt]);
 
   const {
@@ -99,7 +101,8 @@ export function PlanProductionJobDialog({
           </DialogTitle>
           <p className="text-xs text-muted-foreground">
             {job.code} · {job.item.name} (SL:{' '}
-            {decimalFormatter.format(job.quantity)})
+            {decimalFormatter.format(job.quantity)}) · PO{' '}
+            {job.order.buyerPoNo ?? job.order.code}
           </p>
         </DialogHeader>
 
@@ -193,43 +196,52 @@ function PlanJobProgressHeader({
 
   const totalLeadtime = schedule.reduce((sum, r) => sum + r.leadtime, 0);
 
-  let plannedEndLabel = '—';
-  if (finalPlannedDueDate) {
-    plannedEndLabel = `${format(finalPlannedDueDate, 'dd/MM/yyyy')} (${totalLeadtime} ngày làm việc)`;
-  }
-
   return (
-    <dl className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border border-border/60 px-3 py-2.5 text-sm">
+    <dl className="grid grid-cols-1 gap-3 sm:grid-cols-3">
       <PlanFact
         label="Bắt đầu"
         value={format(parseISO(startDateStr, { in: vnZone }), 'dd/MM/yyyy')}
       />
-      <PlanFact label="Dự kiến xong" value={plannedEndLabel} />
+      <PlanFact
+        label="Dự kiến xong"
+        value={
+          finalPlannedDueDate ? format(finalPlannedDueDate, 'dd/MM/yyyy') : '—'
+        }
+      >
+        <p className="text-xs text-muted-foreground">
+          {totalLeadtime} ngày làm việc
+        </p>
+      </PlanFact>
       <PlanFact
         label="Hạn giao"
         value={orderDueDate ? format(orderDueDate, 'dd/MM/yyyy') : '—'}
-      />
-      <PlanFact label="PO" value={job.order.buyerPoNo ?? job.order.code} />
-      {isLate ? (
-        <Badge variant="destructive" className="ml-auto">
-          <AlertTriangle className="size-3" />
-          Trễ {daysDiff} ngày
-        </Badge>
-      ) : (
-        <Badge variant="success" className="ml-auto">
-          <CheckCircle2 className="size-3" />
-          Kịp hạn giao
-        </Badge>
-      )}
+      >
+        {isLate ? (
+          <p className="text-xs font-medium text-destructive">
+            Trễ {daysDiff} ngày
+          </p>
+        ) : (
+          <p className="text-xs font-medium text-success">Kịp hạn giao</p>
+        )}
+      </PlanFact>
     </dl>
   );
 }
 
-function PlanFact({ label, value }: { label: string; value: string }) {
+type PlanFactProps = {
+  label: string;
+  value: string;
+  children?: ReactNode;
+};
+
+function PlanFact({ label, value, children }: PlanFactProps) {
   return (
-    <div className="flex gap-1.5">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="font-medium text-foreground tabular-nums">{value}</dd>
+    <div className="rounded-lg bg-muted/40 px-4 py-3">
+      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dd className="mt-1 text-lg font-semibold text-foreground tabular-nums">
+        {value}
+        {children}
+      </dd>
     </div>
   );
 }
