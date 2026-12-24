@@ -85,6 +85,8 @@ export function CreatePurchaseRequestItemsPicker({
               <TableRow>
                 <TableCell colSpan={5}>
                   <TableEmpty
+                    error={suppliesQuery.error?.message}
+                    onRetry={() => void suppliesQuery.refetch()}
                     colSpan={5}
                     title={
                       suppliesQuery.isPending

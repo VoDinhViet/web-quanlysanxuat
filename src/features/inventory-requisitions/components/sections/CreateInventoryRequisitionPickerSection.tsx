@@ -278,6 +278,8 @@ export const CreateInventoryRequisitionPickerSection = withForm({
                 <TableRow>
                   <TableCell colSpan={columns.length}>
                     <TableEmpty
+                      error={linesQuery.error?.message}
+                      onRetry={() => void linesQuery.refetch()}
                       colSpan={columns.length}
                       title={resolveRequisitionLinesEmptyTitle({
                         isJobFlow,

@@ -268,6 +268,8 @@ export const CreateQuotationItemsPickerSection = withForm({
                 <TableRow>
                   <TableCell colSpan={columns.length}>
                     <TableEmpty
+                      error={ledgerQuery.error?.message}
+                      onRetry={() => void ledgerQuery.refetch()}
                       colSpan={columns.length}
                       title={
                         ledgerQuery.isPending

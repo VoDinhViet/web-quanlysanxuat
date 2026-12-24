@@ -133,6 +133,8 @@ export function BusinessPartnerPickerDialog({
           ) : businessPartners.length === 0 ? (
             <div className="py-8">
               <TableEmpty
+                error={businessPartnersQuery.error?.message}
+                onRetry={() => void businessPartnersQuery.refetch()}
                 title="Không tìm thấy khách hàng"
                 description="Thử từ khóa khác hoặc tạo khách hàng mới."
               />

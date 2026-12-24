@@ -184,6 +184,8 @@ export const CreateInventoryReceiptOtherPickerSection = withForm({
                 <TableRow>
                   <TableCell colSpan={columns.length}>
                     <TableEmpty
+                      error={suppliesQuery.error?.message}
+                      onRetry={() => void suppliesQuery.refetch()}
                       colSpan={columns.length}
                       title={
                         suppliesQuery.isPending

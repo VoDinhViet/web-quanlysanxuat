@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useId } from 'react';
 
+import { TableQueryError } from '@/components/shared/primitives/TableQueryError';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -21,9 +22,12 @@ export function NcrReworkOperationsPicker({
   disabled,
   onChange,
 }: NcrReworkOperationsPickerProps) {
-  const { data: operations = [], isPending } = useQuery(
-    ncrOperationsQueryOptions(ncrId),
-  );
+  const {
+    data: operations = [],
+    isPending,
+    error,
+    refetch,
+  } = useQuery(ncrOperationsQueryOptions(ncrId));
 
   const toggle = (operationId: string, checked: boolean) =>
     onChange(
@@ -41,6 +45,12 @@ export function NcrReworkOperationsPicker({
           <Skeleton key={placeholder} className="h-14" />
         ))}
       </div>
+    );
+  }
+
+  if (error && operations.length === 0) {
+    return (
+      <TableQueryError error={error.message} onRetry={() => void refetch()} />
     );
   }
 

@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import type { BusinessPartner } from '@/lib/types/business-partner.type';
 import { PartnerStatus } from '@/lib/types/business-partner.type';
 import type { PaginatedResponse } from '@/lib/types/pagination.type';
@@ -16,6 +16,15 @@ const getBusinessPartnersSchema = z.object({
   partnerGroupId: z.string().trim().min(1).optional(),
 });
 
+function resolveGetBusinessPartnersErrorMessage(error: unknown): string {
+  switch (getApiErrorCode(error)) {
+    case 'auth.error.forbidden':
+      return 'Bạn không có quyền truy cập danh sách đối tác.';
+    default:
+      return GENERIC_ERROR_MESSAGE;
+  }
+}
+
 export const getBusinessPartners = createServerFn({ method: 'GET' })
   .validator(getBusinessPartnersSchema)
   .handler(async ({ data }): Promise<PaginatedResponse<BusinessPartner>> => {
@@ -29,6 +38,6 @@ export const getBusinessPartners = createServerFn({ method: 'GET' })
     } catch (error) {
       logHttpError(error, 'getBusinessPartners');
 
-      throw new Error(GENERIC_ERROR_MESSAGE);
+      throw new Error(resolveGetBusinessPartnersErrorMessage(error));
     }
   });

@@ -234,6 +234,8 @@ export const CreateInventoryRequisitionSourceSection = withForm({
                             <TableRow>
                               <TableCell colSpan={columns.length}>
                                 <TableEmpty
+                                  error={jobsQuery.error?.message}
+                                  onRetry={() => void jobsQuery.refetch()}
                                   colSpan={columns.length}
                                   title={
                                     jobsQuery.isPending

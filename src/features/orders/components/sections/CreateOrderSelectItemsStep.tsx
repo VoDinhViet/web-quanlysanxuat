@@ -200,6 +200,8 @@ export const CreateOrderSelectItemsStep = withForm({
                 <TableRow>
                   <TableCell colSpan={columns.length}>
                     <TableEmpty
+                      error={query.error?.message}
+                      onRetry={() => void query.refetch()}
                       icon={Gallery}
                       colSpan={columns.length}
                       title={

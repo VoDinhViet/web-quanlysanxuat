@@ -130,6 +130,8 @@ export const NcrItemStep = withForm({
                   <TableRow>
                     <TableCell colSpan={columns.length}>
                       <TableEmpty
+                        error={itemsQuery.error?.message}
+                        onRetry={() => void itemsQuery.refetch()}
                         colSpan={columns.length}
                         title={
                           itemsQuery.isPending

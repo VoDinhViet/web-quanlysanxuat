@@ -172,6 +172,8 @@ export function BomItemPicker({
               <TableRow className="hover:bg-transparent">
                 <TableCell colSpan={4}>
                   <TableEmpty
+                    error={activeQuery.error?.message}
+                    onRetry={() => void activeQuery.refetch()}
                     colSpan={4}
                     title={
                       activeQuery.isPending

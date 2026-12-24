@@ -110,6 +110,8 @@ export function ProductionJobItemPickerTable({
               <TableRow>
                 <TableCell colSpan={columns.length}>
                   <TableEmpty
+                    error={query.error?.message}
+                    onRetry={() => void query.refetch()}
                     icon={BoxMinimalistic}
                     colSpan={columns.length}
                     title={

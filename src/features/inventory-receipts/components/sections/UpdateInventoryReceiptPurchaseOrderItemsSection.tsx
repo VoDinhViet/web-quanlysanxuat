@@ -30,8 +30,13 @@ type OrderedPurchaseLine = {
 function combinePurchaseOrderLines(
   queryResults: UseQueryResult<ReceivablePurchaseOrderDetail>[],
 ) {
+  const failedQuery = queryResults.find(
+    (queryResult) => queryResult.isError && !queryResult.data,
+  );
+  const loadedQueries = failedQuery ? [] : queryResults;
+
   return {
-    purchaseOrderLines: queryResults.flatMap(
+    purchaseOrderLines: loadedQueries.flatMap(
       (queryResult): OrderedPurchaseLine[] => {
         const purchaseOrder = queryResult.data;
         if (!purchaseOrder) return [];
@@ -42,6 +47,10 @@ function combinePurchaseOrderLines(
       },
     ),
     isFetching: queryResults.some((queryResult) => queryResult.isFetching),
+    error: failedQuery?.error?.message,
+    refetch: () => {
+      for (const queryResult of queryResults) void queryResult.refetch();
+    },
   };
 }
 
@@ -52,7 +61,7 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
     purchaseOrders: [] as InventoryReceiptPurchaseOrderRef[],
   },
   render: function Render({ form, disabled, purchaseOrders }) {
-    const { purchaseOrderLines, isFetching } = useQueries({
+    const { purchaseOrderLines, isFetching, error, refetch } = useQueries({
       queries: purchaseOrders.map((purchaseOrder) =>
         receivablePurchaseOrderQueryOptions(purchaseOrder.id),
       ),
@@ -139,6 +148,8 @@ export const UpdateInventoryReceiptPurchaseOrderItemsSection = withForm({
                       <TableRow>
                         <TableCell colSpan={6}>
                           <TableEmpty
+                            error={error}
+                            onRetry={refetch}
                             colSpan={6}
                             title={
                               isFetching

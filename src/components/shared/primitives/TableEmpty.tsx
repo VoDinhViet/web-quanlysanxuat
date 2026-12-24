@@ -2,6 +2,7 @@ import type { LucideIcon } from 'lucide-react';
 import { Inbox } from 'lucide-react';
 import type { ReactNode } from 'react';
 
+import { TableQueryError } from '@/components/shared/primitives/TableQueryError';
 import {
   Empty,
   EmptyContent,
@@ -19,6 +20,8 @@ type TableEmptyProps = {
   action?: ReactNode;
   className?: string;
   colSpan?: number;
+  error?: string;
+  onRetry?: () => void;
 };
 
 export function TableEmpty({
@@ -28,7 +31,11 @@ export function TableEmpty({
   action,
   className,
   colSpan,
+  error,
+  onRetry,
 }: TableEmptyProps) {
+  if (error) return <TableQueryError error={error} onRetry={onRetry} />;
+
   return (
     <Empty
       className={cn(

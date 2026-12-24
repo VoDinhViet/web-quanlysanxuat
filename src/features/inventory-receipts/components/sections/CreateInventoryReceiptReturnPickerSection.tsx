@@ -186,6 +186,8 @@ export const CreateInventoryReceiptReturnPickerSection = withForm({
                 <TableRow>
                   <TableCell colSpan={columns.length}>
                     <TableEmpty
+                      error={suppliesQuery.error?.message}
+                      onRetry={() => void suppliesQuery.refetch()}
                       colSpan={columns.length}
                       title={
                         !partnerId

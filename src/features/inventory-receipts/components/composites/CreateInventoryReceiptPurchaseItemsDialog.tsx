@@ -130,9 +130,12 @@ function PurchaseOrderItemsBody({
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState<PageSize>(10);
 
-  const { data: purchaseOrder, isPending } = useQuery(
-    receivablePurchaseOrderQueryOptions(purchaseOrderId),
-  );
+  const {
+    data: purchaseOrder,
+    isPending,
+    error,
+    refetch,
+  } = useQuery(receivablePurchaseOrderQueryOptions(purchaseOrderId));
 
   const remainingLines: PurchaseOrderRemainingLine[] = useMemo(
     () =>
@@ -195,6 +198,8 @@ function PurchaseOrderItemsBody({
               <TableRow>
                 <TableCell colSpan={columns.length}>
                   <TableEmpty
+                    error={error?.message}
+                    onRetry={() => void refetch()}
                     colSpan={columns.length}
                     title={
                       isPending ? 'Đang tải...' : 'Không còn vật tư cần nhập'

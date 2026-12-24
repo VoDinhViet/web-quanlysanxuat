@@ -351,6 +351,8 @@ export const CreateOutsourcingOrderPickerSection = withForm({
                 <TableRow>
                   <TableCell colSpan={columns.length}>
                     <TableEmpty
+                      error={query.error?.message}
+                      onRetry={() => void query.refetch()}
                       colSpan={columns.length}
                       title={
                         query.isPending

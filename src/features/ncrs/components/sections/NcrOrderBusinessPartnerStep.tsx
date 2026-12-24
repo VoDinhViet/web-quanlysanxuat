@@ -123,6 +123,8 @@ function OrderTable({
               <TableRow>
                 <TableCell colSpan={columns.length}>
                   <TableEmpty
+                    error={ordersQuery.error?.message}
+                    onRetry={() => void ordersQuery.refetch()}
                     colSpan={columns.length}
                     title={
                       ordersQuery.isPending

@@ -1,6 +1,6 @@
 import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
-import { http, logHttpError } from '@/lib/http';
+import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import { ItemStatus } from '@/lib/types/item.type';
 import type { PaginatedResponse } from '@/lib/types/pagination.type';
 import type { Supply } from '@/lib/types/supply.type';
@@ -19,6 +19,15 @@ const getSuppliesSchema = z.object({
   order: z.enum(['ASC', 'DESC']).optional(),
 });
 
+function resolveGetSuppliesErrorMessage(error: unknown): string {
+  switch (getApiErrorCode(error)) {
+    case 'auth.error.forbidden':
+      return 'Bạn không có quyền truy cập danh sách vật tư.';
+    default:
+      return GENERIC_ERROR_MESSAGE;
+  }
+}
+
 export const getSupplies = createServerFn({ method: 'GET' })
   .validator(getSuppliesSchema)
   .handler(async ({ data }): Promise<PaginatedResponse<Supply>> => {
@@ -31,6 +40,6 @@ export const getSupplies = createServerFn({ method: 'GET' })
     } catch (error) {
       logHttpError(error, 'getSupplies');
 
-      throw new Error(GENERIC_ERROR_MESSAGE);
+      throw new Error(resolveGetSuppliesErrorMessage(error));
     }
   });

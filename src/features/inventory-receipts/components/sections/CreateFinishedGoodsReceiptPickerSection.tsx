@@ -186,6 +186,8 @@ export const CreateFinishedGoodsReceiptPickerSection = withForm({
                 <TableRow>
                   <TableCell colSpan={columns.length}>
                     <TableEmpty
+                      error={finishedGoodsQuery.error?.message}
+                      onRetry={() => void finishedGoodsQuery.refetch()}
                       colSpan={columns.length}
                       title={
                         finishedGoodsQuery.isPending
