@@ -8,6 +8,7 @@ import { useDebounceValue } from 'usehooks-ts';
 import type { PageSize } from '@/components/shared/composites/Pagination';
 import { Pagination } from '@/components/shared/composites/Pagination';
 import { TableEmpty } from '@/components/shared/primitives/TableEmpty';
+import { TableQueryError } from '@/components/shared/primitives/TableQueryError';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -249,21 +250,29 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
               {reactTable.getRowModel().rows.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={columns.length}>
-                    <TableEmpty
-                      colSpan={columns.length}
-                      title={
-                        poQuery.isPending
-                          ? 'Đang tải...'
-                          : hasFilter
-                            ? 'Không tìm thấy đơn đặt hàng NCC phù hợp'
-                            : 'Không có PO nào cần nhập kho'
-                      }
-                      description={
-                        hasFilter
-                          ? 'Thử tìm kiếm với từ khóa khác hoặc xóa tìm kiếm.'
-                          : undefined
-                      }
-                    />
+                    {poQuery.isError && (
+                      <TableQueryError
+                        error={poQuery.error.message}
+                        onRetry={() => void poQuery.refetch()}
+                      />
+                    )}
+                    {!poQuery.isError && (
+                      <TableEmpty
+                        colSpan={columns.length}
+                        title={
+                          poQuery.isPending
+                            ? 'Đang tải...'
+                            : hasFilter
+                              ? 'Không tìm thấy đơn đặt hàng NCC phù hợp'
+                              : 'Không có PO nào cần nhập kho'
+                        }
+                        description={
+                          hasFilter
+                            ? 'Thử tìm kiếm với từ khóa khác hoặc xóa tìm kiếm.'
+                            : undefined
+                        }
+                      />
+                    )}
                   </TableCell>
                 </TableRow>
               ) : (

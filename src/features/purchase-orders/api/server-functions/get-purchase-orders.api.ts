@@ -10,7 +10,7 @@ const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 function resolveGetPurchaseOrdersErrorMessage(error: unknown): string {
   switch (getApiErrorCode(error)) {
     case 'auth.error.forbidden':
-      return 'Bạn không có quyền xem danh sách đơn đặt hàng NCC.';
+      return 'Bạn không có quyền truy cập danh sách đơn đặt hàng NCC.';
     default:
       return GENERIC_ERROR_MESSAGE;
   }
