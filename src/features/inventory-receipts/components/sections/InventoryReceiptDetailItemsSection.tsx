@@ -21,12 +21,7 @@ import {
 import { CorrectReceiptItemDialog } from '@/features/inventory-receipts/components/composites/CorrectReceiptItemDialog';
 import { ReceiptItemCorrectionHistory } from '@/features/inventory-receipts/components/composites/ReceiptItemCorrectionHistory';
 import { PurchaseOrderLinks } from '@/features/inventory-receipts/components/primitives/InventoryReceiptTableCells';
-import { getProportionalQuotationQuantity } from '@/features/inventory-receipts/constants/quotation-quantity';
-import {
-  currencySymbols,
-  decimalFormatter,
-  moneyDecimals,
-} from '@/lib/currency';
+import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 import type {
   InventoryReceiptDetail,
@@ -37,28 +32,12 @@ import {
   InventoryReceiptType,
   ReceiptStockKind,
 } from '@/lib/types/inventory-receipt.type';
-import { Currency } from '@/lib/types/order.type';
-import { cn, roundDecimal } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 
 const col = createColumnHelper<
   typeof appTableFeatures,
   InventoryReceiptItemDetail
 >();
-
-function calculateLineAmount(item: InventoryReceiptItemDetail) {
-  if (item.unitPrice === null) return null;
-
-  const actual =
-    item.actualQuantity ??
-    Math.max(item.quantity - (item.returnedQuantity ?? 0), 0);
-  const billedQuantity =
-    getProportionalQuotationQuantity(item, actual) ?? actual;
-
-  return roundDecimal(
-    billedQuantity * item.unitPrice,
-    moneyDecimals(item.currency ?? Currency.VND),
-  );
-}
 
 function buildInventoryReceiptDetailItemColumns({
   itemNoun,
@@ -312,49 +291,6 @@ function buildInventoryReceiptDetailItemColumns({
         ]
       : []),
 
-    col.accessor('unitPrice', {
-      header: 'Đơn giá',
-      meta: {
-        headerClassName: 'min-w-24 px-2 text-right',
-        cellClassName: 'px-2 text-right tabular-nums',
-      },
-      cell: ({ row, getValue }) => {
-        const unitPrice = getValue();
-        const symbol = currencySymbols[row.original.currency ?? Currency.VND];
-        return unitPrice !== null
-          ? `${decimalFormatter.format(unitPrice)} ${symbol}`
-          : '—';
-      },
-    }),
-
-    col.display({
-      id: 'lineTotal',
-      header: 'Thành tiền',
-      meta: {
-        headerClassName: 'min-w-24 px-2 text-right',
-        cellClassName: 'px-2 text-right tabular-nums font-medium',
-      },
-      cell: ({ row }) => {
-        const amount = calculateLineAmount(row.original);
-        const symbol = currencySymbols[row.original.currency ?? Currency.VND];
-        const { purchaseOrderItem } = row.original;
-        return (
-          <div className="space-y-0.5">
-            <p>
-              {amount !== null
-                ? `${decimalFormatter.format(amount)} ${symbol}`
-                : '—'}
-            </p>
-            {purchaseOrderItem && (
-              <p className="text-xs font-normal text-muted-foreground">
-                VAT {decimalFormatter.format(purchaseOrderItem.vatPercent)}%
-              </p>
-            )}
-          </div>
-        );
-      },
-    }),
-
     col.accessor('note', {
       header: 'Ghi chú',
       meta: { headerClassName: 'min-w-24' },
@@ -423,22 +359,6 @@ export function InventoryReceiptDetailItemsSection({
         Math.max(item.quantity - (item.returnedQuantity ?? 0), 0)),
     0,
   );
-  const amountByCurrency = new Map<Currency, number>();
-  for (const item of inventoryReceipt.items) {
-    const currency = item.currency ?? Currency.VND;
-    const amount = calculateLineAmount(item) ?? 0;
-    amountByCurrency.set(
-      currency,
-      (amountByCurrency.get(currency) ?? 0) + amount,
-    );
-  }
-  const totalAmountText = [...amountByCurrency]
-    .map(
-      ([currency, amount]) =>
-        `${decimalFormatter.format(amount)} ${currencySymbols[currency]}`,
-    )
-    .join(' · ');
-
   return (
     <div className="border-b border-border not-first:border-t">
       <h3 className="flex items-center gap-2 border-b border-border bg-muted/30 px-4 py-3 text-xs font-medium tracking-wide text-foreground uppercase sm:px-5">
@@ -528,14 +448,6 @@ export function InventoryReceiptDetailItemsSection({
             </span>
             <span className="font-medium text-foreground tabular-nums">
               {decimalFormatter.format(totalActual)}
-            </span>
-          </div>
-          <div className="flex items-center gap-2 text-xs">
-            <span className="font-medium tracking-wide text-muted-foreground uppercase">
-              Tổng thành tiền:
-            </span>
-            <span className="font-medium text-foreground tabular-nums">
-              {totalAmountText}
             </span>
           </div>
         </div>

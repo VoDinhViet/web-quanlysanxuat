@@ -2,10 +2,9 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { format, parseISO } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
-import { currencySymbols, decimalFormatter } from '@/lib/currency';
 import type { appTableFeatures } from '@/lib/table-features';
 import { vnZone } from '@/lib/time';
-import type { PurchaseOrder } from '@/lib/types/purchase-order.type';
+import type { ReceivablePurchaseOrder } from '@/lib/types/purchase-order.type';
 import {
   PurchaseOrderProgress,
   purchaseOrderProgressLabels,
@@ -57,7 +56,7 @@ function PurchaseOrderProgressBadge({
 
 const purchaseOrderPickerColumnHelper = createColumnHelper<
   typeof appTableFeatures,
-  PurchaseOrder
+  ReceivablePurchaseOrder
 >();
 
 type PickerSupplierLock = {
@@ -66,7 +65,7 @@ type PickerSupplierLock = {
 };
 
 export function isOtherSupplierPurchaseOrder(
-  purchaseOrder: PurchaseOrder,
+  purchaseOrder: ReceivablePurchaseOrder,
   { selectedPurchaseOrderIds, lockedSupplierId }: PickerSupplierLock,
 ) {
   if (selectedPurchaseOrderIds.length === 0) return false;
@@ -145,15 +144,6 @@ export function buildCreateInventoryReceiptPurchasePickerColumns({
           ? format(parseISO(value, { in: vnZone }), 'dd/MM/yyyy')
           : '—';
       },
-    }),
-    purchaseOrderPickerColumnHelper.accessor('totalAmount', {
-      header: 'Giá trị',
-      meta: {
-        headerClassName: 'min-w-28 text-right',
-        cellClassName: 'text-right font-medium text-foreground tabular-nums',
-      },
-      cell: ({ row, getValue }) =>
-        `${decimalFormatter.format(getValue())} ${currencySymbols[row.original.currency]}`,
     }),
     purchaseOrderPickerColumnHelper.accessor('progress', {
       header: 'Trạng thái',

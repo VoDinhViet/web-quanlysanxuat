@@ -15,6 +15,7 @@ import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
+import { receivablePurchaseOrderQueryOptions } from '@/features/inventory-receipts/api/options';
 import { confirmInventoryReceipt } from '@/features/inventory-receipts/api/server-functions/confirm-inventory-receipt.api';
 import { createInventoryReceipt } from '@/features/inventory-receipts/api/server-functions/create-inventory-receipt.api';
 import { CreateInventoryReceiptPurchaseConfirmSection } from '@/features/inventory-receipts/components/sections/CreateInventoryReceiptPurchaseConfirmSection';
@@ -37,16 +38,15 @@ import {
   createInventoryReceiptPurchaseFormDefaultValues,
   createInventoryReceiptPurchaseFormSchema,
 } from '@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema';
-import { purchaseOrderQueryOptions } from '@/features/purchase-orders/api';
 import { useAppForm } from '@/hooks/use-app-form';
 import { restoreFormDraft, useFormDraft } from '@/hooks/use-form-draft';
 import { InventoryReceiptType } from '@/lib/types/inventory-receipt.type';
-import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
+import type { ReceivablePurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 import { getStepNav } from '@/lib/wizard-steps';
 
 function buildCreateInventoryReceiptPayload(
   value: CreateInventoryReceiptPurchaseFormSchema,
-  purchaseOrders: PurchaseOrderDetail[],
+  purchaseOrders: ReceivablePurchaseOrderDetail[],
   supplierId: string,
 ): CreateInventoryReceiptSchema {
   const purchaseOrderLineById = new Map(
@@ -85,7 +85,6 @@ function buildCreateInventoryReceiptPayload(
         purchaseOrderItemId: item.purchaseOrderItemId,
         quantity: item.quantity,
         quotationQuantity: finalQuotationQty,
-        unitPrice: poLine?.unitPrice ?? undefined,
         note: item.note,
       };
     }),
@@ -93,7 +92,7 @@ function buildCreateInventoryReceiptPayload(
 }
 
 function combinePurchaseOrderQueries(
-  queryResults: UseQueryResult<PurchaseOrderDetail>[],
+  queryResults: UseQueryResult<ReceivablePurchaseOrderDetail>[],
 ) {
   return {
     purchaseOrders: queryResults.flatMap((queryResult) =>
@@ -192,7 +191,7 @@ export function CreateInventoryReceiptPurchaseForm() {
 
   const { purchaseOrders, isPoFetching } = useQueries({
     queries: purchaseOrderIds.map((purchaseOrderId) =>
-      purchaseOrderQueryOptions(purchaseOrderId),
+      receivablePurchaseOrderQueryOptions(purchaseOrderId),
     ),
     combine: combinePurchaseOrderQueries,
   });

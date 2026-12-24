@@ -20,16 +20,16 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { receivablePurchaseOrdersQueryOptions } from '@/features/inventory-receipts/api/options';
 import { CreateInventoryReceiptPurchaseItemsDialog } from '@/features/inventory-receipts/components/composites/CreateInventoryReceiptPurchaseItemsDialog';
 import {
   buildCreateInventoryReceiptPurchasePickerColumns,
   isOtherSupplierPurchaseOrder,
 } from '@/features/inventory-receipts/components/composites/CreateInventoryReceiptPurchasePickerColumns';
 import { createInventoryReceiptPurchaseFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema';
-import { purchaseOrdersQueryOptions } from '@/features/purchase-orders/api';
 import { withForm } from '@/hooks/use-app-form';
 import { appTableFeatures } from '@/lib/table-features';
-import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
+import type { ReceivablePurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 import { cn } from '@/lib/utils';
 
 export const CreateInventoryReceiptPurchasePickerSection = withForm({
@@ -37,7 +37,7 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
   props: {
     disabled: false,
     lockedSupplierId: '',
-    selectedPurchaseOrders: [] as PurchaseOrderDetail[],
+    selectedPurchaseOrders: [] as ReceivablePurchaseOrderDetail[],
   },
   render: function Render({
     form,
@@ -83,12 +83,11 @@ export const CreateInventoryReceiptPurchasePickerSection = withForm({
     );
 
     const poQuery = useQuery({
-      ...purchaseOrdersQueryOptions({
+      ...receivablePurchaseOrdersQueryOptions({
         page,
         limit: pageSize,
         q: debouncedQ.trim() || undefined,
         supplyKeyword: debouncedSupplyKeyword.trim() || undefined,
-        hasRemainingReceipt: true,
       }),
       placeholderData: keepPreviousData,
     });

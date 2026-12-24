@@ -21,6 +21,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { deleteInventoryReceipt } from '@/features/inventory-receipts/api/server-functions/delete-inventory-receipt.api';
+import { useHasPermission } from '@/hooks/use-permissions';
 import type { BusinessPartnerRef } from '@/lib/types/business-partner.type';
 import type {
   InventoryReceipt,
@@ -51,6 +52,20 @@ export function PurchaseOrderLinks({
 }: {
   purchaseOrders: InventoryReceiptPurchaseOrderRef[];
 }) {
+  const canViewPurchaseOrder = useHasPermission('purchasing:read');
+
+  if (!canViewPurchaseOrder) {
+    return (
+      <span className="flex flex-col gap-0.5">
+        {purchaseOrders.map((purchaseOrder) => (
+          <span key={purchaseOrder.id} className="font-mono text-xs">
+            {purchaseOrder.code}
+          </span>
+        ))}
+      </span>
+    );
+  }
+
   return (
     <span className="flex flex-col gap-0.5">
       {purchaseOrders.map((purchaseOrder) => (

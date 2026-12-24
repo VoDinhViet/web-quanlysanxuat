@@ -9,6 +9,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import type { IqcDetailFormApi } from '@/features/iqc/hooks/use-iqc-detail-form';
+import { useHasPermission } from '@/hooks/use-permissions';
 import type { IqcDetail } from '@/lib/types/iqc.type';
 
 type IqcDetailActionsProps = {
@@ -25,8 +26,10 @@ export function IqcDetailActions({
   isPending,
 }: IqcDetailActionsProps) {
   const { inventoryReceipt, purchaseOrder, supplierReturn } = iqc;
+  const canViewPurchaseOrder = useHasPermission('purchasing:read');
+  const linkedPurchaseOrder = canViewPurchaseOrder ? purchaseOrder : null;
   const hasOtherLinks =
-    !!inventoryReceipt || !!purchaseOrder || !!supplierReturn;
+    !!inventoryReceipt || !!linkedPurchaseOrder || !!supplierReturn;
 
   return (
     <div className="flex flex-col items-end gap-2">
@@ -54,10 +57,10 @@ export function IqcDetailActions({
                   Xem phiếu nhập kho
                 </DropdownMenuLinkItem>
               )}
-              {purchaseOrder && (
+              {linkedPurchaseOrder && (
                 <DropdownMenuLinkItem
                   to="/manage/purchase-orders/$purchaseOrderId"
-                  params={{ purchaseOrderId: purchaseOrder.id }}
+                  params={{ purchaseOrderId: linkedPurchaseOrder.id }}
                 >
                   Xem đơn đặt hàng NCC (PO)
                 </DropdownMenuLinkItem>

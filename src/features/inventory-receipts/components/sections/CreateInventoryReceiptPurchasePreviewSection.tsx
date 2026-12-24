@@ -11,14 +11,14 @@ import {
 import { createInventoryReceiptPurchaseFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema';
 import { withForm } from '@/hooks/use-app-form';
 import { decimalFormatter } from '@/lib/currency';
-import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
+import type { ReceivablePurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 import { cn } from '@/lib/utils';
 
 export const CreateInventoryReceiptPurchasePreviewSection = withForm({
   defaultValues: createInventoryReceiptPurchaseFormDefaultValues,
   props: {
     disabled: false,
-    purchaseOrders: [] as PurchaseOrderDetail[],
+    purchaseOrders: [] as ReceivablePurchaseOrderDetail[],
     isPoFetching: false,
   },
   render: function Render({ purchaseOrders, isPoFetching }) {

@@ -12,10 +12,6 @@ export const inventoryReceiptItemFormFields = {
     .positive('Số lượng phải lớn hơn 0')
     .optional()
     .pipe(z.number('Số lượng phải lớn hơn 0')),
-  unitPrice: z
-    .number('Đơn giá không được âm')
-    .min(0, 'Đơn giá không được âm')
-    .optional(),
   quotationQuantity: z
     .number('Số lượng báo giá phải lớn hơn 0')
     .positive('Số lượng báo giá phải lớn hơn 0')
@@ -41,7 +37,6 @@ export const inventoryReceiptItemDefaultValue: InventoryReceiptItemFormValue = {
   itemUnit: '',
   purchaseOrderItemId: '',
   quantity: 1,
-  unitPrice: undefined,
   quotationQuantity: undefined,
   note: '',
 };

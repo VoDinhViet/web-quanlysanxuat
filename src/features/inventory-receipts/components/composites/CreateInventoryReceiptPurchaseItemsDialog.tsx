@@ -25,7 +25,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { purchaseOrderQueryOptions } from '@/features/purchase-orders/api';
+import { receivablePurchaseOrderQueryOptions } from '@/features/inventory-receipts/api/options';
 import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 
@@ -131,7 +131,7 @@ function PurchaseOrderItemsBody({
   const [pageSize, setPageSize] = useState<PageSize>(10);
 
   const { data: purchaseOrder, isPending } = useQuery(
-    purchaseOrderQueryOptions(purchaseOrderId),
+    receivablePurchaseOrderQueryOptions(purchaseOrderId),
   );
 
   const remainingLines: PurchaseOrderRemainingLine[] = useMemo(

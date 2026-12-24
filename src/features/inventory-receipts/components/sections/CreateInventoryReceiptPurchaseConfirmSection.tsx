@@ -5,7 +5,7 @@ import { getReceiptDateRange } from '@/features/inventory-receipts/constants/rec
 import { createInventoryReceiptPurchaseFormDefaultValues } from '@/features/inventory-receipts/schemas/create-inventory-receipt-purchase.schema';
 import { supplierQueryOptions } from '@/features/suppliers/api';
 import { withForm } from '@/hooks/use-app-form';
-import type { PurchaseOrderDetail } from '@/lib/types/purchase-order.type';
+import type { ReceivablePurchaseOrderDetail } from '@/lib/types/purchase-order.type';
 import { getPrimaryRepresentative } from '@/lib/types/supplier.type';
 
 type PreviewFieldProps = {
@@ -24,7 +24,10 @@ function PreviewField({ label, value }: PreviewFieldProps) {
 
 export const CreateInventoryReceiptPurchaseConfirmSection = withForm({
   defaultValues: createInventoryReceiptPurchaseFormDefaultValues,
-  props: { disabled: false, purchaseOrders: [] as PurchaseOrderDetail[] },
+  props: {
+    disabled: false,
+    purchaseOrders: [] as ReceivablePurchaseOrderDetail[],
+  },
   render: function Render({ form, purchaseOrders }) {
     const requiresIqc =
       useField({ form, name: 'requiresIqc' }).state.value === 'yes';

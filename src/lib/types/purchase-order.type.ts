@@ -180,3 +180,28 @@ export type PurchaseOrderDetail = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type ReceivablePurchaseOrder = Pick<
+  PurchaseOrder,
+  'id' | 'code' | 'supplier' | 'orderDate' | 'expectedDate' | 'progress'
+>;
+
+export type ReceivablePurchaseOrderItem = Pick<
+  PurchaseOrderItemDetail,
+  | 'id'
+  | 'quantity'
+  | 'receivedQuantity'
+  | 'onHand'
+  | 'quotationUnit'
+  | 'quotationQuantity'
+> & {
+  purchaseRequestItem: Pick<
+    PurchaseOrderItemDetail['purchaseRequestItem'],
+    'id' | 'note' | 'item'
+  >;
+};
+
+export type ReceivablePurchaseOrderDetail = ReceivablePurchaseOrder & {
+  closedAt: string | null;
+  items: ReceivablePurchaseOrderItem[];
+};

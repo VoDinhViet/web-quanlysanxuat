@@ -2,7 +2,6 @@ import type { SuppliedByParty } from '@/lib/types/bom-line.type';
 import type { BusinessPartnerRef } from '@/lib/types/business-partner.type';
 import type { FileResource } from '@/lib/types/file.type';
 import type { ItemRef } from '@/lib/types/item.type';
-import type { Currency } from '@/lib/types/order.type';
 import type { StockQualityStatus } from '@/lib/types/stock-quality.type';
 import type { SupplierRef } from '@/lib/types/supplier.type';
 import type { UnitRef } from '@/lib/types/unit.type';
@@ -124,7 +123,6 @@ export type InventoryReceiptPurchaseOrderRef = {
 export type InventoryReceiptPurchaseOrderItemRef = {
   id: string;
   quantity: number;
-  vatPercent: number;
 };
 
 export type InventoryReceiptItem = {
@@ -133,7 +131,6 @@ export type InventoryReceiptItem = {
   unit: UnitRef;
   quantity: number;
   qualityStatus: StockQualityStatus;
-  unitPrice: number | null;
   quotationUnit?: string | null;
   quotationQuantity?: number | null;
   orderedQuotationQuantity?: number | null;
@@ -152,7 +149,6 @@ export type InventoryReceiptItemCorrection = {
 export type InventoryReceiptItemDetail = InventoryReceiptItem & {
   purchaseOrderItem: InventoryReceiptPurchaseOrderItemRef | null;
   purchaseOrder: InventoryReceiptPurchaseOrderRef | null;
-  currency: Currency | null;
   onHand: number;
   bomDemand: number;
   available: number;

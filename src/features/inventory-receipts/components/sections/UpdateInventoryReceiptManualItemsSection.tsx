@@ -22,7 +22,6 @@ import { updateInventoryReceiptFormDefaultValues } from '@/features/inventory-re
 import { withForm } from '@/hooks/use-app-form';
 import { decimalFormatter } from '@/lib/currency';
 import { resolveInventoryReceiptItemType } from '@/lib/types/inventory-receipt.type';
-import { roundDecimal } from '@/lib/utils';
 
 export const UpdateInventoryReceiptManualItemsSection = withForm({
   defaultValues: updateInventoryReceiptFormDefaultValues,
@@ -96,12 +95,6 @@ export const UpdateInventoryReceiptManualItemsSection = withForm({
                       <TableHead id="quantity" className="text-right">
                         Số lượng
                       </TableHead>
-                      <TableHead id="unitPrice" className="text-right">
-                        Đơn giá
-                      </TableHead>
-                      <TableHead id="total" className="text-right">
-                        Thành tiền
-                      </TableHead>
                       <TableHead id="note">Ghi chú</TableHead>
                       <TableHead id="actions" className="w-24 text-right">
                         Thao tác
@@ -111,9 +104,9 @@ export const UpdateInventoryReceiptManualItemsSection = withForm({
                   <TableBody>
                     {items.length === 0 ? (
                       <TableRow>
-                        <TableCell colSpan={7}>
+                        <TableCell colSpan={5}>
                           <TableEmpty
-                            colSpan={7}
+                            colSpan={5}
                             title={`Chưa có ${itemNoun} nào`}
                             description={`Bấm “Thêm ${itemNoun}” để thêm.`}
                           />
@@ -132,21 +125,6 @@ export const UpdateInventoryReceiptManualItemsSection = withForm({
                           <TableCell>{item.itemLabel || '—'}</TableCell>
                           <TableCell className="text-right tabular-nums">
                             {decimalFormatter.format(item.quantity ?? 0)}
-                          </TableCell>
-                          <TableCell className="text-right tabular-nums">
-                            {item.unitPrice !== undefined
-                              ? decimalFormatter.format(item.unitPrice)
-                              : '—'}
-                          </TableCell>
-                          <TableCell className="text-right font-medium tabular-nums">
-                            {item.unitPrice !== undefined
-                              ? decimalFormatter.format(
-                                  roundDecimal(
-                                    (item.quantity ?? 0) * item.unitPrice,
-                                    2,
-                                  ),
-                                )
-                              : '—'}
                           </TableCell>
                           <TableCell className="max-w-40 truncate text-muted-foreground">
                             {item.note || '—'}

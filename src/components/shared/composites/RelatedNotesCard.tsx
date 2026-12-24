@@ -1,6 +1,7 @@
 import { Notes } from '@solar-icons/react';
 import { Link } from '@tanstack/react-router';
 
+import { useHasPermission } from '@/hooks/use-permissions';
 import type {
   PurchaseChainNoteItem,
   PurchaseChainNotes,
@@ -17,9 +18,14 @@ type Group = {
   items: PurchaseChainNoteItem[];
   toRoute: string;
   paramName: string;
+  canOpen: boolean;
 };
 
 export function RelatedNotesCard({ data, excludeId }: RelatedNotesCardProps) {
+  const canViewPurchaseRequest = useHasPermission('purchase-requests:read');
+  const canViewPurchaseOrder = useHasPermission('purchasing:read');
+  const canViewInventoryReceipt = useHasPermission('inventory:read');
+
   const groups: Group[] = [
     {
       key: 'purchaseRequests',
@@ -27,6 +33,7 @@ export function RelatedNotesCard({ data, excludeId }: RelatedNotesCardProps) {
       items: data.purchaseRequests,
       toRoute: '/manage/purchase-requests/$purchaseRequestId',
       paramName: 'purchaseRequestId',
+      canOpen: canViewPurchaseRequest,
     },
     {
       key: 'purchaseOrders',
@@ -34,6 +41,7 @@ export function RelatedNotesCard({ data, excludeId }: RelatedNotesCardProps) {
       items: data.purchaseOrders,
       toRoute: '/manage/purchase-orders/$purchaseOrderId',
       paramName: 'purchaseOrderId',
+      canOpen: canViewPurchaseOrder,
     },
     {
       key: 'inventoryReceipts',
@@ -41,6 +49,7 @@ export function RelatedNotesCard({ data, excludeId }: RelatedNotesCardProps) {
       items: data.inventoryReceipts,
       toRoute: '/manage/inventory-receipts/$inventoryReceiptId',
       paramName: 'inventoryReceiptId',
+      canOpen: canViewInventoryReceipt,
     },
   ]
     .map((group) => ({
@@ -68,13 +77,20 @@ export function RelatedNotesCard({ data, excludeId }: RelatedNotesCardProps) {
             <ul className="flex flex-col gap-2">
               {group.items.map((item) => (
                 <li key={item.id} className="flex flex-col gap-0.5">
-                  <Link
-                    to={group.toRoute}
-                    params={{ [group.paramName]: item.id }}
-                    className="font-mono text-sm font-medium text-primary hover:underline"
-                  >
-                    {item.code}
-                  </Link>
+                  {group.canOpen && (
+                    <Link
+                      to={group.toRoute}
+                      params={{ [group.paramName]: item.id }}
+                      className="font-mono text-sm font-medium text-primary hover:underline"
+                    >
+                      {item.code}
+                    </Link>
+                  )}
+                  {!group.canOpen && (
+                    <span className="font-mono text-sm font-medium">
+                      {item.code}
+                    </span>
+                  )}
                   <p className="text-xs text-muted-foreground italic">
                     {item.note ?? 'Chưa có ghi chú'}
                   </p>

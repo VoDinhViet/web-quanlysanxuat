@@ -142,16 +142,6 @@ function InventoryReceiptItemDialogForm({
           )}
         </form.AppField>
 
-        <form.AppField name="unitPrice">
-          {(field) => (
-            <field.NumberField
-              label="Đơn giá"
-              placeholder="0"
-              decimalScale={2}
-            />
-          )}
-        </form.AppField>
-
         <div className="sm:col-span-2">
           <form.AppField name="note">
             {(field) => (

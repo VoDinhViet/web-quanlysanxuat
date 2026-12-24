@@ -2,7 +2,7 @@ import { useQueries } from '@tanstack/react-query';
 
 import { Checkbox } from '@/components/ui/checkbox';
 import { Textarea } from '@/components/ui/textarea';
-import { purchaseOrderQueryOptions } from '@/features/purchase-orders/api';
+import { receivablePurchaseOrderQueryOptions } from '@/features/inventory-receipts/api/options';
 import type { InventoryReceiptDetail } from '@/lib/types/inventory-receipt.type';
 import { roundDecimal } from '@/lib/utils';
 
@@ -29,7 +29,9 @@ export function ClosePurchaseOrdersField({
     ),
   ];
   const orderQueries = useQueries({
-    queries: orderIds.map((orderId) => purchaseOrderQueryOptions(orderId)),
+    queries: orderIds.map((orderId) =>
+      receivablePurchaseOrderQueryOptions(orderId),
+    ),
   });
 
   const receivingByOrderItemId = new Map<string, number>();

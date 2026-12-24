@@ -39,7 +39,6 @@ function getInventoryReceiptDefaultValues(
       itemUnit: '',
       purchaseOrderItemId: item.purchaseOrderItem?.id ?? '',
       quantity: item.quantity,
-      unitPrice: item.unitPrice ?? undefined,
       quotationQuantity: item.quotationQuantity ?? undefined,
       note: item.note ?? '',
     })),
