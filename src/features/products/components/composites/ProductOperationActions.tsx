@@ -33,6 +33,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { TableCell, TableRow } from '@/components/ui/table';
 import { useGetOperationOptions } from '@/features/operations/api';
@@ -231,41 +232,63 @@ function AddProductOperationForm({
 
   return (
     <TableRow
-      className="h-14 bg-primary/5 hover:bg-primary/5"
+      className="bg-muted/30 hover:bg-muted/30"
       onKeyDown={(event) => {
         if (event.key === 'Escape') onClose();
       }}
     >
-      <TableCell colSpan={bomTreeColumnCount}>
-        <div className="flex flex-wrap items-center gap-2">
-          <ComboboxField
-            value={operationId}
-            onValueChange={setOperationId}
-            options={operationPicker.options}
-            onSearchChange={operationPicker.onSearchChange}
-            isPending={operationPicker.isFetching}
-            emptyMessage="Không tìm thấy công đoạn"
-            placeholder="Chọn công đoạn..."
-            className="w-64"
-          />
-          {operationType ? <OperationTypeBadge type={operationType} /> : null}
-          <Input
-            value={note}
-            onChange={(event) => setNote(event.target.value)}
-            placeholder="Ghi chú (tuỳ chọn)"
-            className="h-9 min-w-48 flex-1 text-xs"
-          />
-          <Button type="button" variant="ghost" size="sm" onClick={onClose}>
-            Hủy
-          </Button>
-          <Button
-            type="button"
-            size="sm"
-            disabled={!operationId || isPending}
-            onClick={handleAdd}
-          >
-            Thêm
-          </Button>
+      <TableCell colSpan={bomTreeColumnCount} className="py-3">
+        <div className="flex flex-col gap-3 xl:flex-row xl:items-end">
+          <div className="w-full xl:w-72">
+            <ComboboxField
+              id="add-product-operation"
+              label="Công đoạn"
+              required
+              value={operationId}
+              onValueChange={setOperationId}
+              options={operationPicker.options}
+              onSearchChange={operationPicker.onSearchChange}
+              isPending={operationPicker.isFetching}
+              emptyMessage="Không tìm thấy công đoạn"
+              placeholder="Chọn công đoạn..."
+              className="bg-card"
+            />
+          </div>
+
+          {operationType ? (
+            <div className="flex h-9 shrink-0 items-center">
+              <OperationTypeBadge type={operationType} />
+            </div>
+          ) : null}
+
+          <Field className="xl:min-w-48 xl:flex-1">
+            <FieldLabel
+              htmlFor="add-product-operation-note"
+              className="text-xs font-medium text-foreground"
+            >
+              Ghi chú
+            </FieldLabel>
+            <Input
+              id="add-product-operation-note"
+              value={note}
+              onChange={(event) => setNote(event.target.value)}
+              placeholder="Không bắt buộc"
+            />
+          </Field>
+
+          <div className="flex shrink-0 items-center justify-end gap-2">
+            <Button type="button" variant="outline" onClick={onClose}>
+              Hủy
+            </Button>
+            <Button
+              type="button"
+              disabled={!operationId || isPending}
+              onClick={handleAdd}
+            >
+              <AddSquare className="size-4" />
+              Thêm công đoạn
+            </Button>
+          </div>
         </div>
       </TableCell>
     </TableRow>
