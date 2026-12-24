@@ -84,133 +84,139 @@ export function NgReportFilter() {
   };
 
   return (
-    <div className="flex flex-wrap items-end gap-3 bg-card px-4 py-4 lg:px-5">
-      <div className="flex w-44 flex-col gap-1.5">
-        <Label
-          htmlFor="ng-report-group-by"
-          className="text-xs font-medium text-muted-foreground"
-        >
-          Nhóm theo
-        </Label>
-        <Select
-          items={groupByOptions}
-          value={search.groupBy}
-          onValueChange={handleGroupByChange}
-        >
-          <SelectTrigger id="ng-report-group-by" className="w-full text-xs">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {groupByOptions.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+    <div className="flex flex-col gap-3 bg-card px-4 py-4 lg:px-5 2xl:flex-row 2xl:items-end">
+      <div className="grid flex-1 grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <Label
+            htmlFor="ng-report-group-by"
+            className="text-xs font-medium text-muted-foreground"
+          >
+            Nhóm theo
+          </Label>
+          <Select
+            items={groupByOptions}
+            value={search.groupBy}
+            onValueChange={handleGroupByChange}
+          >
+            <SelectTrigger id="ng-report-group-by" className="w-full text-xs">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {groupByOptions.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <Label
+            htmlFor="ng-report-daterange"
+            className="text-xs font-medium text-muted-foreground"
+          >
+            Ngày phát sinh NG
+          </Label>
+          <DateRangePicker
+            id="ng-report-daterange"
+            from={search.startDate}
+            to={search.endDate}
+            onChange={(startDate, endDate) =>
+              void navigate({
+                search: (prev) => ({ ...prev, startDate, endDate }),
+              })
+            }
+          />
+        </div>
+
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <Label className="text-xs font-medium text-muted-foreground">
+            Khách hàng
+          </Label>
+          <BusinessPartnerCombobox
+            selectedPartnerId={search.customerId}
+            onSelectPartner={(customerId) =>
+              void navigate({ search: (prev) => ({ ...prev, customerId }) })
+            }
+          />
+        </div>
+
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <Label
+            htmlFor="ng-report-production-order"
+            className="text-xs font-medium text-muted-foreground"
+          >
+            Lệnh sản xuất
+          </Label>
+          <ComboboxField
+            id="ng-report-production-order"
+            placeholder="Chọn LSX..."
+            className="text-xs"
+            value={search.productionOrderId}
+            initialOption={productionOrderOptions.find(
+              (option) => option.value === search.productionOrderId,
+            )}
+            options={productionOrderOptions}
+            onSearchChange={setProductionOrderKeyword}
+            isPending={isOrdersFetching}
+            onValueChange={(productionOrderId) =>
+              void navigate({
+                search: (prev) => ({ ...prev, productionOrderId }),
+              })
+            }
+          />
+        </div>
+
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <Label
+            htmlFor="ng-report-job"
+            className="text-xs font-medium text-muted-foreground"
+          >
+            Job
+          </Label>
+          <ComboboxField
+            id="ng-report-job"
+            placeholder="Chọn Job..."
+            className="text-xs"
+            value={search.productionJobId}
+            initialOption={jobSearch.options.find(
+              (option) => option.value === search.productionJobId,
+            )}
+            options={jobSearch.options}
+            onSearchChange={jobSearch.onSearchChange}
+            isPending={jobSearch.isFetching}
+            onValueChange={(productionJobId) =>
+              void navigate({
+                search: (prev) => ({ ...prev, productionJobId }),
+              })
+            }
+          />
+        </div>
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <Label
-          htmlFor="ng-report-daterange"
-          className="text-xs font-medium text-muted-foreground"
-        >
-          Ngày phát sinh NG
-        </Label>
-        <DateRangePicker
-          id="ng-report-daterange"
-          from={search.startDate}
-          to={search.endDate}
-          onChange={(startDate, endDate) =>
-            void navigate({
-              search: (prev) => ({ ...prev, startDate, endDate }),
-            })
-          }
-        />
-      </div>
-
-      <div className="flex w-56 flex-col gap-1.5">
-        <Label className="text-xs font-medium text-muted-foreground">
-          Khách hàng
-        </Label>
-        <BusinessPartnerCombobox
-          selectedPartnerId={search.customerId}
-          onSelectPartner={(customerId) =>
-            void navigate({ search: (prev) => ({ ...prev, customerId }) })
-          }
-        />
-      </div>
-
-      <div className="flex w-44 flex-col gap-1.5">
-        <Label
-          htmlFor="ng-report-production-order"
-          className="text-xs font-medium text-muted-foreground"
-        >
-          Lệnh sản xuất
-        </Label>
-        <ComboboxField
-          id="ng-report-production-order"
-          placeholder="Chọn LSX..."
+      <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+        <Button
+          type="button"
+          variant="outline"
           className="text-xs"
-          value={search.productionOrderId}
-          initialOption={productionOrderOptions.find(
-            (option) => option.value === search.productionOrderId,
-          )}
-          options={productionOrderOptions}
-          onSearchChange={setProductionOrderKeyword}
-          isPending={isOrdersFetching}
-          onValueChange={(productionOrderId) =>
-            void navigate({
-              search: (prev) => ({ ...prev, productionOrderId }),
-            })
-          }
-        />
-      </div>
-
-      <div className="flex w-44 flex-col gap-1.5">
-        <Label
-          htmlFor="ng-report-job"
-          className="text-xs font-medium text-muted-foreground"
+          disabled={isExporting}
+          onClick={handleExport}
         >
-          Job
-        </Label>
-        <ComboboxField
-          id="ng-report-job"
-          placeholder="Chọn Job..."
+          <Download className="size-4" />
+          {isExporting ? 'Đang xuất...' : 'Xuất Excel'}
+        </Button>
+
+        <Button
+          type="button"
+          variant="outline"
           className="text-xs"
-          value={search.productionJobId}
-          initialOption={jobSearch.options.find(
-            (option) => option.value === search.productionJobId,
-          )}
-          options={jobSearch.options}
-          onSearchChange={jobSearch.onSearchChange}
-          isPending={jobSearch.isFetching}
-          onValueChange={(productionJobId) =>
-            void navigate({ search: (prev) => ({ ...prev, productionJobId }) })
-          }
-        />
+          onClick={resetFilters}
+        >
+          <RotateCw className="size-3.5" />
+          Xóa bộ lọc
+        </Button>
       </div>
-
-      <Button
-        type="button"
-        variant="outline"
-        className="gap-1.5 text-xs"
-        onClick={resetFilters}
-      >
-        <RotateCw className="size-3.5" />
-        Xóa bộ lọc
-      </Button>
-
-      <Button
-        type="button"
-        variant="outline"
-        className="ml-auto gap-1.5 text-xs"
-        disabled={isExporting}
-        onClick={handleExport}
-      >
-        <Download className="size-3.5" />
-        Xuất Excel
-      </Button>
     </div>
   );
 }

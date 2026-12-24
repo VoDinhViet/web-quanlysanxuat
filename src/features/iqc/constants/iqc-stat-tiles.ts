@@ -11,18 +11,7 @@ import {
 import type { ComponentType } from 'react';
 
 import type { IqcStats } from '@/lib/types/iqc.type';
-
-const percentFormatter = new Intl.NumberFormat('vi-VN', {
-  style: 'percent',
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-});
-
-function formatPercent(count: number, total: number): string {
-  if (total === 0) return '0%';
-
-  return percentFormatter.format(count / total);
-}
+import { formatPercent } from '@/lib/utils';
 
 export type IqcStatTile = {
   label: string;

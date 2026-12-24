@@ -114,3 +114,15 @@ export function resolveOutsourcingDisabledReason(
   if (isFullySent) return 'đã gửi đủ định mức';
   return null;
 }
+
+const percentFormatter = new Intl.NumberFormat('vi-VN', {
+  style: 'percent',
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
+
+export function formatPercent(count: number, total: number): string {
+  if (total === 0) return '0%';
+
+  return percentFormatter.format(count / total);
+}
