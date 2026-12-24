@@ -7,7 +7,7 @@ import {
 import { useMutation } from '@tanstack/react-query';
 import { Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
+import { useEventListener } from 'usehooks-ts';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -17,6 +17,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { useHasPermission } from '@/hooks/use-permissions';
 import {
   downloadBase64File,
   PDF_MIME_TYPE,
@@ -54,6 +55,22 @@ export function PdfExportActions({
     );
   };
 
+  const canExport = useHasPermission(permission);
+
+  useEventListener('keydown', (event) => {
+    const isPrintShortcut =
+      (event.ctrlKey || event.metaKey) &&
+      !event.shiftKey &&
+      !event.altKey &&
+      event.key.toLowerCase() === 'p';
+    if (!canExport || !isPrintShortcut) return;
+
+    event.preventDefault();
+    if (event.repeat || isFetchingPdf) return;
+
+    handlePrint();
+  });
+
   const handleExportPdf = () => {
     toast.promise(
       requestPdf().then(({ base64, filename }) => {
@@ -67,8 +84,10 @@ export function PdfExportActions({
     );
   };
 
+  if (!canExport) return null;
+
   return (
-    <PermissionGate permission={permission}>
+    <>
       <Button
         type="button"
         variant="outline"
@@ -114,6 +133,6 @@ export function PdfExportActions({
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-    </PermissionGate>
+    </>
   );
 }
