@@ -7,19 +7,20 @@ import { TableQueryError } from '@/components/shared/primitives/TableQueryError'
 import { TableQueryLoading } from '@/components/shared/primitives/TableQueryLoading';
 import { LinkButton } from '@/components/ui/button';
 import { inventoryReceiptsQueryOptions } from '@/features/inventory-receipts/api/options';
+import { ExportInventoryReceiptsButton } from '@/features/inventory-receipts/components/composites/ExportInventoryReceiptsButton';
 import { InventoryReceiptLegend } from '@/features/inventory-receipts/components/primitives/InventoryReceiptLegend';
 import { InventoryReceiptsTable } from '@/features/inventory-receipts/components/sections/InventoryReceiptsTable';
 import { InventoryReceiptsTableFilter } from '@/features/inventory-receipts/components/sections/InventoryReceiptsTableFilter';
 import { ReceiptStockKind } from '@/lib/types/inventory-receipt.type';
 
-export function FinishedGoodsReceiptsPage() {
+export function ProductReceiptsPage() {
   const search = useSearch({
     from: '/(authed)/manage_/finished-goods-receipts/',
   });
   const navigate = useNavigate({ from: '/manage/finished-goods-receipts/' });
 
   const inventoryReceiptsQuery = useQuery({
-    ...inventoryReceiptsQueryOptions(search, ReceiptStockKind.FINISHED_GOODS),
+    ...inventoryReceiptsQueryOptions(search, ReceiptStockKind.PRODUCT),
     placeholderData: keepPreviousData,
   });
 
@@ -28,6 +29,13 @@ export function FinishedGoodsReceiptsPage() {
       <Surface contentClassName="min-h-[calc(100svh-13rem)]">
         <InventoryReceiptsTableFilter
           search={search}
+          exportAction={
+            <ExportInventoryReceiptsButton
+              search={search}
+              stockKind={ReceiptStockKind.PRODUCT}
+              documentName="phiếu nhập kho thành phẩm"
+            />
+          }
           createAction={
             <RoutePermissionGate route="/manage/finished-goods-receipts/create-receipt">
               <LinkButton

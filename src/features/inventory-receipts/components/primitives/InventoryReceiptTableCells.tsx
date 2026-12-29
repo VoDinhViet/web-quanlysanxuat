@@ -145,8 +145,8 @@ export function InventoryReceiptActionsCell({
   });
 
   const isDraft = receipt.status === InventoryReceiptStatus.DRAFT;
-  const isFinishedGoods = receipt.stockKind === ReceiptStockKind.FINISHED_GOODS;
-  const detailRoute = isFinishedGoods
+  const isProductReceipt = receipt.stockKind === ReceiptStockKind.PRODUCT;
+  const detailRoute = isProductReceipt
     ? '/manage/finished-goods-receipts/$inventoryReceiptId'
     : '/manage/inventory-receipts/$inventoryReceiptId';
 
@@ -173,7 +173,7 @@ export function InventoryReceiptActionsCell({
           </Tooltip>
         </RoutePermissionGate>
 
-        {!isFinishedGoods &&
+        {!isProductReceipt &&
           (isDraft ? (
             <RoutePermissionGate route="/manage/inventory-receipts/$inventoryReceiptId/update">
               <Tooltip>
@@ -206,7 +206,7 @@ export function InventoryReceiptActionsCell({
         {isDraft ? (
           <PermissionGate
             permission={
-              receipt.stockKind === ReceiptStockKind.FINISHED_GOODS
+              receipt.stockKind === ReceiptStockKind.PRODUCT
                 ? 'finished-goods-receipts:delete'
                 : 'inventory:delete'
             }

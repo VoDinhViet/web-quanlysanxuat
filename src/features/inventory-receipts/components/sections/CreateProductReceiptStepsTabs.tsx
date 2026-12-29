@@ -6,14 +6,14 @@ import { TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 import type { WizardStepNavItem } from '@/lib/wizard-steps';
 
-export type FinishedGoodsReceiptWizardStep = 'info' | 'picker' | 'items';
+export type ProductReceiptWizardStep = 'info' | 'picker' | 'items';
 
-type StepItem = WizardStepNavItem<FinishedGoodsReceiptWizardStep> & {
+type StepItem = WizardStepNavItem<ProductReceiptWizardStep> & {
   label: string;
   icon: ComponentType<IconProps>;
 };
 
-export const finishedGoodsReceiptStepItems: StepItem[] = [
+export const productReceiptStepItems: StepItem[] = [
   {
     value: 'info',
     label: '1. Thông tin chung',
@@ -35,16 +35,16 @@ export const finishedGoodsReceiptStepItems: StepItem[] = [
   },
 ];
 
-type CreateFinishedGoodsReceiptStepsTabsProps = {
+type CreateProductReceiptStepsTabsProps = {
   canGoToPicker: boolean;
   canGoToItems: boolean;
 };
 
-export function CreateFinishedGoodsReceiptStepsTabs({
+export function CreateProductReceiptStepsTabs({
   canGoToPicker,
   canGoToItems,
-}: CreateFinishedGoodsReceiptStepsTabsProps) {
-  const disabledByStep: Record<FinishedGoodsReceiptWizardStep, boolean> = {
+}: CreateProductReceiptStepsTabsProps) {
+  const disabledByStep: Record<ProductReceiptWizardStep, boolean> = {
     info: false,
     picker: !canGoToPicker,
     items: !canGoToItems,
@@ -56,7 +56,7 @@ export function CreateFinishedGoodsReceiptStepsTabs({
         variant="line"
         className="w-full justify-start gap-1 rounded-none p-0 group-data-horizontal/tabs:h-auto"
       >
-        {finishedGoodsReceiptStepItems.map((item) => {
+        {productReceiptStepItems.map((item) => {
           const disabled = disabledByStep[item.value];
 
           return (

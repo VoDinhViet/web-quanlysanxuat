@@ -8,7 +8,7 @@ import {
 import { inventoryReceiptItemFormSchema } from '@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema';
 import { emptyToUndefined, toIsoDate } from '@/lib/zod-transforms';
 
-export const createFinishedGoodsReceiptSchema = z.object({
+export const createProductReceiptSchema = z.object({
   receiptDate: z
     .string()
     .min(1, 'Vui lòng chọn ngày chứng từ')
@@ -32,11 +32,11 @@ export const createFinishedGoodsReceiptSchema = z.object({
     .min(1, 'Phiếu cần ít nhất một dòng thành phẩm'),
 });
 
-export type CreateFinishedGoodsReceiptSchema = z.input<
-  typeof createFinishedGoodsReceiptSchema
+export type CreateProductReceiptSchema = z.input<
+  typeof createProductReceiptSchema
 >;
 
-export const createFinishedGoodsReceiptFormDefaultValues: CreateFinishedGoodsReceiptSchema =
+export const createProductReceiptFormDefaultValues: CreateProductReceiptSchema =
   {
     receiptDate: '',
     reason: '',

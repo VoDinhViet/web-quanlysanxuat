@@ -10,16 +10,13 @@ import { InventoryReceiptDetailHeader } from '@/features/inventory-receipts/comp
 import { InventoryReceiptDetailItemsSection } from '@/features/inventory-receipts/components/sections/InventoryReceiptDetailItemsSection';
 import { ReceiptStockKind } from '@/lib/types/inventory-receipt.type';
 
-export function FinishedGoodsReceiptDetailPage() {
+export function ProductReceiptDetailPage() {
   const { inventoryReceiptId } = useParams({
     from: '/(authed)/manage_/finished-goods-receipts_/$inventoryReceiptId',
   });
 
   const { data: inventoryReceipt } = useSuspenseQuery(
-    inventoryReceiptQueryOptions(
-      inventoryReceiptId,
-      ReceiptStockKind.FINISHED_GOODS,
-    ),
+    inventoryReceiptQueryOptions(inventoryReceiptId, ReceiptStockKind.PRODUCT),
   );
 
   return (

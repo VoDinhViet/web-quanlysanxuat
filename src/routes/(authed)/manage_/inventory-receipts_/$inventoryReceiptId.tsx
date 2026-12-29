@@ -17,7 +17,7 @@ export const Route = createFileRoute(
     context.queryClient.query({
       ...inventoryReceiptQueryOptions(
         params.inventoryReceiptId,
-        ReceiptStockKind.MATERIAL,
+        ReceiptStockKind.SUPPLY,
       ),
       staleTime: 'static',
     }),

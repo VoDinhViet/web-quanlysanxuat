@@ -2,7 +2,7 @@ import { useField } from '@tanstack/react-form';
 import { format, parseISO } from 'date-fns';
 
 import { InventoryReceiptStatusFlow } from '@/features/inventory-receipts/components/composites/InventoryReceiptStatusFlow';
-import { createFinishedGoodsReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema';
+import { createProductReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/create-product-receipt.schema';
 import { withForm } from '@/hooks/use-app-form';
 import { vnZone } from '@/lib/time';
 
@@ -20,8 +20,8 @@ function PreviewField({ label, value }: PreviewFieldProps) {
   );
 }
 
-export const CreateFinishedGoodsReceiptConfirmSection = withForm({
-  defaultValues: createFinishedGoodsReceiptFormDefaultValues,
+export const CreateProductReceiptConfirmSection = withForm({
+  defaultValues: createProductReceiptFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form }) {
     const receiptDate = useField({ form, name: 'receiptDate' }).state.value;

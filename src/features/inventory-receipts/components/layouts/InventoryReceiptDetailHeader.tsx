@@ -30,7 +30,7 @@ export function InventoryReceiptDetailHeader({
         <div className="flex flex-wrap items-center gap-3">
           <LinkButton
             to={
-              inventoryReceipt.stockKind === ReceiptStockKind.FINISHED_GOODS
+              inventoryReceipt.stockKind === ReceiptStockKind.PRODUCT
                 ? '/manage/finished-goods-receipts'
                 : '/manage/inventory-receipts'
             }

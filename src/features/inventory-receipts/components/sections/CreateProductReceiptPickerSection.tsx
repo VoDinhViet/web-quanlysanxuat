@@ -20,26 +20,26 @@ import {
 import { inventoryProductsQueryOptions } from '@/features/inventory-products/api';
 import type { InventoryReceiptPickerItem } from '@/features/inventory-receipts/components/composites/CreateInventoryReceiptReturnPickerColumns';
 import { buildCreateInventoryReceiptReturnPickerColumns } from '@/features/inventory-receipts/components/composites/CreateInventoryReceiptReturnPickerColumns';
-import { createFinishedGoodsReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema';
+import { createProductReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/create-product-receipt.schema';
 import type { InventoryReceiptItemFormValue } from '@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema';
 import { inventoryReceiptItemDefaultValue } from '@/features/inventory-receipts/schemas/inventory-receipt-item-form.schema';
 import { withForm } from '@/hooks/use-app-form';
 import { appTableFeatures } from '@/lib/table-features';
 import { cn } from '@/lib/utils';
 
-function buildPickedFinishedGoodsItem(
-  finishedGood: InventoryReceiptPickerItem,
+function buildPickedProductItem(
+  product: InventoryReceiptPickerItem,
 ): InventoryReceiptItemFormValue {
   return {
     ...inventoryReceiptItemDefaultValue,
-    itemId: finishedGood.id,
-    itemLabel: `${finishedGood.code} — ${finishedGood.name}`,
-    itemUnit: finishedGood.unit.name,
+    itemId: product.id,
+    itemLabel: `${product.code} — ${product.name}`,
+    itemUnit: product.unit.name,
   };
 }
 
-export const CreateFinishedGoodsReceiptPickerSection = withForm({
-  defaultValues: createFinishedGoodsReceiptFormDefaultValues,
+export const CreateProductReceiptPickerSection = withForm({
+  defaultValues: createProductReceiptFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
     const [page, setPage] = useState(1);
@@ -50,7 +50,7 @@ export const CreateFinishedGoodsReceiptPickerSection = withForm({
     const itemsField = useField({ form, name: 'items' });
     const items = itemsField.state.value;
 
-    const finishedGoodsQuery = useQuery({
+    const productsQuery = useQuery({
       ...inventoryProductsQueryOptions({
         page,
         limit: pageSize,
@@ -60,49 +60,45 @@ export const CreateFinishedGoodsReceiptPickerSection = withForm({
     });
 
     const toggleRow = useCallback(
-      (finishedGood: InventoryReceiptPickerItem) => {
-        const index = items.findIndex(
-          (item) => item.itemId === finishedGood.id,
-        );
+      (product: InventoryReceiptPickerItem) => {
+        const index = items.findIndex((item) => item.itemId === product.id);
         if (index >= 0) {
           itemsField.removeValue(index);
         } else {
-          itemsField.pushValue(buildPickedFinishedGoodsItem(finishedGood));
+          itemsField.pushValue(buildPickedProductItem(product));
         }
       },
       [items, itemsField],
     );
 
-    const finishedGoods = useMemo(
-      () => finishedGoodsQuery.data?.data ?? [],
-      [finishedGoodsQuery.data],
+    const products = useMemo(
+      () => productsQuery.data?.data ?? [],
+      [productsQuery.data],
     );
-    const pagination = finishedGoodsQuery.data?.pagination;
+    const pagination = productsQuery.data?.pagination;
     const pickedIds = useMemo(
       () => new Set(items.map((item) => item.itemId)),
       [items],
     );
     const allChecked =
-      finishedGoods.length > 0 &&
-      finishedGoods.every((finishedGood) => pickedIds.has(finishedGood.id));
+      products.length > 0 &&
+      products.every((product) => pickedIds.has(product.id));
 
     const toggleAll = useCallback(
       (checked: boolean) => {
-        const pageIds = new Set(
-          finishedGoods.map((finishedGood) => finishedGood.id),
-        );
+        const pageIds = new Set(products.map((product) => product.id));
         itemsField.setValue(
           checked
             ? [
                 ...items,
-                ...finishedGoods
-                  .filter((finishedGood) => !pickedIds.has(finishedGood.id))
-                  .map(buildPickedFinishedGoodsItem),
+                ...products
+                  .filter((product) => !pickedIds.has(product.id))
+                  .map(buildPickedProductItem),
               ]
             : items.filter((item) => !pageIds.has(item.itemId)),
         );
       },
-      [finishedGoods, pickedIds, items, itemsField],
+      [products, pickedIds, items, itemsField],
     );
 
     const columns = useMemo(
@@ -119,7 +115,7 @@ export const CreateFinishedGoodsReceiptPickerSection = withForm({
     );
 
     const table = useTable({
-      data: finishedGoods,
+      data: products,
       columns,
       features: appTableFeatures,
     });
@@ -142,14 +138,14 @@ export const CreateFinishedGoodsReceiptPickerSection = withForm({
 
         <div className="mt-4 max-w-sm space-y-1.5">
           <Label
-            htmlFor="finished-goods-receipt-picker-search"
+            htmlFor="product-receipt-picker-search"
             className="text-xs font-medium text-muted-foreground"
           >
             Tìm kiếm
           </Label>
           <div className="relative">
             <Input
-              id="finished-goods-receipt-picker-search"
+              id="product-receipt-picker-search"
               className="pr-9 text-xs placeholder:text-muted-foreground/75"
               placeholder="Tìm theo tên hoặc mã thành phẩm..."
               value={q}
@@ -186,11 +182,11 @@ export const CreateFinishedGoodsReceiptPickerSection = withForm({
                 <TableRow>
                   <TableCell colSpan={columns.length}>
                     <TableEmpty
-                      error={finishedGoodsQuery.error?.message}
-                      onRetry={() => void finishedGoodsQuery.refetch()}
+                      error={productsQuery.error?.message}
+                      onRetry={() => void productsQuery.refetch()}
                       colSpan={columns.length}
                       title={
-                        finishedGoodsQuery.isPending
+                        productsQuery.isPending
                           ? 'Đang tải...'
                           : 'Không tìm thấy thành phẩm nào'
                       }

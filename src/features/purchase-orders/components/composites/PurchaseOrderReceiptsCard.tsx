@@ -35,7 +35,7 @@ export function PurchaseOrderReceiptsCard({
   const { data } = useQuery(
     inventoryReceiptsQueryOptions(
       { page: 1, limit: 50, purchaseOrderId },
-      ReceiptStockKind.MATERIAL,
+      ReceiptStockKind.SUPPLY,
     ),
   );
 

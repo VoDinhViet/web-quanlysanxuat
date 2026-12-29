@@ -5,15 +5,15 @@ import { useRef } from 'react';
 import { toast } from 'sonner';
 
 import { confirmInventoryReceipt } from '@/features/inventory-receipts/api/server-functions/confirm-inventory-receipt.api';
-import { createFinishedGoodsReceipt } from '@/features/inventory-receipts/api/server-functions/create-finished-goods-receipt.api';
-import type { CreateFinishedGoodsReceiptSchema } from '@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema';
+import { createProductReceipt } from '@/features/inventory-receipts/api/server-functions/create-product-receipt.api';
+import type { CreateProductReceiptSchema } from '@/features/inventory-receipts/schemas/create-product-receipt.schema';
 
-export function useCreateFinishedGoodsReceipt() {
+export function useCreateProductReceipt() {
   const navigate = useNavigate({
     from: '/manage/finished-goods-receipts/create-receipt',
   });
   const queryClient = useQueryClient();
-  const createReceiptFn = useServerFn(createFinishedGoodsReceipt);
+  const createReceiptFn = useServerFn(createProductReceipt);
   const confirmReceiptFn = useServerFn(confirmInventoryReceipt);
 
   const shouldConfirmRef = useRef(false);
@@ -28,7 +28,7 @@ export function useCreateFinishedGoodsReceipt() {
   };
 
   const { mutateAsync: submit, isPending } = useMutation({
-    mutationFn: async (value: CreateFinishedGoodsReceiptSchema) => {
+    mutationFn: async (value: CreateProductReceiptSchema) => {
       createdReceiptIdRef.current = null;
       const receipt = await createReceiptFn({ data: value });
       createdReceiptIdRef.current = receipt.id;

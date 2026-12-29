@@ -53,8 +53,8 @@ export function canUpdateInventoryReceipt(
 }
 
 export const ReceiptStockKind = {
-  MATERIAL: 'MATERIAL',
-  FINISHED_GOODS: 'FINISHED_GOODS',
+  SUPPLY: 'SUPPLY',
+  PRODUCT: 'PRODUCT',
 } as const;
 
 export type ReceiptStockKind =

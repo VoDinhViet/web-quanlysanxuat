@@ -6,44 +6,43 @@ import { useState } from 'react';
 import { PermissionGate } from '@/components/shared/primitives/PermissionGate';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
-import { CreateFinishedGoodsReceiptConfirmSection } from '@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptConfirmSection';
-import { CreateFinishedGoodsReceiptHeaderSection } from '@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptHeaderSection';
-import { CreateFinishedGoodsReceiptItemsSection } from '@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptItemsSection';
-import { CreateFinishedGoodsReceiptPickerSection } from '@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptPickerSection';
-import type { FinishedGoodsReceiptWizardStep } from '@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptStepsTabs';
+import { CreateProductReceiptConfirmSection } from '@/features/inventory-receipts/components/sections/CreateProductReceiptConfirmSection';
+import { CreateProductReceiptHeaderSection } from '@/features/inventory-receipts/components/sections/CreateProductReceiptHeaderSection';
+import { CreateProductReceiptItemsSection } from '@/features/inventory-receipts/components/sections/CreateProductReceiptItemsSection';
+import { CreateProductReceiptPickerSection } from '@/features/inventory-receipts/components/sections/CreateProductReceiptPickerSection';
+import type { ProductReceiptWizardStep } from '@/features/inventory-receipts/components/sections/CreateProductReceiptStepsTabs';
 import {
-  CreateFinishedGoodsReceiptStepsTabs,
-  finishedGoodsReceiptStepItems,
-} from '@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptStepsTabs';
+  CreateProductReceiptStepsTabs,
+  productReceiptStepItems,
+} from '@/features/inventory-receipts/components/sections/CreateProductReceiptStepsTabs';
 import { getReceiptDateRange } from '@/features/inventory-receipts/constants/receipt-date';
-import { useCreateFinishedGoodsReceipt } from '@/features/inventory-receipts/hooks/use-create-finished-goods-receipt';
+import { useCreateProductReceipt } from '@/features/inventory-receipts/hooks/use-create-product-receipt';
 import {
-  createFinishedGoodsReceiptFormDefaultValues,
-  createFinishedGoodsReceiptSchema,
-} from '@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema';
+  createProductReceiptFormDefaultValues,
+  createProductReceiptSchema,
+} from '@/features/inventory-receipts/schemas/create-product-receipt.schema';
 import { useAppForm } from '@/hooks/use-app-form';
 import { getStepNav } from '@/lib/wizard-steps';
 
-export function CreateFinishedGoodsReceiptForm() {
+export function CreateProductReceiptForm() {
   const navigate = useNavigate({
     from: '/manage/finished-goods-receipts/create-receipt',
   });
-  const { submit, isPending, shouldConfirmRef } =
-    useCreateFinishedGoodsReceipt();
+  const { submit, isPending, shouldConfirmRef } = useCreateProductReceipt();
 
   const form = useAppForm({
     defaultValues: {
-      ...createFinishedGoodsReceiptFormDefaultValues,
+      ...createProductReceiptFormDefaultValues,
       receiptDate: getReceiptDateRange().max,
     },
     validationLogic: revalidateLogic(),
     validators: {
-      onDynamic: createFinishedGoodsReceiptSchema,
+      onDynamic: createProductReceiptSchema,
     },
     onSubmit: ({ value }) => submit(value).catch(() => undefined),
   });
 
-  const [step, setStep] = useState<FinishedGoodsReceiptWizardStep>('info');
+  const [step, setStep] = useState<ProductReceiptWizardStep>('info');
 
   const hasInfo = useStore(
     form.store,
@@ -56,7 +55,7 @@ export function CreateFinishedGoodsReceiptForm() {
   );
 
   function handleStepValueChange(value: unknown) {
-    const nextStep = finishedGoodsReceiptStepItems.find(
+    const nextStep = productReceiptStepItems.find(
       (item) => item.value === value,
     );
 
@@ -66,7 +65,7 @@ export function CreateFinishedGoodsReceiptForm() {
   }
 
   const { prevStep, prevLabel, nextStep, nextLabel } = getStepNav(
-    finishedGoodsReceiptStepItems,
+    productReceiptStepItems,
     step,
   );
 
@@ -87,29 +86,29 @@ export function CreateFinishedGoodsReceiptForm() {
           onValueChange={handleStepValueChange}
           className="gap-0"
         >
-          <CreateFinishedGoodsReceiptStepsTabs
+          <CreateProductReceiptStepsTabs
             canGoToPicker={hasInfo}
             canGoToItems={hasInfo && hasItems}
           />
 
           <TabsContent value="info" className="m-0 outline-none">
-            <CreateFinishedGoodsReceiptHeaderSection
+            <CreateProductReceiptHeaderSection
               form={form}
               disabled={isPending}
             />
           </TabsContent>
           <TabsContent value="picker" className="m-0 outline-none">
-            <CreateFinishedGoodsReceiptPickerSection
+            <CreateProductReceiptPickerSection
               form={form}
               disabled={isPending}
             />
           </TabsContent>
           <TabsContent value="items" className="m-0 outline-none">
-            <CreateFinishedGoodsReceiptItemsSection
+            <CreateProductReceiptItemsSection
               form={form}
               disabled={isPending}
             />
-            <CreateFinishedGoodsReceiptConfirmSection
+            <CreateProductReceiptConfirmSection
               form={form}
               disabled={isPending}
             />

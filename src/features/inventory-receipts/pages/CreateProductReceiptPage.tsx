@@ -1,7 +1,7 @@
 import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
-import { CreateFinishedGoodsReceiptForm } from '@/features/inventory-receipts/components/sections/CreateFinishedGoodsReceiptForm';
+import { CreateProductReceiptForm } from '@/features/inventory-receipts/components/sections/CreateProductReceiptForm';
 
-export function CreateFinishedGoodsReceiptPage() {
+export function CreateProductReceiptPage() {
   return (
     <main className="min-h-svh bg-background text-foreground">
       <PageTitleBar
@@ -18,7 +18,7 @@ export function CreateFinishedGoodsReceiptPage() {
       />
 
       <div className="w-full p-4 sm:p-5 lg:p-6">
-        <CreateFinishedGoodsReceiptForm />
+        <CreateProductReceiptForm />
       </div>
     </main>
   );

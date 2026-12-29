@@ -18,7 +18,7 @@ export function InventoryReceiptsPage() {
   const navigate = useNavigate({ from: '/manage/inventory-receipts/' });
 
   const inventoryReceiptsQuery = useQuery({
-    ...inventoryReceiptsQueryOptions(search, ReceiptStockKind.MATERIAL),
+    ...inventoryReceiptsQueryOptions(search, ReceiptStockKind.SUPPLY),
     placeholderData: keepPreviousData,
   });
 
@@ -28,7 +28,13 @@ export function InventoryReceiptsPage() {
         <InventoryReceiptsTableFilter
           search={search}
           showBillingStatus
-          exportAction={<ExportInventoryReceiptsButton search={search} />}
+          exportAction={
+            <ExportInventoryReceiptsButton
+              search={search}
+              stockKind={ReceiptStockKind.SUPPLY}
+              documentName="phiếu nhập kho vật tư"
+            />
+          }
           createAction={
             <RoutePermissionGate route="/manage/inventory-receipts/create-receipt">
               <LinkButton

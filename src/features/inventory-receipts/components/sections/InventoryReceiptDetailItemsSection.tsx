@@ -42,12 +42,12 @@ const col = createColumnHelper<
 function buildInventoryReceiptDetailItemColumns({
   itemNoun,
   hasQuotation,
-  isFinishedGoods,
+  isProductReceipt,
   correctableReceiptId,
 }: {
   itemNoun: string;
   hasQuotation: boolean;
-  isFinishedGoods: boolean;
+  isProductReceipt: boolean;
   correctableReceiptId: string | null;
 }) {
   return col.columns([
@@ -109,7 +109,7 @@ function buildInventoryReceiptDetailItemColumns({
       },
     }),
 
-    ...(isFinishedGoods
+    ...(isProductReceipt
       ? [
           col.accessor('qualityStatus', {
             header: 'Ngăn',
@@ -306,9 +306,9 @@ type InventoryReceiptDetailItemsSectionProps = {
 export function InventoryReceiptDetailItemsSection({
   inventoryReceipt,
 }: InventoryReceiptDetailItemsSectionProps) {
-  const isFinishedGoods =
-    inventoryReceipt.stockKind === ReceiptStockKind.FINISHED_GOODS;
-  const itemNoun = isFinishedGoods ? 'thành phẩm' : 'vật tư';
+  const isProductReceipt =
+    inventoryReceipt.stockKind === ReceiptStockKind.PRODUCT;
+  const itemNoun = isProductReceipt ? 'thành phẩm' : 'vật tư';
 
   const hasQuotation = useMemo(
     () =>
@@ -320,7 +320,7 @@ export function InventoryReceiptDetailItemsSection({
 
   let correctableReceiptId: string | null = null;
   if (
-    !isFinishedGoods &&
+    !isProductReceipt &&
     inventoryReceipt.receiptType === InventoryReceiptType.PURCHASE &&
     inventoryReceipt.status === InventoryReceiptStatus.POSTED
   ) {
@@ -332,10 +332,10 @@ export function InventoryReceiptDetailItemsSection({
       buildInventoryReceiptDetailItemColumns({
         itemNoun,
         hasQuotation,
-        isFinishedGoods,
+        isProductReceipt,
         correctableReceiptId,
       }),
-    [itemNoun, hasQuotation, isFinishedGoods, correctableReceiptId],
+    [itemNoun, hasQuotation, isProductReceipt, correctableReceiptId],
   );
 
   const table = useTable({

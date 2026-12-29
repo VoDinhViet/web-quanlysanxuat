@@ -1,9 +1,9 @@
 import { getReceiptDateRange } from '@/features/inventory-receipts/constants/receipt-date';
-import { createFinishedGoodsReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema';
+import { createProductReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/create-product-receipt.schema';
 import { withForm } from '@/hooks/use-app-form';
 
-export const CreateFinishedGoodsReceiptHeaderSection = withForm({
-  defaultValues: createFinishedGoodsReceiptFormDefaultValues,
+export const CreateProductReceiptHeaderSection = withForm({
+  defaultValues: createProductReceiptFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
     const { min, max } = getReceiptDateRange();

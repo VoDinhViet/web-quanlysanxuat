@@ -92,8 +92,7 @@ export function InventoryReceiptItemTypeBadge({
   stockKind,
   className,
 }: InventoryReceiptItemTypeBadgeProps) {
-  const itemType =
-    stockKind === ReceiptStockKind.FINISHED_GOODS ? 'FG' : 'SUPPLY';
+  const itemType = stockKind === ReceiptStockKind.PRODUCT ? 'FG' : 'SUPPLY';
   const { badge, icon: Icon } = inventoryReceiptItemTypeStyles[itemType];
 
   return (

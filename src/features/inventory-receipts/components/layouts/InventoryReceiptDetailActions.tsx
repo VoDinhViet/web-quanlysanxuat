@@ -37,7 +37,7 @@ import { confirmInventoryReceipt } from '@/features/inventory-receipts/api/serve
 import { exportInventoryReceiptPdf } from '@/features/inventory-receipts/api/server-functions/export-inventory-receipt-pdf.api';
 import { postInventoryReceipt } from '@/features/inventory-receipts/api/server-functions/post-inventory-receipt.api';
 import { ClosePurchaseOrdersField } from '@/features/inventory-receipts/components/composites/ClosePurchaseOrdersField';
-import { PostFinishedGoodsReceiptDialog } from '@/features/inventory-receipts/components/composites/PostFinishedGoodsReceiptDialog';
+import { PostProductReceiptDialog } from '@/features/inventory-receipts/components/composites/PostProductReceiptDialog';
 import {
   downloadBase64File,
   PDF_MIME_TYPE,
@@ -68,18 +68,18 @@ export function InventoryReceiptDetailActions({
   const exportInventoryReceiptPdfFn = useServerFn(exportInventoryReceiptPdf);
 
   const { id: receiptId, stockKind } = inventoryReceipt;
-  const isFinishedGoods = stockKind === ReceiptStockKind.FINISHED_GOODS;
+  const isProductReceipt = stockKind === ReceiptStockKind.PRODUCT;
   const needsCounting =
-    isFinishedGoods &&
+    isProductReceipt &&
     inventoryReceipt.receiptType === InventoryReceiptType.PRODUCTION;
   const isCountingPost = confirmAction === 'post' && needsCounting;
   const hasUnbilledGoods = inventoryReceipt.items.some(
     (item) => (item.unbilledQuantity ?? 0) > 0,
   );
-  const readPermission = isFinishedGoods
+  const readPermission = isProductReceipt
     ? 'finished-goods-receipts:read'
     : 'inventory:read';
-  const updatePermission = isFinishedGoods
+  const updatePermission = isProductReceipt
     ? 'finished-goods-receipts:update'
     : 'inventory:update';
 
@@ -330,7 +330,7 @@ export function InventoryReceiptDetailActions({
       )}
 
       {isCountingPost && (
-        <PostFinishedGoodsReceiptDialog
+        <PostProductReceiptDialog
           inventoryReceipt={inventoryReceipt}
           onClose={() => setConfirmAction(null)}
           onPosted={invalidate}
@@ -366,9 +366,9 @@ export function InventoryReceiptDetailActions({
                       {inventoryReceipt.code}
                     </span>{' '}
                     sẽ cộng tồn kho theo các dòng{' '}
-                    {isFinishedGoods ? 'thành phẩm' : 'vật tư'} đã khai báo. Sau
-                    khi xác nhận, phiếu không thể sửa được nữa (phiếu mua chỉ
-                    điều chỉnh được số lượng nhập, kèm lý do).
+                    {isProductReceipt ? 'thành phẩm' : 'vật tư'} đã khai báo.
+                    Sau khi xác nhận, phiếu không thể sửa được nữa (phiếu mua
+                    chỉ điều chỉnh được số lượng nhập, kèm lý do).
                   </>
                 ) : (
                   <>
@@ -383,7 +383,7 @@ export function InventoryReceiptDetailActions({
               </DialogDescription>
             </DialogHeader>
 
-            {confirmAction === 'post' && !isFinishedGoods && (
+            {confirmAction === 'post' && !isProductReceipt && (
               <PermissionGate permission="purchasing:approve">
                 <ClosePurchaseOrdersField
                   inventoryReceipt={inventoryReceipt}

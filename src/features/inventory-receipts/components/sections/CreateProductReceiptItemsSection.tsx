@@ -12,13 +12,13 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { buildCreateInventoryReceiptReturnItemColumns } from '@/features/inventory-receipts/components/composites/CreateInventoryReceiptReturnItemsColumns';
-import { createFinishedGoodsReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema';
+import { createProductReceiptFormDefaultValues } from '@/features/inventory-receipts/schemas/create-product-receipt.schema';
 import { withForm } from '@/hooks/use-app-form';
 import { decimalFormatter } from '@/lib/currency';
 import { appTableFeatures } from '@/lib/table-features';
 
-export const CreateFinishedGoodsReceiptItemsSection = withForm({
-  defaultValues: createFinishedGoodsReceiptFormDefaultValues,
+export const CreateProductReceiptItemsSection = withForm({
+  defaultValues: createProductReceiptFormDefaultValues,
   props: { disabled: false },
   render: function Render({ form, disabled }) {
     const itemsField = useField({ form, name: 'items' });

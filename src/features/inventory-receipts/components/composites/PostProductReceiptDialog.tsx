@@ -25,8 +25,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { finishedGoodsReceiptItemsQueryOptions } from '@/features/inventory-receipts/api/options/finished-goods-receipt-items.options';
-import { postFinishedGoodsReceipt } from '@/features/inventory-receipts/api/server-functions/post-finished-goods-receipt.api';
+import { productReceiptItemsQueryOptions } from '@/features/inventory-receipts/api/options/product-receipt-items.options';
+import { postProductReceipt } from '@/features/inventory-receipts/api/server-functions/post-product-receipt.api';
 import { decimalFormatter } from '@/lib/currency';
 import type {
   InventoryReceiptDetail,
@@ -34,7 +34,7 @@ import type {
 } from '@/lib/types/inventory-receipt.type';
 import { roundDecimal } from '@/lib/utils';
 
-type PostFinishedGoodsReceiptDialogProps = {
+type PostProductReceiptDialogProps = {
   inventoryReceipt: InventoryReceiptDetail;
   onClose: () => void;
   onPosted: () => Promise<unknown>;
@@ -173,19 +173,19 @@ function ReceivedQuantityRow({
   );
 }
 
-export function PostFinishedGoodsReceiptDialog({
+export function PostProductReceiptDialog({
   inventoryReceipt,
   onClose,
   onPosted,
-}: PostFinishedGoodsReceiptDialogProps) {
-  const postFinishedGoodsReceiptFn = useServerFn(postFinishedGoodsReceipt);
+}: PostProductReceiptDialogProps) {
+  const postProductReceiptFn = useServerFn(postProductReceipt);
   const [page, setPage] = useState(1);
   const [editedLineByItemId, setEditedLineByItemId] = useState(
     () => new Map<string, EditedLine>(),
   );
 
   const receiptItemsQuery = useQuery({
-    ...finishedGoodsReceiptItemsQueryOptions({
+    ...productReceiptItemsQueryOptions({
       receiptId: inventoryReceipt.id,
       page,
       limit: LINES_PER_PAGE,
@@ -195,7 +195,7 @@ export function PostFinishedGoodsReceiptDialog({
 
   const { mutate: confirmReceipt, isPending } = useMutation({
     mutationFn: () =>
-      postFinishedGoodsReceiptFn({
+      postProductReceiptFn({
         data: {
           receiptId: inventoryReceipt.id,
           lines: [...editedLineByItemId].map(([receiptItemId, editedLine]) => ({

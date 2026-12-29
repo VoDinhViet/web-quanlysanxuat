@@ -40,7 +40,7 @@ export const inventoryReceiptsColumns = col.columns([
       <div className="flex items-center gap-2">
         <Link
           to={
-            row.original.stockKind === ReceiptStockKind.FINISHED_GOODS
+            row.original.stockKind === ReceiptStockKind.PRODUCT
               ? '/manage/finished-goods-receipts/$inventoryReceiptId'
               : '/manage/inventory-receipts/$inventoryReceiptId'
           }

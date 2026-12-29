@@ -7,17 +7,23 @@ import { Button } from '@/components/ui/button';
 import { exportInventoryReceipts } from '@/features/inventory-receipts/api/server-functions/export-inventory-receipts.api';
 import type { InventoryReceiptsSearchSchema } from '@/features/inventory-receipts/schemas/inventory-receipts-search.schema';
 import { downloadBase64File, XLSX_MIME_TYPE } from '@/lib/download-file';
+import type { ReceiptStockKind } from '@/lib/types/inventory-receipt.type';
 
 type ExportInventoryReceiptsButtonProps = {
   search: InventoryReceiptsSearchSchema;
+  stockKind: ReceiptStockKind;
+  documentName: string;
 };
 
 export function ExportInventoryReceiptsButton({
   search,
+  stockKind,
+  documentName,
 }: ExportInventoryReceiptsButtonProps) {
   const exportInventoryReceiptsFn = useServerFn(exportInventoryReceipts);
   const { mutateAsync: exportExcel, isPending: isExporting } = useMutation({
-    mutationFn: () => exportInventoryReceiptsFn({ data: search }),
+    mutationFn: () =>
+      exportInventoryReceiptsFn({ data: { ...search, stockKind } }),
   });
 
   const handleExport = () => {
@@ -26,8 +32,8 @@ export function ExportInventoryReceiptsButton({
         downloadBase64File(base64, filename, XLSX_MIME_TYPE);
       }),
       {
-        loading: 'Đang xuất file Excel phiếu nhập kho...',
-        success: 'Đã xuất file Excel phiếu nhập kho',
+        loading: `Đang xuất file Excel ${documentName}...`,
+        success: `Đã xuất file Excel ${documentName}`,
         error: (error) => error.message || 'Xuất file thất bại',
       },
     );

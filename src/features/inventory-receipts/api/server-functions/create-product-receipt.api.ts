@@ -1,13 +1,13 @@
 import { createServerFn } from '@tanstack/react-start';
 
 import { RECEIPT_DATE_OUT_OF_RANGE_MESSAGE } from '@/features/inventory-receipts/constants/receipt-date';
-import { createFinishedGoodsReceiptSchema } from '@/features/inventory-receipts/schemas/create-finished-goods-receipt.schema';
+import { createProductReceiptSchema } from '@/features/inventory-receipts/schemas/create-product-receipt.schema';
 import { getApiErrorCode, http, logHttpError } from '@/lib/http';
 import type { ReceiptStockKind } from '@/lib/types/inventory-receipt.type';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
-function resolveCreateFinishedGoodsReceiptErrorMessage(error: unknown): string {
+function resolveCreateProductReceiptErrorMessage(error: unknown): string {
   switch (getApiErrorCode(error)) {
     case 'inventory_document.error.item_not_found':
       return 'Một thành phẩm trong phiếu không tồn tại.';
@@ -24,8 +24,8 @@ function resolveCreateFinishedGoodsReceiptErrorMessage(error: unknown): string {
   }
 }
 
-export const createFinishedGoodsReceipt = createServerFn({ method: 'POST' })
-  .validator(createFinishedGoodsReceiptSchema)
+export const createProductReceipt = createServerFn({ method: 'POST' })
+  .validator(createProductReceiptSchema)
   .handler(
     async ({ data }): Promise<{ id: string; stockKind: ReceiptStockKind }> => {
       try {
@@ -36,9 +36,9 @@ export const createFinishedGoodsReceipt = createServerFn({ method: 'POST' })
 
         return { id: response.data.id, stockKind: response.data.stockKind };
       } catch (error) {
-        logHttpError(error, 'createFinishedGoodsReceipt');
+        logHttpError(error, 'createProductReceipt');
 
-        throw new Error(resolveCreateFinishedGoodsReceiptErrorMessage(error));
+        throw new Error(resolveCreateProductReceiptErrorMessage(error));
       }
     },
   );

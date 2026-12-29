@@ -17,7 +17,7 @@ export function InventoryReceiptDetailPage() {
   });
 
   const { data: inventoryReceipt } = useSuspenseQuery(
-    inventoryReceiptQueryOptions(inventoryReceiptId, ReceiptStockKind.MATERIAL),
+    inventoryReceiptQueryOptions(inventoryReceiptId, ReceiptStockKind.SUPPLY),
   );
 
   return (

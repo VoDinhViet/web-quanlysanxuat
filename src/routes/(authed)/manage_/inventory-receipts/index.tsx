@@ -12,7 +12,7 @@ export const Route = createFileRoute('/(authed)/manage_/inventory-receipts/')({
     context.queryClient.query({
       ...inventoryReceiptsQueryOptions(
         inventoryReceiptsSearchSchema.parse(location.search),
-        ReceiptStockKind.MATERIAL,
+        ReceiptStockKind.SUPPLY,
       ),
       staleTime: 'static',
     }),

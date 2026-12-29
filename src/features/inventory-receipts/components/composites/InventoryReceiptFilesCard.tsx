@@ -30,7 +30,7 @@ export function InventoryReceiptFilesCard({
       files={inventoryReceipt.files}
       uploadType={UploadType.INVENTORY_RECEIPT_DOCUMENT}
       permission={
-        inventoryReceipt.stockKind === ReceiptStockKind.FINISHED_GOODS
+        inventoryReceipt.stockKind === ReceiptStockKind.PRODUCT
           ? 'finished-goods-receipts:update'
           : 'inventory:update'
       }

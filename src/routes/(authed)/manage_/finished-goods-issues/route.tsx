@@ -4,11 +4,11 @@ import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
 
 export const Route = createFileRoute('/(authed)/manage_/finished-goods-issues')(
   {
-    component: FinishedGoodsIssuesLayout,
+    component: ProductIssuesLayout,
   },
 );
 
-function FinishedGoodsIssuesLayout() {
+function ProductIssuesLayout() {
   return (
     <main className="min-h-svh bg-background text-foreground">
       <PageTitleBar

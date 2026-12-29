@@ -5,10 +5,10 @@ import { PageTitleBar } from '@/components/shared/layouts/PageTitleBar';
 export const Route = createFileRoute(
   '/(authed)/manage_/finished-goods-receipts',
 )({
-  component: FinishedGoodsReceiptsLayout,
+  component: ProductReceiptsLayout,
 });
 
-function FinishedGoodsReceiptsLayout() {
+function ProductReceiptsLayout() {
   return (
     <main className="min-h-svh bg-background text-foreground">
       <PageTitleBar

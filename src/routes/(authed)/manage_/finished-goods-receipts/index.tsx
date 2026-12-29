@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 
 import { PagePending } from '@/components/shared/layouts/PagePending';
 import { inventoryReceiptsQueryOptions } from '@/features/inventory-receipts/api/options';
-import { FinishedGoodsReceiptsPage } from '@/features/inventory-receipts/pages/FinishedGoodsReceiptsPage';
+import { ProductReceiptsPage } from '@/features/inventory-receipts/pages/ProductReceiptsPage';
 import { inventoryReceiptsSearchSchema } from '@/features/inventory-receipts/schemas/inventory-receipts-search.schema';
 import { ReceiptStockKind } from '@/lib/types/inventory-receipt.type';
 
@@ -14,10 +14,10 @@ export const Route = createFileRoute(
     context.queryClient.query({
       ...inventoryReceiptsQueryOptions(
         inventoryReceiptsSearchSchema.parse(location.search),
-        ReceiptStockKind.FINISHED_GOODS,
+        ReceiptStockKind.PRODUCT,
       ),
       staleTime: 'static',
     }),
-  component: FinishedGoodsReceiptsPage,
+  component: ProductReceiptsPage,
   pendingComponent: PagePending,
 });

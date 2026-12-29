@@ -2,22 +2,22 @@ import { createFileRoute } from '@tanstack/react-router';
 
 import { PagePending } from '@/components/shared/layouts/PagePending';
 import { inventoryIssuesQueryOptions } from '@/features/inventory-issues/api/options';
-import { FinishedGoodsIssuesPage } from '@/features/inventory-issues/pages/FinishedGoodsIssuesPage';
-import { finishedGoodsIssuesSearchSchema } from '@/features/inventory-issues/schemas/finished-goods-issues-search.schema';
+import { ProductIssuesPage } from '@/features/inventory-issues/pages/ProductIssuesPage';
+import { productIssuesSearchSchema } from '@/features/inventory-issues/schemas/product-issues-search.schema';
 import { InventoryIssueType } from '@/lib/types/inventory-issue.type';
 
 export const Route = createFileRoute(
   '/(authed)/manage_/finished-goods-issues/',
 )({
-  validateSearch: finishedGoodsIssuesSearchSchema,
+  validateSearch: productIssuesSearchSchema,
   loader: ({ context, location }) =>
     context.queryClient.query({
       ...inventoryIssuesQueryOptions({
-        ...finishedGoodsIssuesSearchSchema.parse(location.search),
+        ...productIssuesSearchSchema.parse(location.search),
         issueType: InventoryIssueType.SALES,
       }),
       staleTime: 'static',
     }),
-  component: FinishedGoodsIssuesPage,
+  component: ProductIssuesPage,
   pendingComponent: PagePending,
 });

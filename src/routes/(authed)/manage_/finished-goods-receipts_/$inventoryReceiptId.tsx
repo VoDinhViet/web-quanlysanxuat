@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 import { LayoutPagePending } from '@/components/shared/layouts/LayoutPagePending';
 import { inventoryReceiptQueryOptions } from '@/features/inventory-receipts/api/options';
-import { FinishedGoodsReceiptDetailPage } from '@/features/inventory-receipts/pages/FinishedGoodsReceiptDetailPage';
+import { ProductReceiptDetailPage } from '@/features/inventory-receipts/pages/ProductReceiptDetailPage';
 import { ReceiptStockKind } from '@/lib/types/inventory-receipt.type';
 
 export const Route = createFileRoute(
@@ -17,10 +17,10 @@ export const Route = createFileRoute(
     context.queryClient.query({
       ...inventoryReceiptQueryOptions(
         params.inventoryReceiptId,
-        ReceiptStockKind.FINISHED_GOODS,
+        ReceiptStockKind.PRODUCT,
       ),
       staleTime: 'static',
     }),
-  component: FinishedGoodsReceiptDetailPage,
+  component: ProductReceiptDetailPage,
   pendingComponent: LayoutPagePending,
 });

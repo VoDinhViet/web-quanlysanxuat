@@ -11,7 +11,7 @@ import { InventoryIssuesTable } from '@/features/inventory-issues/components/sec
 import { InventoryIssuesTableFilter } from '@/features/inventory-issues/components/sections/InventoryIssuesTableFilter';
 import { InventoryIssueType } from '@/lib/types/inventory-issue.type';
 
-export function FinishedGoodsIssuesPage() {
+export function ProductIssuesPage() {
   const search = useSearch({
     from: '/(authed)/manage_/finished-goods-issues/',
   });

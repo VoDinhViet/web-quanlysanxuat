@@ -11,7 +11,7 @@ export function UpdateInventoryReceiptPage() {
     from: '/(authed)/manage_/inventory-receipts_/$inventoryReceiptId_/update',
   });
   const { data: inventoryReceipt } = useSuspenseQuery(
-    inventoryReceiptQueryOptions(inventoryReceiptId, ReceiptStockKind.MATERIAL),
+    inventoryReceiptQueryOptions(inventoryReceiptId, ReceiptStockKind.SUPPLY),
   );
 
   return (

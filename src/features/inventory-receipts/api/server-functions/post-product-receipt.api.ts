@@ -5,7 +5,7 @@ import { emptyToUndefined } from '@/lib/zod-transforms';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
-function resolvePostFinishedGoodsReceiptErrorMessage(error: unknown): string {
+function resolvePostProductReceiptErrorMessage(error: unknown): string {
   switch (getApiErrorCode(error)) {
     case 'inventory_document.error.invalid_status_transition':
       return 'Phiếu đã đổi trạng thái. Vui lòng tải lại trang.';
@@ -22,7 +22,7 @@ function resolvePostFinishedGoodsReceiptErrorMessage(error: unknown): string {
   }
 }
 
-const postFinishedGoodsReceiptSchema = z.object({
+const postProductReceiptSchema = z.object({
   receiptId: z.uuid(),
   lines: z.array(
     z.object({
@@ -37,16 +37,16 @@ const postFinishedGoodsReceiptSchema = z.object({
   ),
 });
 
-export const postFinishedGoodsReceipt = createServerFn({ method: 'POST' })
-  .validator(postFinishedGoodsReceiptSchema)
+export const postProductReceipt = createServerFn({ method: 'POST' })
+  .validator(postProductReceiptSchema)
   .handler(async ({ data }): Promise<void> => {
     try {
       await http.post(`/api/finished-goods-receipts/${data.receiptId}/post`, {
         lines: data.lines,
       });
     } catch (error) {
-      logHttpError(error, 'postFinishedGoodsReceipt');
+      logHttpError(error, 'postProductReceipt');
 
-      throw new Error(resolvePostFinishedGoodsReceiptErrorMessage(error));
+      throw new Error(resolvePostProductReceiptErrorMessage(error));
     }
   });

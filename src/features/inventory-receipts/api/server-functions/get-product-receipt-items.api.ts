@@ -8,9 +8,7 @@ import type { PaginatedResponse } from '@/lib/types/pagination.type';
 
 const GENERIC_ERROR_MESSAGE = 'Đã có lỗi xảy ra. Vui lòng thử lại.';
 
-function resolveGetFinishedGoodsReceiptItemsErrorMessage(
-  error: unknown,
-): string {
+function resolveGetProductReceiptItemsErrorMessage(error: unknown): string {
   if (!axios.isAxiosError<ApiErrorResponse>(error)) {
     return GENERIC_ERROR_MESSAGE;
   }
@@ -25,14 +23,14 @@ function resolveGetFinishedGoodsReceiptItemsErrorMessage(
   }
 }
 
-const finishedGoodsReceiptItemsSchema = z.object({
+const productReceiptItemsSchema = z.object({
   receiptId: z.uuid(),
   page: z.number().int().min(1),
   limit: z.number().int().min(1),
 });
 
-export const getFinishedGoodsReceiptItems = createServerFn({ method: 'GET' })
-  .validator(finishedGoodsReceiptItemsSchema)
+export const getProductReceiptItems = createServerFn({ method: 'GET' })
+  .validator(productReceiptItemsSchema)
   .handler(
     async ({ data }): Promise<PaginatedResponse<InventoryReceiptItem>> => {
       const { receiptId, ...params } = data;
@@ -44,9 +42,9 @@ export const getFinishedGoodsReceiptItems = createServerFn({ method: 'GET' })
 
         return response.data;
       } catch (error) {
-        logHttpError(error, 'getFinishedGoodsReceiptItems');
+        logHttpError(error, 'getProductReceiptItems');
 
-        throw new Error(resolveGetFinishedGoodsReceiptItemsErrorMessage(error));
+        throw new Error(resolveGetProductReceiptItemsErrorMessage(error));
       }
     },
   );
