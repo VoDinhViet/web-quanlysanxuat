@@ -95,7 +95,7 @@ export function PurchaseRequestDetailActions({
         }
         permission="purchase-requests:read"
         documentName="phiếu đề xuất mua hàng"
-        formCode="BM 07-01"
+        formCode="BM 09-03"
       />
     </div>
   );

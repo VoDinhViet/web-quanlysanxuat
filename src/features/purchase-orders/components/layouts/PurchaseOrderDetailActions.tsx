@@ -49,7 +49,7 @@ export function PurchaseOrderDetailActions({
           }
           permission="purchasing:read"
           documentName="đơn đặt hàng"
-          formCode="BM 07-02"
+          formCode="BM 05-04"
         />
 
         {purchaseOrder.status === PurchaseOrderStatus.PENDING_CONFIRMATION && (
