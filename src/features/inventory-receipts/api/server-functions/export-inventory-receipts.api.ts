@@ -36,6 +36,7 @@ const exportInventoryReceiptsParamsSchema = inventoryReceiptsSearchSchema
     q: true,
     receiptType: true,
     status: true,
+    billingStatus: true,
     supplierId: true,
     productionOrderId: true,
     purchaseOrderId: true,
