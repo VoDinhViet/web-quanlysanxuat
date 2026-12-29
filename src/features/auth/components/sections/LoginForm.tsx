@@ -1,6 +1,11 @@
 import { revalidateLogic } from '@tanstack/react-form';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useNavigate, useRouter, useSearch } from '@tanstack/react-router';
+import {
+  useHydrated,
+  useNavigate,
+  useRouter,
+  useSearch,
+} from '@tanstack/react-router';
 import { useServerFn } from '@tanstack/react-start';
 import { Eye, EyeOff, Loader2, LogIn } from 'lucide-react';
 import { useState } from 'react';
@@ -27,6 +32,7 @@ export function LoginForm() {
   const navigate = useNavigate();
   const router = useRouter();
   const queryClient = useQueryClient();
+  const isHydrated = useHydrated();
   const [showPassword, setShowPassword] = useState(false);
   const formRef = useAutoFocusFirstField<HTMLFormElement>();
 
@@ -70,6 +76,7 @@ export function LoginForm() {
 
       <form
         ref={formRef}
+        method="post"
         onSubmit={(event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -187,7 +194,7 @@ export function LoginForm() {
             type="submit"
             size="lg"
             className="h-13 w-full text-base font-medium tracking-[0.04em]"
-            disabled={isPending}
+            disabled={!isHydrated || isPending}
           >
             {isPending ? (
               <>
