@@ -4,7 +4,10 @@ import type { ReactNode } from 'react';
 
 import { OrderBuyerPoInlineEdit } from '@/features/orders/components/composites/OrderBuyerPoInlineEdit';
 import { OrderDetailSectionCard } from '@/features/orders/components/layouts/OrderDetailSectionCard';
-import { OrderStatusBadge } from '@/features/orders/components/primitives/OrderBadges';
+import {
+  OrderStatusBadge,
+  resolveOrderTone,
+} from '@/features/orders/components/primitives/OrderBadges';
 import { decimalFormatter } from '@/lib/currency';
 import { vnZone } from '@/lib/time';
 import type { OrderDetail } from '@/lib/types/order.type';
@@ -86,7 +89,7 @@ export function OrderDetailInfoCard({ order }: OrderDetailInfoCardProps) {
           />
           <InfoRow
             label="Trạng thái"
-            value={<OrderStatusBadge tone={order.status} />}
+            value={<OrderStatusBadge tone={resolveOrderTone(order)} />}
           />
           <InfoRow label="Ghi chú" value={order.note || '--'} />
         </div>

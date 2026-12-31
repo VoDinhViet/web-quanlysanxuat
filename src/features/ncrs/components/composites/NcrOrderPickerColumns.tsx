@@ -3,10 +3,13 @@ import { format, parseISO } from 'date-fns';
 
 import { Badge } from '@/components/ui/badge';
 import { RadioGroupItem } from '@/components/ui/radio-group';
+import {
+  orderBadgeLabels,
+  resolveOrderTone,
+} from '@/features/orders/components/primitives/OrderBadges';
 import type { appTableFeatures } from '@/lib/table-features';
 import { vnZone } from '@/lib/time';
 import type { Order } from '@/lib/types/order.type';
-import { orderStatusLabels } from '@/lib/types/order.type';
 
 const orderPickerColumnHelper = createColumnHelper<
   typeof appTableFeatures,
@@ -64,8 +67,10 @@ export function buildNcrOrderPickerColumns() {
         headerClassName: 'min-w-32 text-center',
         cellClassName: 'text-center',
       },
-      cell: ({ getValue }) => (
-        <Badge variant="neutral">{orderStatusLabels[getValue()]}</Badge>
+      cell: ({ row }) => (
+        <Badge variant="neutral">
+          {orderBadgeLabels[resolveOrderTone(row.original)]}
+        </Badge>
       ),
     }),
   ]);

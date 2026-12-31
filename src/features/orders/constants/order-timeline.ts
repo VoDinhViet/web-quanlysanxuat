@@ -1,5 +1,5 @@
 import type { OrderDetail } from '@/lib/types/order.type';
-import { OrderStatus } from '@/lib/types/order.type';
+import { isAwaitingDelivery, OrderStatus } from '@/lib/types/order.type';
 import type {
   TimelineStep,
   TimelineStepState,
@@ -115,12 +115,6 @@ export function buildOrderTimeline(order: OrderDetail): TimelineStep[] {
   });
 
   return steps;
-}
-
-function isAwaitingDelivery(order: OrderDetail): boolean {
-  return (
-    order.status === OrderStatus.IN_PROGRESS && order.isProductionCompleted
-  );
 }
 
 function resolveProductionState(order: OrderDetail): TimelineStepState {

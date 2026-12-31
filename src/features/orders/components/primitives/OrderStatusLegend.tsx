@@ -5,6 +5,8 @@ import {
   orderBadgeStyles,
 } from '@/features/orders/components/primitives/OrderBadges';
 import {
+  awaitingDeliveryDescription,
+  awaitingDeliveryTone,
   OrderStatus,
   orderStatusDescriptions,
   overdueDescription,
@@ -18,6 +20,7 @@ const legendTones: OrderBadgeTone[] = [
   OrderStatus.REJECTED,
   OrderStatus.AWAITING_PRODUCTION,
   OrderStatus.IN_PROGRESS,
+  awaitingDeliveryTone,
   OrderStatus.COMPLETED,
   OrderStatus.CANCELLED,
   overdueTone,
@@ -25,6 +28,7 @@ const legendTones: OrderBadgeTone[] = [
 
 const legendDescriptions: Record<OrderBadgeTone, string> = {
   ...orderStatusDescriptions,
+  [awaitingDeliveryTone]: awaitingDeliveryDescription,
   [overdueTone]: overdueDescription,
 };
 

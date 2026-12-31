@@ -71,6 +71,11 @@ export function resolveOrderUpdateDisabledHint(status: OrderStatus): string {
   return 'Đơn hàng đã hoàn thành hoặc đã hủy nên không thể chỉnh sửa';
 }
 
+export const awaitingDeliveryTone = 'AWAITING_DELIVERY';
+export const awaitingDeliveryLabel = 'Chờ giao hàng';
+export const awaitingDeliveryDescription =
+  'Đã xong sản xuất, hoàn thành khi giao đủ hàng';
+
 export const overdueTone = 'OVERDUE';
 export const overdueLabel = 'Trễ hạn';
 export const overdueDescription = 'Đơn hàng đã quá ngày giao';
@@ -143,6 +148,7 @@ export type Order = {
   dueDate: string | null;
   totalVnd: number;
   status: OrderStatus;
+  isProductionCompleted: boolean;
   expired: boolean;
   paymentTerm: PaymentTerm | null;
   assignedUser: OrderUserRef | null;
@@ -206,8 +212,15 @@ export type OrderDetail = Order & {
   rejectionReason: string | null;
   completedAt: string | null;
   completionReason: string | null;
-  isProductionCompleted: boolean;
 };
+
+export function isAwaitingDelivery(
+  order: Pick<Order, 'status' | 'isProductionCompleted'>,
+): boolean {
+  return (
+    order.status === OrderStatus.IN_PROGRESS && order.isProductionCompleted
+  );
+}
 
 export type OrderStats = {
   totalOrders: number;

@@ -1,5 +1,9 @@
 import { Badge } from '@/components/ui/badge';
+import type { Order } from '@/lib/types/order.type';
 import {
+  awaitingDeliveryLabel,
+  awaitingDeliveryTone,
+  isAwaitingDelivery,
   OrderStatus,
   orderStatusLabels,
   overdueLabel,
@@ -7,7 +11,10 @@ import {
 } from '@/lib/types/order.type';
 import { cn } from '@/lib/utils';
 
-export type OrderBadgeTone = OrderStatus | typeof overdueTone;
+export type OrderBadgeTone =
+  | OrderStatus
+  | typeof awaitingDeliveryTone
+  | typeof overdueTone;
 
 type OrderBadgeStyle = {
   badge: string;
@@ -35,6 +42,10 @@ export const orderBadgeStyles: Record<OrderBadgeTone, OrderBadgeStyle> = {
     badge: 'bg-info-soft text-info-ink',
     dot: 'bg-blue-500 dark:bg-blue-400',
   },
+  [awaitingDeliveryTone]: {
+    badge: 'bg-warning-soft text-warning-ink',
+    dot: 'bg-orange-500 dark:bg-orange-400',
+  },
   [OrderStatus.COMPLETED]: {
     badge: 'bg-success/10 text-success',
     dot: 'bg-success',
@@ -51,8 +62,16 @@ export const orderBadgeStyles: Record<OrderBadgeTone, OrderBadgeStyle> = {
 
 export const orderBadgeLabels: Record<OrderBadgeTone, string> = {
   ...orderStatusLabels,
+  [awaitingDeliveryTone]: awaitingDeliveryLabel,
   [overdueTone]: overdueLabel,
 };
+
+export function resolveOrderTone(
+  order: Pick<Order, 'status' | 'isProductionCompleted'>,
+): OrderBadgeTone {
+  if (isAwaitingDelivery(order)) return awaitingDeliveryTone;
+  return order.status;
+}
 
 type OrderStatusBadgeProps = {
   tone: OrderBadgeTone;

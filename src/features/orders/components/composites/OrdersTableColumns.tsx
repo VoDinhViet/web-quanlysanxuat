@@ -1,6 +1,9 @@
 import { createColumnHelper } from '@tanstack/react-table';
 import { Checkbox } from '@/components/ui/checkbox';
-import { OrderStatusBadge } from '@/features/orders/components/primitives/OrderBadges';
+import {
+  OrderStatusBadge,
+  resolveOrderTone,
+} from '@/features/orders/components/primitives/OrderBadges';
 import {
   DateCell,
   DueDateCell,
@@ -112,7 +115,9 @@ export function buildOrderColumns(options?: BuildOrderColumnsOptions) {
         headerClassName: 'min-w-32 text-center',
         cellClassName: 'text-center',
       },
-      cell: ({ getValue }) => <OrderStatusBadge tone={getValue()} />,
+      cell: ({ row }) => (
+        <OrderStatusBadge tone={resolveOrderTone(row.original)} />
+      ),
     }),
     orderColumnHelper.accessor('paymentTerm', {
       header: 'Điều khoản TT',

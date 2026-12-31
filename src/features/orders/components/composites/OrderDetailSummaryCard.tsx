@@ -4,7 +4,10 @@ import { differenceInCalendarDays, format, parseISO } from 'date-fns';
 import type { ReactNode } from 'react';
 import { OrderDetailStatTiles } from '@/features/orders/components/composites/OrderDetailStatTiles';
 import { OrderDetailActions } from '@/features/orders/components/layouts/OrderDetailActions';
-import { OrderStatusBadge } from '@/features/orders/components/primitives/OrderBadges';
+import {
+  OrderStatusBadge,
+  resolveOrderTone,
+} from '@/features/orders/components/primitives/OrderBadges';
 import { vnZone } from '@/lib/time';
 import type {
   DeliveryTone,
@@ -76,7 +79,7 @@ export function OrderDetailSummaryCard({
                 <h2 className="min-w-0 truncate font-mono text-lg leading-snug font-medium text-foreground sm:text-xl">
                   {order.code}
                 </h2>
-                <OrderStatusBadge tone={order.status} />
+                <OrderStatusBadge tone={resolveOrderTone(order)} />
                 {order.expired ? <OrderStatusBadge tone={overdueTone} /> : null}
               </div>
               <p className="text-xs text-muted-foreground">
