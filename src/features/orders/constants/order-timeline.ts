@@ -1,6 +1,9 @@
 import type { OrderDetail } from '@/lib/types/order.type';
 import { OrderStatus } from '@/lib/types/order.type';
-import type { TimelineStep } from '@/lib/types/timeline.type';
+import type {
+  TimelineStep,
+  TimelineStepState,
+} from '@/lib/types/timeline.type';
 
 export function buildOrderTimeline(order: OrderDetail): TimelineStep[] {
   const creatorName = order.creatorBy?.fullName ?? 'Hệ thống';
@@ -31,8 +34,8 @@ export function buildOrderTimeline(order: OrderDetail): TimelineStep[] {
       order.status === OrderStatus.DRAFT) &&
     order.rejectedAt !== null;
   const isApproved = order.approvedAt !== null;
-  const isProducing = order.status === OrderStatus.IN_PROGRESS;
   const isCompleted = order.status === OrderStatus.COMPLETED;
+  const isClosedByHand = isCompleted && order.completionReason !== null;
 
   const steps: TimelineStep[] = [
     {
@@ -81,20 +84,55 @@ export function buildOrderTimeline(order: OrderDetail): TimelineStep[] {
     {
       key: 'production',
       label: 'Sản xuất',
-      state: isCompleted ? 'done' : isProducing ? 'current' : 'upcoming',
+      state: resolveProductionState(order),
       timestamp: null,
       actor: null,
       detail: null,
     },
-    {
-      key: 'completed',
-      label: 'Hoàn thành đơn hàng',
-      state: isCompleted ? 'done' : 'upcoming',
-      timestamp: isCompleted ? (order.completedAt ?? order.updatedAt) : null,
-      actor: null,
-      detail: isCompleted ? order.completionReason : null,
-    },
   );
 
+  if (!isClosedByHand) {
+    steps.push({
+      key: 'delivery',
+      label: 'Giao hàng',
+      state: resolveDeliveryState(order),
+      timestamp: null,
+      actor: null,
+      detail:
+        (isAwaitingDelivery(order) &&
+          'Đã xong sản xuất, đơn hoàn thành khi giao đủ hàng') ||
+        null,
+    });
+  }
+
+  steps.push({
+    key: 'completed',
+    label: 'Hoàn thành đơn hàng',
+    state: isCompleted ? 'done' : 'upcoming',
+    timestamp: isCompleted ? (order.completedAt ?? order.updatedAt) : null,
+    actor: null,
+    detail: isCompleted ? order.completionReason : null,
+  });
+
   return steps;
+}
+
+function isAwaitingDelivery(order: OrderDetail): boolean {
+  return (
+    order.status === OrderStatus.IN_PROGRESS && order.isProductionCompleted
+  );
+}
+
+function resolveProductionState(order: OrderDetail): TimelineStepState {
+  if (order.status === OrderStatus.COMPLETED || isAwaitingDelivery(order)) {
+    return 'done';
+  }
+  if (order.status === OrderStatus.IN_PROGRESS) return 'current';
+  return 'upcoming';
+}
+
+function resolveDeliveryState(order: OrderDetail): TimelineStepState {
+  if (order.status === OrderStatus.COMPLETED) return 'done';
+  if (isAwaitingDelivery(order)) return 'current';
+  return 'upcoming';
 }

@@ -252,14 +252,15 @@ export const ProductionOrderItemsCard = withForm({
 
               <p className="text-xs text-muted-foreground">
                 Công thức: Khả dụng = Tồn kho TP hiện có − số đã giữ chỗ bởi LSX
-                khác. Số lượng sản xuất được điền sẵn bằng SL theo đơn hàng −
-                Khả dụng (nếu Khả dụng ≥ 0, ngược lại bằng SL theo đơn hàng) tại
-                thời điểm đơn hàng được duyệt, và có thể chỉnh lại khi LSX còn
-                chờ duyệt. Lấy từ tồn = SL theo đơn hàng − Số lượng sản xuất
-                (không âm), được tính lại sau mỗi lần lưu. NG chấp nhận (theo %
-                hoặc theo số lượng) là phần được phép hụt: công đoạn đạt đủ SL
-                kế hoạch trừ NG chấp nhận thì tự hoàn thành; khoá sau khi duyệt
-                LSX.
+                khác. Hai số tồn là số hiện tại khi LSX chờ duyệt, và được chốt
+                lúc duyệt LSX. Số lượng sản xuất được điền sẵn bằng SL theo đơn
+                hàng − Khả dụng (nếu Khả dụng ≥ 0, ngược lại bằng SL theo đơn
+                hàng) tại thời điểm đơn hàng được duyệt, không tự đổi theo tồn
+                mới, và có thể chỉnh lại khi LSX còn chờ duyệt. Lấy từ tồn = SL
+                theo đơn hàng − Số lượng sản xuất (không âm), được tính lại sau
+                mỗi lần lưu. NG chấp nhận (theo % hoặc theo số lượng) là phần
+                được phép hụt: công đoạn đạt đủ SL kế hoạch trừ NG chấp nhận thì
+                tự hoàn thành; khoá sau khi duyệt LSX.
               </p>
 
               <form.Subscribe

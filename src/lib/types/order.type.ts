@@ -206,6 +206,7 @@ export type OrderDetail = Order & {
   rejectionReason: string | null;
   completedAt: string | null;
   completionReason: string | null;
+  isProductionCompleted: boolean;
 };
 
 export type OrderStats = {

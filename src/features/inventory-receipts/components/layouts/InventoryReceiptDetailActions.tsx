@@ -121,6 +121,7 @@ export function InventoryReceiptDetailActions({
       queryClient.invalidateQueries({ queryKey: ['inventory-products'] }),
       queryClient.invalidateQueries({ queryKey: ['iqc'] }),
       queryClient.invalidateQueries({ queryKey: ['ncrs'] }),
+      queryClient.invalidateQueries({ queryKey: ['orders'] }),
       queryClient.invalidateQueries({ queryKey: ['production-orders'] }),
       queryClient.invalidateQueries({ queryKey: ['production-jobs'] }),
       queryClient.invalidateQueries({ queryKey: ['purchase-orders'] }),
